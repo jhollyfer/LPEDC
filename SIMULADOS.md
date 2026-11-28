@@ -246,7 +246,7 @@ III. Com n nós, uma AVL pode chegar a altura próxima de n/2.
 - c) 18 16 14 12 7 3 9 5
 - d) 18 12 14 16 7 3 9 5
 
-**05.** Sobre árvores B, marque a alternativa CORRETA.
+**05.** Sobre árvores B, Marque a alternativa CORRETA.
 
 - a) Todo nó tem exatamente dois filhos.
 - b) A altura aumenta toda vez que uma folha é dividida.
@@ -313,14 +313,14 @@ III. Em uma lista simplesmente encadeada, é possível percorrer do último nó 
 - c) Apenas II e III.
 - d) Apenas III.
 
-**12.** Sobre filas e deques, marque a alternativa INCORRETA.
+**12.** Sobre filas e deques, Marque a alternativa INCORRETA.
 
 - a) Uma fila segue a ordem FIFO.
 - b) Um deque permite inserir e remover nas duas extremidades.
 - c) Uma fila circular em vetor reaproveita as posições liberadas pelas remoções.
 - d) Uma fila de prioridade sempre atende os elementos na ordem de chegada.
 
-**13.** Sobre o merge sort em vetores, marque a alternativa CORRETA.
+**13.** Sobre o merge sort em vetores, Marque a alternativa CORRETA.
 
 - a) Faz Θ(n log n) comparações em qualquer entrada e precisa de memória auxiliar proporcional a n.
 - b) Ordena no próprio vetor, com memória auxiliar constante.
@@ -367,7 +367,7 @@ III. A sondagem linear sofre de agrupamento primário.
 - c) Apenas III.
 - d) Todas as afirmações são verdadeiras.
 
-**18.** Sobre o custo de pior caso de busca, inserção e remoção entre n chaves, marque a alternativa CORRETA.
+**18.** Sobre o custo de pior caso de busca, inserção e remoção entre n chaves, Marque a alternativa CORRETA.
 
 - a) Em um vetor ordenado, a inserção é O(log n), porque a posição é achada por busca binária.
 - b) Em uma tabela hash com encadeamento, a busca é O(1) no pior caso, qualquer que seja a função de hash.
@@ -399,7 +399,7 @@ III. A sondagem linear sofre de agrupamento primário.
 - c) 36 24 12 72 48 60 84 96
 - d) 48 24 12 36 72 60 84 96
 
-**02.** Sobre heaps binários, marque a alternativa CORRETA.
+**02.** Sobre heaps binários, Marque a alternativa CORRETA.
 
 - a) O maior elemento de um heap de máximo fica na raiz, e removê-lo custa O(log n).
 - b) Buscar uma chave qualquer custa O(log n).
@@ -517,7 +517,7 @@ int desenfileira(Fila *f) {
 - c) 46 82 128 215 361 534 907
 - d) 907 215 128 534 46 82 361
 
-**14.** Sobre limites da ordenação, marque a alternativa INCORRETA.
+**14.** Sobre limites da ordenação, Marque a alternativa INCORRETA.
 
 - a) Toda ordenação baseada em comparações faz Ω(n log n) comparações no pior caso.
 - b) O merge sort e o heapsort são assintoticamente ótimos entre os métodos por comparação.
