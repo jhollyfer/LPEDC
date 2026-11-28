@@ -7,9 +7,17 @@
 
 | Atualizado | Fase atual | Progresso | Status |
 |---|---|---|---|
-| 2026-11-28 | 9 · Provas de 2024 a 2026 (concluída) | 35/35 tarefas | 17 provas e 330 questões no quiz |
+| 2026-11-28 | 10 · Passada de texto (concluída) | 36/36 tarefas | 17 provas e 330 questões no quiz |
 
 ## Parou em
+
+Todo o texto passou por uma revisão de linguagem (fase 10): as 218 fontes dos módulos, os guias da
+raiz, `PROVAS.md`, `SIMULADOS.md` e os textos de interface do `index.html`. A revisão tirou vício,
+repetição e enchimento e uniformizou termos; não mexeu em código, número, citação, gabarito nem
+enunciado de prova. `_fontes/`, `provas-ppgi-ufam/`, `PRD.md`, `DECISIONS.md` e o histórico de
+`CHANGELOG.md` ficaram de fora. Convenções fixadas: "assunto NNNN" no texto corrido e "Veja NNNN."
+no fim do gabarito; "o `qsort`"; "quadro" (não "frame"); "ABB" nos guias de prova e "BST" no curso.
+O trabalho está na branch `claude/tender-meitner-191q2q` (a sessão não podia enviar para a `main`).
 
 O acervo tem as 17 provas de mestrado com prova escrita de 2016 a 2026 (330 questões, 47 anuladas).
 As cinco de 031/2024 a 014/2026 vieram das páginas de seleções encerradas do site do PPGI
@@ -60,11 +68,47 @@ frase), "BST" como nome, uma comparação de chave por volta na busca binária.
 Ao mudar a lista de arquivos Markdown ou seus títulos, atualize o índice com
 `node _gerador/conteudo.mjs`.
 
+Erros técnicos que a passada de texto viu e não corrigiu (conferir antes de mexer):
+
+- 04 `modulo.md`, gabarito da questão 4 (`g(7)`): diz "também para `n` par"; quem não para com
+  `n == 0` é o ímpar.
+- 08 `modulo.md` l. 6: "estruturas de dados que começam no módulo 10"; as listas são o 11. 0060:
+  "os próximos assuntos apresentam o enum e a union", mas o próximo é o 0061. 0065: a frase das 32
+  flags "no espaço de um só `bool`" está confusa. 0066, WARNING: `&c.itens[0]` com `c` ponteiro.
+- 09 0070: o mesmo bloco `bash` aparece duas vezes; *comma-separated* traduzido como "separados
+  por um sinal". 0069: `racha.c` e depois `./programa`. 0068: três sistemas e "nos dois sistemas".
+- 10 `modulo.md` desafio 1: "n + m ... O(n)". 11 `modulo.md`: 032/2016 Q03 aponta 0076 (é 0077);
+  024/2017 Q18 e 033/2019 Q11 sem justificativa. 12 0084: tabela da conta do bar duplicada; 0088:
+  "compila os quatro" com dois `.c`; 055/2017 Q17 sem justificativa.
+- 13 0096: "seis métodos" e depois "os cinco". 14 `modulo.md`: "Ver observação." sem observação
+  (023/2018 Q15; no 15, 061/2018 Q18); 033/2019 Q04 e Q09 (árvore B) apontam 0097 e três de
+  rubro-negra apontam 0101; 032/2016 Q15 conta altura em nós. 15 0105, WARNING: "multiplica cada
+  letra pela sua posição"; "colisão secundária" usada em quatro justificativas e nunca definida.
+- 17 0116: nome principal "método do banqueiro" (no Cormen é contábil); 0117: "mais de 8.530" (é
+  pelo menos); 0118: "segundos e horas" contra 0,29 s e 27 min. 18 `modulo.md` gabarito 5:
+  "`20 21 10`" perdeu os índices; 0121: "centenas de bilhões" (são 100 bilhões).
+- 20 0131: "multiplica vinte vezes" contra 19 no programa. 21 0138: 36, 35 e 34 para a mesma conta.
+- 25 `modulo.md` gabarito 1: fala em enchimento numa struct de 16 bytes sem enchimento; 0162: notas
+  de Ana e Davi não batem com o exemplo; 0163: "a BST e a AVL" equilibram com rotações. 26
+  `modulo.md` desafio 2: "vale até n = 58" (de 2 a 58). 27 `modulo.md` desafio 3: só `INT_MIN`
+  estoura; gabarito 6 manda ver 0170 a 0172 para `switch`, `union` e `enum`.
+- 28 `modulo.md` gabarito 1: "três linhas" depois do `free` (são duas); 0178, WARNING: a constante
+  não cabe em `int`. 02 0017: "acima de R$ 199" contra `>= 199`; 03 0022: passo "no meio" do
+  cabeçalho; 0025: comentário "passou de 35" com `>= 35`.
+- Citações a conferir no fichamento: 0031 (8 MB em BACKES cap. 9), 0050, 0052, 0069 (cap. 12),
+  0101 (Cormen sem capítulo), 0139 (troco no cap. 14), 0142, 0143, 0164 (fator 2), 0188 (bin
+  packing em KLEINBERG cap. 11). K&R aparece como 1988 nos módulos 12 e 15 e 1989 nos demais; as
+  man-pages, como KERRISK no 01 e LINUX MAN-PAGES PROJECT no 03.
+- Forma: letra do gabarito ora `**B.**`, ora `**(B).**`; `[!NOTE]` no `modulo.md` do 01 e `[!TIP]`
+  no do 02; `RULES.md` §5 pede "peça para modificar o programa" e também "todo exercício do zero",
+  e §6 fala em "completar, consertar"; `PRD.md` §5 ainda diz que o curso não tem site.
+
 0. As aulas, os contrapontos e a varredura das 210 questões foram feitos por agentes e conferidos
    por `quiz.mjs --check` e `quiz-navegador.mjs`; o dono ainda não leu tudo. A skill `humanizer-pt`
    não estava instalada: a passada de texto foi feita à mão pela regra de `RULES.md` §3. Rodar a
    skill quando houver.
-1. Passar o `humanizer-pt` nos 189 conceitos reescritos (não estava disponível na sessão).
+1. A passada de texto da fase 10 usou a skill `humanizer` (em inglês) com a regra de `RULES.md` §3;
+   a `humanizer-pt` e o `auditoria_pos_edicao.py` continuam não instalados.
 2. Conferir à mão citações sem capítulo ou sem fonte apontadas na reescrita: 0018 (tabela de
    saltos), 0019 (Deitel cap. 4), 0058 (centavos), 0095 (Hoare 1960 no Cormen cap. 7), 0146
    (Knuth fora do "Para ler mais"), 0168, 0180 (custo do pigeonhole), 0182 (Euler 1736), 0188

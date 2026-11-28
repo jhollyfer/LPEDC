@@ -8,6 +8,14 @@ Mudanças do LPEDC que quem estuda percebe. Formato
 
 ### Mudado
 
+- Passada de texto em todo o curso (29 módulos, guias da raiz, `PROVAS.md` e `SIMULADOS.md`):
+  saíram perguntas que o próprio texto respondia, frases que só anunciavam ("repare que", "note
+  que"), "exatamente" e "justamente" de enchimento e repetições entre o parágrafo e o alerta. A
+  referência a outro capítulo passou a ser sempre "assunto NNNN" ou "módulo NN".
+- Em `PROVAS.md`, as justificativas das provas 024/2017 e 055/2017 seguem o padrão das outras 15,
+  e o nome da árvore é sempre "ABB", como na prova.
+- A trilha do quiz mostra o total real de questões em "O que mais cai" (dizia 210; são 330), e o
+  acervo do leitor lista as provas de 2024 a 2026.
 - Na lista de provas do quiz, cada edital mostra o semestre da seleção ao lado de questões e
   alternativas ("Mestrado 2026/1"), porque o número do edital é do ano anterior ao da seleção.
 
