@@ -45,8 +45,8 @@ que você mais vai usar:
 | `strcat(dest, orig)` | cola `orig` no fim de `dest` |
 | `strcmp(a, b)` | 0 se iguais; negativo se `a` vem antes; positivo se depois |
 
-O `strlen` merece atenção. A string não guarda o próprio tamanho, então ele
-anda pelo vetor contando até o `'\0'`, a cada chamada. O resultado é um
+A string não guarda o próprio tamanho, então o `strlen` anda pelo vetor
+contando até o `'\0'`, a cada chamada. O resultado é um
 `size_t`, o inteiro sem sinal que o C usa para tamanhos, e se mostra com
 `%zu`. Como cada chamada percorre o texto, escrever `for (i = 0; i <
 strlen(s); i++)` refaz a contagem a cada volta; calcule o tamanho antes do

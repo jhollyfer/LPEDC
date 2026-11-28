@@ -10,7 +10,7 @@ No C, **todo argumento é passado por valor** (assunto 0029): a função recebe
 uma **cópia** do que você mandou (DEITEL; DEITEL, 2011, cap. 7). Uma chamada
 `troca_copias(arroz, feijao)` cria duas variáveis novas, `a` e `b`, com 8 e
 25. A função troca essas cópias e termina, e as cópias somem junto com o
-frame dela (assunto 0031). O `arroz` do `main` nem fica sabendo.
+quadro dela (assunto 0031). O `arroz` do `main` nem fica sabendo.
 
 A imagem é a de uma reforma. Se você entrega ao pintor uma foto da sua sala,
 ele pinta a foto e a parede continua igual. Se entrega o endereço da casa, ele
@@ -47,8 +47,8 @@ mesmo quando a função só precisa lê-la. Nesse caso, marque o parâmetro como
 `*p = ...` lá dentro (DEITEL; DEITEL, 2011, cap. 7).
 
 > [!WARNING]
-> Esquecer o `&` na chamada, `troca(arroz, feijao)`, manda o número 8 onde se
-> espera um endereço; o compilador avisa e, se rodar, o programa cai.
+> Esquecer o `&` na chamada, `troca(arroz, feijao)`, manda o número 8 no lugar
+> de um endereço; o compilador avisa e, se rodar, o programa cai.
 > Esquecer o `*` na função (`a = b;`) troca só os ponteiros locais, que são
 > cópias. Quem mexe no dado de quem chamou é sempre `*a`.
 

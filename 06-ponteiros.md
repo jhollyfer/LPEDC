@@ -72,8 +72,7 @@ sudo apt install gdb        # Debian / Ubuntu
 Até aqui você guardou valores em variáveis e as chamou pelo nome. Funcionou
 porque o compilador cuidou de um detalhe por você: decidir em que lugar da
 memória cada variável fica. Para entender ponteiros, passagem por referência
-e memória dinâmica, você precisa enxergar esse detalhe. Este assunto abre o
-módulo mostrando o que é a memória e como se chega a um lugar dentro dela.
+e memória dinâmica, você precisa enxergar esse detalhe.
 
 Pense no guarda-volumes do mercado. Você entrega a mochila e recebe a ficha
 47. Não precisa saber em que prateleira ela ficou: com o número, o
@@ -153,8 +152,8 @@ int main(void) {
 ```
 
 Rode duas vezes: valores e tamanhos se repetem, endereços não (o sistema
-sorteia onde o programa mora). Para cada
-variável, as mesmas três perguntas: o que tem dentro, onde mora e quanto ocupa:
+sorteia onde o programa mora). Para cada variável, as mesmas três perguntas:
+o que tem dentro, onde mora e quanto ocupa:
 
 <p align="center"><img src="material/0044-fluxograma.svg" alt="Fluxograma: Memória e endereços" width="1566"></p>
 
@@ -594,7 +593,7 @@ No C, **todo argumento é passado por valor** (assunto 0029): a função recebe
 uma **cópia** do que você mandou (DEITEL; DEITEL, 2011, cap. 7). Uma chamada
 `troca_copias(arroz, feijao)` cria duas variáveis novas, `a` e `b`, com 8 e
 25. A função troca essas cópias e termina, e as cópias somem junto com o
-frame dela (assunto 0031). O `arroz` do `main` nem fica sabendo.
+quadro dela (assunto 0031). O `arroz` do `main` nem fica sabendo.
 
 A imagem é a de uma reforma. Se você entrega ao pintor uma foto da sua sala,
 ele pinta a foto e a parede continua igual. Se entrega o endereço da casa, ele
@@ -631,8 +630,8 @@ mesmo quando a função só precisa lê-la. Nesse caso, marque o parâmetro como
 `*p = ...` lá dentro (DEITEL; DEITEL, 2011, cap. 7).
 
 > [!WARNING]
-> Esquecer o `&` na chamada, `troca(arroz, feijao)`, manda o número 8 onde se
-> espera um endereço; o compilador avisa e, se rodar, o programa cai.
+> Esquecer o `&` na chamada, `troca(arroz, feijao)`, manda o número 8 no lugar
+> de um endereço; o compilador avisa e, se rodar, o programa cai.
 > Esquecer o `*` na função (`a = b;`) troca só os ponteiros locais, que são
 > cópias. Quem mexe no dado de quem chamou é sempre `*a`.
 
@@ -1429,7 +1428,8 @@ int **pp = &p;
 printf("%d\n", vagas);  // 38
 ```
 
-Para que serve isso? O primeiro uso é **mudar o ponteiro de quem chamou**. No
+O ponteiro para ponteiro tem dois usos. O primeiro é **mudar o ponteiro de
+quem chamou**. No
 assunto 0046, para uma função mudar um `int` do `main`, ela recebia um
 `int *`. Se a função precisa mudar um `int *` do `main`, fazendo-o apontar
 para outro lugar, ela recebe um `int **`. É a mesma regra, um nível acima: a
@@ -1720,8 +1720,8 @@ aparece em código antigo; as duas fazem a mesma chamada (DEITEL; DEITEL,
 2011, cap. 7).
 
 O uso típico é passar o ponteiro como **parâmetro**. A função que o recebe
-fica genérica, e quem chama decide o comportamento. A função entregue dessa
-forma se chama **callback**, porque a rotina genérica "liga de volta" para
+fica genérica, e quem chama decide o comportamento. A função entregue assim
+se chama **callback**, porque a rotina genérica "liga de volta" para
 ela na hora certa (CELES; RANGEL, 2002). Com isso, uma única `conta_se`
 conta dias quentes ou frios, dependendo de qual teste você entrega.
 
@@ -2099,8 +2099,8 @@ int main(void) {
 // preços: 8.50 e 12.90
 ```
 
-O A102 espia os bytes com `const unsigned char *`: o `int` 1000 aparece como
-`e8 03 00 00`, o byte menos significativo primeiro (**little-endian**).
+O A102 espia os bytes do `int` 1000 com `const unsigned char *` e mostra a
+ordem **little-endian**.
 
 A função não pergunta "que tipo é?", só "ainda tem byte para trocar?":
 
@@ -3418,8 +3418,8 @@ compile com as flags de estudo.
 **1. O gaveteiro de três níveis.** Ponha num `main` as linhas
 `int x = 7; int *p = &x; int **pp = &p; **pp = 9; *pp = NULL;` e, depois
 delas, mostre o valor de `x`, o resultado de `p == NULL` e o de `pp == &p`.
-Acrescente então `printf("%d\n", *p);`, rode com as flags de estudo e veja o que
-acontece. Por fim, conserte: só mostre `*p` se `p` não for `NULL`; senão,
+Acrescente então `printf("%d\n", *p);`, rode com as flags de estudo e veja o
+que acontece. Por fim, conserte: só mostre `*p` se `p` não for `NULL`; senão,
 mostre `p não aponta para nada`.
 
 <details><summary>Resposta</summary>
@@ -3471,7 +3471,8 @@ com `v[n - 1] = tmp`. Nenhum caractere é copiado: só endereços.
 **4. O meu strcat.** Escreva `char *junta(char *destino, const char
 *origem)` só com ponteiros: ande até o `'\0'` do destino e copie a origem dali
 em diante. Devolva `destino`. Teste com `char cidade[30] = "Campina";` e
-`" Grande"`. Depois troque para `char cidade[10]`, rode de novo com as flags de estudo e veja o erro que ele mostra.
+`" Grande"`. Depois troque para `char cidade[10]`, rode de novo com as flags
+de estudo e veja o erro que aparece.
 
 <details><summary>Resposta</summary>
 
@@ -3560,8 +3561,8 @@ usando a `troca_generica` do assunto 0051 nos bytes certos.
 
 No seu PC, `little_endian()` dá **verdadeiro**: o primeiro byte do 1 é
 `01`. `inverte_bytes(0x0A0B0C0D)` dá **0x0D0C0B0A**: troque o byte 0 com o 3
-e o 1 com o 2 (`troca_generica(&b[0], &b[3], 1)` e assim por diante, com `b`
-sendo um `unsigned char *` para `x`). É o que as funções de rede (`htonl`)
+e o 1 com o 2 (`troca_generica(&b[0], &b[3], 1)` e assim por diante; `b` é
+um `unsigned char *` para `x`). É o que as funções de rede (`htonl`)
 fazem.
 
 </details>

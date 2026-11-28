@@ -112,8 +112,8 @@ daria um índice fora do vetor.
 </details>
 
 **7. Achar uma palavra dentro da outra.** Sem usar `strstr`, escreva
-`int posicao(const char texto[], const char busca[])` que devolve a posição em que
-`busca` começa em `texto`, ou -1.
+`int posicao(const char texto[], const char busca[])` que devolve a posição
+em que `busca` começa em `texto`, ou -1.
 
 <details><summary>Resposta</summary>
 
@@ -302,7 +302,7 @@ conta por colunas (`1 * 3 + 2`), que não é a do C. Veja 0039.
 
 <details><summary>Gabarito</summary>
 
-**(E).** I é verdadeira: com inicializador, o que falta vira zero. II é falsa: o C não confere índice, e `v[5]` é comportamento indefinido. III é verdadeira: a matriz tem 12 itens, no escopo onde foi declarada. IV é verdadeira: falta a gaveta do `'\0'` se o vetor for justo. Veja 0037, 0039 e 0041.
+**(E).** I é verdadeira: com inicializador, o que falta vira zero. II é falsa: o C não confere índice, e `v[5]` é comportamento indefinido. III é verdadeira: a matriz tem 12 itens, no escopo em que foi declarada. IV é verdadeira: falta a gaveta do `'\0'` se o vetor for justo. Veja 0037, 0039 e 0041.
 
 </details>
 

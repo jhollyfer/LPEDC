@@ -397,9 +397,9 @@ função recebe uma cópia do `double` que está na gaveta 0, como receberia
 qualquer outro número; mudar essa cópia não muda o cardápio (DEITEL; DEITEL,
 2011, cap. 6).
 
-Passar o endereço também tem a ver com custo. Na chamada, o frame da função
+Passar o endereço também tem a ver com custo. Na chamada, o quadro da função
 (assunto 0031) recebe um endereço de 8 bytes, um `int` e um `double`; os
-bytes do vetor continuam no frame do `main`. Passar um vetor de 4 itens ou de
+bytes do vetor continuam no quadro do `main`. Passar um vetor de 4 itens ou de
 um milhão custa os mesmos 8 bytes. No módulo 06 esse endereço ganha nome,
 **ponteiro**, e `double precos[]` vira só outro jeito de escrever um ponteiro
 (KERNIGHAN; RITCHIE, 1989, cap. 5).
@@ -1346,8 +1346,8 @@ que você mais vai usar:
 | `strcat(dest, orig)` | cola `orig` no fim de `dest` |
 | `strcmp(a, b)` | 0 se iguais; negativo se `a` vem antes; positivo se depois |
 
-O `strlen` merece atenção. A string não guarda o próprio tamanho, então ele
-anda pelo vetor contando até o `'\0'`, a cada chamada. O resultado é um
+A string não guarda o próprio tamanho, então o `strlen` anda pelo vetor
+contando até o `'\0'`, a cada chamada. O resultado é um
 `size_t`, o inteiro sem sinal que o C usa para tamanhos, e se mostra com
 `%zu`. Como cada chamada percorre o texto, escrever `for (i = 0; i <
 strlen(s); i++)` refaz a contagem a cada volta; calcule o tamanho antes do
@@ -3238,8 +3238,8 @@ daria um índice fora do vetor.
 </details>
 
 **7. Achar uma palavra dentro da outra.** Sem usar `strstr`, escreva
-`int posicao(const char texto[], const char busca[])` que devolve a posição em que
-`busca` começa em `texto`, ou -1.
+`int posicao(const char texto[], const char busca[])` que devolve a posição
+em que `busca` começa em `texto`, ou -1.
 
 <details><summary>Resposta</summary>
 
@@ -3428,7 +3428,7 @@ conta por colunas (`1 * 3 + 2`), que não é a do C. Veja 0039.
 
 <details><summary>Gabarito</summary>
 
-**(E).** I é verdadeira: com inicializador, o que falta vira zero. II é falsa: o C não confere índice, e `v[5]` é comportamento indefinido. III é verdadeira: a matriz tem 12 itens, no escopo onde foi declarada. IV é verdadeira: falta a gaveta do `'\0'` se o vetor for justo. Veja 0037, 0039 e 0041.
+**(E).** I é verdadeira: com inicializador, o que falta vira zero. II é falsa: o C não confere índice, e `v[5]` é comportamento indefinido. III é verdadeira: a matriz tem 12 itens, no escopo em que foi declarada. IV é verdadeira: falta a gaveta do `'\0'` se o vetor for justo. Veja 0037, 0039 e 0041.
 
 </details>
 

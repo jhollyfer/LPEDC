@@ -3,9 +3,9 @@
 Sexta à noite, fila no food truck. O caixa lança os pedidos pelo código,
 soma, põe 10% de serviço, recebe uma nota de R$ 50 e devolve o troco com o
 menor número de notas e moedas. Parece um programa só, mas cabe nele quase
-tudo o que o módulo 04 ensinou: um **módulo** separado com o cardápio, funções pequenas com
-**parâmetros** e retorno, um contador **`static`** escondido, uma constante
-do pré-processador para a taxa e uma função **recursiva** para o troco.
+tudo o que o módulo 04 ensinou: um **módulo** separado com o cardápio, funções
+pequenas com **parâmetros** e retorno, um contador **`static`** escondido, uma
+constante do pré-processador para a taxa e uma função **recursiva** para o troco.
 
 Antes de escrever uma linha, divida o trabalho. Cada tarefa vira uma função
 com um nome que diz o que ela faz (DEITEL; DEITEL, 2011, cap. 5). Pense na

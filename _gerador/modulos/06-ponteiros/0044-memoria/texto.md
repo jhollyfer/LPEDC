@@ -3,8 +3,7 @@
 Até aqui você guardou valores em variáveis e as chamou pelo nome. Funcionou
 porque o compilador cuidou de um detalhe por você: decidir em que lugar da
 memória cada variável fica. Para entender ponteiros, passagem por referência
-e memória dinâmica, você precisa enxergar esse detalhe. Este assunto abre o
-módulo mostrando o que é a memória e como se chega a um lugar dentro dela.
+e memória dinâmica, você precisa enxergar esse detalhe.
 
 Pense no guarda-volumes do mercado. Você entrega a mochila e recebe a ficha
 47. Não precisa saber em que prateleira ela ficou: com o número, o
@@ -84,7 +83,7 @@ int main(void) {
 ```
 
 Rode duas vezes: valores e tamanhos se repetem, endereços não (o sistema
-sorteia onde o programa mora). Para cada
-variável, as mesmas três perguntas: o que tem dentro, onde mora e quanto ocupa:
+sorteia onde o programa mora). Para cada variável, as mesmas três perguntas:
+o que tem dentro, onde mora e quanto ocupa:
 
 {{fluxograma}}

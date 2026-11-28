@@ -28,7 +28,8 @@ int **pp = &p;
 printf("%d\n", vagas);  // 38
 ```
 
-Para que serve isso? O primeiro uso é **mudar o ponteiro de quem chamou**. No
+O ponteiro para ponteiro tem dois usos. O primeiro é **mudar o ponteiro de
+quem chamou**. No
 assunto 0046, para uma função mudar um `int` do `main`, ela recebia um
 `int *`. Se a função precisa mudar um `int *` do `main`, fazendo-o apontar
 para outro lugar, ela recebe um `int **`. É a mesma regra, um nível acima: a

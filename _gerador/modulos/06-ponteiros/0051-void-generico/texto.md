@@ -99,8 +99,8 @@ int main(void) {
 // preços: 8.50 e 12.90
 ```
 
-O A102 espia os bytes com `const unsigned char *`: o `int` 1000 aparece como
-`e8 03 00 00`, o byte menos significativo primeiro (**little-endian**).
+O A102 espia os bytes do `int` 1000 com `const unsigned char *` e mostra a
+ordem **little-endian**.
 
 A função não pergunta "que tipo é?", só "ainda tem byte para trocar?":
 

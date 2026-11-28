@@ -42,14 +42,14 @@ um cálculo cujo retorno ninguém guarda é perdido.
 A cópia também converte o tipo quando preciso. Se o argumento não for do tipo
 do parâmetro, o C o converte como faria numa atribuição (KERNIGHAN; RITCHIE,
 1989, cap. 4). Passar `2.9` para um parâmetro `int` entrega `2`: a parte
-decimal some, e o `-Wall` não avisa. O protótipo é o que permite essa
-conversão, porque é ele que diz ao compilador o tipo de cada parâmetro.
+decimal some, e o `-Wall` não avisa. O protótipo permite essa conversão,
+porque diz ao compilador o tipo de cada parâmetro.
 
-E a passagem **por referência**, que os livros de algoritmos citam? Nela a
+Os livros de algoritmos citam também a passagem **por referência**. Nela a
 função recebe a variável original e pode alterá-la. O C não tem esse
 mecanismo, mas o simula: em vez do valor, você passa o **endereço** da
 variável, e a função usa o endereço para chegar até ela (DEITEL; DEITEL, 2011,
-cap. 5). O `&` do `scanf` faz exatamente isso. O assunto 0046 mostra como.
+cap. 5). O `&` do `scanf` faz isso. O assunto 0046 mostra como.
 
 Por fim, uma função sem parâmetros. Escreva `void linha(void)`: o `void` entre
 parênteses diz "não aceito argumento nenhum", e `linha(5)` vira erro. Já

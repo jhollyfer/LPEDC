@@ -141,9 +141,9 @@ passa `nivel + 1`.
 </details>
 
 **7. Macro de troca.** Escreva `#define TROCAR(a, b) int t = a; a = b; b =
-t;` e use num `if (x > y) TROCAR(x, y);` sem chaves: rode com as flags de estudo e veja
-o `gcc` recusar. Conserte a macro para que esta função compile e funcione,
-sem mexer nela:
+t;` e use num `if (x > y) TROCAR(x, y);` sem chaves: rode com as flags de
+estudo e veja o `gcc` recusar. Conserte a macro para que esta função compile e
+funcione, sem mexer nela:
 
 ```c
 void ordena(int x, int y) {

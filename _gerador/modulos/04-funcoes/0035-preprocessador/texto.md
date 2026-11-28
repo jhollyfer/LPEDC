@@ -52,7 +52,7 @@ usado dentro de uma macro, transforma o argumento em texto: numa macro
 escreve `lado + 3 = 5`. Com isso dá para montar mensagens de erro que dizem
 onde e o quê.
 
-Função ou macro? Para cálculo, prefira uma função pequena (LAGO, s.d.). Ela
+Entre função e macro, prefira uma função pequena para cálculo (LAGO, s.d.). Ela
 confere os tipos dos argumentos, avalia cada argumento uma vez e aparece no
 depurador. A macro fica para o que só ela faz: constantes, compilação
 condicional, `__LINE__` e o operador `#`.

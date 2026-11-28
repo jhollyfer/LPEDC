@@ -48,8 +48,8 @@ compile com as flags de estudo.
 **1. O gaveteiro de três níveis.** Ponha num `main` as linhas
 `int x = 7; int *p = &x; int **pp = &p; **pp = 9; *pp = NULL;` e, depois
 delas, mostre o valor de `x`, o resultado de `p == NULL` e o de `pp == &p`.
-Acrescente então `printf("%d\n", *p);`, rode com as flags de estudo e veja o que
-acontece. Por fim, conserte: só mostre `*p` se `p` não for `NULL`; senão,
+Acrescente então `printf("%d\n", *p);`, rode com as flags de estudo e veja o
+que acontece. Por fim, conserte: só mostre `*p` se `p` não for `NULL`; senão,
 mostre `p não aponta para nada`.
 
 <details><summary>Resposta</summary>
@@ -101,7 +101,8 @@ com `v[n - 1] = tmp`. Nenhum caractere é copiado: só endereços.
 **4. O meu strcat.** Escreva `char *junta(char *destino, const char
 *origem)` só com ponteiros: ande até o `'\0'` do destino e copie a origem dali
 em diante. Devolva `destino`. Teste com `char cidade[30] = "Campina";` e
-`" Grande"`. Depois troque para `char cidade[10]`, rode de novo com as flags de estudo e veja o erro que ele mostra.
+`" Grande"`. Depois troque para `char cidade[10]`, rode de novo com as flags
+de estudo e veja o erro que aparece.
 
 <details><summary>Resposta</summary>
 
@@ -190,8 +191,8 @@ usando a `troca_generica` do assunto 0051 nos bytes certos.
 
 No seu PC, `little_endian()` dá **verdadeiro**: o primeiro byte do 1 é
 `01`. `inverte_bytes(0x0A0B0C0D)` dá **0x0D0C0B0A**: troque o byte 0 com o 3
-e o 1 com o 2 (`troca_generica(&b[0], &b[3], 1)` e assim por diante, com `b`
-sendo um `unsigned char *` para `x`). É o que as funções de rede (`htonl`)
+e o 1 com o 2 (`troca_generica(&b[0], &b[3], 1)` e assim por diante; `b` é
+um `unsigned char *` para `x`). É o que as funções de rede (`htonl`)
 fazem.
 
 </details>

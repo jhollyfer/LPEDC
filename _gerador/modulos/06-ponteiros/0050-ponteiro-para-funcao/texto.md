@@ -40,8 +40,8 @@ aparece em código antigo; as duas fazem a mesma chamada (DEITEL; DEITEL,
 2011, cap. 7).
 
 O uso típico é passar o ponteiro como **parâmetro**. A função que o recebe
-fica genérica, e quem chama decide o comportamento. A função entregue dessa
-forma se chama **callback**, porque a rotina genérica "liga de volta" para
+fica genérica, e quem chama decide o comportamento. A função entregue assim
+se chama **callback**, porque a rotina genérica "liga de volta" para
 ela na hora certa (CELES; RANGEL, 2002). Com isso, uma única `conta_se`
 conta dias quentes ou frios, dependendo de qual teste você entrega.
 

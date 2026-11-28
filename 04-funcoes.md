@@ -380,14 +380,14 @@ um cálculo cujo retorno ninguém guarda é perdido.
 A cópia também converte o tipo quando preciso. Se o argumento não for do tipo
 do parâmetro, o C o converte como faria numa atribuição (KERNIGHAN; RITCHIE,
 1989, cap. 4). Passar `2.9` para um parâmetro `int` entrega `2`: a parte
-decimal some, e o `-Wall` não avisa. O protótipo é o que permite essa
-conversão, porque é ele que diz ao compilador o tipo de cada parâmetro.
+decimal some, e o `-Wall` não avisa. O protótipo permite essa conversão,
+porque diz ao compilador o tipo de cada parâmetro.
 
-E a passagem **por referência**, que os livros de algoritmos citam? Nela a
+Os livros de algoritmos citam também a passagem **por referência**. Nela a
 função recebe a variável original e pode alterá-la. O C não tem esse
 mecanismo, mas o simula: em vez do valor, você passa o **endereço** da
 variável, e a função usa o endereço para chegar até ela (DEITEL; DEITEL, 2011,
-cap. 5). O `&` do `scanf` faz exatamente isso. O assunto 0046 mostra como.
+cap. 5). O `&` do `scanf` faz isso. O assunto 0046 mostra como.
 
 Por fim, uma função sem parâmetros. Escreva `void linha(void)`: o `void` entre
 parênteses diz "não aceito argumento nenhum", e `linha(5)` vira erro. Já
@@ -2087,7 +2087,7 @@ usado dentro de uma macro, transforma o argumento em texto: numa macro
 escreve `lado + 3 = 5`. Com isso dá para montar mensagens de erro que dizem
 onde e o quê.
 
-Função ou macro? Para cálculo, prefira uma função pequena (LAGO, s.d.). Ela
+Entre função e macro, prefira uma função pequena para cálculo (LAGO, s.d.). Ela
 confere os tipos dos argumentos, avalia cada argumento uma vez e aparece no
 depurador. A macro fica para o que só ela faz: constantes, compilação
 condicional, `__LINE__` e o operador `#`.
@@ -2311,9 +2311,9 @@ maior3: m = 19, chamadas = 3
 Sexta à noite, fila no food truck. O caixa lança os pedidos pelo código,
 soma, põe 10% de serviço, recebe uma nota de R$ 50 e devolve o troco com o
 menor número de notas e moedas. Parece um programa só, mas cabe nele quase
-tudo o que o módulo 04 ensinou: um **módulo** separado com o cardápio, funções pequenas com
-**parâmetros** e retorno, um contador **`static`** escondido, uma constante
-do pré-processador para a taxa e uma função **recursiva** para o troco.
+tudo o que o módulo 04 ensinou: um **módulo** separado com o cardápio, funções
+pequenas com **parâmetros** e retorno, um contador **`static`** escondido, uma
+constante do pré-processador para a taxa e uma função **recursiva** para o troco.
 
 Antes de escrever uma linha, divida o trabalho. Cada tarefa vira uma função
 com um nome que diz o que ela faz (DEITEL; DEITEL, 2011, cap. 5). Pense na
@@ -3462,9 +3462,9 @@ passa `nivel + 1`.
 </details>
 
 **7. Macro de troca.** Escreva `#define TROCAR(a, b) int t = a; a = b; b =
-t;` e use num `if (x > y) TROCAR(x, y);` sem chaves: rode com as flags de estudo e veja
-o `gcc` recusar. Conserte a macro para que esta função compile e funcione,
-sem mexer nela:
+t;` e use num `if (x > y) TROCAR(x, y);` sem chaves: rode com as flags de
+estudo e veja o `gcc` recusar. Conserte a macro para que esta função compile e
+funcione, sem mexer nela:
 
 ```c
 void ordena(int x, int y) {

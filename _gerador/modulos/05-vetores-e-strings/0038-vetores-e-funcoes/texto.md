@@ -42,9 +42,9 @@ função recebe uma cópia do `double` que está na gaveta 0, como receberia
 qualquer outro número; mudar essa cópia não muda o cardápio (DEITEL; DEITEL,
 2011, cap. 6).
 
-Passar o endereço também tem a ver com custo. Na chamada, o frame da função
+Passar o endereço também tem a ver com custo. Na chamada, o quadro da função
 (assunto 0031) recebe um endereço de 8 bytes, um `int` e um `double`; os
-bytes do vetor continuam no frame do `main`. Passar um vetor de 4 itens ou de
+bytes do vetor continuam no quadro do `main`. Passar um vetor de 4 itens ou de
 um milhão custa os mesmos 8 bytes. No módulo 06 esse endereço ganha nome,
 **ponteiro**, e `double precos[]` vira só outro jeito de escrever um ponteiro
 (KERNIGHAN; RITCHIE, 1989, cap. 5).
