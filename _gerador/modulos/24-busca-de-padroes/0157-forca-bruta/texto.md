@@ -17,10 +17,10 @@ escorrega a régua uma casa para a direita. Cada posição da régua é um
 `i`. Em "banana", o padrão "ana" tem ocorrência em 1, porque `texto[1..3]` é
 "ana".
 
-A **força bruta**, também chamada de busca ingênua, é exatamente a régua:
-ela testa todos os alinhamentos, de `i = 0` até `i = n - m`, e em cada um
-compara da esquerda para a direita, desistindo na primeira letra diferente
-(FEOFILOFF, 2009, cap. 13). O último alinhamento é `n - m` porque, a partir
+A **força bruta**, também chamada de busca ingênua, é a régua: ela testa
+todos os alinhamentos, de `i = 0` até `i = n - m`, e em cada um compara da
+esquerda para a direita, desistindo na primeira letra diferente (FEOFILOFF,
+2009, cap. 13). O último alinhamento é `n - m` porque, a partir
 dele, o padrão já não cabe no que sobra do texto. Com `n = 6` e `m = 3`, os
 alinhamentos são 0, 1, 2 e 3: quatro ao todo, ou `n - m + 1`.
 
@@ -38,9 +38,9 @@ ocorrências que se **sobrepõem**, isto é, que dividem letras. Em "banana",
 posição 3. Um algoritmo que pulasse o padrão inteiro depois de achar perderia
 a segunda.
 
-Quanto isso custa? O trabalho se mede em **comparações de letra**. Num texto
-comum, quase todo alinhamento falha logo na primeira ou na segunda letra,
-então o total fica perto de `n`. O **pior caso** aparece quando quase todo
+O custo se mede em **comparações de letra**. Num texto comum, quase todo
+alinhamento falha logo na primeira ou na segunda letra, então o total fica
+perto de `n`. O **pior caso** aparece quando quase todo
 alinhamento casa o padrão inteiro antes de falhar na última letra: procurar
 `"00001"` num código de vinte zeros compara cinco letras em cada um dos 16
 alinhamentos. No geral, o teto é `(n - m + 1) · m` comparações, o que dá

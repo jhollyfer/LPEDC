@@ -91,9 +91,9 @@ aponta para o próximo filho do mesmo pai (CORMEN et al., 2024, cap. 10). Na
 reforma, `filho` aponta para a cozinha; a cozinha aponta, por `irmao`, para
 o banheiro; o banheiro, para a pintura; e o `irmao` da pintura é `NULL`.
 
-Repare no que isso forma: os filhos de um nó viram uma **lista encadeada**,
-que começa em `filho` e segue pelos `irmao` até o `NULL`. Visitar todos os
-filhos é percorrer essa lista, com o mesmo laço de sempre:
+Com isso, os filhos de um nó viram uma **lista encadeada**, que começa em
+`filho` e segue pelos `irmao` até o `NULL`. Visitar todos os filhos é
+percorrer essa lista, com o mesmo laço de sempre:
 
 ```c
 for (const NoG *p = r->filho; p != NULL; p = p->irmao) { ... }
@@ -529,8 +529,8 @@ cada conserto e o que ele faz na árvore 2-3 por trás:
 | filho esquerdo e neto esquerdo vermelhos | rotação à direita | arruma um nó de 3 chaves temporário |
 | os dois filhos vermelhos | inverte as cores | o nó de 3 chaves estoura e a do meio sobe |
 
-O último conserto merece atenção. A **inversão de cores** pinta os dois
-filhos de `h` de preto e o próprio `h` de vermelho. Na 2-3, é o estouro: as
+O último conserto, a **inversão de cores**, pinta os dois filhos de `h` de
+preto e o próprio `h` de vermelho. Na 2-3, é o estouro: as
 chaves dos lados viram nós separados, e a do meio, `h`, passa a fazer parte
 do nó do pai. Lá em cima, esse vermelho novo pode disparar os consertos de
 novo, como o estouro que sobe na 2-3.
@@ -905,8 +905,8 @@ crescer em altura à toa.
 
 O TAD deste assunto usa `t = 2`: cada nó tem de 1 a 3 chaves e de 2 a 4
 filhos. Essa árvore B pequena tem nome próprio, árvore 2-3-4, e é a prima da
-2-3 que você viu na rubro-negra (0145). Com `t` pequeno, os desenhos cabem na
-página; num banco de dados de verdade, `t` passa de cem.
+2-3 que você viu na rubro-negra (assunto 0145). Com `t` pequeno, os desenhos
+cabem na página; num banco de dados de verdade, `t` passa de cem.
 
 Como cada nó abaixo da raiz tem pelo menos `t` filhos, a árvore se alarga
 muito a cada nível e a altura fica pequena: com `n` chaves, `h ≤
@@ -1268,14 +1268,14 @@ letra, e o caminho da raiz até um nó soletra um prefixo. Da raiz, a aresta
 leva ao nó de "bol". Todas as palavras que começam com "bol" moram na
 subárvore desse nó (FREDKIN, 1960).
 
-Note que os nós não guardam palavras inteiras. A palavra está espalhada no
-caminho, uma letra por aresta. Isso cria uma dúvida: o nó de "bol" existe,
+Os nós não guardam palavras inteiras. A palavra está espalhada no caminho,
+uma letra por aresta. Isso cria uma dúvida: o nó de "bol" existe,
 porque "bolo" passa por ele, mas "bol" não é uma palavra. Para separar os
 dois casos, cada nó guarda um `bool fim`, verdadeiro quando alguma palavra
 **termina** ali (ZIVIANI, 2010, cap. 5). O nó do `o` depois de "bol" tem `fim`
 verdadeiro, porque "bolo" é palavra; o nó de "bol" tem `fim` falso.
 
-Como achar o filho de uma letra? Com letras minúsculas sem acento, cada nó
+Resta achar o filho de uma letra. Com letras minúsculas sem acento, cada nó
 tem um vetor de 26 ponteiros, um por letra. O filho da letra `c` fica em
 `filho[c - 'a']`: a conta transforma `'a'` em 0, `'b'` em 1, e assim até
 `'z'` em 25 (CORTÉS, 2015). Ponteiro `NULL` quer dizer que nenhuma palavra
@@ -1304,8 +1304,8 @@ O preço é memória. Cada nó com 26 ponteiros e o `fim` ocupa 216 bytes, e
 quase todos os ponteiros são `NULL`, porque poucas letras seguem cada
 prefixo. Oito palavras curtas cabem em 45 bytes como strings e, numa trie,
 ocupam 22 nós, quase 5 KB. Guardar os filhos numa lista, como no primeiro
-filho, próximo irmão (0144), ou numa BST por nó, a árvore ternária, gasta
-bem menos, ao custo de achar o filho com mais passos.
+filho, próximo irmão (assunto 0144), ou numa BST por nó, a árvore ternária,
+gasta bem menos, ao custo de achar o filho com mais passos.
 
 > [!WARNING]
 > Achar o nó não é achar a palavra: a busca olha o `fim`
@@ -1672,7 +1672,7 @@ resolvem isso.
 
 O primeiro é a **união por tamanho**. Guarde, em `tam[raiz]`, quantos
 elementos tem cada grupo, e na união pendure a raiz do grupo **menor** na do
-maior. Por que isso segura a altura? Um elemento só desce um nível quando o
+maior. Isso segura a altura porque um elemento só desce um nível quando o
 grupo dele é o menor da união, e então o grupo resultante tem pelo menos o
 dobro do tamanho. Um grupo só pode dobrar log₂ n vezes antes de passar de
 n, então nenhum elemento desce mais que log₂ n níveis (LINTZMAYER; MOTA,
@@ -1694,8 +1694,8 @@ O Cormen chama as operações de `MAKE-SET` (criar um grupo de um elemento só),
 `FIND-SET` (o acha) e `UNION` (o une). No lugar do tamanho, ele usa a
 **união por posto** (*rank*): cada raiz guarda um limite superior da altura
 da sua árvore, que só cresce 1 quando duas raízes de mesmo posto se juntam.
-A garantia é a mesma. O algoritmo de Kruskal (0152) usa essa estrutura para
-saber se uma aresta fecha um ciclo (CORMEN et al., 2024, cap. 19).
+A garantia é a mesma. O algoritmo de Kruskal (assunto 0152) usa essa
+estrutura para saber se uma aresta fecha um ciclo (CORMEN et al., 2024, cap. 19).
 
 > [!WARNING]
 > O representante é a **raiz**. `pai[a] = b` arranca o `a` do grupo; o certo é
@@ -3434,7 +3434,7 @@ vermelhos. Que ordem de inserção produz exatamente essa árvore?
 
 Pré-ordem **40 20\* 10 30 60 50\***: cada nó de duas chaves vira a chave maior
 preta com a menor vermelha à esquerda. A ordem 20, 40, 10, 30, 50, 60 produz essa
-árvore (confira com o TAD). Repare que a LLRB nunca tem o vermelho à direita: o
+árvore (confira com o TAD). A LLRB nunca tem o vermelho à direita: o
 `[50 60]` vira 60 com 50 pendurado à esquerda, e não 50 com 60 à direita.
 
 </details>
@@ -3447,8 +3447,8 @@ altura 2?
 
 Maior: todos os nós com 5 chaves e 6 filhos: 5 + 6 · 5 + 36 · 5 = **215**, ou
 6³ - 1. Menor: a raiz com 1 chave e 2 filhos, e cada nó abaixo com 2 chaves e 3
-filhos: 1 + 2 · 2 + 6 · 2 = **17**, ou 2 · t² - 1. Para buscar em qualquer
-árvore B de altura 2, três nós são lidos, tenha ela 17 ou 215 chaves.
+filhos: 1 + 2 · 2 + 6 · 2 = **17**, ou 2 · t² - 1. A busca em qualquer
+árvore B de altura 2 lê três nós, tenha ela 17 ou 215 chaves.
 
 </details>
 
@@ -3618,8 +3618,8 @@ de nó que aconteceram?
 <details><summary>Gabarito</summary>
 
 **A.** As três primeiras chaves enchem a raiz `8 15 23`. O 4 encontra a raiz
-cheia: divisão 1, o 15 sobe e a raiz fica `15` com filhos `4 8` e `23`. A
-seguir entram 42 e 16 (o filho `23` vira `16 23 42`). O 31 encontra esse
+cheia: divisão 1, o 15 sobe e a raiz fica `15` com filhos `4 8` e `23`.
+Depois entram 42 e 16 (o filho `23` vira `16 23 42`). O 31 encontra esse
 filho cheio: divisão 2, o 23 sobe, e a raiz fica `15 23`. O 12, o 27 e o 19
 só entram nas folhas, que terminam em `4 8 12`, `16 19` e `27 31 42`. A altura
 não passou de 1. Veja 0146.
@@ -3873,7 +3873,7 @@ e assinale a alternativa CORRETA.
 
 <details><summary>Gabarito</summary>
 
-**E.** I, II, III e IV são falsas: nó com 2 filhos é possível, não vem da AVL, folhas no mesmo nível, árvore B serve justamente para armazenamento secundário. Assunto 0146.
+**E.** I, II, III e IV são falsas: nó com 2 filhos é possível, não vem da AVL, folhas no mesmo nível, árvore B foi feita para armazenamento secundário. Assunto 0146.
 
 </details>
 

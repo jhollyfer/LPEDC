@@ -96,7 +96,7 @@ vermelhos. Que ordem de inserção produz exatamente essa árvore?
 
 Pré-ordem **40 20\* 10 30 60 50\***: cada nó de duas chaves vira a chave maior
 preta com a menor vermelha à esquerda. A ordem 20, 40, 10, 30, 50, 60 produz essa
-árvore (confira com o TAD). Repare que a LLRB nunca tem o vermelho à direita: o
+árvore (confira com o TAD). A LLRB nunca tem o vermelho à direita: o
 `[50 60]` vira 60 com 50 pendurado à esquerda, e não 50 com 60 à direita.
 
 </details>
@@ -109,8 +109,8 @@ altura 2?
 
 Maior: todos os nós com 5 chaves e 6 filhos: 5 + 6 · 5 + 36 · 5 = **215**, ou
 6³ - 1. Menor: a raiz com 1 chave e 2 filhos, e cada nó abaixo com 2 chaves e 3
-filhos: 1 + 2 · 2 + 6 · 2 = **17**, ou 2 · t² - 1. Para buscar em qualquer
-árvore B de altura 2, três nós são lidos, tenha ela 17 ou 215 chaves.
+filhos: 1 + 2 · 2 + 6 · 2 = **17**, ou 2 · t² - 1. A busca em qualquer
+árvore B de altura 2 lê três nós, tenha ela 17 ou 215 chaves.
 
 </details>
 
@@ -281,8 +281,8 @@ de nó que aconteceram?
 <details><summary>Gabarito</summary>
 
 **A.** As três primeiras chaves enchem a raiz `8 15 23`. O 4 encontra a raiz
-cheia: divisão 1, o 15 sobe e a raiz fica `15` com filhos `4 8` e `23`. A
-seguir entram 42 e 16 (o filho `23` vira `16 23 42`). O 31 encontra esse
+cheia: divisão 1, o 15 sobe e a raiz fica `15` com filhos `4 8` e `23`.
+Depois entram 42 e 16 (o filho `23` vira `16 23 42`). O 31 encontra esse
 filho cheio: divisão 2, o 23 sobe, e a raiz fica `15 23`. O 12, o 27 e o 19
 só entram nas folhas, que terminam em `4 8 12`, `16 19` e `27 31 42`. A altura
 não passou de 1. Veja 0146.
@@ -536,7 +536,7 @@ e assinale a alternativa CORRETA.
 
 <details><summary>Gabarito</summary>
 
-**E.** I, II, III e IV são falsas: nó com 2 filhos é possível, não vem da AVL, folhas no mesmo nível, árvore B serve justamente para armazenamento secundário. Assunto 0146.
+**E.** I, II, III e IV são falsas: nó com 2 filhos é possível, não vem da AVL, folhas no mesmo nível, árvore B foi feita para armazenamento secundário. Assunto 0146.
 
 </details>
 

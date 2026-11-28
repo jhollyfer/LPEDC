@@ -159,8 +159,9 @@ aparece **sozinha** em `"desde cedo, de dia e de noite, ele decide"`, usando
 
 Chame `strstr` a partir de `p + 1` depois de cada achado e, para cada `p`,
 confira se a letra antes (se existir) e a letra em `p + 2` não são letras. Os
-`de` de "desde" (dois) e de "decide" (dois, no começo e no fim) ficam de fora; sobram **2**: "de dia" e
-"de noite". O cuidado é não ler `p[-1]` quando `p` é o começo do texto.
+`de` de "desde" (dois) e de "decide" (dois, no começo e no fim) ficam de fora;
+sobram **2**: "de dia" e "de noite". O cuidado é não ler `p[-1]` quando `p` é
+o começo do texto.
 
 </details>
 
@@ -181,8 +182,8 @@ máquina de estados com `fgets`, e a busca continua sendo uma chamada só.
 
 ## Questões no estilo da prova
 
-Questões no formato da prova do PPGI, que treinam o que cai nela: contar passos, reconhecer a complexidade e seguir
-uma tabela à mão. Uma alternativa certa em cada.
+Questões no formato da prova do PPGI, que treinam o que cai nela: contar
+passos, reconhecer a complexidade e seguir uma tabela à mão. Uma alternativa certa em cada.
 
 **1.** Qual é a tabela π (função prefixo do KMP, `pi[j]` = tamanho da maior
 borda de `p[0..j]`) do padrão `aabaaab`?
@@ -236,7 +237,7 @@ int main(void) {
 
 **(A).** Há `n − m + 1 = 5` alinhamentos, e em cada um os três `a` casam e o
 `b` falha: 4 comparações. São 5 × 4 = 20, o pior caso `(n − m + 1) · m`, que
-é O(n · m), e nenhum alinhamento casa (-1). O KMP faria no máximo `2n = 16`.
+é O(n·m), e nenhum alinhamento casa (-1). O KMP faria no máximo `2n = 16`.
 Veja 0157.
 
 </details>

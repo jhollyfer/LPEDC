@@ -165,4 +165,4 @@ O Frete visto de Total já está preto: sem alarme.
 | Parcela olha Juros: **cinza**, ciclo | | |
 
 O A299 faz o mesmo num grafo não dirigido; o A300 conta grupos com o
-union-find (0148).
+union-find (assunto 0148).

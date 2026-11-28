@@ -27,7 +27,7 @@ resolvem isso.
 
 O primeiro é a **união por tamanho**. Guarde, em `tam[raiz]`, quantos
 elementos tem cada grupo, e na união pendure a raiz do grupo **menor** na do
-maior. Por que isso segura a altura? Um elemento só desce um nível quando o
+maior. Isso segura a altura porque um elemento só desce um nível quando o
 grupo dele é o menor da união, e então o grupo resultante tem pelo menos o
 dobro do tamanho. Um grupo só pode dobrar log₂ n vezes antes de passar de
 n, então nenhum elemento desce mais que log₂ n níveis (LINTZMAYER; MOTA,
@@ -49,8 +49,8 @@ O Cormen chama as operações de `MAKE-SET` (criar um grupo de um elemento só),
 `FIND-SET` (o acha) e `UNION` (o une). No lugar do tamanho, ele usa a
 **união por posto** (*rank*): cada raiz guarda um limite superior da altura
 da sua árvore, que só cresce 1 quando duas raízes de mesmo posto se juntam.
-A garantia é a mesma. O algoritmo de Kruskal (0152) usa essa estrutura para
-saber se uma aresta fecha um ciclo (CORMEN et al., 2024, cap. 19).
+A garantia é a mesma. O algoritmo de Kruskal (assunto 0152) usa essa
+estrutura para saber se uma aresta fecha um ciclo (CORMEN et al., 2024, cap. 19).
 
 > [!WARNING]
 > O representante é a **raiz**. `pai[a] = b` arranca o `a` do grupo; o certo é

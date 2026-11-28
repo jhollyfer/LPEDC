@@ -2,7 +2,7 @@
 
 Na feira, você procura a banca que vende "MANGA" lendo as placas. A força
 bruta e o KMP leem todas as letras do texto, uma por uma. Dá para ler
-**menos** do que isso? Dá, se você olhar primeiro para o lugar certo.
+**menos** do que isso, se você olhar primeiro para o lugar certo.
 
 A ideia é comparar o padrão **da direita para a esquerda**. Encoste o padrão
 no texto e olhe primeiro a letra do texto que está sob a **última** casa do
@@ -11,8 +11,8 @@ pode dar certo, e o padrão pode pular `m` casas de uma vez (FEOFILOFF, 2009,
 cap. 13). Procurando "MANGA" (`m = 5`), se sob a última casa aparece um `E`,
 você avança cinco posições sem olhar as outras quatro letras.
 
-E se a letra existe no padrão? Então ela pode fazer parte de uma ocorrência,
-e o salto tem de ser menor. O **algoritmo de Horspool** move o padrão até
+Se a letra existe no padrão, ela pode fazer parte de uma ocorrência, e o
+salto tem de ser menor. O **algoritmo de Horspool** move o padrão até
 que a ocorrência **mais à direita** dessa letra no padrão fique exatamente
 sob ela (HORSPOOL, 1980). Ele é uma versão simplificada do **Boyer-Moore**,
 de quem ele herda a comparação da direita para a esquerda.

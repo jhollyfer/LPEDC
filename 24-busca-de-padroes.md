@@ -80,10 +80,10 @@ escorrega a régua uma casa para a direita. Cada posição da régua é um
 `i`. Em "banana", o padrão "ana" tem ocorrência em 1, porque `texto[1..3]` é
 "ana".
 
-A **força bruta**, também chamada de busca ingênua, é exatamente a régua:
-ela testa todos os alinhamentos, de `i = 0` até `i = n - m`, e em cada um
-compara da esquerda para a direita, desistindo na primeira letra diferente
-(FEOFILOFF, 2009, cap. 13). O último alinhamento é `n - m` porque, a partir
+A **força bruta**, também chamada de busca ingênua, é a régua: ela testa
+todos os alinhamentos, de `i = 0` até `i = n - m`, e em cada um compara da
+esquerda para a direita, desistindo na primeira letra diferente (FEOFILOFF,
+2009, cap. 13). O último alinhamento é `n - m` porque, a partir
 dele, o padrão já não cabe no que sobra do texto. Com `n = 6` e `m = 3`, os
 alinhamentos são 0, 1, 2 e 3: quatro ao todo, ou `n - m + 1`.
 
@@ -101,9 +101,9 @@ ocorrências que se **sobrepõem**, isto é, que dividem letras. Em "banana",
 posição 3. Um algoritmo que pulasse o padrão inteiro depois de achar perderia
 a segunda.
 
-Quanto isso custa? O trabalho se mede em **comparações de letra**. Num texto
-comum, quase todo alinhamento falha logo na primeira ou na segunda letra,
-então o total fica perto de `n`. O **pior caso** aparece quando quase todo
+O custo se mede em **comparações de letra**. Num texto comum, quase todo
+alinhamento falha logo na primeira ou na segunda letra, então o total fica
+perto de `n`. O **pior caso** aparece quando quase todo
 alinhamento casa o padrão inteiro antes de falhar na última letra: procurar
 `"00001"` num código de vinte zeros compara cinco letras em cada um dos 16
 alinhamentos. No geral, o teto é `(n - m + 1) · m` comparações, o que dá
@@ -448,7 +448,7 @@ fim continua valendo, e `k` vira 2. Agora o `1` é testado contra
 `padrao[2]`, que é `1`, e casa. O padrão escorregou duas casas sem que a
 central relesse nada.
 
-Por que o custo é linear? Olhe o `k`. Ele sobe no máximo 1 por letra do
+Para ver por que o custo é linear, olhe o `k`. Ele sobe no máximo 1 por letra do
 texto, então sobe no máximo `n` vezes no total. Cada recuo o diminui pelo
 menos 1, e ele nunca fica negativo, então não dá para recuar mais vezes do
 que ele subiu. Somando subidas e recuos, a busca faz no máximo `2n`
@@ -776,7 +776,7 @@ Saída esperada:
 
 Na feira, você procura a banca que vende "MANGA" lendo as placas. A força
 bruta e o KMP leem todas as letras do texto, uma por uma. Dá para ler
-**menos** do que isso? Dá, se você olhar primeiro para o lugar certo.
+**menos** do que isso, se você olhar primeiro para o lugar certo.
 
 A ideia é comparar o padrão **da direita para a esquerda**. Encoste o padrão
 no texto e olhe primeiro a letra do texto que está sob a **última** casa do
@@ -785,8 +785,8 @@ pode dar certo, e o padrão pode pular `m` casas de uma vez (FEOFILOFF, 2009,
 cap. 13). Procurando "MANGA" (`m = 5`), se sob a última casa aparece um `E`,
 você avança cinco posições sem olhar as outras quatro letras.
 
-E se a letra existe no padrão? Então ela pode fazer parte de uma ocorrência,
-e o salto tem de ser menor. O **algoritmo de Horspool** move o padrão até
+Se a letra existe no padrão, ela pode fazer parte de uma ocorrência, e o
+salto tem de ser menor. O **algoritmo de Horspool** move o padrão até
 que a ocorrência **mais à direita** dessa letra no padrão fique exatamente
 sob ela (HORSPOOL, 1980). Ele é uma versão simplificada do **Boyer-Moore**,
 de quem ele herda a comparação da direita para a esquerda.
@@ -1160,7 +1160,7 @@ padrão. A maioria das janelas é descartada por uma única comparação de
 números.
 
 Há um obstáculo. Calcular o hash de uma janela do zero custa `m` passos, e
-com `n - m + 1` janelas voltamos ao O(n·m) da força bruta. A saída é o
+com `n - m + 1` janelas o custo volta ao O(n·m) da força bruta. A saída é o
 **hash rolante**: a janela seguinte é quase a mesma, perde uma letra à
 esquerda e ganha outra à direita, e o hash novo pode sair do antigo em O(1)
 (CORMEN et al., 2024, cap. 32).
@@ -1182,10 +1182,10 @@ byte.
 Só que um número de `m` letras na base 256 fica enorme e estoura qualquer
 tipo inteiro do C. Por isso toda conta é feita **módulo um primo `q`**:
 guarda-se só o resto da divisão por `q`, e as somas e multiplicações
-continuam funcionando sobre os restos (SEDGEWICK; WAYNE, 2011). Com letras, `q` deve ser um primo
-grande, como 1.000.003, e as contas vão em `long long` (assunto 0003),
-porque o produto de dois restos estoura um `int`, e overflow de inteiro com
-sinal é comportamento indefinido.
+continuam funcionando sobre os restos (SEDGEWICK; WAYNE, 2011). Com letras,
+`q` deve ser um primo grande, como 1.000.003, e as contas vão em `long long`
+(assunto 0003), porque o produto de dois restos estoura um `int`, e overflow
+de inteiro com sinal é comportamento indefinido.
 
 O resto tem um preço. Janelas diferentes podem deixar o mesmo resto: com
 `q = 13`, `182` e `845` deixam resto 0. Isso é uma **colisão**, também
@@ -2878,8 +2878,9 @@ aparece **sozinha** em `"desde cedo, de dia e de noite, ele decide"`, usando
 
 Chame `strstr` a partir de `p + 1` depois de cada achado e, para cada `p`,
 confira se a letra antes (se existir) e a letra em `p + 2` não são letras. Os
-`de` de "desde" (dois) e de "decide" (dois, no começo e no fim) ficam de fora; sobram **2**: "de dia" e
-"de noite". O cuidado é não ler `p[-1]` quando `p` é o começo do texto.
+`de` de "desde" (dois) e de "decide" (dois, no começo e no fim) ficam de fora;
+sobram **2**: "de dia" e "de noite". O cuidado é não ler `p[-1]` quando `p` é
+o começo do texto.
 
 </details>
 
@@ -2900,8 +2901,8 @@ máquina de estados com `fgets`, e a busca continua sendo uma chamada só.
 
 ## Questões no estilo da prova
 
-Questões no formato da prova do PPGI, que treinam o que cai nela: contar passos, reconhecer a complexidade e seguir
-uma tabela à mão. Uma alternativa certa em cada.
+Questões no formato da prova do PPGI, que treinam o que cai nela: contar
+passos, reconhecer a complexidade e seguir uma tabela à mão. Uma alternativa certa em cada.
 
 **1.** Qual é a tabela π (função prefixo do KMP, `pi[j]` = tamanho da maior
 borda de `p[0..j]`) do padrão `aabaaab`?
@@ -2955,7 +2956,7 @@ int main(void) {
 
 **(A).** Há `n − m + 1 = 5` alinhamentos, e em cada um os três `a` casam e o
 `b` falha: 4 comparações. São 5 × 4 = 20, o pior caso `(n − m + 1) · m`, que
-é O(n · m), e nenhum alinhamento casa (-1). O KMP faria no máximo `2n = 16`.
+é O(n·m), e nenhum alinhamento casa (-1). O KMP faria no máximo `2n = 16`.
 Veja 0157.
 
 </details>

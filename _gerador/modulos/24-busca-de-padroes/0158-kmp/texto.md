@@ -50,7 +50,7 @@ fim continua valendo, e `k` vira 2. Agora o `1` é testado contra
 `padrao[2]`, que é `1`, e casa. O padrão escorregou duas casas sem que a
 central relesse nada.
 
-Por que o custo é linear? Olhe o `k`. Ele sobe no máximo 1 por letra do
+Para ver por que o custo é linear, olhe o `k`. Ele sobe no máximo 1 por letra do
 texto, então sobe no máximo `n` vezes no total. Cada recuo o diminui pelo
 menos 1, e ele nunca fica negativo, então não dá para recuar mais vezes do
 que ele subiu. Somando subidas e recuos, a busca faz no máximo `2n`

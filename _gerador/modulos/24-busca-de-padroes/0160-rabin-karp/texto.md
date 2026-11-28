@@ -15,7 +15,7 @@ padrão. A maioria das janelas é descartada por uma única comparação de
 números.
 
 Há um obstáculo. Calcular o hash de uma janela do zero custa `m` passos, e
-com `n - m + 1` janelas voltamos ao O(n·m) da força bruta. A saída é o
+com `n - m + 1` janelas o custo volta ao O(n·m) da força bruta. A saída é o
 **hash rolante**: a janela seguinte é quase a mesma, perde uma letra à
 esquerda e ganha outra à direita, e o hash novo pode sair do antigo em O(1)
 (CORMEN et al., 2024, cap. 32).
@@ -37,10 +37,10 @@ byte.
 Só que um número de `m` letras na base 256 fica enorme e estoura qualquer
 tipo inteiro do C. Por isso toda conta é feita **módulo um primo `q`**:
 guarda-se só o resto da divisão por `q`, e as somas e multiplicações
-continuam funcionando sobre os restos (SEDGEWICK; WAYNE, 2011). Com letras, `q` deve ser um primo
-grande, como 1.000.003, e as contas vão em `long long` (assunto 0003),
-porque o produto de dois restos estoura um `int`, e overflow de inteiro com
-sinal é comportamento indefinido.
+continuam funcionando sobre os restos (SEDGEWICK; WAYNE, 2011). Com letras,
+`q` deve ser um primo grande, como 1.000.003, e as contas vão em `long long`
+(assunto 0003), porque o produto de dois restos estoura um `int`, e overflow
+de inteiro com sinal é comportamento indefinido.
 
 O resto tem um preço. Janelas diferentes podem deixar o mesmo resto: com
 `q = 13`, `182` e `845` deixam resto 0. Isso é uma **colisão**, também

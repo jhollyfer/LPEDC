@@ -50,8 +50,8 @@ cada conserto e o que ele faz na árvore 2-3 por trás:
 | filho esquerdo e neto esquerdo vermelhos | rotação à direita | arruma um nó de 3 chaves temporário |
 | os dois filhos vermelhos | inverte as cores | o nó de 3 chaves estoura e a do meio sobe |
 
-O último conserto merece atenção. A **inversão de cores** pinta os dois
-filhos de `h` de preto e o próprio `h` de vermelho. Na 2-3, é o estouro: as
+O último conserto, a **inversão de cores**, pinta os dois filhos de `h` de
+preto e o próprio `h` de vermelho. Na 2-3, é o estouro: as
 chaves dos lados viram nós separados, e a do meio, `h`, passa a fazer parte
 do nó do pai. Lá em cima, esse vermelho novo pode disparar os consertos de
 novo, como o estouro que sobe na 2-3.

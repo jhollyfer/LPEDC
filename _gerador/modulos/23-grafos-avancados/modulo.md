@@ -177,9 +177,8 @@ sempre as de maior altura, quantos semestres são necessários?
 Alturas: Algoritmos 3 (Estruturas, Redes, TCC), Cálculo I 2, Estruturas 2,
 Cálculo II 1, Redes 1, Física 0, Inglês 0, TCC 0. Semestres (empate decidido
 pelo índice): {Algoritmos, Cálculo I}, {Estruturas, Cálculo II}, {Redes,
-Inglês}, {TCC, Física}: **4**. A
-altura sai de uma DFS com memória: altura(u) = 1 + maior altura dos
-sucessores (0 se não tem nenhum).
+Inglês}, {TCC, Física}: **4**. A altura sai de uma DFS com memória:
+altura(u) = 1 + maior altura dos sucessores (0 se não tem nenhum).
 
 </details>
 
@@ -442,7 +441,7 @@ vértices e `E` arestas?
 
 <details><summary>Gabarito</summary>
 
-**(B).** O Kruskal é dominado pela ordenação, O(E log E) = O(E log V)
+**(B).** No Kruskal, a ordenação domina o custo: O(E log E) = O(E log V)
 porque E < V². O Prim faz até E operações no heap, cada uma O(log V). O
 Prim com vetor em vez de heap é que custa O(V²), bom para grafo denso (o
 A305); com um heap de Fibonacci, o Prim chega a O(E + V log V). Veja 0152 e

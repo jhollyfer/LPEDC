@@ -3,7 +3,7 @@
 Cinco chácaras vão dividir a água de um poço artesiano. O encanador mediu
 os trechos por onde dá para passar cano: do Poço à chácara da Ana são 4 m,
 da Ana ao Beto 3 m, do Poço ao Beto 6 m, e assim por diante. O objetivo é o
-mesmo do Kruskal (0152): ligar todo mundo com o **mínimo de cano**. O que
+mesmo do Kruskal (assunto 0152): ligar todo mundo com o **mínimo de cano**. O que
 muda é o jeito de trabalhar.
 
 O encanador não sai comprando o cano mais barato da lista inteira. Ele
@@ -19,8 +19,8 @@ fundindo. O Prim mantém **uma árvore só**, que cresce a partir da origem e
 nunca se separa. No fim, os dois chegam a uma árvore geradora mínima.
 
 O Prim também é guloso, e acerta pelo mesmo motivo do Kruskal, a
-propriedade do corte (0152). Em cada passo, o corte separa as casas com
-água das casas sem água. O cano mais curto que cruza esse corte é uma
+propriedade do corte (assunto 0152). Em cada passo, o corte separa as casas
+com água das casas sem água. O cano mais curto que cruza esse corte é uma
 aresta leve, e uma aresta leve sempre cabe numa árvore mínima (CORMEN et
 al., 2024, cap. 21).
 
@@ -34,7 +34,7 @@ Um item pode envelhecer. O Beto entra no heap com 6 m, pelo Poço, e depois
 com 3 m, pela Ana. Quando o de 3 m sai, o Beto entra na rede, e o item de 6
 m continua no heap, inútil. Na **versão preguiçosa**, ninguém atualiza nada
 dentro do heap: quando um item sai e a casa dele já está na rede, ele é
-simplesmente **descartado** (SEDGEWICK; WAYNE, 2011).
+**descartado** (SEDGEWICK; WAYNE, 2011).
 
 A versão do Cormen, `MST-PRIM`, faz diferente. Ela põe todos os vértices no
 heap desde o começo, com chave infinita, e, quando acha um cano mais curto
@@ -42,8 +42,8 @@ para um vértice, baixa a chave dele no lugar, com a operação
 `DECREASE-KEY`. Não sobram itens velhos. Com heap binário, as duas versões
 custam O(E log V) (CORMEN et al., 2024, cap. 21).
 
-Se o código lembrou o Dijkstra (0112), não é por acaso: é o mesmo laço, e só
-muda a chave com que um vizinho entra no heap. No Prim, a chave é o cano que
+Se o código lembrou o Dijkstra (assunto 0112), não é por acaso: é o mesmo
+laço, e só muda a chave com que um vizinho entra no heap. No Prim, a chave é o cano que
 liga o vizinho à rede. No Dijkstra, é a distância acumulada desde a origem.
 Por isso as árvores saem diferentes: no exemplo, o Prim gasta 18 m de cano e
 a árvore do Dijkstra, 21 m. A tabela resume:

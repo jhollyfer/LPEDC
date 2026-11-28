@@ -30,8 +30,8 @@ O campus é outro tipo de grafo: **não dirigido**, porque a trilha entre dois
 prédios se anda nos dois sentidos, e **ponderado**, com o tempo a pé em
 minutos. A pergunta é de caminho mínimo, e o calouro vai perguntar várias
 rotas diferentes ao longo do semestre. Nesse caso, compensa pagar uma vez o
-Floyd-Warshall (0155), que calcula a tabela de todos os pares, e depois só
-consultar a matriz (CORMEN et al., 2024, cap. 23).
+Floyd-Warshall (assunto 0155), que calcula a tabela de todos os pares, e
+depois só consultar a matriz (CORMEN et al., 2024, cap. 23).
 
 A matriz de distâncias diz quantos minutos, mas não por onde ir. Para
 reconstruir a rota, o programa guarda uma segunda matriz, a do **próximo

@@ -14,14 +14,14 @@ letra, e o caminho da raiz até um nó soletra um prefixo. Da raiz, a aresta
 leva ao nó de "bol". Todas as palavras que começam com "bol" moram na
 subárvore desse nó (FREDKIN, 1960).
 
-Note que os nós não guardam palavras inteiras. A palavra está espalhada no
-caminho, uma letra por aresta. Isso cria uma dúvida: o nó de "bol" existe,
+Os nós não guardam palavras inteiras. A palavra está espalhada no caminho,
+uma letra por aresta. Isso cria uma dúvida: o nó de "bol" existe,
 porque "bolo" passa por ele, mas "bol" não é uma palavra. Para separar os
 dois casos, cada nó guarda um `bool fim`, verdadeiro quando alguma palavra
 **termina** ali (ZIVIANI, 2010, cap. 5). O nó do `o` depois de "bol" tem `fim`
 verdadeiro, porque "bolo" é palavra; o nó de "bol" tem `fim` falso.
 
-Como achar o filho de uma letra? Com letras minúsculas sem acento, cada nó
+Resta achar o filho de uma letra. Com letras minúsculas sem acento, cada nó
 tem um vetor de 26 ponteiros, um por letra. O filho da letra `c` fica em
 `filho[c - 'a']`: a conta transforma `'a'` em 0, `'b'` em 1, e assim até
 `'z'` em 25 (CORTÉS, 2015). Ponteiro `NULL` quer dizer que nenhuma palavra
@@ -50,8 +50,8 @@ O preço é memória. Cada nó com 26 ponteiros e o `fim` ocupa 216 bytes, e
 quase todos os ponteiros são `NULL`, porque poucas letras seguem cada
 prefixo. Oito palavras curtas cabem em 45 bytes como strings e, numa trie,
 ocupam 22 nós, quase 5 KB. Guardar os filhos numa lista, como no primeiro
-filho, próximo irmão (0144), ou numa BST por nó, a árvore ternária, gasta
-bem menos, ao custo de achar o filho com mais passos.
+filho, próximo irmão (assunto 0144), ou numa BST por nó, a árvore ternária,
+gasta bem menos, ao custo de achar o filho com mais passos.
 
 > [!WARNING]
 > Achar o nó não é achar a palavra: a busca olha o `fim`

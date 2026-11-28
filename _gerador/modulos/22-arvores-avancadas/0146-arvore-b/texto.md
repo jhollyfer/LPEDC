@@ -25,8 +25,8 @@ crescer em altura à toa.
 
 O TAD deste assunto usa `t = 2`: cada nó tem de 1 a 3 chaves e de 2 a 4
 filhos. Essa árvore B pequena tem nome próprio, árvore 2-3-4, e é a prima da
-2-3 que você viu na rubro-negra (0145). Com `t` pequeno, os desenhos cabem na
-página; num banco de dados de verdade, `t` passa de cem.
+2-3 que você viu na rubro-negra (assunto 0145). Com `t` pequeno, os desenhos
+cabem na página; num banco de dados de verdade, `t` passa de cem.
 
 Como cada nó abaixo da raiz tem pelo menos `t` filhos, a árvore se alarga
 muito a cada nível e a altura fica pequena: com `n` chaves, `h ≤

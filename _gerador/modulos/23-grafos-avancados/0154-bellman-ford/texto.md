@@ -30,7 +30,7 @@ uma, sem escolher a menor nem seguir ordem especial (BELLMAN, 1958). Um
 valor errado pode aparecer numa rodada e ser corrigido na seguinte; no
 mapa, a Casa aparece com 12 na rodada 3 e cai para 10 na rodada 4.
 
-Por que V - 1 rodadas bastam? Um caminho mínimo nunca repete vértice, então
+V - 1 rodadas bastam porque um caminho mínimo nunca repete vértice, então
 tem no máximo V vértices e V - 1 arestas. Depois da primeira rodada, a
 primeira aresta desse caminho já foi relaxada na ordem certa; depois da
 segunda, a segunda; e assim por diante. Na rodada V - 1, o caminho inteiro
@@ -45,12 +45,12 @@ extra**. Depois das V - 1 rodadas, todos os caminhos mínimos já estariam
 certos; se alguma aresta ainda melhora, é porque há um ciclo negativo no
 caminho.
 
-O preço da robustez é o tempo. São V - 1 rodadas, cada uma olhando as E
-arestas: **O(V · E)**, contra O((V + E) log V) do Dijkstra com heap. A regra
-prática: com peso negativo, Bellman-Ford; sem ele, Dijkstra. Há um caso
-especial mais barato. Num DAG (0151), basta relaxar cada aresta uma vez, na
-ordem topológica, porque quando um vértice é processado tudo o que chega
-nele já foi. Isso dá os caminhos mínimos em O(V + E), mesmo com pesos
+O preço de aceitar peso negativo é o tempo. São V - 1 rodadas, cada uma
+olhando as E arestas: **O(V · E)**, contra O((V + E) log V) do Dijkstra com
+heap. A regra prática: com peso negativo, Bellman-Ford; sem ele, Dijkstra. Há
+um caso especial mais barato. Num DAG (assunto 0151), basta relaxar cada
+aresta uma vez, na ordem topológica, porque quando um vértice é processado
+tudo o que chega nele já foi. Isso dá os caminhos mínimos em O(V + E), mesmo com pesos
 negativos (CORMEN et al., 2024, cap. 22).
 
 > [!WARNING]

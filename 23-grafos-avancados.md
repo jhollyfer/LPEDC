@@ -238,7 +238,7 @@ O Frete visto de Total já está preto: sem alarme.
 | Parcela olha Juros: **cinza**, ciclo | | |
 
 O A299 faz o mesmo num grafo não dirigido; o A300 conta grupos com o
-union-find (0148).
+union-find (assunto 0148).
 
 **Exemplo A299 · O laço de cabos na rede do escritório**
 
@@ -832,9 +832,9 @@ Total com 6 tarefas: 30
 A prefeitura quer asfaltar estradas entre seis vilas: Sede, Ponte, Brejo,
 Serra, Lagoa e Vale. A engenharia orçou nove trechos possíveis, de R$ 2 mil
 a R$ 9 mil cada. Depois da obra, deve dar para ir de qualquer vila a
-qualquer outra pelo asfalto, e a prefeitura quer gastar o mínimo. Repare no
-pedido: não é o caminho mais curto entre duas vilas, é um conjunto de
-estradas que **ligue todo mundo** com a **menor soma**.
+qualquer outra pelo asfalto, e a prefeitura quer gastar o mínimo. O pedido
+não é o caminho mais curto entre duas vilas: é um conjunto de estradas que
+**ligue todo mundo** com a **menor soma**.
 
 Esse conjunto nunca tem ciclo. Se três estradas formassem um triângulo,
 dava para tirar a mais cara delas e as vilas continuariam ligadas pelas
@@ -865,13 +865,13 @@ Grupos que se juntam e nunca se separam são o caso exato do **union-find**
 ciclo; se não, ela entra e `une` junta os dois grupos (SEDGEWICK; WAYNE,
 2011).
 
-O custo é dominado pela ordenação das arestas, O(E log E). Como um grafo
-simples tem E < V², log E < 2 log V, e o custo também se escreve O(E log V).
-As operações do union-find, com os dois truques do 0148, custam quase O(1)
-cada (CORMEN et al., 2024, cap. 21).
+A ordenação das arestas domina o custo, O(E log E). Como um grafo simples
+tem E < V², log E < 2 log V, e o custo também se escreve O(E log V). As
+operações do union-find, com os dois truques do assunto 0148, custam quase
+O(1) cada (CORMEN et al., 2024, cap. 21).
 
-Por que o guloso acerta? Divida os vértices em dois grupos quaisquer, um
-**corte**. Toda árvore que liga tudo precisa de pelo menos uma aresta
+Resta entender por que o guloso acerta. Divida os vértices em dois grupos
+quaisquer, um **corte**. Toda árvore que liga tudo precisa de pelo menos uma aresta
 cruzando de um grupo ao outro. A aresta mais barata que cruza o corte se
 chama **leve**, e a **propriedade do corte** garante que ela é **segura**:
 sempre existe uma MST que a contém, então aceitá-la não estraga nada (CORMEN
@@ -881,8 +881,7 @@ já foram vistas antes.
 
 Com pesos repetidos, pode haver mais de uma MST. Nas vilas, a Lagoa-Vale
 também custa 7; se viesse antes da Serra-Vale na lista ordenada, entraria no
-lugar dela. A árvore muda, mas o custo mínimo, R$ 21 mil, é o mesmo: a MST
-pode não ser única, o custo mínimo é.
+lugar dela. A árvore muda, mas o custo mínimo, R$ 21 mil, é o mesmo.
 
 > [!WARNING]
 > Testar `pai[a] != pai[b]` no lugar de `acha(a) != acha(b)` é o erro clássico:
@@ -1247,7 +1246,7 @@ Total: R$ 32 mil
 Cinco chácaras vão dividir a água de um poço artesiano. O encanador mediu
 os trechos por onde dá para passar cano: do Poço à chácara da Ana são 4 m,
 da Ana ao Beto 3 m, do Poço ao Beto 6 m, e assim por diante. O objetivo é o
-mesmo do Kruskal (0152): ligar todo mundo com o **mínimo de cano**. O que
+mesmo do Kruskal (assunto 0152): ligar todo mundo com o **mínimo de cano**. O que
 muda é o jeito de trabalhar.
 
 O encanador não sai comprando o cano mais barato da lista inteira. Ele
@@ -1263,8 +1262,8 @@ fundindo. O Prim mantém **uma árvore só**, que cresce a partir da origem e
 nunca se separa. No fim, os dois chegam a uma árvore geradora mínima.
 
 O Prim também é guloso, e acerta pelo mesmo motivo do Kruskal, a
-propriedade do corte (0152). Em cada passo, o corte separa as casas com
-água das casas sem água. O cano mais curto que cruza esse corte é uma
+propriedade do corte (assunto 0152). Em cada passo, o corte separa as casas
+com água das casas sem água. O cano mais curto que cruza esse corte é uma
 aresta leve, e uma aresta leve sempre cabe numa árvore mínima (CORMEN et
 al., 2024, cap. 21).
 
@@ -1278,7 +1277,7 @@ Um item pode envelhecer. O Beto entra no heap com 6 m, pelo Poço, e depois
 com 3 m, pela Ana. Quando o de 3 m sai, o Beto entra na rede, e o item de 6
 m continua no heap, inútil. Na **versão preguiçosa**, ninguém atualiza nada
 dentro do heap: quando um item sai e a casa dele já está na rede, ele é
-simplesmente **descartado** (SEDGEWICK; WAYNE, 2011).
+**descartado** (SEDGEWICK; WAYNE, 2011).
 
 A versão do Cormen, `MST-PRIM`, faz diferente. Ela põe todos os vértices no
 heap desde o começo, com chave infinita, e, quando acha um cano mais curto
@@ -1286,8 +1285,8 @@ para um vértice, baixa a chave dele no lugar, com a operação
 `DECREASE-KEY`. Não sobram itens velhos. Com heap binário, as duas versões
 custam O(E log V) (CORMEN et al., 2024, cap. 21).
 
-Se o código lembrou o Dijkstra (0112), não é por acaso: é o mesmo laço, e só
-muda a chave com que um vizinho entra no heap. No Prim, a chave é o cano que
+Se o código lembrou o Dijkstra (assunto 0112), não é por acaso: é o mesmo
+laço, e só muda a chave com que um vizinho entra no heap. No Prim, a chave é o cano que
 liga o vizinho à rede. No Dijkstra, é a distância acumulada desde a origem.
 Por isso as árvores saem diferentes: no exemplo, o Prim gasta 18 m de cano e
 a árvore do Dijkstra, 21 m. A tabela resume:
@@ -1707,7 +1706,7 @@ uma, sem escolher a menor nem seguir ordem especial (BELLMAN, 1958). Um
 valor errado pode aparecer numa rodada e ser corrigido na seguinte; no
 mapa, a Casa aparece com 12 na rodada 3 e cai para 10 na rodada 4.
 
-Por que V - 1 rodadas bastam? Um caminho mínimo nunca repete vértice, então
+V - 1 rodadas bastam porque um caminho mínimo nunca repete vértice, então
 tem no máximo V vértices e V - 1 arestas. Depois da primeira rodada, a
 primeira aresta desse caminho já foi relaxada na ordem certa; depois da
 segunda, a segunda; e assim por diante. Na rodada V - 1, o caminho inteiro
@@ -1722,12 +1721,12 @@ extra**. Depois das V - 1 rodadas, todos os caminhos mínimos já estariam
 certos; se alguma aresta ainda melhora, é porque há um ciclo negativo no
 caminho.
 
-O preço da robustez é o tempo. São V - 1 rodadas, cada uma olhando as E
-arestas: **O(V · E)**, contra O((V + E) log V) do Dijkstra com heap. A regra
-prática: com peso negativo, Bellman-Ford; sem ele, Dijkstra. Há um caso
-especial mais barato. Num DAG (0151), basta relaxar cada aresta uma vez, na
-ordem topológica, porque quando um vértice é processado tudo o que chega
-nele já foi. Isso dá os caminhos mínimos em O(V + E), mesmo com pesos
+O preço de aceitar peso negativo é o tempo. São V - 1 rodadas, cada uma
+olhando as E arestas: **O(V · E)**, contra O((V + E) log V) do Dijkstra com
+heap. A regra prática: com peso negativo, Bellman-Ford; sem ele, Dijkstra. Há
+um caso especial mais barato. Num DAG (assunto 0151), basta relaxar cada
+aresta uma vez, na ordem topológica, porque quando um vértice é processado
+tudo o que chega nele já foi. Isso dá os caminhos mínimos em O(V + E), mesmo com pesos
 negativos (CORMEN et al., 2024, cap. 22).
 
 > [!WARNING]
@@ -2084,7 +2083,7 @@ Um aplicativo de corrida precisa do tempo de viagem de cada bairro para
 cada outro, para estimar o preço antes de chamar o motorista. A cidade tem
 cinco bairros ligados por ruas de **mão única**: Centro, Porto, Vila, Alto e
 Feira. A pergunta não é mais "da origem para todo mundo", como no Dijkstra
-(0112). É "**de todo mundo para todo mundo**".
+(assunto 0112). É "**de todo mundo para todo mundo**".
 
 Esse é o problema dos **caminhos mínimos entre todos os pares**: achar a
 menor distância de cada vértice a cada outro e guardar tudo numa matriz
@@ -2125,7 +2124,7 @@ rodada anterior completa.
 Veja a casa `d[Centro][Alto]` evoluir. Não há rua direta, então ela começa
 em INFINITO. Com o Porto liberado, vira 10 (Centro, Porto, Alto). Com a Vila,
 cai para 9, porque Centro, Vila, Porto custa menos que Centro, Porto. Com a
-Feira, cai para 8. Cada rodada aproveita o que as anteriores já acharam.
+Feira, cai para 8.
 
 O custo é fácil de contar: três laços de V voltas, **O(V³)** de tempo, e a
 matriz de V × V, O(V²) de memória. São 125 passos para 5 bairros e 64
@@ -2469,8 +2468,8 @@ O campus é outro tipo de grafo: **não dirigido**, porque a trilha entre dois
 prédios se anda nos dois sentidos, e **ponderado**, com o tempo a pé em
 minutos. A pergunta é de caminho mínimo, e o calouro vai perguntar várias
 rotas diferentes ao longo do semestre. Nesse caso, compensa pagar uma vez o
-Floyd-Warshall (0155), que calcula a tabela de todos os pares, e depois só
-consultar a matriz (CORMEN et al., 2024, cap. 23).
+Floyd-Warshall (assunto 0155), que calcula a tabela de todos os pares, e
+depois só consultar a matriz (CORMEN et al., 2024, cap. 23).
 
 A matriz de distâncias diz quantos minutos, mas não por onde ir. Para
 reconstruir a rota, o programa guarda uma segunda matriz, a do **próximo
@@ -3981,9 +3980,8 @@ sempre as de maior altura, quantos semestres são necessários?
 Alturas: Algoritmos 3 (Estruturas, Redes, TCC), Cálculo I 2, Estruturas 2,
 Cálculo II 1, Redes 1, Física 0, Inglês 0, TCC 0. Semestres (empate decidido
 pelo índice): {Algoritmos, Cálculo I}, {Estruturas, Cálculo II}, {Redes,
-Inglês}, {TCC, Física}: **4**. A
-altura sai de uma DFS com memória: altura(u) = 1 + maior altura dos
-sucessores (0 se não tem nenhum).
+Inglês}, {TCC, Física}: **4**. A altura sai de uma DFS com memória:
+altura(u) = 1 + maior altura dos sucessores (0 se não tem nenhum).
 
 </details>
 
@@ -4245,7 +4243,7 @@ vértices e `E` arestas?
 
 <details><summary>Gabarito</summary>
 
-**(B).** O Kruskal é dominado pela ordenação, O(E log E) = O(E log V)
+**(B).** No Kruskal, a ordenação domina o custo: O(E log E) = O(E log V)
 porque E < V². O Prim faz até E operações no heap, cada uma O(log V). O
 Prim com vetor em vez de heap é que custa O(V²), bom para grafo denso (o
 A305); com um heap de Fibonacci, o Prim chega a O(E + V log V). Veja 0152 e

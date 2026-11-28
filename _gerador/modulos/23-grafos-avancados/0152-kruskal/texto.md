@@ -3,9 +3,9 @@
 A prefeitura quer asfaltar estradas entre seis vilas: Sede, Ponte, Brejo,
 Serra, Lagoa e Vale. A engenharia orçou nove trechos possíveis, de R$ 2 mil
 a R$ 9 mil cada. Depois da obra, deve dar para ir de qualquer vila a
-qualquer outra pelo asfalto, e a prefeitura quer gastar o mínimo. Repare no
-pedido: não é o caminho mais curto entre duas vilas, é um conjunto de
-estradas que **ligue todo mundo** com a **menor soma**.
+qualquer outra pelo asfalto, e a prefeitura quer gastar o mínimo. O pedido
+não é o caminho mais curto entre duas vilas: é um conjunto de estradas que
+**ligue todo mundo** com a **menor soma**.
 
 Esse conjunto nunca tem ciclo. Se três estradas formassem um triângulo,
 dava para tirar a mais cara delas e as vilas continuariam ligadas pelas
@@ -36,13 +36,13 @@ Grupos que se juntam e nunca se separam são o caso exato do **union-find**
 ciclo; se não, ela entra e `une` junta os dois grupos (SEDGEWICK; WAYNE,
 2011).
 
-O custo é dominado pela ordenação das arestas, O(E log E). Como um grafo
-simples tem E < V², log E < 2 log V, e o custo também se escreve O(E log V).
-As operações do union-find, com os dois truques do 0148, custam quase O(1)
-cada (CORMEN et al., 2024, cap. 21).
+A ordenação das arestas domina o custo, O(E log E). Como um grafo simples
+tem E < V², log E < 2 log V, e o custo também se escreve O(E log V). As
+operações do union-find, com os dois truques do assunto 0148, custam quase
+O(1) cada (CORMEN et al., 2024, cap. 21).
 
-Por que o guloso acerta? Divida os vértices em dois grupos quaisquer, um
-**corte**. Toda árvore que liga tudo precisa de pelo menos uma aresta
+Resta entender por que o guloso acerta. Divida os vértices em dois grupos
+quaisquer, um **corte**. Toda árvore que liga tudo precisa de pelo menos uma aresta
 cruzando de um grupo ao outro. A aresta mais barata que cruza o corte se
 chama **leve**, e a **propriedade do corte** garante que ela é **segura**:
 sempre existe uma MST que a contém, então aceitá-la não estraga nada (CORMEN
@@ -52,8 +52,7 @@ já foram vistas antes.
 
 Com pesos repetidos, pode haver mais de uma MST. Nas vilas, a Lagoa-Vale
 também custa 7; se viesse antes da Serra-Vale na lista ordenada, entraria no
-lugar dela. A árvore muda, mas o custo mínimo, R$ 21 mil, é o mesmo: a MST
-pode não ser única, o custo mínimo é.
+lugar dela. A árvore muda, mas o custo mínimo, R$ 21 mil, é o mesmo.
 
 > [!WARNING]
 > Testar `pai[a] != pai[b]` no lugar de `acha(a) != acha(b)` é o erro clássico:

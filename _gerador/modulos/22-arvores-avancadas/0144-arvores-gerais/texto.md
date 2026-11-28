@@ -24,9 +24,9 @@ aponta para o próximo filho do mesmo pai (CORMEN et al., 2024, cap. 10). Na
 reforma, `filho` aponta para a cozinha; a cozinha aponta, por `irmao`, para
 o banheiro; o banheiro, para a pintura; e o `irmao` da pintura é `NULL`.
 
-Repare no que isso forma: os filhos de um nó viram uma **lista encadeada**,
-que começa em `filho` e segue pelos `irmao` até o `NULL`. Visitar todos os
-filhos é percorrer essa lista, com o mesmo laço de sempre:
+Com isso, os filhos de um nó viram uma **lista encadeada**, que começa em
+`filho` e segue pelos `irmao` até o `NULL`. Visitar todos os filhos é
+percorrer essa lista, com o mesmo laço de sempre:
 
 ```c
 for (const NoG *p = r->filho; p != NULL; p = p->irmao) { ... }

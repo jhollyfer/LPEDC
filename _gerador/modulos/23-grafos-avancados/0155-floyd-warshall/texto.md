@@ -4,7 +4,7 @@ Um aplicativo de corrida precisa do tempo de viagem de cada bairro para
 cada outro, para estimar o preço antes de chamar o motorista. A cidade tem
 cinco bairros ligados por ruas de **mão única**: Centro, Porto, Vila, Alto e
 Feira. A pergunta não é mais "da origem para todo mundo", como no Dijkstra
-(0112). É "**de todo mundo para todo mundo**".
+(assunto 0112). É "**de todo mundo para todo mundo**".
 
 Esse é o problema dos **caminhos mínimos entre todos os pares**: achar a
 menor distância de cada vértice a cada outro e guardar tudo numa matriz
@@ -45,7 +45,7 @@ rodada anterior completa.
 Veja a casa `d[Centro][Alto]` evoluir. Não há rua direta, então ela começa
 em INFINITO. Com o Porto liberado, vira 10 (Centro, Porto, Alto). Com a Vila,
 cai para 9, porque Centro, Vila, Porto custa menos que Centro, Porto. Com a
-Feira, cai para 8. Cada rodada aproveita o que as anteriores já acharam.
+Feira, cai para 8.
 
 O custo é fácil de contar: três laços de V voltas, **O(V³)** de tempo, e a
 matriz de V × V, O(V²) de memória. São 125 passos para 5 bairros e 64
