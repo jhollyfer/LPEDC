@@ -9,7 +9,7 @@ vocabulário que a prova usa para falar de percursos num grafo.
 
 O **grau** de um vértice é o número de arestas que tocam nele. Um laço, a
 aresta que sai e volta ao mesmo vértice, conta 2, porque toca o vértice nas
-duas pontas. Num grafo dirigido (0109) há dois graus: o **grau de entrada**,
+duas pontas. Num grafo dirigido (assunto 0109) há dois graus: o **grau de entrada**,
 quantas arestas chegam, e o **grau de saída**, quantas partem (CORMEN et al.,
 2024, apêndice B).
 
@@ -71,7 +71,7 @@ O(V) por vez e o total vai a O(V²) (HIERHOLZER; WIENER, 1873).
 > [!WARNING]
 > "Todos os graus pares" só garante o circuito se o grafo for **conexo**: dois
 > triângulos separados têm todos os graus 2 e nenhum circuito. E euleriano
-> passa por toda **aresta**; hamiltoniano (0183), por todo **vértice**.
+> passa por toda **aresta**; hamiltoniano (assunto 0183), por todo **vértice**.
 
 {{exemplo}}
 

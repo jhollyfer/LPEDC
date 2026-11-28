@@ -8,19 +8,19 @@ ciclo, é NP-difícil, tem solução aproximada com garantia e tem solução exa
 por programação dinâmica.
 
 Em termos de grafo, as cidades são vértices, toda dupla de cidades tem uma
-aresta com um custo, e o TSP pede o **ciclo hamiltoniano** (0183) de custo
+aresta com um custo, e o TSP pede o **ciclo hamiltoniano** (assunto 0183) de custo
 total mínimo. A versão de decisão pergunta se existe uma volta de custo no
 máximo L, e ela é NP-completa (CORMEN et al., 2024, cap. 34). A prova é uma
-redução (0187) a partir do próprio ciclo hamiltoniano. Dado um grafo G com V
+redução (assunto 0187) a partir do próprio ciclo hamiltoniano. Dado um grafo G com V
 vértices, monte um TSP nas mesmas cidades: as arestas que existem em G custam
 1, e as que faltam custam 2. Uma volta de custo V só usa arestas de custo 1,
-que são justamente as arestas de G, e por isso é um ciclo hamiltoniano de G.
+que são as arestas de G, e por isso é um ciclo hamiltoniano de G.
 Assim, G tem ciclo hamiltoniano se e só se o TSP tem volta de custo no máximo
 V.
 
 Quando as distâncias são **métricas**, isto é, obedecem à desigualdade
 triangular (ir direto nunca é mais longo que dar a volta), vale o
-2-aproximado do 0188: árvore geradora mínima, percurso em pré-ordem e volta
+2-aproximado do assunto 0188: árvore geradora mínima, percurso em pré-ordem e volta
 ao começo, com custo no máximo o dobro do ótimo (CORMEN et al., 2024, cap.
 35). Distância em quarteirões, |dx| + |dy|, é métrica.
 
@@ -30,7 +30,7 @@ outros pontos. Com 7 clientes são 5040 rotas, o que passa num piscar; com 15
 pontos são 87 bilhões, e a força bruta já não serve.
 
 O **algoritmo de Held-Karp** faz programação dinâmica sobre subconjuntos,
-como a cadeia de matrizes (0185) fazia sobre intervalos. A observação central
+como a cadeia de matrizes (assunto 0185) fazia sobre intervalos. A observação central
 é que, para continuar uma rota parcial da melhor forma, só importam duas
 coisas: **quais** pontos já foram visitados e **em qual** deles a rota está
 agora. A ordem em que os visitados foram percorridos não muda o que vem
@@ -64,10 +64,10 @@ memória da tabela. Acima disso, o caminho é o aproximado, de preferência
 seguido de uma melhoria local como o **2-opt**, que troca duas arestas da rota
 quando a troca a encurta e repete enquanto houver ganho.
 
-Em C, o conjunto S é uma máscara de bits, como no 0186: o bit `j` ligado quer
+Em C, o conjunto S é uma máscara de bits, como no assunto 0186: o bit `j` ligado quer
 dizer que o ponto `j` está em S. As expressões `s >> j & 1` (o ponto `j` está
 em S?) e `s | 1 << k` (S com `k` acrescentado) funcionam sem parênteses porque
-os deslocamentos `>>` e `<<` têm precedência maior que `&` e `|` (0170).
+os deslocamentos `>>` e `<<` têm precedência maior que `&` e `|` (assunto 0170).
 
 > [!WARNING]
 > A garantia de 2 × ótimo só vale com a **desigualdade triangular**; com
@@ -83,7 +83,7 @@ direita, a da árvore mínima, com voltas desnecessárias no fim:
 
 {{ideia}}
 
-S é uma máscara de bits (0186); o bit 0, a farmácia, está sempre ligado, por
+S é uma máscara de bits (assunto 0186); o bit 0, a farmácia, está sempre ligado, por
 isso o laço anda de 2 em 2:
 
 ```c

@@ -28,7 +28,7 @@ independente** é um conjunto de vértices sem nenhuma aresta entre eles: a
 comissão sem brigas, se cada briga for uma aresta. Uma **clique** é o oposto,
 um conjunto de vértices com todas as arestas possíveis entre eles: o grupo de
 amigos. Uma **cobertura de vértices** é um conjunto de vértices que toca toda
-aresta, isto é, toda aresta tem pelo menos uma ponta no conjunto. Na versão de
+aresta: toda aresta tem pelo menos uma ponta no conjunto. Na versão de
 decisão ("existe um de tamanho k?"), os três são NP-completos (KARP, 1972).
 
 A ponte entre eles é o **complemento** de um grafo G: um grafo com os mesmos
@@ -49,7 +49,7 @@ de tamanho k no complemento, se e só se existe cobertura de tamanho V − k em
 G. Com conjuntos guardados como máscaras de bits, o complemento de um conjunto
 é `todos & ~comissao`, com `todos = (1 << V) - 1`.
 
-Uma redução mais engenhosa leva do 3-SAT (0186) à clique. Cada cláusula da
+Uma redução mais engenhosa leva do 3-SAT (assunto 0186) à clique. Cada cláusula da
 fórmula vira um grupo de vértices, um vértice por literal. Ligue dois
 vértices quando estão em cláusulas **diferentes** e não se contradizem, isto
 é, um não é `x` enquanto o outro é `não x`. Uma clique com um vértice de cada

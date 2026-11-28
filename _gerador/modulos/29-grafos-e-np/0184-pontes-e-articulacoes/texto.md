@@ -6,8 +6,8 @@ a central de um bairro pegar fogo, os outros continuam se falando? Essas são
 as duas perguntas de **conectividade** do edital, e as duas têm resposta com
 uma única busca em profundidade.
 
-Lembre que um grafo não dirigido se divide em **componentes conexos**, os
-pedaços dentro dos quais todo vértice alcança todo outro (0150). Uma **ponte**,
+Um grafo não dirigido se divide em **componentes conexos**, os pedaços
+dentro dos quais todo vértice alcança todo outro (assunto 0150). Uma **ponte**,
 também chamada aresta de corte, é uma aresta cuja remoção aumenta o número de
 componentes: sem ela, o grafo se parte. Um **vértice de articulação**, também
 chamado ponto de corte, é um vértice cuja remoção, junto com as arestas que

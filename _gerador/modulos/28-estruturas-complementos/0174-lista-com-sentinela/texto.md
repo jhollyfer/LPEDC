@@ -1,6 +1,6 @@
 ## 0174 · Lista com sentinela
 
-A lista duplamente encadeada do 0079 funciona, mas a remoção dela é cheia de
+A lista duplamente encadeada do assunto 0079 funciona, mas a remoção dela é cheia de
 `if`. Antes de mexer nos ponteiros, o código pergunta: o nó é o primeiro? É o
 último? É o único? Cada pergunta existe por um motivo só: o primeiro nó tem
 `NULL` à esquerda e o último tem `NULL` à direita. Quem segue `x->ant->prox`
@@ -18,8 +18,8 @@ Cormen o chama de `L.nil` (CORMEN et al., 2024, cap. 10).
 Com a sentinela no lugar, os dois extremos da lista ficam guardados nela
 mesma: `nil.prox` é o primeiro nó real e `nil.ant` é o último. A lista vazia
 é a sentinela sozinha, apontando para si dos dois lados (`nil.prox == &nil` e
-`nil.ant == &nil`). Repare que nenhum ponteiro dentro da lista vale `NULL`. É
-isso que elimina os casos especiais (CORMEN et al., 2024, cap. 10).
+`nil.ant == &nil`). Nenhum ponteiro dentro da lista vale `NULL`, e é isso que
+elimina os casos especiais (CORMEN et al., 2024, cap. 10).
 
 ```c
 typedef struct NoS {

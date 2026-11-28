@@ -18,7 +18,7 @@ difícil, a otimização também é (CORMEN et al., 2024, cap. 34).
 A classe **P** reúne os problemas de decisão que se **resolvem** em tempo
 polinomial, isto é, com custo O(n^k) para algum k fixo, sendo n o tamanho da
 entrada. Quase tudo o que você viu no curso está aqui: achar caminho mínimo,
-testar circuito euleriano (0182), achar pontes (0184). Polinomial é a
+testar circuito euleriano (assunto 0182), achar pontes (assunto 0184). Polinomial é a
 fronteira que a teoria usa para "rápido": n³ cresce devagar perto de 2ⁿ
 (CORMEN et al., 2024, cap. 34).
 
@@ -37,7 +37,7 @@ Não quer dizer "não polinomial": todo problema de P também está em NP.
 
 Dentro de NP há os problemas mais difíceis da classe. Um problema é
 **NP-difícil** quando todo problema de NP se reduz a ele em tempo polinomial;
-a redução é o assunto do 0187, e por ora basta a ideia de que resolver o
+a redução fica para o assunto 0187, e por ora basta a ideia de que resolver o
 NP-difícil rápido resolveria todos os de NP rápido. Um problema é
 **NP-completo** quando está em NP **e** é NP-difícil. A consequência é forte:
 se um único NP-completo tiver algoritmo polinomial, então P = NP. Ninguém
@@ -79,10 +79,9 @@ for (int v = 1; v <= 4; v++) {
 ```
 
 > [!WARNING]
-> **NP não quer dizer "não polinomial"**, e sim *polinomial não
-> determinístico*. NP-completo é "sem algoritmo polinomial conhecido", não
-> "impossível". E reduzir A a B mostra que B é **pelo menos tão difícil**
-> quanto A, não o contrário (0187).
+> **NP não quer dizer "não polinomial"**. NP-completo é "sem algoritmo
+> polinomial conhecido", não "impossível". E reduzir A a B mostra que B é
+> **pelo menos tão difícil** quanto A, não o contrário (assunto 0187).
 
 {{exemplo}}
 

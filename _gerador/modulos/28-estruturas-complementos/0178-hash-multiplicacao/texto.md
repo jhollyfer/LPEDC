@@ -1,6 +1,6 @@
 ## 0178 · Hash: divisão e multiplicação
 
-A tabela de dispersão do 0105 só é rápida se a função hash espalhar as chaves
+A tabela de dispersão do assunto 0105 só é rápida se a função hash espalhar as chaves
 pelos baldes. Imagine um atacadão que registra fardos de 16 unidades pelo
 número do último item: 16, 32, 48, até 160. Com 16 baldes e `k % 16`, os dez
 fardos caem todos no balde 0, a lista desse balde tem dez nós e a busca volta
@@ -55,8 +55,8 @@ printf("%u\n", produto >> (32 - 4)); // m = 16 = 2^4: os 4 bits de cima
 // 2
 ```
 
-O resultado bate com a conta em `double`: balde 2. Repare que não há divisão
-nenhuma: só uma multiplicação e um deslocamento, que o processador faz bem
+O resultado bate com a conta em `double`: balde 2. Não há divisão nenhuma na
+conta: só uma multiplicação e um deslocamento, que o processador faz bem
 mais depressa que uma divisão.
 
 > [!WARNING]

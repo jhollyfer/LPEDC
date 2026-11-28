@@ -2,7 +2,7 @@
 
 Uma BST que recebe chaves quase em ordem vira uma corrente: cada nó novo vai
 para a direita do anterior, a altura chega a n e a busca volta a custar O(n).
-No 0145 você viu uma saída para isso, a rubro-negra **esquerdista** (LLRB). A
+No assunto 0145 você viu uma saída para isso, a rubro-negra **esquerdista** (LLRB). A
 prova cobra a versão **clássica**, a do Cormen: as mesmas duas cores, outras
 regras de conserto e um ponteiro para o pai em cada nó.
 
@@ -24,7 +24,7 @@ preto, e valem cinco propriedades (CORMEN et al., 2024, cap. 13):
 A propriedade 3 fala de "folhas" num sentido próprio. As folhas do Cormen não
 guardam chave: elas ocupam os lugares onde a BST comum teria `NULL`. E não são
 várias: todas são **um nó só**, a sentinela `T.nil`, preta, como a da lista
-do 0174. O pai da raiz também é `T.nil` (CORMEN et al., 2024, cap. 13). A
+do assunto 0174. O pai da raiz também é `T.nil` (CORMEN et al., 2024, cap. 13). A
 vantagem é a mesma da lista: o código lê a cor de qualquer vizinho sem
 testar `NULL` antes, porque o vizinho "vazio" é um nó de verdade.
 

@@ -16,7 +16,7 @@
 > - [ ] Enfrentar os desafios do módulo
 > - [ ] Chefão: resolver as questões de prova do módulo sem consultar
 
-Fecha os grafos dos módulos 16 e 23. A primeira metade (0182 a 0185) é
+Fecha os grafos dos módulos 16 e 23. A primeira metade (assuntos 0182 a 0185) é
 algoritmo: Euler, ciclo hamiltoniano, pontes e articulações, cadeia de
 matrizes. A segunda (0186 a 0189) é a teoria de P e NP, reduções e
 aproximação, e o que fazer quando o problema é difícil.
@@ -89,7 +89,7 @@ vocabulário que a prova usa para falar de percursos num grafo.
 
 O **grau** de um vértice é o número de arestas que tocam nele. Um laço, a
 aresta que sai e volta ao mesmo vértice, conta 2, porque toca o vértice nas
-duas pontas. Num grafo dirigido (0109) há dois graus: o **grau de entrada**,
+duas pontas. Num grafo dirigido (assunto 0109) há dois graus: o **grau de entrada**,
 quantas arestas chegam, e o **grau de saída**, quantas partem (CORMEN et al.,
 2024, apêndice B).
 
@@ -151,7 +151,7 @@ O(V) por vez e o total vai a O(V²) (HIERHOLZER; WIENER, 1873).
 > [!WARNING]
 > "Todos os graus pares" só garante o circuito se o grafo for **conexo**: dois
 > triângulos separados têm todos os graus 2 e nenhum circuito. E euleriano
-> passa por toda **aresta**; hamiltoniano (0183), por todo **vértice**.
+> passa por toda **aresta**; hamiltoniano (assunto 0183), por todo **vértice**.
 
 ### Exemplos de uso
 
@@ -493,7 +493,7 @@ Traço 2: D B
 O carro-forte abastece cinco agências e volta à base. Repetir rua não importa;
 parar duas vezes na mesma agência, sim, porque cada parada custa tempo e
 escolta. Existe uma rota que passa por cada agência exatamente uma vez e
-volta? A pergunta parece a do caminhão de lixo do 0182, só que com "vértice"
+volta? A pergunta parece a do caminhão de lixo do assunto 0182, só que com "vértice"
 no lugar de "aresta". A troca de uma palavra muda tudo: para arestas existe
 um teste rápido, e para vértices ninguém conhece um.
 
@@ -508,7 +508,7 @@ condição simples que seja ao mesmo tempo necessária e suficiente, e também
 não se conhece algoritmo polinomial, isto é, com custo limitado por uma
 potência de V. O problema de decidir se um grafo tem ciclo hamiltoniano está
 na lista clássica de problemas NP-completos (KARP, 1972), uma classe que o
-0186 apresenta com calma.
+assunto 0186 apresenta com calma.
 
 O que existe são condições **suficientes**: se valem, o ciclo existe; se não
 valem, nada se conclui. A mais conhecida é a de **Dirac**: se o grafo tem V ≥
@@ -849,8 +849,8 @@ a central de um bairro pegar fogo, os outros continuam se falando? Essas são
 as duas perguntas de **conectividade** do edital, e as duas têm resposta com
 uma única busca em profundidade.
 
-Lembre que um grafo não dirigido se divide em **componentes conexos**, os
-pedaços dentro dos quais todo vértice alcança todo outro (0150). Uma **ponte**,
+Um grafo não dirigido se divide em **componentes conexos**, os pedaços
+dentro dos quais todo vértice alcança todo outro (assunto 0150). Uma **ponte**,
 também chamada aresta de corte, é uma aresta cuja remoção aumenta o número de
 componentes: sem ela, o grafo se parte. Um **vértice de articulação**, também
 chamado ponto de corte, é um vértice cuja remoção, junto com as arestas que
@@ -1617,7 +1617,7 @@ difícil, a otimização também é (CORMEN et al., 2024, cap. 34).
 A classe **P** reúne os problemas de decisão que se **resolvem** em tempo
 polinomial, isto é, com custo O(n^k) para algum k fixo, sendo n o tamanho da
 entrada. Quase tudo o que você viu no curso está aqui: achar caminho mínimo,
-testar circuito euleriano (0182), achar pontes (0184). Polinomial é a
+testar circuito euleriano (assunto 0182), achar pontes (assunto 0184). Polinomial é a
 fronteira que a teoria usa para "rápido": n³ cresce devagar perto de 2ⁿ
 (CORMEN et al., 2024, cap. 34).
 
@@ -1636,7 +1636,7 @@ Não quer dizer "não polinomial": todo problema de P também está em NP.
 
 Dentro de NP há os problemas mais difíceis da classe. Um problema é
 **NP-difícil** quando todo problema de NP se reduz a ele em tempo polinomial;
-a redução é o assunto do 0187, e por ora basta a ideia de que resolver o
+a redução fica para o assunto 0187, e por ora basta a ideia de que resolver o
 NP-difícil rápido resolveria todos os de NP rápido. Um problema é
 **NP-completo** quando está em NP **e** é NP-difícil. A consequência é forte:
 se um único NP-completo tiver algoritmo polinomial, então P = NP. Ninguém
@@ -1678,10 +1678,9 @@ for (int v = 1; v <= 4; v++) {
 ```
 
 > [!WARNING]
-> **NP não quer dizer "não polinomial"**, e sim *polinomial não
-> determinístico*. NP-completo é "sem algoritmo polinomial conhecido", não
-> "impossível". E reduzir A a B mostra que B é **pelo menos tão difícil**
-> quanto A, não o contrário (0187).
+> **NP não quer dizer "não polinomial"**. NP-completo é "sem algoritmo
+> polinomial conhecido", não "impossível". E reduzir A a B mostra que B é
+> **pelo menos tão difícil** quanto A, não o contrário (assunto 0187).
 
 ### Exemplos de uso
 
@@ -2045,7 +2044,7 @@ independente** é um conjunto de vértices sem nenhuma aresta entre eles: a
 comissão sem brigas, se cada briga for uma aresta. Uma **clique** é o oposto,
 um conjunto de vértices com todas as arestas possíveis entre eles: o grupo de
 amigos. Uma **cobertura de vértices** é um conjunto de vértices que toca toda
-aresta, isto é, toda aresta tem pelo menos uma ponta no conjunto. Na versão de
+aresta: toda aresta tem pelo menos uma ponta no conjunto. Na versão de
 decisão ("existe um de tamanho k?"), os três são NP-completos (KARP, 1972).
 
 A ponte entre eles é o **complemento** de um grafo G: um grafo com os mesmos
@@ -2066,7 +2065,7 @@ de tamanho k no complemento, se e só se existe cobertura de tamanho V − k em
 G. Com conjuntos guardados como máscaras de bits, o complemento de um conjunto
 é `todos & ~comissao`, com `todos = (1 << V) - 1`.
 
-Uma redução mais engenhosa leva do 3-SAT (0186) à clique. Cada cláusula da
+Uma redução mais engenhosa leva do 3-SAT (assunto 0186) à clique. Cada cláusula da
 fórmula vira um grupo de vértices, um vértice por literal. Ligue dois
 vértices quando estão em cláusulas **diferentes** e não se contradizem, isto
 é, um não é `x` enquanto o outro é `não x`. Uma clique com um vértice de cada
@@ -2397,7 +2396,7 @@ Completo K4: 12 variáveis, 34 cláusulas
 
 ### Conceito
 
-O 0186 deixou uma notícia ruim: para os problemas NP-difíceis, ninguém
+O assunto 0186 deixou uma notícia ruim: para os problemas NP-difíceis, ninguém
 conhece algoritmo que ache a resposta ótima em tempo polinomial. Só que o
 problema continua lá, todo dia. O dono do barco de Manaus a Parintins precisa
 decidir hoje como distribuir as cargas pelas viagens, e não pode esperar a
@@ -2409,10 +2408,10 @@ Essa é a ideia do **algoritmo de aproximação**: um algoritmo de tempo
 polinomial que, num problema de minimização, devolve uma solução de custo no
 máximo **ρ vezes o ótimo**, em **qualquer** entrada. O número ρ é o **fator
 de aproximação**. Um algoritmo 2-aproximado nunca gasta mais que o dobro do
-ótimo, por pior que seja a entrada (CORMEN et al., 2024, cap. 35). Repare no
-truque da prova: o algoritmo não conhece o ótimo, então a análise compara a
-solução dele com um **limite inferior** do ótimo, um valor que nenhuma solução
-consegue ficar abaixo.
+ótimo, por pior que seja a entrada (CORMEN et al., 2024, cap. 35). A prova usa
+um truque: o algoritmo não conhece o ótimo, então a análise compara a
+solução dele com um **limite inferior** do ótimo, um valor abaixo do qual
+nenhuma solução consegue ficar.
 
 O problema do barco é o **bin packing** (empacotamento em caixas): guardar
 itens de tamanhos dados no menor número de caixas de capacidade C. É
@@ -2435,7 +2434,7 @@ de aplicar o mesmo guloso. Os itens grandes, que são os difíceis de encaixar,
 entram primeiro, e os pequenos preenchem as sobras. A garantia melhora para
 cerca de 11/9 do ótimo, mais uma constante pequena.
 
-A **cobertura de vértices** do 0187 tem um 2-aproximado curto: enquanto houver
+A **cobertura de vértices** do assunto 0187 tem um 2-aproximado curto: enquanto houver
 uma aresta `u-v` sem nenhuma ponta na cobertura, ponha **as duas pontas**
 nela. O porquê do fator 2: as arestas que o algoritmo escolhe não têm ponta em
 comum, já que, depois de escolher `u-v`, toda aresta que toca `u` ou `v` fica
@@ -2447,7 +2446,7 @@ O **caixeiro viajante** pede o ciclo mais curto que passa por todas as
 cidades. Na versão **métrica**, as distâncias obedecem à **desigualdade
 triangular**: ir direto de A a C nunca é mais longo que passar por B. Com
 essa hipótese existe um 2-aproximado: monte a árvore geradora mínima (Prim,
-0153), percorra-a em pré-ordem e volte ao começo. A árvore custa menos que o
+assunto 0153), percorra-a em pré-ordem e volte ao começo. A árvore custa menos que o
 ciclo ótimo, porque tirar uma aresta do ciclo deixa uma árvore. Contornar a
 árvore passa duas vezes por cada aresta, o dobro do custo dela, e pular as
 cidades repetidas só encurta, pela desigualdade triangular. Sem essa
@@ -2795,19 +2794,19 @@ ciclo, é NP-difícil, tem solução aproximada com garantia e tem solução exa
 por programação dinâmica.
 
 Em termos de grafo, as cidades são vértices, toda dupla de cidades tem uma
-aresta com um custo, e o TSP pede o **ciclo hamiltoniano** (0183) de custo
+aresta com um custo, e o TSP pede o **ciclo hamiltoniano** (assunto 0183) de custo
 total mínimo. A versão de decisão pergunta se existe uma volta de custo no
 máximo L, e ela é NP-completa (CORMEN et al., 2024, cap. 34). A prova é uma
-redução (0187) a partir do próprio ciclo hamiltoniano. Dado um grafo G com V
+redução (assunto 0187) a partir do próprio ciclo hamiltoniano. Dado um grafo G com V
 vértices, monte um TSP nas mesmas cidades: as arestas que existem em G custam
 1, e as que faltam custam 2. Uma volta de custo V só usa arestas de custo 1,
-que são justamente as arestas de G, e por isso é um ciclo hamiltoniano de G.
+que são as arestas de G, e por isso é um ciclo hamiltoniano de G.
 Assim, G tem ciclo hamiltoniano se e só se o TSP tem volta de custo no máximo
 V.
 
 Quando as distâncias são **métricas**, isto é, obedecem à desigualdade
 triangular (ir direto nunca é mais longo que dar a volta), vale o
-2-aproximado do 0188: árvore geradora mínima, percurso em pré-ordem e volta
+2-aproximado do assunto 0188: árvore geradora mínima, percurso em pré-ordem e volta
 ao começo, com custo no máximo o dobro do ótimo (CORMEN et al., 2024, cap.
 35). Distância em quarteirões, |dx| + |dy|, é métrica.
 
@@ -2817,7 +2816,7 @@ outros pontos. Com 7 clientes são 5040 rotas, o que passa num piscar; com 15
 pontos são 87 bilhões, e a força bruta já não serve.
 
 O **algoritmo de Held-Karp** faz programação dinâmica sobre subconjuntos,
-como a cadeia de matrizes (0185) fazia sobre intervalos. A observação central
+como a cadeia de matrizes (assunto 0185) fazia sobre intervalos. A observação central
 é que, para continuar uma rota parcial da melhor forma, só importam duas
 coisas: **quais** pontos já foram visitados e **em qual** deles a rota está
 agora. A ordem em que os visitados foram percorridos não muda o que vem
@@ -2851,10 +2850,10 @@ memória da tabela. Acima disso, o caminho é o aproximado, de preferência
 seguido de uma melhoria local como o **2-opt**, que troca duas arestas da rota
 quando a troca a encurta e repete enquanto houver ganho.
 
-Em C, o conjunto S é uma máscara de bits, como no 0186: o bit `j` ligado quer
+Em C, o conjunto S é uma máscara de bits, como no assunto 0186: o bit `j` ligado quer
 dizer que o ponto `j` está em S. As expressões `s >> j & 1` (o ponto `j` está
 em S?) e `s | 1 << k` (S com `k` acrescentado) funcionam sem parênteses porque
-os deslocamentos `>>` e `<<` têm precedência maior que `&` e `|` (0170).
+os deslocamentos `>>` e `<<` têm precedência maior que `&` e `|` (assunto 0170).
 
 > [!WARNING]
 > A garantia de 2 × ótimo só vale com a **desigualdade triangular**; com
@@ -2870,7 +2869,7 @@ direita, a da árvore mínima, com voltas desnecessárias no fim:
 
 <p align="center"><img src="material/0189-ideia.svg" alt="Diagrama da ideia: Juntando tudo" width="875"></p>
 
-S é uma máscara de bits (0186); o bit 0, a farmácia, está sempre ligado, por
+S é uma máscara de bits (assunto 0186); o bit 0, a farmácia, está sempre ligado, por
 isso o laço anda de 2 em 2:
 
 ```c
@@ -4079,7 +4078,7 @@ cobertura devolve?
 
 Maior clique: **2** (qualquer aresta). Maior independente: **5** (as
 pontas). Menor cobertura: **1** (o centro), e 5 + 1 = 6 = n, como manda o
-teorema do 0187. A 2-aproximação pega uma aresta e põe as duas pontas:
+teorema do assunto 0187. A 2-aproximação pega uma aresta e põe as duas pontas:
 **2**, exatamente o dobro do ótimo.
 
 </details>
@@ -4144,7 +4143,7 @@ Cinco vértices têm graus 3, 3, 4, 2 e 2. Qual o grau do sexto?
 <details><summary>Gabarito</summary>
 
 **(D)**. Pelo lema do aperto de mãos, a soma dos graus é 2 × 9 = 18. Os
-cinco somam 14, então o sexto tem grau 4. Veja 0182.
+cinco somam 14, então o sexto tem grau 4. Veja o assunto 0182.
 
 </details>
 
@@ -4160,7 +4159,7 @@ cinco somam 14, então o sexto tem grau 4. Veja 0182.
 
 **(E)**. No K5 todo vértice tem grau 4 (par) e o grafo é conexo. K4, K3,3 e
 o cubo têm todos os graus iguais a 3; a casinha tem dois vértices de grau 3
-(tem trajeto aberto, não circuito). Veja 0182.
+(tem trajeto aberto, não circuito). Veja o assunto 0182.
 
 </details>
 
@@ -4197,7 +4196,7 @@ int main(void) {
 <details><summary>Gabarito</summary>
 
 **(A)**. Os graus são 2, 4, 4, 2, 2: nenhum ímpar. (O programa não confere a
-conexidade, mas este grafo é conexo.) Veja 0182.
+conexidade, mas este grafo é conexo.) Veja o assunto 0182.
 
 </details>
 
@@ -4223,7 +4222,7 @@ Marque a alternativa **CORRETA**.
 **(C)**. I e II são verdadeiras. III é falsa: a gravata do A365 tem todos os
 graus pares (circuito euleriano) e nenhum ciclo hamiltoniano. Para o
 hamiltoniano não se conhece teste rápido, só o verificador polinomial. Veja
-0183 e 0186.
+os assuntos 0183 e 0186.
 
 </details>
 
@@ -4264,7 +4263,7 @@ int main(void) {
 
 **(B)**. São dois triângulos (0-1-2 e 3-4-5) ligados pela aresta 2-3, a única
 ponte. Dentro de cada triângulo há caminho alternativo, então `low[v]` volta
-ao ancestral e o teste `low[v] > tin[u]` falha. Veja 0184.
+ao ancestral e o teste `low[v] > tin[u]` falha. Veja o assunto 0184.
 
 </details>
 
@@ -4282,7 +4281,7 @@ Qual o menor número de multiplicações escalares para calcular A1 A2 A3 A4?
 **(A)**. A ordem ótima é `(A1 A2)(A3 A4)`: 150 + 180 + 5 · 3 · 5 = 405. Da
 esquerda para a direita custaria 150 + 180 + 300 = 630; `A1 (A2 (A3 A4))`,
 580. O 330 é `m[1][3]` (e também `m[2][4]`), não a cadeia inteira. Veja
-0185.
+o assunto 0185.
 
 </details>
 
@@ -4307,7 +4306,7 @@ Marque a alternativa **CORRETA**.
 **(D)**. NP é "verificável em tempo polinomial", não "não polinomial" (II é
 falsa), e todo problema de P é verificável rápido (I). III é a razão de se
 procurar um algoritmo rápido para qualquer NP-completo. IV é falsa: P versus
-NP está em aberto. Veja 0186.
+NP está em aberto. Veja o assunto 0186.
 
 </details>
 
@@ -4324,7 +4323,7 @@ NP está em aberto. Veja 0186.
 **(C)**. Se um NP-completo Y satisfaz Y ≤p X, um algoritmo rápido para X
 resolveria Y. A alternativa (A) é o sentido errado: mostra só que X não é
 mais difícil que SAT. (D) mostra que X está em NP, não que é difícil.
-Veja 0187.
+Veja o assunto 0187.
 
 </details>
 
@@ -4343,7 +4342,7 @@ Veja 0187.
 **(B)**. S é independente em G ⇔ S é clique no complemento ⇔ V − S é
 cobertura de G. Maior independente com 4 dá maior clique do complemento com
 4 e menor cobertura com 10 − 4 = 6. Sobre a clique do próprio G nada se
-conclui (A). Veja 0187.
+conclui (A). Veja o assunto 0187.
 
 </details>
 
@@ -4376,7 +4375,7 @@ int main(void) {
 
 **(E)**. As caixas ficam (5 5), (7 2 1), (4 2), (5) e (6). O limite inferior
 é 37 / 10 → 4, e 4 caixas são possíveis, por exemplo (5 5), (7 2 1),
-(6 4) e (5 2): o first fit não é ótimo, mas tem garantia. Veja 0188.
+(6 4) e (5 2): o first fit não é ótimo, mas tem garantia. Veja o assunto 0188.
 
 </details>
 

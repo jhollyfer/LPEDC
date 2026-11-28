@@ -30,7 +30,7 @@ para baixo; o curso segue o Cormen e conta as duas em arestas, como no módulo
 
 Com a altura em mãos sai o **fator de balanceamento** de um nó:
 `altura(esq) - altura(dir)`. Fator positivo quer dizer que a esquerda pesa
-mais; negativo, a direita. A AVL do 0101 mantém o fator de todo nó em -1, 0
+mais; negativo, a direita. A AVL do assunto 0101 mantém o fator de todo nó em -1, 0
 ou 1, e essa regra garante altura O(log n) (ADELSON-VELSKY; LANDIS, 1962).
 
 Agora a pergunta do sucessor. Pense no painel de uma rodoviária com os

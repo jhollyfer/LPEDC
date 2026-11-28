@@ -23,7 +23,7 @@ pelos `n` registros, então o total é **O(n + r)**. Se `r` for pequeno perto de
 `n`, o custo é linear. Com notas de 0 a 10, `r` é 11, qualquer que seja o
 tamanho da turma.
 
-O pigeonhole é primo do **counting sort** do 0120. O counting só **conta**
+O pigeonhole é primo do **counting sort** do assunto 0120. O counting só **conta**
 quantas chaves há de cada valor e calcula a posição final de cada uma; ele
 nem precisa guardar os registros em casas. O pigeonhole **guarda os
 registros**, e cada casa é uma fila. É essa fila que dá ao pigeonhole a
@@ -64,7 +64,7 @@ significativo (CORMEN et al., 2024).
 
 O pigeonhole tem um limite: a memória cresce com `r`, não com `n`. Ordenar
 por CPF, que tem 11 dígitos, pediria 100 bilhões de casas para poucos
-registros. Para chaves grandes, o caminho é o radix do 0121, que quebra a
+registros. Para chaves grandes, o caminho é o radix do assunto 0121, que quebra a
 chave em dígitos e usa poucas casas por passada.
 
 > [!WARNING]

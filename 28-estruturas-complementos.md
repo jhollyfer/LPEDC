@@ -77,7 +77,7 @@ marca as posições olhadas e verde, onde achou a chave.
 
 ### Conceito
 
-A lista duplamente encadeada do 0079 funciona, mas a remoção dela é cheia de
+A lista duplamente encadeada do assunto 0079 funciona, mas a remoção dela é cheia de
 `if`. Antes de mexer nos ponteiros, o código pergunta: o nó é o primeiro? É o
 último? É o único? Cada pergunta existe por um motivo só: o primeiro nó tem
 `NULL` à esquerda e o último tem `NULL` à direita. Quem segue `x->ant->prox`
@@ -95,8 +95,8 @@ Cormen o chama de `L.nil` (CORMEN et al., 2024, cap. 10).
 Com a sentinela no lugar, os dois extremos da lista ficam guardados nela
 mesma: `nil.prox` é o primeiro nó real e `nil.ant` é o último. A lista vazia
 é a sentinela sozinha, apontando para si dos dois lados (`nil.prox == &nil` e
-`nil.ant == &nil`). Repare que nenhum ponteiro dentro da lista vale `NULL`. É
-isso que elimina os casos especiais (CORMEN et al., 2024, cap. 10).
+`nil.ant == &nil`). Nenhum ponteiro dentro da lista vale `NULL`, e é isso que
+elimina os casos especiais (CORMEN et al., 2024, cap. 10).
 
 ```c
 typedef struct NoS {
@@ -474,7 +474,7 @@ para baixo; o curso segue o Cormen e conta as duas em arestas, como no módulo
 
 Com a altura em mãos sai o **fator de balanceamento** de um nó:
 `altura(esq) - altura(dir)`. Fator positivo quer dizer que a esquerda pesa
-mais; negativo, a direita. A AVL do 0101 mantém o fator de todo nó em -1, 0
+mais; negativo, a direita. A AVL do assunto 0101 mantém o fator de todo nó em -1, 0
 ou 1, e essa regra garante altura O(log n) (ADELSON-VELSKY; LANDIS, 1962).
 
 Agora a pergunta do sucessor. Pense no painel de uma rodoviária com os
@@ -824,24 +824,24 @@ gcc ~/LPEDC/material/E1050.c ~/LPEDC/material/0175-arvpai.c -o ~/LPEDC/material/
 
 ### Conceito
 
-A AVL do 0101 sabe receber chaves sem perder o equilíbrio. Só que dado também
+A AVL do assunto 0101 sabe receber chaves sem perder o equilíbrio. Só que dado também
 sai: o pedido entregue deixa a fila da cozinha, o cliente cancela a conta. Se
 a remoção for a da BST comum, um lado da árvore pode encolher até o fator de
 algum nó chegar a 2 ou -2, e a garantia de altura O(log n) se perde. Este
 assunto mostra como tirar um nó e consertar a árvore no caminho de volta.
 
-A primeira parte é igual à remoção da BST do 0100, com três casos. Se o nó é
+A primeira parte é igual à remoção da BST do assunto 0100, com três casos. Se o nó é
 folha, ele some. Se tem um filho só, esse filho ocupa o lugar dele, e a
 subárvore do filho já é AVL. Se tem dois filhos, o nó não pode sumir sem
 deixar dois órfãos; então você copia para ele a chave do **sucessor** (o
-mínimo da subárvore direita, visto no 0175) e remove o sucessor lá embaixo,
+mínimo da subárvore direita, visto no assunto 0175) e remove o sucessor lá embaixo,
 onde ele tem no máximo um filho (SZWARCFITER; MARKENZON, 2010).
 
 Tirar um nó **encurta** um caminho da árvore. Os ancestrais do nó removido
 podem ter perdido um nível de um lado, e o fator deles muda. O conserto segue
 a ideia da inserção: na **volta da recursão**, cada ancestral recalcula a
 própria altura, confere o fator e, se ele passou de 1 ou de -1, faz uma das
-rotações do 0101 (ADELSON-VELSKY; LANDIS, 1962). Como a remoção é recursiva,
+rotações do assunto 0101 (ADELSON-VELSKY; LANDIS, 1962). Como a remoção é recursiva,
 a volta passa por todos os ancestrais, um por um, até a raiz.
 
 Duas coisas mudam em relação à inserção, e a prova cobra as duas. A primeira é
@@ -1172,7 +1172,7 @@ gcc ~/LPEDC/material/E1056.c ~/LPEDC/material/0176-avlrem.c -o ~/LPEDC/material/
 
 Uma BST que recebe chaves quase em ordem vira uma corrente: cada nó novo vai
 para a direita do anterior, a altura chega a n e a busca volta a custar O(n).
-No 0145 você viu uma saída para isso, a rubro-negra **esquerdista** (LLRB). A
+No assunto 0145 você viu uma saída para isso, a rubro-negra **esquerdista** (LLRB). A
 prova cobra a versão **clássica**, a do Cormen: as mesmas duas cores, outras
 regras de conserto e um ponteiro para o pai em cada nó.
 
@@ -1194,7 +1194,7 @@ preto, e valem cinco propriedades (CORMEN et al., 2024, cap. 13):
 A propriedade 3 fala de "folhas" num sentido próprio. As folhas do Cormen não
 guardam chave: elas ocupam os lugares onde a BST comum teria `NULL`. E não são
 várias: todas são **um nó só**, a sentinela `T.nil`, preta, como a da lista
-do 0174. O pai da raiz também é `T.nil` (CORMEN et al., 2024, cap. 13). A
+do assunto 0174. O pai da raiz também é `T.nil` (CORMEN et al., 2024, cap. 13). A
 vantagem é a mesma da lista: o código lê a cor de qualquer vizinho sem
 testar `NULL` antes, porque o vizinho "vazio" é um nó de verdade.
 
@@ -1535,7 +1535,7 @@ gcc ~/LPEDC/material/E1061.c ~/LPEDC/material/0177-vermelhopreto.c -o ~/LPEDC/ma
 
 ### Conceito
 
-A tabela de dispersão do 0105 só é rápida se a função hash espalhar as chaves
+A tabela de dispersão do assunto 0105 só é rápida se a função hash espalhar as chaves
 pelos baldes. Imagine um atacadão que registra fardos de 16 unidades pelo
 número do último item: 16, 32, 48, até 160. Com 16 baldes e `k % 16`, os dez
 fardos caem todos no balde 0, a lista desse balde tem dez nós e a busca volta
@@ -1590,8 +1590,8 @@ printf("%u\n", produto >> (32 - 4)); // m = 16 = 2^4: os 4 bits de cima
 // 2
 ```
 
-O resultado bate com a conta em `double`: balde 2. Repare que não há divisão
-nenhuma: só uma multiplicação e um deslocamento, que o processador faz bem
+O resultado bate com a conta em `double`: balde 2. Não há divisão nenhuma na
+conta: só uma multiplicação e um deslocamento, que o processador faz bem
 mais depressa que uma divisão.
 
 > [!WARNING]
@@ -1870,7 +1870,7 @@ gcc ~/LPEDC/material/E1068.c ~/LPEDC/material/0178-espalha.c -o ~/LPEDC/material
 
 ### Conceito
 
-No endereçamento aberto do 0107, a tabela não tem listas: cada posição guarda
+No endereçamento aberto do assunto 0107, a tabela não tem listas: cada posição guarda
 uma chave ou está livre. Quando a posição calculada já está ocupada, a chave
 precisa de outro lugar, e você viu a resposta mais simples: tentar a posição
 seguinte. Ela funciona, mas cria filas de chaves grudadas que deixam a tabela
@@ -1885,7 +1885,7 @@ sequência e para na primeira posição livre. A busca refaz o mesmo caminho e
 para quando acha a chave ou quando encontra uma posição livre, porque a chave
 teria sido guardada ali (CORMEN et al., 2024, cap. 11).
 
-A **sondagem linear** é a do 0107: `h(k, i) = (h'(k) + i) mod m`, com `h'(k)`
+A **sondagem linear** é a do assunto 0107: `h(k, i) = (h'(k) + i) mod m`, com `h'(k)`
 a posição inicial e `m` o tamanho da tabela. O defeito dela se chama
 **agrupamento primário**. As posições ocupadas formam blocos contínuos, e
 toda chave que cai em qualquer ponto de um bloco anda até o fim dele e o
@@ -2272,7 +2272,7 @@ pelos `n` registros, então o total é **O(n + r)**. Se `r` for pequeno perto de
 `n`, o custo é linear. Com notas de 0 a 10, `r` é 11, qualquer que seja o
 tamanho da turma.
 
-O pigeonhole é primo do **counting sort** do 0120. O counting só **conta**
+O pigeonhole é primo do **counting sort** do assunto 0120. O counting só **conta**
 quantas chaves há de cada valor e calcula a posição final de cada uma; ele
 nem precisa guardar os registros em casas. O pigeonhole **guarda os
 registros**, e cada casa é uma fila. É essa fila que dá ao pigeonhole a
@@ -2313,7 +2313,7 @@ significativo (CORMEN et al., 2024).
 
 O pigeonhole tem um limite: a memória cresce com `r`, não com `n`. Ordenar
 por CPF, que tem 11 dígitos, pediria 100 bilhões de casas para poucos
-registros. Para chaves grandes, o caminho é o radix do 0121, que quebra a
+registros. Para chaves grandes, o caminho é o radix do assunto 0121, que quebra a
 chave em dígitos e usa poucas casas por passada.
 
 > [!WARNING]
@@ -2629,22 +2629,22 @@ juntas sem que uma desarrume a outra.
 
 A primeira pergunta é uma busca exata: dado um CPF, ache o paciente. Não
 interessa a ordem dos CPFs, só achar rápido. Isso pede uma **tabela hash**,
-aqui com a **dispersão dupla** do 0179, que dá busca em O(1) em média. O
+aqui com a **dispersão dupla** do assunto 0179, que dá busca em O(1) em média. O
 tamanho escolhido é `m = 101`, um primo, como a dispersão dupla pede, e a
 tabela fica com menos da metade ocupada, o que mantém as sondagens poucas
 (CORMEN et al., 2024, cap. 11).
 
 A segunda pergunta é de ordem: "a próxima depois de tal hora". Uma hash não
 responde isso, porque ela espalha as chaves de propósito. Os horários vão
-então para uma **rubro-negra clássica** com sentinela, a do 0177, com a hora
+então para uma **rubro-negra clássica** com sentinela, a do assunto 0177, com a hora
 escrita como número no formato HHMM (8h45 vira 845). Marcar um horário custa
 O(log n). Para achar a próxima consulta, você usa o **teto** da hora pedida,
 o menor horário maior ou igual a ela. Se esse horário estiver vago, você
-segue pelo **sucessor** do 0175 até achar um ocupado (CORMEN et al., 2024,
+segue pelo **sucessor** do assunto 0175 até achar um ocupado (CORMEN et al., 2024,
 cap. 13).
 
 A terceira pergunta é de chegada: quem pediu primeiro tem a vez. A **fila de
-espera** é a lista dupla circular com sentinela do 0174. O paciente entra no
+espera** é a lista dupla circular com sentinela do assunto 0174. O paciente entra no
 fim; sai do começo quando um horário vaga, ou do meio se desistir. Graças à
 sentinela, nenhuma dessas saídas tem caso especial (CORMEN et al., 2024, cap.
 10).
@@ -2660,7 +2660,7 @@ estrutura faz o que quiser por dentro, e a outra continua achando o dado pela
 chave.
 
 Falta decidir o que acontece com um horário desmarcado sem ninguém na espera.
-A rubro-negra do 0177 não implementou a remoção, então o nó continua na
+A rubro-negra do assunto 0177 não implementou a remoção, então o nó continua na
 árvore com `cpf = 0`, marcando o **horário vago**. É a mesma ideia da lápide
 da hash: a posição existe, mas não guarda ninguém.
 
@@ -3736,7 +3736,7 @@ desempate (nome ou matrícula) deixa a ordem determinada.
 
 </details>
 
-**11. Custos da agenda.** Na agenda do 0181, com n pacientes cadastrados, c
+**11. Custos da agenda.** Na agenda do assunto 0181, com n pacientes cadastrados, c
 horários na árvore e f pessoas na fila, qual é o custo de: cadastrar,
 marcar, achar a próxima consulta depois de certa hora, cancelar com fila e
 listar k consultas de um intervalo?
@@ -3754,7 +3754,7 @@ O(1) + a marcação do primeiro da fila. Intervalo: **O(log c + k)**.
 ## Questões no estilo da prova
 
 Questões objetivas no formato da Prova de Conhecimentos do PPGI: uma
-alternativa certa. Onde o enunciado não disser outra coisa, a raiz fica no
+alternativa certa. Quando o enunciado não disser outra coisa, a raiz fica no
 nível 1 e a folha tem altura 1.
 
 **1.** A lista duplamente encadeada abaixo é circular, com nó sentinela
@@ -3787,7 +3787,7 @@ Qual é o defeito?
 conteúdo dele: é uso depois de liberar, comportamento indefinido (o valgrind
 acusa "Invalid read", e o gcc avisa com `-Wall`). A ordem certa é religar os
 vizinhos e só então liberar. Com a sentinela, o único nó não pede caso
-especial (A), e a ordem das duas religações tanto faz (C). Veja 0174.
+especial (A), e a ordem das duas religações tanto faz (C). Veja o assunto 0174.
 
 </details>
 
@@ -3808,7 +3808,7 @@ Cormen (com ponteiro para o pai), quais são o sucessor do 45 e o sucessor do
 tem o 55 à direita, e o mínimo a partir dele, descendo pela esquerda, é o 50
 (o 55 é só o filho direito, não o mínimo). O 60 tem o 85 à direita, e o 85
 tem o 75 à esquerda. Sem filho direito, sobe-se até o primeiro ancestral
-de quem o nó descende pela esquerda. Veja 0175.
+de quem o nó descende pela esquerda. Veja o assunto 0175.
 
 </details>
 
@@ -3827,7 +3827,7 @@ Qual é a altura dela e quantas folhas ela tem?
 logo a altura é 6 (folha com altura 1). As folhas são o último nível: 32,
 que é (n + 1)/2. A (A) usaria altura em arestas (5) e erraria as folhas. Se a
 prova trocasse para a altura em arestas, a resposta mudaria para 5: leia a
-convenção do enunciado. Veja 0175.
+convenção do enunciado. Veja o assunto 0175.
 
 </details>
 
@@ -3848,7 +3848,7 @@ nada à direita: fator 2. O filho esquerdo, 70, tem fator 1 (o 65 à esquerda
 dele): caso esquerda-esquerda, uma rotação simples à direita no 80 faz o 70
 subir, com o 65 e o 80 de filhos. A (A) deixa a árvore desequilibrada. A (C)
 e a (D) seriam o caso zigue-zague, que exigiria o 65 à direita do 70. A raiz
-continua com fator 1, sem rotação (E). Veja 0176.
+continua com fator 1, sem rotação (E). Veja o assunto 0176.
 
 </details>
 
@@ -3872,7 +3872,7 @@ Está(ão) correta(s):
 vezes (o recolorir é que pode subir pela árvore) e `RB-DELETE-FIXUP`, no
 máximo três. Na III, "com certeza" derruba: numa AVL, depois de rotacionar, a
 subárvore pode encolher e o desequilíbrio subir, até uma rotação por nível. É
-a diferença entre as duas árvores na remoção. Veja 0176 e 0177.
+a diferença entre as duas árvores na remoção. Veja os assuntos 0176 e 0177.
 
 </details>
 
@@ -3891,7 +3891,7 @@ chave `k = 350`, o valor de `h(k)` é:
 **A.** 350 · 0,6180339887 = 216,3119...; o `mod 1` fica só com a parte
 fracionária, 0,3119...; multiplicando por 1000 dá 311,9..., e o piso é 311.
 A (B) é a parte inteira, que o `mod 1` descarta; a (D), o complemento
-1 - 0,3119; a (C), o próprio `A · 1000`. Veja 0178.
+1 - 0,3119; a (C), o próprio `A · 1000`. Veja o assunto 0178.
 
 </details>
 
@@ -3914,7 +3914,7 @@ colisões houve ao todo?
 colisões. O 5 cai livre na 5. O 16 (também 5): 5 e 6, 1 colisão. O 27
 (também 5): 5, 6 e 5 + 4 = 9, 2 colisões. Total 0 + 1 + 2 + 3 + 0 + 1 + 2 = 9.
 Com sondagem linear, o total seria 15: a quadrática desfaz os blocos. Veja
-0179.
+o assunto 0179.
 
 </details>
 
@@ -3943,7 +3943,7 @@ para o fim. A II cai no "necessariamente": o passo `h₂(k)` depende da chave,
 então chaves com o mesmo `h₁` costumam andar com passos diferentes (na
 quadrática, sim, a trilha é a mesma: colisão secundária). Na III, os
 quadrados módulo um primo `m` assumem só (m + 1)/2 valores. Na IV, uma posição
-livre cortaria o caminho de quem passou por ali. Veja 0179.
+livre cortaria o caminho de quem passou por ali. Veja o assunto 0179.
 
 </details>
 
@@ -3968,7 +3968,7 @@ turmas 1 (Edu, Hana, Bia), 2 (Caio, Ana, Ivo, Gil) e 3 (Duda, Fabi), mantendo
 dentro de cada uma a ordem anterior. A (A) é só a passada pela turma, sem
 ordenar a nota; a (B) inverte as passadas (a turma vira o critério
 secundário); a (C) troca Ana e Ivo, o que um método não estável pode fazer; a
-(D) usa nota decrescente. Veja 0180.
+(D) usa nota decrescente. Veja o assunto 0180.
 
 </details>
 
@@ -3995,9 +3995,9 @@ Estão corretas:
 **C.** A I vale: a fila devolve quem entrou primeiro. A II cai no "sempre":
 se `r` for muito maior que `n` (chaves de 0 a 10^9 para mil registros), o
 n + r é pior que n log n. A III é a regra do radix LSD: a última passada manda
-e as anteriores só desempatam. Na IV, a troca é a distância e pula por cima de
+e as anteriores só desempatam. Na IV, a troca é à distância e pula por cima de
 iguais: em `2a 2b 1`, o 1 troca com o `2a` e o `2a` termina depois do `2b`.
-Veja 0180 e 0096.
+Veja os assuntos 0180 e 0096.
 
 </details>
 

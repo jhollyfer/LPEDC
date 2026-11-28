@@ -3,7 +3,7 @@
 O carro-forte abastece cinco agências e volta à base. Repetir rua não importa;
 parar duas vezes na mesma agência, sim, porque cada parada custa tempo e
 escolta. Existe uma rota que passa por cada agência exatamente uma vez e
-volta? A pergunta parece a do caminhão de lixo do 0182, só que com "vértice"
+volta? A pergunta parece a do caminhão de lixo do assunto 0182, só que com "vértice"
 no lugar de "aresta". A troca de uma palavra muda tudo: para arestas existe
 um teste rápido, e para vértices ninguém conhece um.
 
@@ -18,7 +18,7 @@ condição simples que seja ao mesmo tempo necessária e suficiente, e também
 não se conhece algoritmo polinomial, isto é, com custo limitado por uma
 potência de V. O problema de decidir se um grafo tem ciclo hamiltoniano está
 na lista clássica de problemas NP-completos (KARP, 1972), uma classe que o
-0186 apresenta com calma.
+assunto 0186 apresenta com calma.
 
 O que existe são condições **suficientes**: se valem, o ciclo existe; se não
 valem, nada se conclui. A mais conhecida é a de **Dirac**: se o grafo tem V ≥

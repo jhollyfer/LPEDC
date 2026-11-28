@@ -9,22 +9,22 @@ juntas sem que uma desarrume a outra.
 
 A primeira pergunta é uma busca exata: dado um CPF, ache o paciente. Não
 interessa a ordem dos CPFs, só achar rápido. Isso pede uma **tabela hash**,
-aqui com a **dispersão dupla** do 0179, que dá busca em O(1) em média. O
+aqui com a **dispersão dupla** do assunto 0179, que dá busca em O(1) em média. O
 tamanho escolhido é `m = 101`, um primo, como a dispersão dupla pede, e a
 tabela fica com menos da metade ocupada, o que mantém as sondagens poucas
 (CORMEN et al., 2024, cap. 11).
 
 A segunda pergunta é de ordem: "a próxima depois de tal hora". Uma hash não
 responde isso, porque ela espalha as chaves de propósito. Os horários vão
-então para uma **rubro-negra clássica** com sentinela, a do 0177, com a hora
+então para uma **rubro-negra clássica** com sentinela, a do assunto 0177, com a hora
 escrita como número no formato HHMM (8h45 vira 845). Marcar um horário custa
 O(log n). Para achar a próxima consulta, você usa o **teto** da hora pedida,
 o menor horário maior ou igual a ela. Se esse horário estiver vago, você
-segue pelo **sucessor** do 0175 até achar um ocupado (CORMEN et al., 2024,
+segue pelo **sucessor** do assunto 0175 até achar um ocupado (CORMEN et al., 2024,
 cap. 13).
 
 A terceira pergunta é de chegada: quem pediu primeiro tem a vez. A **fila de
-espera** é a lista dupla circular com sentinela do 0174. O paciente entra no
+espera** é a lista dupla circular com sentinela do assunto 0174. O paciente entra no
 fim; sai do começo quando um horário vaga, ou do meio se desistir. Graças à
 sentinela, nenhuma dessas saídas tem caso especial (CORMEN et al., 2024, cap.
 10).
@@ -40,7 +40,7 @@ estrutura faz o que quiser por dentro, e a outra continua achando o dado pela
 chave.
 
 Falta decidir o que acontece com um horário desmarcado sem ninguém na espera.
-A rubro-negra do 0177 não implementou a remoção, então o nó continua na
+A rubro-negra do assunto 0177 não implementou a remoção, então o nó continua na
 árvore com `cpf = 0`, marcando o **horário vago**. É a mesma ideia da lápide
 da hash: a posição existe, mas não guarda ninguém.
 

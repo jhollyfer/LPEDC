@@ -1,6 +1,6 @@
 ## 0188 · Aproximação
 
-O 0186 deixou uma notícia ruim: para os problemas NP-difíceis, ninguém
+O assunto 0186 deixou uma notícia ruim: para os problemas NP-difíceis, ninguém
 conhece algoritmo que ache a resposta ótima em tempo polinomial. Só que o
 problema continua lá, todo dia. O dono do barco de Manaus a Parintins precisa
 decidir hoje como distribuir as cargas pelas viagens, e não pode esperar a
@@ -12,10 +12,10 @@ Essa é a ideia do **algoritmo de aproximação**: um algoritmo de tempo
 polinomial que, num problema de minimização, devolve uma solução de custo no
 máximo **ρ vezes o ótimo**, em **qualquer** entrada. O número ρ é o **fator
 de aproximação**. Um algoritmo 2-aproximado nunca gasta mais que o dobro do
-ótimo, por pior que seja a entrada (CORMEN et al., 2024, cap. 35). Repare no
-truque da prova: o algoritmo não conhece o ótimo, então a análise compara a
-solução dele com um **limite inferior** do ótimo, um valor que nenhuma solução
-consegue ficar abaixo.
+ótimo, por pior que seja a entrada (CORMEN et al., 2024, cap. 35). A prova usa
+um truque: o algoritmo não conhece o ótimo, então a análise compara a
+solução dele com um **limite inferior** do ótimo, um valor abaixo do qual
+nenhuma solução consegue ficar.
 
 O problema do barco é o **bin packing** (empacotamento em caixas): guardar
 itens de tamanhos dados no menor número de caixas de capacidade C. É
@@ -38,7 +38,7 @@ de aplicar o mesmo guloso. Os itens grandes, que são os difíceis de encaixar,
 entram primeiro, e os pequenos preenchem as sobras. A garantia melhora para
 cerca de 11/9 do ótimo, mais uma constante pequena.
 
-A **cobertura de vértices** do 0187 tem um 2-aproximado curto: enquanto houver
+A **cobertura de vértices** do assunto 0187 tem um 2-aproximado curto: enquanto houver
 uma aresta `u-v` sem nenhuma ponta na cobertura, ponha **as duas pontas**
 nela. O porquê do fator 2: as arestas que o algoritmo escolhe não têm ponta em
 comum, já que, depois de escolher `u-v`, toda aresta que toca `u` ou `v` fica
@@ -50,7 +50,7 @@ O **caixeiro viajante** pede o ciclo mais curto que passa por todas as
 cidades. Na versão **métrica**, as distâncias obedecem à **desigualdade
 triangular**: ir direto de A a C nunca é mais longo que passar por B. Com
 essa hipótese existe um 2-aproximado: monte a árvore geradora mínima (Prim,
-0153), percorra-a em pré-ordem e volte ao começo. A árvore custa menos que o
+assunto 0153), percorra-a em pré-ordem e volte ao começo. A árvore custa menos que o
 ciclo ótimo, porque tirar uma aresta do ciclo deixa uma árvore. Contornar a
 árvore passa duas vezes por cada aresta, o dobro do custo dela, e pular as
 cidades repetidas só encurta, pela desigualdade triangular. Sem essa

@@ -1,6 +1,6 @@
 ## 0179 · Sondagem quadrática e dupla
 
-No endereçamento aberto do 0107, a tabela não tem listas: cada posição guarda
+No endereçamento aberto do assunto 0107, a tabela não tem listas: cada posição guarda
 uma chave ou está livre. Quando a posição calculada já está ocupada, a chave
 precisa de outro lugar, e você viu a resposta mais simples: tentar a posição
 seguinte. Ela funciona, mas cria filas de chaves grudadas que deixam a tabela
@@ -15,7 +15,7 @@ sequência e para na primeira posição livre. A busca refaz o mesmo caminho e
 para quando acha a chave ou quando encontra uma posição livre, porque a chave
 teria sido guardada ali (CORMEN et al., 2024, cap. 11).
 
-A **sondagem linear** é a do 0107: `h(k, i) = (h'(k) + i) mod m`, com `h'(k)`
+A **sondagem linear** é a do assunto 0107: `h(k, i) = (h'(k) + i) mod m`, com `h'(k)`
 a posição inicial e `m` o tamanho da tabela. O defeito dela se chama
 **agrupamento primário**. As posições ocupadas formam blocos contínuos, e
 toda chave que cai em qualquer ponto de um bloco anda até o fim dele e o

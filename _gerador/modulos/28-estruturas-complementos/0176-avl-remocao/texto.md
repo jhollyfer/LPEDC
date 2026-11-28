@@ -1,23 +1,23 @@
 ## 0176 · AVL: remoção
 
-A AVL do 0101 sabe receber chaves sem perder o equilíbrio. Só que dado também
+A AVL do assunto 0101 sabe receber chaves sem perder o equilíbrio. Só que dado também
 sai: o pedido entregue deixa a fila da cozinha, o cliente cancela a conta. Se
 a remoção for a da BST comum, um lado da árvore pode encolher até o fator de
 algum nó chegar a 2 ou -2, e a garantia de altura O(log n) se perde. Este
 assunto mostra como tirar um nó e consertar a árvore no caminho de volta.
 
-A primeira parte é igual à remoção da BST do 0100, com três casos. Se o nó é
+A primeira parte é igual à remoção da BST do assunto 0100, com três casos. Se o nó é
 folha, ele some. Se tem um filho só, esse filho ocupa o lugar dele, e a
 subárvore do filho já é AVL. Se tem dois filhos, o nó não pode sumir sem
 deixar dois órfãos; então você copia para ele a chave do **sucessor** (o
-mínimo da subárvore direita, visto no 0175) e remove o sucessor lá embaixo,
+mínimo da subárvore direita, visto no assunto 0175) e remove o sucessor lá embaixo,
 onde ele tem no máximo um filho (SZWARCFITER; MARKENZON, 2010).
 
 Tirar um nó **encurta** um caminho da árvore. Os ancestrais do nó removido
 podem ter perdido um nível de um lado, e o fator deles muda. O conserto segue
 a ideia da inserção: na **volta da recursão**, cada ancestral recalcula a
 própria altura, confere o fator e, se ele passou de 1 ou de -1, faz uma das
-rotações do 0101 (ADELSON-VELSKY; LANDIS, 1962). Como a remoção é recursiva,
+rotações do assunto 0101 (ADELSON-VELSKY; LANDIS, 1962). Como a remoção é recursiva,
 a volta passa por todos os ancestrais, um por um, até a raiz.
 
 Duas coisas mudam em relação à inserção, e a prova cobra as duas. A primeira é

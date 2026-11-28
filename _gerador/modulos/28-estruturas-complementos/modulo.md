@@ -196,7 +196,7 @@ desempate (nome ou matrícula) deixa a ordem determinada.
 
 </details>
 
-**11. Custos da agenda.** Na agenda do 0181, com n pacientes cadastrados, c
+**11. Custos da agenda.** Na agenda do assunto 0181, com n pacientes cadastrados, c
 horários na árvore e f pessoas na fila, qual é o custo de: cadastrar,
 marcar, achar a próxima consulta depois de certa hora, cancelar com fila e
 listar k consultas de um intervalo?
@@ -214,7 +214,7 @@ O(1) + a marcação do primeiro da fila. Intervalo: **O(log c + k)**.
 ## Questões no estilo da prova
 
 Questões objetivas no formato da Prova de Conhecimentos do PPGI: uma
-alternativa certa. Onde o enunciado não disser outra coisa, a raiz fica no
+alternativa certa. Quando o enunciado não disser outra coisa, a raiz fica no
 nível 1 e a folha tem altura 1.
 
 **1.** A lista duplamente encadeada abaixo é circular, com nó sentinela
@@ -247,7 +247,7 @@ Qual é o defeito?
 conteúdo dele: é uso depois de liberar, comportamento indefinido (o valgrind
 acusa "Invalid read", e o gcc avisa com `-Wall`). A ordem certa é religar os
 vizinhos e só então liberar. Com a sentinela, o único nó não pede caso
-especial (A), e a ordem das duas religações tanto faz (C). Veja 0174.
+especial (A), e a ordem das duas religações tanto faz (C). Veja o assunto 0174.
 
 </details>
 
@@ -268,7 +268,7 @@ Cormen (com ponteiro para o pai), quais são o sucessor do 45 e o sucessor do
 tem o 55 à direita, e o mínimo a partir dele, descendo pela esquerda, é o 50
 (o 55 é só o filho direito, não o mínimo). O 60 tem o 85 à direita, e o 85
 tem o 75 à esquerda. Sem filho direito, sobe-se até o primeiro ancestral
-de quem o nó descende pela esquerda. Veja 0175.
+de quem o nó descende pela esquerda. Veja o assunto 0175.
 
 </details>
 
@@ -287,7 +287,7 @@ Qual é a altura dela e quantas folhas ela tem?
 logo a altura é 6 (folha com altura 1). As folhas são o último nível: 32,
 que é (n + 1)/2. A (A) usaria altura em arestas (5) e erraria as folhas. Se a
 prova trocasse para a altura em arestas, a resposta mudaria para 5: leia a
-convenção do enunciado. Veja 0175.
+convenção do enunciado. Veja o assunto 0175.
 
 </details>
 
@@ -308,7 +308,7 @@ nada à direita: fator 2. O filho esquerdo, 70, tem fator 1 (o 65 à esquerda
 dele): caso esquerda-esquerda, uma rotação simples à direita no 80 faz o 70
 subir, com o 65 e o 80 de filhos. A (A) deixa a árvore desequilibrada. A (C)
 e a (D) seriam o caso zigue-zague, que exigiria o 65 à direita do 70. A raiz
-continua com fator 1, sem rotação (E). Veja 0176.
+continua com fator 1, sem rotação (E). Veja o assunto 0176.
 
 </details>
 
@@ -332,7 +332,7 @@ Está(ão) correta(s):
 vezes (o recolorir é que pode subir pela árvore) e `RB-DELETE-FIXUP`, no
 máximo três. Na III, "com certeza" derruba: numa AVL, depois de rotacionar, a
 subárvore pode encolher e o desequilíbrio subir, até uma rotação por nível. É
-a diferença entre as duas árvores na remoção. Veja 0176 e 0177.
+a diferença entre as duas árvores na remoção. Veja os assuntos 0176 e 0177.
 
 </details>
 
@@ -351,7 +351,7 @@ chave `k = 350`, o valor de `h(k)` é:
 **A.** 350 · 0,6180339887 = 216,3119...; o `mod 1` fica só com a parte
 fracionária, 0,3119...; multiplicando por 1000 dá 311,9..., e o piso é 311.
 A (B) é a parte inteira, que o `mod 1` descarta; a (D), o complemento
-1 - 0,3119; a (C), o próprio `A · 1000`. Veja 0178.
+1 - 0,3119; a (C), o próprio `A · 1000`. Veja o assunto 0178.
 
 </details>
 
@@ -374,7 +374,7 @@ colisões houve ao todo?
 colisões. O 5 cai livre na 5. O 16 (também 5): 5 e 6, 1 colisão. O 27
 (também 5): 5, 6 e 5 + 4 = 9, 2 colisões. Total 0 + 1 + 2 + 3 + 0 + 1 + 2 = 9.
 Com sondagem linear, o total seria 15: a quadrática desfaz os blocos. Veja
-0179.
+o assunto 0179.
 
 </details>
 
@@ -403,7 +403,7 @@ para o fim. A II cai no "necessariamente": o passo `h₂(k)` depende da chave,
 então chaves com o mesmo `h₁` costumam andar com passos diferentes (na
 quadrática, sim, a trilha é a mesma: colisão secundária). Na III, os
 quadrados módulo um primo `m` assumem só (m + 1)/2 valores. Na IV, uma posição
-livre cortaria o caminho de quem passou por ali. Veja 0179.
+livre cortaria o caminho de quem passou por ali. Veja o assunto 0179.
 
 </details>
 
@@ -428,7 +428,7 @@ turmas 1 (Edu, Hana, Bia), 2 (Caio, Ana, Ivo, Gil) e 3 (Duda, Fabi), mantendo
 dentro de cada uma a ordem anterior. A (A) é só a passada pela turma, sem
 ordenar a nota; a (B) inverte as passadas (a turma vira o critério
 secundário); a (C) troca Ana e Ivo, o que um método não estável pode fazer; a
-(D) usa nota decrescente. Veja 0180.
+(D) usa nota decrescente. Veja o assunto 0180.
 
 </details>
 
@@ -455,9 +455,9 @@ Estão corretas:
 **C.** A I vale: a fila devolve quem entrou primeiro. A II cai no "sempre":
 se `r` for muito maior que `n` (chaves de 0 a 10^9 para mil registros), o
 n + r é pior que n log n. A III é a regra do radix LSD: a última passada manda
-e as anteriores só desempatam. Na IV, a troca é a distância e pula por cima de
+e as anteriores só desempatam. Na IV, a troca é à distância e pula por cima de
 iguais: em `2a 2b 1`, o 1 troca com o `2a` e o `2a` termina depois do `2b`.
-Veja 0180 e 0096.
+Veja os assuntos 0180 e 0096.
 
 </details>
 

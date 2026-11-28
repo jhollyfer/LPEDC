@@ -1,6 +1,6 @@
 # Módulo 29 · Grafos: ciclos e cortes; problemas difíceis
 
-Fecha os grafos dos módulos 16 e 23. A primeira metade (0182 a 0185) é
+Fecha os grafos dos módulos 16 e 23. A primeira metade (assuntos 0182 a 0185) é
 algoritmo: Euler, ciclo hamiltoniano, pontes e articulações, cadeia de
 matrizes. A segunda (0186 a 0189) é a teoria de P e NP, reduções e
 aproximação, e o que fazer quando o problema é difícil.
@@ -151,7 +151,7 @@ cobertura devolve?
 
 Maior clique: **2** (qualquer aresta). Maior independente: **5** (as
 pontas). Menor cobertura: **1** (o centro), e 5 + 1 = 6 = n, como manda o
-teorema do 0187. A 2-aproximação pega uma aresta e põe as duas pontas:
+teorema do assunto 0187. A 2-aproximação pega uma aresta e põe as duas pontas:
 **2**, exatamente o dobro do ótimo.
 
 </details>
@@ -217,7 +217,7 @@ Cinco vértices têm graus 3, 3, 4, 2 e 2. Qual o grau do sexto?
 <details><summary>Gabarito</summary>
 
 **(D)**. Pelo lema do aperto de mãos, a soma dos graus é 2 × 9 = 18. Os
-cinco somam 14, então o sexto tem grau 4. Veja 0182.
+cinco somam 14, então o sexto tem grau 4. Veja o assunto 0182.
 
 </details>
 
@@ -233,7 +233,7 @@ cinco somam 14, então o sexto tem grau 4. Veja 0182.
 
 **(E)**. No K5 todo vértice tem grau 4 (par) e o grafo é conexo. K4, K3,3 e
 o cubo têm todos os graus iguais a 3; a casinha tem dois vértices de grau 3
-(tem trajeto aberto, não circuito). Veja 0182.
+(tem trajeto aberto, não circuito). Veja o assunto 0182.
 
 </details>
 
@@ -270,7 +270,7 @@ int main(void) {
 <details><summary>Gabarito</summary>
 
 **(A)**. Os graus são 2, 4, 4, 2, 2: nenhum ímpar. (O programa não confere a
-conexidade, mas este grafo é conexo.) Veja 0182.
+conexidade, mas este grafo é conexo.) Veja o assunto 0182.
 
 </details>
 
@@ -296,7 +296,7 @@ Marque a alternativa **CORRETA**.
 **(C)**. I e II são verdadeiras. III é falsa: a gravata do A365 tem todos os
 graus pares (circuito euleriano) e nenhum ciclo hamiltoniano. Para o
 hamiltoniano não se conhece teste rápido, só o verificador polinomial. Veja
-0183 e 0186.
+os assuntos 0183 e 0186.
 
 </details>
 
@@ -337,7 +337,7 @@ int main(void) {
 
 **(B)**. São dois triângulos (0-1-2 e 3-4-5) ligados pela aresta 2-3, a única
 ponte. Dentro de cada triângulo há caminho alternativo, então `low[v]` volta
-ao ancestral e o teste `low[v] > tin[u]` falha. Veja 0184.
+ao ancestral e o teste `low[v] > tin[u]` falha. Veja o assunto 0184.
 
 </details>
 
@@ -355,7 +355,7 @@ Qual o menor número de multiplicações escalares para calcular A1 A2 A3 A4?
 **(A)**. A ordem ótima é `(A1 A2)(A3 A4)`: 150 + 180 + 5 · 3 · 5 = 405. Da
 esquerda para a direita custaria 150 + 180 + 300 = 630; `A1 (A2 (A3 A4))`,
 580. O 330 é `m[1][3]` (e também `m[2][4]`), não a cadeia inteira. Veja
-0185.
+o assunto 0185.
 
 </details>
 
@@ -380,7 +380,7 @@ Marque a alternativa **CORRETA**.
 **(D)**. NP é "verificável em tempo polinomial", não "não polinomial" (II é
 falsa), e todo problema de P é verificável rápido (I). III é a razão de se
 procurar um algoritmo rápido para qualquer NP-completo. IV é falsa: P versus
-NP está em aberto. Veja 0186.
+NP está em aberto. Veja o assunto 0186.
 
 </details>
 
@@ -397,7 +397,7 @@ NP está em aberto. Veja 0186.
 **(C)**. Se um NP-completo Y satisfaz Y ≤p X, um algoritmo rápido para X
 resolveria Y. A alternativa (A) é o sentido errado: mostra só que X não é
 mais difícil que SAT. (D) mostra que X está em NP, não que é difícil.
-Veja 0187.
+Veja o assunto 0187.
 
 </details>
 
@@ -416,7 +416,7 @@ Veja 0187.
 **(B)**. S é independente em G ⇔ S é clique no complemento ⇔ V − S é
 cobertura de G. Maior independente com 4 dá maior clique do complemento com
 4 e menor cobertura com 10 − 4 = 6. Sobre a clique do próprio G nada se
-conclui (A). Veja 0187.
+conclui (A). Veja o assunto 0187.
 
 </details>
 
@@ -449,7 +449,7 @@ int main(void) {
 
 **(E)**. As caixas ficam (5 5), (7 2 1), (4 2), (5) e (6). O limite inferior
 é 37 / 10 → 4, e 4 caixas são possíveis, por exemplo (5 5), (7 2 1),
-(6 4) e (5 2): o first fit não é ótimo, mas tem garantia. Veja 0188.
+(6 4) e (5 2): o first fit não é ótimo, mas tem garantia. Veja o assunto 0188.
 
 </details>
 
