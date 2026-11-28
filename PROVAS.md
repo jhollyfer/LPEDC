@@ -101,7 +101,9 @@ Resolva cada prova inteira no caderno e só depois confira a tabela.
 - Q08: a letra B está cortada e D e E repetem o texto no próprio caderno. A resposta A não depende disso.
 - Q01: se o autor contou comparações e não iterações do laço, a conta é a mesma (9).
 - Q07: a altura em arestas (Cormen) seria 4; o enunciado define raiz no nível 1, então vale 5.
+
 ### Edital 024/2017
+
 | Q | Letra | Formato | Tópico | Assuntos | Por quê |
 |---|---|---|---|---|---|
 | 01 | A | afirmações | 3 | [0101](14-arvores.md), [0082](12-pilhas-e-filas.md), [0076](11-listas.md), [0106](15-hash.md) | I e IV verdadeiras; II falsa (pilha só remove do topo), III falsa (array é contíguo, lista não). |
@@ -133,6 +135,7 @@ Resolva cada prova inteira no caderno e só depois confira a tabela.
 - Q20: alternativas iguais às da 053/2016 Q06; a certa é a que cita próximo e anterior.
 
 ### Edital 055/2017
+
 | Q | Letra | Formato | Tópico | Assuntos | Por quê |
 |---|---|---|---|---|---|
 | 01 | E | simulação | 1 | [0032](04-funcoes.md) | Gabarito oficial E. Letra conferida com o recorte da prova em `provas-ppgi-ufam/`; o porquê de cada alternativa está no quiz. |
@@ -162,7 +165,9 @@ Resolva cada prova inteira no caderno e só depois confira a tabela.
 - Q15: a II pede mais que √n comparações, não mais que n. Com todas as chaves na mesma lista a busca faz até n comparações, que passa de √n; por isso a II é verdadeira e a letra B da banca está certa.
 - Q13: E depende de contar a pilha de recursão do quicksort como espaço extra, o que é o padrão do Cormen.
 - Q18: gabarito defensável é E; C só serviria se fila inserisse no início e retirasse no fim.
+
 ### Edital 023/2018
+
 | Q | Letra | Formato | Tópico | Assuntos | Por quê |
 |---|---|---|---|---|---|
 | 01 | C | cálculo | 2, 7 | [0094](13-busca-e-ordenacao.md), [0072](10-analise.md) | Intercalar dois vetores ordenados copia 2N elementos, então O(N) mesmo no melhor caso. |
@@ -195,6 +200,7 @@ Resolva cada prova inteira no caderno e só depois confira a tabela.
 - Q17: a pergunta pede a alternativa que lista só as afirmações incorretas.
 
 ### Edital 061/2018
+
 | Q | Letra | Formato | Tópico | Assuntos | Por quê |
 |---|---|---|---|---|---|
 | 01 | B | cálculo | 5 | [0105](15-hash.md), [0178](28-estruturas-complementos.md) | `x mod 12000` cobre exatamente 0 a 11.999; a A só gera 1000 endereços. |
@@ -226,6 +232,7 @@ Resolva cada prova inteira no caderno e só depois confira a tabela.
 - Q17: com I, II e III verdadeiras, nenhuma alternativa serve (a E diz que nenhuma é verdadeira). Anulada.
 - Q18: a III é discutível (hash encadeado ocupa mais espaço que árvore B em memória?). Fica E (I e II); a alternativa A só vale se a III for aceita.
 - Q20: o caderno traz as alternativas (D e E repetidas, ambas "III e IV"). A letra A é a da folha oficial.
+
 ### Edital 033/2019
 
 | Q | Letra | Formato | Tópico | Assuntos | Por quê |
@@ -291,7 +298,9 @@ Resolva cada prova inteira no caderno e só depois confira a tabela.
 - Q08: heapsort com elementos todos iguais também é O(n) (o max-heapify para na hora). A e B são defensáveis; B é a esperada.
 - Q11: C também é questionável (folha não tem filhos, então "sempre chaves + 1" só vale em nó interno).
 - Q12: figura completa no caderno: A e C são AVL, B não é (50 com esquerda de altura 2 e direita vazia).
+
 ### Edital 057/2022 (gabarito oficial)
+
 | Q | Letra | Formato | Tópico | Assuntos | Por quê |
 |---|---|---|---|---|---|
 | 01 | d | código | 3 | [0039](05-vetores-e-strings.md) | (Python) produto escalar 0·1+2·0+0·3+0·4+5·0 = 0; rodado. |
@@ -324,6 +333,7 @@ Resolva cada prova inteira no caderno e só depois confira a tabela.
 - Q06 e Q08 são Python mas o conteúdo é de C (alias de ponteiro, Fibonacci recursivo). Q01 também.
 
 ### Edital 020/2023 (gabarito oficial)
+
 | Q | Letra | Formato | Tópico | Assuntos | Por quê |
 |---|---|---|---|---|---|
 | 01 | C | cálculo | 6 | [0090](13-busca-e-ordenacao.md) | 10 elementos: ⌊log2 10⌋ + 1 = 4 comparações no pior caso. |
@@ -342,6 +352,7 @@ Resolva cada prova inteira no caderno e só depois confira a tabela.
 - Q04 e Q05: o caderno numera os itens como a, b, c, mas as alternativas falam em I, II, III.
 
 ### Edital 071/2023 (gabarito oficial)
+
 | Q | Letra | Formato | Tópico | Assuntos | Por quê |
 |---|---|---|---|---|---|
 | 01 | anulada | código | 7 | [0092](13-busca-e-ordenacao.md) | O laço interno começa em j = 0 em vez de i+1 (rodado: {5,3,4,1,2} sai 3 4 5 1 2), faltam `;` e `}`. Provavelmente anulada por não compilar e ter mais de um erro. |
@@ -353,11 +364,11 @@ Resolva cada prova inteira no caderno e só depois confira a tabela.
 | 07 | anulada | afirmações | 4 | [0177](28-estruturas-complementos.md), [0101](14-arvores.md) | Altura máxima é 2·log(n+1), não log n (I falsa); II é defensável e III falsa; texto ambíguo. Provavelmente anulada por ambiguidade. |
 | 08 | D | afirmações | 3 | [0083](12-pilhas-e-filas.md) | Pilha retira o último inserido (10), em custo constante na cabeça da lista. |
 | 09 | B | conceito | 6 | [0090](13-busca-e-ordenacao.md), [0075](11-listas.md) | Vetor ordenado: busca binária O(log n); inserir e remover deslocam elementos, O(n). |
-| 10 | anulada | afirmações | 7 | [0093](13-busca-e-ordenacao.md), [0094](13-busca-e-ordenacao.md), [0095](13-busca-e-ordenacao.md) | I falsa (quicksort tem pior pior caso); III é confusa por "menor custo" empatar com o heap/merge e II usa "um décimo de log N". Provavelmente anulada por redação. |
+| 10 | anulada | afirmações | 7 | [0093](13-busca-e-ordenacao.md), [0094](13-busca-e-ordenacao.md), [0095](13-busca-e-ordenacao.md) | I falsa (o pior caso do quicksort, O(n²), é pior que o dos outros dois); III é confusa por "menor custo" empatar com o heap/merge e II usa "um décimo de log N". Provavelmente anulada por redação. |
 | 11 | D | cálculo | 3 | [0075](11-listas.md), [0090](13-busca-e-ordenacao.md) | Inserir e remover deslocam elementos O(n); busca binária O(log n). |
 | 12 | B | simulação | 7 | [0095](13-busca-e-ordenacao.md) | Só o 9 da última posição tem tudo à esquerda menor ou igual. Os outros candidatos violam a partição. |
 | 13 | C | simulação | 5 | [0106](15-hash.md) | 2→2, 5→0, 9→4, 20→0 (colide), 7→2 (colide): duas colisões. |
-| 14 | D | simulação | 4 | [0099](14-arvores.md) | Caminhos 10-5-7 e 10-20-30 têm 3 nós; altura máxima 3 comparações. |
+| 14 | D | simulação | 4 | [0099](14-arvores.md) | Os caminhos mais longos, 10-5-7 e 10-20-30, têm 3 nós: a busca faz no máximo 3 comparações. |
 | 15 | B | código | 6 | [0090](13-busca-e-ordenacao.md) | (Python) busca binária em vetor desordenado procurando 100: sempre vai para a direita (30, 50, 60, 70) e devolve -1; rodado. |
 | 16 | A | cálculo | 5 | [0106](15-hash.md), [0101](14-arvores.md) | Sem chave repetida, inserir exige varrer a lista, O(n), e buscar O(n); com rubro-negra, ambos O(log n). |
 | 17 | C | simulação | 6 | [0090](13-busca-e-ordenacao.md) | (Python) busca de 70: 4 chamadas, rodado. |
@@ -366,12 +377,13 @@ Resolva cada prova inteira no caderno e só depois confira a tabela.
 | 20 | B | código | 1 | [0029](04-funcoes.md), [0050](06-ponteiros.md) | (Python) fechamento: 5·3 = 15; rodado. Em C, o equivalente é ponteiro para função (0050), sem closure. |
 
 #### Observações
-- Q01 anulada: o código tem erro de sintaxe e de lógica; não vejo discordância da anulação.
-- Q07 e Q10: motivos de anulação são conjectura minha.
-- Q12: concordo com B; confere com as quatro alternativas.
+- Q01 anulada: o código tem erro de sintaxe e de lógica, o que justifica a anulação.
+- Q07 e Q10: a banca não publicou o motivo da anulação; o da tabela é hipótese do curso.
+- Q12: a resolução do curso também dá B, conferida contra as quatro alternativas.
 - Q15, Q17 a Q20 rodadas com `python3 -I`; todas batem com o gabarito oficial. Sem discordância das letras oficiais.
 
 ### Edital 031/2024 (gabarito oficial)
+
 | Q | Letra | Formato | Tópico | Assuntos | Por quê |
 |---|---|---|---|---|---|
 | 01 | anulada | código | 7 | [0093](13-busca-e-ordenacao.md), [0092](13-busca-e-ordenacao.md) | Insertion sort com `v[j] = k` no lugar de `v[j+1] = k`; trocando essa linha ordena (rodado em C). A C parece a pretendida. |
@@ -397,11 +409,12 @@ Resolva cada prova inteira no caderno e só depois confira a tabela.
 
 #### Observações
 - Letras do gabarito final da banca (folha marcada com X). O curso resolveu as 17 não anuladas antes de ver o gabarito e chegou às mesmas letras.
-- Q01, Q07 e Q16 anuladas; os motivos não foram publicados, e os sugeridos na tabela são conjectura minha.
+- Q01, Q07 e Q16 anuladas; os motivos não foram publicados, e os da tabela são hipótese do curso.
 - Q11 e Q12 usam a mesma função; Q12 é o valor, Q11 o número de chamadas.
 - Q20: no caderno as aspas dos `printf` e `scanf` são tipográficas (“ ”) nas quatro alternativas; no `.md` foram trocadas por aspas retas.
 
 ### Edital 092/2024 (gabarito oficial)
+
 | Q | Letra | Formato | Tópico | Assuntos | Por quê |
 |---|---|---|---|---|---|
 | 01 | A | código | 1 | [0022](03-repeticoes.md), [0024](03-repeticoes.md) | 3 voltas fora (i = 2, 3, 4) × 2 dentro (j = 1, 2) = 6; compilado com gcc. |
@@ -432,6 +445,7 @@ Resolva cada prova inteira no caderno e só depois confira a tabela.
 - Q11 e Q12: "a linha em negrito" é a do `while`; o curso conta avaliações da condição.
 
 ### Edital 048/2025 (gabarito oficial)
+
 | Q | Letra | Formato | Tópico | Assuntos | Por quê |
 |---|---|---|---|---|---|
 | 01 | B | simulação | 3.3 | [0082](12-pilhas-e-filas.md) | Quatro Visitar e dois Voltar: sobram UFAM e PPGI. |
@@ -457,11 +471,12 @@ Resolva cada prova inteira no caderno e só depois confira a tabela.
 
 #### Observações
 - Caderno da seleção 2025/2, aplicado em 15/08/2025; letras do gabarito final. O curso chegou às mesmas letras nas 17 questões válidas.
-- Q05, Q06 e Q19: os motivos de anulação são conjectura minha.
-- Q13: a D também é uma ABB válida (o 40 sobe e o 20 desce para baixo do 35), mas não sai da remoção por sucessor ou predecessor; concordo com a C.
+- Q05, Q06 e Q19: a banca não publicou o motivo da anulação; o da tabela é hipótese do curso.
+- Q13: a D também é uma ABB válida (o 40 sobe e o 20 desce para baixo do 35), mas não sai da remoção por sucessor ou predecessor; a resposta é a C.
 - Q06: o caderno traz "pode pode ter sido".
 
 ### Edital 098/2025 (gabarito oficial)
+
 | Q | Letra | Formato | Tópico | Assuntos | Por quê |
 |---|---|---|---|---|---|
 | 01 | C | cálculo | 2 | [0071](10-analise.md), [0024](03-repeticoes.md) | 10 · n · n incrementos; conferido em C. |
@@ -492,6 +507,7 @@ Resolva cada prova inteira no caderno e só depois confira a tabela.
 - Q03 tem grafo, que o quiz mostra só no recorte original (o gerador não desenha grafo).
 
 ### Edital 014/2026 (gabarito oficial)
+
 | Q | Letra | Formato | Tópico | Assuntos | Por quê |
 |---|---|---|---|---|---|
 | 01 | B | cálculo | 2 | [0071](10-analise.md), [0072](10-analise.md) | Externo dobra i, interno roda i vezes: 1 + 2 + 4 + ... ≤ 2n, tempo Θ(n); só variáveis simples, espaço Θ(1). Rodado. |
@@ -518,10 +534,11 @@ Resolva cada prova inteira no caderno e só depois confira a tabela.
 #### Observações
 - O caderno publicado é escaneado; o texto foi transcrito à mão das imagens das páginas, sem trecho ilegível.
 - Letras do gabarito final de 05/06/2026. O curso resolveu as 17 não anuladas e chegou às mesmas letras.
-- Q11, Q13 e Q20: os motivos das anulações são conjectura minha; nas três, a análise indica A, só a III e A, respectivamente.
+- Q11, Q13 e Q20: os motivos das anulações são hipótese do curso; nas três, a análise indica A, só a III e A, respectivamente.
 - Q05: conferida simulando o Merge Sort (intercalação com `<=`) nas 120 permutações dos múltiplos de 3.
 
 ### Edital 070/2026 (gabarito preliminar)
+
 | Q | Letra | Formato | Tópico | Assuntos | Por quê |
 |---|---|---|---|---|---|
 | 01 | C | simulação | 4 | [0098](14-arvores.md), [0100](14-arvores.md) | O percurso em ordem da ABB é a lista crescente das chaves; sem o 13: 2, 3, 7, 8, 12, 17, 19, 20, 21. |
