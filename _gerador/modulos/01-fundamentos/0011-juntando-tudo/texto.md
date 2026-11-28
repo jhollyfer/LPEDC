@@ -29,15 +29,16 @@ meses. Conferir é assunto do módulo 02, com as condicionais; repetir é do
 módulo 03, com os laços.
 
 O programa do exemplo junta as peças assim. A tarifa e a taxa fixa viram
-constantes com `#define` (0004), para mudar num lugar só. As leituras do
-relógio são `int` e o dinheiro é `double` (0002). O `scanf` leva `&` em
-cada variável, e o seu retorno fica guardado (0006). No processamento
-entram o `+=` (0009), um **cast** para a média por dia não virar divisão
-inteira (0008) e o `ceil` (0010) para arredondar o centavo para cima, já que
-ninguém quer pagar um centavo a menos e deixar a conta descoberta. Na saída,
-o `printf` usa largura e duas casas para alinhar as colunas (0005).
+constantes com `#define` (assunto 0004), para mudar num lugar só. As leituras
+do relógio são `int` e o dinheiro é `double` (assunto 0002). O `scanf` leva
+`&` em cada variável, e o seu retorno fica guardado (assunto 0006). No
+processamento entram o `+=` (assunto 0009), um **cast** para a média por dia
+não virar divisão inteira (assunto 0008) e o `ceil` (assunto 0010) para
+arredondar o centavo para cima, já que ninguém quer pagar um centavo a menos
+e deixar a conta descoberta. Na saída, o `printf` usa largura e duas casas
+para alinhar as colunas (assunto 0005).
 
-Como saber se a fórmula está certa antes de confiar nela? Com o **teste de
+Para conferir se a fórmula está certa, existe o **teste de
 mesa**: você executa o programa no papel, uma linha de cada vez, e anota
 numa tabela o valor de cada variável depois de cada passo (CARVALHO, 2010).
 O teste de mesa obriga você a fazer a conta que o computador faria, com os

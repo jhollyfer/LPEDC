@@ -33,13 +33,13 @@ printf("%s\n", qtd == 1 ? "item" : "itens"); // escolhe um texto
 ```
 
 O C avalia primeiro a condição e depois **só um** dos lados, o escolhido. O
-outro nem é calculado, como no curto-circuito do 0013. Isso torna seguro
+outro nem é calculado, como no curto-circuito do assunto 0013. Isso torna seguro
 escrever `b != 0 ? a / b : 0`: quando `b` é zero, a divisão nunca acontece
 (KERNIGHAN; RITCHIE, 1988, cap. 2).
 
 Como o ternário devolve um valor só, esse valor precisa ter um tipo só. Os
 dois lados são convertidos para um **tipo comum**, pelas regras de
-conversão do 0008. Em `n > 0 ? n : 0.5`, com `n` inteiro, o resultado é
+conversão do assunto 0008. Em `n > 0 ? n : 0.5`, com `n` inteiro, o resultado é
 `double` mesmo quando quem sai é o `n` (KERNIGHAN; RITCHIE, 1988, cap. 2).
 O mais simples é manter os dois lados do mesmo tipo.
 
@@ -49,7 +49,7 @@ operadores da mesma linha aparecem juntos, quem decide é a
 **associatividade**, o sentido em que a conta é feita: `a - b - c` é
 `(a - b) - c`, da esquerda para a direita, e `a = b = c` é `a = (b = c)`,
 da direita para a esquerda (CPPREFERENCE, s.d.). A tabela completa, com os
-operadores de bits e de ponteiros, está no 0170.
+operadores de bits e de ponteiros, está no assunto 0170.
 
 | Operadores | Associatividade |
 | --- | --- |
@@ -64,7 +64,7 @@ operadores de bits e de ponteiros, está no 0170.
 | `?:` | direita → esquerda |
 | `=` `+=` `-=` `*=` `/=` `%=` | direita → esquerda |
 
-Repare onde o `?:` ficou: quase no fim, acima só da atribuição. Isso
+O `?:` ficou quase no fim, acima só da atribuição. Isso
 explica o erro do alerta abaixo. Use o ternário para escolher **um valor**
 entre dois, com uma condição curta. Se cada lado precisa fazer várias
 coisas, ou se você começa a pôr um ternário dentro de outro, volte ao

@@ -15,15 +15,14 @@ pode mudar durante a execução (DEITEL; DEITEL, 2011, cap. 2).
 O nome é para você, que escreve e lê o código. A máquina usa outra coisa: o
 **endereço**, o número do primeiro byte que o valor ocupa na memória. Você
 vê o endereço de uma variável com `&`, e o `printf` o mostra com `%p`. Por
-enquanto o endereço é só curiosidade; no módulo de ponteiros ele vira
-ferramenta.
+enquanto o endereço é só curiosidade; no módulo 06 ele vira ferramenta.
 
 O **tipo** diz quantos bytes a variável ocupa e como ler esses bytes
 (BACKES, 2013). Ele vem antes do nome e não muda depois. Os mesmos quatro
 bytes podem ser lidos como um inteiro ou como um real, e o resultado é
 completamente diferente; o tipo é que decide. A tabela mostra os quatro
 tipos básicos, com os tamanhos de um PC de 64 bits (o padrão do C só garante
-mínimos, assunto do 0003):
+mínimos, tema do assunto 0003):
 
 | Tipo | Guarda | Tamanho típico | `printf` |
 | --- | --- | --- | --- |
@@ -35,8 +34,8 @@ mínimos, assunto do 0003):
 Esses são os **tipos primitivos**, também chamados de tipos simples: cada
 variável guarda um valor só. Vetores e structs juntam vários valores numa
 variável e são os tipos **compostos**, que aparecem nos módulos 05 e 08
-(CELES; CERQUEIRA; RANGEL, 2016). Repare que o `char` também guarda um
-número, pequeno: a letra `'B'` fica na memória como o código 66.
+(CELES; CERQUEIRA; RANGEL, 2016). O `char` também guarda um número,
+pequeno: a letra `'B'` fica na memória como o código 66.
 
 Criar a variável é **declarar**: `int idade;` reserva quatro bytes e dá a
 eles o nome `idade`. Dar o primeiro valor no mesmo comando é

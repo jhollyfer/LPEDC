@@ -16,7 +16,7 @@ scanf("%d", &dia);
 ```
 
 O `&` antes do nome é a peça nova. Ele dá o **endereço** da variável, o
-lugar exato da memória em que ela mora (0002). O `scanf` não quer o valor
+lugar exato da memória em que ela mora (assunto 0002). O `scanf` não quer o valor
 de `dia`, que ainda é lixo; quer saber em que bytes escrever o número
 digitado. Por isso o `&` vai em toda variável simples no `scanf` e nunca no
 `printf`, que só precisa do valor para mostrar (DEITEL; DEITEL, 2011,

@@ -33,7 +33,7 @@ essa chamada dentro de qualquer expressão, como usaria um número.
 O `math.h`, porém, só **declara** as funções: diz o nome, o que cada uma
 recebe e o que devolve. Por isso `sqrt(144)` funciona mesmo com um `int`: o
 compilador lê a declaração e converte o 144 para `double`. O código das
-funções mora em outro lugar, na biblioteca `libm`, e o ligador (0001) só a
+funções mora em outro lugar, na biblioteca `libm`, e o ligador (assunto 0001) só a
 junta ao programa se você pedir com `-lm` no fim do comando do `gcc` (GNU,
 s.d.). Sem isso, a compilação para com `undefined reference to 'pow'`. As
 flags de estudo do curso já incluem o `-lm`.
@@ -43,7 +43,7 @@ os negativos. O `floor` sempre desce, rumo ao menos infinito:
 `floor(-2.3)` é -3. O `ceil` sempre sobe: `ceil(-2.7)` é -2. O `round` vai
 para o inteiro mais perto, e quando está bem no meio vai para longe do
 zero: `round(2.5)` é 3 e `round(-2.5)` é -3 (DEITEL; DEITEL, 2011,
-cap. 5). O cast do 0008 é uma quarta coisa: ele **corta** a parte
+cap. 5). O cast do assunto 0008 é uma quarta coisa: ele **corta** a parte
 fracionária, e `(int) -2.7` dá -2. Para "quantas latas preciso comprar", o
 certo é o `ceil`: 2,78 latas viram 3.
 

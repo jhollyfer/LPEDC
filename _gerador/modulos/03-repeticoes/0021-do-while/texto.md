@@ -1,7 +1,7 @@
 ## 0021 · Do-while
 
 A geladeira custa R$ 1.200 e o app pergunta: "em quantas parcelas (1 a 12)?".
-Você digita 15, ele recusa e pergunta de novo. Repare na ordem: o app precisa
+Você digita 15, ele recusa e pergunta de novo. A ordem importa: o app precisa
 fazer a pergunta pelo menos uma vez antes de ter algo para conferir. Com o
 `while` do assunto 0020, a conferência vem antes de tudo, e você teria de
 inventar um valor inválido só para entrar no laço (`parcelas = 0`). O truque
@@ -60,7 +60,7 @@ ou "até" antes de contar as voltas.
 
 A geladeira de R$ 1.200 em 1 a 12 parcelas. A pessoa digita 0, 15 e 4: os
 dois primeiros caem fora da faixa e o programa pergunta de novo; o 4 passa. O
-`if` em volta do `scanf` confere se chegou um número (0006):
+`if` em volta do `scanf` confere se chegou um número (assunto 0006):
 
 {{ideia}}
 

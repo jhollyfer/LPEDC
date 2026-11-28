@@ -1,6 +1,6 @@
 ## 0018 · switch, case, break e fall-through
 
-O `else if` do 0016 resolve faixas: até 60, até 72, até 90. Há um outro
+O `else if` do assunto 0016 resolve faixas: até 60, até 72, até 90. Há um outro
 tipo de escolha, mais simples, em que você só quer saber **qual valor
 exato** chegou. A opção 1, 2 ou 3 de um menu; a letra S ou N de uma
 resposta. Dá para fazer com `else if`, repetindo `codigo == 1`,
@@ -32,7 +32,7 @@ default:
 
 Em troca dessa rapidez, as regras são mais rígidas que as do `if`. A
 expressão do `switch` tem de ser **inteira**: `int`, `char` (que é um
-número, 0002) ou parecido. Um `double` ou um texto não compilam (DEITEL;
+número, assunto 0002) ou parecido. Um `double` ou um texto não compilam (DEITEL;
 DEITEL, 2011, cap. 4). Cada `case` leva uma **constante**, um valor
 conhecido já na hora de compilar, como `case 2:` ou `case 'S':`. Por isso
 `case x:`, com uma variável, e `case > 10:`, com uma comparação, não
@@ -53,7 +53,7 @@ cap. 4). Esse atravessar tem nome, **fall-through**, "cair através". O
 `break` é a ordem de sair do `switch` naquele ponto; por isso ele aparece
 no fim de quase todo `case`.
 
-Às vezes o fall-through é exatamente o que você quer. Vários `case`
+Às vezes o fall-through é o que você quer. Vários `case`
 empilhados, sem nada entre eles, dividem o mesmo trecho: `case 'S':
 case 's':` aceita a resposta em maiúscula e em minúscula. Se o
 fall-through for de propósito e houver código no meio do caminho, avise

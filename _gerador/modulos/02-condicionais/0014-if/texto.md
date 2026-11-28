@@ -1,6 +1,6 @@
 ## 0014 · if
 
-Com as comparações (0012) e os operadores lógicos (0013), o programa já
+Com as comparações (assunto 0012) e os operadores lógicos (assunto 0013), o programa já
 sabe fazer perguntas e calcular a resposta, mas ainda não sabe agir
 diferente conforme ela. Todo programa até aqui executava as mesmas linhas,
 sempre. O `if` é o primeiro comando que muda o caminho: ele deixa um trecho
@@ -15,7 +15,7 @@ resposta; o resto acontece de qualquer jeito.
 Esse "só se" é o **`if`**, a **seleção simples**. Quando a condição é
 verdadeira, o programa executa o bloco do `if`; quando é falsa, pula o
 bloco inteiro e continua na linha seguinte. É um passo extra ou nada
-(DEITEL; DEITEL, 2011, cap. 3). Não há "senão" aqui; ele chega no 0015.
+(DEITEL; DEITEL, 2011, cap. 3). Não há "senão" aqui; ele chega no assunto 0015.
 
 ```c
 if (condição) {
@@ -27,7 +27,7 @@ if (condição) {
 A **condição** vem entre parênteses e pode ser qualquer expressão que dê um
 número. Pode ser uma comparação, como `total >= 200`; uma combinação lógica,
 como `idade >= 18 && tem_cnh`; ou uma variável sozinha. Vale a regra do
-0012: **zero é falso, o resto é verdade** (BACKES, 2013, cap. 4). Assim,
+assunto 0012: **zero é falso, o resto é verdade** (BACKES, 2013, cap. 4). Assim,
 `if (saldo)` equivale a `if (saldo != 0)`, e `if (!saldo)` equivale a
 `if (saldo == 0)`. As duas formas funcionam; a segunda deixa a pergunta
 mais explícita.

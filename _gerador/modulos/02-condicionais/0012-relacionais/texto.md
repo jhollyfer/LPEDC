@@ -13,7 +13,7 @@ pontos pela vitória, 1 pelo empate, 0 pela derrota.
 Para fazer essas perguntas, o C tem seis **operadores relacionais**, que
 comparam dois valores: `>` (maior), `<` (menor), `>=` (maior ou igual),
 `<=` (menor ou igual), `==` (igual, com dois sinais) e `!=` (diferente)
-(DEITEL; DEITEL, 2011, cap. 2). Toda decisão do curso começa num deles.
+(DEITEL; DEITEL, 2011, cap. 2).
 
 | Operador | Pergunta | Com o placar 2 x 1 |
 | --- | --- | --- |
@@ -24,7 +24,7 @@ comparam dois valores: `>` (maior), `<` (menor), `>=` (maior ou igual),
 | `==` | igual? (dois sinais!) | `2 == 1` vale 0 |
 | `!=` | diferente? | `2 != 1` vale 1 |
 
-Repare na última coluna: a resposta sai como um número. No C, uma
+Na última coluna, a resposta sai como um número. No C, uma
 comparação produz um `int` que vale **1** quando é verdade e **0** quando
 é mentira (KERNIGHAN; RITCHIE, 1988, cap. 2). Como é um número, dá
 para mostrar com `%d`, somar e multiplicar. A tabela do campeonato nem
@@ -36,7 +36,7 @@ int gm = 2, gv = 1;
 printf("%d %d %d\n", gm > gv, gm == gv, gm < gv);   // 1 0 0
 ```
 
-O caminho de volta também existe, e é ele que o `if` (0014) vai usar.
+O caminho de volta também existe, e é ele que o `if` (assunto 0014) vai usar.
 Quando o C precisa saber se um valor é verdadeiro, ele segue uma regra
 simples: **0 é falso, e qualquer outro valor é verdadeiro**. Valem como
 verdade 1, 42, -3 e até 0.5. Por isso `if (num)` é o mesmo que
@@ -46,7 +46,7 @@ Como a comparação vale número, uma comparação em cadeia não faz o que
 parece. Em `7 > 3 > 1`, o C resolve da esquerda para a direita: `7 > 3`
 vale 1, e depois `1 > 1` vale 0. A expressão inteira dá falso, apesar de 7
 ser maior que 3 e 3 maior que 1. Para juntar duas comparações, você precisa
-do E lógico do 0013.
+do E lógico do assunto 0013.
 
 Para deixar claro que uma variável guarda sim ou não, o C99 criou o
 cabeçalho **`<stdbool.h>`**, com o tipo **`bool`** e os nomes **`true`**
@@ -59,7 +59,7 @@ Por fim, três erros de escrita aparecem muito. Os símbolos `=<`, `=>` e
 O `= =` com espaço no meio também não vale. E o `=` sozinho é
 **atribuição**, não comparação (DEITEL; DEITEL, 2011, cap. 2). Leia `=`
 como "recebe" e `==` como "é igual a"; o estrago dessa troca dentro de um
-`if` aparece no 0015.
+`if` aparece no assunto 0015.
 
 > [!WARNING]
 > **Não compare `float` ou `double` com `==`.** `0.1 + 0.2 == 0.3` vale
@@ -102,6 +102,6 @@ int main(void) {
 ```
 
 O fluxograma não tem losango: comparar só **calcula** uma resposta e a guarda.
-Quem escolhe o caminho é o `if` (0014):
+Quem escolhe o caminho é o `if` (assunto 0014):
 
 {{fluxograma}}

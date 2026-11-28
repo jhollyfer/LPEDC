@@ -212,7 +212,7 @@ O gabarito oficial de 2025 não estava disponível quando este material foi mont
 
 ## Questões no estilo da prova
 
-Questões objetivas no formato da prova do PPGI: uma alternativa certa. Faça o
+Questões objetivas no formato da Prova do PPGI: uma alternativa certa. Faça o
 teste de mesa: uma linha por volta, com o valor de cada variável.
 
 **1.** Quantas vezes o corpo do laço executa, e quanto vale `i` no fim?

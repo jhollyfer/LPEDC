@@ -123,7 +123,7 @@ ternário: Boa tarde
 
 4 → Boa noite; 5 → Bom dia; 18 → Boa noite, nas duas linhas. "Boa
 noite" cobre duas faixas separadas (0 a 4 e 18 a 23): com `else if`
-começando por `hora >= 5 && hora < 12`, ela cai naturalmente no `else`. O
+começando por `hora >= 5 && hora < 12`, ela cai no `else`. O
 ternário encadeado fica `cond1 ? "Bom dia" : cond2 ? "Boa tarde" : "Boa
 noite"`: compacto, mas só vale quando cabe numa linha curta.
 
@@ -243,7 +243,7 @@ printf("%d %d %d\n", x, y, z);
 
 **(C).** `x++` vale o valor antigo de `x`, 0 (falso), e `x` vira 1. Como o
 lado esquerdo do `&&` deu falso, o **curto-circuito** pula o lado direito: o
-`y++` nunca roda. O resultado do `&&` é 0. Veja 0013 (e 0009 para o `x++`).
+`y++` nunca roda. O resultado do `&&` é 0. Veja 0013 (e o 0009 para o `x++`).
 
 </details>
 

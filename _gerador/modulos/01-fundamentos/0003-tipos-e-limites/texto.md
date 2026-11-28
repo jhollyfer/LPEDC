@@ -34,7 +34,7 @@ hexa equivale a exatamente 4 bits, e um byte cabe em dois dígitos:
 `1111 1111` é `FF`. No C, um número em hexadecimal começa com `0x`, e
 `0xFF` vale 255 (DEITEL; DEITEL, 2011).
 
-E os negativos? O C guarda os inteiros com sinal em **complemento de dois**:
+Faltam os negativos. O C guarda os inteiros com sinal em **complemento de dois**:
 o bit mais à esquerda pesa negativo. Num byte, ele vale -128 em vez de +128.
 Assim, `10000000` é -128 e `11111111` é -128 + 127 = -1 (FEOFILOFF, 2009,
 ap. C). Isso explica por que a faixa é assimétrica: há um negativo a mais,

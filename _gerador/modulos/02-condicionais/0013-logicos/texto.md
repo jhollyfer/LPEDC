@@ -15,7 +15,7 @@ Os **operadores lógicos** do C são esses três (DEITEL; DEITEL, 2011, cap.
 4). O **E**, escrito `a && b`, é verdade só quando as duas partes são
 verdade. O **OU**, `a || b`, é verdade quando pelo menos uma parte é
 verdade. O **NÃO**, `!a`, inverte: `!1` vale 0 e `!0` vale 1. Como nas
-comparações do 0012, o resultado é um `int` que vale 0 ou 1.
+comparações do assunto 0012, o resultado é um `int` que vale 0 ou 1.
 
 A **tabela-verdade** reúne todas as combinações possíveis de `a` e `b` e o
 resultado de cada operador. Vale a pena conferir uma linha de cada vez:
@@ -60,8 +60,8 @@ estudante e não é idoso". A troca do E pelo OU é o ponto que mais se
 esquece.
 
 > [!WARNING]
-> **`&` não é `&&`.** O `&` é o E **bit a bit** (0065): sem curto-circuito
-> e com precedência **menor** que a do `==`. `if (x & 1 == 0)` vira
+> **`&` não é `&&`.** O `&` é o E **bit a bit** (assunto 0065): sem
+> curto-circuito e com precedência **menor** que a do `==`. `if (x & 1 == 0)` vira
 > `x & (1 == 0)`, sempre 0. O certo é `(x & 1) == 0` ou `x % 2 == 0`. O
 > `-Wall` avisa: "suggest parentheses".
 

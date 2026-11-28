@@ -1,6 +1,6 @@
 ## 0016 · else if, if aninhado e o else pendurado
 
-O `if/else` do 0015 escolhe entre dois caminhos. Muita regra, porém, tem
+O `if/else` do assunto 0015 escolhe entre dois caminhos. Muita regra, porém, tem
 mais de duas saídas: uma nota vira conceito A, B, C ou D; uma conta de luz
 cai numa de várias faixas de tarifa. Você precisa de um jeito de fazer
 várias perguntas em sequência e ficar com a primeira que der certo.

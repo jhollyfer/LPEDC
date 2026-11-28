@@ -2,12 +2,12 @@
 
 Uma sala de cinema tem 4 fileiras, de A a D, com 5 poltronas cada. Para
 imprimir o mapa da sala, você percorre a fileira A da poltrona 1 à 5, desce
-para a B e faz tudo de novo, até a D. Repare que há duas repetições, uma
-dentro da outra: a das fileiras e, para cada fileira, a das poltronas. Um laço
+para a B e faz tudo de novo, até a D. Há duas repetições, uma dentro da
+outra: a das fileiras e, para cada fileira, a das poltronas. Um laço
 só não dá conta disso.
 
 O nome dessa construção é **laço aninhado**: o corpo de um laço contém outro
-laço inteiro (BACKES, 2013, cap. 5). A regra que governa tudo é esta: a cada
+laço inteiro (BACKES, 2013, cap. 5). A regra é esta: a cada
 volta do laço **de fora**, o laço **de dentro** roda **do começo ao fim**.
 Pense no relógio de ponteiros. O dos minutos dá uma volta completa a cada hora,
 e só então o das horas avança uma casa. O de fora é o das horas; o de dentro,
@@ -36,14 +36,14 @@ isso. Aqui a conta de voltas deixa de ser multiplicação e vira soma:
 A multiplicação também mostra o **custo** de um laço aninhado. Com 4 × 5, não
 há o que medir. Mas comparar 1.000 clientes com 1.000 pedidos, cada um contra
 cada um, dá 1 milhão de comparações. Quando o tamanho da entrada dobra, o
-trabalho quadruplica. É o crescimento quadrático, o **O(n²)** que o módulo de
-análise de algoritmos estuda (CELES; CERQUEIRA; RANGEL, 2016). Ao ver um laço
+trabalho quadruplica. É o crescimento quadrático, o **O(n²)** que o módulo 10
+estuda (CELES; CERQUEIRA; RANGEL, 2016). Ao ver um laço
 dentro de outro, faça a conta antes de rodar com dados grandes.
 
 Com dois contadores no ar, o nome pesa. Use nomes que digam quem é quem:
 `fileira` e `poltrona`, `linha` e `coluna`. Com `i` e `j`, é fácil trocar um
 pelo outro numa condição ou num `printf` sem perceber, e o programa compila do
-mesmo jeito. Lembre também que `break` e `continue` valem só para o laço mais
+mesmo jeito. E `break` e `continue` valem só para o laço mais
 interno (assunto 0023): um `break` no laço das poltronas encerra a fileira
 atual, não o mapa.
 

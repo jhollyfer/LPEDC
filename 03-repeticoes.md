@@ -323,7 +323,7 @@ C: | voltas 0, k final 10
 ### Conceito
 
 A geladeira custa R$ 1.200 e o app pergunta: "em quantas parcelas (1 a 12)?".
-Você digita 15, ele recusa e pergunta de novo. Repare na ordem: o app precisa
+Você digita 15, ele recusa e pergunta de novo. A ordem importa: o app precisa
 fazer a pergunta pelo menos uma vez antes de ter algo para conferir. Com o
 `while` do assunto 0020, a conferência vem antes de tudo, e você teria de
 inventar um valor inválido só para entrar no laço (`parcelas = 0`). O truque
@@ -382,7 +382,7 @@ ou "até" antes de contar as voltas.
 
 A geladeira de R$ 1.200 em 1 a 12 parcelas. A pessoa digita 0, 15 e 4: os
 dois primeiros caem fora da faixa e o programa pergunta de novo; o 4 passa. O
-`if` em volta do `scanf` confere se chegou um número (0006):
+`if` em volta do `scanf` confere se chegou um número (assunto 0006):
 
 <p align="center"><img src="material/0021-ideia.svg" alt="Diagrama da ideia: Do-while" width="858"></p>
 
@@ -656,8 +656,8 @@ ordem, que não é a ordem em que você lê a linha (CARVALHO, 2010). O **iníci
 (`int parcela = 1`) roda **uma vez**, antes de tudo. A **condição**
 (`parcela <= 6`) é testada antes de cada volta; se der falso, o laço acaba. Se
 der verdadeiro, roda o **corpo**. Por fim roda o **passo** (`parcela++`), e o
-fluxo volta para a condição. Repare que o passo, escrito no meio do cabeçalho,
-só acontece depois do corpo.
+fluxo volta para a condição. O passo, escrito no meio do cabeçalho, só
+acontece depois do corpo.
 
 O `for` é o `while` de cima reorganizado; o compilador trata os dois do mesmo
 jeito (KERNIGHAN; RITCHIE, 1988, cap. 3). A escolha é de leitura. Use `for`
@@ -1198,12 +1198,12 @@ Média de 3 notas: 7.83
 
 Uma sala de cinema tem 4 fileiras, de A a D, com 5 poltronas cada. Para
 imprimir o mapa da sala, você percorre a fileira A da poltrona 1 à 5, desce
-para a B e faz tudo de novo, até a D. Repare que há duas repetições, uma
-dentro da outra: a das fileiras e, para cada fileira, a das poltronas. Um laço
+para a B e faz tudo de novo, até a D. Há duas repetições, uma dentro da
+outra: a das fileiras e, para cada fileira, a das poltronas. Um laço
 só não dá conta disso.
 
 O nome dessa construção é **laço aninhado**: o corpo de um laço contém outro
-laço inteiro (BACKES, 2013, cap. 5). A regra que governa tudo é esta: a cada
+laço inteiro (BACKES, 2013, cap. 5). A regra é esta: a cada
 volta do laço **de fora**, o laço **de dentro** roda **do começo ao fim**.
 Pense no relógio de ponteiros. O dos minutos dá uma volta completa a cada hora,
 e só então o das horas avança uma casa. O de fora é o das horas; o de dentro,
@@ -1232,14 +1232,14 @@ isso. Aqui a conta de voltas deixa de ser multiplicação e vira soma:
 A multiplicação também mostra o **custo** de um laço aninhado. Com 4 × 5, não
 há o que medir. Mas comparar 1.000 clientes com 1.000 pedidos, cada um contra
 cada um, dá 1 milhão de comparações. Quando o tamanho da entrada dobra, o
-trabalho quadruplica. É o crescimento quadrático, o **O(n²)** que o módulo de
-análise de algoritmos estuda (CELES; CERQUEIRA; RANGEL, 2016). Ao ver um laço
+trabalho quadruplica. É o crescimento quadrático, o **O(n²)** que o módulo 10
+estuda (CELES; CERQUEIRA; RANGEL, 2016). Ao ver um laço
 dentro de outro, faça a conta antes de rodar com dados grandes.
 
 Com dois contadores no ar, o nome pesa. Use nomes que digam quem é quem:
 `fileira` e `poltrona`, `linha` e `coluna`. Com `i` e `j`, é fácil trocar um
 pelo outro numa condição ou num `printf` sem perceber, e o programa compila do
-mesmo jeito. Lembre também que `break` e `continue` valem só para o laço mais
+mesmo jeito. E `break` e `continue` valem só para o laço mais
 interno (assunto 0023): um `break` no laço das poltronas encerra a fileira
 atual, não o mapa.
 
@@ -1818,7 +1818,7 @@ volta é sorteado. Até aqui, todo valor vinha de uma conta ou do teclado. Para
 jogos, simulações e testes, o programa precisa de números que pareçam acaso.
 
 O problema é que o computador não sorteia. Ele é **determinístico**: a mesma
-entrada dá sempre a mesma saída. A saída é gerar números
+entrada dá sempre a mesma saída. O jeito é gerar números
 **pseudoaleatórios**, uma sequência produzida por uma conta fixa em que cada
 número sai do anterior, mas que, olhada de fora, parece não seguir regra
 nenhuma (DEITEL; DEITEL, 2011, cap. 5). Pense num baralho que vem de fábrica
@@ -3260,7 +3260,7 @@ O gabarito oficial de 2025 não estava disponível quando este material foi mont
 
 ## Questões no estilo da prova
 
-Questões objetivas no formato da prova do PPGI: uma alternativa certa. Faça o
+Questões objetivas no formato da Prova do PPGI: uma alternativa certa. Faça o
 teste de mesa: uma linha por volta, com o valor de cada variável.
 
 **1.** Quantas vezes o corpo do laço executa, e quanto vale `i` no fim?

@@ -1,6 +1,6 @@
 ## 0008 · Conversão e cast
 
-No 0007, `(a + b) / 2` perdeu os decimais porque os dois lados eram
+No assunto 0007, `(a + b) / 2` perdeu os decimais porque os dois lados eram
 inteiros. Isso vai acontecer sempre que um cálculo misturar tipos ou
 guardar um resultado num tipo diferente. Para não ser pego de surpresa, você
 precisa saber quando o C converte um valor sozinho e como pedir a conversão
@@ -25,7 +25,7 @@ variável da **esquerda**, caiba ou não. `double d = 12;` guarda 12.0, sem
 problema. `int i = 12.76;` guarda 12, porque a parte fracionária é
 **cortada**, não arredondada; `-9.99` vira -9 (BACKES, 2013, cap. 2). E um
 valor grande demais para um tipo pequeno perde bits, como o odômetro do
-0003. Com as opções do curso, o compilador não avisa nenhum desses cortes.
+assunto 0003. Com as opções do curso, o compilador não avisa nenhum desses cortes.
 
 Quando a conversão automática não basta, você escolhe a sua com o **cast**,
 ou conversão explícita: o tipo entre parênteses na frente do valor,
@@ -46,10 +46,10 @@ automática sobe o `litros` e a divisão é real.
 
 Um `int` e um `double` de mesmo valor têm bits completamente diferentes na
 memória, e o processador faz trabalho de verdade para passar de um para o
-outro. Às vezes nem cabe. O `float` guarda
-inteiros exatos só até 2²⁴ = 16.777.216: `float f = 16777217;` vira
-16777216. O `double` vai até 2⁵³. E converter para `int` um `double` maior
-que o `int` aguenta é comportamento indefinido (ISO/IEC, 2018).
+outro. Às vezes nem cabe. O `float` guarda inteiros exatos só até
+2²⁴ = 16.777.216: `float f = 16777217;` vira 16777216. O `double` vai
+até 2⁵³. E converter para `int` um `double` maior que o `int` aguenta é
+comportamento indefinido (ISO/IEC, 2018).
 
 > [!WARNING]
 > O cast precisa chegar **antes** da divisão. Em `(double) (km / litros)`,

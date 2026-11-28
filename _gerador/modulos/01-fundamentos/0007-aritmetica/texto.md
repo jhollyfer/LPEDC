@@ -1,6 +1,6 @@
 ## 0007 · Aritmética
 
-Com a entrada (0006) e a saída (0005) prontas, falta o meio do modelo:
+Com a entrada (assunto 0006) e a saída (assunto 0005) prontas, falta o meio do modelo:
 o **processamento**, calcular o que vai sair a partir do que entrou. Quase
 todo cálculo começa nas quatro operações da escola, e o C as escreve de um
 jeito familiar. Familiar demais, porque uma delas, a divisão, não se
@@ -60,7 +60,7 @@ intenção clara para quem lê.
 
 Falta a potência, e o C não tem operador para ela. O `^` existe, mas faz
 outra coisa (assunto 0065). Para elevar ao quadrado, multiplique, `x * x`,
-ou use a função `pow` do 0010 (DEITEL; DEITEL, 2011, cap. 2).
+ou use a função `pow` do assunto 0010 (DEITEL; DEITEL, 2011, cap. 2).
 
 Por último, a divisão por zero. Com inteiros, ela derruba o programa na
 hora, com a mensagem `Floating point exception`. Com `double`, o programa

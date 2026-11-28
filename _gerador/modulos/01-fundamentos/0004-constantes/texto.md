@@ -39,7 +39,7 @@ Por isso `sizeof("A")` vale 2 e `sizeof('A')` vale 4, o tamanho de um `int`.
 
 O C tem dois jeitos de dar nome a um valor fixo. O primeiro é o
 **`#define`**, uma ordem para o pré-processador, a etapa que roda antes da
-compilação (0001). Ele faz um "localizar e substituir" no texto do código:
+compilação (assunto 0001). Ele faz um "localizar e substituir" no texto do código:
 com `#define TARIFA 4.90`, cada `TARIFA` vira `4.90`, e o compilador nem
 chega a ver o nome (BACKES, 2013, cap. 2). Como é só troca de texto, o
 `#define` não tem tipo e não ocupa memória. Por convenção o nome vai em

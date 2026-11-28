@@ -374,15 +374,14 @@ pode mudar durante a execução (DEITEL; DEITEL, 2011, cap. 2).
 O nome é para você, que escreve e lê o código. A máquina usa outra coisa: o
 **endereço**, o número do primeiro byte que o valor ocupa na memória. Você
 vê o endereço de uma variável com `&`, e o `printf` o mostra com `%p`. Por
-enquanto o endereço é só curiosidade; no módulo de ponteiros ele vira
-ferramenta.
+enquanto o endereço é só curiosidade; no módulo 06 ele vira ferramenta.
 
 O **tipo** diz quantos bytes a variável ocupa e como ler esses bytes
 (BACKES, 2013). Ele vem antes do nome e não muda depois. Os mesmos quatro
 bytes podem ser lidos como um inteiro ou como um real, e o resultado é
 completamente diferente; o tipo é que decide. A tabela mostra os quatro
 tipos básicos, com os tamanhos de um PC de 64 bits (o padrão do C só garante
-mínimos, assunto do 0003):
+mínimos, tema do assunto 0003):
 
 | Tipo | Guarda | Tamanho típico | `printf` |
 | --- | --- | --- | --- |
@@ -394,8 +393,8 @@ mínimos, assunto do 0003):
 Esses são os **tipos primitivos**, também chamados de tipos simples: cada
 variável guarda um valor só. Vetores e structs juntam vários valores numa
 variável e são os tipos **compostos**, que aparecem nos módulos 05 e 08
-(CELES; CERQUEIRA; RANGEL, 2016). Repare que o `char` também guarda um
-número, pequeno: a letra `'B'` fica na memória como o código 66.
+(CELES; CERQUEIRA; RANGEL, 2016). O `char` também guarda um número,
+pequeno: a letra `'B'` fica na memória como o código 66.
 
 Criar a variável é **declarar**: `int idade;` reserva quatro bytes e dá a
 eles o nome `idade`. Dar o primeiro valor no mesmo comando é
@@ -666,7 +665,7 @@ hexa equivale a exatamente 4 bits, e um byte cabe em dois dígitos:
 `1111 1111` é `FF`. No C, um número em hexadecimal começa com `0x`, e
 `0xFF` vale 255 (DEITEL; DEITEL, 2011).
 
-E os negativos? O C guarda os inteiros com sinal em **complemento de dois**:
+Faltam os negativos. O C guarda os inteiros com sinal em **complemento de dois**:
 o bit mais à esquerda pesa negativo. Num byte, ele vale -128 em vez de +128.
 Assim, `10000000` é -128 e `11111111` é -128 + 127 = -1 (FEOFILOFF, 2009,
 ap. C). Isso explica por que a faixa é assimétrica: há um negativo a mais,
@@ -942,7 +941,7 @@ Por isso `sizeof("A")` vale 2 e `sizeof('A')` vale 4, o tamanho de um `int`.
 
 O C tem dois jeitos de dar nome a um valor fixo. O primeiro é o
 **`#define`**, uma ordem para o pré-processador, a etapa que roda antes da
-compilação (0001). Ele faz um "localizar e substituir" no texto do código:
+compilação (assunto 0001). Ele faz um "localizar e substituir" no texto do código:
 com `#define TARIFA 4.90`, cada `TARIFA` vira `4.90`, e o compilador nem
 chega a ver o nome (BACKES, 2013, cap. 2). Como é só troca de texto, o
 `#define` não tem tipo e não ocupa memória. Por convenção o nome vai em
@@ -1231,14 +1230,14 @@ os espaços depois (`%-6d` sai `42    `); o `0` troca os espaços por zeros
 
 A **precisão** vem depois de um ponto. Num real, ela é o número de casas
 decimais: `%.2f` de 3.14159 sai `3.14`. Num texto, é o máximo de caracteres:
-`%.3s` de `"Brasil"` sai `Bra`. Repare que a precisão **arredonda só na
-tela**: `%.2f` de 7.499 mostra `7.50`, mas a variável continua valendo 7.499
-na memória (DEITEL; DEITEL, 2011, cap. 9). O cálculo seguinte usa o valor
-completo, não o que você viu.
+`%.3s` de `"Brasil"` sai `Bra`. A precisão **arredonda só na tela**: `%.2f`
+de 7.499 mostra `7.50`, mas a variável continua valendo 7.499 na memória
+(DEITEL; DEITEL, 2011, cap. 9). O cálculo seguinte usa o valor completo, não
+o que você viu.
 
 Por fim, o `printf` escreve na **saída padrão**, o `stdout`, que normalmente
-é o terminal. No módulo 09, o `fprintf` usa exatamente o mesmo molde para
-escrever num arquivo, então tudo o que você aprende aqui vale lá também
+é o terminal. No módulo 09, o `fprintf` usa o mesmo molde para escrever num
+arquivo, então tudo o que você aprende aqui vale lá também
 (DEITEL; DEITEL, 2011, cap. 9).
 
 > [!WARNING]
@@ -1438,7 +1437,7 @@ scanf("%d", &dia);
 ```
 
 O `&` antes do nome é a peça nova. Ele dá o **endereço** da variável, o
-lugar exato da memória em que ela mora (0002). O `scanf` não quer o valor
+lugar exato da memória em que ela mora (assunto 0002). O `scanf` não quer o valor
 de `dia`, que ainda é lixo; quer saber em que bytes escrever o número
 digitado. Por isso o `&` vai em toda variável simples no `scanf` e nunca no
 `printf`, que só precisa do valor para mostrar (DEITEL; DEITEL, 2011,
@@ -1692,7 +1691,7 @@ lidos=0 a=0 b=0
 
 ### Conceito
 
-Com a entrada (0006) e a saída (0005) prontas, falta o meio do modelo:
+Com a entrada (assunto 0006) e a saída (assunto 0005) prontas, falta o meio do modelo:
 o **processamento**, calcular o que vai sair a partir do que entrou. Quase
 todo cálculo começa nas quatro operações da escola, e o C as escreve de um
 jeito familiar. Familiar demais, porque uma delas, a divisão, não se
@@ -1752,7 +1751,7 @@ intenção clara para quem lê.
 
 Falta a potência, e o C não tem operador para ela. O `^` existe, mas faz
 outra coisa (assunto 0065). Para elevar ao quadrado, multiplique, `x * x`,
-ou use a função `pow` do 0010 (DEITEL; DEITEL, 2011, cap. 2).
+ou use a função `pow` do assunto 0010 (DEITEL; DEITEL, 2011, cap. 2).
 
 Por último, a divisão por zero. Com inteiros, ela derruba o programa na
 hora, com a mensagem `Floating point exception`. Com `double`, o programa
@@ -1951,7 +1950,7 @@ Ao contrário: 021
 
 ### Conceito
 
-No 0007, `(a + b) / 2` perdeu os decimais porque os dois lados eram
+No assunto 0007, `(a + b) / 2` perdeu os decimais porque os dois lados eram
 inteiros. Isso vai acontecer sempre que um cálculo misturar tipos ou
 guardar um resultado num tipo diferente. Para não ser pego de surpresa, você
 precisa saber quando o C converte um valor sozinho e como pedir a conversão
@@ -1976,7 +1975,7 @@ variável da **esquerda**, caiba ou não. `double d = 12;` guarda 12.0, sem
 problema. `int i = 12.76;` guarda 12, porque a parte fracionária é
 **cortada**, não arredondada; `-9.99` vira -9 (BACKES, 2013, cap. 2). E um
 valor grande demais para um tipo pequeno perde bits, como o odômetro do
-0003. Com as opções do curso, o compilador não avisa nenhum desses cortes.
+assunto 0003. Com as opções do curso, o compilador não avisa nenhum desses cortes.
 
 Quando a conversão automática não basta, você escolhe a sua com o **cast**,
 ou conversão explícita: o tipo entre parênteses na frente do valor,
@@ -1997,10 +1996,10 @@ automática sobe o `litros` e a divisão é real.
 
 Um `int` e um `double` de mesmo valor têm bits completamente diferentes na
 memória, e o processador faz trabalho de verdade para passar de um para o
-outro. Às vezes nem cabe. O `float` guarda
-inteiros exatos só até 2²⁴ = 16.777.216: `float f = 16777217;` vira
-16777216. O `double` vai até 2⁵³. E converter para `int` um `double` maior
-que o `int` aguenta é comportamento indefinido (ISO/IEC, 2018).
+outro. Às vezes nem cabe. O `float` guarda inteiros exatos só até
+2²⁴ = 16.777.216: `float f = 16777217;` vira 16777216. O `double` vai
+até 2⁵³. E converter para `int` um `double` maior que o `int` aguenta é
+comportamento indefinido (ISO/IEC, 2018).
 
 > [!WARNING]
 > O cast precisa chegar **antes** da divisão. Em `(double) (km / litros)`,
@@ -2486,7 +2485,7 @@ essa chamada dentro de qualquer expressão, como usaria um número.
 O `math.h`, porém, só **declara** as funções: diz o nome, o que cada uma
 recebe e o que devolve. Por isso `sqrt(144)` funciona mesmo com um `int`: o
 compilador lê a declaração e converte o 144 para `double`. O código das
-funções mora em outro lugar, na biblioteca `libm`, e o ligador (0001) só a
+funções mora em outro lugar, na biblioteca `libm`, e o ligador (assunto 0001) só a
 junta ao programa se você pedir com `-lm` no fim do comando do `gcc` (GNU,
 s.d.). Sem isso, a compilação para com `undefined reference to 'pow'`. As
 flags de estudo do curso já incluem o `-lm`.
@@ -2496,7 +2495,7 @@ os negativos. O `floor` sempre desce, rumo ao menos infinito:
 `floor(-2.3)` é -3. O `ceil` sempre sobe: `ceil(-2.7)` é -2. O `round` vai
 para o inteiro mais perto, e quando está bem no meio vai para longe do
 zero: `round(2.5)` é 3 e `round(-2.5)` é -3 (DEITEL; DEITEL, 2011,
-cap. 5). O cast do 0008 é uma quarta coisa: ele **corta** a parte
+cap. 5). O cast do assunto 0008 é uma quarta coisa: ele **corta** a parte
 fracionária, e `(int) -2.7` dá -2. Para "quantas latas preciso comprar", o
 certo é o `ceil`: 2,78 latas viram 3.
 
@@ -2755,15 +2754,16 @@ meses. Conferir é assunto do módulo 02, com as condicionais; repetir é do
 módulo 03, com os laços.
 
 O programa do exemplo junta as peças assim. A tarifa e a taxa fixa viram
-constantes com `#define` (0004), para mudar num lugar só. As leituras do
-relógio são `int` e o dinheiro é `double` (0002). O `scanf` leva `&` em
-cada variável, e o seu retorno fica guardado (0006). No processamento
-entram o `+=` (0009), um **cast** para a média por dia não virar divisão
-inteira (0008) e o `ceil` (0010) para arredondar o centavo para cima, já que
-ninguém quer pagar um centavo a menos e deixar a conta descoberta. Na saída,
-o `printf` usa largura e duas casas para alinhar as colunas (0005).
+constantes com `#define` (assunto 0004), para mudar num lugar só. As leituras
+do relógio são `int` e o dinheiro é `double` (assunto 0002). O `scanf` leva
+`&` em cada variável, e o seu retorno fica guardado (assunto 0006). No
+processamento entram o `+=` (assunto 0009), um **cast** para a média por dia
+não virar divisão inteira (assunto 0008) e o `ceil` (assunto 0010) para
+arredondar o centavo para cima, já que ninguém quer pagar um centavo a menos
+e deixar a conta descoberta. Na saída, o `printf` usa largura e duas casas
+para alinhar as colunas (assunto 0005).
 
-Como saber se a fórmula está certa antes de confiar nela? Com o **teste de
+Para conferir se a fórmula está certa, existe o **teste de
 mesa**: você executa o programa no papel, uma linha de cada vez, e anota
 numa tabela o valor de cada variável depois de cada passo (CARVALHO, 2010).
 O teste de mesa obriga você a fazer a conta que o computador faria, com os
@@ -3647,13 +3647,13 @@ dá 10, que o `% 10` zera). Separe os dígitos com `/` e `%` como no E042.
 
 **4. Até onde o fatorial cabe?** Qual o maior `n` cujo fatorial cabe num
 `int`? E num `long long`? Escreva um programa que mostre os fatoriais
-multiplicando um por um e use o gcc com as flags de estudo para descobrir onde estoura.
+multiplicando um por um e use as flags de estudo para descobrir em que ponto estoura.
 
 <details><summary>Resposta</summary>
 
 **12!** = 479.001.600 cabe no `int`; 13! = 6.227.020.800 passa de `INT_MAX`.
 No `long long`, **20!** = 2.432.902.008.176.640.000 cabe; 21! não. O detector
-de comportamento indefinido do gcc com as flags de estudo acusa `signed integer overflow` na
+de comportamento indefinido das flags de estudo acusa `signed integer overflow` na
 primeira multiplicação que estoura.
 
 </details>
@@ -3741,7 +3741,7 @@ meio segundo.
 
 **10. Qual dá a volta com garantia?** Coloque os dois trechos abaixo num
 `main`, mostre `placar` e `pontos` com `printf` e rode com as flags de estudo. Depois
-conserte o trecho que o gcc com as flags de estudo acusar, mudando só o tipo da variável, para
+conserte o trecho que elas acusarem, mudando só o tipo da variável, para
 que ele mostre o valor certo, sem estourar.
 
 ```c
@@ -3754,7 +3754,7 @@ pontos += 1;
 
 <details><summary>Resposta</summary>
 
-Na primeira rodada, o gcc com as flags de estudo mostra `runtime error: signed integer overflow:
+Na primeira rodada aparece `runtime error: signed integer overflow:
 2147483647 + 1 cannot be represented in type 'int'`. Depois do conserto
 (`long long pontos`, mostrado com `%lld`):
 
@@ -3960,7 +3960,7 @@ printf("%c %d\n", ch, ch);
 
 **(A).** Um `char` é um número pequeno: `'A'` é 65 na tabela ASCII, e
 65 + 2 = 67, que é o código de `'C'`. O `%c` mostra o caractere desse código e
-o `%d` mostra o próprio número. Veja 0002 (e 0040, no módulo 05).
+o `%d` mostra o próprio número. Veja 0002 (e o 0040, no módulo 05).
 
 </details>
 

@@ -58,14 +58,14 @@ os espaços depois (`%-6d` sai `42    `); o `0` troca os espaços por zeros
 
 A **precisão** vem depois de um ponto. Num real, ela é o número de casas
 decimais: `%.2f` de 3.14159 sai `3.14`. Num texto, é o máximo de caracteres:
-`%.3s` de `"Brasil"` sai `Bra`. Repare que a precisão **arredonda só na
-tela**: `%.2f` de 7.499 mostra `7.50`, mas a variável continua valendo 7.499
-na memória (DEITEL; DEITEL, 2011, cap. 9). O cálculo seguinte usa o valor
-completo, não o que você viu.
+`%.3s` de `"Brasil"` sai `Bra`. A precisão **arredonda só na tela**: `%.2f`
+de 7.499 mostra `7.50`, mas a variável continua valendo 7.499 na memória
+(DEITEL; DEITEL, 2011, cap. 9). O cálculo seguinte usa o valor completo, não
+o que você viu.
 
 Por fim, o `printf` escreve na **saída padrão**, o `stdout`, que normalmente
-é o terminal. No módulo 09, o `fprintf` usa exatamente o mesmo molde para
-escrever num arquivo, então tudo o que você aprende aqui vale lá também
+é o terminal. No módulo 09, o `fprintf` usa o mesmo molde para escrever num
+arquivo, então tudo o que você aprende aqui vale lá também
 (DEITEL; DEITEL, 2011, cap. 9).
 
 > [!WARNING]

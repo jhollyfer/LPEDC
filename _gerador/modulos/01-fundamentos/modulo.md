@@ -123,13 +123,13 @@ dá 10, que o `% 10` zera). Separe os dígitos com `/` e `%` como no E042.
 
 **4. Até onde o fatorial cabe?** Qual o maior `n` cujo fatorial cabe num
 `int`? E num `long long`? Escreva um programa que mostre os fatoriais
-multiplicando um por um e use o gcc com as flags de estudo para descobrir onde estoura.
+multiplicando um por um e use as flags de estudo para descobrir em que ponto estoura.
 
 <details><summary>Resposta</summary>
 
 **12!** = 479.001.600 cabe no `int`; 13! = 6.227.020.800 passa de `INT_MAX`.
 No `long long`, **20!** = 2.432.902.008.176.640.000 cabe; 21! não. O detector
-de comportamento indefinido do gcc com as flags de estudo acusa `signed integer overflow` na
+de comportamento indefinido das flags de estudo acusa `signed integer overflow` na
 primeira multiplicação que estoura.
 
 </details>
@@ -217,7 +217,7 @@ meio segundo.
 
 **10. Qual dá a volta com garantia?** Coloque os dois trechos abaixo num
 `main`, mostre `placar` e `pontos` com `printf` e rode com as flags de estudo. Depois
-conserte o trecho que o gcc com as flags de estudo acusar, mudando só o tipo da variável, para
+conserte o trecho que elas acusarem, mudando só o tipo da variável, para
 que ele mostre o valor certo, sem estourar.
 
 ```c
@@ -230,7 +230,7 @@ pontos += 1;
 
 <details><summary>Resposta</summary>
 
-Na primeira rodada, o gcc com as flags de estudo mostra `runtime error: signed integer overflow:
+Na primeira rodada aparece `runtime error: signed integer overflow:
 2147483647 + 1 cannot be represented in type 'int'`. Depois do conserto
 (`long long pontos`, mostrado com `%lld`):
 
@@ -437,7 +437,7 @@ printf("%c %d\n", ch, ch);
 
 **(A).** Um `char` é um número pequeno: `'A'` é 65 na tabela ASCII, e
 65 + 2 = 67, que é o código de `'C'`. O `%c` mostra o caractere desse código e
-o `%d` mostra o próprio número. Veja 0002 (e 0040, no módulo 05).
+o `%d` mostra o próprio número. Veja 0002 (e o 0040, no módulo 05).
 
 </details>
 

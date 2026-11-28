@@ -7,7 +7,7 @@ volta é sorteado. Até aqui, todo valor vinha de uma conta ou do teclado. Para
 jogos, simulações e testes, o programa precisa de números que pareçam acaso.
 
 O problema é que o computador não sorteia. Ele é **determinístico**: a mesma
-entrada dá sempre a mesma saída. A saída é gerar números
+entrada dá sempre a mesma saída. O jeito é gerar números
 **pseudoaleatórios**, uma sequência produzida por uma conta fixa em que cada
 número sai do anterior, mas que, olhada de fora, parece não seguir regra
 nenhuma (DEITEL; DEITEL, 2011, cap. 5). Pense num baralho que vem de fábrica
