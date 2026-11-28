@@ -2901,8 +2901,9 @@ máquina de estados com `fgets`, e a busca continua sendo uma chamada só.
 
 ## Questões no estilo da prova
 
-Questões no formato da prova do PPGI, que treinam o que cai nela: contar
-passos, reconhecer a complexidade e seguir uma tabela à mão. Uma alternativa certa em cada.
+Questões no formato da prova do PPGI. O assunto é complemento, mas o jeito
+de resolver é o que a prova cobra: contar passos, reconhecer a complexidade e
+seguir uma tabela à mão. Uma alternativa certa em cada.
 
 **1.** Qual é a tabela π (função prefixo do KMP, `pi[j]` = tamanho da maior
 borda de `p[0..j]`) do padrão `aabaaab`?
@@ -2954,8 +2955,8 @@ int main(void) {
 
 <details><summary>Gabarito</summary>
 
-**(A).** Há `n − m + 1 = 5` alinhamentos, e em cada um os três `a` casam e o
-`b` falha: 4 comparações. São 5 × 4 = 20, o pior caso `(n − m + 1) · m`, que
+**(A).** Há `n - m + 1 = 5` alinhamentos, e em cada um os três `a` casam e o
+`b` falha: 4 comparações. São 5 × 4 = 20, o pior caso `(n - m + 1) · m`, que
 é O(n·m), e nenhum alinhamento casa (-1). O KMP faria no máximo `2n = 16`.
 Veja 0157.
 
@@ -2964,10 +2965,10 @@ Veja 0157.
 **3.** Sobre o custo dos algoritmos de busca de padrão, com texto de tamanho
 `n` e padrão de tamanho `m`, analise as afirmações.
 
-- I. O KMP faz, no pior caso, Θ(n · m) comparações, como a força bruta.
+- I. O KMP faz, no pior caso, Θ(n·m) comparações, como a força bruta.
 - II. O KMP gasta O(m) para montar a tabela π e O(n) na busca.
 - III. O Horspool costuma pular letras do texto e comparar menos que o KMP em
-  textos comuns, mas o pior caso dele continua O(n · m).
+  textos comuns, mas o pior caso dele continua O(n·m).
 
 Marque a alternativa **CORRETA**.
 
@@ -3006,8 +3007,8 @@ verdadeira. Veja 0160.
 
 </details>
 
-**5.** No Horspool, o salto de cada letra `c` é `m − 1 − j`, com `j` a
-última posição de `c` em `p[0..m−2]`, ou `m` se `c` não aparece ali. Para o
+**5.** No Horspool, o salto de cada letra `c` é `m - 1 - j`, com `j` a
+última posição de `c` em `p[0..m-2]`, ou `m` se `c` não aparece ali. Para o
 padrão `banana`, quais os saltos de `a`, `n`, `b` e `x`?
 
 - (A) 1, 2, 5, 6
@@ -3029,7 +3030,7 @@ nenhum salto seja 0 (alternativa B). Veja 0159.
 
 - I. Hashes iguais garantem janelas iguais, então ele nunca precisa comparar
   letra a letra.
-- II. O pior caso da busca é Θ((n − m + 1) · m), quando quase toda janela
+- II. O pior caso da busca é Θ((n - m + 1) · m), quando quase toda janela
   colide.
 - III. O hash rolante atualiza o hash da janela seguinte em O(1).
 - IV. O pré-processamento (hash do padrão e da primeira janela) é Θ(m).
@@ -3062,13 +3063,13 @@ sobrepõem?
 <details><summary>Gabarito</summary>
 
 **(E).** Nas posições 0, 2 e 4. Para achar as sobrepostas, o KMP recua para
-`pi[m − 1]` depois de cada ocorrência, em vez de zerar o `k`; quem zera
+`pi[m - 1]` depois de cada ocorrência, em vez de zerar o `k`; quem zera
 acharia só 2 (A). Veja 0158.
 
 </details>
 
 **8.** No hash rolante na base 10 com módulo 13, a janela `271` tem hash
-271 mod 13 = 11. Usando `h' = ((h − 2 · (100 mod 13)) · 10 + 8) mod 13`
+271 mod 13 = 11. Usando `h' = ((h - 2 · (100 mod 13)) · 10 + 8) mod 13`
 (tirando o resultado negativo para o intervalo 0..12), qual o hash da
 janela seguinte, `718`?
 
@@ -3080,7 +3081,7 @@ janela seguinte, `718`?
 
 <details><summary>Gabarito</summary>
 
-**(A).** 100 mod 13 = 9; 11 − 2 · 9 = −7, que vira 6 no intervalo 0..12;
+**(A).** 100 mod 13 = 9; 11 - 2 · 9 = -7, que vira 6 no intervalo 0..12;
 6 · 10 + 8 = 68, e 68 mod 13 = 3. Confere: 718 = 13 · 55 + 3. Em C, o `%`
 de número negativo dá resultado negativo, por isso o código soma `q` antes.
 Veja 0160.

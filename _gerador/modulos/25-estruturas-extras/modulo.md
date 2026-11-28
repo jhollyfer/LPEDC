@@ -226,8 +226,8 @@ matriz cheia?
 <details><summary>Gabarito</summary>
 
 **(B).** 2000 × 16 + 1000 × 8 = 40.000 bytes, contra 1000 × 1000 × 4 =
-4.000.000 bytes da matriz cheia: 100 vezes menos. O ponteiro `prox` e o
-enchimento entram na conta; esquecer o vetor de linhas dá os 32 KB de (E).
+4.000.000 bytes da matriz cheia: 100 vezes menos. O ponteiro `prox` entra
+na conta (4 + 4 + 8 = 16 bytes, sem enchimento); esquecer o vetor de linhas dá os 32 KB de (E).
 Veja 0162.
 
 </details>

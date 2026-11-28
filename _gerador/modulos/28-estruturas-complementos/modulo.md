@@ -215,7 +215,9 @@ O(1) + a marcação do primeiro da fila. Intervalo: **O(log c + k)**.
 
 Questões objetivas no formato da Prova de Conhecimentos do PPGI: uma
 alternativa certa. Quando o enunciado não disser outra coisa, a raiz fica no
-nível 1 e a folha tem altura 1.
+nível 1 e a folha tem altura 1. É o contrário da convenção do módulo (raiz no
+nível 0 e folha com altura 0, assunto 0175), de propósito: treina conferir a
+convenção do enunciado antes de contar.
 
 **1.** A lista duplamente encadeada abaixo é circular, com nó sentinela
 (`nil`). A função remove o nó `x`, que é um nó real da lista:
@@ -243,7 +245,7 @@ Qual é o defeito?
 
 <details><summary>Gabarito</summary>
 
-**D.** O `free` devolve o bloco, e as três linhas seguintes leem e usam o
+**D.** O `free` devolve o bloco, e as duas linhas seguintes leem e usam o
 conteúdo dele: é uso depois de liberar, comportamento indefinido (o valgrind
 acusa "Invalid read", e o gcc avisa com `-Wall`). A ordem certa é religar os
 vizinhos e só então liberar. Com a sentinela, o único nó não pede caso
@@ -251,7 +253,7 @@ especial (A), e a ordem das duas religações tanto faz (C). Veja 0174.
 
 </details>
 
-**2.** Numa ABB sem balanceamento são inseridas as chaves
+**2.** Numa BST sem balanceamento são inseridas as chaves
 `60 35 85 20 45 75 95 40 55 50`, nesta ordem. Usando o `TREE-SUCCESSOR` do
 Cormen (com ponteiro para o pai), quais são o sucessor do 45 e o sucessor do
 60, respectivamente?

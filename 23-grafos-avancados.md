@@ -4032,7 +4032,7 @@ rejeitada e qual o peso total da árvore geradora mínima?
 
 **(D).** Em ordem: A-C 1, B-C 2, D-E 2 e E-F 3 entram; A-B 4 fecharia o
 ciclo A-C-B (A e B já estão no mesmo conjunto) e é a primeira rejeitada;
-B-D 5 entra e completa as V − 1 = 5 arestas. Total 1 + 2 + 2 + 3 + 5 = 13.
+B-D 5 entra e completa as V - 1 = 5 arestas. Total 1 + 2 + 2 + 3 + 5 = 13.
 B-D não pode ser rejeitada: é a única ligação barata entre {A, B, C} e
 {D, E, F}. Veja 0152.
 
@@ -4076,19 +4076,19 @@ dá outra ordem válida. Veja 0151.
 </details>
 
 **4.** O Bellman-Ford roda a partir de `s` no grafo dirigido com as arestas
-s→a (2), a→b (3), c→d (−3) e d→c (1). O que ele devolve?
+s→a (2), a→b (3), c→d (-3) e d→c (1). O que ele devolve?
 
 - (A) FALSO, porque há um ciclo de peso negativo (c, d, c).
 - (B) VERDADEIRO, com `a.d = 2`, `b.d = 5` e `c.d = d.d = ∞`.
-- (C) VERDADEIRO, com `c.d = −∞` e `d.d = −∞`.
+- (C) VERDADEIRO, com `c.d = -∞` e `d.d = -∞`.
 - (D) Ele não termina, porque as distâncias de c e d caem sem parar.
 - (E) FALSO, porque há uma aresta de peso negativo.
 
 <details><summary>Gabarito</summary>
 
-**(B).** O ciclo c→d→c pesa −2, mas não é **alcançável** a partir de `s`:
+**(B).** O ciclo c→d→c pesa -2, mas não é **alcançável** a partir de `s`:
 `c.d` e `d.d` continuam ∞, nenhuma aresta melhora na rodada extra, e o
-algoritmo devolve VERDADEIRO. Ele termina sempre (são V − 1 rodadas fixas)
+algoritmo devolve VERDADEIRO. Ele termina sempre (são V - 1 rodadas fixas)
 e aceita pesos negativos; só devolve FALSO com ciclo negativo alcançável.
 Acrescente b→c (1) e a resposta vira FALSO. Veja 0154.
 

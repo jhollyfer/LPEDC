@@ -2064,7 +2064,7 @@ exponencial passa de `n¹⁰` de vez?
 
 Não é. A razão `2ⁿ / n¹⁰` cresce sem limite: cada passo de `n` multiplica o
 numerador por 2 e o denominador por `((n+1)/n)¹⁰`, que tende a 1. Testando,
-`2ⁿ ≤ n¹⁰` vale até **n = 58** (`2⁵⁸ ≈ 2,9 · 10¹⁷` contra `58¹⁰ ≈ 4,3 · 10¹⁷`), e
+`2ⁿ ≤ n¹⁰` vale de **n = 2** até **n = 58** (`2⁵⁸ ≈ 2,9 · 10¹⁷` contra `58¹⁰ ≈ 4,3 · 10¹⁷`), e
 de **59** em diante a exponencial fica sempre acima. Para conferir, use
 `double` e `pow`: os números passam do `long`.
 
@@ -2434,7 +2434,7 @@ Considerando-se para cada algoritmo o pior cenário possível em termos de uso d
 
 <details><summary>Gabarito</summary>
 
-**E.** O(1) de espaço no pior caso: seleção, inserção, heap; merge usa O(n) e quick usa pilha de recursão (O(n) no pior caso). Assunto 0168.
+**E.** Só seleção, inserção e heapsort usam espaço extra O(1) no pior caso. O mergesort precisa de um vetor auxiliar de tamanho n, e a pilha de recursão do quicksort chega a O(n) no pior caso. Como toda alternativa de A a D traz um dos dois, sobra a E. Assunto 0168.
 
 </details>
 

@@ -76,7 +76,7 @@ algo diferente. São exemplos `i = i++`, `v[i] = i++` e
 
 > [!WARNING]
 > `i = i++` é comportamento indefinido. Com `-Wall`, o gcc avisa
-> (`operation on 'i' may be undefined`). Ele também avisa `x & 3 == 3` e
+> (`operation on 'i' may be undefined [-Wsequence-point]`). Ele também avisa `x & 3 == 3` e
 > `a || b && c`, mas **não** `compra + compra >= 50 ? 0 : frete`. Na
 > dúvida, use parênteses.
 
@@ -128,6 +128,3 @@ No fluxograma, o `?:` é uma pergunta escondida; no `certo`, ela olha só o
 `compra`:
 
 {{fluxograma}}
-
-Com `-Wall`, o gcc avisa sobre `i = i++`:
-`warning: operation on 'i' may be undefined [-Wsequence-point]`.

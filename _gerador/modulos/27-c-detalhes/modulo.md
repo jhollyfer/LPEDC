@@ -72,7 +72,7 @@ truque `x &= x - 1` e teste com `0xF0F0`. Por que o parâmetro precisa ser
 
 `x - 1` apaga o bit 1 mais baixo e liga os zeros à direita dele; o `&` com
 `x` apaga exatamente esse bit. O laço roda uma vez por bit ligado: `0xF0F0`
-dá **8**. Com `int`, um `x` negativo faria `x - 1` estourar em `INT_MIN - 1`,
+dá **8**. Com `int`, se `x` fosse `INT_MIN`, a conta `x - 1` estouraria, o que é
 comportamento indefinido; com `unsigned`, a conta dá a volta e está definida.
 
 </details>
@@ -325,7 +325,7 @@ Marque a alternativa **CORRETA**.
 guardar de volta num `unsigned char` sobraria o byte `0x0F`. II: é o "cair para o
 próximo caso" do `switch` (fall-through). III é falsa: os membros da `union`
 **compartilham** o mesmo espaço, e o tamanho é o do maior membro (arredondado
-pelo alinhamento): 8 bytes. IV: é a regra do `enum`. Veja 0170, 0171 e 0172.
+pelo alinhamento): 8 bytes. IV: é a regra do `enum`. Veja 0018, 0063, 0064 e 0171.
 
 </details>
 

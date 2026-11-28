@@ -60,8 +60,11 @@ conta: só uma multiplicação e um deslocamento, que o processador faz bem
 mais depressa que uma divisão.
 
 > [!WARNING]
-> O produto **tem que ser `unsigned`**: com `int`, `k * 2654435769` estoura
-> (comportamento indefinido). E pegue os bits **de cima** (`>> (32 - p)`), não
+> O produto **tem que ser `uint32_t`**. A constante 2654435769 não cabe em
+> `int`. Sem o `u`, ela é `long`: `k * 2654435769` sai com 64 bits e, com
+> `k = 10`, o `>> (32 - 4)` devolve 98, não 2. Guardada num `int`, ela vira
+> -1640531527 (o gcc avisa) e o produto estoura já com `k = 48`, o que é
+> comportamento indefinido. E pegue os bits **de cima** (`>> (32 - p)`), não
 > os de baixo (`& (m - 1)`), que repetem o problema da divisão por 2^p.
 
 {{exemplo}}

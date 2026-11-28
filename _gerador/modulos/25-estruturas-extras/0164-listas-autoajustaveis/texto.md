@@ -45,9 +45,9 @@ transposição é a troca de dois vizinhos e serve igualmente bem aos dois.
 Mover para a frente é simples, e mesmo assim não sai muito caro. Sleator e
 Tarjan provaram que, em qualquer sequência de buscas, ele nunca gasta
 mais que o dobro da melhor ordem fixa, aquela que alguém escolheria
-conhecendo todas as buscas de antemão (SLEATOR; TARJAN, 1985; CORMEN et
-al., 2024, cap. 27). Esse tipo de comparação com um adversário que conhece o
-futuro se chama **análise competitiva**.
+conhecendo todas as buscas de antemão (SLEATOR; TARJAN, 1985; SZWARCFITER;
+MARKENZON, 2010). Esse tipo de comparação com um adversário que conhece o
+futuro se chama **análise competitiva** (CORMEN et al., 2024).
 
 > [!WARNING]
 > Se o nó achado já é o primeiro, `ant` é `NULL` e `ant->prox = p->prox`

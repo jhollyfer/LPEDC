@@ -8,9 +8,9 @@ para o semidireto e só no fim pega o parador.
 
 Uma lista ordenada (assunto 0078) é o ônibus parador: achar uma chave custa
 O(n), porque é preciso passar por todos os nós anteriores. A busca binária
-não serve, já que a lista não tem índice para pular ao meio. A BST e a AVL
-(módulo 14) resolvem isso trocando a lista por uma árvore e equilibrando-a
-com rotações.
+não serve, já que a lista não tem índice para pular ao meio. A BST
+(módulo 14) resolve isso trocando a lista por uma árvore, e a AVL mantém
+essa árvore equilibrada com rotações.
 
 A **skip list** resolve de outro jeito: fica com a lista ordenada e
 acrescenta as linhas expressas, os **andares** (PUGH, 1990). O andar 0 é a

@@ -81,8 +81,9 @@ de presença que anota só quem faltou: quem não aparece nela estava lá.
 
 O jeito mais simples de seguir a regra é um vetor de **triplas**
 `(linha, coluna, valor)`, uma para cada valor não nulo, em ordem de linha e
-depois de coluna (CELES; CERQUEIRA; RANGEL, 2004). As notas de Ana e Davi
-ficam `(0, 1, 4)`, `(0, 6, 5)`, `(3, 0, 5)`. O vetor de triplas é ótimo
+depois de coluna (CELES; CERQUEIRA; RANGEL, 2004). Uma matriz com
+dois valores na linha 0 e um na linha 3 fica `(0, 1, 4)`, `(0, 6, 5)`,
+`(3, 0, 5)`. O vetor de triplas é ótimo
 para gravar a matriz num arquivo ou para uma matriz que não muda. Mas ele
 sofre com mudança: uma nota nova no meio empurra todas as triplas seguintes
 uma casa para a frente, como inserir num vetor ordenado.
@@ -470,9 +471,9 @@ para o semidireto e só no fim pega o parador.
 
 Uma lista ordenada (assunto 0078) é o ônibus parador: achar uma chave custa
 O(n), porque é preciso passar por todos os nós anteriores. A busca binária
-não serve, já que a lista não tem índice para pular ao meio. A BST e a AVL
-(módulo 14) resolvem isso trocando a lista por uma árvore e equilibrando-a
-com rotações.
+não serve, já que a lista não tem índice para pular ao meio. A BST
+(módulo 14) resolve isso trocando a lista por uma árvore, e a AVL mantém
+essa árvore equilibrada com rotações.
 
 A **skip list** resolve de outro jeito: fica com a lista ordenada e
 acrescenta as linhas expressas, os **andares** (PUGH, 1990). O andar 0 é a
@@ -878,9 +879,9 @@ transposição é a troca de dois vizinhos e serve igualmente bem aos dois.
 Mover para a frente é simples, e mesmo assim não sai muito caro. Sleator e
 Tarjan provaram que, em qualquer sequência de buscas, ele nunca gasta
 mais que o dobro da melhor ordem fixa, aquela que alguém escolheria
-conhecendo todas as buscas de antemão (SLEATOR; TARJAN, 1985; CORMEN et
-al., 2024, cap. 27). Esse tipo de comparação com um adversário que conhece o
-futuro se chama **análise competitiva**.
+conhecendo todas as buscas de antemão (SLEATOR; TARJAN, 1985; SZWARCFITER;
+MARKENZON, 2010). Esse tipo de comparação com um adversário que conhece o
+futuro se chama **análise competitiva** (CORMEN et al., 2024).
 
 > [!WARNING]
 > Se o nó achado já é o primeiro, `ant` é `NULL` e `ant->prox = p->prox`
@@ -2730,8 +2731,8 @@ matriz cheia?
 <details><summary>Gabarito</summary>
 
 **(B).** 2000 × 16 + 1000 × 8 = 40.000 bytes, contra 1000 × 1000 × 4 =
-4.000.000 bytes da matriz cheia: 100 vezes menos. O ponteiro `prox` e o
-enchimento entram na conta; esquecer o vetor de linhas dá os 32 KB de (E).
+4.000.000 bytes da matriz cheia: 100 vezes menos. O ponteiro `prox` entra
+na conta (4 + 4 + 8 = 16 bytes, sem enchimento); esquecer o vetor de linhas dá os 32 KB de (E).
 Veja 0162.
 
 </details>

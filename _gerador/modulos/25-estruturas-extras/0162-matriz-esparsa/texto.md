@@ -15,8 +15,9 @@ de presença que anota só quem faltou: quem não aparece nela estava lá.
 
 O jeito mais simples de seguir a regra é um vetor de **triplas**
 `(linha, coluna, valor)`, uma para cada valor não nulo, em ordem de linha e
-depois de coluna (CELES; CERQUEIRA; RANGEL, 2004). As notas de Ana e Davi
-ficam `(0, 1, 4)`, `(0, 6, 5)`, `(3, 0, 5)`. O vetor de triplas é ótimo
+depois de coluna (CELES; CERQUEIRA; RANGEL, 2004). Uma matriz com
+dois valores na linha 0 e um na linha 3 fica `(0, 1, 4)`, `(0, 6, 5)`,
+`(3, 0, 5)`. O vetor de triplas é ótimo
 para gravar a matriz num arquivo ou para uma matriz que não muda. Mas ele
 sofre com mudança: uma nota nova no meio empurra todas as triplas seguintes
 uma casa para a frente, como inserir num vetor ordenado.

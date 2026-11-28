@@ -21,22 +21,21 @@ O problema do barco é o **bin packing** (empacotamento em caixas): guardar
 itens de tamanhos dados no menor número de caixas de capacidade C. É
 NP-difícil. O limite inferior sai de uma conta simples: a soma dos tamanhos
 dividida por C, arredondada para cima. Se as cargas somam 45 toneladas e o
-barco leva 10, nenhuma solução faz menos que 5 viagens (KLEINBERG; TARDOS,
-2006, cap. 11).
+barco leva 10, nenhuma solução faz menos que 5 viagens (CORMEN et al., 2024,
+cap. 35).
 
 O guloso mais simples é o **first fit** (FF, primeira que cabe): cada item,
 na ordem em que chega, vai para a primeira caixa aberta em que ele cabe; se
 não cabe em nenhuma, abre uma caixa nova. A garantia vem de uma observação:
 no fim, nunca sobram duas caixas ocupadas até a metade ou menos, porque o
 conteúdo da segunda teria cabido na primeira. Então quase todas as caixas
-estão mais que meio cheias, e o FF usa no máximo o dobro do ótimo. Uma
-análise mais fina baixa esse fator para cerca de 1,7 (KLEINBERG; TARDOS, 2006,
-cap. 11).
+estão mais que meio cheias, e o FF usa no máximo o dobro do ótimo (CORMEN et
+al., 2024, cap. 35).
 
 O **first fit decrescente** (FFD) ordena os itens do maior para o menor antes
 de aplicar o mesmo guloso. Os itens grandes, que são os difíceis de encaixar,
-entram primeiro, e os pequenos preenchem as sobras. A garantia melhora para
-cerca de 11/9 do ótimo, mais uma constante pequena.
+entram primeiro, e os pequenos preenchem as sobras. No exemplo abaixo, é ele que
+bate o limite inferior.
 
 A **cobertura de vértices** do assunto 0187 tem um 2-aproximado curto: enquanto houver
 uma aresta `u-v` sem nenhuma ponta na cobertura, ponha **as duas pontas**
