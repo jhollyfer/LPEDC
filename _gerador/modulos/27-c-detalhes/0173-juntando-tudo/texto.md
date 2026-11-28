@@ -46,7 +46,7 @@ s.d.).
 Todos os tipos de permissão são `unsigned`, e não por acaso. O `~` num
 `int` daria um número negativo, e misturar com sinal e sem sinal numa
 comparação abre a porta para o `-1 > 0u` do assunto 0171 (ISO/IEC, 2018).
-Com tudo `unsigned`, os bits fazem exatamente o que parecem fazer.
+Com tudo `unsigned`, os bits fazem o que parecem fazer.
 
 Por fim, a planilha de acesso que o programa imprime, uma linha por pessoa
 e uma coluna por permissão, é um **VLA** `bool acesso[n][QTD_PERMS]`, com

@@ -42,8 +42,8 @@ atribuições de ponteiro, `ant->prox = p->prox`, `p->prox = l->inicio` e
 copiar os nove anteriores uma casa para trás (o A327 conta isso). A
 transposição é a troca de dois vizinhos e serve igualmente bem aos dois.
 
-Será que mover para a frente, tão simples, pode sair muito caro? Sleator e
-Tarjan provaram que não: em qualquer sequência de buscas, ele nunca gasta
+Mover para a frente é simples, e mesmo assim não sai muito caro. Sleator e
+Tarjan provaram que, em qualquer sequência de buscas, ele nunca gasta
 mais que o dobro da melhor ordem fixa, aquela que alguém escolheria
 conhecendo todas as buscas de antemão (SLEATOR; TARJAN, 1985; CORMEN et
 al., 2024, cap. 27). Esse tipo de comparação com um adversário que conhece o

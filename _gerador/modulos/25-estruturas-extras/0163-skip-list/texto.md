@@ -28,7 +28,7 @@ chave procurada ou ela não existe. Com as paradas acima, procurar o 47 anda
 no andar 2 até o 23 (o próximo, 56, já passou), desce, anda até o 40 no
 andar 1, desce, e no andar 0 o próximo é o 47.
 
-E quem decide em quantos andares cada nó aparece? Uma **moeda** (PUGH,
+Quem decide em quantos andares cada nó aparece é uma **moeda** (PUGH,
 1990). Todo nó novo entra no andar 0 e, enquanto der cara, sobe mais um.
 Em média, metade dos nós chega ao andar 1, um quarto ao andar 2, um oitavo
 ao andar 3. Isso imita os andares de uma lista "perfeita", em que cada
@@ -61,8 +61,8 @@ tamanho, `struct NoSkip *prox[];`, e o `malloc` pede só o necessário,
 {{exemplo}}
 
 As paradas de uma rodovia, nos km 5 a 56, entram com andares prontos: o 23 e o
-56 em 3, o 12 e o 40 em 2, os outros só no 0. A busca pelo 47 anda no andar 2
-até o 23, desce, anda até o 40, desce, e o próximo no andar 0 é o 47:
+56 em 3, o 12 e o 40 em 2, os outros só no 0. A busca pelo 47 faz o caminho
+descrito no conceito, descendo no 23 e no 40:
 
 {{ideia}}
 

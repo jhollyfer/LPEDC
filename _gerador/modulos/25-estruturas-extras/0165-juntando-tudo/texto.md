@@ -7,12 +7,12 @@ uma promessa diferente, e a pergunta só se responde medindo.
 
 A **BST** (assunto 0099) busca em tempo proporcional à altura, e a altura
 depende da ordem em que as chaves chegam: chaves embaralhadas dão uma árvore
-baixa, chaves em ordem dão uma árvore que é uma lista. A **AVL** (0101)
-garante altura perto de log₂ n, à custa de rotações a cada inserção. A
-**skip list** (0163) promete O(log n) esperado, sem rotação nenhuma, porque
-a forma dela vem da moeda e não da ordem de chegada (PUGH, 1990). A **lista
-com mover para a frente** (0164) custa O(n) no pior caso, mas aposta que os
-itens mais procurados vão ficar no começo.
+baixa, chaves em ordem dão uma árvore que é uma lista. A **AVL** (assunto
+0101) garante altura perto de log₂ n, à custa de rotações a cada inserção. A
+**skip list** (assunto 0163) promete O(log n) esperado, sem rotação nenhuma,
+porque a forma dela vem da moeda e não da ordem de chegada (PUGH, 1990). A
+**lista com mover para a frente** (assunto 0164) custa O(n) no pior caso, mas
+aposta que os itens mais procurados vão ficar no começo.
 
 Comparar estruturas exige uma medição justa, e justa quer dizer que só a
 estrutura muda. Todas recebem **as mesmas chaves, na mesma ordem**. Todas
@@ -131,7 +131,7 @@ int main(void) {
 // lista MTF        114.6      114.5
 ```
 
-O laço não sabe quem está medindo. Para acrescentar um concorrente, mexa no
-vetor `CONCORRENTES`, nunca no teste:
+O laço não sabe quem está medindo: cada volta cria um concorrente, insere,
+busca e mostra o custo médio:
 
 {{fluxograma}}

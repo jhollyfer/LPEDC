@@ -436,7 +436,7 @@ Considerando-se para cada algoritmo o pior cenário possível em termos de uso d
 
 <details><summary>Gabarito</summary>
 
-**E.** O(1) de espaço no pior caso: seleção, inserção, heap; merge usa O(n) e quick usa pilha de recursão (O(n) no pior caso) Assunto 0168.
+**E.** O(1) de espaço no pior caso: seleção, inserção, heap; merge usa O(n) e quick usa pilha de recursão (O(n) no pior caso). Assunto 0168.
 
 </details>
 

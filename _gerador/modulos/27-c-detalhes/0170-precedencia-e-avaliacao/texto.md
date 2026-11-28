@@ -1,8 +1,8 @@
 ## 0170 · Precedência e ordem de avaliação
 
 Três pacotes de café a R$ 18 cada, mais R$ 12 de frete. Você escreve
-`18 * 3 + 12` e espera 66, e o C dá 66. Mas por que não 270, que seria
-`18 * (3 + 12)`? Porque a ordem em que os operadores pegam seus operandos é
+`18 * 3 + 12` e espera 66, e o C dá 66. Não dá 270, que seria
+`18 * (3 + 12)`, porque a ordem em que os operadores pegam seus operandos é
 fixa, e quem escreve a expressão precisa conhecê-la. A prova adora esconder
 essa ordem numa linha só, com cinco operadores e nenhum parêntese.
 
@@ -22,8 +22,8 @@ direita: `100 - 66 - 20` é `(100 - 66) - 20`, que dá 14, e não
 esquerda: `a = b = 5` é `a = (b = 5)`, que guarda 5 em `b` e depois o
 mesmo 5 em `a`.
 
-A tabela completa está no fim, mas três pontos dela caem em prova e merecem
-atenção (CPPREFERENCE, s.d.). Os operadores bit a bit `&`, `^` e `|` ficam
+A tabela completa está no fim, e três pontos dela caem em prova
+(CPPREFERENCE, s.d.). Os operadores bit a bit `&`, `^` e `|` ficam
 **abaixo** do `==`, então `x & 3 == 3` é `x & (3 == 3)`, que vira `x & 1`.
 O `?:` fica abaixo de quase tudo, então
 `compra + compra >= 50 ? 0 : frete` pergunta se a soma inteira passa de 50.

@@ -30,7 +30,7 @@ for (int i = 0, j = n - 1; i < j; i++, j--) {
 }
 ```
 
-O espaço extra aparece em três lugares, e vale olhar cada um. O primeiro é
+O espaço extra aparece em três lugares. O primeiro é
 o mais visível: vetores declarados e blocos pedidos ao `malloc`. Um vetor
 auxiliar de `n` posições é Θ(n); uma matriz `n × n` é Θ(n²).
 

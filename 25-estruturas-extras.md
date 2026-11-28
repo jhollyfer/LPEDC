@@ -109,7 +109,7 @@ typedef struct {
 
 Ler `m[i][j]` vira percorrer a lista da linha `i`. Como as células estão em
 ordem de coluna, você para assim que encontrar a coluna `j` ou passar dela.
-Se a célula não apareceu, o valor é 0. Repare no custo: ele depende de
+Se a célula não apareceu, o valor é 0. O custo depende de
 quantas células a linha tem, não do tamanho da matriz. Ler uma nota do
 cliente que avaliou 20 filmes olha no máximo 20 células, por maior que seja
 o catálogo.
@@ -122,7 +122,7 @@ já existe e o valor novo é 0, a célula sai da lista e é liberada
 de uma célula que existe, remover a célula quando o valor novo é 0, ignorar
 um 0 gravado numa posição que já era 0, ou criar uma célula nova.
 
-Por fim, quando a lista compensa? Cada `Celula` ocupa 16 bytes em 64 bits
+Falta saber quando a lista compensa. Cada `Celula` ocupa 16 bytes em 64 bits
 (dois `int` e um ponteiro), contra os 4 bytes de um `int` na matriz cheia.
 Então a lista só ganha quando menos de 1/4 das posições têm valor. No
 streaming, os 2 × 10⁷ valores dão 2 × 10⁷ células de 16 bytes, uns
@@ -490,7 +490,7 @@ chave procurada ou ela não existe. Com as paradas acima, procurar o 47 anda
 no andar 2 até o 23 (o próximo, 56, já passou), desce, anda até o 40 no
 andar 1, desce, e no andar 0 o próximo é o 47.
 
-E quem decide em quantos andares cada nó aparece? Uma **moeda** (PUGH,
+Quem decide em quantos andares cada nó aparece é uma **moeda** (PUGH,
 1990). Todo nó novo entra no andar 0 e, enquanto der cara, sobe mais um.
 Em média, metade dos nós chega ao andar 1, um quarto ao andar 2, um oitavo
 ao andar 3. Isso imita os andares de uma lista "perfeita", em que cada
@@ -523,8 +523,8 @@ tamanho, `struct NoSkip *prox[];`, e o `malloc` pede só o necessário,
 ### Exemplos de uso
 
 As paradas de uma rodovia, nos km 5 a 56, entram com andares prontos: o 23 e o
-56 em 3, o 12 e o 40 em 2, os outros só no 0. A busca pelo 47 anda no andar 2
-até o 23, desce, anda até o 40, desce, e o próximo no andar 0 é o 47:
+56 em 3, o 12 e o 40 em 2, os outros só no 0. A busca pelo 47 faz o caminho
+descrito no conceito, descendo no 23 e no 40:
 
 <p align="center"><img src="material/0163-ideia.svg" alt="Diagrama da ideia: Skip list" width="858"></p>
 
@@ -875,8 +875,8 @@ atribuições de ponteiro, `ant->prox = p->prox`, `p->prox = l->inicio` e
 copiar os nove anteriores uma casa para trás (o A327 conta isso). A
 transposição é a troca de dois vizinhos e serve igualmente bem aos dois.
 
-Será que mover para a frente, tão simples, pode sair muito caro? Sleator e
-Tarjan provaram que não: em qualquer sequência de buscas, ele nunca gasta
+Mover para a frente é simples, e mesmo assim não sai muito caro. Sleator e
+Tarjan provaram que, em qualquer sequência de buscas, ele nunca gasta
 mais que o dobro da melhor ordem fixa, aquela que alguém escolheria
 conhecendo todas as buscas de antemão (SLEATOR; TARJAN, 1985; CORMEN et
 al., 2024, cap. 27). Esse tipo de comparação com um adversário que conhece o
@@ -1230,12 +1230,12 @@ uma promessa diferente, e a pergunta só se responde medindo.
 
 A **BST** (assunto 0099) busca em tempo proporcional à altura, e a altura
 depende da ordem em que as chaves chegam: chaves embaralhadas dão uma árvore
-baixa, chaves em ordem dão uma árvore que é uma lista. A **AVL** (0101)
-garante altura perto de log₂ n, à custa de rotações a cada inserção. A
-**skip list** (0163) promete O(log n) esperado, sem rotação nenhuma, porque
-a forma dela vem da moeda e não da ordem de chegada (PUGH, 1990). A **lista
-com mover para a frente** (0164) custa O(n) no pior caso, mas aposta que os
-itens mais procurados vão ficar no começo.
+baixa, chaves em ordem dão uma árvore que é uma lista. A **AVL** (assunto
+0101) garante altura perto de log₂ n, à custa de rotações a cada inserção. A
+**skip list** (assunto 0163) promete O(log n) esperado, sem rotação nenhuma,
+porque a forma dela vem da moeda e não da ordem de chegada (PUGH, 1990). A
+**lista com mover para a frente** (assunto 0164) custa O(n) no pior caso, mas
+aposta que os itens mais procurados vão ficar no começo.
 
 Comparar estruturas exige uma medição justa, e justa quer dizer que só a
 estrutura muda. Todas recebem **as mesmas chaves, na mesma ordem**. Todas
@@ -1354,8 +1354,8 @@ int main(void) {
 // lista MTF        114.6      114.5
 ```
 
-O laço não sabe quem está medindo. Para acrescentar um concorrente, mexa no
-vetor `CONCORRENTES`, nunca no teste:
+O laço não sabe quem está medindo: cada volta cria um concorrente, insere,
+busca e mostra o custo médio:
 
 <p align="center"><img src="material/0165-fluxograma.svg" alt="Fluxograma: Juntando tudo" width="492"></p>
 

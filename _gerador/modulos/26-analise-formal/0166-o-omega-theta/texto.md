@@ -3,14 +3,14 @@
 Até aqui, dizer que um algoritmo é O(n²) queria dizer, sem muito rigor, que
 o custo "cresce como n²". A prova do mestrado cobra mais: cobra a definição
 com constantes, e cobra que você saiba provar e refutar uma afirmação como
-"`3n² + 10n + 20` é O(n)". A seguir vêm as três notações no papel, do
-jeito que o Cormen as define.
+"`3n² + 10n + 20` é O(n)". As três notações aparecem aqui do jeito que o
+Cormen as define.
 
 Pense no contrato do sistema de caixa de um mercadinho. Ele diz: "o
 fechamento com `n` vendas faz no máximo `4n²` operações, a partir de 12
 vendas". Você contou as operações e chegou a `f(n) = 3n² + 10n + 20`. Com 10
-vendas, são 420 operações contra um limite de 400. O contrato foi quebrado?
-Não, porque ele só promete a partir de 12 vendas. As notações funcionam
+vendas, são 420 operações contra um limite de 400. O contrato não foi
+quebrado, porque ele só promete a partir de 12 vendas. As notações funcionam
 assim, com duas constantes: um fator **c** que multiplica a função de
 referência e um ponto de partida **n₀** a partir do qual a promessa vale.
 
@@ -31,7 +31,7 @@ A terceira junta as duas. **f(n) é Θ(g(n))** (lê-se "teta de g") se é O e
 É um **sanduíche**: `f` fica presa entre dois múltiplos de `g`, e por isso
 Θ diz que as duas funções crescem no mesmo ritmo.
 
-Por que as duas constantes? O **n₀** existe porque só interessa o
+Cada constante tem um motivo. O **n₀** existe porque só interessa o
 comportamento para `n` grande; para `n` pequeno, termos como `10n` e `20`
 ainda pesam e atrapalham. O **c** existe porque a constante depende da
 máquina e do compilador, e a notação quer falar do algoritmo. Nenhum dos
@@ -46,7 +46,7 @@ desigualdade `3n² + 10n + 20 ≥ 3n²` vale para todo `n ≥ 1`. Logo `f(n)` é
 **Θ(n²)**, com `c₁ = 3`, `c₂ = 4` e `n₀ = 12`.
 
 **Refutar** é mostrar que **nenhum** par serve, o que é bem diferente de
-não achar um. `f(n)` é O(n)? Seria preciso `3n² + 10n + 20 ≤ c · n`.
+não achar um. Para `f(n)` ser O(n), seria preciso `3n² + 10n + 20 ≤ c · n`.
 Dividindo tudo por `n`, isso vira `3n + 10 + 20/n ≤ c`. Só que o lado
 esquerdo cresce sem limite: para qualquer `c` que alguém proponha, basta
 tomar `n > c/3` e a desigualdade quebra. Então não existe `c`, e `f` não é

@@ -16,7 +16,7 @@ mais rigor.
 
 ## Antes de começar
 
-Usa os operadores dos módulos 01 e 02, os bits e máscaras do 0065, struct e
+Usa os operadores dos módulos 01 e 02, os bits e máscaras do assunto 0065, struct e
 enum do módulo 08 e `malloc`/`free` do módulo 07. Prepara os módulos 28 e 29,
 que reusam máscaras e inteiros sem sinal.
 

@@ -43,7 +43,7 @@ typedef struct {
 
 Ler `m[i][j]` vira percorrer a lista da linha `i`. Como as células estão em
 ordem de coluna, você para assim que encontrar a coluna `j` ou passar dela.
-Se a célula não apareceu, o valor é 0. Repare no custo: ele depende de
+Se a célula não apareceu, o valor é 0. O custo depende de
 quantas células a linha tem, não do tamanho da matriz. Ler uma nota do
 cliente que avaliou 20 filmes olha no máximo 20 células, por maior que seja
 o catálogo.
@@ -56,7 +56,7 @@ já existe e o valor novo é 0, a célula sai da lista e é liberada
 de uma célula que existe, remover a célula quando o valor novo é 0, ignorar
 um 0 gravado numa posição que já era 0, ou criar uma célula nova.
 
-Por fim, quando a lista compensa? Cada `Celula` ocupa 16 bytes em 64 bits
+Falta saber quando a lista compensa. Cada `Celula` ocupa 16 bytes em 64 bits
 (dois `int` e um ponteiro), contra os 4 bytes de um `int` na matriz cheia.
 Então a lista só ganha quando menos de 1/4 das posições têm valor. No
 streaming, os 2 × 10⁷ valores dão 2 × 10⁷ células de 16 bytes, uns

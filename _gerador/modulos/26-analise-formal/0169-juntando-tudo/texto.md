@@ -4,9 +4,8 @@ O fornecedor do sistema de caixa de uma loja de material de construção
 entregou cinco funções que trabalham sobre o vetor de preços, em centavos.
 Cada função veio com uma **ficha de complexidade**: o tempo e o espaço
 extra, cada um com sua classe Θ e o caso a que se refere (ZIVIANI, 2010,
-cap. 1). Fichas assim são promessas. Para conferir uma
-promessa dessas, você usa tudo o que o módulo ensinou: primeiro no papel, depois
-rodando o código.
+cap. 1). Fichas assim são promessas. Para conferir uma, você usa tudo o
+que o módulo ensinou: primeiro no papel, depois rodando o código.
 
 O primeiro passo é **ler o código**. Os laços dão a fórmula exata de
 passos, montada com os somatórios do assunto 0167: dois laços com `j < i`
