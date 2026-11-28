@@ -58,6 +58,11 @@ sequência de `E` (empilha) e `D` (desempilha) usada. Teste com (a) 3 2 1 5 4;
 (d) 5 4 3 2 1: possivel com EEEEEDDDDD
 ```
 
+Para cada número da saída, empilhe os que ainda não entraram até ele aparecer
+no topo e desempilhe. Se o topo é outro número e não sobrou nada para
+empilhar, a saída é impossível. Em (b), depois de saírem 4, 5 e 3, o 2 está em
+cima do 1 e teria que sair antes dele.
+
 </details>
 
 **2. Tags HTML balanceadas.** Escreva um verificador para tags simples, sem
@@ -86,6 +91,11 @@ casos.
 1000 insercoes e depois 1000 retiradas: 2000 empilhas (soma 500500)
 alternando 1000 vezes: 2000 empilhas (soma 500500)
 ```
+
+O contador dá 2000 nos dois casos porque cada item é empilhado duas vezes na
+vida: uma na pilha de entrada e outra na de saída. Uma retirada pode custar
+caro quando a pilha de saída está vazia, mas na média cada operação sai por
+O(1).
 
 </details>
 
@@ -146,6 +156,10 @@ impossivel: 4 2 1 3
 impossivel: 4 2 3 1
 2 de 24 ordens sao impossiveis
 ```
+
+Para o 4 sair primeiro, os quatro já entraram e o deque ficou 1 2 3. Daí só
+dá para tirar das pontas, 1 ou 3: o 2 está no meio e não pode ser o próximo.
+As duas ordens impossíveis são as que começam com 4 2.
 
 </details>
 
@@ -354,7 +368,7 @@ Após a inserção da sequencia de números 10, 1, 3, 4, 6, 8 e 9 em uma pilha, 
 
 <details><summary>Gabarito</summary>
 
-**E.** Assunto 0082.
+**E.** Pilha é LIFO: saem os três últimos que entraram, do mais novo para o mais velho, 9, 8 e 6. A alternativa C traz os mesmos números na ordem contrária, e nenhuma traz 9, 8 e 6. Assunto 0082.
 
 </details>
 
@@ -519,6 +533,6 @@ Suponha que uma fila circular de elementos com capacidade (n - 1) seja implement
 - LAUREANO, M. *Estrutura de dados com algoritmos e C*. Rio de Janeiro: Brasport, 2008. Caps. 3 (pilha) e 4 (fila).
 - ROCHA, A. M. A.; BORGES, A. R. O. S. *Programação, estruturas de dados e algoritmos em C*. Aveiro: Universidade de Aveiro, Departamento de Eletrônica e Telecomunicações. Cap. 7: filas e pilhas.
 - DEITEL, P.; DEITEL, H. *C: como programar*. 6. ed. São Paulo: Pearson Prentice Hall, 2011. Cap. 12: estruturas de dados.
-- KERNIGHAN, B. W.; RITCHIE, D. M. *The C programming language*. 2. ed. Englewood Cliffs: Prentice Hall, 1988. Seção 4.3: a calculadora polonesa reversa.
+- KERNIGHAN, B. W.; RITCHIE, D. M. *C: a linguagem de programação padrão ANSI*. Rio de Janeiro: Campus, 1989. Seção 4.3: a calculadora polonesa reversa.
 - DIJKSTRA, E. W. *Algol 60 translation*: an Algol 60 translator for the X1. Amsterdam: Mathematisch Centrum, 1961. (Report MR 35). A origem do algoritmo do pátio de manobras.
 - CPPREFERENCE. *Arithmetic operators*: divisão inteira e resto. Disponível em: <https://en.cppreference.com/w/c/language/operator_arithmetic>.

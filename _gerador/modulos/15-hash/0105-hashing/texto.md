@@ -44,7 +44,7 @@ do "ã" em UTF-8 viram números negativos, e um resto negativo (`-98 % 8` dá `-
 seria um índice fora do vetor. Por isso a função lê cada letra como
 `unsigned char` e acumula a soma num `unsigned`. Quando um `unsigned` estoura,
 ele volta a contar do zero (aritmética módulo 2³²), e isso é definido pela
-norma; o estouro de `int` não é (KERNIGHAN; RITCHIE, 1988, seção 6.6).
+norma; o estouro de `int` não é (KERNIGHAN; RITCHIE, 1989, seção 6.6).
 
 Existem muito mais chaves possíveis do que baldes, então duas chaves
 diferentes **vão** cair no mesmo balde. Isso é uma **colisão**, e nenhuma
@@ -59,7 +59,8 @@ aparecem e mais devagar a tabela fica (CORMEN et al., 2024, cap. 11).
 > [!WARNING]
 > A soma **não vê a ordem das letras**: "amor", "roma", "mora" e "ramo" somam
 > 431 e caem no mesmo balde. Use o **polinômio** `h = h * 31 + letra`, que
-> multiplica cada letra pela sua posição (exemplo A210).
+> multiplica cada letra por uma potência de 31 que depende da posição dela
+> (exemplo A210).
 
 {{exemplo}}
 

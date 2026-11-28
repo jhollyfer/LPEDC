@@ -33,7 +33,7 @@ Com `(35 + 25) * 3 / 4`, a fila de saída termina como `35 25 + 3 * 4 /`. O
 A segunda etapa **avalia** a pós-fixa como no assunto 0084. Os itens saem
 da fila na ordem em que entraram (FIFO) e passam por uma **pilha de
 valores**: número empilha, operador desempilha dois, calcula e empilha o
-resultado (KERNIGHAN; RITCHIE, 1988, seç. 4.3). Quando chega o `/`, a pilha
+resultado (KERNIGHAN; RITCHIE, 1989, seção 4.3). Quando chega o `/`, a pilha
 tem 180 e 4, e a última conta dá 45.
 
 No meio fica uma fila, e não uma string, porque a etapa 1 produz itens e a
@@ -68,8 +68,8 @@ A conta do bar, digitada como `(35 + 25) * 3 / 4`. A fila de saída fica
 
 {{ideia}}
 
-A pasta tem o `pilha.c` do assunto 0083 e o `fila.c` do assunto 0086; o comando do exemplo
-compila os quatro com o programa:
+A pasta tem o `pilha.c` do assunto 0083 e o `fila.c` do assunto 0086, cada um com o seu `.h`; o
+comando do exemplo compila os dois `.c` junto com o programa:
 
 ```c
 #include <stdbool.h>

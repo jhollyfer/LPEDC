@@ -2449,7 +2449,7 @@ ordenando tudo: 33 min (23 comparações)
 
 A planilha de pedidos vem em ordem de horário, e a logística pede: "agrupa
 por cidade, mas mantém a ordem de chegada dentro de cada cidade". Você já
-conhece seis métodos de ordenação. Qual deles serve? E, num programa de
+conhece cinco métodos de ordenação. Qual deles serve? E, num programa de
 verdade, precisa escrever algum? Este assunto compara os métodos pelos
 critérios que decidem a escolha e apresenta a ordenação que o C já traz
 pronta.
@@ -2487,8 +2487,8 @@ na média, mas tem pior caso O(n²) e não é estável. O selection sort faz o
 mínimo de trocas, o que ajuda quando mover um elemento é caro (FEOFILOFF,
 2009). Para a logística, servem o insertion e o merge, que são estáveis.
 
-Num programa real, você não escreve a ordenação: usa a **`qsort`**, da
-`stdlib.h`. Ela ordena um vetor de qualquer tipo, e o truque para isso é o
+Num programa real, você não escreve a ordenação: usa o **`qsort`**, da
+`stdlib.h`. Ele ordena um vetor de qualquer tipo, e o truque para isso é o
 ponteiro para função do assunto 0050 (KERNIGHAN; RITCHIE, 1989):
 
 ```text
@@ -2496,10 +2496,10 @@ void qsort(void *base, size_t n, size_t tamanho,
            int (*compara)(const void *, const void *));
 ```
 
-A `qsort` não sabe o tipo dos elementos. Por isso recebe o vetor como
+O `qsort` não sabe o tipo dos elementos. Por isso recebe o vetor como
 `void *`, o endereço cru do primeiro byte, junto com o número de elementos e o
-`tamanho` de cada um em bytes: com esses dados ela sabe onde começa cada
-elemento e consegue copiá-los. O que ela não sabe é qual vem antes, e isso
+`tamanho` de cada um em bytes: com esses dados ele sabe onde começa cada
+elemento e consegue copiá-los. O que ele não sabe é qual vem antes, e isso
 você ensina com a **função de comparação**. Ela recebe os endereços de dois
 elementos e devolve um número **negativo** se o primeiro deve vir antes,
 **zero** se os dois empatam e **positivo** se o primeiro deve vir depois, a
@@ -2508,7 +2508,7 @@ mesma convenção do `strcmp` (CPPREFERENCE, s.d.).
 A norma do C não diz qual algoritmo o `qsort` usa, e por isso não promete
 estabilidade. Se a ordem dos empatados importa, ponha o desempate dentro da
 própria função de comparação: compare a cidade e, se empatar, compare o
-horário. Essa é uma **chave composta** (assunto 0180) (LINUX MAN-PAGES, s.d.). Para
+horário. Essa é uma **chave composta** (assunto 0180) (LINUX MAN-PAGES PROJECT, s.d.). Para
 buscar num vetor ordenado pela mesma função, a `stdlib.h` traz a **`bsearch`**,
 uma busca binária genérica que recebe a mesma função de comparação (CELES;
 RANGEL, 2002).
@@ -3948,7 +3948,7 @@ Marque a alternativa correta dentre as afirmações abaixo:
 
 <details><summary>Gabarito</summary>
 
-**B.** Assunto 0089.
+**B.** É a letra oficial. A banca trata `tm` como o índice do último elemento: assim o Quadro I percorre o vetor de trás para a frente e acerta. O Quadro II usa `aux[x]` num ponteiro de nó, como se a lista fosse vetor, e erra. Se `tm` fosse o tamanho, o I leria `v[tm]` fora do vetor e a resposta seria a D. Assunto 0089.
 
 </details>
 
@@ -4125,7 +4125,7 @@ Marque a alternativa correta dentre as afirmações abaixo:
 
 <details><summary>Gabarito</summary>
 
-**E.** Assunto 0089.
+**E.** É a letra oficial. O Quadro I devolve 0 quando acha a chave e 1 quando não acha, o contrário do prometido. O Quadro II usa `aux[x]` na lista e devolve `x` no lugar de `cont`. Nenhum cumpre a tarefa, e o erro do I é de lógica, não de memória (a banca trata `tm` como índice do último elemento), o que derruba a D. Assunto 0089.
 
 </details>
 
@@ -4463,4 +4463,4 @@ Considere que os seguintes elementos {5,4,3,2,1} foram inseridos nesta ordem em 
 - KERNIGHAN, B. W.; RITCHIE, D. M. *C: a linguagem de programação padrão ANSI*. Rio de Janeiro: Campus, 1989. Seções 4.10 (recursão e quicksort) e 5.11 (ponteiros para funções).
 - BLOCH, J. Extra, extra: read all about it: nearly all binary searches and mergesorts are broken. *Google Research Blog*, 2006. Disponível em: <https://research.google/blog/extra-extra-read-all-about-it-nearly-all-binary-searches-and-mergesorts-are-broken/>.
 - CPPREFERENCE. *qsort, qsort_s* e *bsearch, bsearch_s*. Disponível em: <https://en.cppreference.com/w/c/algorithm>.
-- LINUX MAN-PAGES. *qsort(3)* e *bsearch(3)*. Disponível em: <https://man7.org/linux/man-pages/man3/qsort.3.html>.
+- LINUX MAN-PAGES PROJECT. *qsort(3)* e *bsearch(3)*. Disponível em: <https://man7.org/linux/man-pages/man3/qsort.3.html>.

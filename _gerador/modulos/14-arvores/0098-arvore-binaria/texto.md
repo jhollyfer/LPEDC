@@ -43,7 +43,7 @@ na fila e, enquanto a fila não esvazia, tira o nó da frente, mostra o nó e
 põe os filhos dele no fim (CELES; RANGEL, 2002). Como a fila atende por ordem
 de chegada, todos os nós de um nível saem antes dos nós do nível seguinte.
 
-A conta do churrasco vira uma **árvore de expressão**: os operadores ficam nos
+A conta da planilha vira uma **árvore de expressão**: os operadores ficam nos
 nós internos e os números nas folhas. Cada percurso dela produz uma notação
 conhecida, e a pós-ordem dá a pós-fixa do assunto 0084. O motivo é que o `*`
 só pode ser aplicado depois que as duas subárvores foram calculadas, e a

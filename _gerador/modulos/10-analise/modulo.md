@@ -59,7 +59,7 @@ ordenado: Bia Davi Edu (6 comparacoes)
 Dica: no segundo jeito, `while (i < n && j < m)`; se o `strcmp` der 0,
 imprima e avance os dois; se der negativo, avance `i`; senão, `j`. O
 ingênuo faz sempre **n · m** comparações, O(n · m); o ordenado faz no máximo
-**n + m**, porque cada comparação avança pelo menos um índice: O(n).
+**n + m**, porque cada comparação avança pelo menos um índice: O(n + m).
 
 </details>
 
@@ -314,9 +314,10 @@ IV. A busca binária é, com certeza, mais rápida que a sequencial para qualque
 **(E)**. I é verdadeira: se a chave está na posição 0, a sequencial para no
 primeiro exame. II é falsa: o que a binária exige é o vetor **ordenado**, não
 um tamanho especial. III é verdadeira (para n = 1000, são 10 exames no pior
-caso). IV é falsa por causa do "com certeza": para uma chave que está na
-posição 0, a sequencial faz 1 comparação e a binária, 3 ou mais. Veja os assuntos
-0071 e 0072 (e o 0090 para a busca binária).
+caso). IV é falsa por causa do "com certeza": se a chave está na posição 0, a
+sequencial acha em 1 comparação, e a binária só chega lá depois de dividir o
+vetor várias vezes (perto de log₂ n). Veja os assuntos 0071 e 0072 (e o 0090
+para a busca binária).
 
 </details>
 

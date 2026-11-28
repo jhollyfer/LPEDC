@@ -643,7 +643,7 @@ na fila e, enquanto a fila não esvazia, tira o nó da frente, mostra o nó e
 põe os filhos dele no fim (CELES; RANGEL, 2002). Como a fila atende por ordem
 de chegada, todos os nós de um nível saem antes dos nós do nível seguinte.
 
-A conta do churrasco vira uma **árvore de expressão**: os operadores ficam nos
+A conta da planilha vira uma **árvore de expressão**: os operadores ficam nos
 nós internos e os números nas folhas. Cada percurso dela produz uma notação
 conhecida, e a pós-ordem dá a pós-fixa do assunto 0084. O motivo é que o `*`
 só pode ser aplicado depois que as duas subárvores foram calculadas, e a
@@ -1675,8 +1675,9 @@ cap. 7). Os mil pedidos da lanchonete cabem numa árvore de altura 9, e não
 
 A inserção começa igual à da BST: desce e pendura uma folha. A novidade vem na
 **volta** da recursão. Cada ancestral do nó novo, do pai até a raiz, atualiza
-a própria altura e confere o fator (CORMEN et al., 2024). Se algum achar 2 ou
--2, ele se conserta ali mesmo, antes de devolver o controle ao pai.
+a própria altura e confere o fator (TENENBAUM; LANGSAM; AUGENSTEIN, 1995,
+cap. 7). Se algum achar 2 ou -2, ele se conserta ali mesmo, antes de devolver
+o controle ao pai.
 
 O conserto é a **rotação**: um filho sobe, o pai desce, e a ordem da BST
 continua valendo. Na rotação à esquerda no nó `r`, o filho direito `d` sobe
@@ -4274,7 +4275,7 @@ Marque a resposta correta. Ao inserirmos as chaves 1, 2 e 3, 4, 5, 6 em uma árv
 
 <details><summary>Gabarito</summary>
 
-**A.** Mesma árvore da Q12: subárvore esquerda 2(1,3) e direita 5(-,6) têm altura 2, diferença 0. Assunto 0101.
+**A.** Mesma árvore da Q12: raiz 4, subárvore esquerda 2(1,3) e direita 5(-,6). As duas têm altura 1 em arestas (2 nós no maior caminho, na conta que a Q12 da mesma prova define), e a diferença é 0 de qualquer jeito. Assunto 0101.
 
 </details>
 
@@ -4767,7 +4768,7 @@ Estão CORRETAS as associações:
 
 <details><summary>Gabarito</summary>
 
-**D.** Heap com altura log n, ABB que degenera, AVL balanceada. Ver observação. Assunto 0101.
+**D.** Heap com altura log n, ABB que degenera, AVL balanceada. A E também se defende (heap balanceado, ABB que degenera, rubro-negra com altura log n), mas a letra oficial é a D, e nenhuma alternativa liga o heap a "sempre completas" (Z). Assunto 0101.
 
 </details>
 
@@ -4815,7 +4816,7 @@ Suponha que uma Árvore Binária de Busca possui números entre 1 e 1000 e que s
 
 <details><summary>Gabarito</summary>
 
-**C.** Só a C é impossível: após 911 vem 240 (à direita de 202, esquerda de 911), e o 912 sairia do intervalo (240, 911). A nova E é válida (350, 392, 358 cabem). Assunto 0099.
+**C.** Só a C é impossível: após 911 vem 240 (à direita de 202, esquerda de 911), e o 912 sairia do intervalo (240, 911). A E é válida (350, 392, 358 cabem). Assunto 0099.
 
 </details>
 
@@ -4891,7 +4892,7 @@ Alternativas c) e d):
 
 <details><summary>Gabarito</summary>
 
-**C.** Folha `110` fica com 1 chave; irmãos têm o mínimo (2) e não emprestam, então funde com a direita: `110 140 144 156`, raiz `100 160`. Assunto 0097.
+**C.** Folha `110` fica com 1 chave; irmãos têm o mínimo (2) e não emprestam, então funde com a direita: `110 140 144 156`, raiz `100 160`. Assunto 0146.
 
 </details>
 
@@ -4923,7 +4924,7 @@ Uma árvore B de ordem 4 e de altura 3, onde ordem é o número máximo de filho
 
 <details><summary>Gabarito</summary>
 
-**A.** Ordem 4 (4 filhos, 3 chaves), altura 3 em arestas (Cormen): 1+4+16+64 = 85 nós, 85 x 3 = 255 chaves. Assunto 0097.
+**A.** Ordem 4 (4 filhos, 3 chaves), altura 3 em arestas (Cormen): 1+4+16+64 = 85 nós, 85 x 3 = 255 chaves. Assunto 0146.
 
 </details>
 
@@ -4991,7 +4992,7 @@ III. A pior complexidade de tempo da operação de inserção em uma árvore AVL
 
 <details><summary>Gabarito</summary>
 
-**B.** I falsa (a raiz de uma subárvore pode ser vermelha); II e III verdadeiras. Assunto 0101.
+**B.** I falsa (a raiz de uma subárvore pode ser vermelha); II e III verdadeiras. Assuntos 0177 e 0101.
 
 </details>
 
@@ -5025,7 +5026,7 @@ Qual das afirmações a seguir é VERDADEIRA sobre árvores rubro-negra (vermelh
 
 <details><summary>Gabarito</summary>
 
-**A.** Propriedade da rubro-negra: caminho mais longo no máximo o dobro do mais curto. Assunto 0101.
+**A.** Propriedade da rubro-negra: caminho mais longo no máximo o dobro do mais curto. Assunto 0177.
 
 </details>
 
@@ -5059,7 +5060,7 @@ Comparando árvores AVL e rubro-negras, qual das seguintes afirmações é VERDA
 
 <details><summary>Gabarito</summary>
 
-**A.** AVL é mais rígida (altura menor) e rotaciona mais. Assunto 0101.
+**A.** AVL é mais rígida (altura menor) e rotaciona mais. Assuntos 0101 e 0177.
 
 </details>
 

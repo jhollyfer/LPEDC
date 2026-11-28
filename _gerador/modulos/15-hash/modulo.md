@@ -55,6 +55,10 @@ m = 31: 4 4 4 18 18 18 18 18 18 18 4 4 -> 2 baldes usados
 m = 37: 15 34 0 27 10 2 32 14 32 33 27 21 -> 10 baldes usados
 ```
 
+Com `m = 31`, cada `h * 31` some no resto, e sobra só o código da última
+letra: 97 % 31 = 4 para o "a" e 111 % 31 = 18 para o "o". A base e o tamanho
+da tabela não podem ter fator em comum. Assunto 0105.
+
 </details>
 
 **2. Sondagem linear contada.** Tabela com `m = 7`, `h(k) = k % 7`,
@@ -83,6 +87,10 @@ total: 11
 busca 36: nao esta com 6 sondagens
 ```
 
+15, 22 e 29 têm resto 1, e o 9 encontra a posição 2 já tomada pelo 22. As
+cinco chaves formam um bloco só, de 1 a 5, o agrupamento primário do assunto
+0107: quem cai nele, como o 29 e o 36, anda até o fim do bloco.
+
 </details>
 
 **3. Média de comparações.** Monte uma tabela com encadeamento de 5 baldes
@@ -104,6 +112,10 @@ com sucesso: 10 comparacoes / 6 = 1.67
 sem sucesso: 6 comparacoes / 5 = 1.20
 ```
 
+Com sucesso, a chave que está na posição i da lista custa i comparações:
+(1 + 2 + 3) + 1 + (1 + 2) = 10. Sem sucesso, a busca percorre a lista inteira
+do balde, e a média é o fator de carga α = 6 / 5. Assunto 0106.
+
 </details>
 
 **4. A remoção que quebra tudo.** Tabela aberta com `m = 5`,
@@ -120,6 +132,10 @@ marcando livre: 20 nao encontrado (2 sondagens)
 marcando removida: 20 na posicao 2 (3 sondagens)
 ```
 
+A busca para na primeira posição `LIVRE`. Sem a marca `REMOVIDA`, o buraco
+que o 15 deixou corta o caminho até o 20, que continua na tabela. É a lápide
+do assunto 0107.
+
 </details>
 
 **5. Hash de número negativo.** Escreva `int h_errado(int k)`, que devolve
@@ -134,6 +150,9 @@ marcando removida: 20 na posicao 2 (3 sondagens)
  -10: errado   0, certo 0
   -5: errado  -5, certo 5
 ```
+
+Em C, o resto tem o sinal do dividendo, e -7 não serve de índice. O
+`h_certo` soma `m` e tira o resto de novo: `((k % m) + m) % m`. Assunto 0105.
 
 </details>
 
@@ -153,6 +172,9 @@ Imprima cada passo.
 19: 31 ja esta -> par 31 + 19
 ```
 
+Cada preço faz uma consulta e, no máximo, uma inserção, as duas de custo
+médio O(1): a passada inteira é O(n). Testar todos os pares seria O(n²).
+
 </details>
 
 **7. Hash ou árvore?** A agenda precisa listar os contatos em ordem
@@ -169,6 +191,10 @@ hash (balde a balde): Beto Caio Alice Davi Ana Bia Bruno
 arvore (em ordem): Alice Ana Beto Bia Bruno Caio Davi
 entre Ana e Bia: Ana Beto Bia
 ```
+
+O hash espalha os nomes sem ordem nenhuma: para listar em ordem ou achar um
+intervalo, só olhando a tabela inteira e ordenando. A árvore de busca guarda
+a ordem, e o percurso em ordem do assunto 0099 já resolve.
 
 </details>
 
@@ -187,6 +213,10 @@ velha (m = 7): 52 - - 10 24 31 45
 copiando posicao por posicao: 10(?) 24(?) 31(?) 45(?) 52(?) -> acha 0 de 5
 reinserindo: 10 24 31 45 52 -> acha 5 de 5
 ```
+
+A posição de uma chave depende de `m`: 10 % 7 = 3, mas 10 % 17 = 10.
+Copiado posição por posição, o 10 fica na 3; a busca vai à 10, acha vazia e
+desiste. Por isso crescer a tabela é reinserir todas as chaves.
 
 </details>
 
@@ -212,6 +242,10 @@ v: 3
 z: 1
 mais comum: a (10 vezes)
 ```
+
+Com 26 chaves possíveis e 26 posições, `c - 'a'` dá a cada letra uma
+posição só dela. É o endereçamento direto do assunto 0105: não há colisão
+para tratar.
 
 </details>
 
@@ -251,7 +285,7 @@ Sobre as afirmações, sabe-se que:
 
 <details><summary>Gabarito</summary>
 
-**D.** I é falsa (colisão secundária é do endereçamento aberto), II é falsa (encadeamento aceita mais chaves que a tabela), III é verdadeira. Assunto 0105.
+**D.** I é falsa: colisão secundária, a que acontece durante a sondagem entre chaves de endereços diferentes, só existe no endereçamento aberto. II é falsa (encadeamento aceita mais chaves que a tabela), III é verdadeira. Assunto 0106.
 
 </details>
 
@@ -430,7 +464,7 @@ Marque a alternativa CORRETA:
 
 <details><summary>Gabarito</summary>
 
-**B.** Assunto 0106.
+**B.** I é falsa (colisão secundária é do endereçamento aberto). II é verdadeira: no pior caso as n chaves caem na mesma lista, e a busca faz até n comparações, mais que √n. III é falsa por causa do "sempre": uma tabela aberta quase cheia pode comparar mais que uma encadeada folgada. Assunto 0106.
 
 </details>
 
@@ -506,7 +540,7 @@ Sobre as afirmações, sabe-se que:
 
 <details><summary>Gabarito</summary>
 
-**E.** I e II são verdadeiras; a III é duvidosa. Ver observação. Assunto 0106.
+**E.** I e II são verdadeiras. A III é discutível: nada garante que um hash encadeado bem feito ocupe mais espaço que uma árvore B em memória. A letra oficial é a E; a A só valeria se a III fosse aceita. Assunto 0106.
 
 </details>
 
@@ -554,6 +588,6 @@ Marque a alternativa CORRETA. Sobre um hash com encadeamento e com tabela de tam
 - CELES, W.; CERQUEIRA, R.; RANGEL, J. L. *Introdução a estruturas de dados: com técnicas de programação em C*. 2. ed. Rio de Janeiro: Elsevier, 2016.
 - TENENBAUM, A. M.; LANGSAM, Y.; AUGENSTEIN, M. J. *Estruturas de dados usando C*. São Paulo: Makron Books, 1995. Cap. 7: busca (espalhamento).
 - FEOFILOFF, P. *Algoritmos em linguagem C*. Rio de Janeiro: Elsevier, 2009.
-- KERNIGHAN, B. W.; RITCHIE, D. M. *The C programming language*. 2. ed. Englewood Cliffs: Prentice Hall, 1988. Seção 6.6: table lookup.
+- KERNIGHAN, B. W.; RITCHIE, D. M. *C: a linguagem de programação padrão ANSI*. Rio de Janeiro: Campus, 1989. Seção 6.6: pesquisa em tabela.
 - KNUTH, D. E. *The art of computer programming*: volume 3: sorting and searching. 2. ed. Reading: Addison-Wesley, 1998. Seção 6.4: hashing.
 - CPPREFERENCE. *isalpha*. Disponível em: <https://en.cppreference.com/w/c/string/byte/isalpha>.

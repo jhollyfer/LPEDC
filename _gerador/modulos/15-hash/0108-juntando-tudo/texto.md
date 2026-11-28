@@ -8,7 +8,7 @@ procura cai direto no balde certo.
 A ideia é usar a tabela como um **dicionário**: um conjunto de pares em que a
 **chave** é a palavra e o **valor** é a contagem. Cada palavra do texto vira
 uma busca seguida de um `+1`. Se a palavra ainda não existe, ela entra com
-contagem 1 (KERNIGHAN; RITCHIE, 1988, seção 6.6). É o mesmo que o caixa da
+contagem 1 (KERNIGHAN; RITCHIE, 1989, seção 6.6). É o mesmo que o caixa da
 padaria faria com um caderno indexado pela primeira letra: abre na página
 certa e risca mais um ao lado do nome.
 
@@ -101,7 +101,7 @@ int compara(const void *a, const void *b) {
     const Contagem *x = a;
     const Contagem *y = b;
     if (x->vezes != y->vezes) {
-        return y->vezes - x->vezes;
+        return (y->vezes > x->vezes) - (y->vezes < x->vezes);
     }
     return strcmp(x->palavra, y->palavra);
 }

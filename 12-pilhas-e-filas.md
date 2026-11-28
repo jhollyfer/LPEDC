@@ -780,19 +780,11 @@ contas, e nenhum parêntese é necessário.
 Avaliar a pós-fixa exige uma pilha de números. Leu um número, **empilha**.
 Leu um operador, **desempilha dois** números, faz a conta e **empilha o
 resultado**. No fim sobra um só número na pilha, e ele é o resultado
-(KERNIGHAN; RITCHIE, 1988, seç. 4.3). Se faltar operando para um operador, ou
-se sobrar mais de um número no fim, a expressão está mal escrita. A tabela
-mostra a conta do bar de R$ 60 com 3 rodadas, dividida por 4 amigos:
-
-| lê | faz | pilha (topo à direita) |
-| --- | --- | --- |
-| `35` | empilha | 35 |
-| `25` | empilha | 35 25 |
-| `+` | tira 25 e 35, empilha 35 + 25 | 60 |
-| `3` | empilha | 60 3 |
-| `*` | tira 3 e 60, empilha 60 * 3 | 180 |
-| `4` | empilha | 180 4 |
-| `/` | tira 4 e 180, empilha 180 / 4 | 45 |
+(KERNIGHAN; RITCHIE, 1989, seção 4.3). Se faltar operando para um operador, ou
+se sobrar mais de um número no fim, a expressão está mal escrita. A conta do
+exemplo é a do bar: três rodadas de petisco (R$ 35) e bebida (R$ 25),
+divididas entre 4 amigos. A pilha recebe 35 e 25, fica com 60 no `+`, com 180
+no `*` e termina com 45 no `/`; o Passo a passo mostra cada leitura.
 
 As duas aplicações custam o mesmo. Cada caractere é lido uma vez, então o
 tempo é O(n) para uma string de n caracteres. A pilha nunca passa de n itens
@@ -1855,7 +1847,7 @@ inserir no início obrigaria a empurrar tudo, O(n).
 A conta de recuar uma gaveta fica numa função auxiliar marcada com `static`.
 Numa função escrita fora de qualquer bloco, `static` não cria variável
 estática: ele tira a função da **ligação externa**, e ela fica **privada** do
-arquivo (KERNIGHAN; RITCHIE, 1988). O `deque.c` pode usá-la, mas nenhum outro
+arquivo (KERNIGHAN; RITCHIE, 1989). O `deque.c` pode usá-la, mas nenhum outro
 arquivo enxerga o nome, e o TAD continua expondo só o que está no `.h`.
 
 Se você quiser o deque encadeado, a lista simples não basta. Retirar do fim
@@ -2169,7 +2161,7 @@ Com `(35 + 25) * 3 / 4`, a fila de saída termina como `35 25 + 3 * 4 /`. O
 A segunda etapa **avalia** a pós-fixa como no assunto 0084. Os itens saem
 da fila na ordem em que entraram (FIFO) e passam por uma **pilha de
 valores**: número empilha, operador desempilha dois, calcula e empilha o
-resultado (KERNIGHAN; RITCHIE, 1988, seç. 4.3). Quando chega o `/`, a pilha
+resultado (KERNIGHAN; RITCHIE, 1989, seção 4.3). Quando chega o `/`, a pilha
 tem 180 e 4, e a última conta dá 45.
 
 No meio fica uma fila, e não uma string, porque a etapa 1 produz itens e a
@@ -2204,8 +2196,8 @@ A conta do bar, digitada como `(35 + 25) * 3 / 4`. A fila de saída fica
 
 <p align="center"><img src="material/0088-ideia.svg" alt="Diagrama da ideia: Juntando tudo: a calculadora de expressões" width="862"></p>
 
-A pasta tem o `pilha.c` do assunto 0083 e o `fila.c` do assunto 0086; o comando do exemplo
-compila os quatro com o programa:
+A pasta tem o `pilha.c` do assunto 0083 e o `fila.c` do assunto 0086, cada um com o seu `.h`; o
+comando do exemplo compila os dois `.c` junto com o programa:
 
 ```c
 #include <stdbool.h>
@@ -3416,6 +3408,11 @@ sequência de `E` (empilha) e `D` (desempilha) usada. Teste com (a) 3 2 1 5 4;
 (d) 5 4 3 2 1: possivel com EEEEEDDDDD
 ```
 
+Para cada número da saída, empilhe os que ainda não entraram até ele aparecer
+no topo e desempilhe. Se o topo é outro número e não sobrou nada para
+empilhar, a saída é impossível. Em (b), depois de saírem 4, 5 e 3, o 2 está em
+cima do 1 e teria que sair antes dele.
+
 </details>
 
 **2. Tags HTML balanceadas.** Escreva um verificador para tags simples, sem
@@ -3444,6 +3441,11 @@ casos.
 1000 insercoes e depois 1000 retiradas: 2000 empilhas (soma 500500)
 alternando 1000 vezes: 2000 empilhas (soma 500500)
 ```
+
+O contador dá 2000 nos dois casos porque cada item é empilhado duas vezes na
+vida: uma na pilha de entrada e outra na de saída. Uma retirada pode custar
+caro quando a pilha de saída está vazia, mas na média cada operação sai por
+O(1).
 
 </details>
 
@@ -3504,6 +3506,10 @@ impossivel: 4 2 1 3
 impossivel: 4 2 3 1
 2 de 24 ordens sao impossiveis
 ```
+
+Para o 4 sair primeiro, os quatro já entraram e o deque ficou 1 2 3. Daí só
+dá para tirar das pontas, 1 ou 3: o 2 está no meio e não pode ser o próximo.
+As duas ordens impossíveis são as que começam com 4 2.
 
 </details>
 
@@ -3711,7 +3717,7 @@ Após a inserção da sequencia de números 10, 1, 3, 4, 6, 8 e 9 em uma pilha, 
 
 <details><summary>Gabarito</summary>
 
-**E.** Assunto 0082.
+**E.** Pilha é LIFO: saem os três últimos que entraram, do mais novo para o mais velho, 9, 8 e 6. A alternativa C traz os mesmos números na ordem contrária, e nenhuma traz 9, 8 e 6. Assunto 0082.
 
 </details>
 
@@ -3876,6 +3882,6 @@ Suponha que uma fila circular de elementos com capacidade (n - 1) seja implement
 - LAUREANO, M. *Estrutura de dados com algoritmos e C*. Rio de Janeiro: Brasport, 2008. Caps. 3 (pilha) e 4 (fila).
 - ROCHA, A. M. A.; BORGES, A. R. O. S. *Programação, estruturas de dados e algoritmos em C*. Aveiro: Universidade de Aveiro, Departamento de Eletrônica e Telecomunicações. Cap. 7: filas e pilhas.
 - DEITEL, P.; DEITEL, H. *C: como programar*. 6. ed. São Paulo: Pearson Prentice Hall, 2011. Cap. 12: estruturas de dados.
-- KERNIGHAN, B. W.; RITCHIE, D. M. *The C programming language*. 2. ed. Englewood Cliffs: Prentice Hall, 1988. Seção 4.3: a calculadora polonesa reversa.
+- KERNIGHAN, B. W.; RITCHIE, D. M. *C: a linguagem de programação padrão ANSI*. Rio de Janeiro: Campus, 1989. Seção 4.3: a calculadora polonesa reversa.
 - DIJKSTRA, E. W. *Algol 60 translation*: an Algol 60 translator for the X1. Amsterdam: Mathematisch Centrum, 1961. (Report MR 35). A origem do algoritmo do pátio de manobras.
 - CPPREFERENCE. *Arithmetic operators*: divisão inteira e resto. Disponível em: <https://en.cppreference.com/w/c/language/operator_arithmetic>.

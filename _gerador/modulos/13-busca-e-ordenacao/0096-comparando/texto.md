@@ -2,7 +2,7 @@
 
 A planilha de pedidos vem em ordem de horário, e a logística pede: "agrupa
 por cidade, mas mantém a ordem de chegada dentro de cada cidade". Você já
-conhece seis métodos de ordenação. Qual deles serve? E, num programa de
+conhece cinco métodos de ordenação. Qual deles serve? E, num programa de
 verdade, precisa escrever algum? Este assunto compara os métodos pelos
 critérios que decidem a escolha e apresenta a ordenação que o C já traz
 pronta.
@@ -40,8 +40,8 @@ na média, mas tem pior caso O(n²) e não é estável. O selection sort faz o
 mínimo de trocas, o que ajuda quando mover um elemento é caro (FEOFILOFF,
 2009). Para a logística, servem o insertion e o merge, que são estáveis.
 
-Num programa real, você não escreve a ordenação: usa a **`qsort`**, da
-`stdlib.h`. Ela ordena um vetor de qualquer tipo, e o truque para isso é o
+Num programa real, você não escreve a ordenação: usa o **`qsort`**, da
+`stdlib.h`. Ele ordena um vetor de qualquer tipo, e o truque para isso é o
 ponteiro para função do assunto 0050 (KERNIGHAN; RITCHIE, 1989):
 
 ```text
@@ -49,10 +49,10 @@ void qsort(void *base, size_t n, size_t tamanho,
            int (*compara)(const void *, const void *));
 ```
 
-A `qsort` não sabe o tipo dos elementos. Por isso recebe o vetor como
+O `qsort` não sabe o tipo dos elementos. Por isso recebe o vetor como
 `void *`, o endereço cru do primeiro byte, junto com o número de elementos e o
-`tamanho` de cada um em bytes: com esses dados ela sabe onde começa cada
-elemento e consegue copiá-los. O que ela não sabe é qual vem antes, e isso
+`tamanho` de cada um em bytes: com esses dados ele sabe onde começa cada
+elemento e consegue copiá-los. O que ele não sabe é qual vem antes, e isso
 você ensina com a **função de comparação**. Ela recebe os endereços de dois
 elementos e devolve um número **negativo** se o primeiro deve vir antes,
 **zero** se os dois empatam e **positivo** se o primeiro deve vir depois, a
@@ -61,7 +61,7 @@ mesma convenção do `strcmp` (CPPREFERENCE, s.d.).
 A norma do C não diz qual algoritmo o `qsort` usa, e por isso não promete
 estabilidade. Se a ordem dos empatados importa, ponha o desempate dentro da
 própria função de comparação: compare a cidade e, se empatar, compare o
-horário. Essa é uma **chave composta** (assunto 0180) (LINUX MAN-PAGES, s.d.). Para
+horário. Essa é uma **chave composta** (assunto 0180) (LINUX MAN-PAGES PROJECT, s.d.). Para
 buscar num vetor ordenado pela mesma função, a `stdlib.h` traz a **`bsearch`**,
 uma busca binária genérica que recebe a mesma função de comparação (CELES;
 RANGEL, 2002).

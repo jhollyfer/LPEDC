@@ -290,7 +290,7 @@ Marque a alternativa correta dentre as afirmações abaixo:
 
 <details><summary>Gabarito</summary>
 
-**B.** Assunto 0089.
+**B.** É a letra oficial. A banca trata `tm` como o índice do último elemento: assim o Quadro I percorre o vetor de trás para a frente e acerta. O Quadro II usa `aux[x]` num ponteiro de nó, como se a lista fosse vetor, e erra. Se `tm` fosse o tamanho, o I leria `v[tm]` fora do vetor e a resposta seria a D. Assunto 0089.
 
 </details>
 
@@ -467,7 +467,7 @@ Marque a alternativa correta dentre as afirmações abaixo:
 
 <details><summary>Gabarito</summary>
 
-**E.** Assunto 0089.
+**E.** É a letra oficial. O Quadro I devolve 0 quando acha a chave e 1 quando não acha, o contrário do prometido. O Quadro II usa `aux[x]` na lista e devolve `x` no lugar de `cont`. Nenhum cumpre a tarefa, e o erro do I é de lógica, não de memória (a banca trata `tm` como índice do último elemento), o que derruba a D. Assunto 0089.
 
 </details>
 
@@ -805,4 +805,4 @@ Considere que os seguintes elementos {5,4,3,2,1} foram inseridos nesta ordem em 
 - KERNIGHAN, B. W.; RITCHIE, D. M. *C: a linguagem de programação padrão ANSI*. Rio de Janeiro: Campus, 1989. Seções 4.10 (recursão e quicksort) e 5.11 (ponteiros para funções).
 - BLOCH, J. Extra, extra: read all about it: nearly all binary searches and mergesorts are broken. *Google Research Blog*, 2006. Disponível em: <https://research.google/blog/extra-extra-read-all-about-it-nearly-all-binary-searches-and-mergesorts-are-broken/>.
 - CPPREFERENCE. *qsort, qsort_s* e *bsearch, bsearch_s*. Disponível em: <https://en.cppreference.com/w/c/algorithm>.
-- LINUX MAN-PAGES. *qsort(3)* e *bsearch(3)*. Disponível em: <https://man7.org/linux/man-pages/man3/qsort.3.html>.
+- LINUX MAN-PAGES PROJECT. *qsort(3)* e *bsearch(3)*. Disponível em: <https://man7.org/linux/man-pages/man3/qsort.3.html>.

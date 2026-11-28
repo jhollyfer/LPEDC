@@ -33,7 +33,7 @@ inserir no início obrigaria a empurrar tudo, O(n).
 A conta de recuar uma gaveta fica numa função auxiliar marcada com `static`.
 Numa função escrita fora de qualquer bloco, `static` não cria variável
 estática: ele tira a função da **ligação externa**, e ela fica **privada** do
-arquivo (KERNIGHAN; RITCHIE, 1988). O `deque.c` pode usá-la, mas nenhum outro
+arquivo (KERNIGHAN; RITCHIE, 1989). O `deque.c` pode usá-la, mas nenhum outro
 arquivo enxerga o nome, e o TAD continua expondo só o que está no `.h`.
 
 Se você quiser o deque encadeado, a lista simples não basta. Retirar do fim

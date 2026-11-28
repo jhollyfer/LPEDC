@@ -27,8 +27,9 @@ cap. 7). Os mil pedidos da lanchonete cabem numa árvore de altura 9, e não
 
 A inserção começa igual à da BST: desce e pendura uma folha. A novidade vem na
 **volta** da recursão. Cada ancestral do nó novo, do pai até a raiz, atualiza
-a própria altura e confere o fator (CORMEN et al., 2024). Se algum achar 2 ou
--2, ele se conserta ali mesmo, antes de devolver o controle ao pai.
+a própria altura e confere o fator (TENENBAUM; LANGSAM; AUGENSTEIN, 1995,
+cap. 7). Se algum achar 2 ou -2, ele se conserta ali mesmo, antes de devolver
+o controle ao pai.
 
 O conserto é a **rotação**: um filho sobe, o pai desce, e a ordem da BST
 continua valendo. Na rotação à esquerda no nó `r`, o filho direito `d` sobe

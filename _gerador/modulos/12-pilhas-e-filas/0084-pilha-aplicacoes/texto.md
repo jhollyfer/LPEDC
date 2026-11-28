@@ -39,19 +39,11 @@ contas, e nenhum parêntese é necessário.
 Avaliar a pós-fixa exige uma pilha de números. Leu um número, **empilha**.
 Leu um operador, **desempilha dois** números, faz a conta e **empilha o
 resultado**. No fim sobra um só número na pilha, e ele é o resultado
-(KERNIGHAN; RITCHIE, 1988, seç. 4.3). Se faltar operando para um operador, ou
-se sobrar mais de um número no fim, a expressão está mal escrita. A tabela
-mostra a conta do bar de R$ 60 com 3 rodadas, dividida por 4 amigos:
-
-| lê | faz | pilha (topo à direita) |
-| --- | --- | --- |
-| `35` | empilha | 35 |
-| `25` | empilha | 35 25 |
-| `+` | tira 25 e 35, empilha 35 + 25 | 60 |
-| `3` | empilha | 60 3 |
-| `*` | tira 3 e 60, empilha 60 * 3 | 180 |
-| `4` | empilha | 180 4 |
-| `/` | tira 4 e 180, empilha 180 / 4 | 45 |
+(KERNIGHAN; RITCHIE, 1989, seção 4.3). Se faltar operando para um operador, ou
+se sobrar mais de um número no fim, a expressão está mal escrita. A conta do
+exemplo é a do bar: três rodadas de petisco (R$ 35) e bebida (R$ 25),
+divididas entre 4 amigos. A pilha recebe 35 e 25, fica com 60 no `+`, com 180
+no `*` e termina com 45 no `/`; o Passo a passo mostra cada leitura.
 
 As duas aplicações custam o mesmo. Cada caractere é lido uma vez, então o
 tempo é O(n) para uma string de n caracteres. A pilha nunca passa de n itens

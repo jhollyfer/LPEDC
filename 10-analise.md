@@ -1271,48 +1271,44 @@ int main(void) {
 // CWB1D77 entrou (3/3)
 ```
 
-O mesmo cliente outra vez, para ler lado a lado com a implementação que vem a
-seguir:
+O `contador.h` que o cliente inclui é o contrato: o nome de cada função e o que
+ela promete, sem nenhum campo da struct:
 
 ```c
-#include <stdio.h>
+// contador.h · interface do TAD Contador
+//
+// Um contador que vai de 0 até um limite: vagas de estacionamento, lugares
+// no ônibus, pessoas na academia. Quem usa só enxerga estas funções; a struct
+// fica escondida em contador.c (tipo opaco).
 
-#include "contador.h" // só a interface: a struct está escondida em contador.c
+#ifndef CONTADOR_H
+#define CONTADOR_H
 
-int main(void) {
-    Contador *vagas = contador_cria(3); // estacionamento com 3 vagas
-    if (vagas == NULL) {
-        printf("Sem memória\n");
-        return 1;
-    }
+#include <stdbool.h>
 
-    const char *placas[4] = {"RIO2A18", "SPX3B45", "BHZ7C09", "CWB1D77"};
-    for (int i = 0; i < 4; i++) {
-        if (contador_incrementa(vagas)) {
-            printf("%s entrou (%d/%d)\n", placas[i], contador_valor(vagas),
-                   contador_limite(vagas));
-        } else {
-            printf("%s: lotado, espere\n", placas[i]);
-        }
-    }
+typedef struct contador Contador; // tipo opaco: os campos ficam no contador.c
 
-    contador_decrementa(vagas); // um carro sai
-    printf("Um carro saiu (%d/%d)\n", contador_valor(vagas), contador_limite(vagas));
+// Cria um contador zerado que aceita até "limite" (limite >= 1).
+// Devolve NULL se limite < 1 ou se faltar memória.
+Contador *contador_cria(int limite);
 
-    if (contador_incrementa(vagas)) {
-        printf("CWB1D77 entrou (%d/%d)\n", contador_valor(vagas), contador_limite(vagas));
-    }
+// Devolve a memória do contador. Aceita NULL (não faz nada).
+void contador_libera(Contador *c);
 
-    contador_libera(vagas);
-    return 0;
-}
-// Saída:
-// RIO2A18 entrou (1/3)
-// SPX3B45 entrou (2/3)
-// BHZ7C09 entrou (3/3)
-// CWB1D77: lotado, espere
-// Um carro saiu (2/3)
-// CWB1D77 entrou (3/3)
+// Soma 1. Devolve true se somou; false se já estava no limite.
+bool contador_incrementa(Contador *c);
+
+// Tira 1. Devolve true se tirou; false se já estava em 0.
+bool contador_decrementa(Contador *c);
+
+// Volta o contador para 0.
+void contador_zera(Contador *c);
+
+// Valor atual (sempre entre 0 e o limite) e o limite.
+int contador_valor(const Contador *c);
+int contador_limite(const Contador *c);
+
+#endif
 ```
 
 O lado escondido fica em `contador.c`:
@@ -2392,7 +2388,7 @@ ordenado: Bia Davi Edu (6 comparacoes)
 Dica: no segundo jeito, `while (i < n && j < m)`; se o `strcmp` der 0,
 imprima e avance os dois; se der negativo, avance `i`; senão, `j`. O
 ingênuo faz sempre **n · m** comparações, O(n · m); o ordenado faz no máximo
-**n + m**, porque cada comparação avança pelo menos um índice: O(n).
+**n + m**, porque cada comparação avança pelo menos um índice: O(n + m).
 
 </details>
 
@@ -2646,9 +2642,10 @@ IV. A busca binária é, com certeza, mais rápida que a sequencial para qualque
 **(E)**. I é verdadeira: se a chave está na posição 0, a sequencial para no
 primeiro exame. II é falsa: o que a binária exige é o vetor **ordenado**, não
 um tamanho especial. III é verdadeira (para n = 1000, são 10 exames no pior
-caso). IV é falsa por causa do "com certeza": para uma chave que está na
-posição 0, a sequencial faz 1 comparação e a binária, 3 ou mais. Veja os assuntos
-0071 e 0072 (e o 0090 para a busca binária).
+caso). IV é falsa por causa do "com certeza": se a chave está na posição 0, a
+sequencial acha em 1 comparação, e a binária só chega lá depois de dividir o
+vetor várias vezes (perto de log₂ n). Veja os assuntos 0071 e 0072 (e o 0090
+para a busca binária).
 
 </details>
 

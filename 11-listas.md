@@ -3511,7 +3511,7 @@ Quando um novo nó é removido no meio de uma lista encadeada dinâmica, qual da
 
 <details><summary>Gabarito</summary>
 
-**E.** Remover no meio de lista encadeada só religa ponteiros: nenhum nó é movido. Assunto 0076.
+**E.** Remover no meio de lista encadeada só religa ponteiros: nenhum nó é movido. Assunto 0077.
 
 </details>
 
@@ -3728,7 +3728,7 @@ Marque a alternativa CORRETA dentre as afirmações abaixo:
 
 <details><summary>Gabarito</summary>
 
-**E.** Assunto 0076.
+**E.** É a letra oficial. `aux[x]` é uma struct, e comparar struct com `NULL` não compila, o que levaria à B. Mesmo que compilasse, a função anda pela lista como se fosse vetor e devolve `x` no lugar de `cont`, então A, C e D são falsas. Assunto 0076.
 
 </details>
 
@@ -3937,7 +3937,7 @@ public void function(int data)
 
 <details><summary>Gabarito</summary>
 
-**B.** Assunto 0080.
+**B.** É a letra oficial: a banca lê o trecho como uma busca em lista circular que imprime `fail` quando não acha o elemento. Como está escrito, o `break` faz o laço rodar no máximo uma vez e `flag` vira 1 quando o primeiro nó examinado não é o procurado, então a busca não é coerente e a E também se defende. Assunto 0080.
 
 </details>
 
