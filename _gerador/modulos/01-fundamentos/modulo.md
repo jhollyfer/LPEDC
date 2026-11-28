@@ -59,10 +59,9 @@ programa.
 gcc ~/LPEDC/material/A011.c -o ~/LPEDC/material/A011 && printf '3 4.99\n2\n' | ~/LPEDC/material/A011
 ```
 
-> [!NOTE]
-> Material antigo de C usa `void main`, `conio.h`, `getch()`,
-> `system("pause")`, `fflush(stdin)` e `gets`. Nada disso é C padrão ou
-> seguro; quando aparecer, o curso mostra a alternativa.
+Material antigo de C usa `void main`, `conio.h`, `getch()`,
+`system("pause")`, `fflush(stdin)` e `gets`. Nada disso é C padrão ou
+seguro; quando aparecer, o curso mostra a alternativa.
 
 {{indice}}
 
@@ -459,5 +458,5 @@ o `%d` mostra o próprio número. Veja 0002 (e o 0040, no módulo 05).
 - KERNIGHAN, B. W.; RITCHIE, D. M. *The C programming language*. 2. ed. Englewood Cliffs: Prentice Hall, 1988. Caps. 1 e 2.
 - ISO/IEC. *ISO/IEC 9899:2018*: Information technology: Programming languages: C. Genebra: ISO, 2018.
 - CPPREFERENCE. *C reference*. Disponível em: <https://en.cppreference.com/w/c>.
-- KERRISK, M. (org.). *Linux man-pages*: printf(3), scanf(3), math.h(0p). Disponível em: <https://man7.org/linux/man-pages/>.
+- LINUX MAN-PAGES PROJECT. *printf(3)*, *scanf(3)*, *math.h(0p)*. Disponível em: <https://man7.org/linux/man-pages/>.
 - GNU. *Using the GNU Compiler Collection (GCC)*: Overall options e Warning options. Disponível em: <https://gcc.gnu.org/onlinedocs/gcc/>.

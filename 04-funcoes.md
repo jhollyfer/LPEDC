@@ -944,8 +944,8 @@ porque elas estão noutro quadro, mais embaixo, fora do seu escopo (CELES;
 CERQUEIRA; RANGEL, 2016).
 
 A pilha tem tamanho fixo. No Linux, o padrão é 8 MB por programa, e o comando
-`ulimit -s` mostra o valor (BACKES, 2013, cap. 9). Dá para empilhar centenas
-de milhares de chamadas pequenas, mas não infinitas. Se o programa passa do
+`ulimit -s` mostra o valor (LINUX MAN-PAGES PROJECT, s.d.). Dá para empilhar
+centenas de milhares de chamadas pequenas, mas não infinitas. Se o programa passa do
 limite, o sistema o encerra: é o **stack overflow**, o estouro da pilha, que
 no Linux aparece como `Segmentation fault`. O caso mais comum é uma recursão
 que nunca para, e o assunto 0032 mostra como evitar.
@@ -3660,8 +3660,9 @@ int g(int n) {
 
 **(C).** `g(7) = 7 + g(5) = 7 + 5 + g(3) = 7 + 5 + 3 + g(1)`, e `g(1)` é o
 caso base, 1. Total: 16. O 15 esquece o 1 do caso base; o 28 seria a soma de
-1 a 7. Como `n` desce de 2 em 2, o `n <= 1` (e não `n == 0`) é o que garante
-a parada também para `n` par. Veja 0032.
+1 a 7. Como `n` desce de 2 em 2, um caso base `n == 0` só pararia para `n`
+par: o 7 passaria de 1 para -1 e seguiria descendo. O `n <= 1` para os dois
+casos. Veja 0032.
 
 </details>
 
@@ -3950,5 +3951,6 @@ Qual das seguintes estruturas de dados é mais usada para implementar recursão?
 - LAGO, S. *Linguagem C*. Apostila. [S.l.: s.n., s.d.]. Macros e funções.
 - KERNIGHAN, B. W.; RITCHIE, D. M. *C: a linguagem de programação padrão ANSI*. Rio de Janeiro: Campus, 1989. Cap. 4: funções e estrutura de programas.
 - CPPREFERENCE. *C language: functions, storage duration and the preprocessor*. Disponível em: <https://en.cppreference.com/w/c/language>.
+- LINUX MAN-PAGES PROJECT. *getrlimit(2)* (o limite da pilha, `RLIMIT_STACK`). Disponível em: <https://man7.org/linux/man-pages/man2/getrlimit.2.html>.
 - GNU. *The C Preprocessor*. Disponível em: <https://gcc.gnu.org/onlinedocs/cpp/>.
 - GDB. *Debugging with GDB*: Backtraces. Disponível em: <https://sourceware.org/gdb/current/onlinedocs/gdb/Backtrace.html>.

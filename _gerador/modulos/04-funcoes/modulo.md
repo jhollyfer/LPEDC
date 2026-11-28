@@ -340,8 +340,9 @@ int g(int n) {
 
 **(C).** `g(7) = 7 + g(5) = 7 + 5 + g(3) = 7 + 5 + 3 + g(1)`, e `g(1)` é o
 caso base, 1. Total: 16. O 15 esquece o 1 do caso base; o 28 seria a soma de
-1 a 7. Como `n` desce de 2 em 2, o `n <= 1` (e não `n == 0`) é o que garante
-a parada também para `n` par. Veja 0032.
+1 a 7. Como `n` desce de 2 em 2, um caso base `n == 0` só pararia para `n`
+par: o 7 passaria de 1 para -1 e seguiria descendo. O `n <= 1` para os dois
+casos. Veja 0032.
 
 </details>
 
@@ -631,5 +632,6 @@ Qual das seguintes estruturas de dados é mais usada para implementar recursão?
 - LAGO, S. *Linguagem C*. Apostila. [S.l.: s.n., s.d.]. Macros e funções.
 - KERNIGHAN, B. W.; RITCHIE, D. M. *C: a linguagem de programação padrão ANSI*. Rio de Janeiro: Campus, 1989. Cap. 4: funções e estrutura de programas.
 - CPPREFERENCE. *C language: functions, storage duration and the preprocessor*. Disponível em: <https://en.cppreference.com/w/c/language>.
+- LINUX MAN-PAGES PROJECT. *getrlimit(2)* (o limite da pilha, `RLIMIT_STACK`). Disponível em: <https://man7.org/linux/man-pages/man2/getrlimit.2.html>.
 - GNU. *The C Preprocessor*. Disponível em: <https://gcc.gnu.org/onlinedocs/cpp/>.
 - GDB. *Debugging with GDB*: Backtraces. Disponível em: <https://sourceware.org/gdb/current/onlinedocs/gdb/Backtrace.html>.

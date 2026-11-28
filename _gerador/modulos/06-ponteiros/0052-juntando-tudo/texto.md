@@ -10,7 +10,7 @@ Os dados ficam em **vetores paralelos**: `produtos`, `qtd` e `preco` guardam
 o nome, a quantidade vendida e o preço de cada barraca, e a mesma posição
 `i` fala da mesma barraca nos três. O faturamento sai de uma conta por
 posição, `fat[i] = qtd[i] * preco[i]`, e vai para um quarto vetor (DEITEL;
-DEITEL, 2011, cap. 7).
+DEITEL, 2011).
 
 A ideia central é ordenar **ponteiros** em vez de dados. Pense no índice
 remissivo de um livro: as páginas não mudam de lugar, só a lista que aponta
@@ -24,7 +24,7 @@ escrita por você. Repare no que ela recebe. Os elementos de `ordem` são
 `const double *`, e o `qsort` entrega à comparação o **endereço** de cada
 elemento, como `const void *` (assunto 0051). A função converte esse
 endereço para um ponteiro para ponteiro e dá dois saltos, `**`, até chegar
-ao faturamento (KERRISK, s.d.).
+ao faturamento (LINUX MAN-PAGES PROJECT, s.d.).
 
 Depois da ordenação, `ordem[0]` aponta para o maior faturamento. Para saber
 o nome dessa barraca, falta a posição dela em `fat`. A **subtração de

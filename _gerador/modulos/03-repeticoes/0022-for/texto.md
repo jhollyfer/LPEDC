@@ -32,7 +32,7 @@ ordem, que não é a ordem em que você lê a linha (CARVALHO, 2010). O **iníci
 (`int parcela = 1`) roda **uma vez**, antes de tudo. A **condição**
 (`parcela <= 6`) é testada antes de cada volta; se der falso, o laço acaba. Se
 der verdadeiro, roda o **corpo**. Por fim roda o **passo** (`parcela++`), e o
-fluxo volta para a condição. O passo, escrito no meio do cabeçalho, só
+fluxo volta para a condição. O passo é a última parte do cabeçalho, mas só
 acontece depois do corpo.
 
 O `for` é o `while` de cima reorganizado; o compilador trata os dois do mesmo

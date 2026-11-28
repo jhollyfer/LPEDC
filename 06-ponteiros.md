@@ -398,7 +398,7 @@ int main(void) {
     printf("*cartao = %d\n", *cartao);        // o que tem na gaveta apontada
 
     if (cartao != NULL) {
-        *cartao = *cartao + 30; // compra de R$ 30: muda pontos ATRAVÉS do ponteiro
+        *cartao = *cartao + 30; // compra de R$ 30: muda pontos POR MEIO do ponteiro
     } else {
         printf("Compra sem cartão\n");
     }
@@ -886,9 +886,9 @@ para ponteiro também: `p[2]` é `*(p + 2)`, contado de onde `p` aponta
 **agora**, e não do começo do vetor (DEITEL; DEITEL, 2011, cap. 7).
 
 ```c
-int kwh[5] = {210, 185, 190, 240, 175};
+int kwh[5] = {210, 185, 240, 198, 225};
 int *p = &kwh[1];               // p aponta para o 185
-printf("%d %d\n", p[0], p[2]);  // 185 240
+printf("%d %d\n", p[0], p[2]);  // 185 198
 printf("%td\n", p - kwh);       // 1 (elementos, não bytes)
 ```
 
@@ -1730,7 +1730,7 @@ ordena um vetor de qualquer tipo, desde que você entregue a função que
 compara dois elementos. Essa função recebe dois `const void *`, os endereços
 dos dois elementos (o assunto 0051 explica esse tipo), e devolve um número
 negativo se o primeiro vem antes, zero se empatam e positivo se o primeiro
-vem depois (KERRISK, s.d.). O A100 ordena a tabela do campeonato assim.
+vem depois (LINUX MAN-PAGES PROJECT, s.d.). O A100 ordena a tabela do campeonato assim.
 
 Chamar por ponteiro tem um custo pequeno. É uma **chamada indireta**: o
 processador lê o endereço guardado na variável e salta para ele. Isso impede
@@ -2302,7 +2302,7 @@ Os dados ficam em **vetores paralelos**: `produtos`, `qtd` e `preco` guardam
 o nome, a quantidade vendida e o preço de cada barraca, e a mesma posição
 `i` fala da mesma barraca nos três. O faturamento sai de uma conta por
 posição, `fat[i] = qtd[i] * preco[i]`, e vai para um quarto vetor (DEITEL;
-DEITEL, 2011, cap. 7).
+DEITEL, 2011).
 
 A ideia central é ordenar **ponteiros** em vez de dados. Pense no índice
 remissivo de um livro: as páginas não mudam de lugar, só a lista que aponta
@@ -2316,7 +2316,7 @@ escrita por você. Repare no que ela recebe. Os elementos de `ordem` são
 `const double *`, e o `qsort` entrega à comparação o **endereço** de cada
 elemento, como `const void *` (assunto 0051). A função converte esse
 endereço para um ponteiro para ponteiro e dá dois saltos, `**`, até chegar
-ao faturamento (KERRISK, s.d.).
+ao faturamento (LINUX MAN-PAGES PROJECT, s.d.).
 
 Depois da ordenação, `ordem[0]` aponta para o maior faturamento. Para saber
 o nome dessa barraca, falta a posição dela em `fat`. A **subtração de
@@ -3819,4 +3819,4 @@ constante para `int`; `*q` pode ser escrito (II), mas `q` não pode mudar
 - KERNIGHAN, B. W.; RITCHIE, D. M. *C: a linguagem de programação padrão ANSI*. Rio de Janeiro: Campus, 1989. Cap. 5: apontadores e vetores.
 - CPPREFERENCE. *Pointer declaration*. Disponível em: <https://en.cppreference.com/w/c/language/pointer>.
 - CPPREFERENCE. *qsort, qsort_s*. Disponível em: <https://en.cppreference.com/w/c/algorithm/qsort>.
-- KERRISK, M. *qsort(3)*: Linux manual page. Disponível em: <https://man7.org/linux/man-pages/man3/qsort.3.html>.
+- LINUX MAN-PAGES PROJECT. *qsort(3)*. Disponível em: <https://man7.org/linux/man-pages/man3/qsort.3.html>.

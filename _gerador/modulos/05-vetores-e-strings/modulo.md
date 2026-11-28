@@ -371,8 +371,9 @@ for (int i = 0; i <= 5; i++)
 
 **(D).** Num vetor de 5, os índices vão de 0 a 4. O `<=` faz uma sexta
 volta, com `i = 5`, que lê o que estiver depois do vetor. O C **não confere**
-índices: compila sem erro e o resultado pode ser qualquer coisa. O detector
-do gcc com as flags de estudo acusa `index 5 out of bounds`. Veja 0037.
+índices: compila sem erro e o resultado pode ser qualquer coisa. Com as
+flags de estudo, o programa acusa `index 5 out of bounds` e para com
+`stack-buffer-overflow`. Veja 0037.
 
 </details>
 

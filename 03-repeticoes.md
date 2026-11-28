@@ -369,7 +369,7 @@ O pseudocódigo da prova costuma usar outra forma de pós-teste: `repita ...
 até condição`. Ele também testa no fim, mas a condição é de **parar**, não de
 continuar. Para levar para C, você inverte a condição: `repita ... até x > 10`
 vira `do { ... } while (!(x > 10));`, que é o mesmo que `while (x <= 10)`
-(DORNELLES F., 1997). Na prova, confira sempre se o enunciado usa "enquanto"
+(DORNELLES FILHO, 1997). Na prova, confira sempre se o enunciado usa "enquanto"
 ou "até" antes de contar as voltas.
 
 > [!WARNING]
@@ -404,6 +404,7 @@ int main(void) {
     printf("%dx de R$ %.2f\n", parcelas, preco / parcelas);
     return 0;
 }
+// Exemplo de execução:
 // Em quantas parcelas (1 a 12)? 0
 // Em quantas parcelas (1 a 12)? 15
 // Em quantas parcelas (1 a 12)? 4
@@ -656,7 +657,7 @@ ordem, que não é a ordem em que você lê a linha (CARVALHO, 2010). O **iníci
 (`int parcela = 1`) roda **uma vez**, antes de tudo. A **condição**
 (`parcela <= 6`) é testada antes de cada volta; se der falso, o laço acaba. Se
 der verdadeiro, roda o **corpo**. Por fim roda o **passo** (`parcela++`), e o
-fluxo volta para a condição. O passo, escrito no meio do cabeçalho, só
+fluxo volta para a condição. O passo é a última parte do cabeçalho, mas só
 acontece depois do corpo.
 
 O `for` é o `while` de cima reorganizado; o compilador trata os dois do mesmo
@@ -993,6 +994,7 @@ int main(void) {
     printf("Total: R$ %.2f\n", total);
     return 0;
 }
+// Exemplo de execução:
 // Preço (0 encerra): 12.90
 // Preço (0 encerra): -1
 //   leitura inválida, passe de novo
@@ -1537,7 +1539,7 @@ int main(void) {
     int dias = 0;                 // contador
     int soma = 0;                 // acumulador
     int maior = 0, menor = 0;     // só valem depois do 1º dia
-    bool calorao = false;         // flag: algum dia passou de 35?
+    bool calorao = false;         // flag: algum dia chegou a 35?
 
     printf("Máxima do dia (999 encerra): ");
     if (scanf("%d", &temp) != 1) {
@@ -1571,6 +1573,7 @@ int main(void) {
     printf("Teve dia de 35 °C ou mais? %s\n", calorao ? "sim" : "não");
     return 0;
 }
+// Exemplo de execução:
 // Máxima do dia (999 encerra): 28
 // Máxima do dia (999 encerra): 31
 // Máxima do dia (999 encerra): 36
@@ -3475,7 +3478,7 @@ expression in '>= 0' is always true`. Veja 0022 e 0003.
 - CARVALHO, V. A. *Lógica de programação*. Colatina: IFES / e-Tec Brasil, 2010.
 - ANTONELLO, R. *Linguagem C*. 1. ed. Disponível em: <http://www.antonello.com.br>.
 - MARTINS, L. G. A. *Apostila de linguagem C: conceitos básicos*. Uberlândia: FACOM/UFU.
-- DORNELLES F., A. A. *Fundamentos de linguagem C*. Caxias do Sul: SENAI-RS, 1997.
+- DORNELLES FILHO, A. A. *Fundamentos de linguagem C*. Caxias do Sul: SENAI-RS, 1997.
 - KERNIGHAN, B. W.; RITCHIE, D. M. *The C programming language*. 2. ed. Englewood Cliffs: Prentice Hall, 1988. Seções 3.5 a 3.8: laços, break, continue e goto.
 - CPPREFERENCE. *rand*. Disponível em: <https://en.cppreference.com/w/c/numeric/random/rand>.
 - LINUX MAN-PAGES PROJECT. *rand(3)*. Disponível em: <https://man7.org/linux/man-pages/man3/rand.3.html>.

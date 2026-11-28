@@ -79,7 +79,7 @@ int main(void) {
     printf("*cartao = %d\n", *cartao);        // o que tem na gaveta apontada
 
     if (cartao != NULL) {
-        *cartao = *cartao + 30; // compra de R$ 30: muda pontos ATRAVÉS do ponteiro
+        *cartao = *cartao + 30; // compra de R$ 30: muda pontos POR MEIO do ponteiro
     } else {
         printf("Compra sem cartão\n");
     }

@@ -78,8 +78,8 @@ coisas, ou se você começa a pôr um ternário dentro de outro, volte ao
 
 {{exemplo}}
 
-No carrinho da loja, o frete é zero acima de R$ 199. Entram R$ 150, "passou
-de 199?" é Não, e o ternário devolve 19.90 para a caixinha `frete`:
+No carrinho da loja, o frete é zero a partir de R$ 199. Entram R$ 150, "chegou
+a 199?" é Não, e o ternário devolve 19.90 para a caixinha `frete`:
 
 {{ideia}}
 

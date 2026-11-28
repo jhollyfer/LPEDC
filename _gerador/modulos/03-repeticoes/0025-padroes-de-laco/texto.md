@@ -87,7 +87,7 @@ int main(void) {
     int dias = 0;                 // contador
     int soma = 0;                 // acumulador
     int maior = 0, menor = 0;     // só valem depois do 1º dia
-    bool calorao = false;         // flag: algum dia passou de 35?
+    bool calorao = false;         // flag: algum dia chegou a 35?
 
     printf("Máxima do dia (999 encerra): ");
     if (scanf("%d", &temp) != 1) {
@@ -121,6 +121,7 @@ int main(void) {
     printf("Teve dia de 35 °C ou mais? %s\n", calorao ? "sim" : "não");
     return 0;
 }
+// Exemplo de execução:
 // Máxima do dia (999 encerra): 28
 // Máxima do dia (999 encerra): 31
 // Máxima do dia (999 encerra): 36

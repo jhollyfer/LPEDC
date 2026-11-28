@@ -424,7 +424,7 @@ Para abrir um arquivo binário, acrescente um `b` ao modo: `"wb"`, `"rb"`,
 `"ab"`, `"rb+"`. No Linux e no Mac, o `b` não muda nada. No Windows, sem ele,
 a biblioteca troca cada `\n` por `\r\n` ao gravar, e qualquer byte de valor
 10 no meio de um número sai estragado (BACKES, 2013, cap. 12). Escreva o `b`
-sempre, e o programa funciona nos dois sistemas.
+sempre, e o programa funciona nos três sistemas.
 
 Para gravar, use `fwrite(endereco, tamanho, quantidade, arq)`. Ele copia
 `tamanho * quantidade` bytes a partir do endereço que você deu. Uma variável
@@ -802,8 +802,8 @@ Existem atalhos mais curtos, `atoi` e `atof`, mas eles não avisam erro:
 saber se o usuário digitou zero ou bobagem. Servem para um teste rápido, não
 para entrada de usuário (BACKES, 2013, cap. 13).
 
-Dois costumes de programas de terminal fecham o assunto (BACKES, 2013,
-cap. 12). Mensagens de erro vão para o `stderr`, com
+Dois costumes de programas de terminal fecham o assunto (ROCHA; BORGES,
+s.d.). Mensagens de erro vão para o `stderr`, com
 `fprintf(stderr, ...)`. Quem redireciona a saída para um arquivo continua
 vendo o erro na tela, porque o `>` só desvia o `stdout`. E o `return` do
 `main` vira o **código de saída** do programa: 0 quer dizer sucesso, e
@@ -824,8 +824,8 @@ converte `argv[1]` e `argv[2]` e divide:
 
 <p align="center"><img src="material/0069-ideia.svg" alt="Diagrama da ideia: Argumentos da linha de comando" width="870"></p>
 
-Salve como `racha.c`, compile com as flags de estudo e passe os argumentos
-depois do executável: `./programa 187.40 4`.
+Salve como `racha.c`, compile com as flags de estudo e `-o racha` e passe os
+argumentos depois do executável: `./racha 187.40 4`.
 
 ```c
 #include <stdio.h>
@@ -854,12 +854,12 @@ int main(int argc, char *argv[]) {
     printf("Cada um: R$ %.2f\n", total / pessoas);
     return 0;
 }
-// $ ./programa 187.40 4
+// $ ./racha 187.40 4
 // Conta: R$ 187.40
 // Pessoas: 4
 // Cada um: R$ 46.85
 //
-// $ ./programa 187.40 quatro
+// $ ./racha 187.40 quatro
 // Número de pessoas inválido: quatro
 ```
 
@@ -1086,14 +1086,9 @@ Saída esperada (em stderr):
 Fim de mês, e a pergunta de sempre: para onde foi o dinheiro? Com o que o
 módulo mostrou, você monta um controle de gastos de terminal. Cada comando é
 uma execução separada do programa, e os dados ficam guardados num arquivo
-entre uma execução e outra:
-
-```bash
-gastos novo mercado 152.40     # anota um gasto
-gastos lista                   # mostra tudo e o total
-gastos exporta /tmp/gastos.csv # gera uma planilha
-gastos limpa                   # começa do zero
-```
+entre uma execução e outra. São quatro comandos: `gastos novo` anota um gasto,
+`gastos lista` mostra tudo e o total, `gastos exporta` gera uma planilha e
+`gastos limpa` começa do zero.
 
 Pense numa caderneta de papel que mora na gaveta. Cada vez que você gasta,
 abre, anota no fim e guarda. No fim do mês, abre e soma. O programa faz o
@@ -1116,7 +1111,7 @@ diz quantos já estão gravados: logo depois de gravar o terceiro, a posição �
 A terceira peça é o arquivo texto do assunto 0067, para a exportação.
 Ninguém abre um `.dat` numa planilha. O comando `exporta` lê os registros
 binários com `fread` e escreve cada um com `fprintf` numa linha de **CSV**
-(*comma-separated values*, valores separados por um sinal), um formato de
+(*comma-separated values*, valores separados por vírgula), um formato de
 texto em que cada linha é uma linha da planilha e um separador divide as
 colunas. Aqui o separador é o `;`, que as planilhas em português abrem direto
 (BACKES, 2013, cap. 12).

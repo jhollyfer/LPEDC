@@ -93,6 +93,7 @@ int main(void) {
     printf("Total: R$ %.2f\n", total);
     return 0;
 }
+// Exemplo de execução:
 // Preço (0 encerra): 12.90
 // Preço (0 encerra): -1
 //   leitura inválida, passe de novo

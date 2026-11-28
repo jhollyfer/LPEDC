@@ -3,7 +3,7 @@
 Como guardar dados que vêm em pacote: struct, typedef, vetor de structs,
 ponteiro para struct, enum, union e, no nível do bit, máscaras e flags. Depende
 de ponteiros (módulo 06) e de `malloc`/`realloc` (módulo 07); struct com
-ponteiro é a peça das estruturas de dados que começam no módulo 10.
+ponteiro é a peça das estruturas de dados que começam no módulo 11.
 
 ## O que você vai aprender
 
@@ -434,4 +434,4 @@ do parâmetro e da expressão inteira, `((3 + 1) * 2)` dá 8. Veja 0004 e 0060.
 - FEOFILOFF, P. *Algoritmos em linguagem C*. Rio de Janeiro: Elsevier, 2009. Apêndice C: números binários; apêndice E: registros e structs; apêndice J: typedef.
 - KERNIGHAN, B. W.; RITCHIE, D. M. *The C programming language*. 2. ed. Englewood Cliffs: Prentice Hall, 1988. Cap. 6: structures.
 - CPPREFERENCE. *Struct declaration*; *Union declaration*; *Enumerations*; *Bitwise operators*. Disponível em: <https://en.cppreference.com/w/c/language>.
-- LINUX MAN PAGES. *chmod(2)*, *inode(7)* (bits de permissão) e *byteorder(3)* (`htonl`, `ntohl`). Disponível em: <https://man7.org/linux/man-pages/>.
+- LINUX MAN-PAGES PROJECT. *chmod(2)*, *inode(7)* (bits de permissão) e *byteorder(3)* (`htonl`, `ntohl`). Disponível em: <https://man7.org/linux/man-pages/>.

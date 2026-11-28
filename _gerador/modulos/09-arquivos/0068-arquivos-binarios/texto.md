@@ -23,7 +23,7 @@ Para abrir um arquivo binário, acrescente um `b` ao modo: `"wb"`, `"rb"`,
 `"ab"`, `"rb+"`. No Linux e no Mac, o `b` não muda nada. No Windows, sem ele,
 a biblioteca troca cada `\n` por `\r\n` ao gravar, e qualquer byte de valor
 10 no meio de um número sai estragado (BACKES, 2013, cap. 12). Escreva o `b`
-sempre, e o programa funciona nos dois sistemas.
+sempre, e o programa funciona nos três sistemas.
 
 Para gravar, use `fwrite(endereco, tamanho, quantidade, arq)`. Ele copia
 `tamanho * quantidade` bytes a partir do endereço que você deu. Uma variável

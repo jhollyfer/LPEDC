@@ -52,8 +52,8 @@ Existem atalhos mais curtos, `atoi` e `atof`, mas eles não avisam erro:
 saber se o usuário digitou zero ou bobagem. Servem para um teste rápido, não
 para entrada de usuário (BACKES, 2013, cap. 13).
 
-Dois costumes de programas de terminal fecham o assunto (BACKES, 2013,
-cap. 12). Mensagens de erro vão para o `stderr`, com
+Dois costumes de programas de terminal fecham o assunto (ROCHA; BORGES,
+s.d.). Mensagens de erro vão para o `stderr`, com
 `fprintf(stderr, ...)`. Quem redireciona a saída para um arquivo continua
 vendo o erro na tela, porque o `>` só desvia o `stdout`. E o `return` do
 `main` vira o **código de saída** do programa: 0 quer dizer sucesso, e
@@ -74,8 +74,8 @@ converte `argv[1]` e `argv[2]` e divide:
 
 {{ideia}}
 
-Salve como `racha.c`, compile com as flags de estudo e passe os argumentos
-depois do executável: `./programa 187.40 4`.
+Salve como `racha.c`, compile com as flags de estudo e `-o racha` e passe os
+argumentos depois do executável: `./racha 187.40 4`.
 
 ```c
 #include <stdio.h>
@@ -104,12 +104,12 @@ int main(int argc, char *argv[]) {
     printf("Cada um: R$ %.2f\n", total / pessoas);
     return 0;
 }
-// $ ./programa 187.40 4
+// $ ./racha 187.40 4
 // Conta: R$ 187.40
 // Pessoas: 4
 // Cada um: R$ 46.85
 //
-// $ ./programa 187.40 quatro
+// $ ./racha 187.40 quatro
 // Número de pessoas inválido: quatro
 ```
 

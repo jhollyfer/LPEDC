@@ -94,6 +94,7 @@ int main(void) {
     printf("Olá, %s! Seu nome tem %zu caracteres.\n", nome, strlen(nome));
     return 0;
 }
+// Exemplo de execução:
 // Nome completo: Maria Clara
 // Lido: [Maria Clara
 // ]Limpo: [Maria Clara]

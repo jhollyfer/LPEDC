@@ -47,9 +47,10 @@ começa em 0, `QTD_STATUS` vale 4, exatamente o número de etapas. Ele serve de
 tamanho para um vetor de textos, `const char *nomes[QTD_STATUS]`, e o vetor
 cresce sozinho se você acrescentar uma etapa antes dele.
 
-Os nomes de um enum valem no arquivo todo, não só dentro do enum. Dois enums
-diferentes não podem ter um nome igual, e por isso projetos maiores usam
-prefixo: `STATUS_ENTREGUE`, `PAG_PIX`.
+Os nomes de um enum valem em todo o escopo em que ele foi declarado (o
+arquivo, se a declaração fica fora das funções), não só dentro do enum. Dois
+enums do mesmo escopo não podem ter um nome igual, e por isso projetos maiores
+usam prefixo: `STATUS_ENTREGUE`, `PAG_PIX`.
 
 > [!WARNING]
 > O C **não confere** se o valor de um enum é válido. `Status s = 42;`

@@ -51,7 +51,7 @@ preenchimento no fim, para o próximo item do vetor também começar alinhado.
 
 > [!WARNING]
 > `c->itens[c->n++] = it` copia o item para **dentro** do vetor: mexer depois
-> em `it` não muda o cardápio. E `Item *p = &c.itens[0]` fica **solto** após o
+> em `it` não muda o cardápio. E `Item *p = &c->itens[0]` fica **solto** após o
 > próximo `realloc`, porque o vetor pode ter mudado de endereço. Em vetor que
 > cresce, guarde índices, não ponteiros.
 

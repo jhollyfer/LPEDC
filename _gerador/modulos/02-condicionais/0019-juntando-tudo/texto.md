@@ -132,6 +132,7 @@ int main(void) {
     printf("Total: R$ %.2f\n", total);
     return 0;
 }
+// Exemplo de execução:
 // Consumo do mês (kWh): 230
 // Bandeira (V, A ou R): A
 // Tarifa social (1 = sim, 0 = não): 0

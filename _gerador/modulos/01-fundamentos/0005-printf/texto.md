@@ -22,7 +22,7 @@ em decimal; `%f` lê um real; `%c`, um caractere; `%s`, um texto. Isso importa
 porque o `printf` não sabe o tipo das variáveis que você passou: ele só
 recebe bytes e confia no molde para interpretá-los. Um detalhe dessa
 passagem: todo `float` chega ao `printf` convertido em `double`, e é por isso
-que o mesmo `%f` serve para os dois (KERRISK, s.d.). A tabela reúne as
+que o mesmo `%f` serve para os dois (LINUX MAN-PAGES PROJECT, s.d.). A tabela reúne as
 letras que você vai usar no curso:
 
 | Especificador | Mostra | Exemplo | Sai |
@@ -40,7 +40,7 @@ letras que você vai usar no curso:
 
 Só a letra já resolve a maior parte dos casos. Para alinhar colunas ou
 controlar casas decimais, cabem ajustes entre o `%` e a letra, sempre nesta
-ordem: `%[flags][largura][.precisão]letra` (KERRISK, s.d.). Vale ler um por
+ordem: `%[flags][largura][.precisão]letra` (LINUX MAN-PAGES PROJECT, s.d.). Vale ler um por
 vez.
 
 A **largura** é o número **mínimo** de caracteres que o valor ocupa. Se o

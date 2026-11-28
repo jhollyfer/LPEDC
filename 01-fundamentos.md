@@ -75,10 +75,9 @@ programa.
 gcc ~/LPEDC/material/A011.c -o ~/LPEDC/material/A011 && printf '3 4.99\n2\n' | ~/LPEDC/material/A011
 ```
 
-> [!NOTE]
-> Material antigo de C usa `void main`, `conio.h`, `getch()`,
-> `system("pause")`, `fflush(stdin)` e `gets`. Nada disso é C padrão ou
-> seguro; quando aparecer, o curso mostra a alternativa.
+Material antigo de C usa `void main`, `conio.h`, `getch()`,
+`system("pause")`, `fflush(stdin)` e `gets`. Nada disso é C padrão ou
+seguro; quando aparecer, o curso mostra a alternativa.
 
 | # | Assunto |
 | --- | --- |
@@ -1194,7 +1193,7 @@ em decimal; `%f` lê um real; `%c`, um caractere; `%s`, um texto. Isso importa
 porque o `printf` não sabe o tipo das variáveis que você passou: ele só
 recebe bytes e confia no molde para interpretá-los. Um detalhe dessa
 passagem: todo `float` chega ao `printf` convertido em `double`, e é por isso
-que o mesmo `%f` serve para os dois (KERRISK, s.d.). A tabela reúne as
+que o mesmo `%f` serve para os dois (LINUX MAN-PAGES PROJECT, s.d.). A tabela reúne as
 letras que você vai usar no curso:
 
 | Especificador | Mostra | Exemplo | Sai |
@@ -1212,7 +1211,7 @@ letras que você vai usar no curso:
 
 Só a letra já resolve a maior parte dos casos. Para alinhar colunas ou
 controlar casas decimais, cabem ajustes entre o `%` e a letra, sempre nesta
-ordem: `%[flags][largura][.precisão]letra` (KERRISK, s.d.). Vale ler um por
+ordem: `%[flags][largura][.precisão]letra` (LINUX MAN-PAGES PROJECT, s.d.). Vale ler um por
 vez.
 
 A **largura** é o número **mínimo** de caracteres que o valor ocupa. Se o
@@ -1463,7 +1462,7 @@ numa fila, o **buffer**, e só chegam ao programa quando você aperta Enter.
 O `scanf` tira da fila apenas o que o formato pede. O `%d` e o `%lf` pulam
 espaços e Enters antes do número e param no primeiro caractere que não
 serve; o resto **fica na fila** para a próxima leitura, inclusive o `'\n'`
-do Enter (KERRISK, s.d.). Digitando `150.75`, Enter, `12`, Enter, o `%lf`
+do Enter (LINUX MAN-PAGES PROJECT, s.d.). Digitando `150.75`, Enter, `12`, Enter, o `%lf`
 tira `150.75`, o `%d` pula o `'\n'` que sobrou e tira o `12`, e o último
 `'\n'` continua lá. O `%c` não pula nada e leria esse `'\n'`; o espaço em
 `" %c"` manda pular os brancos antes.
@@ -3982,5 +3981,5 @@ o `%d` mostra o próprio número. Veja 0002 (e o 0040, no módulo 05).
 - KERNIGHAN, B. W.; RITCHIE, D. M. *The C programming language*. 2. ed. Englewood Cliffs: Prentice Hall, 1988. Caps. 1 e 2.
 - ISO/IEC. *ISO/IEC 9899:2018*: Information technology: Programming languages: C. Genebra: ISO, 2018.
 - CPPREFERENCE. *C reference*. Disponível em: <https://en.cppreference.com/w/c>.
-- KERRISK, M. (org.). *Linux man-pages*: printf(3), scanf(3), math.h(0p). Disponível em: <https://man7.org/linux/man-pages/>.
+- LINUX MAN-PAGES PROJECT. *printf(3)*, *scanf(3)*, *math.h(0p)*. Disponível em: <https://man7.org/linux/man-pages/>.
 - GNU. *Using the GNU Compiler Collection (GCC)*: Overall options e Warning options. Disponível em: <https://gcc.gnu.org/onlinedocs/gcc/>.

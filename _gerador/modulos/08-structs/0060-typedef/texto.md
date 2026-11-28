@@ -45,7 +45,7 @@ separar tipo de variável no meio do código: `Pix` é o tipo, `p` é a variáve
 Struct, union e enum, com ou sem `typedef`, formam o que os livros e o edital
 chamam de **tipos definidos pelo programador**: tipos que não vêm prontos com
 a linguagem, e que você monta para descrever o seu problema (CELES; CERQUEIRA;
-RANGEL, 2016). Os próximos assuntos apresentam o enum e a union.
+RANGEL, 2016). O enum e a union vêm nos assuntos 0063 e 0064.
 
 Você já usou vários typedefs sem saber. `size_t`, o tipo que o `sizeof`
 devolve, `uint8_t`, `int32_t` e o `FILE` do módulo 09 são apelidos definidos

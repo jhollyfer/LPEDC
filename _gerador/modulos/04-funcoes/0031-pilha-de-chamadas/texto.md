@@ -44,8 +44,8 @@ porque elas estão noutro quadro, mais embaixo, fora do seu escopo (CELES;
 CERQUEIRA; RANGEL, 2016).
 
 A pilha tem tamanho fixo. No Linux, o padrão é 8 MB por programa, e o comando
-`ulimit -s` mostra o valor (BACKES, 2013, cap. 9). Dá para empilhar centenas
-de milhares de chamadas pequenas, mas não infinitas. Se o programa passa do
+`ulimit -s` mostra o valor (LINUX MAN-PAGES PROJECT, s.d.). Dá para empilhar
+centenas de milhares de chamadas pequenas, mas não infinitas. Se o programa passa do
 limite, o sistema o encerra: é o **stack overflow**, o estouro da pilha, que
 no Linux aparece como `Segmentation fault`. O caso mais comum é uma recursão
 que nunca para, e o assunto 0032 mostra como evitar.

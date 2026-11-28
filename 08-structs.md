@@ -19,7 +19,7 @@
 Como guardar dados que vêm em pacote: struct, typedef, vetor de structs,
 ponteiro para struct, enum, union e, no nível do bit, máscaras e flags. Depende
 de ponteiros (módulo 06) e de `malloc`/`realloc` (módulo 07); struct com
-ponteiro é a peça das estruturas de dados que começam no módulo 10.
+ponteiro é a peça das estruturas de dados que começam no módulo 11.
 
 ## O que você vai aprender
 
@@ -401,7 +401,7 @@ separar tipo de variável no meio do código: `Pix` é o tipo, `p` é a variáve
 Struct, union e enum, com ou sem `typedef`, formam o que os livros e o edital
 chamam de **tipos definidos pelo programador**: tipos que não vêm prontos com
 a linguagem, e que você monta para descrever o seu problema (CELES; CERQUEIRA;
-RANGEL, 2016). Os próximos assuntos apresentam o enum e a union.
+RANGEL, 2016). O enum e a union vêm nos assuntos 0063 e 0064.
 
 Você já usou vários typedefs sem saber. `size_t`, o tipo que o `sizeof`
 devolve, `uint8_t`, `int32_t` e o `FILE` do módulo 09 são apelidos definidos
@@ -1383,9 +1383,10 @@ começa em 0, `QTD_STATUS` vale 4, exatamente o número de etapas. Ele serve de
 tamanho para um vetor de textos, `const char *nomes[QTD_STATUS]`, e o vetor
 cresce sozinho se você acrescentar uma etapa antes dele.
 
-Os nomes de um enum valem no arquivo todo, não só dentro do enum. Dois enums
-diferentes não podem ter um nome igual, e por isso projetos maiores usam
-prefixo: `STATUS_ENTREGUE`, `PAG_PIX`.
+Os nomes de um enum valem em todo o escopo em que ele foi declarado (o
+arquivo, se a declaração fica fora das funções), não só dentro do enum. Dois
+enums do mesmo escopo não podem ter um nome igual, e por isso projetos maiores
+usam prefixo: `STATUS_ENTREGUE`, `PAG_PIX`.
 
 > [!WARNING]
 > O C **não confere** se o valor de um enum é válido. `Status s = 42;`
@@ -1705,13 +1706,13 @@ saem `0A 00 A8 C0`, de trás para frente. A ordem em que os bytes de um número
 ficam na memória se chama **endianness**. No **little-endian** (Intel, AMD e
 quase todo ARM), o byte **menos** significativo fica no endereço menor, por
 isso o `0A` do final vem primeiro. No **big-endian**, a ordem é a mesma da
-leitura humana, `C0 A8 00 0A` (LINUX MAN PAGES, s.d.). Nenhuma das duas é a
+leitura humana, `C0 A8 00 0A` (LINUX MAN-PAGES PROJECT, s.d.). Nenhuma das duas é a
 certa: é uma escolha de quem projetou o processador.
 
 A diferença importa quando dois computadores trocam números. A rede usa
 big-endian, e as funções `htonl` e `ntohl`, de `<arpa/inet.h>`, convertem um
-número de 32 bits da ordem da máquina para a da rede e de volta (LINUX MAN
-PAGES, s.d.). Numa máquina big-endian elas não fazem nada; numa
+número de 32 bits da ordem da máquina para a da rede e de volta (LINUX
+MAN-PAGES PROJECT, s.d.). Numa máquina big-endian elas não fazem nada; numa
 little-endian, invertem os bytes.
 
 > [!WARNING]
@@ -2028,7 +2029,7 @@ número com só o bit `n` ligado. A tabela resume, com `a = 0110` (6) e
 Agora as permissões. Uma **flag** é um bit que responde sim ou não, e várias
 cabem num inteiro, cada uma na sua casa: `LER` vale 4 (`100`), `ESCREVER`
 vale 2 (`010`) e `EXECUTAR` vale 1 (`001`). Num `unsigned` de 4 bytes cabem
-32 flags, no espaço que um só `bool` ocuparia se cada uma tivesse o seu
+32 flags; com um `bool` para cada uma, de 1 byte, seriam 32 bytes
 (DEITEL; DEITEL, 2011, cap. 10). É por isso que bibliotecas recebem opções
 juntas com `|`, como em `O_WRONLY | O_CREAT | O_APPEND`.
 
@@ -2360,7 +2361,7 @@ preenchimento no fim, para o próximo item do vetor também começar alinhado.
 
 > [!WARNING]
 > `c->itens[c->n++] = it` copia o item para **dentro** do vetor: mexer depois
-> em `it` não muda o cardápio. E `Item *p = &c.itens[0]` fica **solto** após o
+> em `it` não muda o cardápio. E `Item *p = &c->itens[0]` fica **solto** após o
 > próximo `realloc`, porque o vetor pode ter mudado de endereço. Em vetor que
 > cresce, guarde índices, não ponteiros.
 
@@ -4094,4 +4095,4 @@ do parâmetro e da expressão inteira, `((3 + 1) * 2)` dá 8. Veja 0004 e 0060.
 - FEOFILOFF, P. *Algoritmos em linguagem C*. Rio de Janeiro: Elsevier, 2009. Apêndice C: números binários; apêndice E: registros e structs; apêndice J: typedef.
 - KERNIGHAN, B. W.; RITCHIE, D. M. *The C programming language*. 2. ed. Englewood Cliffs: Prentice Hall, 1988. Cap. 6: structures.
 - CPPREFERENCE. *Struct declaration*; *Union declaration*; *Enumerations*; *Bitwise operators*. Disponível em: <https://en.cppreference.com/w/c/language>.
-- LINUX MAN PAGES. *chmod(2)*, *inode(7)* (bits de permissão) e *byteorder(3)* (`htonl`, `ntohl`). Disponível em: <https://man7.org/linux/man-pages/>.
+- LINUX MAN-PAGES PROJECT. *chmod(2)*, *inode(7)* (bits de permissão) e *byteorder(3)* (`htonl`, `ntohl`). Disponível em: <https://man7.org/linux/man-pages/>.

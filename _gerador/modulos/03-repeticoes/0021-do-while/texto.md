@@ -47,7 +47,7 @@ O pseudocódigo da prova costuma usar outra forma de pós-teste: `repita ...
 até condição`. Ele também testa no fim, mas a condição é de **parar**, não de
 continuar. Para levar para C, você inverte a condição: `repita ... até x > 10`
 vira `do { ... } while (!(x > 10));`, que é o mesmo que `while (x <= 10)`
-(DORNELLES F., 1997). Na prova, confira sempre se o enunciado usa "enquanto"
+(DORNELLES FILHO, 1997). Na prova, confira sempre se o enunciado usa "enquanto"
 ou "até" antes de contar as voltas.
 
 > [!WARNING]
@@ -82,6 +82,7 @@ int main(void) {
     printf("%dx de R$ %.2f\n", parcelas, preco / parcelas);
     return 0;
 }
+// Exemplo de execução:
 // Em quantas parcelas (1 a 12)? 0
 // Em quantas parcelas (1 a 12)? 15
 // Em quantas parcelas (1 a 12)? 4

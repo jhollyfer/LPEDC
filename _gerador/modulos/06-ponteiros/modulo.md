@@ -450,4 +450,4 @@ constante para `int`; `*q` pode ser escrito (II), mas `q` não pode mudar
 - KERNIGHAN, B. W.; RITCHIE, D. M. *C: a linguagem de programação padrão ANSI*. Rio de Janeiro: Campus, 1989. Cap. 5: apontadores e vetores.
 - CPPREFERENCE. *Pointer declaration*. Disponível em: <https://en.cppreference.com/w/c/language/pointer>.
 - CPPREFERENCE. *qsort, qsort_s*. Disponível em: <https://en.cppreference.com/w/c/algorithm/qsort>.
-- KERRISK, M. *qsort(3)*: Linux manual page. Disponível em: <https://man7.org/linux/man-pages/man3/qsort.3.html>.
+- LINUX MAN-PAGES PROJECT. *qsort(3)*. Disponível em: <https://man7.org/linux/man-pages/man3/qsort.3.html>.

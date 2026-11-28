@@ -127,8 +127,9 @@ copiar, ande pelas gavetas num laço e copie uma por uma (BACKES, 2013, cap. 6).
 > **O C não confere o índice.** `v[7] = 0` num `int v[7]` compila e mexe na
 > memória vizinha, talvez em outra variável sua. É **comportamento
 > indefinido**: pode não acontecer nada, pode mudar outro valor ou derrubar o
-> programa. O erro clássico é o `i <= 7` no laço, que passa uma vez a mais; o
-> AddressSanitizer mostra `stack-buffer-overflow`.
+> programa. O erro clássico é o `i <= 7` no laço, que passa uma vez a mais; com
+> as flags de estudo, o programa acusa `index 7 out of bounds` e para com
+> `stack-buffer-overflow`.
 
 ### Exemplos de uso
 
@@ -1690,6 +1691,7 @@ int main(void) {
     printf("Olá, %s! Seu nome tem %zu caracteres.\n", nome, strlen(nome));
     return 0;
 }
+// Exemplo de execução:
 // Nome completo: Maria Clara
 // Lido: [Maria Clara
 // ]Limpo: [Maria Clara]
@@ -1940,8 +1942,8 @@ busca devolve -1, e o `main` soma esse voto aos inválidos (BACKES, 2013,
 cap. 9).
 
 As funções seguem o assunto 0038. `normalizar` recebe a linha e a altera,
-porque recebeu o endereço do vetor; `buscar` só lê, então os parâmetros dela
-podem levar `const`. O `main` cuida do laço e do resultado, e cada função faz
+porque recebeu o endereço do vetor; `buscar` só lê, e por isso o parâmetro
+`voto` leva `const`. O `main` cuida do laço e do resultado, e cada função faz
 uma coisa só.
 
 Por fim, uma operação que aparece no exercício de ordenar uma lista: trocar
@@ -3497,8 +3499,9 @@ for (int i = 0; i <= 5; i++)
 
 **(D).** Num vetor de 5, os índices vão de 0 a 4. O `<=` faz uma sexta
 volta, com `i = 5`, que lê o que estiver depois do vetor. O C **não confere**
-índices: compila sem erro e o resultado pode ser qualquer coisa. O detector
-do gcc com as flags de estudo acusa `index 5 out of bounds`. Veja 0037.
+índices: compila sem erro e o resultado pode ser qualquer coisa. Com as
+flags de estudo, o programa acusa `index 5 out of bounds` e para com
+`stack-buffer-overflow`. Veja 0037.
 
 </details>
 

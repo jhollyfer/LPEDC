@@ -50,7 +50,7 @@ ordena um vetor de qualquer tipo, desde que você entregue a função que
 compara dois elementos. Essa função recebe dois `const void *`, os endereços
 dos dois elementos (o assunto 0051 explica esse tipo), e devolve um número
 negativo se o primeiro vem antes, zero se empatam e positivo se o primeiro
-vem depois (KERRISK, s.d.). O A100 ordena a tabela do campeonato assim.
+vem depois (LINUX MAN-PAGES PROJECT, s.d.). O A100 ordena a tabela do campeonato assim.
 
 Chamar por ponteiro tem um custo pequeno. É uma **chamada indireta**: o
 processador lê o endereço guardado na variável e salta para ele. Isso impede

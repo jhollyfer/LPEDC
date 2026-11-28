@@ -28,9 +28,9 @@ para ponteiro também: `p[2]` é `*(p + 2)`, contado de onde `p` aponta
 **agora**, e não do começo do vetor (DEITEL; DEITEL, 2011, cap. 7).
 
 ```c
-int kwh[5] = {210, 185, 190, 240, 175};
+int kwh[5] = {210, 185, 240, 198, 225};
 int *p = &kwh[1];               // p aponta para o 185
-printf("%d %d\n", p[0], p[2]);  // 185 240
+printf("%d %d\n", p[0], p[2]);  // 185 198
 printf("%td\n", p - kwh);       // 1 (elementos, não bytes)
 ```
 

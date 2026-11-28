@@ -45,7 +45,7 @@ número com só o bit `n` ligado. A tabela resume, com `a = 0110` (6) e
 Agora as permissões. Uma **flag** é um bit que responde sim ou não, e várias
 cabem num inteiro, cada uma na sua casa: `LER` vale 4 (`100`), `ESCREVER`
 vale 2 (`010`) e `EXECUTAR` vale 1 (`001`). Num `unsigned` de 4 bytes cabem
-32 flags, no espaço que um só `bool` ocuparia se cada uma tivesse o seu
+32 flags; com um `bool` para cada uma, de 1 byte, seriam 32 bytes
 (DEITEL; DEITEL, 2011, cap. 10). É por isso que bibliotecas recebem opções
 juntas com `|`, como em `O_WRONLY | O_CREAT | O_APPEND`.
 

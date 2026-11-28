@@ -3,14 +3,9 @@
 Fim de mês, e a pergunta de sempre: para onde foi o dinheiro? Com o que o
 módulo mostrou, você monta um controle de gastos de terminal. Cada comando é
 uma execução separada do programa, e os dados ficam guardados num arquivo
-entre uma execução e outra:
-
-```bash
-gastos novo mercado 152.40     # anota um gasto
-gastos lista                   # mostra tudo e o total
-gastos exporta /tmp/gastos.csv # gera uma planilha
-gastos limpa                   # começa do zero
-```
+entre uma execução e outra. São quatro comandos: `gastos novo` anota um gasto,
+`gastos lista` mostra tudo e o total, `gastos exporta` gera uma planilha e
+`gastos limpa` começa do zero.
 
 Pense numa caderneta de papel que mora na gaveta. Cada vez que você gasta,
 abre, anota no fim e guarda. No fim do mês, abre e soma. O programa faz o
@@ -33,7 +28,7 @@ diz quantos já estão gravados: logo depois de gravar o terceiro, a posição �
 A terceira peça é o arquivo texto do assunto 0067, para a exportação.
 Ninguém abre um `.dat` numa planilha. O comando `exporta` lê os registros
 binários com `fread` e escreve cada um com `fprintf` numa linha de **CSV**
-(*comma-separated values*, valores separados por um sinal), um formato de
+(*comma-separated values*, valores separados por vírgula), um formato de
 texto em que cada linha é uma linha da planilha e um separador divide as
 colunas. Aqui o separador é o `;`, que as planilhas em português abrem direto
 (BACKES, 2013, cap. 12).

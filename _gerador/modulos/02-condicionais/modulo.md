@@ -20,10 +20,9 @@ módulo 01 (variáveis, `scanf` e seu retorno, `%`, `math.h`) e prepara o 03.
 
 Nos fluxogramas, o caminho verde mostra por onde o exemplo passou.
 
-> [!TIP]
-> Teste **cada caminho** e os **valores de fronteira**: se a regra é "a partir
-> de R$ 200", teste 199,99, 200 e 200,01. A maioria dos erros de decisão é a
-> troca de `>` por `>=`.
+Teste **cada caminho** e os **valores de fronteira**: se a regra é "a partir
+de R$ 200", teste 199,99, 200 e 200,01. A maioria dos erros de decisão é a
+troca de `>` por `>=`.
 
 Os exercícios com teclado aceitam entrada por pipe, o que facilita testar
 vários casos:
@@ -137,7 +136,7 @@ do outro. Valide as horas (0 a 23) e os minutos (0 a 59).
 
 Converta tudo para minutos desde a meia-noite: `h * 60 + m`. 08:45 e 10:20 →
 525 e 620: o primeiro é mais cedo, **95 minutos** de diferença. Comparar
-horas e minutos separados também funciona, mas exige `if` aninhado
+horas e minutos separados também funciona, mas exige uma condição composta
 (`h1 < h2 || (h1 == h2 && m1 < m2)`).
 
 </details>
@@ -455,7 +454,7 @@ diferente da do `double`. Compare reais com uma tolerância:
 - ANTONELLO, R. *Linguagem C*. 1. ed. Disponível em: <http://www.antonello.com.br>.
 - LAGO, S. *Linguagem C*. Apostila. São Paulo, [s.d.].
 - MARTINS, L. G. A. *Apostila de linguagem C: conceitos básicos*. Uberlândia: FACOM/UFU, [s.d.].
-- DORNELLES F., A. A. *Fundamentos de linguagem C*. Caxias do Sul: SENAI-RS, 1997.
+- DORNELLES FILHO, A. A. *Fundamentos de linguagem C*. Caxias do Sul: SENAI-RS, 1997.
 - KERNIGHAN, B. W.; RITCHIE, D. M. *The C programming language*. 2. ed. Englewood Cliffs: Prentice Hall, 1988. Seções 2.6 (relacionais e lógicos), 2.11 (expressões condicionais) e 3.1 a 3.4 (`if-else`, `else-if`, `switch`).
 - CPPREFERENCE. *if statement*; *switch statement*; *Operator precedence*. Disponível em: <https://en.cppreference.com/w/c/language>.
 - GNU. *Using the GNU Compiler Collection (GCC)*: Warning Options (`-Wparentheses`, `-Wempty-body`, `-Wimplicit-fallthrough`, `-Wdangling-else`). Disponível em: <https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html>.

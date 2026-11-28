@@ -48,13 +48,13 @@ saem `0A 00 A8 C0`, de trás para frente. A ordem em que os bytes de um número
 ficam na memória se chama **endianness**. No **little-endian** (Intel, AMD e
 quase todo ARM), o byte **menos** significativo fica no endereço menor, por
 isso o `0A` do final vem primeiro. No **big-endian**, a ordem é a mesma da
-leitura humana, `C0 A8 00 0A` (LINUX MAN PAGES, s.d.). Nenhuma das duas é a
+leitura humana, `C0 A8 00 0A` (LINUX MAN-PAGES PROJECT, s.d.). Nenhuma das duas é a
 certa: é uma escolha de quem projetou o processador.
 
 A diferença importa quando dois computadores trocam números. A rede usa
 big-endian, e as funções `htonl` e `ntohl`, de `<arpa/inet.h>`, convertem um
-número de 32 bits da ordem da máquina para a da rede e de volta (LINUX MAN
-PAGES, s.d.). Numa máquina big-endian elas não fazem nada; numa
+número de 32 bits da ordem da máquina para a da rede e de volta (LINUX
+MAN-PAGES PROJECT, s.d.). Numa máquina big-endian elas não fazem nada; numa
 little-endian, invertem os bytes.
 
 > [!WARNING]

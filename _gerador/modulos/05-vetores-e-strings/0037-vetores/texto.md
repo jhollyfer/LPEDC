@@ -69,8 +69,9 @@ copiar, ande pelas gavetas num laço e copie uma por uma (BACKES, 2013, cap. 6).
 > **O C não confere o índice.** `v[7] = 0` num `int v[7]` compila e mexe na
 > memória vizinha, talvez em outra variável sua. É **comportamento
 > indefinido**: pode não acontecer nada, pode mudar outro valor ou derrubar o
-> programa. O erro clássico é o `i <= 7` no laço, que passa uma vez a mais; o
-> AddressSanitizer mostra `stack-buffer-overflow`.
+> programa. O erro clássico é o `i <= 7` no laço, que passa uma vez a mais; com
+> as flags de estudo, o programa acusa `index 7 out of bounds` e para com
+> `stack-buffer-overflow`.
 
 {{exemplo}}
 

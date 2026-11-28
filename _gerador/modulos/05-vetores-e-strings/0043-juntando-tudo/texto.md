@@ -38,8 +38,8 @@ busca devolve -1, e o `main` soma esse voto aos inválidos (BACKES, 2013,
 cap. 9).
 
 As funções seguem o assunto 0038. `normalizar` recebe a linha e a altera,
-porque recebeu o endereço do vetor; `buscar` só lê, então os parâmetros dela
-podem levar `const`. O `main` cuida do laço e do resultado, e cada função faz
+porque recebeu o endereço do vetor; `buscar` só lê, e por isso o parâmetro
+`voto` leva `const`. O `main` cuida do laço e do resultado, e cada função faz
 uma coisa só.
 
 Por fim, uma operação que aparece no exercício de ordenar uma lista: trocar

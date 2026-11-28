@@ -42,7 +42,7 @@ numa fila, o **buffer**, e só chegam ao programa quando você aperta Enter.
 O `scanf` tira da fila apenas o que o formato pede. O `%d` e o `%lf` pulam
 espaços e Enters antes do número e param no primeiro caractere que não
 serve; o resto **fica na fila** para a próxima leitura, inclusive o `'\n'`
-do Enter (KERRISK, s.d.). Digitando `150.75`, Enter, `12`, Enter, o `%lf`
+do Enter (LINUX MAN-PAGES PROJECT, s.d.). Digitando `150.75`, Enter, `12`, Enter, o `%lf`
 tira `150.75`, o `%d` pula o `'\n'` que sobrou e tira o `12`, e o último
 `'\n'` continua lá. O `%c` não pula nada e leria esse `'\n'`; o espaço em
 `" %c"` manda pular os brancos antes.
