@@ -444,9 +444,9 @@ está na fila. **Preto** é o que já saiu da fila e teve todos os vizinhos
 olhados. Na notação dele, `v.d` é o nosso `dist[v]` e `v.π` é o `pai[v]`
 (CORMEN et al., 2024, cap. 20).
 
-Quanto custa? Cada vértice entra na fila no máximo uma vez, então um vetor
-`int fila[V]` basta e tirar da frente é só `fila[inicio++]`, em O(1). O resto
-do custo é olhar vizinhos. Com matriz, cada vértice varre uma linha de V
+O custo tem duas partes. Cada vértice entra na fila no máximo uma vez, então
+um vetor `int fila[V]` basta e tirar da frente é só `fila[inicio++]`, em O(1).
+O resto do custo é olhar vizinhos. Com matriz, cada vértice varre uma linha de V
 casas, e a BFS custa O(V²). Com lista de adjacência, cada aresta é olhada um
 número constante de vezes, e o total cai para O(V + E) (ZIVIANI, 2010, cap. 7).
 
@@ -768,8 +768,8 @@ Pior distância: 6
 ### Conceito
 
 A BFS do assunto 0110 explora o grafo em ondas, camada por camada. Há outro
-jeito de visitar todos os vértices alcançáveis, e ele é o jeito de quem
-explora uma trilha a pé: escolher um caminho e seguir por ele até não dar mais.
+jeito de visitar todos os vértices alcançáveis, o de quem explora uma trilha a
+pé: escolher um caminho e seguir por ele até não dar mais.
 
 Imagine um parque com várias trilhas saindo da Sede. Você pega a do Lago,
 segue para a Gruta, sobe ao Topo e desce à Bica. Na Bica a trilha acaba. Você
@@ -785,8 +785,8 @@ uma **pilha**, porque quem foi visitado por último é o primeiro a ser retomado
 O C já tem uma pronta: a pilha de chamadas do assunto 0031. A função recursiva
 marca o vértice como visitado e chama a si mesma para cada vizinho ainda não
 visitado. Quando `dfs(Bica)` termina, a execução volta para `dfs(Topo)`, que
-continua o laço exatamente de onde parou, porque o frame dela guardou o
-vizinho da vez (TENENBAUM; LANGSAM; AUGENSTEIN, 1995, cap. 8). Cada frame
+continua o laço de onde parou, porque o frame dela guardou o vizinho da vez
+(TENENBAUM; LANGSAM; AUGENSTEIN, 1995, cap. 8). Cada frame
 guarda o endereço de retorno, o vértice `u` e a variável do laço. O vetor
 `visitado[]` fica fora das chamadas, global ou passado por ponteiro, para que
 todas enxerguem o mesmo vetor; uma cópia local em cada chamada não marcaria
@@ -1081,7 +1081,7 @@ Sem log -> auth: sem ciclo
 A BFS acha o caminho com menos arestas. No trânsito, isso não basta. Um
 aplicativo de rotas sabe que ir de Casa até a Padaria pela rua direta leva 4
 minutos, mas que ir de Casa até a Escola leva 1 e da Escola até a Padaria leva
-2. A rua direta parece óbvia, e passar pela Escola dá 3 minutos.
+2. A rua direta parece óbvia, mas passar pela Escola dá 3 minutos.
 
 O grafo agora é **ponderado**: cada aresta carrega um **peso**, que pode ser
 minutos, quilômetros ou reais. O custo de um caminho é a soma dos pesos das

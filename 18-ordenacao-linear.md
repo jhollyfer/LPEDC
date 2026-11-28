@@ -88,7 +88,7 @@ fica rápido (ZIVIANI, 2010, cap. 4). As rodadas anteriores existem para
 preparar esse vetor.
 
 Falta decidir quais saltos usar. A escolha mais ensinada é a sequência de
-**Knuth**, em que cada salto é `h = 3h + 1` do anterior: 1, 4, 13, 40, 121,
+**Knuth**, em que cada salto sai do anterior por `h = 3h + 1`: 1, 4, 13, 40, 121,
 364, e assim por diante. O código gera a sequência enquanto `h` fica abaixo de
 `n / 3` e usa o último valor gerado como primeiro salto; depois divide por 3 a
 cada rodada até chegar em 1 (SEDGEWICK, 1998, cap. 6). Com `n = 10`, `n / 3`
@@ -1218,9 +1218,8 @@ O algoritmo tem três passos. Primeiro, joga cada elemento no balde da sua
 faixa: para notas de 0 a 10 com 10 baldes, o balde de `x` é `(int) x`, a parte
 inteira. Como o intervalo [0, 10] é fechado, a nota 10,0 pediria um décimo
 primeiro balde: use 11 baldes ou trate o máximo à parte. Segundo, ordena cada
-balde, que tem poucos elementos. Terceiro,
-**concatena** os baldes, do primeiro ao último, e o resultado sai em ordem
-(CORMEN et al., 2024, cap. 8).
+balde, que tem poucos elementos. Terceiro, **concatena** os baldes, do
+primeiro ao último, e o resultado sai em ordem (CORMEN et al., 2024, cap. 8).
 
 O passo três só funciona porque a função que escolhe o balde **preserva a
 ordem**: se `x < y`, o balde de `x` vem antes do balde de `y` ou é o mesmo.
@@ -1635,8 +1634,8 @@ separação, o pivô fica na sua posição **final** `j`: todos os menores estã
 esquerda dele e todos os maiores, à direita. Isso já diz muita coisa sobre o
 `k` procurado.
 
-A regra do lado sai daí. Se `j == k`, o pivô é exatamente o k-ésimo menor, e
-a busca acaba. Se `k < j`, a resposta está entre os menores, à **esquerda**, e
+A regra do lado sai daí. Se `j == k`, o pivô é o k-ésimo menor, e a busca
+acaba. Se `k < j`, a resposta está entre os menores, à **esquerda**, e
 tudo o que está à direita pode ser esquecido. Se `k > j`, a resposta está à
 **direita**, e a esquerda sai da conta (FEOFILOFF, 2009). Com os aluguéis, se
 o pivô cai na posição 2, a mediana (posição 4) está à direita, e os três
@@ -1678,8 +1677,7 @@ laço. Sem a otimização, cada chamada empilha um frame novo, e no pior caso s�
 ### Exemplos de uso
 
 Nove aluguéis anotados, de R$ 980 a R$ 3100; o típico é a mediana. O pivô
-1300 cai na posição 2, e a mediana (posição 4) está à direita: os três
-primeiros nunca mais são lidos.
+1300 cai na posição 2, e a busca segue só pela direita.
 
 <p align="center"><img src="material/0123-ideia.svg" alt="Diagrama da ideia: Quickselect" width="858"></p>
 
@@ -2048,7 +2046,7 @@ generalidade está no jeito como ele trabalha. Ele recebe o vetor como `void *`,
 move blocos de bytes do tamanho que você informar e, para decidir a ordem,
 chama a sua função de comparação por um ponteiro para função. Ele não conhece
 o tipo do registro nem a faixa da chave (KERNIGHAN; RITCHIE, 1989). As
-ordenações lineares exploram exatamente o que o `qsort` ignora.
+ordenações lineares exploram o que o `qsort` ignora.
 
 Um dos relatórios tem **duas chaves**: horário e, no empate, valor. Os Pix do
 mesmo segundo devem sair do menor para o maior valor. A solução vem do radix
@@ -2189,9 +2187,7 @@ int main(void) {
 ```
 
 O radix levou menos de um terço do tempo do `qsort`. Os quatro primeiros do
-dia estão em ordem de valor: a primeira ordenação sobreviveu à segunda. O
-radix deste TAD supõe `centavos` positivo; um estorno negativo sairia no fim
-(o E726 mostra o conserto).
+dia estão em ordem de valor: a primeira ordenação sobreviveu à segunda.
 
 <p align="center"><img src="material/0124-fluxograma.svg" alt="Fluxograma: Juntando tudo" width="374"></p>
 
@@ -3437,8 +3433,8 @@ heap de máximo de tamanho 10 (assunto 0102).
 <details><summary>Resposta</summary>
 
 Ordenar: O(n log n), uns 3,5 milhões de comparações. Quickselect em
-`k = 9` deixa os 10 menores em `v[0..9]`; ordenar esses 10 custa quase nada: O(n) em
-média, uns 400 mil passos. O heap de 10 passa uma vez pelo vetor: cada
+`k = 9` deixa os 10 menores em `v[0..9]`, e ordenar esses 10 custa quase nada.
+No total, O(n) em média, uns 400 mil passos. O heap de 10 passa uma vez pelo vetor: cada
 motoboy mais perto que o pior do heap entra no lugar dele, O(n log 10), sem
 bagunçar o vetor e funcionando com dados que chegam aos poucos.
 

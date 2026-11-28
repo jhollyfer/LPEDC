@@ -21,8 +21,8 @@ intercalação linear, tem `a = 2`, `b = 2` e `k = 1`.
 
 Para ver de onde vêm as três linhas, monte a árvore dessa forma geral. O nível
 `j` tem `a^j` chamadas, cada uma com tamanho `n/b^j`, e cada uma trabalha
-`(n/b^j)^k`. Multiplicando, o nível `j` custa `n^k · (a/b^k)^j`. Repare no que
-isso diz: de um nível para o seguinte, o custo é multiplicado sempre pelo
+`(n/b^j)^k`. Multiplicando, o nível `j` custa `n^k · (a/b^k)^j`. Isso quer
+dizer que, de um nível para o seguinte, o custo é multiplicado sempre pelo
 mesmo número, a razão `a/b^k` (LINTZMAYER; MOTA, 2023). Toda a análise se
 resume a comparar `a` com `b^k`, e só há três possibilidades.
 

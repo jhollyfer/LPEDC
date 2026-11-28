@@ -46,9 +46,9 @@ está na fila. **Preto** é o que já saiu da fila e teve todos os vizinhos
 olhados. Na notação dele, `v.d` é o nosso `dist[v]` e `v.π` é o `pai[v]`
 (CORMEN et al., 2024, cap. 20).
 
-Quanto custa? Cada vértice entra na fila no máximo uma vez, então um vetor
-`int fila[V]` basta e tirar da frente é só `fila[inicio++]`, em O(1). O resto
-do custo é olhar vizinhos. Com matriz, cada vértice varre uma linha de V
+O custo tem duas partes. Cada vértice entra na fila no máximo uma vez, então
+um vetor `int fila[V]` basta e tirar da frente é só `fila[inicio++]`, em O(1).
+O resto do custo é olhar vizinhos. Com matriz, cada vértice varre uma linha de V
 casas, e a BFS custa O(V²). Com lista de adjacência, cada aresta é olhada um
 número constante de vezes, e o total cai para O(V + E) (ZIVIANI, 2010, cap. 7).
 

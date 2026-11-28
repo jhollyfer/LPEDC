@@ -2,8 +2,8 @@
 
 O relatório de uma loja virtual vai ordenar 1 milhão de pedidos, e o
 programador só testou com 16 mil. Rodar para ver pode levar meia hora, ou
-nunca terminar. A análise do módulo serve exatamente para isso: **prever**
-antes de rodar. Conhecida a classe de custo de um algoritmo, uma medida num
+nunca terminar. A análise do módulo serve para isso: **prever** antes de
+rodar. Conhecida a classe de custo de um algoritmo, uma medida num
 tamanho pequeno estima o tamanho grande (ZIVIANI, 2010, cap. 1).
 
 O primeiro passo é conhecer a classe de cada candidato, com as ferramentas dos
@@ -31,9 +31,7 @@ e conferir a previsão.
 Há duas réguas para medir. A **contagem de comparações** dá o mesmo número em
 qualquer computador, porque depende só do algoritmo e da entrada. O **tempo**
 varia de máquina para máquina e de execução para execução (TENENBAUM;
-LANGSAM; AUGENSTEIN, 1995, cap. 6). O exemplo usa as duas: as quatro
-ordenações ficam num TAD, e toda comparação passa por uma função escondida no
-`.c` que conta as chamadas.
+LANGSAM; AUGENSTEIN, 1995, cap. 6). O exemplo usa as duas.
 
 Para o tempo, `<time.h>` oferece `clock()`, que devolve quantos tiques de
 processador o programa já gastou. A constante `CLOCKS_PER_SEC` diz quantos

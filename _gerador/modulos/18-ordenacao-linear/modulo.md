@@ -106,8 +106,8 @@ heap de máximo de tamanho 10 (assunto 0102).
 <details><summary>Resposta</summary>
 
 Ordenar: O(n log n), uns 3,5 milhões de comparações. Quickselect em
-`k = 9` deixa os 10 menores em `v[0..9]`; ordenar esses 10 custa quase nada: O(n) em
-média, uns 400 mil passos. O heap de 10 passa uma vez pelo vetor: cada
+`k = 9` deixa os 10 menores em `v[0..9]`, e ordenar esses 10 custa quase nada.
+No total, O(n) em média, uns 400 mil passos. O heap de 10 passa uma vez pelo vetor: cada
 motoboy mais perto que o pior do heap entra no lugar dele, O(n log 10), sem
 bagunçar o vetor e funcionando com dados que chegam aos poucos.
 

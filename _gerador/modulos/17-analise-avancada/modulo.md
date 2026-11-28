@@ -192,7 +192,7 @@ Questões reais do POSCOMP (SBC) sobre este módulo. O enunciado está no cadern
 
 Questões objetivas no formato da prova do PPGI. Resolva no papel, marque a
 letra e só depois abra o gabarito. O teorema mestre usado aqui é o da forma
-do Cormen (veja o `[!NOTE]` do assunto 0115). Quando o enunciado diz que
+do Cormen (assunto 0115). Quando o enunciado diz que
 cada passo custa 1, conte passo a passo, sem estimar.
 
 **1.** Considere as afirmações sobre notação assintótica:

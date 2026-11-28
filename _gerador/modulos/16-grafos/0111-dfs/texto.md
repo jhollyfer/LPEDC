@@ -1,8 +1,8 @@
 ## 0111 · DFS: busca em profundidade
 
 A BFS do assunto 0110 explora o grafo em ondas, camada por camada. Há outro
-jeito de visitar todos os vértices alcançáveis, e ele é o jeito de quem
-explora uma trilha a pé: escolher um caminho e seguir por ele até não dar mais.
+jeito de visitar todos os vértices alcançáveis, o de quem explora uma trilha a
+pé: escolher um caminho e seguir por ele até não dar mais.
 
 Imagine um parque com várias trilhas saindo da Sede. Você pega a do Lago,
 segue para a Gruta, sobe ao Topo e desce à Bica. Na Bica a trilha acaba. Você
@@ -18,8 +18,8 @@ uma **pilha**, porque quem foi visitado por último é o primeiro a ser retomado
 O C já tem uma pronta: a pilha de chamadas do assunto 0031. A função recursiva
 marca o vértice como visitado e chama a si mesma para cada vizinho ainda não
 visitado. Quando `dfs(Bica)` termina, a execução volta para `dfs(Topo)`, que
-continua o laço exatamente de onde parou, porque o frame dela guardou o
-vizinho da vez (TENENBAUM; LANGSAM; AUGENSTEIN, 1995, cap. 8). Cada frame
+continua o laço de onde parou, porque o frame dela guardou o vizinho da vez
+(TENENBAUM; LANGSAM; AUGENSTEIN, 1995, cap. 8). Cada frame
 guarda o endereço de retorno, o vértice `u` e a variável do laço. O vetor
 `visitado[]` fica fora das chamadas, global ou passado por ponteiro, para que
 todas enxerguem o mesmo vetor; uma cópia local em cada chamada não marcaria

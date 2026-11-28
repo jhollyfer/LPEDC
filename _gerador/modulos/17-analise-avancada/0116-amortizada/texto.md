@@ -12,8 +12,8 @@ O(n), e a conta pessimista diria que `n` inserções custam O(n²). Essa conta
 erra porque as inserções caras não vêm em sequência: depois de uma cópia
 grande, vêm muitas inserções baratas até o próximo aperto (ROVAI, 2018).
 
-A **análise amortizada** olha para isso do jeito certo. Ela mede o custo de
-uma **sequência** de operações no pior caso e divide pelo número de operações.
+A **análise amortizada** mede o custo de uma **sequência** de operações no
+pior caso e divide pelo número de operações.
 O resultado é o **custo amortizado** de cada operação, e ele é uma garantia
 sobre o total: nenhuma sorte entra na conta (CORMEN et al., 2024, cap. 16). O
 Cormen ensina três maneiras de fazer essa conta, e as três chegam ao mesmo

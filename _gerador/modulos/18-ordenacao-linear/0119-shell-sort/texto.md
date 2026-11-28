@@ -26,7 +26,7 @@ fica rápido (ZIVIANI, 2010, cap. 4). As rodadas anteriores existem para
 preparar esse vetor.
 
 Falta decidir quais saltos usar. A escolha mais ensinada é a sequência de
-**Knuth**, em que cada salto é `h = 3h + 1` do anterior: 1, 4, 13, 40, 121,
+**Knuth**, em que cada salto sai do anterior por `h = 3h + 1`: 1, 4, 13, 40, 121,
 364, e assim por diante. O código gera a sequência enquanto `h` fica abaixo de
 `n / 3` e usa o último valor gerado como primeiro salto; depois divide por 3 a
 cada rodada até chegar em 1 (SEDGEWICK, 1998, cap. 6). Com `n = 10`, `n / 3`

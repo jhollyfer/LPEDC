@@ -498,8 +498,8 @@ intercalação linear, tem `a = 2`, `b = 2` e `k = 1`.
 
 Para ver de onde vêm as três linhas, monte a árvore dessa forma geral. O nível
 `j` tem `a^j` chamadas, cada uma com tamanho `n/b^j`, e cada uma trabalha
-`(n/b^j)^k`. Multiplicando, o nível `j` custa `n^k · (a/b^k)^j`. Repare no que
-isso diz: de um nível para o seguinte, o custo é multiplicado sempre pelo
+`(n/b^j)^k`. Multiplicando, o nível `j` custa `n^k · (a/b^k)^j`. Isso quer
+dizer que, de um nível para o seguinte, o custo é multiplicado sempre pelo
 mesmo número, a razão `a/b^k` (LINTZMAYER; MOTA, 2023). Toda a análise se
 resume a comparar `a` com `b^k`, e só há três possibilidades.
 
@@ -893,8 +893,8 @@ O(n), e a conta pessimista diria que `n` inserções custam O(n²). Essa conta
 erra porque as inserções caras não vêm em sequência: depois de uma cópia
 grande, vêm muitas inserções baratas até o próximo aperto (ROVAI, 2018).
 
-A **análise amortizada** olha para isso do jeito certo. Ela mede o custo de
-uma **sequência** de operações no pior caso e divide pelo número de operações.
+A **análise amortizada** mede o custo de uma **sequência** de operações no
+pior caso e divide pelo número de operações.
 O resultado é o **custo amortizado** de cada operação, e ele é uma garantia
 sobre o total: nenhuma sorte entra na conta (CORMEN et al., 2024, cap. 16). O
 Cormen ensina três maneiras de fazer essa conta, e as três chegam ao mesmo
@@ -1362,7 +1362,7 @@ cap. 8). A tabela compara o limite com o que o merge sort gasta:
 ### Exemplos de uso
 
 Nos Correios, três encomendas e uma balança de dois pratos. Há `3! = 6`
-ordens e altura 2 só dá 4 folhas: são precisas 3 pesagens. O desenho é o
+ordens e altura 2 só dá 4 folhas: você precisa de 3 pesagens. O desenho é o
 insertion sort de 3 elementos; o caminho verde (A = 5, B = 9, C = 2 kg) acaba
 na folha C A B:
 
@@ -1769,8 +1769,8 @@ pior caso: 5 comparações (limite: 5)
 
 O relatório de uma loja virtual vai ordenar 1 milhão de pedidos, e o
 programador só testou com 16 mil. Rodar para ver pode levar meia hora, ou
-nunca terminar. A análise do módulo serve exatamente para isso: **prever**
-antes de rodar. Conhecida a classe de custo de um algoritmo, uma medida num
+nunca terminar. A análise do módulo serve para isso: **prever** antes de
+rodar. Conhecida a classe de custo de um algoritmo, uma medida num
 tamanho pequeno estima o tamanho grande (ZIVIANI, 2010, cap. 1).
 
 O primeiro passo é conhecer a classe de cada candidato, com as ferramentas dos
@@ -1798,9 +1798,7 @@ e conferir a previsão.
 Há duas réguas para medir. A **contagem de comparações** dá o mesmo número em
 qualquer computador, porque depende só do algoritmo e da entrada. O **tempo**
 varia de máquina para máquina e de execução para execução (TENENBAUM;
-LANGSAM; AUGENSTEIN, 1995, cap. 6). O exemplo usa as duas: as quatro
-ordenações ficam num TAD, e toda comparação passa por uma função escondida no
-`.c` que conta as chamadas.
+LANGSAM; AUGENSTEIN, 1995, cap. 6). O exemplo usa as duas.
 
 Para o tempo, `<time.h>` oferece `clock()`, que devolve quantos tiques de
 processador o programa já gastou. A constante `CLOCKS_PER_SEC` diz quantos
@@ -3390,7 +3388,7 @@ Questões reais do POSCOMP (SBC) sobre este módulo. O enunciado está no cadern
 
 Questões objetivas no formato da prova do PPGI. Resolva no papel, marque a
 letra e só depois abra o gabarito. O teorema mestre usado aqui é o da forma
-do Cormen (veja o `[!NOTE]` do assunto 0115). Quando o enunciado diz que
+do Cormen (assunto 0115). Quando o enunciado diz que
 cada passo custa 1, conte passo a passo, sem estimar.
 
 **1.** Considere as afirmações sobre notação assintótica:

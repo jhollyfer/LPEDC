@@ -17,9 +17,8 @@ O algoritmo tem três passos. Primeiro, joga cada elemento no balde da sua
 faixa: para notas de 0 a 10 com 10 baldes, o balde de `x` é `(int) x`, a parte
 inteira. Como o intervalo [0, 10] é fechado, a nota 10,0 pediria um décimo
 primeiro balde: use 11 baldes ou trate o máximo à parte. Segundo, ordena cada
-balde, que tem poucos elementos. Terceiro,
-**concatena** os baldes, do primeiro ao último, e o resultado sai em ordem
-(CORMEN et al., 2024, cap. 8).
+balde, que tem poucos elementos. Terceiro, **concatena** os baldes, do
+primeiro ao último, e o resultado sai em ordem (CORMEN et al., 2024, cap. 8).
 
 O passo três só funciona porque a função que escolhe o balde **preserva a
 ordem**: se `x < y`, o balde de `x` vem antes do balde de `y` ou é o mesmo.

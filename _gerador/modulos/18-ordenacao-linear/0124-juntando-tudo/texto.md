@@ -21,7 +21,7 @@ generalidade está no jeito como ele trabalha. Ele recebe o vetor como `void *`,
 move blocos de bytes do tamanho que você informar e, para decidir a ordem,
 chama a sua função de comparação por um ponteiro para função. Ele não conhece
 o tipo do registro nem a faixa da chave (KERNIGHAN; RITCHIE, 1989). As
-ordenações lineares exploram exatamente o que o `qsort` ignora.
+ordenações lineares exploram o que o `qsort` ignora.
 
 Um dos relatórios tem **duas chaves**: horário e, no empate, valor. Os Pix do
 mesmo segundo devem sair do menor para o maior valor. A solução vem do radix
@@ -162,8 +162,6 @@ int main(void) {
 ```
 
 O radix levou menos de um terço do tempo do `qsort`. Os quatro primeiros do
-dia estão em ordem de valor: a primeira ordenação sobreviveu à segunda. O
-radix deste TAD supõe `centavos` positivo; um estorno negativo sairia no fim
-(o E726 mostra o conserto).
+dia estão em ordem de valor: a primeira ordenação sobreviveu à segunda.
 
 {{fluxograma}}

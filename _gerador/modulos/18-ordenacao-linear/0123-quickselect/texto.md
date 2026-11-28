@@ -19,8 +19,8 @@ separação, o pivô fica na sua posição **final** `j`: todos os menores estã
 esquerda dele e todos os maiores, à direita. Isso já diz muita coisa sobre o
 `k` procurado.
 
-A regra do lado sai daí. Se `j == k`, o pivô é exatamente o k-ésimo menor, e
-a busca acaba. Se `k < j`, a resposta está entre os menores, à **esquerda**, e
+A regra do lado sai daí. Se `j == k`, o pivô é o k-ésimo menor, e a busca
+acaba. Se `k < j`, a resposta está entre os menores, à **esquerda**, e
 tudo o que está à direita pode ser esquecido. Se `k > j`, a resposta está à
 **direita**, e a esquerda sai da conta (FEOFILOFF, 2009). Com os aluguéis, se
 o pivô cai na posição 2, a mediana (posição 4) está à direita, e os três
@@ -62,8 +62,7 @@ laço. Sem a otimização, cada chamada empilha um frame novo, e no pior caso s�
 {{exemplo}}
 
 Nove aluguéis anotados, de R$ 980 a R$ 3100; o típico é a mediana. O pivô
-1300 cai na posição 2, e a mediana (posição 4) está à direita: os três
-primeiros nunca mais são lidos.
+1300 cai na posição 2, e a busca segue só pela direita.
 
 {{ideia}}
 

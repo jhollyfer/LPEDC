@@ -68,7 +68,7 @@ cap. 8). A tabela compara o limite com o que o merge sort gasta:
 {{exemplo}}
 
 Nos Correios, três encomendas e uma balança de dois pratos. Há `3! = 6`
-ordens e altura 2 só dá 4 folhas: são precisas 3 pesagens. O desenho é o
+ordens e altura 2 só dá 4 folhas: você precisa de 3 pesagens. O desenho é o
 insertion sort de 3 elementos; o caminho verde (A = 5, B = 9, C = 2 kg) acaba
 na folha C A B:
 

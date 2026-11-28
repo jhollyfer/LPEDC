@@ -3,7 +3,7 @@
 A BFS acha o caminho com menos arestas. No trânsito, isso não basta. Um
 aplicativo de rotas sabe que ir de Casa até a Padaria pela rua direta leva 4
 minutos, mas que ir de Casa até a Escola leva 1 e da Escola até a Padaria leva
-2. A rua direta parece óbvia, e passar pela Escola dá 3 minutos.
+2. A rua direta parece óbvia, mas passar pela Escola dá 3 minutos.
 
 O grafo agora é **ponderado**: cada aresta carrega um **peso**, que pode ser
 minutos, quilômetros ou reais. O custo de um caminho é a soma dos pesos das
