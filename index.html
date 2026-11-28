@@ -727,7 +727,7 @@ function telaTrilha(alvo) {
     <h1 class="saudacao">Você dominou ${feitos} de ${visiveis.length} conceitos${soProva ? ' que a prova cobra' : ''}.</h1>
     <p class="linha-cinza">${soProva ? 'Aqui ficam só os assuntos que caem nas provas e as bases que eles exigem, na ordem em que um depende do outro.' : 'O curso inteiro em escada.'} Cada degrau usa só o que veio antes. Estude no curso, treine as questões que cobram o assunto e marque <strong>Dominei</strong> para subir.${proximo ? ` O próximo é <strong>${esc(proximo.num)} · ${esc(ASSUNTOS[proximo.num]?.titulo ?? '')}</strong>.` : ''}</p>
     <section class="painel mais-caem" aria-labelledby="t-mais">
-      <h2 id="t-mais">O que mais cai <span class="conta">ordem de peso nas 210 questões</span></h2>
+      <h2 id="t-mais">O que mais cai <span class="conta">ordem de peso nas ${QUESTOES.length} questões</span></h2>
       <ol class="ranking">${[...questoesPorAssunto.entries()].filter(([n]) => posTrilha.has(n)).sort((a, b) => b[1].length - a[1].length).slice(0, 12).map(([n, qs]) => `<li class="${dominados.has(n) ? 'feito' : ''}"><button data-ir="${n}"><span class="n num">${esc(n)}</span> ${esc(ASSUNTOS[n]?.titulo ?? '')}</button><span class="num">${qs.length}</span></li>`).join('')}</ol>
     </section>
     <div class="trilha-acoes">

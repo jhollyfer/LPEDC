@@ -11,8 +11,8 @@ NP-completos, sempre no nível que a prova cobra.
 
 ## Como ler este livro
 
-O livro está dividido em partes e módulos. Cada **assunto** abre em um capítulo com número fixo
-(`0005 · printf`) e segue a mesma ordem.
+O livro tem partes e módulos. Cada **assunto** é um capítulo com número fixo (`0005 · printf`)
+e três seções, sempre nesta ordem:
 
 1. **Conceito**: a explicação em texto corrido, do problema à ideia, com a fonte de cada definição.
    Leia com calma, como um livro.
@@ -324,11 +324,11 @@ A ordem do sumário é a ordem de estudo: os módulos com ★ são bônus e entr
 
 ### Depois do último capítulo
 
-Para treinar no ritmo da prova:
+Treine no ritmo da prova:
 
 - Três [simulados](SIMULADOS.md) de 20 questões no formato atual.
 - As 17 [provas comentadas](PROVAS.md) de 2016 a 2026.
-- quiz das provas, com o porquê de cada alternativa: **[jhollyfer.github.io/LPEDC](https://jhollyfer.github.io/LPEDC/)**.
+- O quiz das provas, com o porquê de cada alternativa: **[jhollyfer.github.io/LPEDC](https://jhollyfer.github.io/LPEDC/)**.
 
 ## Preparar o computador
 

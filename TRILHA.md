@@ -173,14 +173,14 @@ aproximação e caixeiro viajante (0188).
 
 **De cabeça:**
 
-- Guloso só vale quando a escolha local é provadamente ótima; programação dinâmica guarda
+- Guloso só vale quando há prova de que a escolha local é ótima; programação dinâmica guarda
   subproblemas repetidos; divisão e conquista divide em subproblemas independentes.
 - P ⊆ NP. NP-completo é o que está em NP e é tão difícil quanto qualquer problema de NP.
 - Reduzir A a B mostra que B é pelo menos tão difícil quanto A.
 
 ## 2. Exemplos de uso
 
-Como a trilha resolve uma dúvida, na prática:
+Como a trilha resolve uma dúvida:
 
 - **Errou uma questão de AVL.** A AVL está no bloco 5, que pede os blocos 3 e 4. Se a rotação
   confunde, o problema costuma ser ponteiro (bloco 1) ou a ABB (0099). Refaça nessa ordem.
@@ -209,5 +209,4 @@ Marque cada bloco quando fechar o treino dele (questões dos módulos e provas e
 4. Resolva as provas antigas em [`PROVAS.md`](PROVAS.md), das mais antigas às mais recentes, e
    releia o [formato de cada questão](PPGI.md#o-que-caiu-de-2016-a-2026).
 
-Se faltar tempo, mantenha os blocos 3, 4, 5 e 6, que juntos somam mais de 80% das questões, e
-corte o treino antes de cortar o assunto.
+Se faltar tempo, corte o treino antes de cortar o assunto e fique nos blocos 3 a 6.

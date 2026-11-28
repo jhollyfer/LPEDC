@@ -165,7 +165,7 @@ int main(void) {
   resultado ("acrescente um printf que mostre o valor de x em cada volta").
 - Dificuldade dos 4: **E1 ★☆☆** (aplicar direto), **E2 e E3 ★★☆** (combinar com assuntos
   anteriores, pensar), **E4 ★★★** (desafio de verdade: um probleminha completo ou uma variação
-  esperta). Todos pedem escrever o código do zero.
+  esperta).
 - Exercício só usa o que já foi ensinado até aquele assunto (siga o sumário).
 - Exercício de assunto não tem dicas: só enunciado e "Saída esperada" (com "Entrada:" quando o
   programa lê do teclado). Todo exercício manda escrever código do zero; nada de "conserte" ou

@@ -2,7 +2,7 @@
 
 **LPEDC** · o diagrama da ideia e o fluxograma de cada assunto
 
-> A legenda de cores para quem estuda está no `README.md` ("As cores e as formas") e em
+> A legenda de cores para quem estuda está no `README.md` ("As cores dos desenhos") e em
 > `legenda.svg`. Este arquivo é para quem escreve os desenhos.
 
 ```js

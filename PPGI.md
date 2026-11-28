@@ -1,7 +1,7 @@
 # Rumo ao PPGI/UFAM · o curso alinhado ao edital
 
-Liga o **Edital n.º 070/2026-PROPESP/UFAM** (Mestrado em Informática, ingresso 2027/1) e o
-cursinho do PPGI aos assuntos do LPEDC. O plano dia a dia está em [Comece aqui](#comece-aqui).
+Este guia liga o **Edital n.º 070/2026-PROPESP/UFAM** (Mestrado em Informática, ingresso 2027/1)
+e o cursinho do PPGI aos assuntos do LPEDC. O plano dia a dia está em [Comece aqui](#comece-aqui).
 
 ## 1. Conceitos gerais
 
@@ -226,13 +226,14 @@ e a busca binária contando comparações.
 
 ### Comece aqui
 
-Plano de 09/11 até a prova, em 27/11. A ordem de dependência entre os assuntos está em [`TRILHA.md`](TRILHA.md). A ordem segue o peso de cada tópico nas provas de
-2016 a 2023 ([o que caiu](#o-que-caiu-de-2016-a-2026)): árvores primeiro, depois listas,
-pilhas e filas, busca, ordenação e hash. Se começar depois de 09/11, faça o diagnóstico no
+Plano de 09/11 até a prova, em 27/11. Os dias seguem o peso de cada tópico nas provas
+([o que caiu](#o-que-caiu-de-2016-a-2026)): árvores primeiro, depois listas, pilhas e filas,
+busca, ordenação e hash. O que depende de quê está em [`TRILHA.md`](TRILHA.md). Se começar depois de 09/11, faça o diagnóstico no
 primeiro dia e junte dois dias de assunto num só até alcançar a data da tabela.
 
-Como estudar cada assunto do dia: leia o conceito e o exemplo e faça os exercícios ★★☆ e ★★★. Feche o dia com as **Questões no estilo da prova** do módulo,
-cronometrando (3 minutos por questão), e os ★★☆ da lista prática. Para cada questão errada,
+Em cada assunto do dia, leia o conceito e o exemplo e faça os exercícios ★★☆ e ★★★. Feche o dia
+com as **Questões no estilo da prova** do módulo, cronometrando 3 minutos por questão, e com os
+★★☆ da lista prática. Para cada questão errada,
 volte ao assunto indicado no gabarito.
 
 | Dia | Foco | Assuntos | Treino no formato da prova |
@@ -260,9 +261,8 @@ volte ao assunto indicado no gabarito.
 Se um dia atrasar, corte o treino e mantenha o assunto: árvores, listas e busca somam mais
 da metade das questões.
 
-Outras datas: homologação preliminar em 18/11, local da prova em 24/11 e
-gabarito preliminar no dia da prova. Leve caneta azul ou preta e documento com
-foto; não entra depois do horário.
+Outras datas: homologação preliminar em 18/11, local da prova em 24/11 e gabarito preliminar no
+dia da prova. Leve caneta azul ou preta e documento com foto. Ninguém entra depois do horário.
 
 ## Para ler mais
 
