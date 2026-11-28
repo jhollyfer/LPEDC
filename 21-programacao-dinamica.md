@@ -96,7 +96,7 @@ menores do mesmo tipo (CORMEN et al., 2024, cap. 14). Nos degraus, a resposta
 de `n` sai das de `n - 1` e `n - 2`. A segunda é ter **subproblemas
 sobrepostos**: os problemas menores **se repetem** ao longo da recursão
 (CORMEN et al., 2024, cap. 14). É ela que separa a PD da divisão e conquista
-(0131). As metades do merge sort nunca se repetem, e guardar a resposta
+(assunto 0131). As metades do merge sort nunca se repetem, e guardar a resposta
 delas não economizaria nada.
 
 Há dois jeitos de anotar. Na **memoização** (de *memo*, lembrete), você
@@ -122,7 +122,7 @@ a partir deles, e assim até `t[n]`. Ela resolve de **baixo para cima**
 pronto (CORMEN et al., 2024, cap. 14). O Cormen chama as duas versões de
 *top-down with memoization* e *bottom-up method*.
 
-Com as anotações, `formas(35)` cai de 29 860 703 chamadas para 69 na
+Com as anotações, `formas(35)` cai de 29.860.703 chamadas para 69 na
 memoização e 34 voltas de laço na tabela. A conta de custo vale para toda
 PD: **número de subproblemas × trabalho de cada um**. Aqui são 35
 subproblemas com uma soma cada, O(n), contra o crescimento exponencial da
@@ -446,7 +446,7 @@ O atendente guloso do assunto 0133 pega o maior selo que cabe, R$ 5, e
 completa com três de R$ 1: quatro selos. Dois selos de R$ 4 resolvem com
 dois. É o mesmo tropeço das fichas `{1, 3, 4}` de lá: o sistema não é
 canônico, e a escolha que parece melhor agora estraga o resto. O guloso
-aposta numa escolha e não volta atrás. A PD (0138) não aposta: ela testa
+aposta numa escolha e não volta atrás. A PD (assunto 0138) não aposta: ela testa
 **todas** as escolhas, mas sem repetir trabalho.
 
 O raciocínio é o mesmo dos degraus: olhe para o **último selo** colado. Ele
@@ -463,7 +463,7 @@ foi de R$ 5, sobraram 3, e `dp[3] = 3`, total 4. O menor é 2, pelo selo de
 R$ 4. Para essa conta funcionar, `dp[7]`, `dp[4]` e `dp[3]` precisam estar
 prontos antes, e por isso a tabela se enche de `v = 1` até o total.
 
-Por que olhar só o último selo basta? Pela **subestrutura ótima**. Tire o
+Olhar só o último selo basta por causa da **subestrutura ótima**. Tire o
 último selo de uma solução ótima para `v`: o que sobra é uma solução para
 `v - s`, e ela também é ótima. Se não fosse, daria para trocá-la por uma
 melhor e melhorar a solução de `v` inteira, o que contradiz ela ser ótima
@@ -785,7 +785,7 @@ kg e dão R$ 42, e nada mais cabe nos 2 kg que sobram. Mas refrigerante e
 suco pesam exatamente 7 kg e dão **R$ 54**. O guloso deixou espaço vazio, e
 como não dá para partir o suco, esse espaço virou prejuízo.
 
-A PD (0138) olha **um item de cada vez** e pergunta: o último item, o de
+A PD (assunto 0138) olha **um item de cada vez** e pergunta: o último item, o de
 número `i`, vai ou não vai? Se não vai, o lucro é o melhor que os itens de 1
 a `i - 1` conseguem com a mesma capacidade `c`. Se vai, e só pode ir se
 `peso[i] <= c`, o lucro é `lucro[i]` mais o melhor que os itens de 1 a
@@ -1162,7 +1162,7 @@ subsequência das duas ao mesmo tempo (CORMEN et al., 2024, cap. 14).
 
 Testar todas não dá. Cada letra pode ficar ou sair, então uma palavra de 30
 letras tem 2³⁰, mais de um bilhão, de subsequências (CORMEN et al., 2024, cap.
-14). A PD (0138) resolve olhando só a **última letra** de cada string. Se as
+14). A PD (assunto 0138) resolve olhando só a **última letra** de cada string. Se as
 duas forem **iguais**, essa letra pode fechar a LCS: a resposta é 1 mais a
 LCS das duas strings sem a última letra. Se forem **diferentes**, pelo menos
 uma delas não entra na LCS. Então tire a última de `a` ou a última de `b`,
@@ -1175,11 +1175,10 @@ LCS do prefixo de `a` com `i` letras, `a[0..i-1]`, com o prefixo de `b` com
 fica em `c[m][n]` (LINTZMAYER; MOTA, 2023). A linha 0 e a coluna 0 valem 0,
 porque nada é comum com um prefixo vazio.
 
-Repare no deslocamento de índice. A linha `i` da tabela fala da letra
-`a[i-1]`, porque a linha 0 é reservada ao prefixo vazio. Comparar `a[i]` com
-`b[j]` é o erro clássico. A tabela resume os três casos, e cada célula olha
-no máximo três vizinhas já preenchidas: a de cima, a da esquerda e a da
-diagonal:
+O índice fica deslocado. A linha `i` da tabela fala da letra `a[i-1]`, porque
+a linha 0 é reservada ao prefixo vazio. A tabela resume os três casos, e cada
+célula olha no máximo três vizinhas já preenchidas: a de cima, a da esquerda
+e a da diagonal:
 
 | caso | `c[i][j]` |
 | --- | --- |
@@ -1562,7 +1561,7 @@ e **trocar** uma letra por outra (LEVENSHTEIN, 1966). De "pesoa" para
 distância é 3: remova o C (ARTA), insira um E (ARTEA) e troque o último A
 por S (ARTES).
 
-A PD segue o mesmo raciocínio da LCS (0141): olhe o **fim** das duas
+A PD segue o mesmo raciocínio da LCS (assunto 0141): olhe o **fim** das duas
 palavras. Se as últimas letras são **iguais**, elas não pedem correção, e a
 distância é a mesma das palavras sem elas. Se são **diferentes**, alguma
 operação tem de resolver essa última posição, e há três candidatas
@@ -1967,8 +1966,8 @@ ESTRELA -> ESTERIL: distância 3
 ### Conceito
 
 Você e a sua mãe dividem a lista de compras num arquivo de texto, uma coisa
-por linha. Ela abriu, mexeu e salvou. O que mudou? O programa que responde
-isso é o `diff`: ele recebe duas versões de um arquivo e mostra o que entrou
+por linha. Ela abriu, mexeu e salvou, e você quer saber o que mudou. O programa
+que responde isso é o `diff`: ele recebe duas versões de um arquivo e mostra o que entrou
 e o que saiu (LINUX MAN-PAGES, s.d.). Este projeto monta uma versão pequena
 dele.
 
@@ -1985,7 +1984,7 @@ saem com `-`. As que só estão na nova foram **adicionadas** e saem com `+`
 (CORMEN et al., 2024, cap. 14). Uma linha alterada, como "leite" que virou
 "leite sem lactose", aparece como uma remoção e uma adição.
 
-Há um ajuste na tabela. Na LCS do 0141, `c[i][j]` falava dos prefixos e a
+Há um ajuste na tabela. No assunto 0141, `c[i][j]` falava dos prefixos e a
 volta andava do fim para o começo, então as letras saíam ao contrário. Para
 o diff, a saída tem de vir na ordem do arquivo. A solução é trabalhar com
 **sufixos**, os finais das listas: `c[i][j]` é a LCS de `a[i..m-1]` e
@@ -2014,8 +2013,7 @@ a largura de uma linha (KERNIGHAN; RITCHIE, 1989).
 Mesmo assim, O(m × n) não escala. Com 100 mil linhas de cada lado, seriam
 40 GB de tabela. O `diff` de verdade usa o algoritmo de Myers, que gasta
 O((m + n) × D), com D o número de diferenças (MYERS, 1986). Como dois
-arquivos parecidos têm poucas diferenças, ele roda rápido justamente no caso
-mais comum.
+arquivos parecidos têm poucas diferenças, ele roda rápido no caso mais comum.
 
 > [!WARNING]
 > Sem tirar o `'\n'`, "banana\n" e "banana" diferem no `strcmp` e o diff acusa
@@ -2121,7 +2119,7 @@ int main(int argc, char *argv[]) {
 ```
 
 "leite" e "leite sem lactose" viram uma remoção e uma adição; o A286 usa a
-distância de edição (0142) para ver que a linha só foi **alterada**. O caminho
+distância de edição (assunto 0142) para ver que a linha só foi **alterada**. O caminho
 marcado é o das duas primeiras linhas, iguais:
 
 <p align="center"><img src="material/0143-fluxograma.svg" alt="Fluxograma: Juntando tudo: um mini-diff" width="796"></p>
@@ -3314,8 +3312,8 @@ valor) = (3, 40), (4, 50), (5, 62), compare a mochila 0/1 com a mochila
 
 A 0/1 dá **112** (pesos 4 + 5). A ilimitada dá **130** (3 + 3 + 4: 40 + 40
 + 50). A diferença no código é uma só: no vetor de uma linha, o laço de
-capacidade **sobe** em vez de descer, exatamente o "erro" do A279. Na
-mochila ilimitada, ele é o certo.
+capacidade **sobe** em vez de descer, o mesmo "erro" do A279. Na mochila
+ilimitada, ele é o certo.
 
 </details>
 
@@ -3520,7 +3518,7 @@ Marque a alternativa **CORRETA**.
 de subproblemas (**subestrutura ótima**) e esses subproblemas se repetem
 (**sobrepostos**). II é verdadeira: é por guardar o resultado que o custo cai
 de exponencial para polinomial. III é falsa: guardar os resultados é o
-que define a PD; o guloso é que decide sem olhar para trás (0133). Veja 0138 e
+que define a PD; o guloso é que decide sem olhar para trás (assunto 0133). Veja 0138 e
 0139.
 
 </details>

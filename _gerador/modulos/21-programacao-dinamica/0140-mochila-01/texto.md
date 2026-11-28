@@ -19,7 +19,7 @@ kg e dão R$ 42, e nada mais cabe nos 2 kg que sobram. Mas refrigerante e
 suco pesam exatamente 7 kg e dão **R$ 54**. O guloso deixou espaço vazio, e
 como não dá para partir o suco, esse espaço virou prejuízo.
 
-A PD (0138) olha **um item de cada vez** e pergunta: o último item, o de
+A PD (assunto 0138) olha **um item de cada vez** e pergunta: o último item, o de
 número `i`, vai ou não vai? Se não vai, o lucro é o melhor que os itens de 1
 a `i - 1` conseguem com a mesma capacidade `c`. Se vai, e só pode ir se
 `peso[i] <= c`, o lucro é `lucro[i]` mais o melhor que os itens de 1 a

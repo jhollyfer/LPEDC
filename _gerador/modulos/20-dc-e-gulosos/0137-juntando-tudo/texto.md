@@ -5,14 +5,14 @@ lento, e cada byte economizado é tempo de transmissão a menos. Para isso
 servem dois programas que andam juntos. Um **compactador** grava uma versão
 menor de um arquivo; um **descompactador** recebe essa versão e devolve o
 original, idêntico byte por byte (SZWARCFITER; MARKENZON, 2010). Este
-projeto monta os dois em cima do Huffman (0136).
+projeto monta os dois em cima do Huffman (assunto 0136).
 
-No 0136, os códigos eram textos como `"1110"`, um caractere por bit. Isso
+No assunto 0136, os códigos eram textos como `"1110"`, um caractere por bit. Isso
 serve para ver a árvore, mas não economiza nada: cada `'1'` ocupa um byte
 inteiro. Num arquivo de verdade, o código vira **bits de verdade**. O arquivo
 só sabe gravar bytes, então o programa junta os bits, 8 por vez, num
 `unsigned char`, empurrando cada bit novo com `<<` e acendendo-o com `|`
-(0065). Quando o byte enche, ele vai para o arquivo. O último byte quase
+(assunto 0065). Quando o byte enche, ele vai para o arquivo. O último byte quase
 nunca enche, e vai completado com zeros (KERNIGHAN; RITCHIE, 1989).
 
 Esses zeros criam um problema. O descompactador lê bits até o fim do
@@ -45,7 +45,7 @@ a direita. Ao chegar numa folha, escreve o byte dela e volta à raiz para o
 próximo (CORMEN et al., 2024, cap. 15). Como o código é livre de prefixo,
 nunca há dúvida sobre onde um símbolo termina.
 
-Quanto dá para ganhar? Há um limite. Shannon mostrou que nenhum código sem
+O ganho tem um limite. Shannon mostrou que nenhum código sem
 perda comprime abaixo da **entropia** da fonte, uma medida de quanta
 incerteza cada símbolo carrega em média (SHANNON, 1948). Um arquivo com
 poucos símbolos, alguns muito frequentes, tem entropia baixa e comprime bem.

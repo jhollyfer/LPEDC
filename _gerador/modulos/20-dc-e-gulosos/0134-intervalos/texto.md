@@ -11,9 +11,9 @@ subconjunto deles sem sobreposição (CORMEN et al., 2024, cap. 15). O mesmo
 problema aparece com salas de reunião, com uma máquina que roda uma tarefa
 por vez e com a grade de um canal de TV.
 
-Testar todos os subconjuntos (0125) resolve, mas custa O(2ⁿ): são 512 casos
-para nove pedidos e mais de um bilhão para trinta. Um guloso (0133) ordena
-os pedidos uma vez e decide cada um numa passada. A dúvida é o critério.
+Testar todos os subconjuntos (assunto 0125) resolve, mas custa O(2ⁿ): são 512
+casos para nove pedidos e mais de um bilhão para trinta. Um guloso (assunto
+0133) ordena os pedidos uma vez e decide cada um numa passada. A dúvida é o critério.
 Aceitar primeiro quem começa mais cedo parece justo. Aceitar primeiro o
 pedido mais curto parece econômico. Aceitar primeiro quem termina mais cedo
 parece estranho, e é o único que funciona sempre.
@@ -23,7 +23,7 @@ mais cedo** e deixa o maior pedaço do dia livre para os outros (CORMEN et
 al., 2024, cap. 15). Quem começa cedo pode ocupar a quadra o dia inteiro. Um
 pedido curto pode cair bem no meio de dois outros que cabiam juntos.
 
-A prova é uma troca, como no troco (0133). Pegue uma escolha ótima qualquer
+A prova é uma troca, como no troco (assunto 0133). Pegue uma escolha ótima qualquer
 e olhe o primeiro pedido dela. Troque-o pelo pedido que termina mais cedo
 de todos. Esse termina antes ou junto, então não choca com nenhum dos
 seguintes, e a escolha continua com o mesmo tamanho. Logo existe uma
@@ -50,9 +50,8 @@ igual (CORMEN et al., 2024, cap. 15). Com `>`, a reserva das 10h às 11h
 seria recusada sem motivo.
 
 > [!WARNING]
-> Os outros critérios falham sem erro, só com resposta pior. "Começa primeiro"
-> pega um pedido longo que bloqueia o dia; "mais curto primeiro" pode pegar um
-> que choca com dois outros que cabiam juntos.
+> Os outros critérios falham sem erro, só com resposta pior: "começa primeiro"
+> e "mais curto primeiro" rodam até o fim e aceitam menos pedidos.
 
 {{exemplo}}
 
@@ -62,7 +61,7 @@ seria o primeiro pelo critério "começa antes":
 
 {{ideia}}
 
-Os pedidos são structs, ordenados com `qsort` (0096) pelo fim. A comparação
+Os pedidos são structs, ordenados com `qsort` (assunto 0096) pelo fim. A comparação
 usa `(x > y) - (x < y)`, que não estoura como a subtração:
 
 ```c

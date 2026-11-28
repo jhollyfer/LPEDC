@@ -8,8 +8,8 @@ Problemas assim, em que se procura uma atribuição de valores que respeite um
 conjunto de regras, se chamam **problemas de satisfação de restrições**, e o
 backtracking é a forma natural de atacá-los (DEITEL; DEITEL, 2011).
 
-A grade vira uma matriz `int g[9][9]`, com 0 marcando a casa vazia. Do ponto
-de vista do backtracking, cada casa vazia é uma decisão com 9 opções, e a
+A grade vira uma matriz `int g[9][9]`, com 0 marcando a casa vazia. Para o
+backtracking, cada casa vazia é uma decisão com 9 opções, e a
 árvore de decisões tem um nível por casa vazia (DEITEL; DEITEL, 2011). Com 51
 casas vazias, a força bruta pura teria 9⁵¹ folhas, um número impossível de
 percorrer. A poda é o que torna o problema viável.

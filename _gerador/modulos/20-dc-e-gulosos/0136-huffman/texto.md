@@ -30,8 +30,8 @@ mensagem é a soma de `frequência × profundidade` de todas as folhas
 (SZWARCFITER; MARKENZON, 2010).
 
 Resta achar a árvore que deixa essa soma mínima. David Huffman mostrou que
-um guloso (0133) acha (HUFFMAN, 1952). Crie uma folha por símbolo, com a
-frequência dele, e ponha todas num **heap de mínimo** (0102), a estrutura
+um guloso (assunto 0133) acha (HUFFMAN, 1952). Crie uma folha por símbolo, com
+a frequência dele, e ponha todas num **heap de mínimo** (assunto 0102), a estrutura
 que entrega sempre o menor elemento. Enquanto houver mais de um nó no heap,
 tire os dois de menor frequência, crie um nó pai com os dois como filhos e
 com a **soma** das frequências, e devolva o pai ao heap. Quando sobrar um nó

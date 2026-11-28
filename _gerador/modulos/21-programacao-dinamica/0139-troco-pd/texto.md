@@ -10,7 +10,7 @@ O atendente guloso do assunto 0133 pega o maior selo que cabe, R$ 5, e
 completa com três de R$ 1: quatro selos. Dois selos de R$ 4 resolvem com
 dois. É o mesmo tropeço das fichas `{1, 3, 4}` de lá: o sistema não é
 canônico, e a escolha que parece melhor agora estraga o resto. O guloso
-aposta numa escolha e não volta atrás. A PD (0138) não aposta: ela testa
+aposta numa escolha e não volta atrás. A PD (assunto 0138) não aposta: ela testa
 **todas** as escolhas, mas sem repetir trabalho.
 
 O raciocínio é o mesmo dos degraus: olhe para o **último selo** colado. Ele
@@ -27,7 +27,7 @@ foi de R$ 5, sobraram 3, e `dp[3] = 3`, total 4. O menor é 2, pelo selo de
 R$ 4. Para essa conta funcionar, `dp[7]`, `dp[4]` e `dp[3]` precisam estar
 prontos antes, e por isso a tabela se enche de `v = 1` até o total.
 
-Por que olhar só o último selo basta? Pela **subestrutura ótima**. Tire o
+Olhar só o último selo basta por causa da **subestrutura ótima**. Tire o
 último selo de uma solução ótima para `v`: o que sobra é uma solução para
 `v - s`, e ela também é ótima. Se não fosse, daria para trocá-la por uma
 melhor e melhorar a solução de `v` inteira, o que contradiz ela ser ótima

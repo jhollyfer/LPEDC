@@ -30,7 +30,7 @@ menores do mesmo tipo (CORMEN et al., 2024, cap. 14). Nos degraus, a resposta
 de `n` sai das de `n - 1` e `n - 2`. A segunda é ter **subproblemas
 sobrepostos**: os problemas menores **se repetem** ao longo da recursão
 (CORMEN et al., 2024, cap. 14). É ela que separa a PD da divisão e conquista
-(0131). As metades do merge sort nunca se repetem, e guardar a resposta
+(assunto 0131). As metades do merge sort nunca se repetem, e guardar a resposta
 delas não economizaria nada.
 
 Há dois jeitos de anotar. Na **memoização** (de *memo*, lembrete), você
@@ -56,7 +56,7 @@ a partir deles, e assim até `t[n]`. Ela resolve de **baixo para cima**
 pronto (CORMEN et al., 2024, cap. 14). O Cormen chama as duas versões de
 *top-down with memoization* e *bottom-up method*.
 
-Com as anotações, `formas(35)` cai de 29 860 703 chamadas para 69 na
+Com as anotações, `formas(35)` cai de 29.860.703 chamadas para 69 na
 memoização e 34 voltas de laço na tabela. A conta de custo vale para toda
 PD: **número de subproblemas × trabalho de cada um**. Aqui são 35
 subproblemas com uma soma cada, O(n), contra o crescimento exponencial da

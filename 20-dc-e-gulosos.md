@@ -102,10 +102,10 @@ Com `n = 5`, a chamada calcula x², eleva ao quadrado (x⁴) e multiplica por
 `x` (x⁵).
 
 Você já viu essa estratégia em outros lugares, só que com o esforço em
-pontos diferentes. O merge sort (0094) divide sem esforço, ao meio, e gasta
-o trabalho na combinação, a intercalação. O quick sort (0095) gasta o
-trabalho na divisão, a partição, e não precisa combinar nada. A busca
-binária (0090) divide e simplesmente descarta uma das metades (FEOFILOFF,
+pontos diferentes. O merge sort (assunto 0094) divide sem esforço, ao meio, e
+gasta o trabalho na combinação, a intercalação. O quick sort (assunto 0095)
+gasta o trabalho na divisão, a partição, e não precisa combinar nada. A busca
+binária (assunto 0090) divide e descarta uma das metades (FEOFILOFF,
 2009). Ao estudar um algoritmo desse tipo, pergunte onde está o trabalho.
 
 O custo sai de uma recorrência. Cada chamada da potência faz uma chamada
@@ -172,7 +172,7 @@ int main(void) {
 // 7 multiplicações (o laço simples faria 19)
 ```
 
-Os resultados saem de baixo para cima, pela pilha de chamadas (0031). Cuidado
+Os resultados saem de baixo para cima, pela pilha de chamadas (assunto 0031). Cuidado
 com o estouro: 3³⁹ cabe num `long long`, 3⁴⁰ não. O fluxograma segue a chamada
 com `n = 20`:
 
@@ -408,7 +408,7 @@ ordem nesse vetor é uma **inversão**: um par de posições `i < j` com
 vetor ao contrário tem todas: cada um dos `n(n - 1)/2` pares está invertido.
 
 O jeito direto é testar todos os pares com dois laços, o que custa O(n²).
-A divisão e conquista (0131) faz melhor. Divida o vetor ao meio. Toda
+A divisão e conquista (assunto 0131) faz melhor. Divida o vetor ao meio. Toda
 inversão cai num de três tipos: os dois elementos estão inteiros na metade
 esquerda, os dois estão inteiros na metade direita, ou um está em cada
 metade e a inversão **cruza** o meio. A recursão conta os dois primeiros
@@ -416,7 +416,7 @@ tipos sozinha, porque cada metade é o mesmo problema com metade do tamanho
 (KLEINBERG; TARDOS, 2006, cap. 5).
 
 Falta contar as que cruzam, e aqui entra o truque. Se as duas metades já
-estiverem **ordenadas**, a intercalação do merge sort (0094) conta de
+estiverem **ordenadas**, a intercalação do merge sort (assunto 0094) conta de
 graça. Na intercalação, `i` anda pela esquerda (que termina antes de `q`) e
 `j` anda pela direita. Quando o menor da vez vem da direita, `v[j]` é menor
 que `v[i]` e, como a esquerda está ordenada, menor também que todos os que
@@ -430,8 +430,8 @@ sort com um contador, e o custo é o mesmo: **O(n log n)**, contra O(n²) de
 testar todos os pares (KLEINBERG; TARDOS, 2006, cap. 5). Um efeito colateral:
 contar ordena o vetor. Se precisar da ordem original, conte numa cópia.
 
-O número de inversões cresce rápido. Um vetor de 100 000 elementos ao
-contrário tem 4 999 950 000 inversões, mais do que um `int` de 32 bits
+O número de inversões cresce rápido. Um vetor de 100.000 elementos ao
+contrário tem 4.999.950.000 inversões, mais do que um `int` de 32 bits
 guarda. O contador tem de ser `long long` (KERNIGHAN; RITCHIE, 1989).
 
 A mesma divisão em três casos resolve outro problema clássico, o
@@ -519,9 +519,8 @@ int main(void) {
 // Pares em desacordo: 13 de 28
 ```
 
-Contar também **ordena**; para manter a ordem original, conte numa cópia. As
-duas chamadas recursivas contam dentro de cada metade e a intercalação conta o
-que cruza:
+As duas chamadas recursivas contam dentro de cada metade e a intercalação
+conta o que cruza:
 
 <p align="center"><img src="material/0132-fluxograma.svg" alt="Fluxograma: Inversões e subvetor de soma máxima" width="478"></p>
 
@@ -541,9 +540,9 @@ soma os que sobram na esquerda:
 | 7 | esquerda | | 6 |
 | 8 | direita | (nenhum) | 6 |
 
-No subvetor de soma máxima, com o lucro de 8 dias `4 -6 3 5 -2 6 -9 2`: a
-esquerda dá `3 5` (8), a direita `6` (6) e o que cruza, `3 5 -2 6`, dá **12**,
-do dia 2 ao 5. O A263 traz o algoritmo em C e o A264, um jeito em O(n).
+No subvetor de soma máxima do food truck, ganha o trecho que cruza o meio,
+`3 5 -2 6`, com soma **12**, do dia 2 ao 5. O A263 traz o algoritmo em C e o
+A264, um jeito em O(n).
 
 **Exemplo A263 · A melhor sequência de dias, dividindo ao meio**
 
@@ -767,10 +766,10 @@ falta, depois a maior que cabe no resto, e assim por diante: 100, 50, 25,
 Esse jeito de decidir tem nome. Um **algoritmo guloso** (*greedy*) monta a
 solução passo a passo e, a cada passo, faz a escolha que parece a **melhor
 agora**, sem nunca voltar atrás (CORMEN et al., 2024, cap. 15). Ele não
-desfaz escolhas, como o backtracking (0127), e não divide o problema em
-pedaços para resolver cada um, como a divisão e conquista (0131). Você já
-viu um guloso: o Dijkstra (0112) fixa o vértice mais perto da origem e nunca
-mais mexe nele (ZIVIANI, 2010, cap. 2).
+desfaz escolhas, como o backtracking (assunto 0127), e não divide o problema
+em pedaços para resolver cada um, como a divisão e conquista (assunto 0131).
+Você já viu um guloso: o Dijkstra (assunto 0112) fixa o vértice mais perto da
+origem e nunca mais mexe nele (ZIVIANI, 2010, cap. 2).
 
 Quando funciona, o guloso é curto e barato. O troco é um laço que percorre
 os `k` tipos de moeda do maior para o menor, e o custo é O(k + moedas
@@ -784,7 +783,7 @@ parecia a melhor escolha e fechou o caminho bom. O sistema do Real é
 **canônico**: para ele, o guloso sempre acha o mínimo. O sistema {1, 3, 4}
 não é (KOZEN; ZAKS, 1994).
 
-Como saber se o guloso acerta? O Cormen pede duas propriedades. A
+Para saber se o guloso acerta, o Cormen pede duas propriedades. A
 **propriedade da escolha gulosa** diz que existe alguma solução ótima que
 começa pela escolha que o guloso faz. Então escolher assim não fecha a porta
 para o ótimo (CORMEN et al., 2024, cap. 15). A **subestrutura ótima** diz que,
@@ -1067,9 +1066,9 @@ subconjunto deles sem sobreposição (CORMEN et al., 2024, cap. 15). O mesmo
 problema aparece com salas de reunião, com uma máquina que roda uma tarefa
 por vez e com a grade de um canal de TV.
 
-Testar todos os subconjuntos (0125) resolve, mas custa O(2ⁿ): são 512 casos
-para nove pedidos e mais de um bilhão para trinta. Um guloso (0133) ordena
-os pedidos uma vez e decide cada um numa passada. A dúvida é o critério.
+Testar todos os subconjuntos (assunto 0125) resolve, mas custa O(2ⁿ): são 512
+casos para nove pedidos e mais de um bilhão para trinta. Um guloso (assunto
+0133) ordena os pedidos uma vez e decide cada um numa passada. A dúvida é o critério.
 Aceitar primeiro quem começa mais cedo parece justo. Aceitar primeiro o
 pedido mais curto parece econômico. Aceitar primeiro quem termina mais cedo
 parece estranho, e é o único que funciona sempre.
@@ -1079,7 +1078,7 @@ mais cedo** e deixa o maior pedaço do dia livre para os outros (CORMEN et
 al., 2024, cap. 15). Quem começa cedo pode ocupar a quadra o dia inteiro. Um
 pedido curto pode cair bem no meio de dois outros que cabiam juntos.
 
-A prova é uma troca, como no troco (0133). Pegue uma escolha ótima qualquer
+A prova é uma troca, como no troco (assunto 0133). Pegue uma escolha ótima qualquer
 e olhe o primeiro pedido dela. Troque-o pelo pedido que termina mais cedo
 de todos. Esse termina antes ou junto, então não choca com nenhum dos
 seguintes, e a escolha continua com o mesmo tamanho. Logo existe uma
@@ -1106,9 +1105,8 @@ igual (CORMEN et al., 2024, cap. 15). Com `>`, a reserva das 10h às 11h
 seria recusada sem motivo.
 
 > [!WARNING]
-> Os outros critérios falham sem erro, só com resposta pior. "Começa primeiro"
-> pega um pedido longo que bloqueia o dia; "mais curto primeiro" pode pegar um
-> que choca com dois outros que cabiam juntos.
+> Os outros critérios falham sem erro, só com resposta pior: "começa primeiro"
+> e "mais curto primeiro" rodam até o fim e aceitam menos pedidos.
 
 ### Exemplos de uso
 
@@ -1118,7 +1116,7 @@ seria o primeiro pelo critério "começa antes":
 
 <p align="center"><img src="material/0134-ideia.svg" alt="Diagrama da ideia: Seleção de intervalos" width="858"></p>
 
-Os pedidos são structs, ordenados com `qsort` (0096) pelo fim. A comparação
+Os pedidos são structs, ordenados com `qsort` (assunto 0096) pelo fim. A comparação
 usa `(x > y) - (x < y)`, que não estoura como a subtração:
 
 ```c
@@ -1436,8 +1434,8 @@ açafrão e arroz a granel, cada um num saco com peso e preço, e pode levar
 **parte** de um saco, porque grão se divide. O que ele põe na caçamba para
 voltar da feira com o máximo de dinheiro?
 
-O problema tem nome. Na **mochila fracionária**, você tem uma mochila de
-capacidade `W` e `n` itens, cada um com peso e valor, e pode levar qualquer
+Na **mochila fracionária**, você tem uma mochila de capacidade `W` e `n`
+itens, cada um com peso e valor, e pode levar qualquer
 **fração** de cada item, recebendo o valor proporcional a essa fração. O
 objetivo é o maior valor total sem passar de `W` (CORMEN et al., 2024, cap.
 15). Metade de um saco de 30 kg que vale R$ 270 pesa 15 kg e vale R$ 135.
@@ -1448,7 +1446,7 @@ medida é a **razão** `valor / peso`, o valor por unidade de espaço (CORMEN
 et al., 2024, cap. 15). O açafrão pode custar menos por saco que o feijão e,
 mesmo assim, render muito mais por quilo.
 
-Daí sai o guloso (0133). Calcule a razão de cada item e ordene da maior para
+Daí sai o guloso (assunto 0133). Calcule a razão de cada item e ordene da maior para
 a menor. Percorra nessa ordem e leve cada item **inteiro** enquanto ele
 couber. No primeiro que não couber, leve **só a fração** que completa o
 espaço que sobrou, e pare (ZIVIANI, 2010, cap. 2). No feirante, as razões são
@@ -1456,16 +1454,16 @@ açafrão R$ 80/kg, castanha R$ 50, café R$ 30, feijão R$ 9 e arroz R$ 5.
 Açafrão, castanha e café cabem inteiros (5 + 15 + 20 = 40 kg). Sobram 20 kg
 e o saco de feijão tem 30: vão dois terços dele. O arroz nem entra.
 
-Repare que **no máximo um item fica partido**, o último. Todos antes dele
+**No máximo um item fica partido**, o último. Todos antes dele
 entraram inteiros, e todos depois ficaram de fora. O custo é dominado pela
 ordenação, O(n log n); a passada que enche a caçamba é O(n) (CORMEN et al.,
 2024, cap. 15).
 
-Por que essa ordem é a ótima? A prova é por troca. Suponha uma carga que
+Essa ordem é a ótima, e a prova é por troca. Suponha uma carga que
 leva 1 kg de feijão (R$ 9/kg) e deixa de fora 1 kg de castanha (R$ 50/kg).
 Trocar um pelo outro mantém o peso e ganha R$ 41. Então uma carga ótima
 nunca deixa de fora um quilo que paga mais enquanto leva um que paga menos,
-e é exatamente isso que a ordem pela razão garante (KLEINBERG; TARDOS, 2006,
+e é isso que a ordem pela razão garante (KLEINBERG; TARDOS, 2006,
 cap. 4).
 
 Tudo isso depende de poder partir. Na **mochila 0/1**, cada item vai inteiro
@@ -1818,8 +1816,8 @@ mensagem é a soma de `frequência × profundidade` de todas as folhas
 (SZWARCFITER; MARKENZON, 2010).
 
 Resta achar a árvore que deixa essa soma mínima. David Huffman mostrou que
-um guloso (0133) acha (HUFFMAN, 1952). Crie uma folha por símbolo, com a
-frequência dele, e ponha todas num **heap de mínimo** (0102), a estrutura
+um guloso (assunto 0133) acha (HUFFMAN, 1952). Crie uma folha por símbolo, com
+a frequência dele, e ponha todas num **heap de mínimo** (assunto 0102), a estrutura
 que entrega sempre o menor elemento. Enquanto houver mais de um nó no heap,
 tire os dois de menor frequência, crie um nó pai com os dois como filhos e
 com a **soma** das frequências, e devolva o pai ao heap. Quando sobrar um nó
@@ -2201,14 +2199,14 @@ lento, e cada byte economizado é tempo de transmissão a menos. Para isso
 servem dois programas que andam juntos. Um **compactador** grava uma versão
 menor de um arquivo; um **descompactador** recebe essa versão e devolve o
 original, idêntico byte por byte (SZWARCFITER; MARKENZON, 2010). Este
-projeto monta os dois em cima do Huffman (0136).
+projeto monta os dois em cima do Huffman (assunto 0136).
 
-No 0136, os códigos eram textos como `"1110"`, um caractere por bit. Isso
+No assunto 0136, os códigos eram textos como `"1110"`, um caractere por bit. Isso
 serve para ver a árvore, mas não economiza nada: cada `'1'` ocupa um byte
 inteiro. Num arquivo de verdade, o código vira **bits de verdade**. O arquivo
 só sabe gravar bytes, então o programa junta os bits, 8 por vez, num
 `unsigned char`, empurrando cada bit novo com `<<` e acendendo-o com `|`
-(0065). Quando o byte enche, ele vai para o arquivo. O último byte quase
+(assunto 0065). Quando o byte enche, ele vai para o arquivo. O último byte quase
 nunca enche, e vai completado com zeros (KERNIGHAN; RITCHIE, 1989).
 
 Esses zeros criam um problema. O descompactador lê bits até o fim do
@@ -2241,7 +2239,7 @@ a direita. Ao chegar numa folha, escreve o byte dela e volta à raiz para o
 próximo (CORMEN et al., 2024, cap. 15). Como o código é livre de prefixo,
 nunca há dúvida sobre onde um símbolo termina.
 
-Quanto dá para ganhar? Há um limite. Shannon mostrou que nenhum código sem
+O ganho tem um limite. Shannon mostrou que nenhum código sem
 perda comprime abaixo da **entropia** da fonte, uma medida de quanta
 incerteza cada símbolo carrega em média (SHANNON, 1948). Um arquivo com
 poucos símbolos, alguns muito frequentes, tem entropia baixa e comprime bem.

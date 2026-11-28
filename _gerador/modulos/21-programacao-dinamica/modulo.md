@@ -118,8 +118,8 @@ valor) = (3, 40), (4, 50), (5, 62), compare a mochila 0/1 com a mochila
 
 A 0/1 dá **112** (pesos 4 + 5). A ilimitada dá **130** (3 + 3 + 4: 40 + 40
 + 50). A diferença no código é uma só: no vetor de uma linha, o laço de
-capacidade **sobe** em vez de descer, exatamente o "erro" do A279. Na
-mochila ilimitada, ele é o certo.
+capacidade **sobe** em vez de descer, o mesmo "erro" do A279. Na mochila
+ilimitada, ele é o certo.
 
 </details>
 
@@ -324,7 +324,7 @@ Marque a alternativa **CORRETA**.
 de subproblemas (**subestrutura ótima**) e esses subproblemas se repetem
 (**sobrepostos**). II é verdadeira: é por guardar o resultado que o custo cai
 de exponencial para polinomial. III é falsa: guardar os resultados é o
-que define a PD; o guloso é que decide sem olhar para trás (0133). Veja 0138 e
+que define a PD; o guloso é que decide sem olhar para trás (assunto 0133). Veja 0138 e
 0139.
 
 </details>

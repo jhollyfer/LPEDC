@@ -34,10 +34,10 @@ Com `n = 5`, a chamada calcula x², eleva ao quadrado (x⁴) e multiplica por
 `x` (x⁵).
 
 Você já viu essa estratégia em outros lugares, só que com o esforço em
-pontos diferentes. O merge sort (0094) divide sem esforço, ao meio, e gasta
-o trabalho na combinação, a intercalação. O quick sort (0095) gasta o
-trabalho na divisão, a partição, e não precisa combinar nada. A busca
-binária (0090) divide e simplesmente descarta uma das metades (FEOFILOFF,
+pontos diferentes. O merge sort (assunto 0094) divide sem esforço, ao meio, e
+gasta o trabalho na combinação, a intercalação. O quick sort (assunto 0095)
+gasta o trabalho na divisão, a partição, e não precisa combinar nada. A busca
+binária (assunto 0090) divide e descarta uma das metades (FEOFILOFF,
 2009). Ao estudar um algoritmo desse tipo, pergunte onde está o trabalho.
 
 O custo sai de uma recorrência. Cada chamada da potência faz uma chamada
@@ -104,7 +104,7 @@ int main(void) {
 // 7 multiplicações (o laço simples faria 19)
 ```
 
-Os resultados saem de baixo para cima, pela pilha de chamadas (0031). Cuidado
+Os resultados saem de baixo para cima, pela pilha de chamadas (assunto 0031). Cuidado
 com o estouro: 3³⁹ cabe num `long long`, 3⁴⁰ não. O fluxograma segue a chamada
 com `n = 20`:
 

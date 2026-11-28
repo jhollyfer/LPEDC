@@ -111,7 +111,7 @@ de 5, 10, 25 e 50 centavos, podendo repetir moedas? Como evitar contar
 São **40** formas. Para não repetir, escolha as moedas em ordem não
 crescente: a função recebe o índice da maior moeda ainda permitida e só
 desce para moedas iguais ou menores. É a mesma ideia do `inicio` das
-combinações (A250), e o problema volta no módulo de programação dinâmica.
+combinações (A250), e o problema volta no módulo 21.
 
 </details>
 
@@ -160,8 +160,8 @@ busca ajuda?
 São **2**: a (4, 0), que só aceita o 3, e a (5, 5), que só aceita o 7.
 Preencher uma casa de candidato único não cria ramo nenhum na árvore, e ainda
 corta candidatos das vizinhas, que às vezes ficam com um candidato só também.
-A heurística do exemplo A260 faz isso naturalmente: a casa de 1 candidato é
-sempre a mais apertada.
+A heurística do exemplo A260 já faz isso: a casa de 1 candidato é sempre a
+mais apertada.
 
 </details>
 

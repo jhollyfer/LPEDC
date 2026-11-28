@@ -5,8 +5,8 @@ açafrão e arroz a granel, cada um num saco com peso e preço, e pode levar
 **parte** de um saco, porque grão se divide. O que ele põe na caçamba para
 voltar da feira com o máximo de dinheiro?
 
-O problema tem nome. Na **mochila fracionária**, você tem uma mochila de
-capacidade `W` e `n` itens, cada um com peso e valor, e pode levar qualquer
+Na **mochila fracionária**, você tem uma mochila de capacidade `W` e `n`
+itens, cada um com peso e valor, e pode levar qualquer
 **fração** de cada item, recebendo o valor proporcional a essa fração. O
 objetivo é o maior valor total sem passar de `W` (CORMEN et al., 2024, cap.
 15). Metade de um saco de 30 kg que vale R$ 270 pesa 15 kg e vale R$ 135.
@@ -17,7 +17,7 @@ medida é a **razão** `valor / peso`, o valor por unidade de espaço (CORMEN
 et al., 2024, cap. 15). O açafrão pode custar menos por saco que o feijão e,
 mesmo assim, render muito mais por quilo.
 
-Daí sai o guloso (0133). Calcule a razão de cada item e ordene da maior para
+Daí sai o guloso (assunto 0133). Calcule a razão de cada item e ordene da maior para
 a menor. Percorra nessa ordem e leve cada item **inteiro** enquanto ele
 couber. No primeiro que não couber, leve **só a fração** que completa o
 espaço que sobrou, e pare (ZIVIANI, 2010, cap. 2). No feirante, as razões são
@@ -25,16 +25,16 @@ açafrão R$ 80/kg, castanha R$ 50, café R$ 30, feijão R$ 9 e arroz R$ 5.
 Açafrão, castanha e café cabem inteiros (5 + 15 + 20 = 40 kg). Sobram 20 kg
 e o saco de feijão tem 30: vão dois terços dele. O arroz nem entra.
 
-Repare que **no máximo um item fica partido**, o último. Todos antes dele
+**No máximo um item fica partido**, o último. Todos antes dele
 entraram inteiros, e todos depois ficaram de fora. O custo é dominado pela
 ordenação, O(n log n); a passada que enche a caçamba é O(n) (CORMEN et al.,
 2024, cap. 15).
 
-Por que essa ordem é a ótima? A prova é por troca. Suponha uma carga que
+Essa ordem é a ótima, e a prova é por troca. Suponha uma carga que
 leva 1 kg de feijão (R$ 9/kg) e deixa de fora 1 kg de castanha (R$ 50/kg).
 Trocar um pelo outro mantém o peso e ganha R$ 41. Então uma carga ótima
 nunca deixa de fora um quilo que paga mais enquanto leva um que paga menos,
-e é exatamente isso que a ordem pela razão garante (KLEINBERG; TARDOS, 2006,
+e é isso que a ordem pela razão garante (KLEINBERG; TARDOS, 2006,
 cap. 4).
 
 Tudo isso depende de poder partir. Na **mochila 0/1**, cada item vai inteiro

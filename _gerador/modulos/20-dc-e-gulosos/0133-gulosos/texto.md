@@ -9,10 +9,10 @@ falta, depois a maior que cabe no resto, e assim por diante: 100, 50, 25,
 Esse jeito de decidir tem nome. Um **algoritmo guloso** (*greedy*) monta a
 solução passo a passo e, a cada passo, faz a escolha que parece a **melhor
 agora**, sem nunca voltar atrás (CORMEN et al., 2024, cap. 15). Ele não
-desfaz escolhas, como o backtracking (0127), e não divide o problema em
-pedaços para resolver cada um, como a divisão e conquista (0131). Você já
-viu um guloso: o Dijkstra (0112) fixa o vértice mais perto da origem e nunca
-mais mexe nele (ZIVIANI, 2010, cap. 2).
+desfaz escolhas, como o backtracking (assunto 0127), e não divide o problema
+em pedaços para resolver cada um, como a divisão e conquista (assunto 0131).
+Você já viu um guloso: o Dijkstra (assunto 0112) fixa o vértice mais perto da
+origem e nunca mais mexe nele (ZIVIANI, 2010, cap. 2).
 
 Quando funciona, o guloso é curto e barato. O troco é um laço que percorre
 os `k` tipos de moeda do maior para o menor, e o custo é O(k + moedas
@@ -26,7 +26,7 @@ parecia a melhor escolha e fechou o caminho bom. O sistema do Real é
 **canônico**: para ele, o guloso sempre acha o mínimo. O sistema {1, 3, 4}
 não é (KOZEN; ZAKS, 1994).
 
-Como saber se o guloso acerta? O Cormen pede duas propriedades. A
+Para saber se o guloso acerta, o Cormen pede duas propriedades. A
 **propriedade da escolha gulosa** diz que existe alguma solução ótima que
 começa pela escolha que o guloso faz. Então escolher assim não fecha a porta
 para o ótimo (CORMEN et al., 2024, cap. 15). A **subestrutura ótima** diz que,

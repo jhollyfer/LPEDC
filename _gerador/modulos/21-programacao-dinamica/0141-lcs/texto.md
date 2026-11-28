@@ -16,7 +16,7 @@ subsequência das duas ao mesmo tempo (CORMEN et al., 2024, cap. 14).
 
 Testar todas não dá. Cada letra pode ficar ou sair, então uma palavra de 30
 letras tem 2³⁰, mais de um bilhão, de subsequências (CORMEN et al., 2024, cap.
-14). A PD (0138) resolve olhando só a **última letra** de cada string. Se as
+14). A PD (assunto 0138) resolve olhando só a **última letra** de cada string. Se as
 duas forem **iguais**, essa letra pode fechar a LCS: a resposta é 1 mais a
 LCS das duas strings sem a última letra. Se forem **diferentes**, pelo menos
 uma delas não entra na LCS. Então tire a última de `a` ou a última de `b`,
@@ -29,11 +29,10 @@ LCS do prefixo de `a` com `i` letras, `a[0..i-1]`, com o prefixo de `b` com
 fica em `c[m][n]` (LINTZMAYER; MOTA, 2023). A linha 0 e a coluna 0 valem 0,
 porque nada é comum com um prefixo vazio.
 
-Repare no deslocamento de índice. A linha `i` da tabela fala da letra
-`a[i-1]`, porque a linha 0 é reservada ao prefixo vazio. Comparar `a[i]` com
-`b[j]` é o erro clássico. A tabela resume os três casos, e cada célula olha
-no máximo três vizinhas já preenchidas: a de cima, a da esquerda e a da
-diagonal:
+O índice fica deslocado. A linha `i` da tabela fala da letra `a[i-1]`, porque
+a linha 0 é reservada ao prefixo vazio. A tabela resume os três casos, e cada
+célula olha no máximo três vizinhas já preenchidas: a de cima, a da esquerda
+e a da diagonal:
 
 | caso | `c[i][j]` |
 | --- | --- |

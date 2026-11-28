@@ -39,7 +39,7 @@ Quando um vizinho devolve `true`, os outros nem são chamados (KERNIGHAN;
 RITCHIE, 1989). Por isso a ordem das direções no código, direita, baixo,
 esquerda, cima, decide qual caminho sai.
 
-Como é uma DFS, o caminho achado é **um** caminho, não necessariamente o mais
+Como é uma DFS, o caminho achado é **um** caminho, que pode não ser o mais
 curto. Ele depende da ordem das direções e pode dar voltas enormes. Para o
 menor caminho, use a busca em largura, a BFS do assunto 0110, que explora a
 matriz em ondas (CORMEN et al., 2024, cap. 20).

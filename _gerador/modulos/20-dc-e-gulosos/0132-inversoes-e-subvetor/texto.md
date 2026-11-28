@@ -13,7 +13,7 @@ ordem nesse vetor é uma **inversão**: um par de posições `i < j` com
 vetor ao contrário tem todas: cada um dos `n(n - 1)/2` pares está invertido.
 
 O jeito direto é testar todos os pares com dois laços, o que custa O(n²).
-A divisão e conquista (0131) faz melhor. Divida o vetor ao meio. Toda
+A divisão e conquista (assunto 0131) faz melhor. Divida o vetor ao meio. Toda
 inversão cai num de três tipos: os dois elementos estão inteiros na metade
 esquerda, os dois estão inteiros na metade direita, ou um está em cada
 metade e a inversão **cruza** o meio. A recursão conta os dois primeiros
@@ -21,7 +21,7 @@ tipos sozinha, porque cada metade é o mesmo problema com metade do tamanho
 (KLEINBERG; TARDOS, 2006, cap. 5).
 
 Falta contar as que cruzam, e aqui entra o truque. Se as duas metades já
-estiverem **ordenadas**, a intercalação do merge sort (0094) conta de
+estiverem **ordenadas**, a intercalação do merge sort (assunto 0094) conta de
 graça. Na intercalação, `i` anda pela esquerda (que termina antes de `q`) e
 `j` anda pela direita. Quando o menor da vez vem da direita, `v[j]` é menor
 que `v[i]` e, como a esquerda está ordenada, menor também que todos os que
@@ -35,8 +35,8 @@ sort com um contador, e o custo é o mesmo: **O(n log n)**, contra O(n²) de
 testar todos os pares (KLEINBERG; TARDOS, 2006, cap. 5). Um efeito colateral:
 contar ordena o vetor. Se precisar da ordem original, conte numa cópia.
 
-O número de inversões cresce rápido. Um vetor de 100 000 elementos ao
-contrário tem 4 999 950 000 inversões, mais do que um `int` de 32 bits
+O número de inversões cresce rápido. Um vetor de 100.000 elementos ao
+contrário tem 4.999.950.000 inversões, mais do que um `int` de 32 bits
 guarda. O contador tem de ser `long long` (KERNIGHAN; RITCHIE, 1989).
 
 A mesma divisão em três casos resolve outro problema clássico, o
@@ -124,9 +124,8 @@ int main(void) {
 // Pares em desacordo: 13 de 28
 ```
 
-Contar também **ordena**; para manter a ordem original, conte numa cópia. As
-duas chamadas recursivas contam dentro de cada metade e a intercalação conta o
-que cruza:
+As duas chamadas recursivas contam dentro de cada metade e a intercalação
+conta o que cruza:
 
 {{fluxograma}}
 
@@ -146,6 +145,6 @@ soma os que sobram na esquerda:
 | 7 | esquerda | | 6 |
 | 8 | direita | (nenhum) | 6 |
 
-No subvetor de soma máxima, com o lucro de 8 dias `4 -6 3 5 -2 6 -9 2`: a
-esquerda dá `3 5` (8), a direita `6` (6) e o que cruza, `3 5 -2 6`, dá **12**,
-do dia 2 ao 5. O A263 traz o algoritmo em C e o A264, um jeito em O(n).
+No subvetor de soma máxima do food truck, ganha o trecho que cruza o meio,
+`3 5 -2 6`, com soma **12**, do dia 2 ao 5. O A263 traz o algoritmo em C e o
+A264, um jeito em O(n).

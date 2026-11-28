@@ -78,8 +78,8 @@ que a ordem não importa. Com `n` itens há **2ⁿ** subconjuntos, contando o
 vazio (o copo puro) e o conjunto inteiro (o copo com tudo). A coleção de todos
 eles se chama **conjunto das partes** (FEOFILOFF, 2009).
 
-Gerar todos os casos de um problema, sem esquecer nem repetir nenhum, se chama
-**enumerar** (FEOFILOFF, 2009). A enumeração fica fácil de enxergar numa
+Gerar todos os casos de um problema desse jeito se chama **enumerar**
+(FEOFILOFF, 2009). A enumeração fica fácil de enxergar numa
 **árvore de decisões**. Cada nível da árvore decide um item. De cada nó saem
 dois ramos: um deixa o item de fora, o outro o põe. Depois de `n` níveis, cada
 caminho da raiz até uma folha é uma sequência completa de decisões, e as
@@ -98,8 +98,8 @@ Há um segundo jeito, sem recursão, que usa os bits de um número inteiro
 (assunto 0065). Um número de `n` bits tem exatamente 2ⁿ valores, de 0 a
 2ⁿ - 1, e cada bit pode valer 0 ou 1, como cada item pode estar fora ou
 dentro. Conte `m` de 0 a 2ⁿ - 1 e leia o bit `i` de `m` como "o item `i`
-entra". O 5 em binário é `101`: bits 0 e 2 ligados, itens 0 e 2 dentro, ou
-seja, granola e paçoca (KNUTH, 2011). O teste do bit usa `1 << i`, um 1
+entra". O 5 em binário é `101`: bits 0 e 2 ligados, itens 0 e 2 dentro,
+granola e paçoca (KNUTH, 2011). O teste do bit usa `1 << i`, um 1
 deslocado `i` casas para a esquerda:
 
 ```c
@@ -111,8 +111,8 @@ for (int m = 0; m < (1 << N); m++)      // 1 << 3 vale 8
 Escreva o teste como `if (m & (1 << i))`, sem comparar com nada. Se escrever
 `m & 1 << i == 1`, o `==` é avaliado antes do `&`, e a conta sai outra.
 
-Quanto custa enumerar tudo? A árvore tem 2ⁿ folhas e 2ⁿ⁺¹ - 1 nós ao todo,
-então a versão recursiva faz 2ⁿ⁺¹ - 1 chamadas: 15 para três itens. Mostrar
+O custo de enumerar tudo sai da árvore. Ela tem 2ⁿ folhas e 2ⁿ⁺¹ - 1 nós ao
+todo, então a versão recursiva faz 2ⁿ⁺¹ - 1 chamadas: 15 para três itens. Mostrar
 cada subconjunto custa até `n` passos, e o total é **O(n · 2ⁿ)**. O número
 dobra a cada item novo: 20 itens já dão mais de um milhão de subconjuntos, e
 o método só serve para `n` pequeno (FEOFILOFF, 2009). A memória é bem menor:
@@ -1423,7 +1423,7 @@ Quando um vizinho devolve `true`, os outros nem são chamados (KERNIGHAN;
 RITCHIE, 1989). Por isso a ordem das direções no código, direita, baixo,
 esquerda, cima, decide qual caminho sai.
 
-Como é uma DFS, o caminho achado é **um** caminho, não necessariamente o mais
+Como é uma DFS, o caminho achado é **um** caminho, que pode não ser o mais
 curto. Ele depende da ordem das direções e pode dar voltas enormes. Para o
 menor caminho, use a busca em largura, a BFS do assunto 0110, que explora a
 matriz em ondas (CORMEN et al., 2024, cap. 20).
@@ -1750,8 +1750,8 @@ Problemas assim, em que se procura uma atribuição de valores que respeite um
 conjunto de regras, se chamam **problemas de satisfação de restrições**, e o
 backtracking é a forma natural de atacá-los (DEITEL; DEITEL, 2011).
 
-A grade vira uma matriz `int g[9][9]`, com 0 marcando a casa vazia. Do ponto
-de vista do backtracking, cada casa vazia é uma decisão com 9 opções, e a
+A grade vira uma matriz `int g[9][9]`, com 0 marcando a casa vazia. Para o
+backtracking, cada casa vazia é uma decisão com 9 opções, e a
 árvore de decisões tem um nível por casa vazia (DEITEL; DEITEL, 2011). Com 51
 casas vazias, a força bruta pura teria 9⁵¹ folhas, um número impossível de
 percorrer. A poda é o que torna o problema viável.
@@ -3076,7 +3076,7 @@ de 5, 10, 25 e 50 centavos, podendo repetir moedas? Como evitar contar
 São **40** formas. Para não repetir, escolha as moedas em ordem não
 crescente: a função recebe o índice da maior moeda ainda permitida e só
 desce para moedas iguais ou menores. É a mesma ideia do `inicio` das
-combinações (A250), e o problema volta no módulo de programação dinâmica.
+combinações (A250), e o problema volta no módulo 21.
 
 </details>
 
@@ -3125,8 +3125,8 @@ busca ajuda?
 São **2**: a (4, 0), que só aceita o 3, e a (5, 5), que só aceita o 7.
 Preencher uma casa de candidato único não cria ramo nenhum na árvore, e ainda
 corta candidatos das vizinhas, que às vezes ficam com um candidato só também.
-A heurística do exemplo A260 faz isso naturalmente: a casa de 1 candidato é
-sempre a mais apertada.
+A heurística do exemplo A260 já faz isso: a casa de 1 candidato é sempre a
+mais apertada.
 
 </details>
 

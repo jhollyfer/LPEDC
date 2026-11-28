@@ -1,8 +1,8 @@
 ## 0143 · Juntando tudo: um mini-diff
 
 Você e a sua mãe dividem a lista de compras num arquivo de texto, uma coisa
-por linha. Ela abriu, mexeu e salvou. O que mudou? O programa que responde
-isso é o `diff`: ele recebe duas versões de um arquivo e mostra o que entrou
+por linha. Ela abriu, mexeu e salvou, e você quer saber o que mudou. O programa
+que responde isso é o `diff`: ele recebe duas versões de um arquivo e mostra o que entrou
 e o que saiu (LINUX MAN-PAGES, s.d.). Este projeto monta uma versão pequena
 dele.
 
@@ -19,7 +19,7 @@ saem com `-`. As que só estão na nova foram **adicionadas** e saem com `+`
 (CORMEN et al., 2024, cap. 14). Uma linha alterada, como "leite" que virou
 "leite sem lactose", aparece como uma remoção e uma adição.
 
-Há um ajuste na tabela. Na LCS do 0141, `c[i][j]` falava dos prefixos e a
+Há um ajuste na tabela. No assunto 0141, `c[i][j]` falava dos prefixos e a
 volta andava do fim para o começo, então as letras saíam ao contrário. Para
 o diff, a saída tem de vir na ordem do arquivo. A solução é trabalhar com
 **sufixos**, os finais das listas: `c[i][j]` é a LCS de `a[i..m-1]` e
@@ -48,8 +48,7 @@ a largura de uma linha (KERNIGHAN; RITCHIE, 1989).
 Mesmo assim, O(m × n) não escala. Com 100 mil linhas de cada lado, seriam
 40 GB de tabela. O `diff` de verdade usa o algoritmo de Myers, que gasta
 O((m + n) × D), com D o número de diferenças (MYERS, 1986). Como dois
-arquivos parecidos têm poucas diferenças, ele roda rápido justamente no caso
-mais comum.
+arquivos parecidos têm poucas diferenças, ele roda rápido no caso mais comum.
 
 > [!WARNING]
 > Sem tirar o `'\n'`, "banana\n" e "banana" diferem no `strcmp` e o diff acusa
@@ -155,7 +154,7 @@ int main(int argc, char *argv[]) {
 ```
 
 "leite" e "leite sem lactose" viram uma remoção e uma adição; o A286 usa a
-distância de edição (0142) para ver que a linha só foi **alterada**. O caminho
+distância de edição (assunto 0142) para ver que a linha só foi **alterada**. O caminho
 marcado é o das duas primeiras linhas, iguais:
 
 {{fluxograma}}

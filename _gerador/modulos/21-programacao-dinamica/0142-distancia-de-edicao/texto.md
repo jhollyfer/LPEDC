@@ -14,7 +14,7 @@ e **trocar** uma letra por outra (LEVENSHTEIN, 1966). De "pesoa" para
 distância é 3: remova o C (ARTA), insira um E (ARTEA) e troque o último A
 por S (ARTES).
 
-A PD segue o mesmo raciocínio da LCS (0141): olhe o **fim** das duas
+A PD segue o mesmo raciocínio da LCS (assunto 0141): olhe o **fim** das duas
 palavras. Se as últimas letras são **iguais**, elas não pedem correção, e a
 distância é a mesma das palavras sem elas. Se são **diferentes**, alguma
 operação tem de resolver essa última posição, e há três candidatas

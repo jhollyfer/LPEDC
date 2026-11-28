@@ -15,8 +15,8 @@ que a ordem não importa. Com `n` itens há **2ⁿ** subconjuntos, contando o
 vazio (o copo puro) e o conjunto inteiro (o copo com tudo). A coleção de todos
 eles se chama **conjunto das partes** (FEOFILOFF, 2009).
 
-Gerar todos os casos de um problema, sem esquecer nem repetir nenhum, se chama
-**enumerar** (FEOFILOFF, 2009). A enumeração fica fácil de enxergar numa
+Gerar todos os casos de um problema desse jeito se chama **enumerar**
+(FEOFILOFF, 2009). A enumeração fica fácil de enxergar numa
 **árvore de decisões**. Cada nível da árvore decide um item. De cada nó saem
 dois ramos: um deixa o item de fora, o outro o põe. Depois de `n` níveis, cada
 caminho da raiz até uma folha é uma sequência completa de decisões, e as
@@ -35,8 +35,8 @@ Há um segundo jeito, sem recursão, que usa os bits de um número inteiro
 (assunto 0065). Um número de `n` bits tem exatamente 2ⁿ valores, de 0 a
 2ⁿ - 1, e cada bit pode valer 0 ou 1, como cada item pode estar fora ou
 dentro. Conte `m` de 0 a 2ⁿ - 1 e leia o bit `i` de `m` como "o item `i`
-entra". O 5 em binário é `101`: bits 0 e 2 ligados, itens 0 e 2 dentro, ou
-seja, granola e paçoca (KNUTH, 2011). O teste do bit usa `1 << i`, um 1
+entra". O 5 em binário é `101`: bits 0 e 2 ligados, itens 0 e 2 dentro,
+granola e paçoca (KNUTH, 2011). O teste do bit usa `1 << i`, um 1
 deslocado `i` casas para a esquerda:
 
 ```c
@@ -48,8 +48,8 @@ for (int m = 0; m < (1 << N); m++)      // 1 << 3 vale 8
 Escreva o teste como `if (m & (1 << i))`, sem comparar com nada. Se escrever
 `m & 1 << i == 1`, o `==` é avaliado antes do `&`, e a conta sai outra.
 
-Quanto custa enumerar tudo? A árvore tem 2ⁿ folhas e 2ⁿ⁺¹ - 1 nós ao todo,
-então a versão recursiva faz 2ⁿ⁺¹ - 1 chamadas: 15 para três itens. Mostrar
+O custo de enumerar tudo sai da árvore. Ela tem 2ⁿ folhas e 2ⁿ⁺¹ - 1 nós ao
+todo, então a versão recursiva faz 2ⁿ⁺¹ - 1 chamadas: 15 para três itens. Mostrar
 cada subconjunto custa até `n` passos, e o total é **O(n · 2ⁿ)**. O número
 dobra a cada item novo: 20 itens já dão mais de um milhão de subconjuntos, e
 o método só serve para `n` pequeno (FEOFILOFF, 2009). A memória é bem menor:
