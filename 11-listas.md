@@ -18,7 +18,7 @@
 
 O vetor que dobra quando enche e a **lista encadeada**, feita de nós e
 ponteiros: busca, remoção, inserção em ordem, lista dupla e circular. Depende
-dos módulos 06 (ponteiros), 07 (`malloc`), 08 (structs) e do TAD (0074); é a
+dos módulos 06 (ponteiros), 07 (`malloc`), 08 (structs) e do TAD (assunto 0074); é a
 base do módulo 12.
 
 ## O que você vai aprender
@@ -89,7 +89,7 @@ Três campos controlam a lista (FEOFILOFF, 2009, cap. 3). `itens` é o
 endereço do vetor no heap. `tam` diz quantos itens estão em uso, e `cap`
 quantos cabem. A diferença `cap - tam` é a folga. Enquanto `tam < cap`,
 inserir no fim é só escrever em `itens[tam]` e somar 1 a `tam`: os itens
-ocupam as posições 0 a `tam - 1`, e a primeira vaga é exatamente `tam`.
+ocupam as posições 0 a `tam - 1`, e a primeira vaga é `tam`.
 
 Quando `tam == cap`, a estante encheu. A função `realloc`, vista no assunto
 0055, pede um bloco maior, copia os itens para ele e libera o antigo. Se não
@@ -97,7 +97,7 @@ houver memória, ela devolve `NULL` e não mexe no bloco antigo, que continua
 válido (CPPREFERENCE, s.d.). Por isso o resultado vai primeiro para uma
 variável auxiliar, e só depois de conferido substitui `itens`.
 
-Quanto crescer a cada vez? Crescer de um em um parece econômico, mas cada
+Falta decidir quanto crescer a cada vez. De um em um parece econômico, mas cada
 item novo copia todos os anteriores: 1 + 2 + 3 + ... + n, cerca de n²/2
 cópias para n itens. **Dobrar a capacidade** muda a conta. As cópias
 acontecem só quando a lista chega a 1, 2, 4, 8... itens, e somam
@@ -447,7 +447,7 @@ próximo nó, e o último aponta para `NULL` (FEOFILOFF, 2009, cap. 4).
 
 A lista inteira é representada pelo endereço do primeiro nó, o **início**
 (no Cormen, `L.head`). Com ele você chega a todos os outros, seguindo as
-setas. A lista vazia é simplesmente `inicio == NULL`: não há primeiro nó
+setas. A lista vazia é `inicio == NULL`: não há primeiro nó
 (CORMEN et al., 2024, cap. 10).
 
 O nó é uma struct com um detalhe novo: um dos campos aponta para outro nó do
@@ -756,7 +756,7 @@ trocar uma seta. O trabalho está em descobrir **qual** seta trocar.
 
 Na barbearia, as senhas esperam numa lista: 31, 17, 42, 8. O cliente da senha
 42 desiste e vai embora. Os outros não mudam de cadeira; só o 17 passa a ter
-o 8 como próximo a ser chamado. É exatamente o que a remoção numa lista
+o 8 como próximo a ser chamado. É o que a remoção numa lista
 encadeada faz.
 
 **Buscar** é percorrer a lista até achar o valor, comparando nó por nó, e
@@ -1190,8 +1190,8 @@ tabela compara os dois:
 
 > [!WARNING]
 > O caso mais esquecido é o **novo menor que todos**: `ant` fica `NULL` e
-> `ant->prox = novo` sem o `if` derruba o programa. Teste início, meio e fim.
-> Com `<`, um repetido entra **antes** dos iguais; com `<=`, **depois**.
+> `ant->prox = novo` sem o `if` derruba o programa. Teste início, meio e fim,
+> e também um valor repetido.
 
 ### Exemplos de uso
 
@@ -1509,7 +1509,7 @@ typedef struct {
 } Lista;
 ```
 
-Repare que agora a lista não é mais só um ponteiro para o primeiro nó. A
+Agora a lista não é mais só um ponteiro para o primeiro nó. A
 struct `Lista` carrega o `inicio`, o `fim` e quantos nós existem, e as
 funções recebem `Lista *` para poder atualizar os três.
 
@@ -1844,7 +1844,7 @@ Se a lista guardasse o primeiro, inserir no início exigiria mudar a seta do
 O(n).
 
 Percorrer pede um cuidado novo. Não existe `NULL` para parar o laço; ele para
-ao **voltar ao ponto de partida**. Só que o laço começa justamente no ponto
+ao **voltar ao ponto de partida**. Só que o laço começa no ponto
 de partida, e um `while (p != primeiro)` testaria a condição antes de andar e
 não rodaria nem uma vez. O laço certo é o **do-while** (assunto 0021), que
 executa o corpo antes de testar. A lista vazia, `ultimo == NULL`, não tem
@@ -2182,7 +2182,7 @@ const Musica *playlist_proxima(Playlist *p) {
 }
 ```
 
-Repare que a lista **não** é circular: o `prox` do último continua `NULL`. A
+A lista **não** é circular: o `prox` do último continua `NULL`. A
 volta é uma decisão da função, que olha o `repetir`. A vantagem é que
 imprimir, liberar e salvar continuam com o "for de lista" de sempre, sem o
 risco de laço infinito do anel.
@@ -3511,7 +3511,7 @@ Quando um novo nó é removido no meio de uma lista encadeada dinâmica, qual da
 
 <details><summary>Gabarito</summary>
 
-**E.** Remover no meio de lista encadeada só religa ponteiros, nenhum nó é movido. Assunto 0076.
+**E.** Remover no meio de lista encadeada só religa ponteiros: nenhum nó é movido. Assunto 0076.
 
 </details>
 
@@ -3634,7 +3634,7 @@ III. É tipicamente utilizada como estrutura de dados básica na implementação
 
 <details><summary>Gabarito</summary>
 
-**A.** busca em lista é O(n) contra O(log n) no vetor; lista não ordena melhor que heapsort; endereçamento aberto usa vetor Assunto 0076.
+**A.** Busca em lista é O(n) contra O(log n) no vetor; lista não ordena melhor que heapsort; endereçamento aberto usa vetor. Assunto 0076.
 
 </details>
 
@@ -3696,7 +3696,7 @@ int busca(No *prim, int chave) {
 
 <details><summary>Gabarito</summary>
 
-**B.** só a versão II percorre sem malloc e sem erro; I vaza memória e tem `aux>prox`, III e IV têm laço errado Assunto 0076.
+**B.** Só a versão II percorre sem malloc e sem erro; I vaza memória e tem `aux>prox`, III e IV têm laço errado. Assunto 0076.
 
 </details>
 
@@ -3746,7 +3746,7 @@ Marque a alternativa CORRETA:
 
 <details><summary>Gabarito</summary>
 
-**A.** ponteiros para início e fim dão acesso rápido às extremidades; as outras são falsas ou truncadas Assunto 0076.
+**A.** Ponteiros para início e fim dão acesso rápido às extremidades; as outras são falsas ou truncadas. Assunto 0076.
 
 </details>
 
@@ -3762,7 +3762,7 @@ Marque a alternativa CORRETA. Uma lista duplamente encadeada tem como caracterí
 
 <details><summary>Gabarito</summary>
 
-**D.** lista dupla tem próximo e anterior (mesmas alternativas da 053/2016 Q06) Assunto 0079.
+**D.** Lista dupla tem próximo e anterior (mesmas alternativas da 053/2016 Q06). Assunto 0079.
 
 </details>
 
@@ -3784,7 +3784,7 @@ Marque a alternativa CORRETA:
 
 <details><summary>Gabarito</summary>
 
-**D.** I falsa (lista é O(n)), II falsa ("unicamente"), III verdadeira (encadeamento) Assunto 0076.
+**D.** I falsa (lista é O(n)), II falsa ("unicamente"), III verdadeira (encadeamento). Assunto 0076.
 
 </details>
 

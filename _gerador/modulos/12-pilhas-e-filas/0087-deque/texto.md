@@ -21,7 +21,7 @@ AUGENSTEIN, 1995, cap. 4). Quando o item que sai é o de maior prioridade, e
 não o de uma ponta, a estrutura passa a ser outra, a fila de prioridade, que
 o assunto 0102 monta com heap.
 
-A versão em vetor reaproveita a fila circular do 0085. A única novidade é que
+A versão em vetor reaproveita a fila circular do assunto 0085. A única novidade é que
 o `inicio` agora anda também para **trás**. Para inserir na frente, ele recua
 uma gaveta e o valor entra ali; se o início estava na gaveta 0, ele dá a
 volta e vai para a última. Inserir no fim e retirar do início são iguais aos

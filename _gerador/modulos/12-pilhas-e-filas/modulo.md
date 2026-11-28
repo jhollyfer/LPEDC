@@ -2,7 +2,7 @@
 
 A **pilha** (LIFO) e a **fila** (FIFO), cada uma em vetor e em lista
 encadeada, sempre como **TAD**: o mesmo `.h`, o `.c` trocado por baixo. Depende
-dos módulos 06, 07, 08 e 11 e do TAD (0074); prepara o 13 (recursão) e o 16
+dos módulos 06, 07, 08 e 11 e do TAD (assunto 0074); prepara o 13 (recursão) e o 16
 (busca em largura e em profundidade).
 
 ## O que você vai aprender
@@ -66,7 +66,7 @@ também com `<ul><li>a</li><li>b</li></ul>`.
 
 <details><summary>Resposta</summary>
 
-Certo, errado, certo. É o verificador do 0084 com palavras no lugar de
+Certo, errado, certo. É o verificador do assunto 0084 com palavras no lugar de
 caracteres: ao ler `<nome>`, empilhe o nome (numa pilha de strings
 encadeada, como a do E495); ao ler `</nome>`, desempilhe e compare com
 `strcmp`. No fim, a pilha precisa estar vazia.
@@ -89,7 +89,7 @@ alternando 1000 vezes: 2000 empilhas (soma 500500)
 
 </details>
 
-**4. Fila circular que cresce.** Mude o `fila.c` do 0085 para começar com 4
+**4. Fila circular que cresce.** Mude o `fila.c` do assunto 0085 para começar com 4
 gavetas alocadas com `malloc` e dobrar com `realloc` quando encher, sem mudar
 o `fila.h`. Teste inserindo 1 a 10 depois de ter retirado dois itens (para a
 fila já ter dado a volta).
@@ -285,7 +285,7 @@ Após a inserção da sequencia de números 3, 4, 6, 8 e 9 em uma pilha, o resul
 
 <details><summary>Gabarito</summary>
 
-**D.** LIFO: sai 9, 8, 6 Assunto 0082.
+**D.** LIFO: saem 9, 8 e 6. Assunto 0082.
 
 </details>
 
@@ -321,7 +321,7 @@ void funcaoI(No **prim, int chave) {
 
 <details><summary>Gabarito</summary>
 
-**B.** a função I altera cópia de `prim`; a II usa `No **` e empilha certo Assunto 0083.
+**B.** A função I altera uma cópia de `prim`; a II usa `No **` e empilha certo. Assunto 0083.
 
 </details>
 
@@ -338,7 +338,7 @@ Estrutura de Dados básicas como Fila são tipicamente usadas em uma gama variad
 
 <details><summary>Gabarito</summary>
 
-**C.** hierarquia de diretórios é árvore, não fila Assunto 0085.
+**C.** Hierarquia de diretórios é árvore, não fila. Assunto 0085.
 
 </details>
 
@@ -390,7 +390,7 @@ Dadas as considerações, pode-se dizer sobre as funções funcaoI e funcaoII qu
 
 <details><summary>Gabarito</summary>
 
-**E.** a funcaoII (`No **`) insere no início, serve para lista e pilha, mas fila insere no fim Assunto 0086.
+**E.** A funcaoII (`No **`) insere no início: serve para lista e pilha, mas a fila insere no fim. Assunto 0086.
 
 </details>
 
@@ -429,7 +429,7 @@ Dois vetores, v1 e v2, capazes de armazenar N inteiros cada um, estão ordenados
 
 <details><summary>Gabarito</summary>
 
-**A.** A ABB em ordem dá v1 e v2 crescentes. Empilhar e desempilhar inverte; alternando começando por v1, v1[i] fica com a posição 2i e v2[i] com a 2i+1 da sequência decrescente: v1[i] ≥ v2[i]. Assunto 0082.
+**A.** A árvore binária de busca em ordem dá v1 e v2 crescentes. Empilhar e desempilhar inverte; alternando começando por v1, v1[i] fica com a posição 2i e v2[i] com a 2i+1 da sequência decrescente: v1[i] ≥ v2[i]. Assunto 0082.
 
 </details>
 

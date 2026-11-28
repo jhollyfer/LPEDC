@@ -1,6 +1,6 @@
 ## 0083 · Pilha encadeada
 
-A pilha do 0082 mora num vetor de 100 posições. Isso basta para um pedido de
+A pilha do assunto 0082 mora num vetor de 100 posições. Isso basta para um pedido de
 delivery, mas não para o Ctrl+Z de uma planilha: ninguém sabe quantas edições
 a pessoa vai fazer antes de desfazer. Com teto fixo, a edição 101 dá overflow
 e o histórico se perde. O que falta é uma pilha que cresça enquanto houver
@@ -37,14 +37,14 @@ velho com `free`. A pilha está **vazia** quando `topo == NULL`, e esse é o
 teste de underflow desta versão (DEITEL; DEITEL, 2011, cap. 12).
 
 O melhor da troca é que quem usa a pilha não percebe nada. O `pilha.h` é
-idêntico ao do 0082; só o `pilha.c` muda. O programa do delivery compila e
+idêntico ao do assunto 0082; só o `pilha.c` muda. O programa do delivery compila e
 roda sem alterar uma linha, porque ele conhece as operações e não os campos
 (CELES; RANGEL, 2002). É para isso que serve o tipo opaco do TAD: trocar a
 implementação sem mexer em quem usa.
 
 Não ter teto tem preço em espaço. Num sistema de 64 bits, cada nó ocupa 16
 bytes: 4 do `int`, 4 de preenchimento para alinhar o ponteiro e 8 do próprio
-ponteiro, como você viu no 0076. No vetor, o mesmo item ocupa 4 bytes. A
+ponteiro, como você viu no assunto 0076. No vetor, o mesmo item ocupa 4 bytes. A
 pilha encadeada gasta quatro vezes mais memória por item e, em troca, nunca
 recusa um `push` enquanto houver memória livre.
 

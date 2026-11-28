@@ -1,8 +1,8 @@
 ## 0086 · Fila encadeada
 
 Sexta à noite, a cozinha da pizzaria recebe os pedidos do app numa fila. O
-painel de 8 lugares do 0085 lotou às 20h, e o nono pedido foi recusado com
-overflow. É o mesmo problema que a pilha teve no 0082, e a solução é a mesma:
+painel de 8 lugares do assunto 0085 lotou às 20h, e o nono pedido foi recusado com
+overflow. É o mesmo problema que a pilha teve no assunto 0082, e a solução é a mesma:
 trocar o vetor por nós alocados com `malloc`.
 
 A **fila encadeada** é uma fila montada sobre uma lista encadeada: cada pedido
@@ -33,7 +33,7 @@ um item para vazia. Inserir na fila vazia precisa atualizar também o
 apontava acabou de ser liberado (CELES; RANGEL, 2002). Os dois casos são
 testes de uma linha, e esquecer qualquer um deles quebra a fila.
 
-Quem usa a fila de novo não percebe a troca. O `fila.h` é o mesmo do 0085, e
+Quem usa a fila de novo não percebe a troca. O `fila.h` é o mesmo do assunto 0085, e
 só o `fila.c` muda. O que muda é o custo de cada operação: a fila circular só
 escreve numa gaveta, enquanto a encadeada chama `malloc` a cada inserção e
 `free` a cada retirada, e essas chamadas são bem mais caras. Você troca

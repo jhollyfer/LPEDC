@@ -20,7 +20,7 @@ Mude o n, troque os dados e quebre um invariante de propósito para ver o
 vermelho, o que explodiu. Os contadores medem passos, não segundos.
 
 - `<assert.h>`: `assert(condicao)` para o programa se a condição for falsa.
-- **arquivos de apoio**: no 0074, a pasta tem `contador.h`, `contador.c`,
+- **arquivos de apoio**: no assunto 0074, a pasta tem `contador.h`, `contador.c`,
   `conta.h` e `conta.c`. O comando do exemplo compila junto todo `.c` da pasta
   que não se chama `A000.c`/`E000.c`:
 
@@ -292,7 +292,7 @@ e "nunca": quase sempre derrubam a afirmação.
 **(B)**. Θ é teto e piso ao mesmo tempo. Como f cresce como n², o teto n³ é
 folgado (C é verdadeira) e o piso n é folgado (D é verdadeira), mas n³ nunca
 serve de piso: f não é Ω(n³), logo não é Θ(n³). Só n² é teto e piso juntos
-(A e E). Veja 0072.
+(A e E). Veja o assunto 0072.
 
 </details>
 
@@ -311,12 +311,12 @@ IV. A busca binária é, com certeza, mais rápida que a sequencial para qualque
 
 <details><summary>Gabarito</summary>
 
-**(E)**. I é verdadeira: se a chave está na posição 0, a sequencial pára no
+**(E)**. I é verdadeira: se a chave está na posição 0, a sequencial para no
 primeiro exame. II é falsa: o que a binária exige é o vetor **ordenado**, não
 um tamanho especial. III é verdadeira (para n = 1000, são 10 exames no pior
 caso). IV é falsa por causa do "com certeza": para uma chave que está na
-posição 0, a sequencial faz 1 comparação e a binária, 3 ou mais. Veja 0071
-e 0072 (e 0090 para a busca binária).
+posição 0, a sequencial faz 1 comparação e a binária, 3 ou mais. Veja os assuntos
+0071 e 0072 (e o 0090 para a busca binária).
 
 </details>
 
@@ -341,7 +341,7 @@ int v[] = {4, 9, 15, 22, 27, 31, 38, 44, 53, 61, 70, 82};
 comparações. Chave 82: `v[5]`, `v[8]` = 53, `v[10]` = 70, `v[11]` = 82: 4.
 Chave 50 (não existe): `v[5]`, `v[8]` = 53, `v[6]` = 38, `v[7]` = 44, e
 então `ini` passa de `fim`: 4. Total 3 + 4 + 4 = 11. Com 12 elementos o máximo
-é ⌊log₂ 12⌋ + 1 = 4 por busca. Veja 0090.
+é ⌊log₂ 12⌋ + 1 = 4 por busca. Veja o assunto 0090.
 
 </details>
 
@@ -365,7 +365,7 @@ for (int i = 1; i <= n; i *= 3)
 **(D)**. `i` assume 1, 3, 9, 27 e 81 (o 243 já passa de `n`), e a cada valor
 o laço de dentro roda `i` vezes: 1 + 3 + 9 + 27 + 81 = 121. É uma soma
 geométrica, dominada pelo último termo, então o custo é Θ(n). A (C) esquece
-o 1 da primeira volta. Veja 0071 e 0072.
+o 1 da primeira volta. Veja os assuntos 0071 e 0072.
 
 </details>
 
@@ -389,7 +389,7 @@ não importando o que o laço faz ao terminar.
 **(A)**. I e II são as etapas de início, manutenção e término da prova por
 invariante. III é falsa: o invariante `i >= 0` vale em quase todo laço e não
 prova nada. Ele só serve se, no término, junto com a condição de parada,
-levar ao resultado que a função promete. Veja 0073.
+levar ao resultado que a função promete. Veja o assunto 0073.
 
 </details>
 
@@ -422,7 +422,7 @@ vetor `{3, 9, 4}` e `n = 3`, o AddressSanitizer acusa `heap-buffer-overflow`
 ao ler a quarta posição. A (A) está errada porque `m = v[0]` já faz o
 invariante valer com `i = 1`; começar em 0 quebraria o caso de vetor só de
 negativos. B só repete uma comparação, e E confunde o sentido do `>`. O
-laço correto é `i < n`. Veja 0073 e 0054.
+laço correto é `i < n`. Veja os assuntos 0073 e 0054.
 
 </details>
 
@@ -449,7 +449,7 @@ void t(int n) {
 **(B)**. Seja C(n) o número de chamadas: C(n) = 1 quando n ≤ 2 e
 C(n) = 1 + C(n − 2) + C(n − 3) quando n > 2. Daí C(3) = 3, C(4) = 3,
 C(5) = 5, C(6) = 7, C(7) = 9 e C(8) = 1 + C(6) + C(5) = 1 + 7 + 5 = 13.
-Conferido rodando o programa com um contador. Veja 0071 e 0032.
+Conferido rodando o programa com um contador. Veja os assuntos 0071 e 0032.
 
 </details>
 
@@ -467,8 +467,8 @@ tempo ele leva, aproximadamente, para n = 10000?
 
 **(E)**. O tamanho foi multiplicado por 5, e o custo, que cresce com n²,
 é multiplicado por 5² = 25: 2 s × 25 = 50 s. A (A) seria o raciocínio de um
-algoritmo linear. A (C) esquece de multiplicar pelos 2 s originais. Veja
-0072.
+algoritmo linear. A (C) esquece de multiplicar pelos 2 s originais. Veja o
+assunto 0072.
 
 </details>
 
@@ -494,7 +494,7 @@ seu custo, depende da implementação escolhida.
 
 **(D)**. I, II e IV descrevem o TAD como o curso o usa. III é falsa: com o
 tipo opaco o compilador só conhece o nome, e `p->topo` dá erro de "tipo
-incompleto". É justamente isso que protege o invariante da estrutura. Veja
+incompleto". É isso que protege o invariante da estrutura. Veja o assunto
 0074.
 
 </details>
@@ -514,7 +514,7 @@ número médio de comparações é:
 **(A)**. Achar a chave na posição k custa k comparações, com k de 1 a 100,
 todas igualmente prováveis. A média é (1 + 2 + ... + 100) / 100 = (n + 1) / 2
 = 50,5. O pior caso (100, alternativa E) e o melhor (1) são os
-extremos; a média fica no meio. Veja 0071.
+extremos; a média fica no meio. Veja o assunto 0071.
 
 </details>
 

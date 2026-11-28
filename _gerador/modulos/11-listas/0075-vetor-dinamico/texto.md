@@ -19,7 +19,7 @@ Três campos controlam a lista (FEOFILOFF, 2009, cap. 3). `itens` é o
 endereço do vetor no heap. `tam` diz quantos itens estão em uso, e `cap`
 quantos cabem. A diferença `cap - tam` é a folga. Enquanto `tam < cap`,
 inserir no fim é só escrever em `itens[tam]` e somar 1 a `tam`: os itens
-ocupam as posições 0 a `tam - 1`, e a primeira vaga é exatamente `tam`.
+ocupam as posições 0 a `tam - 1`, e a primeira vaga é `tam`.
 
 Quando `tam == cap`, a estante encheu. A função `realloc`, vista no assunto
 0055, pede um bloco maior, copia os itens para ele e libera o antigo. Se não
@@ -27,7 +27,7 @@ houver memória, ela devolve `NULL` e não mexe no bloco antigo, que continua
 válido (CPPREFERENCE, s.d.). Por isso o resultado vai primeiro para uma
 variável auxiliar, e só depois de conferido substitui `itens`.
 
-Quanto crescer a cada vez? Crescer de um em um parece econômico, mas cada
+Falta decidir quanto crescer a cada vez. De um em um parece econômico, mas cada
 item novo copia todos os anteriores: 1 + 2 + 3 + ... + n, cerca de n²/2
 cópias para n itens. **Dobrar a capacidade** muda a conta. As cópias
 acontecem só quando a lista chega a 1, 2, 4, 8... itens, e somam

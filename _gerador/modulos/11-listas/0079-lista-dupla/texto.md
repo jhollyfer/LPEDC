@@ -38,7 +38,7 @@ typedef struct {
 } Lista;
 ```
 
-Repare que agora a lista não é mais só um ponteiro para o primeiro nó. A
+Agora a lista não é mais só um ponteiro para o primeiro nó. A
 struct `Lista` carrega o `inicio`, o `fim` e quantos nós existem, e as
 funções recebem `Lista *` para poder atualizar os três.
 

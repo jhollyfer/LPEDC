@@ -14,7 +14,7 @@ esperava fechamento era o `[` (TENENBAUM; LANGSAM; AUGENSTEIN, 1995, cap. 2).
 Falta lembrar a **ordem** das aberturas, e não só quantas são.
 
 A regra que resolve é esta: todo fechamento casa com a abertura **mais
-recente** que ainda está pendente. "A mais recente pendente" é exatamente o
+recente** que ainda está pendente. "A mais recente pendente" é o
 topo de uma pilha, porque a última abertura empilhada é a primeira que pede
 fechamento (FEOFILOFF, 2009). Pense em caixas dentro de caixas: você só fecha
 a caixa de fora depois de fechar a de dentro.
@@ -60,7 +60,7 @@ tempo é O(n) para uma string de n caracteres. A pilha nunca passa de n itens
 > [!WARNING]
 > Na pós-fixa, o **primeiro** a sair é o operando da **direita**. Em `8 3 -`,
 > sai o 3 (b) e depois o 8 (a): a conta é `a - b = 5`. Teste com `-` e `/`,
-> onde a inversão aparece. Nos parênteses, esquecer o teste final de pilha
+> em que a inversão aparece. Nos parênteses, esquecer o teste final de pilha
 > vazia faz `{ [ (` passar como balanceada.
 
 {{exemplo}}
@@ -71,7 +71,7 @@ com `[` e `}` com `{`:
 
 {{ideia}}
 
-O verificador testa quatro expressões, com o `pilha.h` e o `pilha.c` do 0083:
+O verificador testa quatro expressões, com o `pilha.h` e o `pilha.c` do assunto 0083:
 
 ```c
 #include <stdbool.h>

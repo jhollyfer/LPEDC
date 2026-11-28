@@ -139,10 +139,9 @@ Os quatro passos neste laço, com o teste de mesa:
 | 5ª | 5 | ..., 210 | 300 | sim |
 | teste falha | 6 | o vetor todo | 300 | sim, e i == n: é a resposta (**término**) |
 
-**Manutenção**: se `maior` é o máximo de `v[0..i-1]`, a volta compara com
-`v[i]` e fica com o maior dos dois: `maior` passa a ser o máximo de `v[0..i]`,
-e o `i++` devolve a forma "máximo de `v[0..i-1]`". **Parada**: n − i diminui 1
-por volta e o laço acaba em 0.
+**Manutenção**: cada linha sai da anterior do mesmo jeito: a volta compara
+`maior` com `v[i]`, fica com o maior dos dois, e o `i++` devolve o invariante
+à forma original. **Parada**: n − i diminui 1 por volta e o laço acaba em 0.
 
 No fluxograma, o invariante fica na seta que volta ao losango "i < 6?". Toda
 vez que o caminho passa ali, a frase é verdadeira:

@@ -7,7 +7,7 @@ trocar uma seta. O trabalho está em descobrir **qual** seta trocar.
 
 Na barbearia, as senhas esperam numa lista: 31, 17, 42, 8. O cliente da senha
 42 desiste e vai embora. Os outros não mudam de cadeira; só o 17 passa a ter
-o 8 como próximo a ser chamado. É exatamente o que a remoção numa lista
+o 8 como próximo a ser chamado. É o que a remoção numa lista
 encadeada faz.
 
 **Buscar** é percorrer a lista até achar o valor, comparando nó por nó, e

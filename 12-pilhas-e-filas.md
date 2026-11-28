@@ -18,7 +18,7 @@
 
 A **pilha** (LIFO) e a **fila** (FIFO), cada uma em vetor e em lista
 encadeada, sempre como **TAD**: o mesmo `.h`, o `.c` trocado por baixo. Depende
-dos módulos 06, 07, 08 e 11 e do TAD (0074); prepara o 13 (recursão) e o 16
+dos módulos 06, 07, 08 e 11 e do TAD (assunto 0074); prepara o 13 (recursão) e o 16
 (busca em largura e em profundidade).
 
 ## O que você vai aprender
@@ -82,7 +82,7 @@ Quatro operações dão conta de tudo. **Empilhar** (*push*) põe um item no
 topo. **Desempilhar** (*pop*) tira o item do topo e devolve o valor dele.
 **Olhar o topo** (*peek*) lê o topo sem tirar nada. E a pergunta **está
 vazia?** diz se ainda resta algum item. No Cormen elas se chamam PUSH, POP e
-STACK-EMPTY (CORMEN et al., 2024, cap. 10). Repare que não existe operação
+STACK-EMPTY (CORMEN et al., 2024, cap. 10). Não existe operação
 para ler o terceiro item de baixo para cima: se a pilha deixasse, deixaria de
 ser pilha.
 
@@ -394,7 +394,7 @@ gcc ~/LPEDC/material/E492.c ~/LPEDC/material/0082-pilha.c -o ~/LPEDC/material/E4
 
 ### Conceito
 
-A pilha do 0082 mora num vetor de 100 posições. Isso basta para um pedido de
+A pilha do assunto 0082 mora num vetor de 100 posições. Isso basta para um pedido de
 delivery, mas não para o Ctrl+Z de uma planilha: ninguém sabe quantas edições
 a pessoa vai fazer antes de desfazer. Com teto fixo, a edição 101 dá overflow
 e o histórico se perde. O que falta é uma pilha que cresça enquanto houver
@@ -431,14 +431,14 @@ velho com `free`. A pilha está **vazia** quando `topo == NULL`, e esse é o
 teste de underflow desta versão (DEITEL; DEITEL, 2011, cap. 12).
 
 O melhor da troca é que quem usa a pilha não percebe nada. O `pilha.h` é
-idêntico ao do 0082; só o `pilha.c` muda. O programa do delivery compila e
+idêntico ao do assunto 0082; só o `pilha.c` muda. O programa do delivery compila e
 roda sem alterar uma linha, porque ele conhece as operações e não os campos
 (CELES; RANGEL, 2002). É para isso que serve o tipo opaco do TAD: trocar a
 implementação sem mexer em quem usa.
 
 Não ter teto tem preço em espaço. Num sistema de 64 bits, cada nó ocupa 16
 bytes: 4 do `int`, 4 de preenchimento para alinhar o ponteiro e 8 do próprio
-ponteiro, como você viu no 0076. No vetor, o mesmo item ocupa 4 bytes. A
+ponteiro, como você viu no assunto 0076. No vetor, o mesmo item ocupa 4 bytes. A
 pilha encadeada gasta quatro vezes mais memória por item e, em troca, nunca
 recusa um `push` enquanto houver memória livre.
 
@@ -755,7 +755,7 @@ esperava fechamento era o `[` (TENENBAUM; LANGSAM; AUGENSTEIN, 1995, cap. 2).
 Falta lembrar a **ordem** das aberturas, e não só quantas são.
 
 A regra que resolve é esta: todo fechamento casa com a abertura **mais
-recente** que ainda está pendente. "A mais recente pendente" é exatamente o
+recente** que ainda está pendente. "A mais recente pendente" é o
 topo de uma pilha, porque a última abertura empilhada é a primeira que pede
 fechamento (FEOFILOFF, 2009). Pense em caixas dentro de caixas: você só fecha
 a caixa de fora depois de fechar a de dentro.
@@ -801,7 +801,7 @@ tempo é O(n) para uma string de n caracteres. A pilha nunca passa de n itens
 > [!WARNING]
 > Na pós-fixa, o **primeiro** a sair é o operando da **direita**. Em `8 3 -`,
 > sai o 3 (b) e depois o 8 (a): a conta é `a - b = 5`. Teste com `-` e `/`,
-> onde a inversão aparece. Nos parênteses, esquecer o teste final de pilha
+> em que a inversão aparece. Nos parênteses, esquecer o teste final de pilha
 > vazia faz `{ [ (` passar como balanceada.
 
 ### Exemplos de uso
@@ -812,7 +812,7 @@ com `[` e `}` com `{`:
 
 <p align="center"><img src="material/0084-ideia.svg" alt="Diagrama da ideia: Pilha na prática: parênteses e notação pós-fixa" width="858"></p>
 
-O verificador testa quatro expressões, com o `pilha.h` e o `pilha.c` do 0083:
+O verificador testa quatro expressões, com o `pilha.h` e o `pilha.c` do assunto 0083:
 
 ```c
 #include <stdbool.h>
@@ -1139,7 +1139,7 @@ próximo a sair está no **início**, como na fila do banco. O primeiro a entrar
 contrário do LIFO da pilha (FEOFILOFF, 2009). No Cormen, inserir se chama
 ENQUEUE e retirar se chama DEQUEUE (CORMEN et al., 2024, cap. 10).
 
-Como TAD, a fila tem a mesma cara da pilha do 0082: inserir no fim, retirar
+Como TAD, a fila tem a mesma cara da pilha do assunto 0082: inserir no fim, retirar
 do início, olhar quem é o próximo sem tirar e perguntar se está vazia (CELES;
 RANGEL, 2002). O valor retirado sai por ponteiro, e o `bool` diz se a
 operação deu certo:
@@ -1171,7 +1171,7 @@ vaga é `(inicio + n) % CAPACIDADE`: o resto da divisão faz a volta sozinho
 Retirar lê `itens[inicio]` e avança o início da mesma forma, com
 `(inicio + 1) % CAPACIDADE`.
 
-Por que guardar `n` em vez de um índice de fim? Com só `inicio` e `fim`, a
+Guardar `n`, em vez de um índice de fim, tem motivo. Com só `inicio` e `fim`, a
 fila vazia e a fila cheia ficam com a mesma cara: nas duas, `inicio == fim`.
 Há duas saídas. A primeira é guardar `n`, como este curso faz. A segunda é
 **sacrificar uma gaveta** e declarar a fila cheia quando
@@ -1479,8 +1479,8 @@ gcc ~/LPEDC/material/E509.c ~/LPEDC/material/0085-fila.c -o ~/LPEDC/material/E50
 ### Conceito
 
 Sexta à noite, a cozinha da pizzaria recebe os pedidos do app numa fila. O
-painel de 8 lugares do 0085 lotou às 20h, e o nono pedido foi recusado com
-overflow. É o mesmo problema que a pilha teve no 0082, e a solução é a mesma:
+painel de 8 lugares do assunto 0085 lotou às 20h, e o nono pedido foi recusado com
+overflow. É o mesmo problema que a pilha teve no assunto 0082, e a solução é a mesma:
 trocar o vetor por nós alocados com `malloc`.
 
 A **fila encadeada** é uma fila montada sobre uma lista encadeada: cada pedido
@@ -1511,7 +1511,7 @@ um item para vazia. Inserir na fila vazia precisa atualizar também o
 apontava acabou de ser liberado (CELES; RANGEL, 2002). Os dois casos são
 testes de uma linha, e esquecer qualquer um deles quebra a fila.
 
-Quem usa a fila de novo não percebe a troca. O `fila.h` é o mesmo do 0085, e
+Quem usa a fila de novo não percebe a troca. O `fila.h` é o mesmo do assunto 0085, e
 só o `fila.c` muda. O que muda é o custo de cada operação: a fila circular só
 escreve numa gaveta, enquanto a encadeada chama `malloc` a cada inserção e
 `free` a cada retirada, e essas chamadas são bem mais caras. Você troca
@@ -1843,7 +1843,7 @@ AUGENSTEIN, 1995, cap. 4). Quando o item que sai é o de maior prioridade, e
 não o de uma ponta, a estrutura passa a ser outra, a fila de prioridade, que
 o assunto 0102 monta com heap.
 
-A versão em vetor reaproveita a fila circular do 0085. A única novidade é que
+A versão em vetor reaproveita a fila circular do assunto 0085. A única novidade é que
 o `inicio` agora anda também para **trás**. Para inserir na frente, ele recua
 uma gaveta e o valor entra ali; se o início estava na gaveta 0, ele dá a
 volta e vai para a última. Inserir no fim e retirar do início são iguais aos
@@ -2136,7 +2136,7 @@ gcc ~/LPEDC/material/E521.c ~/LPEDC/material/0087-deque.c -o ~/LPEDC/material/E5
 
 ### Conceito
 
-No bar do 0084 você escreveu `35 25 + 3 * 4 /` em pós-fixa e a pilha deu 45.
+No bar do assunto 0084 você escreveu `35 25 + 3 * 4 /` em pós-fixa e a pilha deu 45.
 Só que ninguém digita assim. A pessoa digita `(35 + 25) * 3 / 4` e quer ver
 45. Para fechar o caminho, o programa precisa traduzir a notação infixa da
 escola para a pós-fixa e só então fazer a conta. Este assunto junta tudo o
@@ -2166,13 +2166,13 @@ Com `(35 + 25) * 3 / 4`, a fila de saída termina como `35 25 + 3 * 4 /`. O
 `+` ficou preso entre os parênteses e saiu no `)`. O `*` saiu quando chegou o
 `/`, porque os dois têm a mesma força e o `*` estava antes.
 
-A segunda etapa **avalia** a pós-fixa exatamente como no 0084. Os itens saem
+A segunda etapa **avalia** a pós-fixa como no assunto 0084. Os itens saem
 da fila na ordem em que entraram (FIFO) e passam por uma **pilha de
 valores**: número empilha, operador desempilha dois, calcula e empilha o
 resultado (KERNIGHAN; RITCHIE, 1988, seç. 4.3). Quando chega o `/`, a pilha
 tem 180 e 4, e a última conta dá 45.
 
-Por que uma fila no meio, e não uma string? Porque a etapa 1 produz itens e a
+No meio fica uma fila, e não uma string, porque a etapa 1 produz itens e a
 etapa 2 os consome na mesma ordem em que foram produzidos. Esse é o padrão
 **produtor e consumidor**, e a fila é a estrutura natural para ele. A fila
 também guarda o 35 como um número inteiro, e a avaliação não precisa juntar
@@ -2204,7 +2204,7 @@ A conta do bar, digitada como `(35 + 25) * 3 / 4`. A fila de saída fica
 
 <p align="center"><img src="material/0088-ideia.svg" alt="Diagrama da ideia: Juntando tudo: a calculadora de expressões" width="862"></p>
 
-A pasta tem o `pilha.c` do 0083 e o `fila.c` do 0086; o comando do exemplo
+A pasta tem o `pilha.c` do assunto 0083 e o `fila.c` do assunto 0086; o comando do exemplo
 compila os quatro com o programa:
 
 ```c
@@ -2317,8 +2317,8 @@ int main(void) {
 // Resultado: 12
 ```
 
-As perguntas de erro só aparecem na avaliação, onde a falta de operando e a
-divisão por zero se revelam:
+As perguntas de erro só aparecem na avaliação, que é quando a falta de operando
+e a divisão por zero se revelam:
 
 <p align="center"><img src="material/0088-fluxograma.svg" alt="Fluxograma: Juntando tudo: a calculadora de expressões" width="612"></p>
 
@@ -3424,7 +3424,7 @@ também com `<ul><li>a</li><li>b</li></ul>`.
 
 <details><summary>Resposta</summary>
 
-Certo, errado, certo. É o verificador do 0084 com palavras no lugar de
+Certo, errado, certo. É o verificador do assunto 0084 com palavras no lugar de
 caracteres: ao ler `<nome>`, empilhe o nome (numa pilha de strings
 encadeada, como a do E495); ao ler `</nome>`, desempilhe e compare com
 `strcmp`. No fim, a pilha precisa estar vazia.
@@ -3447,7 +3447,7 @@ alternando 1000 vezes: 2000 empilhas (soma 500500)
 
 </details>
 
-**4. Fila circular que cresce.** Mude o `fila.c` do 0085 para começar com 4
+**4. Fila circular que cresce.** Mude o `fila.c` do assunto 0085 para começar com 4
 gavetas alocadas com `malloc` e dobrar com `realloc` quando encher, sem mudar
 o `fila.h`. Teste inserindo 1 a 10 depois de ter retirado dois itens (para a
 fila já ter dado a volta).
@@ -3642,7 +3642,7 @@ Após a inserção da sequencia de números 3, 4, 6, 8 e 9 em uma pilha, o resul
 
 <details><summary>Gabarito</summary>
 
-**D.** LIFO: sai 9, 8, 6 Assunto 0082.
+**D.** LIFO: saem 9, 8 e 6. Assunto 0082.
 
 </details>
 
@@ -3678,7 +3678,7 @@ void funcaoI(No **prim, int chave) {
 
 <details><summary>Gabarito</summary>
 
-**B.** a função I altera cópia de `prim`; a II usa `No **` e empilha certo Assunto 0083.
+**B.** A função I altera uma cópia de `prim`; a II usa `No **` e empilha certo. Assunto 0083.
 
 </details>
 
@@ -3695,7 +3695,7 @@ Estrutura de Dados básicas como Fila são tipicamente usadas em uma gama variad
 
 <details><summary>Gabarito</summary>
 
-**C.** hierarquia de diretórios é árvore, não fila Assunto 0085.
+**C.** Hierarquia de diretórios é árvore, não fila. Assunto 0085.
 
 </details>
 
@@ -3747,7 +3747,7 @@ Dadas as considerações, pode-se dizer sobre as funções funcaoI e funcaoII qu
 
 <details><summary>Gabarito</summary>
 
-**E.** a funcaoII (`No **`) insere no início, serve para lista e pilha, mas fila insere no fim Assunto 0086.
+**E.** A funcaoII (`No **`) insere no início: serve para lista e pilha, mas a fila insere no fim. Assunto 0086.
 
 </details>
 
@@ -3786,7 +3786,7 @@ Dois vetores, v1 e v2, capazes de armazenar N inteiros cada um, estão ordenados
 
 <details><summary>Gabarito</summary>
 
-**A.** A ABB em ordem dá v1 e v2 crescentes. Empilhar e desempilhar inverte; alternando começando por v1, v1[i] fica com a posição 2i e v2[i] com a 2i+1 da sequência decrescente: v1[i] ≥ v2[i]. Assunto 0082.
+**A.** A árvore binária de busca em ordem dá v1 e v2 crescentes. Empilhar e desempilhar inverte; alternando começando por v1, v1[i] fica com a posição 2i e v2[i] com a 2i+1 da sequência decrescente: v1[i] ≥ v2[i]. Assunto 0082.
 
 </details>
 

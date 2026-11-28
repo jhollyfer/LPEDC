@@ -37,7 +37,7 @@ Escrita como fórmula de n, a contagem se chama **função de custo**; o
 Ziviani usa o nome **função de complexidade**. Para a busca, f(n) = n no
 pior caso (ZIVIANI, 2010, cap. 1). Contar passos dá a **complexidade
 temporal**, que fala de tempo. Contar quanta memória extra o algoritmo usa dá
-a **complexidade espacial**, assunto do 0168 (ZIVIANI, 2010, cap. 1).
+a **complexidade espacial**, tema do assunto 0168 (ZIVIANI, 2010, cap. 1).
 
 Entre os três casos, a análise costuma olhar o pior. Só ele permite fazer uma
 promessa: "esta busca nunca passa de n comparações, qualquer que seja a

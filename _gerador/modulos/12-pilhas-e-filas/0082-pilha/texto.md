@@ -18,7 +18,7 @@ Quatro operações dão conta de tudo. **Empilhar** (*push*) põe um item no
 topo. **Desempilhar** (*pop*) tira o item do topo e devolve o valor dele.
 **Olhar o topo** (*peek*) lê o topo sem tirar nada. E a pergunta **está
 vazia?** diz se ainda resta algum item. No Cormen elas se chamam PUSH, POP e
-STACK-EMPTY (CORMEN et al., 2024, cap. 10). Repare que não existe operação
+STACK-EMPTY (CORMEN et al., 2024, cap. 10). Não existe operação
 para ler o terceiro item de baixo para cima: se a pilha deixasse, deixaria de
 ser pilha.
 

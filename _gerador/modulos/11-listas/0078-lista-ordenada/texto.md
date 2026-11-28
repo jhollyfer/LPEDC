@@ -69,8 +69,8 @@ tabela compara os dois:
 
 > [!WARNING]
 > O caso mais esquecido é o **novo menor que todos**: `ant` fica `NULL` e
-> `ant->prox = novo` sem o `if` derruba o programa. Teste início, meio e fim.
-> Com `<`, um repetido entra **antes** dos iguais; com `<=`, **depois**.
+> `ant->prox = novo` sem o `if` derruba o programa. Teste início, meio e fim,
+> e também um valor repetido.
 
 {{exemplo}}
 

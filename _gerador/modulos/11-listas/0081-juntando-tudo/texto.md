@@ -42,7 +42,7 @@ const Musica *playlist_proxima(Playlist *p) {
 }
 ```
 
-Repare que a lista **não** é circular: o `prox` do último continua `NULL`. A
+A lista **não** é circular: o `prox` do último continua `NULL`. A
 volta é uma decisão da função, que olha o `repetir`. A vantagem é que
 imprimir, liberar e salvar continuam com o "for de lista" de sempre, sem o
 risco de laço infinito do anel.

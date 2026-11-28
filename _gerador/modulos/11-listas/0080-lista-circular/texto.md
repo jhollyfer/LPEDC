@@ -28,7 +28,7 @@ Se a lista guardasse o primeiro, inserir no início exigiria mudar a seta do
 O(n).
 
 Percorrer pede um cuidado novo. Não existe `NULL` para parar o laço; ele para
-ao **voltar ao ponto de partida**. Só que o laço começa justamente no ponto
+ao **voltar ao ponto de partida**. Só que o laço começa no ponto
 de partida, e um `while (p != primeiro)` testaria a condição antes de andar e
 não rodaria nem uma vez. O laço certo é o **do-while** (assunto 0021), que
 executa o corpo antes de testar. A lista vazia, `ultimo == NULL`, não tem

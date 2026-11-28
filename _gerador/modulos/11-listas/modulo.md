@@ -2,7 +2,7 @@
 
 O vetor que dobra quando enche e a **lista encadeada**, feita de nós e
 ponteiros: busca, remoção, inserção em ordem, lista dupla e circular. Depende
-dos módulos 06 (ponteiros), 07 (`malloc`), 08 (structs) e do TAD (0074); é a
+dos módulos 06 (ponteiros), 07 (`malloc`), 08 (structs) e do TAD (assunto 0074); é a
 base do módulo 12.
 
 ## O que você vai aprender
@@ -248,7 +248,7 @@ Quando um novo nó é removido no meio de uma lista encadeada dinâmica, qual da
 
 <details><summary>Gabarito</summary>
 
-**E.** Remover no meio de lista encadeada só religa ponteiros, nenhum nó é movido. Assunto 0076.
+**E.** Remover no meio de lista encadeada só religa ponteiros: nenhum nó é movido. Assunto 0076.
 
 </details>
 
@@ -371,7 +371,7 @@ III. É tipicamente utilizada como estrutura de dados básica na implementação
 
 <details><summary>Gabarito</summary>
 
-**A.** busca em lista é O(n) contra O(log n) no vetor; lista não ordena melhor que heapsort; endereçamento aberto usa vetor Assunto 0076.
+**A.** Busca em lista é O(n) contra O(log n) no vetor; lista não ordena melhor que heapsort; endereçamento aberto usa vetor. Assunto 0076.
 
 </details>
 
@@ -433,7 +433,7 @@ int busca(No *prim, int chave) {
 
 <details><summary>Gabarito</summary>
 
-**B.** só a versão II percorre sem malloc e sem erro; I vaza memória e tem `aux>prox`, III e IV têm laço errado Assunto 0076.
+**B.** Só a versão II percorre sem malloc e sem erro; I vaza memória e tem `aux>prox`, III e IV têm laço errado. Assunto 0076.
 
 </details>
 
@@ -483,7 +483,7 @@ Marque a alternativa CORRETA:
 
 <details><summary>Gabarito</summary>
 
-**A.** ponteiros para início e fim dão acesso rápido às extremidades; as outras são falsas ou truncadas Assunto 0076.
+**A.** Ponteiros para início e fim dão acesso rápido às extremidades; as outras são falsas ou truncadas. Assunto 0076.
 
 </details>
 
@@ -499,7 +499,7 @@ Marque a alternativa CORRETA. Uma lista duplamente encadeada tem como caracterí
 
 <details><summary>Gabarito</summary>
 
-**D.** lista dupla tem próximo e anterior (mesmas alternativas da 053/2016 Q06) Assunto 0079.
+**D.** Lista dupla tem próximo e anterior (mesmas alternativas da 053/2016 Q06). Assunto 0079.
 
 </details>
 
@@ -521,7 +521,7 @@ Marque a alternativa CORRETA:
 
 <details><summary>Gabarito</summary>
 
-**D.** I falsa (lista é O(n)), II falsa ("unicamente"), III verdadeira (encadeamento) Assunto 0076.
+**D.** I falsa (lista é O(n)), II falsa ("unicamente"), III verdadeira (encadeamento). Assunto 0076.
 
 </details>
 

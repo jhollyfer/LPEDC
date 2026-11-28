@@ -12,7 +12,7 @@ próximo a sair está no **início**, como na fila do banco. O primeiro a entrar
 contrário do LIFO da pilha (FEOFILOFF, 2009). No Cormen, inserir se chama
 ENQUEUE e retirar se chama DEQUEUE (CORMEN et al., 2024, cap. 10).
 
-Como TAD, a fila tem a mesma cara da pilha do 0082: inserir no fim, retirar
+Como TAD, a fila tem a mesma cara da pilha do assunto 0082: inserir no fim, retirar
 do início, olhar quem é o próximo sem tirar e perguntar se está vazia (CELES;
 RANGEL, 2002). O valor retirado sai por ponteiro, e o `bool` diz se a
 operação deu certo:
@@ -44,7 +44,7 @@ vaga é `(inicio + n) % CAPACIDADE`: o resto da divisão faz a volta sozinho
 Retirar lê `itens[inicio]` e avança o início da mesma forma, com
 `(inicio + 1) % CAPACIDADE`.
 
-Por que guardar `n` em vez de um índice de fim? Com só `inicio` e `fim`, a
+Guardar `n`, em vez de um índice de fim, tem motivo. Com só `inicio` e `fim`, a
 fila vazia e a fila cheia ficam com a mesma cara: nas duas, `inicio == fim`.
 Há duas saídas. A primeira é guardar `n`, como este curso faz. A segunda é
 **sacrificar uma gaveta** e declarar a fila cheia quando

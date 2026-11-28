@@ -1,6 +1,6 @@
 ## 0088 · Juntando tudo: a calculadora de expressões
 
-No bar do 0084 você escreveu `35 25 + 3 * 4 /` em pós-fixa e a pilha deu 45.
+No bar do assunto 0084 você escreveu `35 25 + 3 * 4 /` em pós-fixa e a pilha deu 45.
 Só que ninguém digita assim. A pessoa digita `(35 + 25) * 3 / 4` e quer ver
 45. Para fechar o caminho, o programa precisa traduzir a notação infixa da
 escola para a pós-fixa e só então fazer a conta. Este assunto junta tudo o
@@ -30,13 +30,13 @@ Com `(35 + 25) * 3 / 4`, a fila de saída termina como `35 25 + 3 * 4 /`. O
 `+` ficou preso entre os parênteses e saiu no `)`. O `*` saiu quando chegou o
 `/`, porque os dois têm a mesma força e o `*` estava antes.
 
-A segunda etapa **avalia** a pós-fixa exatamente como no 0084. Os itens saem
+A segunda etapa **avalia** a pós-fixa como no assunto 0084. Os itens saem
 da fila na ordem em que entraram (FIFO) e passam por uma **pilha de
 valores**: número empilha, operador desempilha dois, calcula e empilha o
 resultado (KERNIGHAN; RITCHIE, 1988, seç. 4.3). Quando chega o `/`, a pilha
 tem 180 e 4, e a última conta dá 45.
 
-Por que uma fila no meio, e não uma string? Porque a etapa 1 produz itens e a
+No meio fica uma fila, e não uma string, porque a etapa 1 produz itens e a
 etapa 2 os consome na mesma ordem em que foram produzidos. Esse é o padrão
 **produtor e consumidor**, e a fila é a estrutura natural para ele. A fila
 também guarda o 35 como um número inteiro, e a avaliação não precisa juntar
@@ -68,7 +68,7 @@ A conta do bar, digitada como `(35 + 25) * 3 / 4`. A fila de saída fica
 
 {{ideia}}
 
-A pasta tem o `pilha.c` do 0083 e o `fila.c` do 0086; o comando do exemplo
+A pasta tem o `pilha.c` do assunto 0083 e o `fila.c` do assunto 0086; o comando do exemplo
 compila os quatro com o programa:
 
 ```c
@@ -181,7 +181,7 @@ int main(void) {
 // Resultado: 12
 ```
 
-As perguntas de erro só aparecem na avaliação, onde a falta de operando e a
-divisão por zero se revelam:
+As perguntas de erro só aparecem na avaliação, que é quando a falta de operando
+e a divisão por zero se revelam:
 
 {{fluxograma}}

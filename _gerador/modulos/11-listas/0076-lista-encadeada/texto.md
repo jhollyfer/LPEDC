@@ -16,7 +16,7 @@ próximo nó, e o último aponta para `NULL` (FEOFILOFF, 2009, cap. 4).
 
 A lista inteira é representada pelo endereço do primeiro nó, o **início**
 (no Cormen, `L.head`). Com ele você chega a todos os outros, seguindo as
-setas. A lista vazia é simplesmente `inicio == NULL`: não há primeiro nó
+setas. A lista vazia é `inicio == NULL`: não há primeiro nó
 (CORMEN et al., 2024, cap. 10).
 
 O nó é uma struct com um detalhe novo: um dos campos aponta para outro nó do
