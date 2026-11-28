@@ -98,7 +98,7 @@ quanto o total é multiplicado:
 // o revisor lê as n páginas e repassa metade do contrato para 'a' estagiários
 // T(n) = a T(n/2) + n, T(1) = 1
 long paginas(int a, int n) {
-    if (n == 1) {
+    if (n <= 1) {
         return 1;                        // uma página: lê e pronto
     }
     long total = n;                      // f(n) = n: lê tudo

@@ -53,7 +53,7 @@ chaves; o `qsort` aceita qualquer tipo e qualquer critério:
 | radix sort | O(d · (n + b)) | O(n + b) | sim | inteiros ou strings de tamanho fixo |
 | bucket sort | O(n) médio, O(n²) pior | O(n) | sim (inserindo depois dos iguais) | valores reais bem espalhados num intervalo conhecido |
 | quickselect | O(n) médio, O(n²) pior | O(1) | não | o k-ésimo, a mediana, os k maiores, sem ordenar |
-| qsort | O(n log n) | depende da biblioteca | não garantido | qualquer tipo, qualquer critério |
+| qsort | O(n log n) na prática (o padrão C não garante) | depende da biblioteca | não garantido | qualquer tipo, qualquer critério |
 
 As suposições aparecem também no código do exemplo. O radix sort do TAD
 supõe `centavos` positivo: um estorno com valor negativo tem o byte mais alto

@@ -2,7 +2,7 @@
 
 O counting sort do assunto 0120 é linear, mas só para chaves num intervalo
 curto. Números de pedido de 0 a 999 já pedem 1000 contadores; CPFs pediriam
-centenas de bilhões. O radix sort contorna o problema quebrando cada número em
+100 bilhões. O radix sort contorna o problema quebrando cada número em
 dígitos, e cada dígito tem só 10 valores possíveis.
 
 A ideia vem de antes dos computadores. Nos censos antigos, cada pessoa virava

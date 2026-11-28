@@ -58,9 +58,10 @@ pronto (CORMEN et al., 2024, cap. 14). O Cormen chama as duas versões de
 
 Com as anotações, `formas(35)` cai de 29.860.703 chamadas para 69 na
 memoização e 34 voltas de laço na tabela. A conta de custo vale para toda
-PD: **número de subproblemas × trabalho de cada um**. Aqui são 35
-subproblemas com uma soma cada, O(n), contra o crescimento exponencial da
-recursão pura (TENENBAUM; LANGSAM; AUGENSTEIN, 1995, cap. 3).
+PD: **número de subproblemas × trabalho de cada um**. Aqui são 36
+subproblemas: os 2 casos base e 34 que custam uma soma cada. Dá O(n), contra
+o crescimento exponencial da recursão pura (TENENBAUM; LANGSAM; AUGENSTEIN,
+1995, cap. 3).
 
 As duas versões têm o mesmo custo de tempo, mas diferem na pilha. A
 memoização ainda é recursiva e empilha um frame por chamada aberta, então
@@ -148,7 +149,7 @@ int main(void) {
 // tabela:        14930352 formas, 34 voltas no laço
 ```
 
-De 29.860.703 para 69 chamadas: 35 somas, O(n), contra O(1,6ⁿ) da recursão
+De 29.860.703 para 69 chamadas: 34 somas, O(n), contra O(1,6ⁿ) da recursão
 pura. No fluxograma, quem já está no memo volta sem chamar ninguém:
 
 {{fluxograma}}

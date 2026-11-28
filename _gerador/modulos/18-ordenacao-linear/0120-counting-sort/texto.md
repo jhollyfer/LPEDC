@@ -114,7 +114,7 @@ int main(void) {
 ```
 
 Os três laços são sequenciais: dois andam pelos n elementos e um pelas k
-chaves, então o custo é **O(n + k)**:
+chaves, então o custo é **Θ(n + k)**:
 
 {{fluxograma}}
 

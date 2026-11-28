@@ -585,7 +585,7 @@ int main(void) {
 ```
 
 Os três laços são sequenciais: dois andam pelos n elementos e um pelas k
-chaves, então o custo é **O(n + k)**:
+chaves, então o custo é **Θ(n + k)**:
 
 <p align="center"><img src="material/0120-fluxograma.svg" alt="Fluxograma: Counting sort" width="459"></p>
 
@@ -824,7 +824,7 @@ a:9 o:7 r:7 e:4 i:3 u:3 d:2 b:1 c:1 f:1 h:1 m:1 n:1 p:1 t:1 v:1
 
 O counting sort do assunto 0120 é linear, mas só para chaves num intervalo
 curto. Números de pedido de 0 a 999 já pedem 1000 contadores; CPFs pediriam
-centenas de bilhões. O radix sort contorna o problema quebrando cada número em
+100 bilhões. O radix sort contorna o problema quebrando cada número em
 dígitos, e cada dígito tem só 10 valores possíveis.
 
 A ideia vem de antes dos computadores. Nos censos antigos, cada pessoa virava
@@ -1255,8 +1255,8 @@ mundo tirou entre 5 e 6 enche o envelope 5 e deixa os outros vazios.
 
 > [!WARNING]
 > O índice do balde tem que caber no vetor: a nota 10,0 dá `baldes[10]`, que
-> não existe. O bucket sort precisa **conhecer o intervalo**; valor fora da
-> faixa escreve fora do vetor.
+> não existe, e por isso o exemplo a põe no último balde. O bucket sort precisa
+> **conhecer o intervalo**; valor fora da faixa escreve fora do vetor.
 
 ### Exemplos de uso
 
@@ -1269,7 +1269,7 @@ A secretária da escola joga cada prova no envelope da sua nota inteira (a de
 #include <stdio.h>
 #include <stdlib.h>
 
-#define NB 10 // um balde para cada nota inteira: 0, 1, ..., 9
+#define NB 10 // um balde para cada nota inteira: 0, 1, ..., 9 (o 9 recebe o 10.0)
 
 typedef struct No {
     double valor;
@@ -1300,6 +1300,9 @@ void bucket_sort(double v[], int n) {
     No *baldes[NB] = {NULL};
     for (int i = 0; i < n; i++) {
         int b = (int) v[i];               // 6.4 vai para o balde 6
+        if (b == NB) {
+            b = NB - 1;                   // a nota 10.0 fica no último balde
+        }
         baldes[b] = insere_ordenado(baldes[b], v[i]);
     }
     int k = 0;
@@ -2078,7 +2081,7 @@ chaves; o `qsort` aceita qualquer tipo e qualquer critério:
 | radix sort | O(d · (n + b)) | O(n + b) | sim | inteiros ou strings de tamanho fixo |
 | bucket sort | O(n) médio, O(n²) pior | O(n) | sim (inserindo depois dos iguais) | valores reais bem espalhados num intervalo conhecido |
 | quickselect | O(n) médio, O(n²) pior | O(1) | não | o k-ésimo, a mediana, os k maiores, sem ordenar |
-| qsort | O(n log n) | depende da biblioteca | não garantido | qualquer tipo, qualquer critério |
+| qsort | O(n log n) na prática (o padrão C não garante) | depende da biblioteca | não garantido | qualquer tipo, qualquer critério |
 
 As suposições aparecem também no código do exemplo. O radix sort do TAD
 supõe `centavos` positivo: um estorno com valor negativo tem o byte mais alto
@@ -3420,8 +3423,9 @@ exemplo A237.
 
 Guarde os saltos num vetor e use do maior que seja menor que `n` até o 1.
 Os de Ciura foram achados por experimento e costumam fazer menos
-comparações que os de Knuth, no caso médio. Não há fórmula fechada para o custo
-de nenhum dos dois: é um dos problemas em aberto da análise de algoritmos.
+comparações que os de Knuth, no caso médio. Para o custo médio, não há fórmula
+fechada com nenhuma das duas sequências: é um dos problemas em aberto da
+análise de algoritmos.
 
 </details>
 
@@ -3569,8 +3573,8 @@ método instável faria. A D é o vetor depois da terceira passada. Veja 0121.
 
 </details>
 
-**3.** O shell sort do assunto 0119, com a sequência de intervalos 4, 2, 1,
-ordena `23 8 41 5 16 30 2 19`. Como fica o vetor depois da passada com
+**3.** O shell sort do assunto 0119, com a sequência de saltos 4, 2, 1,
+ordena `23 8 41 5 16 30 2 19`. Como fica o vetor depois da rodada com
 `h = 2`?
 
 - (A) `16 8 2 5 23 30 41 19`
@@ -3581,10 +3585,10 @@ ordena `23 8 41 5 16 30 2 19`. Como fica o vetor depois da passada com
 
 <details><summary>Gabarito</summary>
 
-**D.** Depois de `h = 4`: `16 8 2 5 23 30 41 19` (a alternativa A). A passada
+**D.** Depois de `h = 4`: `16 8 2 5 23 30 41 19` (a alternativa A). A rodada
 com `h = 2` faz insertion sort nas posições pares (`16 2 23 41` vira
 `2 16 23 41`) e nas ímpares (`8 5 30 19` vira `5 8 19 30`), intercaladas:
-`2 5 16 8 23 19 41 30`. Falta a passada `h = 1`, que termina o serviço (a B).
+`2 5 16 8 23 19 41 30`. Falta a rodada `h = 1`, que termina o serviço (a B).
 Veja 0119.
 
 </details>
@@ -3635,10 +3639,11 @@ Marque a alternativa CORRETA.
 
 <details><summary>Gabarito</summary>
 
-**E.** I é verdadeira: depois de particionar, o quickselect segue por um lado
+**E.** I é verdadeira: depois de separar, o quickselect segue por um lado
 só, e a soma `n + n/2 + n/4 + ...` dá menos que 2n. II é verdadeira: os saltos
-de `h` posições passam por cima de iguais (com `20 21 10`, chaves iguais com
-rótulos, o shell sort troca os dois iguais de lugar). III é verdadeira: a
+de `h` posições passam por cima de iguais (em `2a 2b 1`, com saltos 2 e 1, a rodada de
+salto 2 troca o `2a` com o `1`, e o vetor termina `1 2b 2a`, com os dois iguais
+invertidos). III é verdadeira: a
 árvore de decisão com `n!` folhas tem altura de pelo menos log₂ n!. O "todo"
 aqui está certo porque a afirmação restringe o conjunto aos métodos por
 comparação. Veja 0119, 0123 e 0117.
@@ -3729,22 +3734,22 @@ Veja 0120 e 0122.
 
 </details>
 
-**9.** O quickselect (partição de Lomuto, pivô no último elemento do trecho)
+**9.** O quickselect (separação de Lomuto, pivô no último elemento do trecho)
 procura o **3º menor** elemento de `12 7 19 3 15 8 21`. Qual é o resultado e
-quantas partições são feitas?
+quantas separações são feitas?
 
-- (A) 7, com 1 partição
-- (B) 8, com 3 partições
-- (C) 8, com 2 partições
-- (D) 12, com 2 partições
-- (E) 19, com 3 partições
+- (A) 7, com 1 separação
+- (B) 8, com 3 separações
+- (C) 8, com 2 separações
+- (D) 12, com 2 separações
+- (E) 19, com 3 separações
 
 <details><summary>Gabarito</summary>
 
-**C.** O 3º menor está no índice 2 do vetor ordenado. 1ª partição, pivô 21: ele
-fica no índice 6, e o 3º menor está à esquerda. 2ª partição, no trecho `12 7
+**C.** O 3º menor está no índice 2 do vetor ordenado. 1ª separação, pivô 21: ele
+fica no índice 6, e o 3º menor está à esquerda. 2ª separação, no trecho `12 7
 19 3 15 8` com pivô 8: o vetor fica `7 3 8 12 15 19 21` e o 8 cai no índice 2.
-Achou, com 2 partições e sem precisar ordenar nada. Veja
+Achou, com 2 separações e sem precisar ordenar nada. Veja
 0123.
 
 </details>

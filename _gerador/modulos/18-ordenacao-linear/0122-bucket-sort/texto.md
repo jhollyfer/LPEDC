@@ -54,8 +54,8 @@ mundo tirou entre 5 e 6 enche o envelope 5 e deixa os outros vazios.
 
 > [!WARNING]
 > O índice do balde tem que caber no vetor: a nota 10,0 dá `baldes[10]`, que
-> não existe. O bucket sort precisa **conhecer o intervalo**; valor fora da
-> faixa escreve fora do vetor.
+> não existe, e por isso o exemplo a põe no último balde. O bucket sort precisa
+> **conhecer o intervalo**; valor fora da faixa escreve fora do vetor.
 
 {{exemplo}}
 
@@ -68,7 +68,7 @@ A secretária da escola joga cada prova no envelope da sua nota inteira (a de
 #include <stdio.h>
 #include <stdlib.h>
 
-#define NB 10 // um balde para cada nota inteira: 0, 1, ..., 9
+#define NB 10 // um balde para cada nota inteira: 0, 1, ..., 9 (o 9 recebe o 10.0)
 
 typedef struct No {
     double valor;
@@ -99,6 +99,9 @@ void bucket_sort(double v[], int n) {
     No *baldes[NB] = {NULL};
     for (int i = 0; i < n; i++) {
         int b = (int) v[i];               // 6.4 vai para o balde 6
+        if (b == NB) {
+            b = NB - 1;                   // a nota 10.0 fica no último balde
+        }
         baldes[b] = insere_ordenado(baldes[b], v[i]);
     }
     int k = 0;

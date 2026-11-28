@@ -124,9 +124,10 @@ pronto (CORMEN et al., 2024, cap. 14). O Cormen chama as duas versões de
 
 Com as anotações, `formas(35)` cai de 29.860.703 chamadas para 69 na
 memoização e 34 voltas de laço na tabela. A conta de custo vale para toda
-PD: **número de subproblemas × trabalho de cada um**. Aqui são 35
-subproblemas com uma soma cada, O(n), contra o crescimento exponencial da
-recursão pura (TENENBAUM; LANGSAM; AUGENSTEIN, 1995, cap. 3).
+PD: **número de subproblemas × trabalho de cada um**. Aqui são 36
+subproblemas: os 2 casos base e 34 que custam uma soma cada. Dá O(n), contra
+o crescimento exponencial da recursão pura (TENENBAUM; LANGSAM; AUGENSTEIN,
+1995, cap. 3).
 
 As duas versões têm o mesmo custo de tempo, mas diferem na pilha. A
 memoização ainda é recursiva e empilha um frame por chamada aberta, então
@@ -214,7 +215,7 @@ int main(void) {
 // tabela:        14930352 formas, 34 voltas no laço
 ```
 
-De 29.860.703 para 69 chamadas: 35 somas, O(n), contra O(1,6ⁿ) da recursão
+De 29.860.703 para 69 chamadas: 34 somas, O(n), contra O(1,6ⁿ) da recursão
 pura. No fluxograma, quem já está no memo volta sem chamar ninguém:
 
 <p align="center"><img src="material/0138-fluxograma.svg" alt="Fluxograma: Memoização" width="730"></p>
@@ -1596,7 +1597,7 @@ Um corretor que compara a palavra digitada com 300 mil palavras do
 dicionário não quer pagar isso para todas. Ele usa um limite inferior
 barato: a distância é pelo menos a diferença dos tamanhos, porque cada
 letra a mais pede uma remoção ou inserção. Palavras de tamanho muito
-diferente saem antes de qualquer tabela (KLEINBERG; TARDOS, 2006, cap. 6).
+diferente saem antes de qualquer tabela (KLEINBERG; TARDOS, 2006).
 
 A tabela dá o número; a volta dá as edições. Partindo de `d[m][n]`, você
 pergunta em cada célula de qual vizinha o valor veio: diagonal sem custo
@@ -1974,8 +1975,8 @@ dele.
 A primeira ideia, comparar a linha 1 com a linha 1, a 2 com a 2, e assim
 por diante, não serve. Se ela acrescentou "açúcar" no começo, todas as
 linhas descem uma posição, e todas parecem diferentes, embora quase nada
-tenha mudado (LINUX MAN-PAGES, s.d.). O que você quer é achar o maior
-pedaço que ficou igual, na mesma ordem, mesmo com linhas novas no meio.
+tenha mudado. O que você quer é achar o maior pedaço que ficou igual, na
+mesma ordem, mesmo com linhas novas no meio (CORMEN et al., 2024, cap. 14).
 
 Isso é a LCS do assunto 0141, com **linhas** no lugar de letras. Duas linhas
 casam quando `strcmp` devolve 0. As linhas que entram na LCS ficaram iguais

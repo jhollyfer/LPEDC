@@ -27,8 +27,8 @@ porque cada termo é maior que todos os anteriores juntos. O total é menor que
 `3n`, e dividindo por `n` cada inserção custa **O(1) amortizado** (CORMEN et
 al., 2024, cap. 16).
 
-O **método do banqueiro**, também chamado de contábil, troca a soma por um
-cofrinho. Cada inserção paga **3 moedas**: 1 pela própria escrita e 2 que vão
+O **método contábil**, também chamado de método do banqueiro, troca a soma
+por um cofrinho. Cada inserção paga **3 moedas**: 1 pela própria escrita e 2 que vão
 para o cofrinho. Quando a capacidade `c` enche e vira `2c`, os `c/2` elementos
 que entraram depois da última cópia guardaram 2 moedas cada, `c` moedas no
 total, e isso paga exatamente as `c` cópias. Se o cofrinho nunca fica
@@ -52,7 +52,8 @@ por um instante, como o controle de um freio, precisa de outra solução
 
 A técnica serve para outras estruturas. Num **contador binário** que soma 1 a
 cada passo, uma soma pode trocar muitos bits (de 0111 para 1000 trocam 4), mas
-em média cada soma troca menos de 2 bits (exemplo A231). Numa pilha com a
+`n` somas a partir do zero trocam menos de `2n` bits no total: o custo
+amortizado é menos de 2 trocas por soma (exemplo A231). Numa pilha com a
 operação `multipop(k)`, que tira `k` itens de uma vez, um `multipop` pode ser
 caro, mas cada item só sai uma vez depois de ter entrado uma vez (exemplo
 A232) (CORMEN et al., 2024, cap. 16).

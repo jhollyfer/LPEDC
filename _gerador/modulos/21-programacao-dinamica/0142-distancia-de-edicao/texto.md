@@ -49,7 +49,7 @@ Um corretor que compara a palavra digitada com 300 mil palavras do
 dicionário não quer pagar isso para todas. Ele usa um limite inferior
 barato: a distância é pelo menos a diferença dos tamanhos, porque cada
 letra a mais pede uma remoção ou inserção. Palavras de tamanho muito
-diferente saem antes de qualquer tabela (KLEINBERG; TARDOS, 2006, cap. 6).
+diferente saem antes de qualquer tabela (KLEINBERG; TARDOS, 2006).
 
 A tabela dá o número; a volta dá as edições. Partindo de `d[m][n]`, você
 pergunta em cada célula de qual vizinha o valor veio: diagonal sem custo

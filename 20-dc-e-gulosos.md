@@ -70,9 +70,9 @@ errada.
 
 Uma corrente no grupo da família: quem recebe a mensagem repassa para 3
 contatos. Quantas mensagens saem na rodada 20? A conta é 3²⁰, e o jeito
-óbvio é um laço que multiplica por 3 vinte vezes. Funciona, mas o número de
-multiplicações cresce junto com o expoente. Para um expoente de 1 milhão,
-seria 1 milhão de voltas.
+óbvio é um laço que começa em 3 e multiplica por 3 mais 19 vezes. Funciona,
+mas o número de multiplicações cresce junto com o expoente. Para um expoente
+de 1 milhão, seria quase 1 milhão de voltas.
 
 Existe um atalho. 3²⁰ é 3¹⁰ vezes 3¹⁰: quem já sabe 3¹⁰ chega a 3²⁰ com uma
 única multiplicação. E 3¹⁰ é 3⁵ vezes 3⁵. E 3⁵ é 3² vezes 3² vezes 3, porque
@@ -1810,8 +1810,8 @@ Todo código livre de prefixo cabe numa **árvore binária de código**. Cada
 símbolo é uma **folha**, um nó sem filhos. O código de um símbolo é o
 caminho da raiz até a folha dele: cada passo para a esquerda escreve `0` e
 cada passo para a direita escreve `1`. Como os símbolos só moram nas folhas,
-nenhum caminho passa por outro símbolo, e o prefixo nunca se repete. O
-tamanho do código é a **profundidade** da folha, e o total de bits da
+o caminho até um símbolo nunca passa por outro, e por isso nenhum código é
+prefixo de outro. O tamanho do código é a **profundidade** da folha, e o total de bits da
 mensagem é a soma de `frequência × profundidade` de todas as folhas
 (SZWARCFITER; MARKENZON, 2010).
 

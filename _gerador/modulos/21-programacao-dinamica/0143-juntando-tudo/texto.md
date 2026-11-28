@@ -9,8 +9,8 @@ dele.
 A primeira ideia, comparar a linha 1 com a linha 1, a 2 com a 2, e assim
 por diante, não serve. Se ela acrescentou "açúcar" no começo, todas as
 linhas descem uma posição, e todas parecem diferentes, embora quase nada
-tenha mudado (LINUX MAN-PAGES, s.d.). O que você quer é achar o maior
-pedaço que ficou igual, na mesma ordem, mesmo com linhas novas no meio.
+tenha mudado. O que você quer é achar o maior pedaço que ficou igual, na
+mesma ordem, mesmo com linhas novas no meio (CORMEN et al., 2024, cap. 14).
 
 Isso é a LCS do assunto 0141, com **linhas** no lugar de letras. Duas linhas
 casam quando `strcmp` devolve 0. As linhas que entram na LCS ficaram iguais

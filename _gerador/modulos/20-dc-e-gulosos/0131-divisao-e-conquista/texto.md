@@ -2,9 +2,9 @@
 
 Uma corrente no grupo da família: quem recebe a mensagem repassa para 3
 contatos. Quantas mensagens saem na rodada 20? A conta é 3²⁰, e o jeito
-óbvio é um laço que multiplica por 3 vinte vezes. Funciona, mas o número de
-multiplicações cresce junto com o expoente. Para um expoente de 1 milhão,
-seria 1 milhão de voltas.
+óbvio é um laço que começa em 3 e multiplica por 3 mais 19 vezes. Funciona,
+mas o número de multiplicações cresce junto com o expoente. Para um expoente
+de 1 milhão, seria quase 1 milhão de voltas.
 
 Existe um atalho. 3²⁰ é 3¹⁰ vezes 3¹⁰: quem já sabe 3¹⁰ chega a 3²⁰ com uma
 única multiplicação. E 3¹⁰ é 3⁵ vezes 3⁵. E 3⁵ é 3² vezes 3² vezes 3, porque

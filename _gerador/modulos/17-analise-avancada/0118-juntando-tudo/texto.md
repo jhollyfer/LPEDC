@@ -24,9 +24,9 @@ O terceiro passo é extrapolar. Para ir de um tamanho `n` medido a um tamanho
 `N` maior, multiplique a medida por `(N/n)²` na classe n², ou por
 `(N log N)/(n log n)` na classe n log n (ZIVIANI, 2010, cap. 1). De 16 mil
 para 1 milhão, `N/n` é 62,5. Na classe n², isso multiplica o custo por cerca
-de 3.900; na classe n log n, por cerca de 89. É a diferença entre alguns
-segundos e algumas horas. O quarto passo, quando dá, é rodar o tamanho grande
-e conferir a previsão.
+de 3.900; na classe n log n, por cerca de 89. É a diferença entre menos de
+um segundo e quase meia hora. O quarto passo, quando dá, é rodar o tamanho
+grande e conferir a previsão.
 
 Há duas réguas para medir. A **contagem de comparações** dá o mesmo número em
 qualquer computador, porque depende só do algoritmo e da entrada. O **tempo**
@@ -168,8 +168,9 @@ int main(void) {
 ```
 
 As **razões** confirmam as classes (×4,00 no insertion, ×2,17 a ×2,29 nos
-outros) e as **previsões** ficaram a menos de 4% do medido. O fluxograma
-aplica a receita ao merge sort:
+outros) e as **previsões** de comparações ficaram a menos de 4% do medido. As
+de tempo oscilam mais: no heap, 0,47 s previstos contra 0,53 s medidos, uns
+11% abaixo. O fluxograma aplica a receita ao merge sort:
 
 {{fluxograma}}
 

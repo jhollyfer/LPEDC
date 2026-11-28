@@ -3125,10 +3125,10 @@ alfabética (ou numérica) e o grafo é simples.
 **1.** Considere as afirmações sobre as representações de um grafo
 G = (V, E):
 
-I. A matriz de adjacências ocupa Θ(V²) de memória, qualquer que seja o número
+I. A matriz de adjacência ocupa Θ(V²) de memória, qualquer que seja o número
 de arestas.
-II. A lista de adjacências ocupa Θ(V + E).
-III. Na lista de adjacências, testar se a aresta (u, v) existe custa O(1) no
+II. A lista de adjacência ocupa Θ(V + E).
+III. Na lista de adjacência, testar se a aresta (u, v) existe custa O(1) no
 pior caso.
 IV. Num grafo não dirigido, a soma dos graus de todos os vértices é 2|E|.
 
@@ -3149,7 +3149,7 @@ lema do aperto de mãos: cada aresta soma 1 ao grau de cada ponta. Veja 0109.
 </details>
 
 **2.** Considere as afirmações sobre a busca em largura (BFS) e a busca em
-profundidade (DFS), ambas sobre listas de adjacências:
+profundidade (DFS), ambas sobre listas de adjacência:
 
 I. A BFS usa uma fila e, em grafo não ponderado, calcula o menor número de
 arestas da origem até cada vértice alcançável.
@@ -3170,7 +3170,7 @@ Marque a alternativa **CORRETA**.
 **D.** Trocar a fila por uma pilha transforma a BFS numa variante da DFS: a
 ordem de visita muda, e a garantia de menor distância some (II falsa). Em
 ambas, cada vértice entra uma vez e cada aresta é examinada uma ou duas vezes,
-o que dá Θ(V + E) com lista de adjacências. Veja 0110 e 0111.
+o que dá Θ(V + E) com lista de adjacência. Veja 0110 e 0111.
 
 </details>
 
@@ -3181,7 +3181,7 @@ II. Quando um vértice sai da fila de prioridade, a distância dele já é a
 definitiva.
 III. Com pesos negativos ele continua correto, desde que o grafo seja
 conexo.
-IV. Com heap binário e lista de adjacências, custa O((V + E) log V).
+IV. Com heap binário e lista de adjacência, custa O((V + E) log V).
 
 Marque a alternativa **CORRETA**.
 
@@ -3277,7 +3277,7 @@ por 2. Veja 0109.
 </details>
 
 **8.** O trecho abaixo é uma DFS recursiva sobre um grafo representado por
-matriz de adjacências. Para o grafo não dirigido com as arestas 0–1 e 1–2 e
+matriz de adjacência. Para o grafo não dirigido com as arestas 0–1 e 1–2 e
 a chamada `dfs(0)`, o que acontece?
 
 ```c

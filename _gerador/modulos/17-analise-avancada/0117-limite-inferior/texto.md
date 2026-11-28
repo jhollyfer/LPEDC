@@ -45,7 +45,7 @@ metade deles é pelo menos `n/2`. Por isso `n!` passa de `(n/2)^(n/2)`, e
 faz **Ω(n log n)** comparações no pior caso. O **Ω** (ômega) é o piso, o
 oposto do teto `O`: diz que o custo não fica abaixo daquele ritmo (TENENBAUM;
 LANGSAM; AUGENSTEIN, 1995, cap. 6). Para `n = 1000`, alguma entrada obriga
-qualquer implementação do `qsort` a chamar a `compara` mais de 8.530 vezes.
+qualquer implementação do `qsort` a chamar a `compara` pelo menos 8.530 vezes.
 
 O merge sort e o heapsort fazem O(n log n) comparações no pior caso e
 encostam nesse piso. Algoritmos assim se chamam **assintoticamente ótimos**:

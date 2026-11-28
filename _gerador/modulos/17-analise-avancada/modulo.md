@@ -10,7 +10,7 @@ Dá prova aos "n log n" dos módulos 13 e 14.
 - a **recorrência** de uma função recursiva e a **árvore de recursão**
 - `T(n-1)` contra `T(n/2)`: "duas chamadas" pode ser Θ(n) ou Θ(2ⁿ)
 - o **teorema mestre**: os três casos e quando ele **não** se aplica
-- a **análise amortizada**: método agregado e do banqueiro
+- a **análise amortizada**: método agregado e contábil
 - a **árvore de decisão** e o limite **Ω(n log n)** da ordenação por comparação
 - as notações **Θ** e **Ω**, ao lado do **O**
 - **medir** com `clock()` e contadores, e **prever** o tempo
