@@ -4,7 +4,7 @@
 
 > Atualiza no mesmo commit em que a tarefa começa ou termina.
 
-**Resumo:** 36 tarefas feitas · 1 substituída · 0 em andamento · 0 a fazer · atualizado 2026-11-28
+**Resumo:** 37 tarefas feitas · 1 substituída · 0 em andamento · 0 a fazer · atualizado 2026-11-28
 
 Status: `A fazer` · `Em andamento` · `Feita` · `Bloqueada` (com motivo nas notas).
 Prioridade: `Alta` · `Média` · `Baixa`.
@@ -92,11 +92,12 @@ Provas recebidas: 11 cadernos de 2016 a 2023 em `_fontes/provas-ppgi.md`; só a 
 | 9.1 | Prova do edital 070/2026 (seleção 2027/1) no acervo, no `PROVAS.md` e no quiz, com aula, contraponto e figura | Alta | Feita | gabarito preliminar de 27/11/2026 bate com a resolução do curso nas 20; aulas novas 0065, 0087 e 0154 |
 | 9.2 | As cinco provas que faltavam (031/2024, 092/2024, 048/2025, 098/2025, 014/2026), achadas no site do PPGI, com gabarito final | Alta | Feita | 100 questões, 17 anuladas; nas válidas a resolução bate com o gabarito; 014/2026 transcrita de caderno escaneado; aulas novas 0020, 0153 e 0155 |
 
-## Fase 10 · Passada de texto (1/1)
+## Fase 10 · Passada de texto (2/2)
 
 | # | Tarefa | Prioridade | Status | Notas |
 |---|---|---|---|---|
 | 10.1 | Passada de texto em todos os `.md` e no `index.html`: vícios de linguagem, repetição, linguagem simples e termos uniformes | Alta | Feita | cada fonte lida inteira por agente, um relatório por grupo de módulos; `conferir-texto.py` contra `e123e13` e `quiz.mjs --check` com 0 problema; os erros técnicos vistos e não corrigidos estão em `MEMORY.md` |
+| 10.2 | Corrigir os erros técnicos apontados na 10.1, mantendo o que é texto da banca | Alta | Feita | cerca de 90 itens em 29 módulos e no `PROVAS.md`; código alterado em 0115, 0122 e A216, compilado com as flags de estudo; pendências sem fonte em `MEMORY.md` |
 
 ---
 

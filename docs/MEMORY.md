@@ -7,7 +7,7 @@
 
 | Atualizado | Fase atual | Progresso | Status |
 |---|---|---|---|
-| 2026-11-28 | 10 · Passada de texto (concluída) | 36/36 tarefas | 17 provas e 330 questões no quiz |
+| 2026-11-28 | 10 · Passada de texto (concluída) | 37/37 tarefas | 17 provas e 330 questões no quiz |
 
 ## Parou em
 
@@ -68,40 +68,25 @@ frase), "BST" como nome, uma comparação de chave por volta na busca binária.
 Ao mudar a lista de arquivos Markdown ou seus títulos, atualize o índice com
 `node _gerador/conteudo.mjs`.
 
-Erros técnicos que a passada de texto viu e não corrigiu (conferir antes de mexer):
+Os erros técnicos que a passada de texto apontou foram corrigidos (fase 10.2), cada um conferido
+antes: conta refeita, código compilado com as flags de estudo ou fichamento lido. Texto da banca
+ficou como no caderno ("setorne" na 023/2018 Q11, a alternativa truncada da 053/2016 Q08). Sobrou:
 
-- 04 `modulo.md`, gabarito da questão 4 (`g(7)`): diz "também para `n` par"; quem não para com
-  `n == 0` é o ímpar.
-- 08 `modulo.md` l. 6: "estruturas de dados que começam no módulo 10"; as listas são o 11. 0060:
-  "os próximos assuntos apresentam o enum e a union", mas o próximo é o 0061. 0065: a frase das 32
-  flags "no espaço de um só `bool`" está confusa. 0066, WARNING: `&c.itens[0]` com `c` ponteiro.
-- 09 0070: o mesmo bloco `bash` aparece duas vezes; *comma-separated* traduzido como "separados
-  por um sinal". 0069: `racha.c` e depois `./programa`. 0068: três sistemas e "nos dois sistemas".
-- 10 `modulo.md` desafio 1: "n + m ... O(n)". 11 `modulo.md`: 032/2016 Q03 aponta 0076 (é 0077);
-  024/2017 Q18 e 033/2019 Q11 sem justificativa. 12 0084: tabela da conta do bar duplicada; 0088:
-  "compila os quatro" com dois `.c`; 055/2017 Q17 sem justificativa.
-- 13 0096: "seis métodos" e depois "os cinco". 14 `modulo.md`: "Ver observação." sem observação
-  (023/2018 Q15; no 15, 061/2018 Q18); 033/2019 Q04 e Q09 (árvore B) apontam 0097 e três de
-  rubro-negra apontam 0101; 032/2016 Q15 conta altura em nós. 15 0105, WARNING: "multiplica cada
-  letra pela sua posição"; "colisão secundária" usada em quatro justificativas e nunca definida.
-- 17 0116: nome principal "método do banqueiro" (no Cormen é contábil); 0117: "mais de 8.530" (é
-  pelo menos); 0118: "segundos e horas" contra 0,29 s e 27 min. 18 `modulo.md` gabarito 5:
-  "`20 21 10`" perdeu os índices; 0121: "centenas de bilhões" (são 100 bilhões).
-- 20 0131: "multiplica vinte vezes" contra 19 no programa. 21 0138: 36, 35 e 34 para a mesma conta.
-- 25 `modulo.md` gabarito 1: fala em enchimento numa struct de 16 bytes sem enchimento; 0162: notas
-  de Ana e Davi não batem com o exemplo; 0163: "a BST e a AVL" equilibram com rotações. 26
-  `modulo.md` desafio 2: "vale até n = 58" (de 2 a 58). 27 `modulo.md` desafio 3: só `INT_MIN`
-  estoura; gabarito 6 manda ver 0170 a 0172 para `switch`, `union` e `enum`.
-- 28 `modulo.md` gabarito 1: "três linhas" depois do `free` (são duas); 0178, WARNING: a constante
-  não cabe em `int`. 02 0017: "acima de R$ 199" contra `>= 199`; 03 0022: passo "no meio" do
-  cabeçalho; 0025: comentário "passou de 35" com `>= 35`.
-- Citações a conferir no fichamento: 0031 (8 MB em BACKES cap. 9), 0050, 0052, 0069 (cap. 12),
-  0101 (Cormen sem capítulo), 0139 (troco no cap. 14), 0142, 0143, 0164 (fator 2), 0188 (bin
-  packing em KLEINBERG cap. 11). K&R aparece como 1988 nos módulos 12 e 15 e 1989 nos demais; as
-  man-pages, como KERRISK no 01 e LINUX MAN-PAGES PROJECT no 03.
-- Forma: letra do gabarito ora `**B.**`, ora `**(B).**`; `[!NOTE]` no `modulo.md` do 01 e `[!TIP]`
-  no do 02; `RULES.md` §5 pede "peça para modificar o programa" e também "todo exercício do zero",
-  e §6 fala em "completar, consertar"; `PRD.md` §5 ainda diz que o curso não tem site.
+- Citações sem fichamento para conferir no livro (`_fontes/` não tem Cormen, Kleinberg e Tardos nem
+  K&R): 0139 (troco no Cormen cap. 14), 0180 (Cormen sem capítulo), 0164 ("Cap. 27" em "Para ler
+  mais"), 0188 (bin packing passou de Kleinberg cap. 11 para Cormen cap. 35; os fatores 1,7 e 11/9
+  saíram por falta de fonte), 0031 (o valor 8 MB da pilha).
+- K&R citado como 1988 (edição em inglês) nos módulos 01, 02, 03, 08 e 27 e como 1989 (Campus) nos
+  demais. LINTZMAYER; MOTA descrito de jeitos diferentes nos módulos 17, 18, 21 e 26.
+- Gabarito do POSCOMP "a conferir no gabarito oficial" em dez módulos: o repositório não tem o
+  caderno e o proxy da sessão bloqueia o PDF.
+- Módulo 14: onze gabaritos de prova só com a letra (l. 435, 467, 597, 617, 681, 718, 779, 853, 980,
+  1120 e 060/2019 Q02).
+- `_respostas/15-hash/E646.c` e `_respostas/22-arvores-avancadas/lista/P2229.c` ainda comparam com
+  `y->vezes - x->vezes`, a subtração que o 0096 manda evitar (o A216 e o 0108 foram trocados).
+- Forma: letra do gabarito ora `**B.**`, ora `**(B).**`; `RULES.md` §5 pede "peça para modificar o
+  programa" e também "todo exercício do zero", e §6 fala em "completar, consertar"; `PRD.md` §5
+  ainda diz que o curso não tem site.
 
 0. As aulas, os contrapontos e a varredura das 210 questões foram feitos por agentes e conferidos
    por `quiz.mjs --check` e `quiz-navegador.mjs`; o dono ainda não leu tudo. A skill `humanizer-pt`

@@ -6,6 +6,13 @@ Mudanças do LPEDC que quem estuda percebe. Formato
 
 ## [Não lançado]
 
+### Corrigido
+
+- Erros de conteúdo achados na revisão: contas e números que não batiam com o exemplo (0131, 0138,
+  0117, 0118), justificativas de prova que faltavam ou apontavam o assunto errado (módulos 11 a 15),
+  alertas imprecisos (0105, 0178), o bucket sort que lia fora do vetor com a nota 10,0 (0122) e
+  citações que o fichamento não confirmava.
+
 ### Mudado
 
 - Passada de texto em todo o curso (29 módulos, guias da raiz, `PROVAS.md` e `SIMULADOS.md`):
