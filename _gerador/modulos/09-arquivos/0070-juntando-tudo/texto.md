@@ -66,8 +66,7 @@ tempo não escrevem um por cima do outro (LINUX MAN-PAGES PROJECT, s.d.).
 
 {{exemplo}}
 
-O controle de gastos do mês roda no terminal, um comando por execução, com os
-dados guardados em arquivo entre uma execução e outra:
+O controle de gastos do mês roda no terminal, um comando por execução:
 
 ```bash
 gastos novo mercado 152.40     # anota um gasto

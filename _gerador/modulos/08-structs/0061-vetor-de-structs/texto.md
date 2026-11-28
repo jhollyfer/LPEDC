@@ -113,7 +113,7 @@ int main(void) {
 // A tabela ocupa 128 bytes (4 x 32)
 ```
 
-É o padrão "maior até agora" do módulo de laços, comparando um valor calculado
+É o padrão "maior até agora" do módulo 03, comparando um valor calculado
 de cada struct:
 
 {{fluxograma}}

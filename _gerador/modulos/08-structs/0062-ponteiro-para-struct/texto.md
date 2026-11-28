@@ -20,7 +20,7 @@ um ponteiro, que não tem campo nenhum: o compilador recusa (FEOFILOFF, 2009,
 ap. E).
 
 Como esse caso aparece o tempo todo, o C tem um atalho, a **seta** `->`.
-`c->saldo` quer dizer exatamente o mesmo que `(*c).saldo`. A regra de uso
+`c->saldo` quer dizer o mesmo que `(*c).saldo`. A regra de uso
 cabe numa frase: variável struct usa ponto (`cartao.saldo`); ponteiro para
 struct usa seta (`c->saldo`) (BACKES, 2013, cap. 8). Se você errar, o
 compilador avisa que o operando da seta não é ponteiro, ou que o do ponto

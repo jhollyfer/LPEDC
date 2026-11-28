@@ -1674,7 +1674,7 @@ O mercadinho anota o fiado num caderno: o nome do cliente e quanto ele deve.
 Cliente novo ganha uma linha, cliente antigo soma na conta e quem paga fica
 zerado. O caderno não tem número fixo de páginas, e cada nome tem um
 tamanho. Os dois problemas, quantidade desconhecida e tamanhos diferentes,
-são exatamente o que o módulo ensinou a resolver.
+são o que o módulo ensinou a resolver.
 
 Comece por onde o caderno mora. Ele precisa durar o programa todo e crescer
 conforme chegam clientes, então não cabe num frame da pilha; mora no **heap**
@@ -3200,7 +3200,7 @@ O bloco do `malloc` mora no **heap** (alocação dinâmica). A variável
 
 <details><summary>Gabarito</summary>
 
-**(B).** I é verdadeira: só o `calloc` inicializa com zeros. II é falsa: o `free` não altera `p`, que passa a apontar para memória devolvida (ponteiro pendurado). III e IV são verdadeiras. Por isso o `realloc` usa um ponteiro auxiliar: `v = realloc(v, ...)` perde o bloco antigo se falhar. Veja 0055.
+**(B).** I é verdadeira: só o `calloc` inicializa com zeros. II é falsa: o `free` não altera `p`, que passa a apontar para memória devolvida (ponteiro solto). III e IV são verdadeiras. Por isso o `realloc` usa um ponteiro auxiliar: `v = realloc(v, ...)` perde o bloco antigo se falhar. Veja 0055.
 
 </details>
 

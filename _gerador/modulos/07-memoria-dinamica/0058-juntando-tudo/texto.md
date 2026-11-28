@@ -4,7 +4,7 @@ O mercadinho anota o fiado num caderno: o nome do cliente e quanto ele deve.
 Cliente novo ganha uma linha, cliente antigo soma na conta e quem paga fica
 zerado. O caderno não tem número fixo de páginas, e cada nome tem um
 tamanho. Os dois problemas, quantidade desconhecida e tamanhos diferentes,
-são exatamente o que o módulo ensinou a resolver.
+são o que o módulo ensinou a resolver.
 
 Comece por onde o caderno mora. Ele precisa durar o programa todo e crescer
 conforme chegam clientes, então não cabe num frame da pilha; mora no **heap**

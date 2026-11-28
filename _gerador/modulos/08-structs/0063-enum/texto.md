@@ -16,7 +16,7 @@ compilador usa o número (BACKES, 2013, cap. 8):
 typedef enum { RECEBIDO, PREPARANDO, A_CAMINHO, ENTREGUE } Status;
 ```
 
-A linha cria o tipo `Status` (com o `typedef` do assunto anterior) e quatro
+A linha cria o tipo `Status` (com o `typedef` do assunto 0060) e quatro
 constantes. Agora o código diz `if (s == A_CAMINHO)`, e quem lê entende na
 hora. Uma variável `Status s = RECEBIDO;` guarda a etapa de um pedido.
 
@@ -33,7 +33,7 @@ vira o número 2, e uma variável `Status` ocupa o mesmo espaço que um `int`
 somar, comparar com `<`, avançar com `s++`. É prático para andar pelas
 etapas em ordem, e é também a origem do perigo do alerta abaixo.
 
-Se o enum vira número, por que não usar `#define RECEBIDO 0`? Porque o
+Se o enum vira número, um `#define RECEBIDO 0` parece dar no mesmo. Não dá: o
 `#define` é só troca de texto antes da compilação, e o enum o compilador
 conhece como tipo. Isso aparece no `switch`: quando cada `case` usa um nome
 do enum e você esquece um deles, o `-Wall` avisa `enumeration value

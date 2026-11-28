@@ -1,6 +1,6 @@
 ## 0060 · Typedef
 
-No assunto anterior, todo pedido era declarado como `struct pedido p1;`. As
+No assunto 0059, todo pedido era declarado como `struct pedido p1;`. As
 duas palavras sempre juntas cansam num programa grande, e o nome do tipo fica
 mais comprido que a ideia que ele representa. O C oferece um jeito de dar um
 nome mais curto, ou mais expressivo, a um tipo que já existe.
@@ -20,7 +20,7 @@ typedef double Reais;  // um apelido: Reais agora é o mesmo que double
 ```
 
 Depois da segunda linha, `Reais saldo;` e `double saldo;` declaram
-exatamente a mesma coisa. O ganho é de leitura: quem vê `Reais` entende que
+a mesma coisa. O ganho é de leitura: quem vê `Reais` entende que
 ali mora dinheiro, e o compilador continua vendo um `double`.
 
 O uso mais comum é com struct, e há duas maneiras. Você pode batizar uma

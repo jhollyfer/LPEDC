@@ -67,7 +67,7 @@ ordem dos campos muda a conta. Com `char`, `double` e `int`, nessa ordem, o
 `sizeof` sobe para 24.
 
 Esse preenchimento explica uma proibição do C: você não pode comparar duas
-structs com `==`. Os bytes de enchimento guardam lixo, e duas structs com os
+structs com `==`. Os bytes de preenchimento guardam lixo, e duas structs com os
 mesmos campos poderiam diferir nesses bytes. Para saber se dois pedidos são
 iguais, compare campo a campo (DEITEL; DEITEL, 2011, cap. 10).
 

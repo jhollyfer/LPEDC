@@ -1149,8 +1149,7 @@ tempo não escrevem um por cima do outro (LINUX MAN-PAGES PROJECT, s.d.).
 
 ### Exemplos de uso
 
-O controle de gastos do mês roda no terminal, um comando por execução, com os
-dados guardados em arquivo entre uma execução e outra:
+O controle de gastos do mês roda no terminal, um comando por execução:
 
 ```bash
 gastos novo mercado 152.40     # anota um gasto
@@ -2493,7 +2492,7 @@ quantos bytes copiou. Teste copiando o próprio executável e comparando com
 
 Abra a origem com `"rb"` e o destino com `"wb"`. Se o segundo `fopen` falhar,
 feche o primeiro. O laço é `while ((c = fgetc(ent)) != EOF) { fputc(c, sai);
-n++; }` com `int c`. Com `char c`, um byte 0xFF no meio do arquivo vira -1 e o
+n++; }` com `int c`. Com `char c`, um byte 0xFF no meio do arquivo vira -1, o
 laço para antes da hora e a cópia de um executável sai cortada. Use o modo
 `b` para funcionar no Windows também.
 

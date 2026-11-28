@@ -34,8 +34,8 @@ pagamento. O segundo é **olhar os mesmos bytes de dois jeitos**: você grava
 union não gera código para isso. `ip.numero` e `ip.bytes[0]` estão no mesmo
 endereço; o que muda é só o tipo com que o programa lê aqueles bytes.
 
-No primeiro uso aparece uma dificuldade: olhando a union, como saber qual
-campo foi gravado por último? A união sozinha não guarda essa informação.
+No primeiro uso aparece uma dificuldade: a union sozinha não guarda qual
+campo foi gravado por último, e olhando para ela não dá para saber.
 A solução é a **union etiquetada**: uma struct com um **enum** que diz qual
 campo vale (a etiqueta) e, ao lado, a union com os dados. Antes de ler, o
 programa olha a etiqueta. Quem confere é você; o compilador não verifica

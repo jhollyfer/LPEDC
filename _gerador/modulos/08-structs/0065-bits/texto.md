@@ -1,7 +1,7 @@
 ## 0065 · Bits, máscaras e flags
 
 O `ls -l` mostra `-rwxr-xr-x` ao lado de cada arquivo, e o comando
-`chmod 755` muda isso. Por que 755? Porque cada permissão (ler, escrever,
+`chmod 755` muda isso. O 755 tem explicação: cada permissão (ler, escrever,
 executar) é **um bit**, um sim ou não guardado numa casa de um número. Para
 entender esse número e mexer nele, você precisa ver o inteiro como o
 processador vê: uma fileira de zeros e uns.

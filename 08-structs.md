@@ -128,7 +128,7 @@ ordem dos campos muda a conta. Com `char`, `double` e `int`, nessa ordem, o
 `sizeof` sobe para 24.
 
 Esse preenchimento explica uma proibição do C: você não pode comparar duas
-structs com `==`. Os bytes de enchimento guardam lixo, e duas structs com os
+structs com `==`. Os bytes de preenchimento guardam lixo, e duas structs com os
 mesmos campos poderiam diferir nesses bytes. Para saber se dois pedidos são
 iguais, compare campo a campo (DEITEL; DEITEL, 2011, cap. 10).
 
@@ -356,7 +356,7 @@ Saída esperada:
 
 ### Conceito
 
-No assunto anterior, todo pedido era declarado como `struct pedido p1;`. As
+No assunto 0059, todo pedido era declarado como `struct pedido p1;`. As
 duas palavras sempre juntas cansam num programa grande, e o nome do tipo fica
 mais comprido que a ideia que ele representa. O C oferece um jeito de dar um
 nome mais curto, ou mais expressivo, a um tipo que já existe.
@@ -376,7 +376,7 @@ typedef double Reais;  // um apelido: Reais agora é o mesmo que double
 ```
 
 Depois da segunda linha, `Reais saldo;` e `double saldo;` declaram
-exatamente a mesma coisa. O ganho é de leitura: quem vê `Reais` entende que
+a mesma coisa. O ganho é de leitura: quem vê `Reais` entende que
 ali mora dinheiro, e o compilador continua vendo um `double`.
 
 O uso mais comum é com struct, e há duas maneiras. Você pode batizar uma
@@ -747,7 +747,7 @@ int main(void) {
 // A tabela ocupa 128 bytes (4 x 32)
 ```
 
-É o padrão "maior até agora" do módulo de laços, comparando um valor calculado
+É o padrão "maior até agora" do módulo 03, comparando um valor calculado
 de cada struct:
 
 <p align="center"><img src="material/0061-fluxograma.svg" alt="Fluxograma: Vetor de structs" width="575"></p>
@@ -1004,7 +1004,7 @@ um ponteiro, que não tem campo nenhum: o compilador recusa (FEOFILOFF, 2009,
 ap. E).
 
 Como esse caso aparece o tempo todo, o C tem um atalho, a **seta** `->`.
-`c->saldo` quer dizer exatamente o mesmo que `(*c).saldo`. A regra de uso
+`c->saldo` quer dizer o mesmo que `(*c).saldo`. A regra de uso
 cabe numa frase: variável struct usa ponto (`cartao.saldo`); ponteiro para
 struct usa seta (`c->saldo`) (BACKES, 2013, cap. 8). Se você errar, o
 compilador avisa que o operando da seta não é ponteiro, ou que o do ponto
@@ -1352,7 +1352,7 @@ compilador usa o número (BACKES, 2013, cap. 8):
 typedef enum { RECEBIDO, PREPARANDO, A_CAMINHO, ENTREGUE } Status;
 ```
 
-A linha cria o tipo `Status` (com o `typedef` do assunto anterior) e quatro
+A linha cria o tipo `Status` (com o `typedef` do assunto 0060) e quatro
 constantes. Agora o código diz `if (s == A_CAMINHO)`, e quem lê entende na
 hora. Uma variável `Status s = RECEBIDO;` guarda a etapa de um pedido.
 
@@ -1369,7 +1369,7 @@ vira o número 2, e uma variável `Status` ocupa o mesmo espaço que um `int`
 somar, comparar com `<`, avançar com `s++`. É prático para andar pelas
 etapas em ordem, e é também a origem do perigo do alerta abaixo.
 
-Se o enum vira número, por que não usar `#define RECEBIDO 0`? Porque o
+Se o enum vira número, um `#define RECEBIDO 0` parece dar no mesmo. Não dá: o
 `#define` é só troca de texto antes da compilação, e o enum o compilador
 conhece como tipo. Isso aparece no `switch`: quando cada `case` usa um nome
 do enum e você esquece um deles, o `-Wall` avisa `enumeration value
@@ -1691,8 +1691,8 @@ pagamento. O segundo é **olhar os mesmos bytes de dois jeitos**: você grava
 union não gera código para isso. `ip.numero` e `ip.bytes[0]` estão no mesmo
 endereço; o que muda é só o tipo com que o programa lê aqueles bytes.
 
-No primeiro uso aparece uma dificuldade: olhando a union, como saber qual
-campo foi gravado por último? A união sozinha não guarda essa informação.
+No primeiro uso aparece uma dificuldade: a union sozinha não guarda qual
+campo foi gravado por último, e olhando para ela não dá para saber.
 A solução é a **union etiquetada**: uma struct com um **enum** que diz qual
 campo vale (a etiqueta) e, ao lado, a union com os dados. Antes de ler, o
 programa olha a etiqueta. Quem confere é você; o compilador não verifica
@@ -1984,7 +1984,7 @@ em ordem de rede, memória: 11 22 33 44
 ### Conceito
 
 O `ls -l` mostra `-rwxr-xr-x` ao lado de cada arquivo, e o comando
-`chmod 755` muda isso. Por que 755? Porque cada permissão (ler, escrever,
+`chmod 755` muda isso. O 755 tem explicação: cada permissão (ler, escrever,
 executar) é **um bit**, um sim ou não guardado numa casa de um número. Para
 entender esse número e mexer nele, você precisa ver o inteiro como o
 processador vê: uma fileira de zeros e uns.

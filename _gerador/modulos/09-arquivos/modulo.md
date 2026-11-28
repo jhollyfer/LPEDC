@@ -55,7 +55,7 @@ quantos bytes copiou. Teste copiando o próprio executável e comparando com
 
 Abra a origem com `"rb"` e o destino com `"wb"`. Se o segundo `fopen` falhar,
 feche o primeiro. O laço é `while ((c = fgetc(ent)) != EOF) { fputc(c, sai);
-n++; }` com `int c`. Com `char c`, um byte 0xFF no meio do arquivo vira -1 e o
+n++; }` com `int c`. Com `char c`, um byte 0xFF no meio do arquivo vira -1, o
 laço para antes da hora e a cópia de um executável sai cortada. Use o modo
 `b` para funcionar no Windows também.
 
