@@ -8,7 +8,7 @@ As 17 provas de conhecimento de 2016 a 2026, resolvidas questão por questão. O
 
 - **Gabarito oficial**: as letras das 17 provas são da banca. As de 2016 a 2019 vêm das folhas de
   resposta, a 071/2023 do gabarito definitivo, a 057/2022 e a 020/2023 da marcação do caderno de
-  respostas, as de 031/2024 a 014/2026 dos gabaritos finais e a 070/2026 do gabarito preliminar. Onde o curso chegou a outra letra, a coluna "Por quê" avisa.
+  respostas, as de 031/2024 a 014/2026 dos gabaritos finais e a 070/2026 do gabarito preliminar. Quando o curso chegou a outra letra, a coluna "Por quê" avisa.
 - **Formato**: até 2019, 5 alternativas; desde 2022, **4 alternativas** e trechos em Python (cada
   trecho aponta para o assunto de C com a mesma ideia).
 - **Colunas da tabela**:
@@ -16,7 +16,7 @@ As 17 provas de conhecimento de 2016 a 2026, resolvidas questão por questão. O
   - **Formato**: `afirmações` (I, II, III combinadas), `código` (ler ou achar o erro), `simulação`
     (executar à mão), `conceito` (definição) ou `cálculo` (altura, comparações, complexidade);
   - **Tópico**: número do tópico do edital em [`PPGI.md`](PPGI.md#tópico-por-tópico);
-  - **Assuntos**: o link leva ao módulo onde aquilo se estuda;
+  - **Assuntos**: o link leva ao módulo em que aquilo se estuda;
   - **Por quê**: a justificativa em uma ou duas frases. Questões de código e simulação foram
     conferidas rodando o programa.
 - O resumo do que mais cai está em [`PPGI.md`](PPGI.md#o-que-caiu-de-2016-a-2026).
@@ -81,10 +81,10 @@ Resolva cada prova inteira no caderno e só depois confira a tabela.
 | 08 | A | simulação | 3 | [0082](12-pilhas-e-filas.md), [0085](12-pilhas-e-filas.md) | Pilha → fila: 10 29 18 8 50 25 14 23 12 11 (I). Fila → pilha: topo 11 12 23 ... 10 (II). |
 | 09 | A | código | 3 | [0079](11-listas.md), [0062](08-structs.md) | As linhas ligam Z → Y → X → antigo próximo de Z. |
 | 10 | D | afirmações | 5 | [0107](15-hash.md) | I falsa, II verdadeira (endereçamento aberto não passa de M chaves), III falsa (vai para a próxima posição livre). |
-| 11 | C | simulação | 4 | [0098](14-arvores.md) | A figura do caderno é P com Q(S, T) à esquerda e R à direita: pós-ordem S T Q R P e in-ordem S Q T P R. |
+| 11 | C | simulação | 4 | [0098](14-arvores.md) | A figura do caderno é P com Q(S, T) à esquerda e R à direita: pós-ordem S T Q R P e em ordem S Q T P R. |
 | 12 | B | afirmações | 5 | [0106](15-hash.md), [0107](15-hash.md) | I falsa (disco), II falsa (o linear não aceita C>M), III falsa (colisão no encadeado entra na lista). |
 | 13 | A | conceito | 4 | [0101](14-arvores.md), [0175](28-estruturas-complementos.md) | Nó de AVL é binário: grau 0, 1 ou 2. |
-| 14 | A | conceito | 4 | [0099](14-arvores.md), [0098](14-arvores.md) | Gabarito oficial A. O curso tinha chegado em C: Em ordem na ABB dá chaves ordenadas. |
+| 14 | A | conceito | 4 | [0099](14-arvores.md), [0098](14-arvores.md) | Gabarito oficial A. O curso tinha chegado em C: o percurso em ordem da ABB dá as chaves ordenadas. |
 | 15 | B | afirmações | 7 | [0096](13-busca-e-ordenacao.md), [0093](13-busca-e-ordenacao.md), [0094](13-busca-e-ordenacao.md), [0095](13-busca-e-ordenacao.md), [0103](14-arvores.md), [0168](26-analise-formal.md) | Incorretas: I (Quick não é estável), III (Heap usa O(1) extra), IV (Insertion depende da ordem). |
 | 16 | A | cálculo | 4 | [0101](14-arvores.md), [0175](28-estruturas-complementos.md) | Três nós em altura 3 é cadeia, fator de balanceamento 2: não é AVL. |
 | 17 | E | código | 6 | [0089](13-busca-e-ordenacao.md), [0076](11-listas.md), [0057](07-memoria-dinamica.md) | Gabarito oficial E. O curso tinha chegado em D: I inverte o retorno e lê v[tm] fora; II usa aux[x] e retorna x em vez da contagem. |
@@ -94,7 +94,7 @@ Resolva cada prova inteira no caderno e só depois confira a tabela.
 
 #### Observações
 - Nenhuma questão anulada; as 20 letras conferem com a folha oficial.
-- Q11: a figura está no caderno: P com filhos Q (S, T) e R. Pós-ordem S T Q R P, in-ordem S Q T P R: C.
+- Q11: a figura está no caderno: P com filhos Q (S, T) e R. Pós-ordem S T Q R P, em ordem S Q T P R: C.
 - Q14: o gabarito oficial é A (definição de árvore binária); a C (percurso em ordem) também é verdadeira.
 - Q10 (hash linear): II é verdadeira, contrariando a mesma afirmação nas questões de encadeamento; aqui a resposta é D.
 - Q17: mesma leitura de `tm` da Q10 de 032/2016: a banca o trata como índice do último elemento.
@@ -104,26 +104,26 @@ Resolva cada prova inteira no caderno e só depois confira a tabela.
 ### Edital 024/2017
 | Q | Letra | Formato | Tópico | Assuntos | Por quê |
 |---|---|---|---|---|---|
-| 01 | A | afirmações | 3 | [0101](14-arvores.md), [0082](12-pilhas-e-filas.md), [0076](11-listas.md), [0106](15-hash.md) | I e IV verdadeiras; II falsa (pilha só remove do topo), III falsa (array é contíguo, lista não) |
-| 02 | A | conceito | 7 | [0103](14-arvores.md), [0095](13-busca-e-ordenacao.md), [0093](13-busca-e-ordenacao.md), [0092](13-busca-e-ordenacao.md), [0096](13-busca-e-ordenacao.md) | pior caso: heapsort O(n log n); quicksort, inserção e seleção O(n²) |
-| 03 | D | conceito | 7 | [0092](13-busca-e-ordenacao.md), [0096](13-busca-e-ordenacao.md) | seleção faz no máximo n-1 trocas; heap e merge movem O(n log n) |
-| 04 | A | afirmações | 3 | [0076](11-listas.md), [0090](13-busca-e-ordenacao.md), [0107](15-hash.md) | busca em lista é O(n) contra O(log n) no vetor; lista não ordena melhor que heapsort; endereçamento aberto usa vetor |
-| 05 | B | código | 3 | [0076](11-listas.md), [0077](11-listas.md), [0054](07-memoria-dinamica.md) | só a versão II percorre sem malloc e sem erro; I vaza memória e tem `aux>prox`, III e IV têm laço errado |
-| 06 | D | simulação | 3 | [0082](12-pilhas-e-filas.md) | LIFO: sai 9, 8, 6 |
-| 07 | A | afirmações | 5 | [0106](15-hash.md), [0107](15-hash.md) | colisão secundária é de endereçamento aberto, então I é verdadeira; II e III falsas (pior caso é n, e aberto pode ganhar do encadeado) |
+| 01 | A | afirmações | 3 | [0101](14-arvores.md), [0082](12-pilhas-e-filas.md), [0076](11-listas.md), [0106](15-hash.md) | I e IV verdadeiras; II falsa (pilha só remove do topo), III falsa (array é contíguo, lista não). |
+| 02 | A | conceito | 7 | [0103](14-arvores.md), [0095](13-busca-e-ordenacao.md), [0093](13-busca-e-ordenacao.md), [0092](13-busca-e-ordenacao.md), [0096](13-busca-e-ordenacao.md) | Pior caso: heapsort O(n log n); quicksort, inserção e seleção O(n²). |
+| 03 | D | conceito | 7 | [0092](13-busca-e-ordenacao.md), [0096](13-busca-e-ordenacao.md) | Seleção faz no máximo n-1 trocas; heap e merge movem O(n log n). |
+| 04 | A | afirmações | 3 | [0076](11-listas.md), [0090](13-busca-e-ordenacao.md), [0107](15-hash.md) | Busca em lista é O(n) contra O(log n) no vetor; lista não ordena melhor que heapsort; endereçamento aberto usa vetor. |
+| 05 | B | código | 3 | [0076](11-listas.md), [0077](11-listas.md), [0054](07-memoria-dinamica.md) | Só a versão II percorre sem malloc e sem erro; I vaza memória e tem `aux>prox`, III e IV têm laço errado. |
+| 06 | D | simulação | 3 | [0082](12-pilhas-e-filas.md) | LIFO: sai 9, 8, 6. |
+| 07 | A | afirmações | 5 | [0106](15-hash.md), [0107](15-hash.md) | Colisão secundária é de endereçamento aberto, então I é verdadeira; II e III falsas (pior caso é n, e aberto pode ganhar do encadeado). |
 | 08 | E | afirmações | 4 | [0101](14-arvores.md) | Gabarito oficial E. Letra conferida com o recorte da prova em `provas-ppgi-ufam/`; o porquê de cada alternativa está no quiz. |
-| 09 | anulada | simulação | 3 | [0085](12-pilhas-e-filas.md) | Anulada pela banca. a simulação dá estado final `e`, que não está em nenhuma alternativa |
+| 09 | anulada | simulação | 3 | [0085](12-pilhas-e-filas.md) | Anulada pela banca. A simulação dá estado final `e`, que não está em nenhuma alternativa. |
 | 10 | E | afirmações | 4 | [0099](14-arvores.md) | Gabarito oficial E. Letra conferida com o recorte da prova em `provas-ppgi-ufam/`; o porquê de cada alternativa está no quiz. |
-| 11 | A | simulação | 4 | [0098](14-arvores.md) | pós-ordem dá raiz P; Q tem filhos S e T; S e T são folhas |
-| 12 | C | afirmações | 6 | [0089](13-busca-e-ordenacao.md), [0090](13-busca-e-ordenacao.md) | I falsa (sequencial vale em ordenado), II falsa (busca em vetor ordenado é O(log n)), III verdadeira (varredura O(n)) |
-| 13 | B | código | 3 | [0083](12-pilhas-e-filas.md), [0049](06-ponteiros.md), [0062](08-structs.md) | a função I altera cópia de `prim`; a II usa `No **` e empilha certo |
-| 14 | D | afirmações | 5 | [0107](15-hash.md) | só IV: tamanho fixo; sondagem linear não usa busca binária nem coloca no início |
-| 15 | B | afirmações | 5 | [0106](15-hash.md), [0107](15-hash.md), [0179](28-estruturas-complementos.md) | I falsa (linear não passa de M), II descreve o linear, III sem sentido, IV é dispersão dupla, não encadeamento |
-| 16 | E | cálculo | 4 | [0102](14-arvores.md) | índice 4 (13) é folha com pai 5; trocar por 8 mantém a heap; em b só há 1 troca (6 sobe de 10, para abaixo de 5) |
-| 17 | anulada | conceito | 4 | [0099](14-arvores.md), [0101](14-arvores.md), [0102](14-arvores.md), [0177](28-estruturas-complementos.md) | Anulada pela banca. ABB degenera (W), AVL é balanceada (X), heap tem altura O(log n) (Y); ver observações |
-| 18 | E | código | 3 | [0076](11-listas.md), [0077](11-listas.md) | Gabarito oficial E. O curso tinha chegado em B: `aux[x] != NULL` compara struct com NULL e não compila (além de `return x`) |
-| 19 | A | conceito | 3 | [0076](11-listas.md) | ponteiros para início e fim dão acesso rápido às extremidades; as outras são falsas ou truncadas |
-| 20 | D | conceito | 3 | [0079](11-listas.md) | lista dupla tem próximo e anterior (mesmas alternativas da 053/2016 Q06) |
+| 11 | A | simulação | 4 | [0098](14-arvores.md) | Pós-ordem dá raiz P; Q tem filhos S e T; S e T são folhas. |
+| 12 | C | afirmações | 6 | [0089](13-busca-e-ordenacao.md), [0090](13-busca-e-ordenacao.md) | I falsa (sequencial vale em ordenado), II falsa (busca em vetor ordenado é O(log n)), III verdadeira (varredura O(n)). |
+| 13 | B | código | 3 | [0083](12-pilhas-e-filas.md), [0049](06-ponteiros.md), [0062](08-structs.md) | A função I altera cópia de `prim`; a II usa `No **` e empilha certo. |
+| 14 | D | afirmações | 5 | [0107](15-hash.md) | Só IV: tamanho fixo; sondagem linear não usa busca binária nem coloca no início. |
+| 15 | B | afirmações | 5 | [0106](15-hash.md), [0107](15-hash.md), [0179](28-estruturas-complementos.md) | I falsa (linear não passa de M), II descreve o linear, III sem sentido, IV é dispersão dupla, não encadeamento. |
+| 16 | E | cálculo | 4 | [0102](14-arvores.md) | Índice 4 (13) é folha com pai 5; trocar por 8 mantém a heap; em b só há 1 troca (6 sobe de 10, para abaixo de 5). |
+| 17 | anulada | conceito | 4 | [0099](14-arvores.md), [0101](14-arvores.md), [0102](14-arvores.md), [0177](28-estruturas-complementos.md) | Anulada pela banca. ABB degenera (W), AVL é balanceada (X), heap tem altura O(log n) (Y). Ver observações. |
+| 18 | E | código | 3 | [0076](11-listas.md), [0077](11-listas.md) | Gabarito oficial E. O curso tinha chegado em B: `aux[x] != NULL` compara struct com NULL e não compila (além de `return x`). |
+| 19 | A | conceito | 3 | [0076](11-listas.md) | Ponteiros para início e fim dão acesso rápido às extremidades; as outras são falsas ou truncadas. |
+| 20 | D | conceito | 3 | [0079](11-listas.md) | Lista dupla tem próximo e anterior (mesmas alternativas da 053/2016 Q06). |
 
 #### Observações
 - Q08 e Q10: as figuras estão no caderno (árvores I a IV); a letra E confere nas duas.
@@ -136,25 +136,25 @@ Resolva cada prova inteira no caderno e só depois confira a tabela.
 | Q | Letra | Formato | Tópico | Assuntos | Por quê |
 |---|---|---|---|---|---|
 | 01 | E | simulação | 1 | [0032](04-funcoes.md) | Gabarito oficial E. Letra conferida com o recorte da prova em `provas-ppgi-ufam/`; o porquê de cada alternativa está no quiz. |
-| 02 | C | conceito | 3 | [0085](12-pilhas-e-filas.md), [0086](12-pilhas-e-filas.md), [0097](14-arvores.md) | hierarquia de diretórios é árvore, não fila |
-| 03 | anulada | simulação | 4 | [0099](14-arvores.md) | Anulada pela banca. na alternativa C, 912 aparece depois de ir à esquerda de 911; ver observações |
+| 02 | C | conceito | 3 | [0085](12-pilhas-e-filas.md), [0086](12-pilhas-e-filas.md), [0097](14-arvores.md) | Hierarquia de diretórios é árvore, não fila. |
+| 03 | anulada | simulação | 4 | [0099](14-arvores.md) | Anulada pela banca. Na alternativa C, 912 aparece depois de ir à esquerda de 911. Ver observações. |
 | 04 | B | afirmações | 4 | [0099](14-arvores.md) | Gabarito oficial B. Letra conferida com o recorte da prova em `provas-ppgi-ufam/`; o porquê de cada alternativa está no quiz. |
-| 05 | D | conceito | 5 | [0105](15-hash.md) | endereço já ocupado é colisão |
-| 06 | C | cálculo | 5 | [0106](15-hash.md) | posições: K=0, N=3 (não B), T=9 sozinho, nada em 6; I, II e IV verdadeiras, III falsa |
-| 07 | D | simulação | 4 | [0098](14-arvores.md), [0099](14-arvores.md) | raiz 30, esquerda 20 (10, 25), direita 50 (40, 60); pré-ordem 30 20 10 25 50 40 60 |
-| 08 | B | cálculo | 6 | [0090](13-busca-e-ordenacao.md) | floor(log2 1.000.000)+1 = 20 |
-| 09 | anulada | conceito | 4 | [0146](22-arvores-avancadas.md) | Anulada pela banca. só com uma página (a raiz) a remoção não exige rebalanceamento, pois a raiz pode ter menos que o mínimo |
-| 10 | anulada | afirmações | 4 | [0146](22-arvores-avancadas.md) | Anulada pela banca. I falsa (pode ter 2 filhos), II falsa, III falsa (folhas no mesmo nível), IV falsa (árvore B serve a disco) |
-| 11 | D | afirmações | 3 | [0076](11-listas.md), [0090](13-busca-e-ordenacao.md), [0106](15-hash.md) | I falsa (lista é O(n)), II falsa ("unicamente"), III verdadeira (encadeamento) |
-| 12 | C | cálculo | 7 | [0093](13-busca-e-ordenacao.md), [0096](13-busca-e-ordenacao.md) | inserção faz cerca de n comparações; heap e quick fazem n log n ou pior; seleção n² |
-| 13 | E | conceito | 7 | [0168](26-analise-formal.md), [0092](13-busca-e-ordenacao.md), [0093](13-busca-e-ordenacao.md), [0103](14-arvores.md), [0094](13-busca-e-ordenacao.md), [0095](13-busca-e-ordenacao.md) | O(1) de espaço no pior caso: seleção, inserção, heap; merge usa O(n) e quick usa pilha de recursão (O(n) no pior caso) |
-| 14 | B | afirmações | 6 | [0089](13-busca-e-ordenacao.md), [0090](13-busca-e-ordenacao.md) | I falsa (pior caso n), II verdadeira, III falsa (mesma contagem) |
+| 05 | D | conceito | 5 | [0105](15-hash.md) | Endereço já ocupado é colisão. |
+| 06 | C | cálculo | 5 | [0106](15-hash.md) | Posições: K=0, N=3 (não B), T=9 sozinho, nada em 6; I, II e IV verdadeiras, III falsa. |
+| 07 | D | simulação | 4 | [0098](14-arvores.md), [0099](14-arvores.md) | Raiz 30, esquerda 20 (10, 25), direita 50 (40, 60); pré-ordem 30 20 10 25 50 40 60. |
+| 08 | B | cálculo | 6 | [0090](13-busca-e-ordenacao.md) | ⌊log2 1.000.000⌋+1 = 20. |
+| 09 | anulada | conceito | 4 | [0146](22-arvores-avancadas.md) | Anulada pela banca. Só com uma página (a raiz) a remoção não exige rebalanceamento, porque a raiz pode ter menos que o mínimo. |
+| 10 | anulada | afirmações | 4 | [0146](22-arvores-avancadas.md) | Anulada pela banca. I falsa (pode ter 2 filhos), II falsa, III falsa (folhas no mesmo nível), IV falsa (árvore B serve a disco). |
+| 11 | D | afirmações | 3 | [0076](11-listas.md), [0090](13-busca-e-ordenacao.md), [0106](15-hash.md) | I falsa (lista é O(n)), II falsa ("unicamente"), III verdadeira (encadeamento). |
+| 12 | C | cálculo | 7 | [0093](13-busca-e-ordenacao.md), [0096](13-busca-e-ordenacao.md) | Inserção faz cerca de n comparações; heap e quick fazem n log n ou pior; seleção n². |
+| 13 | E | conceito | 7 | [0168](26-analise-formal.md), [0092](13-busca-e-ordenacao.md), [0093](13-busca-e-ordenacao.md), [0103](14-arvores.md), [0094](13-busca-e-ordenacao.md), [0095](13-busca-e-ordenacao.md) | O(1) de espaço no pior caso: seleção, inserção, heap; merge usa O(n) e quick usa pilha de recursão (O(n) no pior caso). |
+| 14 | B | afirmações | 6 | [0089](13-busca-e-ordenacao.md), [0090](13-busca-e-ordenacao.md) | I falsa (pior caso n), II verdadeira, III falsa (mesma contagem). |
 | 15 | B | afirmações | 5 | [0106](15-hash.md), [0107](15-hash.md) | Gabarito oficial B. I falsa (colisão secundária é do endereçamento aberto), II verdadeira (no pior caso as n chaves caem na mesma lista, e n passa de √n), III falsa. |
 | 16 | B | afirmações | 4 | [0101](14-arvores.md) | Gabarito oficial B. Letra conferida com o recorte da prova em `provas-ppgi-ufam/`; o porquê de cada alternativa está no quiz. |
-| 17 | E | simulação | 3 | [0082](12-pilhas-e-filas.md) | Gabarito oficial E. O curso tinha chegado em C: LIFO: sai 9, 8, 6 |
-| 18 | E | código | 3 | [0086](12-pilhas-e-filas.md), [0083](12-pilhas-e-filas.md), [0049](06-ponteiros.md) | a funcaoII (`No **`) insere no início, serve para lista e pilha, mas fila insere no fim |
-| 19 | A | simulação | 7 | [0095](13-busca-e-ordenacao.md) | 18 (índice 3) e 13 (índice 4) separam maiores à esquerda e menores à direita |
-| 20 | A | simulação | 4 | [0101](14-arvores.md) | rodando AVL (programa em C): raiz 8, esquerda 4 (2, 6), direita 10 (12); diferença 0 |
+| 17 | E | simulação | 3 | [0082](12-pilhas-e-filas.md) | Gabarito oficial E. O curso tinha chegado em C: LIFO, sai 9, 8, 6. |
+| 18 | E | código | 3 | [0086](12-pilhas-e-filas.md), [0083](12-pilhas-e-filas.md), [0049](06-ponteiros.md) | A funcaoII (`No **`) insere no início, serve para lista e pilha, mas fila insere no fim. |
+| 19 | A | simulação | 7 | [0095](13-busca-e-ordenacao.md) | 18 (índice 3) e 13 (índice 4) separam maiores à esquerda e menores à direita. |
+| 20 | A | simulação | 4 | [0101](14-arvores.md) | Rodando a AVL em C: raiz 8, esquerda 4 (2, 6), direita 10 (12); diferença 0. |
 
 #### Observações
 - Anuladas pela banca: 03, 09 e 10. O pseudocódigo da Q01 e as árvores da Q04 e da Q16 estão no caderno.
@@ -168,7 +168,7 @@ Resolva cada prova inteira no caderno e só depois confira a tabela.
 | 01 | C | cálculo | 2, 7 | [0094](13-busca-e-ordenacao.md), [0072](10-analise.md) | Intercalar dois vetores ordenados copia 2N elementos, então O(N) mesmo no melhor caso. |
 | 02 | C | afirmações | 4 | [0146](22-arvores-avancadas.md) | I, II e V são as propriedades da árvore B; III é falsa (balanceia pouco) e IV é falsa (k filhos têm k-1 chaves). |
 | 03 | D | conceito | 4 | [0101](14-arvores.md), [0175](28-estruturas-complementos.md) | Com folha de altura 1, três nós em altura três é uma cadeia, com fator de balanceamento 2 na raiz. |
-| 04 | B | afirmações | 4 | [0102](14-arvores.md) | Gabarito oficial B. I é falsa: o 45 (posição 4) é filho do 40 (posição 1) e é maior; II confere (12 sobe e troca com 10); III é falsa (o 12 não existe no heap, o certo é `14 9 10 5`). Só a II: B. |
+| 04 | B | afirmações | 4 | [0102](14-arvores.md) | Gabarito oficial B. I é falsa: o 45 (posição 4) é filho do 40 (posição 1) e é maior; II confere (12 sobe e troca com 10); III é falsa (o 12 não existe no heap, o certo é `14 9 10 5`). Só a II vale. |
 | 05 | anulada | conceito | 4 | [0101](14-arvores.md), [0175](28-estruturas-complementos.md) | Anulada pela banca. Repetida da 03, mesma resposta. |
 | 06 | C | conceito | 4, 6 | [0099](14-arvores.md), [0082](12-pilhas-e-filas.md) | Lista ordenada pela pilha sai ordenada ao contrário e a ABB degenera em lista: busca O(N). |
 | 07 | B | afirmações | 4 | [0101](14-arvores.md), [0176](28-estruturas-complementos.md) | F-V-V-V-F: AVL exige as duas subárvores AVL, cheias são AVL e o custo de balancear é O(log n), não O(n/2). |
@@ -210,7 +210,7 @@ Resolva cada prova inteira no caderno e só depois confira a tabela.
 | 11 | E | afirmações | 4 | [0146](22-arvores-avancadas.md) | Com uma só página (raiz folha), remover não pede balanceamento. As outras confundem split com remoção. |
 | 12 | A | conceito | 3 | [0080](11-listas.md) | Na circular não há nulo: é preciso marcar o ponto de parada quando o elemento não existe. |
 | 13 | C | simulação | 4 | [0099](14-arvores.md) | Só a C é impossível: após 911 vem 240 (à direita de 202, esquerda de 911), e o 912 sairia do intervalo (240, 911). A nova E é válida (350, 392, 358 cabem). |
-| 14 | E | afirmações | 4 | [0146](22-arvores-avancadas.md), [0101](14-arvores.md) | I, II, III e IV são falsas: nó com 2 filhos é possível, não vem da AVL, folhas no mesmo nível, árvore B serve justamente para armazenamento secundário. |
+| 14 | E | afirmações | 4 | [0146](22-arvores-avancadas.md), [0101](14-arvores.md) | I, II, III e IV são falsas: nó com 2 filhos é possível, não vem da AVL, folhas no mesmo nível, árvore B serve para armazenamento secundário. |
 | 15 | E | conceito | 4 | [0101](14-arvores.md), [0145](22-arvores-avancadas.md) | A ABB com diferença maior que 1 não é AVL, mas pode ser rubro-negra: nada se conclui com certeza. |
 | 16 | A | afirmações | 5 | [0106](15-hash.md) | Só a I é verdadeira (colisão secundária é conceito de endereçamento aberto); II e III são falsas. |
 | 17 | anulada | afirmações | 7 | [0121](18-ordenacao-linear.md) | Anulada pela banca. I e III são verdadeiras; com a nova E ("nenhuma verdadeira"), nenhuma alternativa serve. Ver observação. |
@@ -240,7 +240,7 @@ Resolva cada prova inteira no caderno e só depois confira a tabela.
 | 08 | D | conceito | 4 | [0099](14-arvores.md) | ABB sem balanceamento: pior caso O(n), caso médio O(log n). |
 | 09 | A | cálculo | 4 | [0097](14-arvores.md) | Ordem 4 (4 filhos, 3 chaves), altura 3 em arestas (Cormen): 1+4+16+64 = 85 nós, 85 x 3 = 255 chaves. |
 | 10 | anulada | afirmações | 5 | [0105](15-hash.md), [0107](15-hash.md) | Anulada pela banca. I: 22 colide uma vez e 39 duas (3 colisões, não 2); II: 5, 22 e 39 têm o mesmo h1, então colidem também em hash duplo; III: 17 chaves 0 a 16 não colidem. |
-| 11 | B | código | 3 | [0080](11-listas.md) | Gabarito oficial B. O curso tinha chegado em E: O `break` incondicional faz o laço rodar no máximo uma vez, então o código não busca nada de forma coerente; nenhuma das opções descreve isso. |
+| 11 | B | código | 3 | [0080](11-listas.md) | Gabarito oficial B. O curso tinha chegado em E: O `break` incondicional faz o laço rodar no máximo uma vez, então o código não faz uma busca coerente; nenhuma das opções descreve isso. |
 | 12 | B | cálculo | 4 | [0101](14-arvores.md) | Mínimo de nós por altura em AVL: 1, 2, 4, 7; 7 nós cabem em altura 3 (nó único = 0). |
 | 13 | anulada | afirmações | 4 | [0101](14-arvores.md), [0102](14-arvores.md) | Anulada pela banca. II e III são verdadeiras; I só vale para heap máximo e o enunciado não diz qual. |
 | 14 | D | simulação | 7 | [0093](13-busca-e-ordenacao.md) | Após a 1ª rodada: 8 34 64 51 32 21; a 2ª insere o 64 sem mover nada. |
@@ -378,8 +378,8 @@ Resolva cada prova inteira no caderno e só depois confira a tabela.
 | 02 | C | cálculo | 2 | [0072](10-analise.md) | O(n²): (2000/1000)² = 4, logo 4 minutos. |
 | 03 | A | afirmações | 2 | [0166](26-analise-formal.md), [0072](10-analise.md) | Base do log é constante (I) e O é teto (II); Ω só dá piso, T1 = n³ e T2 = n² quebram a III. |
 | 04 | D | simulação | 6 | [0090](13-busca-e-ordenacao.md), [0089](13-busca-e-ordenacao.md) | Meios 4, 6 e 5: compara com 10, 14 e 12 e para; rodado. |
-| 05 | A | simulação | 4 | [0098](14-arvores.md) | Em-ordem (4 15 8) 42 (23 16); a árvore não é BST. |
-| 06 | A | afirmações | 4 | [0177](28-estruturas-complementos.md), [0099](14-arvores.md) | 2 log₂(n+1) < 3 log₂ n para n ≥ 128; II e III descrevem a BST sem balanceamento. |
+| 05 | A | simulação | 4 | [0098](14-arvores.md) | Em ordem (4 15 8) 42 (23 16); a árvore não é ABB. |
+| 06 | A | afirmações | 4 | [0177](28-estruturas-complementos.md), [0099](14-arvores.md) | 2 log₂(n+1) < 3 log₂ n para n ≥ 128; II e III descrevem a ABB sem balanceamento. |
 | 07 | anulada | afirmações | 6 | [0090](13-busca-e-ordenacao.md), [0089](13-busca-e-ordenacao.md) | I falsa (busca binária funciona com repetidas), II verdadeira, III discutível; D seria a mais provável. |
 | 08 | A | conceito | 4 | [0101](14-arvores.md), [0099](14-arvores.md) | Definição de AVL: diferença de altura até 1, valendo em toda subárvore. |
 | 09 | C | código | 3.1 | [0049](06-ponteiros.md), [0076](11-listas.md) | Inserir no início pede `Lista **`: `novo->prox = *lista; *lista = novo;`. |
@@ -423,7 +423,7 @@ Resolva cada prova inteira no caderno e só depois confira a tabela.
 | 17 | C | afirmações | 5 | [0107](15-hash.md), [0179](28-estruturas-complementos.md) | I aglomeração primária; II falsa (uma vaga só basta na linear); III quadrática com m = 8 só gera 0, 1, 4. |
 | 18 | C | código | 3.1 | [0076](11-listas.md), [0062](08-structs.md) | Lista 8 → 6 → 4 → 2 e eb é o segundo nó: imprime 6 4 2; compilado com gcc. |
 | 19 | E | código | 1 | [0032](04-funcoes.md), [0033](04-funcoes.md) | `n <= 1` devolve f(0) = 0 e f(1) = 1; as outras não terminam ou erram valores; rodado. |
-| 20 | D | afirmações | 4 | [0099](14-arvores.md), [0101](14-arvores.md) | Busca custa a altura em qualquer BST, a BST comum pode sair tão baixa quanto a AVL, e a busca é a mesma. |
+| 20 | D | afirmações | 4 | [0099](14-arvores.md), [0101](14-arvores.md) | Busca custa a altura em qualquer ABB, a ABB comum pode sair tão baixa quanto a AVL, e a busca é a mesma. |
 
 #### Observações
 - Gabarito final de 30/01/2025, publicado na página da Seleção 2025/01. As letras das 16 questões não anuladas batem com a resolução do curso.
@@ -458,7 +458,7 @@ Resolva cada prova inteira no caderno e só depois confira a tabela.
 #### Observações
 - Caderno da seleção 2025/2, aplicado em 15/08/2025; letras do gabarito final. O curso chegou às mesmas letras nas 17 questões válidas.
 - Q05, Q06 e Q19: os motivos de anulação são conjectura minha.
-- Q13: a D também é uma BST válida (o 40 sobe e o 20 desce para baixo do 35), mas não sai da remoção por sucessor ou predecessor; concordo com a C.
+- Q13: a D também é uma ABB válida (o 40 sobe e o 20 desce para baixo do 35), mas não sai da remoção por sucessor ou predecessor; concordo com a C.
 - Q06: o caderno traz "pode pode ter sido".
 
 ### Edital 098/2025 (gabarito oficial)
@@ -481,7 +481,7 @@ Resolva cada prova inteira no caderno e só depois confira a tabela.
 | 15 | anulada | afirmações | 3.2, 3.3 | [0082](12-pilhas-e-filas.md), [0083](12-pilhas-e-filas.md), [0086](12-pilhas-e-filas.md), [0080](11-listas.md) | Pelo curso, as quatro valem (D). A IV pede ponteiro para o fim, que o enunciado não menciona. |
 | 16 | B | conceito | 3.1 | [0079](11-listas.md), [0054](07-memoria-dinamica.md) | Tirar B de A ⇄ B ⇄ C: A->prox = C e C->ant = A. |
 | 17 | B | conceito | 3.3 | [0082](12-pilhas-e-filas.md), [0085](12-pilhas-e-filas.md) | Insere no fim e remove o último: a mesma ponta, pilha. |
-| 18 | A | conceito | 4 | [0099](14-arvores.md), [0098](14-arvores.md) | Em-ordem 1, z, y, t, 7, 9, x, s, 13, 15: x ∈ {10, 11}; s ≥ 11; t ∈ {4, 5, 6}. |
+| 18 | A | conceito | 4 | [0099](14-arvores.md), [0098](14-arvores.md) | Em ordem 1, z, y, t, 7, 9, x, s, 13, 15: x ∈ {10, 11}; s ≥ 11; t ∈ {4, 5, 6}. |
 | 19 | B | simulação | 4 | [0176](28-estruturas-complementos.md), [0101](14-arvores.md) | Sem o 9, rotação à esquerda no 10 (sobe o 11); o 8 fica +2 com o 3 em -1: rotação dupla, o 5 vira raiz. |
 | 20 | C | código | 1 | [0032](04-funcoes.md), [0031](04-funcoes.md) | Fatorial: 4 · 3 · 2 · 1 = 24; compilado com gcc. |
 
@@ -503,7 +503,7 @@ Resolva cada prova inteira no caderno e só depois confira a tabela.
 | 07 | C | código | 7 | [0092](13-busca-e-ordenacao.md), [0093](13-busca-e-ordenacao.md) | Índice do menor e uma troca por volta: selection sort; a opção I deixa crescente. |
 | 08 | A | afirmações | 4 | [0101](14-arvores.md) | I e II são rotações simples no 30; com o 25, o 20 fica -2 e o 40 +1, rotação dupla (III falsa). |
 | 09 | D | código | 1 | [0065](08-structs.md), [0045](06-ponteiros.md) | *v2 é o próprio v1: 16, 8, 4, 2, 1, 0, cinco voltas; compilado com gcc. |
-| 10 | C | conceito | 3.1, 4 | [0079](11-listas.md), [0099](14-arvores.md) | Uma chave e dois ponteiros: lista dupla (circular) e BST; lista simples tem um ponteiro, árvore B tem vários. |
+| 10 | C | conceito | 3.1, 4 | [0079](11-listas.md), [0099](14-arvores.md) | Uma chave e dois ponteiros: lista dupla (circular) e ABB; lista simples tem um ponteiro, árvore B tem vários. |
 | 11 | anulada | afirmações | 7 | [0121](18-ordenacao-linear.md), [0120](18-ordenacao-linear.md) | Pela análise, I, II e IV valem (A); III falsa (Counting Sort direto é Θ(n + n³)). Provável motivo: a IV diz "no máximo log(n) dígitos", quando são cerca de 3 log₁₀ n. |
 | 12 | D | simulação | 5 | [0107](15-hash.md), [0179](28-estruturas-complementos.md) | Só o 9 colidiu (início 2); com + 3i tenta 5 e cai em 1. As outras fórmulas passam pela posição 3, vazia. |
 | 13 | anulada | simulação | 7 | [0095](13-busca-e-ordenacao.md) | Rodado: Lomuto com pivô 4 gera o vetor dado; Hoare com pivô 2 não. Só a III vale, e nenhuma alternativa diz "apenas III". |
@@ -524,18 +524,18 @@ Resolva cada prova inteira no caderno e só depois confira a tabela.
 ### Edital 070/2026 (gabarito preliminar)
 | Q | Letra | Formato | Tópico | Assuntos | Por quê |
 |---|---|---|---|---|---|
-| 01 | C | simulação | 4 | [0098](14-arvores.md), [0100](14-arvores.md) | Em-ordem de BST é a lista crescente das chaves; sem o 13: 2, 3, 7, 8, 12, 17, 19, 20, 21. |
+| 01 | C | simulação | 4 | [0098](14-arvores.md), [0100](14-arvores.md) | O percurso em ordem da ABB é a lista crescente das chaves; sem o 13: 2, 3, 7, 8, 12, 17, 19, 20, 21. |
 | 02 | B | simulação | 4 | [0176](28-estruturas-complementos.md), [0101](14-arvores.md) | Sem o 1, a raiz 3 fica com fator -2 e o filho 5 com -1: rotação simples à esquerda, 5 vira raiz. |
 | 03 | C | simulação | 5 | [0107](15-hash.md), [0105](15-hash.md) | Só o 2 está na posição inicial; 23 colidiu com o 2, o 1 com o 23 e o 3 com o 1: 2, 23, 1, 3. |
 | 04 | A | afirmações | 7 | [0092](13-busca-e-ordenacao.md), [0095](13-busca-e-ordenacao.md), [0103](14-arvores.md) | Seleção faz no máximo n - 1 trocas (I vale); no pior caso o Quicksort é n² e o Heapsort n log n (II falsa). |
 | 05 | B | afirmações | 5 | [0106](15-hash.md), [0105](15-hash.md) | Pior caso do encadeamento é O(n) (I falsa); fator de carga pode passar de 1; função ruim degenera a busca. |
-| 06 | A | afirmações | 4 | [0099](14-arvores.md), [0101](14-arvores.md) | BST degenerada pede n comparações; AVL mantém fator em -1, 0 ou 1; 1..n em ordem dá altura n - 1 (III falsa). |
+| 06 | A | afirmações | 4 | [0099](14-arvores.md), [0101](14-arvores.md) | ABB degenerada pede n comparações; AVL mantém fator em -1, 0 ou 1; 1..n em ordem dá altura n - 1 (III falsa). |
 | 07 | B | código | 1 | [0007](01-fundamentos.md), [0012](02-condicionais.md) | (Python) 25 - abs(ano - 2739): 0 em 2714, 25 em 2739, 24 em 2740, 0 em 2764; rodado ano a ano. |
 | 08 | C | código | 1 | [0007](01-fundamentos.md) | (Python) minutos × 13 // 720; B divide cedo e zera, D arredonda e chega a 13; rodado nos 720 horários. |
 | 09 | A | simulação | 4 | [0146](22-arvores-avancadas.md) | Top-down, t = 2: o [P] pega emprestado do [B D] pela raiz, depois o [M] pega do [R S]; fica D / B / J R. |
 | 10 | A | simulação | 4 | [0101](14-arvores.md) | O 22 deixa o 30 com +2 e o 20 com -1: rotação dupla, o 25 vira raiz. |
 | 11 | C | conceito | 8 | [0112](16-grafos.md), [0154](23-grafos-avancados.md) | Dijkstra fecha a distância quando o vértice sai da fila; com aresta negativa ela pode melhorar depois. |
-| 12 | C | afirmações | 3.1, 4 | [0076](11-listas.md), [0101](14-arvores.md) | Lista encadeada não tem busca binária (II falsa); chaves crescentes degeneram a BST sem balanceamento (IV falsa). |
+| 12 | C | afirmações | 3.1, 4 | [0076](11-listas.md), [0101](14-arvores.md) | Lista encadeada não tem busca binária (II falsa); chaves crescentes degeneram a ABB sem balanceamento (IV falsa). |
 | 13 | D | simulação | 4 | [0102](14-arvores.md) | Floyd de i = 5 até 0; o empate no índice 2 vai para a posição 5 e o 3 da raiz desce até a 9; rodado. |
 | 14 | D | simulação | 3.2, 4 | [0102](14-arvores.md), [0103](14-arvores.md) | A Esmeralda vai para a raiz quando o Dourado sai e o Ciano só empata: heap não é estável; rodado. |
 | 15 | A | afirmações | 3.2 | [0087](12-pilhas-e-filas.md), [0085](12-pilhas-e-filas.md) | No vetor circular as pontas mudam em Θ(1) e a posição k está em (início + k) % CAP (III falsa). |

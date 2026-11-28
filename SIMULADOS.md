@@ -246,7 +246,7 @@ III. Com n nós, uma AVL pode chegar a altura próxima de n/2.
 - c) 18 16 14 12 7 3 9 5
 - d) 18 12 14 16 7 3 9 5
 
-**05.** Sobre árvores B, Marque a alternativa CORRETA.
+**05.** Sobre árvores B, marque a alternativa CORRETA.
 
 - a) Todo nó tem exatamente dois filhos.
 - b) A altura aumenta toda vez que uma folha é dividida.
@@ -313,14 +313,14 @@ III. Em uma lista simplesmente encadeada, é possível percorrer do último nó 
 - c) Apenas II e III.
 - d) Apenas III.
 
-**12.** Sobre filas e deques, Marque a alternativa INCORRETA.
+**12.** Sobre filas e deques, marque a alternativa INCORRETA.
 
 - a) Uma fila segue a ordem FIFO.
 - b) Um deque permite inserir e remover nas duas extremidades.
 - c) Uma fila circular em vetor reaproveita as posições liberadas pelas remoções.
 - d) Uma fila de prioridade sempre atende os elementos na ordem de chegada.
 
-**13.** Sobre o merge sort em vetores, Marque a alternativa CORRETA.
+**13.** Sobre o merge sort em vetores, marque a alternativa CORRETA.
 
 - a) Faz Θ(n log n) comparações em qualquer entrada e precisa de memória auxiliar proporcional a n.
 - b) Ordena no próprio vetor, com memória auxiliar constante.
@@ -367,7 +367,7 @@ III. A sondagem linear sofre de agrupamento primário.
 - c) Apenas III.
 - d) Todas as afirmações são verdadeiras.
 
-**18.** Sobre o custo de pior caso de busca, inserção e remoção entre n chaves, Marque a alternativa CORRETA.
+**18.** Sobre o custo de pior caso de busca, inserção e remoção entre n chaves, marque a alternativa CORRETA.
 
 - a) Em um vetor ordenado, a inserção é O(log n), porque a posição é achada por busca binária.
 - b) Em uma tabela hash com encadeamento, a busca é O(1) no pior caso, qualquer que seja a função de hash.
@@ -399,7 +399,7 @@ III. A sondagem linear sofre de agrupamento primário.
 - c) 36 24 12 72 48 60 84 96
 - d) 48 24 12 36 72 60 84 96
 
-**02.** Sobre heaps binários, Marque a alternativa CORRETA.
+**02.** Sobre heaps binários, marque a alternativa CORRETA.
 
 - a) O maior elemento de um heap de máximo fica na raiz, e removê-lo custa O(log n).
 - b) Buscar uma chave qualquer custa O(log n).
@@ -517,7 +517,7 @@ int desenfileira(Fila *f) {
 - c) 46 82 128 215 361 534 907
 - d) 907 215 128 534 46 82 361
 
-**14.** Sobre limites da ordenação, Marque a alternativa INCORRETA.
+**14.** Sobre limites da ordenação, marque a alternativa INCORRETA.
 
 - a) Toda ordenação baseada em comparações faz Ω(n log n) comparações no pior caso.
 - b) O merge sort e o heapsort são assintoticamente ótimos entre os métodos por comparação.
@@ -609,7 +609,7 @@ Só abra depois de terminar os três simulados, ou o simulado do dia.
 | 08 | C | O 2 e o 3 entram primeiro; o 2 descobre 4 e 6, o 3 descobre 1 e 5. A primeira opção é a ordem de uma busca em profundidade (DFS). Conferido em C. | [0110](16-grafos.md), [0111](16-grafos.md) |
 | 09 | D | II é falsa: na lista circular não há NULL, e o laço que o espera nunca termina. | [0079](11-listas.md), [0080](11-listas.md) |
 | 10 | C | 2 3 + vira 5; 6 5 * vira 30; 30 4 - vira 26; 26 2 / vira 13. Conferido em C com uma pilha. | [0084](12-pilhas-e-filas.md), [0082](12-pilhas-e-filas.md) |
-| 11 | B | Faltava o caso *prim == NULL (fazer *prim = novo). Rodando a chamada em C, o programa termina com falha de segmentação. | [0076](11-listas.md), [0077](11-listas.md) |
+| 11 | B | Faltou o caso *prim == NULL (fazer *prim = novo). Rodando a chamada em C, o programa termina com falha de segmentação. | [0076](11-listas.md), [0077](11-listas.md) |
 | 12 | A | III descreve uma pilha (LIFO), não uma fila (FIFO). | [0082](12-pilhas-e-filas.md), [0085](12-pilhas-e-filas.md), [0084](12-pilhas-e-filas.md) |
 | 13 | C | O insertion sort só desloca elementos maiores que a chave, então iguais nunca se cruzam; selection, heap e quick trocam elementos distantes e quebram a ordem dos iguais. | [0093](13-busca-e-ordenacao.md), [0096](13-busca-e-ordenacao.md) |
 | 14 | A | As três são resultados clássicos: o selection sort varre sempre o restante, o insertion sort para na primeira comparação quando o vetor está ordenado, e só o merge sort exige o vetor auxiliar. | [0092](13-busca-e-ordenacao.md), [0093](13-busca-e-ordenacao.md), [0094](13-busca-e-ordenacao.md), [0103](14-arvores.md) |
@@ -618,13 +618,13 @@ Só abra depois de terminar os três simulados, ou o simulado do dia.
 | 17 | A | A busca para na primeira posição vazia; se uma chave removida estava no meio de uma sequência de colisões, as seguintes ficam inalcançáveis. | [0107](15-hash.md) |
 | 18 | C | ⌊log2 5000⌋ + 1 = 12 + 1 = 13. Simulando todas as chaves possíveis em C, o máximo foi 13. | [0090](13-busca-e-ordenacao.md), [0072](10-analise.md) |
 | 19 | D | O vetor desloca elementos para inserir e remover, mas acha a posição por busca binária; a AVL mantém a altura logarítmica; no pior caso todas as chaves caem na mesma lista do hash. | [0071](10-analise.md), [0072](10-analise.md), [0101](14-arvores.md), [0106](15-hash.md) |
-| 20 | B | Com o bit de sinal replicado, -1 vira -1 a cada >>=1 e x != 0 vale sempre. Rodei a função em C: sem o limite de 100 voltas, não para; com unsigned, devolve 32. | [0171](27-c-detalhes.md), [0170](27-c-detalhes.md) |
+| 20 | B | Com o bit de sinal replicado, -1 vira -1 a cada >>=1 e x != 0 vale sempre. Rodando a função em C: sem o limite de 100 voltas, não para; com unsigned, devolve 32. | [0171](27-c-detalhes.md), [0170](27-c-detalhes.md) |
 
 #### Simulado 2
 
 | Q | Letra | Por quê | Estude |
 |---|---|---|---|
-| 01 | B | O pré-ordem dá a raiz (M); o em ordem separa a esquerda (A K R T) da direita (P L). Repetindo em cada lado, a pós-ordem sai A T R K P L M. Reconstruí a árvore em C para conferir. | [0098](14-arvores.md) |
+| 01 | B | O pré-ordem dá a raiz (M); o em ordem separa a esquerda (A K R T) da direita (P L). Repetindo em cada lado, a pós-ordem sai A T R K P L M. Conferido reconstruindo a árvore em C. | [0098](14-arvores.md) |
 | 02 | D | A inserção em preto quebraria a contagem de nós pretos em todos os caminhos da subárvore; em vermelho, o pior que acontece é um pai vermelho. | [0145](22-arvores-avancadas.md), [0177](28-estruturas-complementos.md) |
 | 03 | A | III é falsa: a altura de uma AVL é O(log n). I vale para a remoção, ao contrário da inserção, que corrige com no máximo uma rotação (simples ou dupla). | [0101](14-arvores.md), [0176](28-estruturas-complementos.md) |
 | 04 | C | Os nós internos são os índices 3, 2, 1 e 0, nessa ordem; a terceira opção não é nem heap (o 12 tem o filho 16 maior). Conferido em C. | [0102](14-arvores.md), [0103](14-arvores.md) |
@@ -635,7 +635,7 @@ Só abra depois de terminar os três simulados, ou o simulado do dia.
 | 09 | C | Faltou atualizar p->prox->ant (do antigo sucessor) para o nó novo. Rodando em C, a ida mostra 1 9 2 3 e a volta pula o 9. | [0079](11-listas.md) |
 | 10 | A | O delimitador aberto mais recentemente é o primeiro a precisar fechar, que é a ordem LIFO da pilha. | [0084](12-pilhas-e-filas.md), [0082](12-pilhas-e-filas.md) |
 | 11 | B | I é falsa (os elementos seguintes precisam ser deslocados) e III é falsa (prox só aponta para frente). | [0075](11-listas.md), [0076](11-listas.md) |
-| 12 | D | A fila de prioridade atende o de maior (ou menor) prioridade primeiro, independentemente de quando chegou. | [0085](12-pilhas-e-filas.md), [0087](12-pilhas-e-filas.md), [0102](14-arvores.md) |
+| 12 | D | A fila de prioridade atende o de maior (ou menor) prioridade primeiro, não importa quando chegou. | [0085](12-pilhas-e-filas.md), [0087](12-pilhas-e-filas.md), [0102](14-arvores.md) |
 | 13 | A | As divisões em metades são sempre log n níveis, e a intercalação precisa de um vetor auxiliar; tomando o elemento da esquerda nos empates, ele é estável. | [0094](13-busca-e-ordenacao.md), [0096](13-busca-e-ordenacao.md) |
 | 14 | D | No vetor ordenado a partição com o primeiro elemento deixa um lado vazio a cada passo (n + (n-1) + ...); o radix depende da estabilidade para não desfazer a ordem do dígito anterior. | [0095](13-busca-e-ordenacao.md), [0103](14-arvores.md), [0121](18-ordenacao-linear.md) |
 | 15 | B | Em C: após duas passadas do selection o vetor é 3 7 21 14 18 9; o insertion chega a 3 7 14 21 18 9 em i = 3; há 8 inversões e 8 deslocamentos. Só III é verdadeira. | [0092](13-busca-e-ordenacao.md), [0093](13-busca-e-ordenacao.md) |
@@ -653,7 +653,7 @@ Só abra depois de terminar os três simulados, ou o simulado do dia.
 | 02 | A | A raiz guarda o máximo e a reorganização após a remoção percorre um caminho da raiz até uma folha. O heap não ordena os irmãos, então não serve de ABB. | [0102](14-arvores.md) |
 | 03 | C | II é falsa: a altura é no máximo 2 log2(n + 1). | [0145](22-arvores-avancadas.md), [0177](28-estruturas-complementos.md) |
 | 04 | B | Há 1 + 8 + 64 = 73 nós de 7 chaves cada: 73 × 7 = 511 (também 8³ - 1). Conferido em C. | [0146](22-arvores-avancadas.md) |
-| 05 | B | Depois de 30 (à direita de 20) e 50 (à esquerda de 55), os valores seguintes precisam ficar entre 30 e 50; o 25 está fora do intervalo. As outras três respeitam os intervalos. Verifiquei as quatro em C. | [0099](14-arvores.md) |
+| 05 | B | Depois de 30 (à direita de 20) e 50 (à esquerda de 55), os valores seguintes precisam ficar entre 30 e 50; o 25 está fora do intervalo. As outras três respeitam os intervalos. As quatro conferidas em C. | [0099](14-arvores.md) |
 | 06 | A | O 20 é trocado pelo 25 (sucessor) e o 45, pelo 50, cujo filho 55 sobe para o lugar dele. A primeira opção usaria o antecessor; a última é o estado depois só da primeira remoção. Conferido em C. | [0100](14-arvores.md) |
 | 07 | D | I é falsa: a árvore B cresce pela raiz, quando ela é dividida, e as folhas ficam sempre no mesmo nível. | [0146](22-arvores-avancadas.md) |
 | 08 | C | A primeira transferência deixa P2 = [2, 8, 5] e o primeiro desenfileirar devolve 5; o segundo devolve 8 sem nova transferência, porque P2 não estava vazia. Conferido em C. | [0082](12-pilhas-e-filas.md), [0085](12-pilhas-e-filas.md) |
