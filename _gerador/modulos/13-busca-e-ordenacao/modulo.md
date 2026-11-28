@@ -207,7 +207,7 @@ devolve 0 com números diferentes. Depois ordene `52 18 33 7 41 26 60 12` com
 A errada devolve só 0 ou 1, nunca negativo: quando `a > b`, ela diz à
 `qsort` que empatam. O contrato fica inconsistente (se `a` empata com `b` e
 `b` empata com `c`, `a` deveria empatar com `c`), e o resultado depende de
-como a biblioteca implementa a `qsort`: pode sair certo num computador e
+como a biblioteca implementa o `qsort`: pode sair certo num computador e
 errado em outro. Por isso o teste olha a **compara**, não só o vetor
 ordenado. A certa é `int x = *(const int *) a, y = *(const int *) b; return
 (x < y) - (x > y);`, que devolve -1, 0 ou 1 sem risco de estouro.

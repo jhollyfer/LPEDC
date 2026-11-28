@@ -2624,7 +2624,7 @@ e "nunca": quase sempre derrubam a afirmação.
 **(B)**. Θ é teto e piso ao mesmo tempo. Como f cresce como n², o teto n³ é
 folgado (C é verdadeira) e o piso n é folgado (D é verdadeira), mas n³ nunca
 serve de piso: f não é Ω(n³), logo não é Θ(n³). Só n² é teto e piso juntos
-(A e E). Veja o assunto 0072.
+(A e E). Veja 0072.
 
 </details>
 
@@ -2673,7 +2673,7 @@ int v[] = {4, 9, 15, 22, 27, 31, 38, 44, 53, 61, 70, 82};
 comparações. Chave 82: `v[5]`, `v[8]` = 53, `v[10]` = 70, `v[11]` = 82: 4.
 Chave 50 (não existe): `v[5]`, `v[8]` = 53, `v[6]` = 38, `v[7]` = 44, e
 então `ini` passa de `fim`: 4. Total 3 + 4 + 4 = 11. Com 12 elementos o máximo
-é ⌊log₂ 12⌋ + 1 = 4 por busca. Veja o assunto 0090.
+é ⌊log₂ 12⌋ + 1 = 4 por busca. Veja 0090.
 
 </details>
 
@@ -2697,7 +2697,7 @@ for (int i = 1; i <= n; i *= 3)
 **(D)**. `i` assume 1, 3, 9, 27 e 81 (o 243 já passa de `n`), e a cada valor
 o laço de dentro roda `i` vezes: 1 + 3 + 9 + 27 + 81 = 121. É uma soma
 geométrica, dominada pelo último termo, então o custo é Θ(n). A (C) esquece
-o 1 da primeira volta. Veja os assuntos 0071 e 0072.
+o 1 da primeira volta. Veja 0071 e 0072.
 
 </details>
 
@@ -2721,7 +2721,7 @@ não importando o que o laço faz ao terminar.
 **(A)**. I e II são as etapas de início, manutenção e término da prova por
 invariante. III é falsa: o invariante `i >= 0` vale em quase todo laço e não
 prova nada. Ele só serve se, no término, junto com a condição de parada,
-levar ao resultado que a função promete. Veja o assunto 0073.
+levar ao resultado que a função promete. Veja 0073.
 
 </details>
 
@@ -2754,7 +2754,7 @@ vetor `{3, 9, 4}` e `n = 3`, o AddressSanitizer acusa `heap-buffer-overflow`
 ao ler a quarta posição. A (A) está errada porque `m = v[0]` já faz o
 invariante valer com `i = 1`; começar em 0 quebraria o caso de vetor só de
 negativos. B só repete uma comparação, e E confunde o sentido do `>`. O
-laço correto é `i < n`. Veja os assuntos 0073 e 0054.
+laço correto é `i < n`. Veja 0073 e 0054.
 
 </details>
 
@@ -2781,7 +2781,7 @@ void t(int n) {
 **(B)**. Seja C(n) o número de chamadas: C(n) = 1 quando n ≤ 2 e
 C(n) = 1 + C(n − 2) + C(n − 3) quando n > 2. Daí C(3) = 3, C(4) = 3,
 C(5) = 5, C(6) = 7, C(7) = 9 e C(8) = 1 + C(6) + C(5) = 1 + 7 + 5 = 13.
-Conferido rodando o programa com um contador. Veja os assuntos 0071 e 0032.
+Conferido rodando o programa com um contador. Veja 0071 e 0032.
 
 </details>
 
@@ -2846,7 +2846,7 @@ número médio de comparações é:
 **(A)**. Achar a chave na posição k custa k comparações, com k de 1 a 100,
 todas igualmente prováveis. A média é (1 + 2 + ... + 100) / 100 = (n + 1) / 2
 = 50,5. O pior caso (100, alternativa E) e o melhor (1) são os
-extremos; a média fica no meio. Veja o assunto 0071.
+extremos; a média fica no meio. Veja 0071.
 
 </details>
 

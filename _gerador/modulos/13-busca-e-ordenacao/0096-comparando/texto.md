@@ -58,7 +58,7 @@ elementos e devolve um número **negativo** se o primeiro deve vir antes,
 **zero** se os dois empatam e **positivo** se o primeiro deve vir depois, a
 mesma convenção do `strcmp` (CPPREFERENCE, s.d.).
 
-A norma do C não diz qual algoritmo a `qsort` usa, e por isso não promete
+A norma do C não diz qual algoritmo o `qsort` usa, e por isso não promete
 estabilidade. Se a ordem dos empatados importa, ponha o desempate dentro da
 própria função de comparação: compare a cidade e, se empatar, compare o
 horário. Essa é uma **chave composta** (assunto 0180) (LINUX MAN-PAGES, s.d.). Para
@@ -79,7 +79,7 @@ selection, com trocas de longa distância, entrega R3 antes de R1:
 
 {{ideia}}
 
-O desempate pelo horário vai na `compara`, e a `qsort` resolve:
+O desempate pelo horário vai na `compara`, e o `qsort` resolve:
 
 ```c
 #include <stdio.h>
@@ -148,6 +148,6 @@ bubble e insertion fazem uma passada e o quick com pivô no fim cai no pior
 caso.
 
 A ordem de chegada cabe como desempate na `compara`, então o caminho termina
-na `qsort`:
+no `qsort`:
 
 {{fluxograma}}

@@ -2505,7 +2505,7 @@ elementos e devolve um número **negativo** se o primeiro deve vir antes,
 **zero** se os dois empatam e **positivo** se o primeiro deve vir depois, a
 mesma convenção do `strcmp` (CPPREFERENCE, s.d.).
 
-A norma do C não diz qual algoritmo a `qsort` usa, e por isso não promete
+A norma do C não diz qual algoritmo o `qsort` usa, e por isso não promete
 estabilidade. Se a ordem dos empatados importa, ponha o desempate dentro da
 própria função de comparação: compare a cidade e, se empatar, compare o
 horário. Essa é uma **chave composta** (assunto 0180) (LINUX MAN-PAGES, s.d.). Para
@@ -2526,7 +2526,7 @@ selection, com trocas de longa distância, entrega R3 antes de R1:
 
 <p align="center"><img src="material/0096-ideia.svg" alt="Diagrama da ideia: Comparando: estabilidade, custo e qsort" width="858"></p>
 
-O desempate pelo horário vai na `compara`, e a `qsort` resolve:
+O desempate pelo horário vai na `compara`, e o `qsort` resolve:
 
 ```c
 #include <stdio.h>
@@ -2595,7 +2595,7 @@ bubble e insertion fazem uma passada e o quick com pivô no fim cai no pior
 caso.
 
 A ordem de chegada cabe como desempate na `compara`, então o caminho termina
-na `qsort`:
+no `qsort`:
 
 <p align="center"><img src="material/0096-fluxograma.svg" alt="Fluxograma: Comparando: estabilidade, custo e qsort" width="706"></p>
 
@@ -3866,7 +3866,7 @@ devolve 0 com números diferentes. Depois ordene `52 18 33 7 41 26 60 12` com
 A errada devolve só 0 ou 1, nunca negativo: quando `a > b`, ela diz à
 `qsort` que empatam. O contrato fica inconsistente (se `a` empata com `b` e
 `b` empata com `c`, `a` deveria empatar com `c`), e o resultado depende de
-como a biblioteca implementa a `qsort`: pode sair certo num computador e
+como a biblioteca implementa o `qsort`: pode sair certo num computador e
 errado em outro. Por isso o teste olha a **compara**, não só o vetor
 ordenado. A certa é `int x = *(const int *) a, y = *(const int *) b; return
 (x < y) - (x > y);`, que devolve -1, 0 ou 1 sem risco de estouro.

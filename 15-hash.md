@@ -1112,7 +1112,7 @@ cap. 7).
 Faça a conta do ganho. Com `N` palavras no texto e `d` palavras
 diferentes, a busca sequencial compara cada uma das `N` com até `d` já vistas:
 O(N · d). A tabela faz cada busca em O(1) na média, então o total é O(N), mais
-O(d log d) da `qsort` no fim (CORMEN et al., 2024, cap. 11).
+O(d log d) do `qsort` no fim (CORMEN et al., 2024, cap. 11).
 
 Um detalhe na escolha de `m`. O hash polinomial usa base 31, e a base e `m` não
 podem ter fator comum. Com base 31 e `m = 31`, toda parcela multiplicada por 31
