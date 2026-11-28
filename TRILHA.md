@@ -146,7 +146,7 @@ hamiltoniano (0182, 0183); pontes e articulações (0184).
 
 **De cabeça:**
 
-| Operação | Matriz de adjacências | Lista de adjacências |
+| Operação | Matriz de adjacência | Lista de adjacência |
 | --- | --- | --- |
 | espaço | O(V²) | O(V + E) |
 | existe a aresta (u, v)? | O(1) | O(grau de u) |

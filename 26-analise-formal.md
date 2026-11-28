@@ -783,7 +783,7 @@ diferentes. Variáveis locais e frames ficam na **pilha**, que é pequena e
 tem tamanho fixo: no Linux, `ulimit -s` costuma mostrar 8192 KB. O
 `malloc` usa o **heap**, que pode crescer até o tamanho da RAM. Uma
 variável `static` fica na área de **dados estáticos**, reservada quando o
-programa começa (LINUX MAN-PAGES, s.d.). Um `static int grande[1000000]`
+programa começa (LINUX MAN-PAGES PROJECT, s.d.). Um `static int grande[1000000]`
 ocupa 4 MB nos dados estáticos; sem o `static`, dentro de uma função,
 seriam 4 MB na pilha, metade do limite.
 
@@ -2449,4 +2449,4 @@ Considerando-se para cada algoritmo o pior cenário possível em termos de uso d
 - TENENBAUM, A. M.; LANGSAM, Y.; AUGENSTEIN, M. J. *Estruturas de dados usando C*. São Paulo: Makron Books, 1995. Cap. 3 (recursão e o custo da pilha) e cap. 6 (eficiência da classificação).
 - KERNIGHAN, B. W.; RITCHIE, D. M. *C: a linguagem de programação padrão ANSI*. Rio de Janeiro: Campus, 1989. Seções 4.4 (variáveis externas e `extern`), 4.6 (`static`) e 4.10 (recursão).
 - CPPREFERENCE. *Storage duration* e *malloc*. Disponível em: <https://en.cppreference.com/w/c/language/storage_duration>.
-- LINUX MAN-PAGES. *getrlimit(2)* (o limite da pilha, `RLIMIT_STACK`) e *malloc(3)*. Disponível em: <https://man7.org/linux/man-pages/man2/getrlimit.2.html>.
+- LINUX MAN-PAGES PROJECT. *getrlimit(2)* (o limite da pilha, `RLIMIT_STACK`) e *malloc(3)*. Disponível em: <https://man7.org/linux/man-pages/man2/getrlimit.2.html>.

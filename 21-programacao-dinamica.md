@@ -1969,7 +1969,7 @@ ESTRELA -> ESTERIL: distância 3
 Você e a sua mãe dividem a lista de compras num arquivo de texto, uma coisa
 por linha. Ela abriu, mexeu e salvou, e você quer saber o que mudou. O programa
 que responde isso é o `diff`: ele recebe duas versões de um arquivo e mostra o que entrou
-e o que saiu (LINUX MAN-PAGES, s.d.). Este projeto monta uma versão pequena
+e o que saiu (LINUX MAN-PAGES PROJECT, s.d.). Este projeto monta uma versão pequena
 dele.
 
 A primeira ideia, comparar a linha 1 com a linha 1, a 2 com a 2, e assim
@@ -3629,5 +3629,5 @@ verdadeiras. Veja 0138.
 - KERNIGHAN, B. W.; RITCHIE, D. M. *C: a linguagem de programação padrão ANSI*. Rio de Janeiro: Campus, 1989. Seções 5.7 a 5.9 (matrizes multidimensionais e vetores de ponteiros).
 - LEVENSHTEIN, V. I. Binary codes capable of correcting deletions, insertions, and reversals. *Soviet Physics Doklady*, v. 10, n. 8, p. 707-710, 1966.
 - MYERS, E. W. An O(ND) difference algorithm and its variations. *Algorithmica*, v. 1, p. 251-266, 1986.
-- LINUX MAN-PAGES. *diff(1)*. Disponível em: <https://man7.org/linux/man-pages/man1/diff.1.html>.
+- LINUX MAN-PAGES PROJECT. *diff(1)*. Disponível em: <https://man7.org/linux/man-pages/man1/diff.1.html>.
 - CPPREFERENCE. *fgets* e *strcspn*. Disponível em: <https://en.cppreference.com/w/c/io/fgets>.

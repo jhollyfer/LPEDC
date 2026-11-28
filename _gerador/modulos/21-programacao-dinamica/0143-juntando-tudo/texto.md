@@ -3,7 +3,7 @@
 Você e a sua mãe dividem a lista de compras num arquivo de texto, uma coisa
 por linha. Ela abriu, mexeu e salvou, e você quer saber o que mudou. O programa
 que responde isso é o `diff`: ele recebe duas versões de um arquivo e mostra o que entrou
-e o que saiu (LINUX MAN-PAGES, s.d.). Este projeto monta uma versão pequena
+e o que saiu (LINUX MAN-PAGES PROJECT, s.d.). Este projeto monta uma versão pequena
 dele.
 
 A primeira ideia, comparar a linha 1 com a linha 1, a 2 com a 2, e assim
