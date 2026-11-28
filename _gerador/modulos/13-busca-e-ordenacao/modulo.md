@@ -3,7 +3,7 @@
 Busca sequencial e binária, os três métodos O(n²) e os dois O(n log n), com
 `qsort` e `bsearch`. Em cada algoritmo você **conta comparações e trocas**.
 Depende de vetores, ponteiros, recursão, `malloc`, structs e do Big-O do
-módulo 10; o 14 leva a busca binária para a árvore.
+módulo 10; o módulo 14 leva a busca binária para a árvore.
 
 ## O que você vai aprender
 
@@ -170,8 +170,8 @@ teste `L = 1, 8, 16, 32` num vetor aleatório de 10.000.
 
 As comparações quase não mudam (às vezes até sobem um pouco), mas o tempo de
 relógio costuma cair, com o melhor valor em geral entre 8 e 32: o insertion
-não tem recursão nem chamadas, e pedaços pequenos cabem inteiros no cache. As bibliotecas de verdade fazem
-isso.
+não tem recursão nem chamadas, e pedaços pequenos cabem inteiros no cache. As
+bibliotecas de verdade fazem isso.
 
 </details>
 
@@ -204,10 +204,10 @@ devolve 0 com números diferentes. Depois ordene `52 18 33 7 41 26 60 12` com
 60 52 41 33 26 18 12 7
 ```
 
-A errada devolve só 0 ou 1, nunca negativo: quando `a > b`, ela diz ao
+A errada devolve só 0 ou 1, nunca negativo: quando `a > b`, ela diz à
 `qsort` que empatam. O contrato fica inconsistente (se `a` empata com `b` e
 `b` empata com `c`, `a` deveria empatar com `c`), e o resultado depende de
-como a biblioteca implementa o `qsort`: pode sair certo num computador e
+como a biblioteca implementa a `qsort`: pode sair certo num computador e
 errado em outro. Por isso o teste olha a **compara**, não só o vetor
 ordenado. A certa é `int x = *(const int *) a, y = *(const int *) b; return
 (x < y) - (x > y);`, que devolve -1, 0 ou 1 sem risco de estouro.
@@ -484,7 +484,7 @@ Qual dos algoritmos abaixo apresenta o menor custo (em termos de número movimen
 
 <details><summary>Gabarito</summary>
 
-**D.** seleção faz no máximo n-1 trocas; heap e merge movem O(n log n) Assunto 0092.
+**D.** Seleção faz no máximo n-1 trocas; heap e merge movem O(n log n). Assunto 0092.
 
 </details>
 
@@ -506,7 +506,7 @@ Pode-se dizer que:
 
 <details><summary>Gabarito</summary>
 
-**C.** I falsa (sequencial vale em ordenado), II falsa (busca em vetor ordenado é O(log n)), III verdadeira (varredura O(n)) Assunto 0089.
+**C.** I falsa (sequencial vale em ordenado), II falsa (busca em vetor ordenado é O(log n)), III verdadeira (varredura O(n)). Assunto 0089.
 
 </details>
 
@@ -523,7 +523,7 @@ Considerando um array R que contém 1.000.000 de chaves ordenadas, assinale o n�
 
 <details><summary>Gabarito</summary>
 
-**B.** floor(log2 1.000.000)+1 = 20 Assunto 0090.
+**B.** ⌊log2 1.000.000⌋+1 = 20. Assunto 0090.
 
 </details>
 
@@ -539,7 +539,7 @@ Qual dos algoritmos abaixo apresenta o menor custo (em termos de número compara
 
 <details><summary>Gabarito</summary>
 
-**C.** inserção faz cerca de n comparações; heap e quick fazem n log n ou pior; seleção n² Assunto 0093.
+**C.** Inserção faz cerca de n comparações; heap e quick fazem n log n ou pior; seleção, n². Assunto 0093.
 
 </details>
 
@@ -561,7 +561,7 @@ Marque a alternativa CORRETA:
 
 <details><summary>Gabarito</summary>
 
-**B.** I falsa (pior caso n), II verdadeira, III falsa (mesma contagem) Assunto 0089.
+**B.** I falsa (pior caso n), II verdadeira, III falsa (mesma contagem). Assunto 0089.
 
 </details>
 
@@ -581,7 +581,7 @@ Qual das seguintes afirmações está CORRETA sobre a fase de partição?
 
 <details><summary>Gabarito</summary>
 
-**A.** 18 (índice 3) e 13 (índice 4) separam maiores à esquerda e menores à direita Assunto 0095.
+**A.** 18 (índice 3) e 13 (índice 4) separam maiores à esquerda e menores à direita. Assunto 0095.
 
 </details>
 

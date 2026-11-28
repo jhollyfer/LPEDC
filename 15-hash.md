@@ -19,13 +19,13 @@
 A tabela hash troca a procura por uma conta: a função hash leva a chave a um
 índice e o acesso custa O(1) na média. O módulo cobre função hash, colisão,
 encadeamento, endereçamento aberto e termina num contador de palavras. Usa a
-lista encadeada (módulo 11) e compara com a busca binária e a BST (13 e 14).
+lista encadeada (módulo 11) e compara com a busca binária e a BST (módulos 13 e 14).
 
 ## O que você vai aprender
 
 - **função hash**, **colisão**, **fator de carga** e endereçamento direto
 - hash para inteiros (`k % m`, `m` primo) e para texto (polinômio de base 31, em `unsigned`)
-- **encadeamento**: inserir, buscar, remover e liberar cada corrente
+- **encadeamento**: inserir, buscar, remover e liberar cada lista
 - **endereçamento aberto**: sondagem linear e marca de **removida**
 - custo (comparações, sondagens, agrupamento) e **rehash**
 - a tabela como contador e como conjunto
@@ -62,10 +62,10 @@ direita; vermelho marca colisão.
 Num vetor, `v[i]` custa **O(1)**: o C calcula o endereço da posição `i` e vai
 direto a ela, sem olhar as outras. A busca sequencial e a binária não têm essa
 sorte, porque precisam comparar a chave com vários itens até achar o certo. A
-tabela hash nasce de uma pergunta simples: dá para transformar a chave num
-índice e ter o acesso direto do vetor para qualquer tipo de chave?
+tabela hash nasce de uma ideia: transformar a chave num índice e ter o acesso
+direto do vetor para qualquer tipo de chave.
 
-Quando a chave já é um número pequeno, a resposta é sim, e de graça. Com
+Quando a chave já é um número pequeno, isso sai de graça. Com
 `const char *estado[100]`, o DDD 61 serve de índice e `estado[61]` devolve "DF"
 num passo só. Isso se chama **endereçamento direto**: a chave é o próprio
 índice do vetor (TENENBAUM; LANGSAM; AUGENSTEIN, 1995, cap. 7). O exemplo A209
@@ -91,7 +91,7 @@ função que olha só a primeira letra põe "Ana" e "Alice" sempre juntas
 
 Para chave inteira, a regra mais usada é o **método da divisão**: `h(k) = k mod m`,
 que em C se escreve `k % m`. O resto da divisão por `m` sempre fica entre `0` e
-`m - 1`, que é exatamente a faixa dos baldes. A escolha de `m` pesa. Prefira um
+`m - 1`, que é a faixa dos baldes. A escolha de `m` pesa. Prefira um
 primo longe de uma potência de 2. Com `m = 2^p`, o resto guarda só os `p` bits
 de baixo da chave e ignora o resto dela: com `m = 16`, as chaves 5, 21 e 37
 caem todas no balde 5 (CORMEN et al., 2024, cap. 11). O **método da
@@ -105,11 +105,10 @@ seria um índice fora do vetor. Por isso a função lê cada letra como
 ele volta a contar do zero (aritmética módulo 2³²), e isso é definido pela
 norma; o estouro de `int` não é (KERNIGHAN; RITCHIE, 1988, seção 6.6).
 
-Agora o ponto que define todo o resto do módulo. Existem muito mais chaves
-possíveis do que baldes, então duas chaves diferentes **vão** cair no mesmo
-balde. Isso é uma **colisão**, e nenhuma função a evita para sempre (KNUTH,
-1998, seção 6.4). O que se faz é tratá-la, e os assuntos 0106 e 0107 mostram
-as duas maneiras clássicas.
+Existem muito mais chaves possíveis do que baldes, então duas chaves
+diferentes **vão** cair no mesmo balde. Isso é uma **colisão**, e nenhuma
+função a evita para sempre (KNUTH, 1998, seção 6.4). O que se faz é tratá-la,
+e os assuntos 0106 e 0107 mostram as duas maneiras clássicas.
 
 O aperto da tabela tem nome: **fator de carga**, `α = n / m`, o número de itens
 dividido pelo número de baldes, ou quantos itens cabem em média em cada balde.
@@ -391,9 +390,9 @@ o fim. Para **buscar**, percorra só essa lista. Para **remover**, faça a
 remoção de lista que você já conhece, guardando o nó anterior para religar o
 `prox` (CELES; RANGEL, 2002).
 
-Quanto custa buscar? Depende do tamanho da lista do balde. Se a função espalha
+O custo da busca depende do tamanho da lista do balde. Se a função espalha
 bem, as `n` chaves se dividem por igual entre os `m` baldes, e cada lista tem
-em média `α = n / m` nós, o fator de carga do 0105. A busca então gasta um
+em média `α = n / m` nós, o fator de carga do assunto 0105. A busca então gasta um
 passo para calcular o balde e mais α para percorrer a lista: Θ(1 + α) na
 média (CORMEN et al., 2024, cap. 11). Se você aumenta `m` sempre que `n`
 cresce, α fica parado num valor constante, e a busca passa a custar O(1) na
@@ -424,8 +423,8 @@ memória, sem ninguém apontando para elas (CELES; CERQUEIRA; RANGEL, 2016).
 
 ### Exemplos de uso
 
-O hortifrúti guarda o estoque em 5 baldes, com o hash polinomial do 0105.
-Banana, uva, pera, kiwi, manga e caju caem em 4, 2, 4, 1, 1 e 4; cada nova
+O hortifrúti guarda o estoque em 5 baldes, com o hash polinomial do assunto
+0105. Banana, uva, pera, kiwi, manga e caju caem em 4, 2, 4, 1, 1 e 4; cada nova
 entra no início. Buscar "kiwi" vai ao balde 1 e faz 2 comparações:
 
 <p align="center"><img src="material/0106-ideia.svg" alt="Diagrama da ideia: Encadeamento" width="858"></p>
@@ -766,7 +765,7 @@ posição livre e grava ali. **Buscar** sonda até achar a chave ou até cair nu
 posição **livre**. Parar na livre é seguro: se a chave existisse, a inserção
 teria parado nessa vaga ou antes dela (ZIVIANI, 2010, cap. 5).
 
-**Remover** é onde mora a pegadinha. Se você esvazia a vaga, quebra a
+A pegadinha está em **remover**. Se você esvazia a vaga, quebra a
 sequência de quem passou por ela para chegar mais longe. A solução é uma
 terceira marca, além de livre e ocupada: **removida**, chamada de **lápide**
 (*tombstone*; no Cormen, `DELETED`). A busca passa reto pela lápide, como se a
@@ -784,7 +783,7 @@ de 50 (KNUTH, 1998, seção 6.4).
 Por isso, quando a ocupação passa de 70% a 75%, crie uma tabela maior e
 reinsira tudo nela (exemplo A213). Mesmo com esse cuidado, o endereçamento
 aberto costuma ganhar do encadeamento na prática: as vagas formam um bloco só
-de memória, sem `malloc` por item, e andar para a vaga seguinte aproveita a
+de memória, sem `malloc` por item, e andar para a vaga seguinte aproveita o
 cache do processador, a memória rápida que guarda os bytes vizinhos do que
 você acabou de ler (TENENBAUM; LANGSAM; AUGENSTEIN, 1995, cap. 7).
 
@@ -1105,7 +1104,7 @@ palavra, porque o texto de onde ela veio vai ser reaproveitado para a palavra
 seguinte (CELES; RANGEL, 2002).
 
 O ranking pede ordem, e a tabela não tem nenhuma: a função hash espalha as
-palavras de propósito. Por isso as contagens saem da tabela para um vetor, e o
+palavras de propósito. Por isso as contagens saem da tabela para um vetor, e a
 `qsort` (assuntos 0050 e 0096) ordena esse vetor pelo número de vezes e, no
 empate, pela palavra em ordem alfabética (TENENBAUM; LANGSAM; AUGENSTEIN, 1995,
 cap. 7).
@@ -1113,7 +1112,7 @@ cap. 7).
 Faça a conta do ganho. Com `N` palavras no texto e `d` palavras
 diferentes, a busca sequencial compara cada uma das `N` com até `d` já vistas:
 O(N · d). A tabela faz cada busca em O(1) na média, então o total é O(N), mais
-O(d log d) do `qsort` no fim (CORMEN et al., 2024, cap. 11).
+O(d log d) da `qsort` no fim (CORMEN et al., 2024, cap. 11).
 
 Um detalhe na escolha de `m`. O hash polinomial usa base 31, e a base e `m` não
 podem ter fator comum. Com base 31 e `m = 31`, toda parcela multiplicada por 31
@@ -1135,12 +1134,12 @@ tabela primeiro, o vetor fica apontando para memória devolvida. Por isso o
 
 A padaria quer saber do que os clientes falam nos comentários do app. São 31
 palavras, 17 diferentes, em 17 baldes. O "pão" cai no balde 2 e chega a 6;
-"estava" e "queijo" dividem o balde 4. O `qsort` monta o ranking:
+"estava" e "queijo" dividem o balde 4. A `qsort` monta o ranking:
 
 <p align="center"><img src="material/0108-ideia.svg" alt="Diagrama da ideia: Juntando tudo: o contador de palavras" width="858"></p>
 
-O `main` conhece só as funções do TAD `palavras.h`. O `eh_letra` trata todo
-byte a partir de 128 como letra, e "pão" e "café" ficam inteiras:
+O `main` conhece só as funções do TAD `palavras.h`, e o `eh_letra` aplica a
+regra dos bytes a partir de 128:
 
 ```c
 #include <stdio.h>
@@ -2370,8 +2369,8 @@ busca 36: nao esta com 6 sondagens
 </details>
 
 **3. Média de comparações.** Monte uma tabela com encadeamento de 5 baldes
-(`h(k) = k % 5`, inserindo no fim de cada corrente) com as chaves 0, 5, 10,
-1, 3 e 8, o que dá correntes de 3, 1, 0, 2 e 0 nós. Escreva uma busca que
+(`h(k) = k % 5`, inserindo no fim de cada lista) com as chaves 0, 5, 10,
+1, 3 e 8, o que dá listas de 3, 1, 0, 2 e 0 nós. Escreva uma busca que
 conta as comparações. Mostre os baldes, a média de comparações para buscar
 cada uma das 6 chaves que estão lá e a média para buscar 100, 101, 102, 103
 e 104 (uma chave ausente em cada balde).
@@ -2442,7 +2441,7 @@ Imprima cada passo.
 **7. Hash ou árvore?** A agenda precisa listar os contatos em ordem
 alfabética e achar "todos entre Ana e Bia". Insira `{"Caio", "Ana", "Bruno",
 "Bia", "Davi", "Alice", "Beto"}` numa tabela hash com encadeamento (`m = 7`,
-hash polinomial de base 31, inserindo no início da corrente) e numa árvore
+hash polinomial de base 31, inserindo no início da lista) e numa árvore
 binária de busca. Imprima a tabela balde a balde, a árvore em ordem e, só
 com a árvore, os nomes entre "Ana" e "Bia" (inclusive).
 
@@ -2600,7 +2599,7 @@ Marque a alternativa CORRETA:
 
 <details><summary>Gabarito</summary>
 
-**A.** colisão secundária é de endereçamento aberto, então I é verdadeira; II e III falsas (pior caso é n, e aberto pode ganhar do encadeado) Assunto 0106.
+**A.** Colisão secundária é de endereçamento aberto, então I é verdadeira; II e III falsas (pior caso é n, e aberto pode ganhar do encadeado). Assunto 0106.
 
 </details>
 
@@ -2623,7 +2622,7 @@ Sobre as afirmações, sabe-se que:
 
 <details><summary>Gabarito</summary>
 
-**D.** só IV: tamanho fixo; sondagem linear não usa busca binária nem coloca no início Assunto 0107.
+**D.** Só IV: tamanho fixo; sondagem linear não usa busca binária nem coloca no início. Assunto 0107.
 
 </details>
 
@@ -2646,7 +2645,7 @@ Sobre as afirmações, sabe-se que:
 
 <details><summary>Gabarito</summary>
 
-**B.** I falsa (linear não passa de M), II descreve o linear, III sem sentido, IV é dispersão dupla, não encadeamento Assunto 0106.
+**B.** I falsa (linear não passa de M), II descreve o linear, III sem sentido, IV é dispersão dupla, não encadeamento. Assunto 0106.
 
 </details>
 
@@ -2662,7 +2661,7 @@ Quando um algoritmo de hash produz um endereço para uma chave e esse endereço 
 
 <details><summary>Gabarito</summary>
 
-**D.** endereço já ocupado é colisão Assunto 0105.
+**D.** Endereço já ocupado é colisão. Assunto 0105.
 
 </details>
 
@@ -2691,7 +2690,7 @@ Com base nessas afirmativas, marque a alternativa CORRETA:
 
 <details><summary>Gabarito</summary>
 
-**C.** posições: K=0, N=3 (não B), T=9 sozinho, nada em 6; I, II e IV verdadeiras, III falsa Assunto 0106.
+**C.** Posições: K=0, N=3 (não B), T=9 sozinho, nada em 6; I, II e IV verdadeiras, III falsa. Assunto 0106.
 
 </details>
 
@@ -2825,7 +2824,7 @@ Marque a alternativa CORRETA. Sobre um hash com encadeamento e com tabela de tam
 
 <details><summary>Gabarito</summary>
 
-**C.** Com m fixo, a cadeia média tem n/100 nós, que é O(n). Assunto 0106.
+**C.** Com m fixo, a lista média tem n/100 nós, que é O(n). Assunto 0106.
 
 </details>
 

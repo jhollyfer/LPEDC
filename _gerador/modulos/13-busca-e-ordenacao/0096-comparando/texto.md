@@ -7,14 +7,13 @@ verdade, precisa escrever algum? Este assunto compara os métodos pelos
 critérios que decidem a escolha e apresenta a ordenação que o C já traz
 pronta.
 
-O pedido da logística depende de **estabilidade**, que o 0092 apresentou: um
+O pedido da logística depende de **estabilidade**, que o assunto 0092 apresentou: um
 método é estável quando elementos com chave **igual** saem na mesma ordem
 relativa em que entraram (FEOFILOFF, 2009). Se três pedidos de Recife chegaram
 como R1, R3 e R6, um método estável que ordena por cidade devolve R1, R3, R6.
 Um instável pode devolver R3, R1, R6. Num vetor de `int` isso não faz
 diferença, porque dois 7 são indistinguíveis. Num vetor de `struct`, em que a
-chave é só um dos campos, faz toda a diferença: os outros campos revelam a
-troca.
+chave é só um dos campos, faz: os outros campos revelam a troca.
 
 Além da estabilidade, três critérios pesam (ZIVIANI, 2010, cap. 4). O
 primeiro é o **custo** no melhor, no médio e no pior caso; o pior caso importa
@@ -62,7 +61,7 @@ mesma convenção do `strcmp` (CPPREFERENCE, s.d.).
 A norma do C não diz qual algoritmo a `qsort` usa, e por isso não promete
 estabilidade. Se a ordem dos empatados importa, ponha o desempate dentro da
 própria função de comparação: compare a cidade e, se empatar, compare o
-horário. Essa é uma **chave composta** (0180) (LINUX MAN-PAGES, s.d.). Para
+horário. Essa é uma **chave composta** (assunto 0180) (LINUX MAN-PAGES, s.d.). Para
 buscar num vetor ordenado pela mesma função, a `stdlib.h` traz a **`bsearch`**,
 uma busca binária genérica que recebe a mesma função de comparação (CELES;
 RANGEL, 2002).
@@ -80,7 +79,7 @@ selection, com trocas de longa distância, entrega R3 antes de R1:
 
 {{ideia}}
 
-O desempate pelo horário vai na `compara`, e o `qsort` resolve:
+O desempate pelo horário vai na `compara`, e a `qsort` resolve:
 
 ```c
 #include <stdio.h>
@@ -149,6 +148,6 @@ bubble e insertion fazem uma passada e o quick com pivô no fim cai no pior
 caso.
 
 A ordem de chegada cabe como desempate na `compara`, então o caminho termina
-no `qsort`:
+na `qsort`:
 
 {{fluxograma}}

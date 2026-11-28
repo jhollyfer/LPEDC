@@ -26,7 +26,7 @@ palavra, porque o texto de onde ela veio vai ser reaproveitado para a palavra
 seguinte (CELES; RANGEL, 2002).
 
 O ranking pede ordem, e a tabela não tem nenhuma: a função hash espalha as
-palavras de propósito. Por isso as contagens saem da tabela para um vetor, e o
+palavras de propósito. Por isso as contagens saem da tabela para um vetor, e a
 `qsort` (assuntos 0050 e 0096) ordena esse vetor pelo número de vezes e, no
 empate, pela palavra em ordem alfabética (TENENBAUM; LANGSAM; AUGENSTEIN, 1995,
 cap. 7).
@@ -34,7 +34,7 @@ cap. 7).
 Faça a conta do ganho. Com `N` palavras no texto e `d` palavras
 diferentes, a busca sequencial compara cada uma das `N` com até `d` já vistas:
 O(N · d). A tabela faz cada busca em O(1) na média, então o total é O(N), mais
-O(d log d) do `qsort` no fim (CORMEN et al., 2024, cap. 11).
+O(d log d) da `qsort` no fim (CORMEN et al., 2024, cap. 11).
 
 Um detalhe na escolha de `m`. O hash polinomial usa base 31, e a base e `m` não
 podem ter fator comum. Com base 31 e `m = 31`, toda parcela multiplicada por 31
@@ -56,12 +56,12 @@ tabela primeiro, o vetor fica apontando para memória devolvida. Por isso o
 
 A padaria quer saber do que os clientes falam nos comentários do app. São 31
 palavras, 17 diferentes, em 17 baldes. O "pão" cai no balde 2 e chega a 6;
-"estava" e "queijo" dividem o balde 4. O `qsort` monta o ranking:
+"estava" e "queijo" dividem o balde 4. A `qsort` monta o ranking:
 
 {{ideia}}
 
-O `main` conhece só as funções do TAD `palavras.h`. O `eh_letra` trata todo
-byte a partir de 128 como letra, e "pão" e "café" ficam inteiras:
+O `main` conhece só as funções do TAD `palavras.h`, e o `eh_letra` aplica a
+regra dos bytes a partir de 128:
 
 ```c
 #include <stdio.h>

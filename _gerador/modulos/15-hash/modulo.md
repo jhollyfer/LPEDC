@@ -3,13 +3,13 @@
 A tabela hash troca a procura por uma conta: a função hash leva a chave a um
 índice e o acesso custa O(1) na média. O módulo cobre função hash, colisão,
 encadeamento, endereçamento aberto e termina num contador de palavras. Usa a
-lista encadeada (módulo 11) e compara com a busca binária e a BST (13 e 14).
+lista encadeada (módulo 11) e compara com a busca binária e a BST (módulos 13 e 14).
 
 ## O que você vai aprender
 
 - **função hash**, **colisão**, **fator de carga** e endereçamento direto
 - hash para inteiros (`k % m`, `m` primo) e para texto (polinômio de base 31, em `unsigned`)
-- **encadeamento**: inserir, buscar, remover e liberar cada corrente
+- **encadeamento**: inserir, buscar, remover e liberar cada lista
 - **endereçamento aberto**: sondagem linear e marca de **removida**
 - custo (comparações, sondagens, agrupamento) e **rehash**
 - a tabela como contador e como conjunto
@@ -86,8 +86,8 @@ busca 36: nao esta com 6 sondagens
 </details>
 
 **3. Média de comparações.** Monte uma tabela com encadeamento de 5 baldes
-(`h(k) = k % 5`, inserindo no fim de cada corrente) com as chaves 0, 5, 10,
-1, 3 e 8, o que dá correntes de 3, 1, 0, 2 e 0 nós. Escreva uma busca que
+(`h(k) = k % 5`, inserindo no fim de cada lista) com as chaves 0, 5, 10,
+1, 3 e 8, o que dá listas de 3, 1, 0, 2 e 0 nós. Escreva uma busca que
 conta as comparações. Mostre os baldes, a média de comparações para buscar
 cada uma das 6 chaves que estão lá e a média para buscar 100, 101, 102, 103
 e 104 (uma chave ausente em cada balde).
@@ -158,7 +158,7 @@ Imprima cada passo.
 **7. Hash ou árvore?** A agenda precisa listar os contatos em ordem
 alfabética e achar "todos entre Ana e Bia". Insira `{"Caio", "Ana", "Bruno",
 "Bia", "Davi", "Alice", "Beto"}` numa tabela hash com encadeamento (`m = 7`,
-hash polinomial de base 31, inserindo no início da corrente) e numa árvore
+hash polinomial de base 31, inserindo no início da lista) e numa árvore
 binária de busca. Imprima a tabela balde a balde, a árvore em ordem e, só
 com a árvore, os nomes entre "Ana" e "Bia" (inclusive).
 
@@ -317,7 +317,7 @@ Marque a alternativa CORRETA:
 
 <details><summary>Gabarito</summary>
 
-**A.** colisão secundária é de endereçamento aberto, então I é verdadeira; II e III falsas (pior caso é n, e aberto pode ganhar do encadeado) Assunto 0106.
+**A.** Colisão secundária é de endereçamento aberto, então I é verdadeira; II e III falsas (pior caso é n, e aberto pode ganhar do encadeado). Assunto 0106.
 
 </details>
 
@@ -340,7 +340,7 @@ Sobre as afirmações, sabe-se que:
 
 <details><summary>Gabarito</summary>
 
-**D.** só IV: tamanho fixo; sondagem linear não usa busca binária nem coloca no início Assunto 0107.
+**D.** Só IV: tamanho fixo; sondagem linear não usa busca binária nem coloca no início. Assunto 0107.
 
 </details>
 
@@ -363,7 +363,7 @@ Sobre as afirmações, sabe-se que:
 
 <details><summary>Gabarito</summary>
 
-**B.** I falsa (linear não passa de M), II descreve o linear, III sem sentido, IV é dispersão dupla, não encadeamento Assunto 0106.
+**B.** I falsa (linear não passa de M), II descreve o linear, III sem sentido, IV é dispersão dupla, não encadeamento. Assunto 0106.
 
 </details>
 
@@ -379,7 +379,7 @@ Quando um algoritmo de hash produz um endereço para uma chave e esse endereço 
 
 <details><summary>Gabarito</summary>
 
-**D.** endereço já ocupado é colisão Assunto 0105.
+**D.** Endereço já ocupado é colisão. Assunto 0105.
 
 </details>
 
@@ -408,7 +408,7 @@ Com base nessas afirmativas, marque a alternativa CORRETA:
 
 <details><summary>Gabarito</summary>
 
-**C.** posições: K=0, N=3 (não B), T=9 sozinho, nada em 6; I, II e IV verdadeiras, III falsa Assunto 0106.
+**C.** Posições: K=0, N=3 (não B), T=9 sozinho, nada em 6; I, II e IV verdadeiras, III falsa. Assunto 0106.
 
 </details>
 
@@ -542,7 +542,7 @@ Marque a alternativa CORRETA. Sobre um hash com encadeamento e com tabela de tam
 
 <details><summary>Gabarito</summary>
 
-**C.** Com m fixo, a cadeia média tem n/100 nós, que é O(n). Assunto 0106.
+**C.** Com m fixo, a lista média tem n/100 nós, que é O(n). Assunto 0106.
 
 </details>
 

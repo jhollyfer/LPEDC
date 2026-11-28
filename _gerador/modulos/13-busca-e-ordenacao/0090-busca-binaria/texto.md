@@ -4,7 +4,7 @@ No jogo "pensei num número de 1 a 100", quem chuta 1, 2, 3 e assim por diante
 pode precisar de 100 tentativas. Quem chuta 50, ouve "menor", chuta 25, ouve
 "maior", chuta 37, acerta em no máximo 7. A diferença é que cada resposta
 "maior" ou "menor" descarta metade dos números que ainda eram possíveis. A
-busca sequencial do 0089 não aproveita nada disso, porque olhar um elemento
+busca sequencial do assunto 0089 não aproveita nada disso, porque olhar um elemento
 não diz nada sobre os outros. Num vetor **ordenado**, diz.
 
 A **busca binária** é esse jogo num vetor ordenado. Você olha a gaveta do
@@ -35,7 +35,7 @@ return -1;
 
 O ganho aparece no custo. Com 15 elementos, o pedaço passa por 15, 7, 3 e 1:
 no máximo **4** voltas. Com um milhão de elementos, 20 voltas. No pior caso a
-busca faz ⌊log₂ n⌋ + 1 voltas, e na notação do 0072 isso é **O(log n)**
+busca faz ⌊log₂ n⌋ + 1 voltas, e na notação do assunto 0072 isso é **O(log n)**
 (ZIVIANI, 2010, cap. 5). Dobrar o vetor custa só uma volta a mais, enquanto na
 busca sequencial dobrar o vetor dobra o trabalho.
 

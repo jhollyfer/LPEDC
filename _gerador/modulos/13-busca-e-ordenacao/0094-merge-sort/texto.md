@@ -1,6 +1,6 @@
 ## 0094 · Merge sort
 
-Os três métodos do 0091 ao 0093 custam O(n²) no pior caso. Com mil elementos
+Os três métodos dos assuntos 0091 a 0093 custam O(n²) no pior caso. Com mil elementos
 isso dá meio milhão de comparações; com um milhão, meio trilhão. Para ordenar
 volumes grandes, você precisa de uma ideia diferente, e ela começa num
 problema mais fácil que ordenar.
@@ -55,7 +55,7 @@ O preço é memória. A intercalação não consegue juntar as metades dentro do
 próprio vetor sem atropelar valores, então usa um vetor auxiliar, o
 **rascunho** `w`, do mesmo tamanho: **O(n)** de memória extra (ZIVIANI, 2010,
 cap. 4). Um milhão de `int` no rascunho são 4 MB. Em troca, o merge sort é
-**estável** (o 0092 define o termo): no empate, a intercalação usa `<=` e
+**estável** (o assunto 0092 define o termo): no empate, a intercalação usa `<=` e
 pega o elemento da metade **esquerda**, que tinha chegado antes (FEOFILOFF,
 2009).
 
@@ -72,7 +72,8 @@ notas descem divididas até pedaços de 1 e sobem intercaladas (verde):
 {{ideia}}
 
 O rascunho `w` é alocado **uma vez** no `main` e serve a todas as
-intercalações; a recursão termina a metade esquerda antes da direita (0031):
+intercalações; a recursão termina a metade esquerda antes da direita
+(assunto 0031):
 
 ```c
 #include <stdio.h>

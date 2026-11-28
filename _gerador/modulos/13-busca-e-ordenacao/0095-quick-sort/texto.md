@@ -1,8 +1,8 @@
 ## 0095 · Quick sort
 
-O merge sort do 0094 garante O(n log n), mas gasta um rascunho do tamanho do
-vetor. Dá para ter a mesma rapidez, na média, ordenando dentro do próprio
-vetor? Dá, invertendo onde fica o trabalho. No merge sort, dividir é trivial
+O merge sort do assunto 0094 garante O(n log n), mas gasta um rascunho do
+tamanho do vetor. Dá para ter a mesma rapidez, na média, ordenando dentro do
+próprio vetor: basta inverter o lado em que fica o trabalho. No merge sort, dividir é trivial
 e juntar dá trabalho. No quick sort, dividir dá trabalho e juntar é de graça.
 
 Black Friday: sete fones custam R$ 35, 12, 48, 7, 29, 51 e 20. Você escolhe o
@@ -37,7 +37,7 @@ O custo depende do pivô. Se ele cai perto do meio, cada separação corta o
 pedaço em duas metades, e a conta de níveis do merge sort se repete:
 **O(n log n)**. Se ele é sempre o menor ou o maior do pedaço, um monte fica
 vazio e o outro com `n - 1` elementos, e a soma vira `n + (n - 1) + ... + 1`:
-**O(n²)**. Com o pivô no fim, esse pior caso acontece justamente no vetor
+**O(n²)**. Com o pivô no fim, esse pior caso acontece no vetor
 **já ordenado**, que parece o caso mais fácil. Em dados embaralhados, o custo
 médio é O(n log n) (CORMEN et al., 2024, cap. 7). O quick sort não é estável:
 as trocas de longa distância da separação podem inverter iguais.

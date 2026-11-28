@@ -3,7 +3,7 @@
 Três alunos cancelaram o plano, e as matrículas 30, 40 e 20 precisam sair da
 árvore. Inserir foi fácil porque todo nó novo entra como folha e ninguém muda
 de lugar. Remover é mais delicado: o nó que sai pode ter filhos, e depois da
-remoção a regra da BST do 0099 precisa continuar valendo em todo nó.
+remoção a regra da BST do assunto 0099 precisa continuar valendo em todo nó.
 
 O primeiro passo é a busca de sempre, que acha o nó. O que fazer com ele
 depende de **quantos filhos** ele tem, e são três casos (TENENBAUM; LANGSAM;
@@ -21,8 +21,8 @@ O caso difícil é o nó com **dois filhos**. Não dá para subir os dois, porqu
 pai só tem um ponteiro para aquele lugar. A saída é procurar outro nó que
 possa ocupar a posição: alguém maior que tudo à esquerda e menor que tudo à
 direita. O candidato natural é o **sucessor**, a menor chave da subárvore
-direita, que o 0099 definiu como o nó logo depois na em ordem (CORMEN et al.,
-2024, cap. 12). Para achá-lo, desça **uma vez à direita** e depois **à
+direita, que o assunto 0099 definiu como o nó logo depois na em ordem (CORMEN
+et al., 2024, cap. 12). Para achá-lo, desça **uma vez à direita** e depois **à
 esquerda até não dar mais**.
 
 O sucessor tem uma propriedade que salva a remoção: ele **não tem filho
@@ -60,8 +60,7 @@ ocupa o lugar do 30, e o 35 de baixo, que era folha, sai:
 
 {{ideia}}
 
-A função completa, no `bst.c`. Ela copia **só a chave**; com uma struct
-grande, compensa religar ponteiros:
+A função completa, no `bst.c`, copia **só a chave**:
 
 ```c
 No *bst_remove(No *r, int chave) {

@@ -2,8 +2,8 @@
 
 Árvores guardam hierarquias e buscam descendo um caminho. O módulo cobre
 árvore binária e percursos, BST (busca, inserção, remoção), AVL, heap e
-heapsort. Usa recursão (0032), `malloc` (0054), TAD (0074), a fila (0085) e a
-busca binária (0090). O módulo 15 troca a árvore pela tabela hash.
+heapsort. Usa recursão, `malloc`, TAD, a fila e a busca binária (assuntos
+0032, 0054, 0074, 0085 e 0090). O módulo 15 troca a árvore pela tabela hash.
 
 ## O que você vai aprender
 
@@ -19,7 +19,7 @@ busca binária (0090). O módulo 15 troca a árvore pela tabela hash.
 
 ## Antes de começar
 
-Do 0098 em diante, cada assunto tem um TAD na pasta (`arvore.h`, `bst.h`,
+Do assunto 0098 em diante, cada assunto tem um TAD na pasta (`arvore.h`, `bst.h`,
 `avl.h`, `heap.h`, `cadastro.h`); abra também o `.c`, que tem o algoritmo. Nos
 desenhos, aresta verde é o caminho da busca e nó vermelho é o que sai ou está
 desequilibrado. Desenhe no papel e use a saída para conferir.
@@ -557,7 +557,7 @@ IV. Tabelas hash são estruturas de dados indicadas para armazenar grande volume
 
 <details><summary>Gabarito</summary>
 
-**A.** I e IV verdadeiras; II falsa (pilha só remove do topo), III falsa (array é contíguo, lista não) Assunto 0101.
+**A.** I e IV verdadeiras; II falsa (pilha só remove do topo), III falsa (array é contíguo, lista não). Assunto 0101.
 
 </details>
 
@@ -574,7 +574,7 @@ Qual dos algoritmos abaixo apresenta o menor custo (em termos de número compara
 
 <details><summary>Gabarito</summary>
 
-**A.** pior caso: heapsort O(n log n); quicksort, inserção e seleção O(n²) Assunto 0103.
+**A.** Pior caso: heapsort O(n log n); quicksort, inserção e seleção O(n²). Assunto 0103.
 
 </details>
 
@@ -631,7 +631,7 @@ Sabendo que um arvore binária com 5 nós tem como resultados dos seus percursos
 
 <details><summary>Gabarito</summary>
 
-**A.** pós-ordem dá raiz P; Q tem filhos S e T; S e T são folhas Assunto 0098.
+**A.** Pós-ordem dá raiz P; Q tem filhos S e T; S e T são folhas. Assunto 0098.
 
 </details>
 
@@ -651,7 +651,7 @@ Marque a alternativa que contem a afirmativa CORRETA:
 
 <details><summary>Gabarito</summary>
 
-**E.** índice 4 (13) é folha com pai 5; trocar por 8 mantém a heap; em b só há 1 troca (6 sobe de 10, para abaixo de 5) Assunto 0102.
+**E.** Índice 4 (13) é folha com pai 5; trocar por 8 mantém a heap; em b só há 1 troca (6 sobe de 10, para abaixo de 5). Assunto 0102.
 
 </details>
 
@@ -695,7 +695,7 @@ Suponha que T seja uma árvore binária de pesquisa sem balanceamento inicialmen
 
 <details><summary>Gabarito</summary>
 
-**D.** raiz 30, esquerda 20 (10, 25), direita 50 (40, 60); pré-ordem 30 20 10 25 50 40 60 Assunto 0098.
+**D.** Raiz 30, esquerda 20 (10, 25), direita 50 (40, 60); pré-ordem 30 20 10 25 50 40 60. Assunto 0098.
 
 </details>
 
@@ -731,7 +731,7 @@ Ao inserirmos as chaves 2, 4, 6, 8, 10 e 12, nessa ordem, em uma árvore AVL que
 
 <details><summary>Gabarito</summary>
 
-**A.** rodando AVL (programa em C): raiz 8, esquerda 4 (2, 6), direita 10 (12); diferença 0 Assunto 0101.
+**A.** Rodando AVL (programa em C): raiz 8, esquerda 4 (2, 6), direita 10 (12); diferença 0. Assunto 0101.
 
 </details>
 

@@ -3,14 +3,13 @@
 A academia quer largar a planilha. O sistema novo precisa achar um aluno pela
 matrícula, cadastrar, cancelar e mostrar, no fim do mês, o pódio de quem mais
 treinou. São dois pedidos de natureza diferente: três operações que olham a
-matrícula e uma que olha os treinos. Este assunto mostra como as estruturas
-do módulo dividem esse trabalho, cada uma no papel em que é boa.
+matrícula e uma que olha os treinos.
 
-Achar, cadastrar e cancelar pela matrícula é trabalho de **BST** (0099 e
-0100): as três operações descem um caminho e custam O(altura). O pódio pede
+Achar, cadastrar e cancelar pela matrícula é trabalho de **BST** (assuntos 0099
+e 0100): as três operações descem um caminho e custam O(altura). O pódio pede
 "os maiores" por outro critério, os treinos, e a BST não ajuda, porque está
-ordenada pela matrícula. Para "quem é o maior?" existe o **heap** do 0102
-(CORMEN et al., 2024, caps. 6 e 12). Nenhuma das duas faz bem o serviço da
+ordenada pela matrícula. Para "quem é o maior?" existe o **heap** do assunto
+0102 (CORMEN et al., 2024, caps. 6 e 12). Nenhuma das duas faz bem o serviço da
 outra, e o sistema usa as duas.
 
 Até aqui, cada nó guardava um `int`. Agora o nó guarda um **registro**, uma
@@ -31,7 +30,7 @@ errar (CELES; RANGEL, 2002).
 Para o pódio, a árvore não pode ser reordenada pelos treinos sem deixar de
 ser uma BST de matrículas. A saída é **copiar**: um percurso em ordem joga os
 alunos num vetor, e sobre esse vetor você monta um heap de máximo **pelos
-treinos**, com a fase 1 do heapsort (0103), em O(n). Depois tira o máximo
+treinos**, com a fase 1 do heapsort (assunto 0103), em O(n). Depois tira o máximo
 três vezes. É a fase 2 do heapsort interrompida no terceiro passo. Para achar
 os k maiores, você não precisa ordenar o vetor inteiro: o custo é O(n) da
 construção mais k descidas de O(log n) (TENENBAUM; LANGSAM; AUGENSTEIN, 1995,
@@ -73,8 +72,8 @@ typedef struct NoAluno {
 ```
 
 As funções são as da BST (`cad_insere`, `cad_busca`, `cad_remove`,
-`cad_lista`), com `r->a.matricula` no lugar de `r->chave`. Na remoção com dois
-filhos, `r->a = suc->a` copia a struct inteira do sucessor. O ranking copia os
+`cad_lista`). Na remoção com dois filhos, `r->a = suc->a` copia a struct
+inteira do sucessor. O ranking copia os
 alunos para um vetor (`cad_para_vetor`, em ordem) e monta o heap sobre ele:
 
 ```c

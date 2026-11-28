@@ -18,8 +18,8 @@
 
 Árvores guardam hierarquias e buscam descendo um caminho. O módulo cobre
 árvore binária e percursos, BST (busca, inserção, remoção), AVL, heap e
-heapsort. Usa recursão (0032), `malloc` (0054), TAD (0074), a fila (0085) e a
-busca binária (0090). O módulo 15 troca a árvore pela tabela hash.
+heapsort. Usa recursão, `malloc`, TAD, a fila e a busca binária (assuntos
+0032, 0054, 0074, 0085 e 0090). O módulo 15 troca a árvore pela tabela hash.
 
 ## O que você vai aprender
 
@@ -35,7 +35,7 @@ busca binária (0090). O módulo 15 troca a árvore pela tabela hash.
 
 ## Antes de começar
 
-Do 0098 em diante, cada assunto tem um TAD na pasta (`arvore.h`, `bst.h`,
+Do assunto 0098 em diante, cada assunto tem um TAD na pasta (`arvore.h`, `bst.h`,
 `avl.h`, `heap.h`, `cadastro.h`); abra também o `.c`, que tem o algoritmo. Nos
 desenhos, aresta verde é o caminho da busca e nó vermelho é o que sai ou está
 desequilibrado. Desenhe no papel e use a saída para conferir.
@@ -645,10 +645,10 @@ de chegada, todos os nós de um nível saem antes dos nós do nível seguinte.
 
 A conta do churrasco vira uma **árvore de expressão**: os operadores ficam nos
 nós internos e os números nas folhas. Cada percurso dela produz uma notação
-conhecida, e a pós-ordem dá exatamente a pós-fixa do assunto 0084. Isso não é
-coincidência: o `*` só pode ser aplicado depois que as duas subárvores foram
-calculadas, e a pós-ordem visita a raiz depois das duas (TENENBAUM; LANGSAM;
-AUGENSTEIN, 1995, cap. 5).
+conhecida, e a pós-ordem dá a pós-fixa do assunto 0084. O motivo é que o `*`
+só pode ser aplicado depois que as duas subárvores foram calculadas, e a
+pós-ordem visita a raiz depois das duas (TENENBAUM; LANGSAM; AUGENSTEIN, 1995,
+cap. 5).
 
 | Percurso | Ordem | Em `(8-3)*(4+2)` |
 | --- | --- | --- |
@@ -977,11 +977,11 @@ gcc ~/LPEDC/material/E588.c ~/LPEDC/material/0098-arvore.c -o ~/LPEDC/material/E
 ### Conceito
 
 A catraca da academia precisa achar a matrícula na hora, e alunos novos se
-matriculam todo dia. No vetor ordenado, a busca binária do 0090 é rápida, mas
-cada aluno novo obriga a empurrar metade do vetor para abrir espaço. Na lista
+matriculam todo dia. No vetor ordenado, a busca binária do assunto 0090 é rápida,
+mas cada aluno novo obriga a empurrar metade do vetor para abrir espaço. Na lista
 encadeada, inserir é barato, mas a busca anda nó a nó, em O(n). Você quer a
-busca do vetor ordenado com a inserção da lista. A árvore binária do 0098,
-com uma regra a mais, entrega as duas coisas.
+busca do vetor ordenado com a inserção da lista. A árvore binária do assunto
+0098, com uma regra a mais, entrega as duas coisas.
 
 A **árvore binária de busca**, ou **BST** (do inglês *binary search tree*), é
 uma árvore binária em que vale uma regra em **todo** nó: as chaves da
@@ -1007,8 +1007,8 @@ ponteiro do pai passar a apontar para ele. Uma chave repetida é ignorada, e a
 árvore não guarda duplicatas (FEOFILOFF, 2009). A outra forma de escrever é
 passar o endereço do ponteiro, um `No **`, como você faz com o `scanf`.
 
-A regra da BST tem um efeito bonito no percurso **em ordem** do 0098: ele
-visita a esquerda (os menores), depois o nó, depois a direita (os maiores), e
+A regra da BST tem um efeito útil no percurso **em ordem** do assunto 0098:
+ele visita a esquerda (os menores), depois o nó, depois a direita (os maiores), e
 por isso lista as chaves em ordem **crescente**. O nó que vem logo depois de
 outro na em ordem é o seu **sucessor**; o que vem logo antes é o seu
 **antecessor**. O menor nó da árvore é o que fica mais à esquerda, e o maior,
@@ -1022,9 +1022,9 @@ garante a árvore cheia. A forma da BST depende da ordem em que as chaves
 chegam, e o assunto 0101 trata de corrigir isso.
 
 > [!WARNING]
-> A forma da BST depende da **ordem de chegada**. As sete matrículas em ordem
-> crescente formam uma lista disfarçada de altura 6 (exemplo A198). E sem
-> `raiz = bst_insere(raiz, ...)` o nó criado se perde.
+> As sete matrículas inseridas em ordem crescente formam uma lista disfarçada,
+> de altura 6 (exemplo A198). E sem `raiz = bst_insere(raiz, ...)` o nó criado
+> se perde.
 
 ### Exemplos de uso
 
@@ -1316,7 +1316,7 @@ gcc ~/LPEDC/material/E594.c ~/LPEDC/material/0099-bst.c -o ~/LPEDC/material/E594
 Três alunos cancelaram o plano, e as matrículas 30, 40 e 20 precisam sair da
 árvore. Inserir foi fácil porque todo nó novo entra como folha e ninguém muda
 de lugar. Remover é mais delicado: o nó que sai pode ter filhos, e depois da
-remoção a regra da BST do 0099 precisa continuar valendo em todo nó.
+remoção a regra da BST do assunto 0099 precisa continuar valendo em todo nó.
 
 O primeiro passo é a busca de sempre, que acha o nó. O que fazer com ele
 depende de **quantos filhos** ele tem, e são três casos (TENENBAUM; LANGSAM;
@@ -1334,8 +1334,8 @@ O caso difícil é o nó com **dois filhos**. Não dá para subir os dois, porqu
 pai só tem um ponteiro para aquele lugar. A saída é procurar outro nó que
 possa ocupar a posição: alguém maior que tudo à esquerda e menor que tudo à
 direita. O candidato natural é o **sucessor**, a menor chave da subárvore
-direita, que o 0099 definiu como o nó logo depois na em ordem (CORMEN et al.,
-2024, cap. 12). Para achá-lo, desça **uma vez à direita** e depois **à
+direita, que o assunto 0099 definiu como o nó logo depois na em ordem (CORMEN
+et al., 2024, cap. 12). Para achá-lo, desça **uma vez à direita** e depois **à
 esquerda até não dar mais**.
 
 O sucessor tem uma propriedade que salva a remoção: ele **não tem filho
@@ -1373,8 +1373,7 @@ ocupa o lugar do 30, e o 35 de baixo, que era folha, sai:
 
 <p align="center"><img src="material/0100-ideia.svg" alt="Diagrama da ideia: BST: remoção" width="858"></p>
 
-A função completa, no `bst.c`. Ela copia **só a chave**; com uma struct
-grande, compensa religar ponteiros:
+A função completa, no `bst.c`, copia **só a chave**:
 
 ```c
 No *bst_remove(No *r, int chave) {
@@ -1650,8 +1649,8 @@ gcc ~/LPEDC/material/E599.c ~/LPEDC/material/0100-bst.c -o ~/LPEDC/material/E599
 ### Conceito
 
 A lanchonete numera os pedidos 10, 20, 30, 40 e assim por diante, sempre em
-ordem crescente. Numa BST comum (0099), cada pedido vira filho direito do
-anterior, e a árvore se degenera numa lista de altura n - 1. Com mil pedidos,
+ordem crescente. Numa BST comum (assunto 0099), cada pedido vira filho direito
+do anterior, e a árvore se degenera numa lista de altura n - 1. Com mil pedidos,
 achar o último custa mil comparações, e a promessa de O(log n) vai embora. O
 problema não está na busca, mas na forma da árvore, que depende da ordem de
 chegada. Falta uma BST que não deixe a forma piorar.
@@ -1703,12 +1702,12 @@ tabela resume os quatro casos:
 | esquerda-direita | +2 | -1 (esquerdo) | à esquerda no filho, depois à direita no nó |
 | direita-esquerda | -2 | +1 (direito) | à direita no filho, depois à esquerda no nó |
 
-A AVL não é a única árvore que se equilibra. A **árvore rubro-negra** (0177)
-e a **árvore B** (0146) também garantem O(log n), com regras diferentes
-(CORMEN et al., 2024, caps. 13 e 18).
+A AVL não é a única árvore que se equilibra. A **árvore rubro-negra** (assunto
+0177) e a **árvore B** (assunto 0146) também garantem O(log n), com regras
+diferentes (CORMEN et al., 2024, caps. 13 e 18).
 
 > [!WARNING]
-> No zigue-zague, a rotação simples **não conserta**: só espelha o problema.
+> No zigue-zague, a rotação simples **não conserta**.
 > Por isso o código olha o fator do **filho**. E ligue a nova raiz de volta no
 > pai (`return rot_esquerda(r)`); senão o pai aponta para o nó que desceu.
 
@@ -2032,8 +2031,8 @@ gcc ~/LPEDC/material/E606.c ~/LPEDC/material/0101-avl.c -o ~/LPEDC/material/E606
 ### Conceito
 
 No pronto-socorro, o próximo atendido é o **mais grave** de quem espera, e não
-o primeiro a chegar. A fila do 0085 não serve, porque atende por ordem de
-chegada. O que o pronto-socorro precisa é de uma estrutura em que cada item
+o primeiro a chegar. A fila do assunto 0085 não serve, porque atende por
+ordem de chegada. O pronto-socorro precisa de uma estrutura em que cada item
 entra com uma prioridade e sai sempre o de **maior** prioridade. Essa
 estrutura é a **fila de prioridade** (CORMEN et al., 2024, cap. 6).
 
@@ -2041,7 +2040,7 @@ As estruturas que você já conhece fazem metade do serviço. Num vetor solto,
 inserir é O(1), basta pôr no fim, mas achar o máximo exige olhar todos, O(n).
 Num vetor ordenado, tirar o máximo é O(1), mas inserir exige abrir espaço no
 lugar certo, O(n). Uma BST faz as duas em O(log n) só se estiver equilibrada,
-e para isso precisa da AVL do 0101, com ponteiros e rotações.
+e para isso precisa da AVL do assunto 0101, com ponteiros e rotações.
 
 | Onde guardar | Inserir | Tirar o máximo |
 | --- | --- | --- |
@@ -2089,7 +2088,7 @@ Invertendo as comparações, você tem o **heap de mínimo**, com o menor na
 raiz, útil quando a prioridade é "quem tem o menor valor", como o pedido com
 o menor prazo (FEOFILOFF, 2009). Um cuidado com o nome: este heap, a
 estrutura de dados, não tem nada a ver com o heap do `malloc`, a região de
-memória do assunto 0053. São dois usos da mesma palavra.
+memória do assunto 0053.
 
 > [!WARNING]
 > Na descida, troque com o **maior** dos filhos; trocar com o menor quebra o
@@ -2405,21 +2404,21 @@ gcc ~/LPEDC/material/E611.c ~/LPEDC/material/0102-heap.c -o ~/LPEDC/material/E61
 
 Os tempos da corrida de rua, em minutos, chegaram nesta ordem: 52, 18, 73,
 40, 91, 25 e 66. Você quer o ranking em ordem crescente, no próprio vetor,
-sem alocar outro, e com O(n log n) garantido. O merge sort (0094) garante o
-tempo, mas pede um rascunho; o quick sort (0095) dispensa o rascunho, mas
-pode cair em O(n²). O heap do 0102 resolve as duas exigências de uma vez.
+sem alocar outro, e com O(n log n) garantido. O merge sort (assunto 0094)
+garante o tempo, mas pede um rascunho; o quick sort (assunto 0095) dispensa o
+rascunho, mas pode cair em O(n²). O heap do assunto 0102 resolve as duas
+exigências de uma vez.
 
-A ideia parte de uma observação. O heap entrega o maior elemento em
-O(log n). Se você tirar os n elementos um a um, eles saem do maior para o
-menor, já em ordem. Esse é o **heapsort**: ordenar tirando o máximo
-do heap n vezes (CORMEN et al., 2024, cap. 6). O truque que dispensa o
-segundo vetor é este: a cada máximo que sai, o heap encolhe uma casa, e a
-casa que ficou livre no fim do vetor é exatamente a posição final daquele
-máximo. O heap e a parte ordenada dividem o mesmo vetor.
+O heap entrega o maior elemento em O(log n). Se você tirar os n elementos um
+a um, eles saem do maior para o menor, já em ordem. Esse é o **heapsort**:
+ordenar tirando o máximo do heap n vezes (CORMEN et al., 2024, cap. 6). O
+truque que dispensa o segundo vetor é este: a cada máximo que sai, o heap
+encolhe uma casa, e a casa que ficou livre no fim do vetor é a posição final
+daquele máximo. O heap e a parte ordenada dividem o mesmo vetor.
 
 O método tem duas fases. A **fase 1 constrói o heap** dentro do vetor
 bagunçado. Inserir um elemento por vez funcionaria, mas há um jeito mais
-barato: fazer cada **pai** descer, como na remoção do 0102, começando pelo
+barato: fazer cada **pai** descer, como na remoção do assunto 0102, começando pelo
 último pai, no índice `n / 2 - 1`, e voltando até a raiz. As folhas, que são
 a metade final do vetor, já são heaps de um elemento só e não precisam de
 nada. Como a maioria dos nós está nos níveis de baixo e desce pouco, a fase
@@ -2438,12 +2437,11 @@ o 91 troca com o 66 e fica no fim; o 66 desce pelo maior filho, o 73.
 O custo sai das duas fases. A fase 1 é O(n). A fase 2 faz n - 1 descidas, e
 cada uma desce no máximo log₂ n níveis. O total é **O(n log n)** em
 **todos** os casos, porque nenhuma entrada força o heap a ficar mais alto
-(TENENBAUM; LANGSAM; AUGENSTEIN, 1995, cap. 6). É a garantia do merge sort
-sem o rascunho do merge sort.
+(TENENBAUM; LANGSAM; AUGENSTEIN, 1995, cap. 6).
 
 Duas propriedades completam o retrato. O heapsort é **in-place**: usa O(1)
 de memória extra e nem precisa de recursão, porque a descida é um laço. E
-não é **estável** (o termo está no 0092): as trocas entre a raiz e o fim do
+não é **estável** (o termo está no assunto 0092): as trocas entre a raiz e o fim do
 vetor atravessam longas distâncias e podem inverter chaves iguais. Mesmo com
 a garantia, na prática o quick sort costuma ser mais rápido, porque acessa
 posições vizinhas da memória e aproveita melhor o cache do processador,
@@ -2788,14 +2786,13 @@ Zeca
 A academia quer largar a planilha. O sistema novo precisa achar um aluno pela
 matrícula, cadastrar, cancelar e mostrar, no fim do mês, o pódio de quem mais
 treinou. São dois pedidos de natureza diferente: três operações que olham a
-matrícula e uma que olha os treinos. Este assunto mostra como as estruturas
-do módulo dividem esse trabalho, cada uma no papel em que é boa.
+matrícula e uma que olha os treinos.
 
-Achar, cadastrar e cancelar pela matrícula é trabalho de **BST** (0099 e
-0100): as três operações descem um caminho e custam O(altura). O pódio pede
+Achar, cadastrar e cancelar pela matrícula é trabalho de **BST** (assuntos 0099
+e 0100): as três operações descem um caminho e custam O(altura). O pódio pede
 "os maiores" por outro critério, os treinos, e a BST não ajuda, porque está
-ordenada pela matrícula. Para "quem é o maior?" existe o **heap** do 0102
-(CORMEN et al., 2024, caps. 6 e 12). Nenhuma das duas faz bem o serviço da
+ordenada pela matrícula. Para "quem é o maior?" existe o **heap** do assunto
+0102 (CORMEN et al., 2024, caps. 6 e 12). Nenhuma das duas faz bem o serviço da
 outra, e o sistema usa as duas.
 
 Até aqui, cada nó guardava um `int`. Agora o nó guarda um **registro**, uma
@@ -2816,7 +2813,7 @@ errar (CELES; RANGEL, 2002).
 Para o pódio, a árvore não pode ser reordenada pelos treinos sem deixar de
 ser uma BST de matrículas. A saída é **copiar**: um percurso em ordem joga os
 alunos num vetor, e sobre esse vetor você monta um heap de máximo **pelos
-treinos**, com a fase 1 do heapsort (0103), em O(n). Depois tira o máximo
+treinos**, com a fase 1 do heapsort (assunto 0103), em O(n). Depois tira o máximo
 três vezes. É a fase 2 do heapsort interrompida no terceiro passo. Para achar
 os k maiores, você não precisa ordenar o vetor inteiro: o custo é O(n) da
 construção mais k descidas de O(log n) (TENENBAUM; LANGSAM; AUGENSTEIN, 1995,
@@ -2858,8 +2855,8 @@ typedef struct NoAluno {
 ```
 
 As funções são as da BST (`cad_insere`, `cad_busca`, `cad_remove`,
-`cad_lista`), com `r->a.matricula` no lugar de `r->chave`. Na remoção com dois
-filhos, `r->a = suc->a` copia a struct inteira do sucessor. O ranking copia os
+`cad_lista`). Na remoção com dois filhos, `r->a = suc->a` copia a struct
+inteira do sucessor. O ranking copia os
 alunos para um vetor (`cad_para_vetor`, em ordem) e monta o heap sobre ele:
 
 ```c
@@ -4452,7 +4449,7 @@ IV. Tabelas hash são estruturas de dados indicadas para armazenar grande volume
 
 <details><summary>Gabarito</summary>
 
-**A.** I e IV verdadeiras; II falsa (pilha só remove do topo), III falsa (array é contíguo, lista não) Assunto 0101.
+**A.** I e IV verdadeiras; II falsa (pilha só remove do topo), III falsa (array é contíguo, lista não). Assunto 0101.
 
 </details>
 
@@ -4469,7 +4466,7 @@ Qual dos algoritmos abaixo apresenta o menor custo (em termos de número compara
 
 <details><summary>Gabarito</summary>
 
-**A.** pior caso: heapsort O(n log n); quicksort, inserção e seleção O(n²) Assunto 0103.
+**A.** Pior caso: heapsort O(n log n); quicksort, inserção e seleção O(n²). Assunto 0103.
 
 </details>
 
@@ -4526,7 +4523,7 @@ Sabendo que um arvore binária com 5 nós tem como resultados dos seus percursos
 
 <details><summary>Gabarito</summary>
 
-**A.** pós-ordem dá raiz P; Q tem filhos S e T; S e T são folhas Assunto 0098.
+**A.** Pós-ordem dá raiz P; Q tem filhos S e T; S e T são folhas. Assunto 0098.
 
 </details>
 
@@ -4546,7 +4543,7 @@ Marque a alternativa que contem a afirmativa CORRETA:
 
 <details><summary>Gabarito</summary>
 
-**E.** índice 4 (13) é folha com pai 5; trocar por 8 mantém a heap; em b só há 1 troca (6 sobe de 10, para abaixo de 5) Assunto 0102.
+**E.** Índice 4 (13) é folha com pai 5; trocar por 8 mantém a heap; em b só há 1 troca (6 sobe de 10, para abaixo de 5). Assunto 0102.
 
 </details>
 
@@ -4590,7 +4587,7 @@ Suponha que T seja uma árvore binária de pesquisa sem balanceamento inicialmen
 
 <details><summary>Gabarito</summary>
 
-**D.** raiz 30, esquerda 20 (10, 25), direita 50 (40, 60); pré-ordem 30 20 10 25 50 40 60 Assunto 0098.
+**D.** Raiz 30, esquerda 20 (10, 25), direita 50 (40, 60); pré-ordem 30 20 10 25 50 40 60. Assunto 0098.
 
 </details>
 
@@ -4626,7 +4623,7 @@ Ao inserirmos as chaves 2, 4, 6, 8, 10 e 12, nessa ordem, em uma árvore AVL que
 
 <details><summary>Gabarito</summary>
 
-**A.** rodando AVL (programa em C): raiz 8, esquerda 4 (2, 6), direita 10 (12); diferença 0 Assunto 0101.
+**A.** Rodando AVL (programa em C): raiz 8, esquerda 4 (2, 6), direita 10 (12); diferença 0. Assunto 0101.
 
 </details>
 

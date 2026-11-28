@@ -1,11 +1,11 @@
 ## 0099 · BST: busca e inserção
 
 A catraca da academia precisa achar a matrícula na hora, e alunos novos se
-matriculam todo dia. No vetor ordenado, a busca binária do 0090 é rápida, mas
-cada aluno novo obriga a empurrar metade do vetor para abrir espaço. Na lista
+matriculam todo dia. No vetor ordenado, a busca binária do assunto 0090 é rápida,
+mas cada aluno novo obriga a empurrar metade do vetor para abrir espaço. Na lista
 encadeada, inserir é barato, mas a busca anda nó a nó, em O(n). Você quer a
-busca do vetor ordenado com a inserção da lista. A árvore binária do 0098,
-com uma regra a mais, entrega as duas coisas.
+busca do vetor ordenado com a inserção da lista. A árvore binária do assunto
+0098, com uma regra a mais, entrega as duas coisas.
 
 A **árvore binária de busca**, ou **BST** (do inglês *binary search tree*), é
 uma árvore binária em que vale uma regra em **todo** nó: as chaves da
@@ -31,8 +31,8 @@ ponteiro do pai passar a apontar para ele. Uma chave repetida é ignorada, e a
 árvore não guarda duplicatas (FEOFILOFF, 2009). A outra forma de escrever é
 passar o endereço do ponteiro, um `No **`, como você faz com o `scanf`.
 
-A regra da BST tem um efeito bonito no percurso **em ordem** do 0098: ele
-visita a esquerda (os menores), depois o nó, depois a direita (os maiores), e
+A regra da BST tem um efeito útil no percurso **em ordem** do assunto 0098:
+ele visita a esquerda (os menores), depois o nó, depois a direita (os maiores), e
 por isso lista as chaves em ordem **crescente**. O nó que vem logo depois de
 outro na em ordem é o seu **sucessor**; o que vem logo antes é o seu
 **antecessor**. O menor nó da árvore é o que fica mais à esquerda, e o maior,
@@ -46,9 +46,9 @@ garante a árvore cheia. A forma da BST depende da ordem em que as chaves
 chegam, e o assunto 0101 trata de corrigir isso.
 
 > [!WARNING]
-> A forma da BST depende da **ordem de chegada**. As sete matrículas em ordem
-> crescente formam uma lista disfarçada de altura 6 (exemplo A198). E sem
-> `raiz = bst_insere(raiz, ...)` o nó criado se perde.
+> As sete matrículas inseridas em ordem crescente formam uma lista disfarçada,
+> de altura 6 (exemplo A198). E sem `raiz = bst_insere(raiz, ...)` o nó criado
+> se perde.
 
 {{exemplo}}
 

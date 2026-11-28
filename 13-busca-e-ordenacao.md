@@ -19,7 +19,7 @@
 Busca sequencial e binária, os três métodos O(n²) e os dois O(n log n), com
 `qsort` e `bsearch`. Em cada algoritmo você **conta comparações e trocas**.
 Depende de vetores, ponteiros, recursão, `malloc`, structs e do Big-O do
-módulo 10; o 14 leva a busca binária para a árvore.
+módulo 10; o módulo 14 leva a busca binária para a árvore.
 
 ## O que você vai aprender
 
@@ -92,8 +92,8 @@ Na notação do assunto 0072, a busca sequencial é **O(n)**: o pior caso cresce
 na mesma proporção do vetor. Se a academia dobra o número de alunos, a
 catraca leva o dobro do tempo para dizer "bloqueado" a quem não está na lista
 (FEOFILOFF, 2009). Para algumas centenas de alunos, ninguém percebe. Para
-milhões de registros consultados a toda hora, isso pesa, e o 0090 mostra como
-fazer melhor quando o vetor está ordenado.
+milhões de registros consultados a toda hora, isso pesa, e o assunto 0090
+mostra como fazer melhor quando o vetor está ordenado.
 
 Dá para economizar um pouco mesmo sem ordem. O laço comum faz duas perguntas
 por volta: "`i` ainda está dentro do vetor?" e "`v[i]` é a chave?". A
@@ -376,7 +376,7 @@ No jogo "pensei num número de 1 a 100", quem chuta 1, 2, 3 e assim por diante
 pode precisar de 100 tentativas. Quem chuta 50, ouve "menor", chuta 25, ouve
 "maior", chuta 37, acerta em no máximo 7. A diferença é que cada resposta
 "maior" ou "menor" descarta metade dos números que ainda eram possíveis. A
-busca sequencial do 0089 não aproveita nada disso, porque olhar um elemento
+busca sequencial do assunto 0089 não aproveita nada disso, porque olhar um elemento
 não diz nada sobre os outros. Num vetor **ordenado**, diz.
 
 A **busca binária** é esse jogo num vetor ordenado. Você olha a gaveta do
@@ -407,7 +407,7 @@ return -1;
 
 O ganho aparece no custo. Com 15 elementos, o pedaço passa por 15, 7, 3 e 1:
 no máximo **4** voltas. Com um milhão de elementos, 20 voltas. No pior caso a
-busca faz ⌊log₂ n⌋ + 1 voltas, e na notação do 0072 isso é **O(log n)**
+busca faz ⌊log₂ n⌋ + 1 voltas, e na notação do assunto 0072 isso é **O(log n)**
 (ZIVIANI, 2010, cap. 5). Dobrar o vetor custa só uma volta a mais, enquanto na
 busca sequencial dobrar o vetor dobra o trabalho.
 
@@ -720,14 +720,14 @@ Saída esperada:
 
 No app de delivery, cinco restaurantes prometem entregar em 42, 17, 35, 8 e 23
 minutos. Para mostrar do mais rápido ao mais lento, o vetor precisa estar
-**ordenado**. Ordenar também é o que libera a busca binária do 0090, que só
+**ordenado**. Ordenar também é o que libera a busca binária do assunto 0090, que só
 funciona em vetor ordenado. O módulo apresenta vários métodos de ordenação, e
 este é o mais simples de entender.
 
 Imagine cinco pessoas numa fila, que devem ficar da mais baixa para a mais
 alta, e só podem trocar de lugar com quem está do lado. Você anda pela fila
 comparando cada par de vizinhos e, se o da esquerda for mais alto, troca os
-dois. O **bubble sort** (ordenação por bolha) faz exatamente isso: compara
+dois. O **bubble sort** (ordenação por bolha) faz isso: compara
 `v[j]` com `v[j + 1]` e troca os dois se o da esquerda for maior. Cada
 varredura do começo ao fim do vetor se chama **passada** (CELES; RANGEL,
 2002). O nome vem da imagem dos valores grandes subindo como bolhas, ou, no
@@ -1059,7 +1059,7 @@ resultado: 1 2 3 4 5 6 7 8
 
 Final da bateria de kart: os tempos da melhor volta, em segundos, foram 58, 31,
 47, 19 e 26. Para montar o pódio, ninguém compara vizinhos como no bubble
-sort do 0091. Você procura o **menor** tempo, que é o primeiro lugar. Depois
+sort do assunto 0091. Você procura o **menor** tempo, que é o primeiro lugar. Depois
 procura o menor entre os que **sobraram**, que é o segundo lugar, e segue até
 acabarem os pilotos.
 
@@ -1076,7 +1076,7 @@ tem o valor que deve ter no fim (FEOFILOFF, 2009). Na primeira passada dos
 tempos do kart, o menor é o 19, na gaveta 3, e ele troca de lugar com o 58 da
 gaveta 0.
 
-Repare que a busca guarda o **índice** do menor, e não o valor. É o padrão
+A busca guarda o **índice** do menor, e não o valor. É o padrão
 "maior/menor" do assunto 0025 com um detalhe a mais: para trocar no fim da
 passada, você precisa saber **onde** o menor está. Guardar só o valor 19
 responderia qual é o menor, mas não diria qual gaveta trocar.
@@ -1393,8 +1393,8 @@ o 9 fica no fim; o 2 atravessa a mão até a ponta esquerda.
 
 Esse é o **insertion sort** (ordenação por inserção): cada elemento novo é
 inserido no lugar certo de uma parte que já está ordenada (CORMEN et al.,
-2024, cap. 2). Como no selection sort do 0092, o vetor tem uma parte pronta à
-esquerda, `v[0..j-1]`. A diferença está no que "pronta" quer dizer. No
+2024, cap. 2). Como no selection sort do assunto 0092, o vetor tem uma parte
+pronta à esquerda, `v[0..j-1]`. A diferença está no que "pronta" quer dizer. No
 selection, a parte pronta já tem os menores do vetor inteiro, no lugar final.
 Aqui ela está só **em ordem entre si**: um valor que ainda não chegou pode
 precisar entrar no meio dela (FEOFILOFF, 2009).
@@ -1421,7 +1421,7 @@ Guardar `x` antes do laço é obrigatório. O primeiro deslocamento escreve em
 `v[j]`, a gaveta onde `x` estava, e sem a cópia o valor se perderia.
 
 O custo depende de quão bagunçado o vetor está. Cada deslocamento desfaz uma
-**inversão** (o par fora de ordem do 0091), como a troca do bubble sort, mas
+**inversão** (o par fora de ordem do assunto 0091), como a troca do bubble sort, mas
 com uma escrita em vez das três de uma troca. No pior caso, com o vetor ao
 contrário, cada elemento atravessa toda a parte pronta, e o total é
 `n(n - 1)/2` comparações: **O(n²)**. No melhor caso, com o vetor já ordenado,
@@ -1431,7 +1431,7 @@ métodos simples, e bibliotecas de ordenação o usam para pedaços pequenos, de
 16 a 32 posições, dentro de métodos mais rápidos.
 
 Duas propriedades fecham o retrato. O insertion sort é **estável** (a
-definição está no 0092): o laço para no primeiro elemento que **não** é maior
+definição está no assunto 0092): o laço para no primeiro elemento que **não** é maior
 que `x`, ou seja, para num igual, e `x` entra depois dele, mantendo a ordem de
 chegada. E ele é **online**: consegue ordenar à medida que os dados chegam,
 sem conhecer a entrada inteira, como a mão de cartas que você arruma a cada
@@ -1439,7 +1439,7 @@ compra (FEOFILOFF, 2009).
 
 > [!WARNING]
 > Escreva `while (i >= 0 && v[i] > x)`. Na ordem inversa, com `i = -1` o
-> programa lê `v[-1]`. O curto-circuito do `&&` (0013) protege o vetor.
+> programa lê `v[-1]`. O curto-circuito do `&&` (assunto 0013) protege o vetor.
 
 ### Exemplos de uso
 
@@ -1709,7 +1709,7 @@ j = 5: 8 12 19 27 31 45
 
 ### Conceito
 
-Os três métodos do 0091 ao 0093 custam O(n²) no pior caso. Com mil elementos
+Os três métodos dos assuntos 0091 a 0093 custam O(n²) no pior caso. Com mil elementos
 isso dá meio milhão de comparações; com um milhão, meio trilhão. Para ordenar
 volumes grandes, você precisa de uma ideia diferente, e ela começa num
 problema mais fácil que ordenar.
@@ -1764,7 +1764,7 @@ O preço é memória. A intercalação não consegue juntar as metades dentro do
 próprio vetor sem atropelar valores, então usa um vetor auxiliar, o
 **rascunho** `w`, do mesmo tamanho: **O(n)** de memória extra (ZIVIANI, 2010,
 cap. 4). Um milhão de `int` no rascunho são 4 MB. Em troca, o merge sort é
-**estável** (o 0092 define o termo): no empate, a intercalação usa `<=` e
+**estável** (o assunto 0092 define o termo): no empate, a intercalação usa `<=` e
 pega o elemento da metade **esquerda**, que tinha chegado antes (FEOFILOFF,
 2009).
 
@@ -1781,7 +1781,8 @@ notas descem divididas até pedaços de 1 e sobem intercaladas (verde):
 <p align="center"><img src="material/0094-ideia.svg" alt="Diagrama da ideia: Merge sort" width="858"></p>
 
 O rascunho `w` é alocado **uma vez** no `main` e serve a todas as
-intercalações; a recursão termina a metade esquerda antes da direita (0031):
+intercalações; a recursão termina a metade esquerda antes da direita
+(assunto 0031):
 
 ```c
 #include <stdio.h>
@@ -2058,9 +2059,9 @@ de 28 pares possíveis
 
 ### Conceito
 
-O merge sort do 0094 garante O(n log n), mas gasta um rascunho do tamanho do
-vetor. Dá para ter a mesma rapidez, na média, ordenando dentro do próprio
-vetor? Dá, invertendo onde fica o trabalho. No merge sort, dividir é trivial
+O merge sort do assunto 0094 garante O(n log n), mas gasta um rascunho do
+tamanho do vetor. Dá para ter a mesma rapidez, na média, ordenando dentro do
+próprio vetor: basta inverter o lado em que fica o trabalho. No merge sort, dividir é trivial
 e juntar dá trabalho. No quick sort, dividir dá trabalho e juntar é de graça.
 
 Black Friday: sete fones custam R$ 35, 12, 48, 7, 29, 51 e 20. Você escolhe o
@@ -2095,7 +2096,7 @@ O custo depende do pivô. Se ele cai perto do meio, cada separação corta o
 pedaço em duas metades, e a conta de níveis do merge sort se repete:
 **O(n log n)**. Se ele é sempre o menor ou o maior do pedaço, um monte fica
 vazio e o outro com `n - 1` elementos, e a soma vira `n + (n - 1) + ... + 1`:
-**O(n²)**. Com o pivô no fim, esse pior caso acontece justamente no vetor
+**O(n²)**. Com o pivô no fim, esse pior caso acontece no vetor
 **já ordenado**, que parece o caso mais fácil. Em dados embaralhados, o custo
 médio é O(n log n) (CORMEN et al., 2024, cap. 7). O quick sort não é estável:
 as trocas de longa distância da separação podem inverter iguais.
@@ -2453,14 +2454,13 @@ verdade, precisa escrever algum? Este assunto compara os métodos pelos
 critérios que decidem a escolha e apresenta a ordenação que o C já traz
 pronta.
 
-O pedido da logística depende de **estabilidade**, que o 0092 apresentou: um
+O pedido da logística depende de **estabilidade**, que o assunto 0092 apresentou: um
 método é estável quando elementos com chave **igual** saem na mesma ordem
 relativa em que entraram (FEOFILOFF, 2009). Se três pedidos de Recife chegaram
 como R1, R3 e R6, um método estável que ordena por cidade devolve R1, R3, R6.
 Um instável pode devolver R3, R1, R6. Num vetor de `int` isso não faz
 diferença, porque dois 7 são indistinguíveis. Num vetor de `struct`, em que a
-chave é só um dos campos, faz toda a diferença: os outros campos revelam a
-troca.
+chave é só um dos campos, faz: os outros campos revelam a troca.
 
 Além da estabilidade, três critérios pesam (ZIVIANI, 2010, cap. 4). O
 primeiro é o **custo** no melhor, no médio e no pior caso; o pior caso importa
@@ -2508,7 +2508,7 @@ mesma convenção do `strcmp` (CPPREFERENCE, s.d.).
 A norma do C não diz qual algoritmo a `qsort` usa, e por isso não promete
 estabilidade. Se a ordem dos empatados importa, ponha o desempate dentro da
 própria função de comparação: compare a cidade e, se empatar, compare o
-horário. Essa é uma **chave composta** (0180) (LINUX MAN-PAGES, s.d.). Para
+horário. Essa é uma **chave composta** (assunto 0180) (LINUX MAN-PAGES, s.d.). Para
 buscar num vetor ordenado pela mesma função, a `stdlib.h` traz a **`bsearch`**,
 uma busca binária genérica que recebe a mesma função de comparação (CELES;
 RANGEL, 2002).
@@ -2526,7 +2526,7 @@ selection, com trocas de longa distância, entrega R3 antes de R1:
 
 <p align="center"><img src="material/0096-ideia.svg" alt="Diagrama da ideia: Comparando: estabilidade, custo e qsort" width="858"></p>
 
-O desempate pelo horário vai na `compara`, e o `qsort` resolve:
+O desempate pelo horário vai na `compara`, e a `qsort` resolve:
 
 ```c
 #include <stdio.h>
@@ -2595,7 +2595,7 @@ bubble e insertion fazem uma passada e o quick com pivô no fim cai no pior
 caso.
 
 A ordem de chegada cabe como desempate na `compara`, então o caminho termina
-no `qsort`:
+na `qsort`:
 
 <p align="center"><img src="material/0096-fluxograma.svg" alt="Fluxograma: Comparando: estabilidade, custo e qsort" width="706"></p>
 
@@ -3829,8 +3829,8 @@ teste `L = 1, 8, 16, 32` num vetor aleatório de 10.000.
 
 As comparações quase não mudam (às vezes até sobem um pouco), mas o tempo de
 relógio costuma cair, com o melhor valor em geral entre 8 e 32: o insertion
-não tem recursão nem chamadas, e pedaços pequenos cabem inteiros no cache. As bibliotecas de verdade fazem
-isso.
+não tem recursão nem chamadas, e pedaços pequenos cabem inteiros no cache. As
+bibliotecas de verdade fazem isso.
 
 </details>
 
@@ -3863,10 +3863,10 @@ devolve 0 com números diferentes. Depois ordene `52 18 33 7 41 26 60 12` com
 60 52 41 33 26 18 12 7
 ```
 
-A errada devolve só 0 ou 1, nunca negativo: quando `a > b`, ela diz ao
+A errada devolve só 0 ou 1, nunca negativo: quando `a > b`, ela diz à
 `qsort` que empatam. O contrato fica inconsistente (se `a` empata com `b` e
 `b` empata com `c`, `a` deveria empatar com `c`), e o resultado depende de
-como a biblioteca implementa o `qsort`: pode sair certo num computador e
+como a biblioteca implementa a `qsort`: pode sair certo num computador e
 errado em outro. Por isso o teste olha a **compara**, não só o vetor
 ordenado. A certa é `int x = *(const int *) a, y = *(const int *) b; return
 (x < y) - (x > y);`, que devolve -1, 0 ou 1 sem risco de estouro.
@@ -4142,7 +4142,7 @@ Qual dos algoritmos abaixo apresenta o menor custo (em termos de número movimen
 
 <details><summary>Gabarito</summary>
 
-**D.** seleção faz no máximo n-1 trocas; heap e merge movem O(n log n) Assunto 0092.
+**D.** Seleção faz no máximo n-1 trocas; heap e merge movem O(n log n). Assunto 0092.
 
 </details>
 
@@ -4164,7 +4164,7 @@ Pode-se dizer que:
 
 <details><summary>Gabarito</summary>
 
-**C.** I falsa (sequencial vale em ordenado), II falsa (busca em vetor ordenado é O(log n)), III verdadeira (varredura O(n)) Assunto 0089.
+**C.** I falsa (sequencial vale em ordenado), II falsa (busca em vetor ordenado é O(log n)), III verdadeira (varredura O(n)). Assunto 0089.
 
 </details>
 
@@ -4181,7 +4181,7 @@ Considerando um array R que contém 1.000.000 de chaves ordenadas, assinale o n�
 
 <details><summary>Gabarito</summary>
 
-**B.** floor(log2 1.000.000)+1 = 20 Assunto 0090.
+**B.** ⌊log2 1.000.000⌋+1 = 20. Assunto 0090.
 
 </details>
 
@@ -4197,7 +4197,7 @@ Qual dos algoritmos abaixo apresenta o menor custo (em termos de número compara
 
 <details><summary>Gabarito</summary>
 
-**C.** inserção faz cerca de n comparações; heap e quick fazem n log n ou pior; seleção n² Assunto 0093.
+**C.** Inserção faz cerca de n comparações; heap e quick fazem n log n ou pior; seleção, n². Assunto 0093.
 
 </details>
 
@@ -4219,7 +4219,7 @@ Marque a alternativa CORRETA:
 
 <details><summary>Gabarito</summary>
 
-**B.** I falsa (pior caso n), II verdadeira, III falsa (mesma contagem) Assunto 0089.
+**B.** I falsa (pior caso n), II verdadeira, III falsa (mesma contagem). Assunto 0089.
 
 </details>
 
@@ -4239,7 +4239,7 @@ Qual das seguintes afirmações está CORRETA sobre a fase de partição?
 
 <details><summary>Gabarito</summary>
 
-**A.** 18 (índice 3) e 13 (índice 4) separam maiores à esquerda e menores à direita Assunto 0095.
+**A.** 18 (índice 3) e 13 (índice 4) separam maiores à esquerda e menores à direita. Assunto 0095.
 
 </details>
 

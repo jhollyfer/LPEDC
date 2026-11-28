@@ -20,9 +20,9 @@ o fim. Para **buscar**, percorra só essa lista. Para **remover**, faça a
 remoção de lista que você já conhece, guardando o nó anterior para religar o
 `prox` (CELES; RANGEL, 2002).
 
-Quanto custa buscar? Depende do tamanho da lista do balde. Se a função espalha
+O custo da busca depende do tamanho da lista do balde. Se a função espalha
 bem, as `n` chaves se dividem por igual entre os `m` baldes, e cada lista tem
-em média `α = n / m` nós, o fator de carga do 0105. A busca então gasta um
+em média `α = n / m` nós, o fator de carga do assunto 0105. A busca então gasta um
 passo para calcular o balde e mais α para percorrer a lista: Θ(1 + α) na
 média (CORMEN et al., 2024, cap. 11). Se você aumenta `m` sempre que `n`
 cresce, α fica parado num valor constante, e a busca passa a custar O(1) na
@@ -53,8 +53,8 @@ memória, sem ninguém apontando para elas (CELES; CERQUEIRA; RANGEL, 2016).
 
 {{exemplo}}
 
-O hortifrúti guarda o estoque em 5 baldes, com o hash polinomial do 0105.
-Banana, uva, pera, kiwi, manga e caju caem em 4, 2, 4, 1, 1 e 4; cada nova
+O hortifrúti guarda o estoque em 5 baldes, com o hash polinomial do assunto
+0105. Banana, uva, pera, kiwi, manga e caju caem em 4, 2, 4, 1, 1 e 4; cada nova
 entra no início. Buscar "kiwi" vai ao balde 1 e faz 2 comparações:
 
 {{ideia}}

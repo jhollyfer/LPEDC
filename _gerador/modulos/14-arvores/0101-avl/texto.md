@@ -1,8 +1,8 @@
 ## 0101 · AVL: balanceamento e rotações
 
 A lanchonete numera os pedidos 10, 20, 30, 40 e assim por diante, sempre em
-ordem crescente. Numa BST comum (0099), cada pedido vira filho direito do
-anterior, e a árvore se degenera numa lista de altura n - 1. Com mil pedidos,
+ordem crescente. Numa BST comum (assunto 0099), cada pedido vira filho direito
+do anterior, e a árvore se degenera numa lista de altura n - 1. Com mil pedidos,
 achar o último custa mil comparações, e a promessa de O(log n) vai embora. O
 problema não está na busca, mas na forma da árvore, que depende da ordem de
 chegada. Falta uma BST que não deixe a forma piorar.
@@ -54,12 +54,12 @@ tabela resume os quatro casos:
 | esquerda-direita | +2 | -1 (esquerdo) | à esquerda no filho, depois à direita no nó |
 | direita-esquerda | -2 | +1 (direito) | à direita no filho, depois à esquerda no nó |
 
-A AVL não é a única árvore que se equilibra. A **árvore rubro-negra** (0177)
-e a **árvore B** (0146) também garantem O(log n), com regras diferentes
-(CORMEN et al., 2024, caps. 13 e 18).
+A AVL não é a única árvore que se equilibra. A **árvore rubro-negra** (assunto
+0177) e a **árvore B** (assunto 0146) também garantem O(log n), com regras
+diferentes (CORMEN et al., 2024, caps. 13 e 18).
 
 > [!WARNING]
-> No zigue-zague, a rotação simples **não conserta**: só espelha o problema.
+> No zigue-zague, a rotação simples **não conserta**.
 > Por isso o código olha o fator do **filho**. E ligue a nova raiz de volta no
 > pai (`return rot_esquerda(r)`); senão o pai aponta para o nó que desceu.
 

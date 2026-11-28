@@ -2,21 +2,21 @@
 
 Os tempos da corrida de rua, em minutos, chegaram nesta ordem: 52, 18, 73,
 40, 91, 25 e 66. Você quer o ranking em ordem crescente, no próprio vetor,
-sem alocar outro, e com O(n log n) garantido. O merge sort (0094) garante o
-tempo, mas pede um rascunho; o quick sort (0095) dispensa o rascunho, mas
-pode cair em O(n²). O heap do 0102 resolve as duas exigências de uma vez.
+sem alocar outro, e com O(n log n) garantido. O merge sort (assunto 0094)
+garante o tempo, mas pede um rascunho; o quick sort (assunto 0095) dispensa o
+rascunho, mas pode cair em O(n²). O heap do assunto 0102 resolve as duas
+exigências de uma vez.
 
-A ideia parte de uma observação. O heap entrega o maior elemento em
-O(log n). Se você tirar os n elementos um a um, eles saem do maior para o
-menor, já em ordem. Esse é o **heapsort**: ordenar tirando o máximo
-do heap n vezes (CORMEN et al., 2024, cap. 6). O truque que dispensa o
-segundo vetor é este: a cada máximo que sai, o heap encolhe uma casa, e a
-casa que ficou livre no fim do vetor é exatamente a posição final daquele
-máximo. O heap e a parte ordenada dividem o mesmo vetor.
+O heap entrega o maior elemento em O(log n). Se você tirar os n elementos um
+a um, eles saem do maior para o menor, já em ordem. Esse é o **heapsort**:
+ordenar tirando o máximo do heap n vezes (CORMEN et al., 2024, cap. 6). O
+truque que dispensa o segundo vetor é este: a cada máximo que sai, o heap
+encolhe uma casa, e a casa que ficou livre no fim do vetor é a posição final
+daquele máximo. O heap e a parte ordenada dividem o mesmo vetor.
 
 O método tem duas fases. A **fase 1 constrói o heap** dentro do vetor
 bagunçado. Inserir um elemento por vez funcionaria, mas há um jeito mais
-barato: fazer cada **pai** descer, como na remoção do 0102, começando pelo
+barato: fazer cada **pai** descer, como na remoção do assunto 0102, começando pelo
 último pai, no índice `n / 2 - 1`, e voltando até a raiz. As folhas, que são
 a metade final do vetor, já são heaps de um elemento só e não precisam de
 nada. Como a maioria dos nós está nos níveis de baixo e desce pouco, a fase
@@ -35,12 +35,11 @@ o 91 troca com o 66 e fica no fim; o 66 desce pelo maior filho, o 73.
 O custo sai das duas fases. A fase 1 é O(n). A fase 2 faz n - 1 descidas, e
 cada uma desce no máximo log₂ n níveis. O total é **O(n log n)** em
 **todos** os casos, porque nenhuma entrada força o heap a ficar mais alto
-(TENENBAUM; LANGSAM; AUGENSTEIN, 1995, cap. 6). É a garantia do merge sort
-sem o rascunho do merge sort.
+(TENENBAUM; LANGSAM; AUGENSTEIN, 1995, cap. 6).
 
 Duas propriedades completam o retrato. O heapsort é **in-place**: usa O(1)
 de memória extra e nem precisa de recursão, porque a descida é um laço. E
-não é **estável** (o termo está no 0092): as trocas entre a raiz e o fim do
+não é **estável** (o termo está no assunto 0092): as trocas entre a raiz e o fim do
 vetor atravessam longas distâncias e podem inverter chaves iguais. Mesmo com
 a garantia, na prática o quick sort costuma ser mais rápido, porque acessa
 posições vizinhas da memória e aproveita melhor o cache do processador,

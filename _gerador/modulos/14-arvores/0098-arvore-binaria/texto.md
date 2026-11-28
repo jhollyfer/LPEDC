@@ -45,10 +45,10 @@ de chegada, todos os nós de um nível saem antes dos nós do nível seguinte.
 
 A conta do churrasco vira uma **árvore de expressão**: os operadores ficam nos
 nós internos e os números nas folhas. Cada percurso dela produz uma notação
-conhecida, e a pós-ordem dá exatamente a pós-fixa do assunto 0084. Isso não é
-coincidência: o `*` só pode ser aplicado depois que as duas subárvores foram
-calculadas, e a pós-ordem visita a raiz depois das duas (TENENBAUM; LANGSAM;
-AUGENSTEIN, 1995, cap. 5).
+conhecida, e a pós-ordem dá a pós-fixa do assunto 0084. O motivo é que o `*`
+só pode ser aplicado depois que as duas subárvores foram calculadas, e a
+pós-ordem visita a raiz depois das duas (TENENBAUM; LANGSAM; AUGENSTEIN, 1995,
+cap. 5).
 
 | Percurso | Ordem | Em `(8-3)*(4+2)` |
 | --- | --- | --- |

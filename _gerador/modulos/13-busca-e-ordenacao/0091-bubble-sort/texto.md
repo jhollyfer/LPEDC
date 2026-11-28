@@ -2,14 +2,14 @@
 
 No app de delivery, cinco restaurantes prometem entregar em 42, 17, 35, 8 e 23
 minutos. Para mostrar do mais rápido ao mais lento, o vetor precisa estar
-**ordenado**. Ordenar também é o que libera a busca binária do 0090, que só
+**ordenado**. Ordenar também é o que libera a busca binária do assunto 0090, que só
 funciona em vetor ordenado. O módulo apresenta vários métodos de ordenação, e
 este é o mais simples de entender.
 
 Imagine cinco pessoas numa fila, que devem ficar da mais baixa para a mais
 alta, e só podem trocar de lugar com quem está do lado. Você anda pela fila
 comparando cada par de vizinhos e, se o da esquerda for mais alto, troca os
-dois. O **bubble sort** (ordenação por bolha) faz exatamente isso: compara
+dois. O **bubble sort** (ordenação por bolha) faz isso: compara
 `v[j]` com `v[j + 1]` e troca os dois se o da esquerda for maior. Cada
 varredura do começo ao fim do vetor se chama **passada** (CELES; RANGEL,
 2002). O nome vem da imagem dos valores grandes subindo como bolhas, ou, no

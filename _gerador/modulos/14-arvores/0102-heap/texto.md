@@ -1,8 +1,8 @@
 ## 0102 · Heap e fila de prioridade
 
 No pronto-socorro, o próximo atendido é o **mais grave** de quem espera, e não
-o primeiro a chegar. A fila do 0085 não serve, porque atende por ordem de
-chegada. O que o pronto-socorro precisa é de uma estrutura em que cada item
+o primeiro a chegar. A fila do assunto 0085 não serve, porque atende por
+ordem de chegada. O pronto-socorro precisa de uma estrutura em que cada item
 entra com uma prioridade e sai sempre o de **maior** prioridade. Essa
 estrutura é a **fila de prioridade** (CORMEN et al., 2024, cap. 6).
 
@@ -10,7 +10,7 @@ As estruturas que você já conhece fazem metade do serviço. Num vetor solto,
 inserir é O(1), basta pôr no fim, mas achar o máximo exige olhar todos, O(n).
 Num vetor ordenado, tirar o máximo é O(1), mas inserir exige abrir espaço no
 lugar certo, O(n). Uma BST faz as duas em O(log n) só se estiver equilibrada,
-e para isso precisa da AVL do 0101, com ponteiros e rotações.
+e para isso precisa da AVL do assunto 0101, com ponteiros e rotações.
 
 | Onde guardar | Inserir | Tirar o máximo |
 | --- | --- | --- |
@@ -58,7 +58,7 @@ Invertendo as comparações, você tem o **heap de mínimo**, com o menor na
 raiz, útil quando a prioridade é "quem tem o menor valor", como o pedido com
 o menor prazo (FEOFILOFF, 2009). Um cuidado com o nome: este heap, a
 estrutura de dados, não tem nada a ver com o heap do `malloc`, a região de
-memória do assunto 0053. São dois usos da mesma palavra.
+memória do assunto 0053.
 
 > [!WARNING]
 > Na descida, troque com o **maior** dos filhos; trocar com o menor quebra o

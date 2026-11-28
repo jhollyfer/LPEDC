@@ -31,8 +31,8 @@ Na notação do assunto 0072, a busca sequencial é **O(n)**: o pior caso cresce
 na mesma proporção do vetor. Se a academia dobra o número de alunos, a
 catraca leva o dobro do tempo para dizer "bloqueado" a quem não está na lista
 (FEOFILOFF, 2009). Para algumas centenas de alunos, ninguém percebe. Para
-milhões de registros consultados a toda hora, isso pesa, e o 0090 mostra como
-fazer melhor quando o vetor está ordenado.
+milhões de registros consultados a toda hora, isso pesa, e o assunto 0090
+mostra como fazer melhor quando o vetor está ordenado.
 
 Dá para economizar um pouco mesmo sem ordem. O laço comum faz duas perguntas
 por volta: "`i` ainda está dentro do vetor?" e "`v[i]` é a chave?". A

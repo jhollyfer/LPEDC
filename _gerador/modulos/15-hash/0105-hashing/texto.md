@@ -3,10 +3,10 @@
 Num vetor, `v[i]` custa **O(1)**: o C calcula o endereço da posição `i` e vai
 direto a ela, sem olhar as outras. A busca sequencial e a binária não têm essa
 sorte, porque precisam comparar a chave com vários itens até achar o certo. A
-tabela hash nasce de uma pergunta simples: dá para transformar a chave num
-índice e ter o acesso direto do vetor para qualquer tipo de chave?
+tabela hash nasce de uma ideia: transformar a chave num índice e ter o acesso
+direto do vetor para qualquer tipo de chave.
 
-Quando a chave já é um número pequeno, a resposta é sim, e de graça. Com
+Quando a chave já é um número pequeno, isso sai de graça. Com
 `const char *estado[100]`, o DDD 61 serve de índice e `estado[61]` devolve "DF"
 num passo só. Isso se chama **endereçamento direto**: a chave é o próprio
 índice do vetor (TENENBAUM; LANGSAM; AUGENSTEIN, 1995, cap. 7). O exemplo A209
@@ -32,7 +32,7 @@ função que olha só a primeira letra põe "Ana" e "Alice" sempre juntas
 
 Para chave inteira, a regra mais usada é o **método da divisão**: `h(k) = k mod m`,
 que em C se escreve `k % m`. O resto da divisão por `m` sempre fica entre `0` e
-`m - 1`, que é exatamente a faixa dos baldes. A escolha de `m` pesa. Prefira um
+`m - 1`, que é a faixa dos baldes. A escolha de `m` pesa. Prefira um
 primo longe de uma potência de 2. Com `m = 2^p`, o resto guarda só os `p` bits
 de baixo da chave e ignora o resto dela: com `m = 16`, as chaves 5, 21 e 37
 caem todas no balde 5 (CORMEN et al., 2024, cap. 11). O **método da
@@ -46,11 +46,10 @@ seria um índice fora do vetor. Por isso a função lê cada letra como
 ele volta a contar do zero (aritmética módulo 2³²), e isso é definido pela
 norma; o estouro de `int` não é (KERNIGHAN; RITCHIE, 1988, seção 6.6).
 
-Agora o ponto que define todo o resto do módulo. Existem muito mais chaves
-possíveis do que baldes, então duas chaves diferentes **vão** cair no mesmo
-balde. Isso é uma **colisão**, e nenhuma função a evita para sempre (KNUTH,
-1998, seção 6.4). O que se faz é tratá-la, e os assuntos 0106 e 0107 mostram
-as duas maneiras clássicas.
+Existem muito mais chaves possíveis do que baldes, então duas chaves
+diferentes **vão** cair no mesmo balde. Isso é uma **colisão**, e nenhuma
+função a evita para sempre (KNUTH, 1998, seção 6.4). O que se faz é tratá-la,
+e os assuntos 0106 e 0107 mostram as duas maneiras clássicas.
 
 O aperto da tabela tem nome: **fator de carga**, `α = n / m`, o número de itens
 dividido pelo número de baldes, ou quantos itens cabem em média em cada balde.

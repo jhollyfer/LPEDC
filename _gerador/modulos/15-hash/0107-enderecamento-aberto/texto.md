@@ -31,7 +31,7 @@ posição livre e grava ali. **Buscar** sonda até achar a chave ou até cair nu
 posição **livre**. Parar na livre é seguro: se a chave existisse, a inserção
 teria parado nessa vaga ou antes dela (ZIVIANI, 2010, cap. 5).
 
-**Remover** é onde mora a pegadinha. Se você esvazia a vaga, quebra a
+A pegadinha está em **remover**. Se você esvazia a vaga, quebra a
 sequência de quem passou por ela para chegar mais longe. A solução é uma
 terceira marca, além de livre e ocupada: **removida**, chamada de **lápide**
 (*tombstone*; no Cormen, `DELETED`). A busca passa reto pela lápide, como se a
@@ -49,7 +49,7 @@ de 50 (KNUTH, 1998, seção 6.4).
 Por isso, quando a ocupação passa de 70% a 75%, crie uma tabela maior e
 reinsira tudo nela (exemplo A213). Mesmo com esse cuidado, o endereçamento
 aberto costuma ganhar do encadeamento na prática: as vagas formam um bloco só
-de memória, sem `malloc` por item, e andar para a vaga seguinte aproveita a
+de memória, sem `malloc` por item, e andar para a vaga seguinte aproveita o
 cache do processador, a memória rápida que guarda os bytes vizinhos do que
 você acabou de ler (TENENBAUM; LANGSAM; AUGENSTEIN, 1995, cap. 7).
 

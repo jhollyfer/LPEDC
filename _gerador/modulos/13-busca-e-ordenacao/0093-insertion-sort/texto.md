@@ -7,8 +7,8 @@ o 9 fica no fim; o 2 atravessa a mão até a ponta esquerda.
 
 Esse é o **insertion sort** (ordenação por inserção): cada elemento novo é
 inserido no lugar certo de uma parte que já está ordenada (CORMEN et al.,
-2024, cap. 2). Como no selection sort do 0092, o vetor tem uma parte pronta à
-esquerda, `v[0..j-1]`. A diferença está no que "pronta" quer dizer. No
+2024, cap. 2). Como no selection sort do assunto 0092, o vetor tem uma parte
+pronta à esquerda, `v[0..j-1]`. A diferença está no que "pronta" quer dizer. No
 selection, a parte pronta já tem os menores do vetor inteiro, no lugar final.
 Aqui ela está só **em ordem entre si**: um valor que ainda não chegou pode
 precisar entrar no meio dela (FEOFILOFF, 2009).
@@ -35,7 +35,7 @@ Guardar `x` antes do laço é obrigatório. O primeiro deslocamento escreve em
 `v[j]`, a gaveta onde `x` estava, e sem a cópia o valor se perderia.
 
 O custo depende de quão bagunçado o vetor está. Cada deslocamento desfaz uma
-**inversão** (o par fora de ordem do 0091), como a troca do bubble sort, mas
+**inversão** (o par fora de ordem do assunto 0091), como a troca do bubble sort, mas
 com uma escrita em vez das três de uma troca. No pior caso, com o vetor ao
 contrário, cada elemento atravessa toda a parte pronta, e o total é
 `n(n - 1)/2` comparações: **O(n²)**. No melhor caso, com o vetor já ordenado,
@@ -45,7 +45,7 @@ métodos simples, e bibliotecas de ordenação o usam para pedaços pequenos, de
 16 a 32 posições, dentro de métodos mais rápidos.
 
 Duas propriedades fecham o retrato. O insertion sort é **estável** (a
-definição está no 0092): o laço para no primeiro elemento que **não** é maior
+definição está no assunto 0092): o laço para no primeiro elemento que **não** é maior
 que `x`, ou seja, para num igual, e `x` entra depois dele, mantendo a ordem de
 chegada. E ele é **online**: consegue ordenar à medida que os dados chegam,
 sem conhecer a entrada inteira, como a mão de cartas que você arruma a cada
@@ -53,7 +53,7 @@ compra (FEOFILOFF, 2009).
 
 > [!WARNING]
 > Escreva `while (i >= 0 && v[i] > x)`. Na ordem inversa, com `i = -1` o
-> programa lê `v[-1]`. O curto-circuito do `&&` (0013) protege o vetor.
+> programa lê `v[-1]`. O curto-circuito do `&&` (assunto 0013) protege o vetor.
 
 {{exemplo}}
 

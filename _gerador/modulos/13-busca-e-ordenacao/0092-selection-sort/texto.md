@@ -2,7 +2,7 @@
 
 Final da bateria de kart: os tempos da melhor volta, em segundos, foram 58, 31,
 47, 19 e 26. Para montar o pódio, ninguém compara vizinhos como no bubble
-sort do 0091. Você procura o **menor** tempo, que é o primeiro lugar. Depois
+sort do assunto 0091. Você procura o **menor** tempo, que é o primeiro lugar. Depois
 procura o menor entre os que **sobraram**, que é o segundo lugar, e segue até
 acabarem os pilotos.
 
@@ -19,7 +19,7 @@ tem o valor que deve ter no fim (FEOFILOFF, 2009). Na primeira passada dos
 tempos do kart, o menor é o 19, na gaveta 3, e ele troca de lugar com o 58 da
 gaveta 0.
 
-Repare que a busca guarda o **índice** do menor, e não o valor. É o padrão
+A busca guarda o **índice** do menor, e não o valor. É o padrão
 "maior/menor" do assunto 0025 com um detalhe a mais: para trocar no fim da
 passada, você precisa saber **onde** o menor está. Guardar só o valor 19
 responderia qual é o menor, mas não diria qual gaveta trocar.
