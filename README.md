@@ -1,7 +1,7 @@
 # LPEDC · Lógica de Programação, Estrutura de Dados e C
 
-Um livro de estudo, em português, de lógica de programação, linguagem C e estruturas de dados,
-escrito para a Prova de Conhecimentos do Mestrado do PPGI/UFAM (edital 070/2026, prova em
+Um guia prático de estudo, em português, de lógica de programação, linguagem C e estruturas de
+dados, escrito para a Prova de Conhecimentos do Mestrado do PPGI/UFAM (edital 070/2026, prova em
 27/11/2026). Começa no primeiro programa em C e vai até grafos, programação dinâmica e problemas
 NP-completos, sempre no nível que a prova cobra.
 
@@ -9,15 +9,14 @@ NP-completos, sempre no nível que a prova cobra.
 > Para estudar até a prova, comece pelo [plano dia a dia](PPGI.md#comece-aqui) do
 > [guia do PPGI](PPGI.md). A [trilha de estudo](TRILHA.md) mostra o que vem antes de quê.
 
-## Como ler este livro
+## Como usar este guia
 
-O livro tem partes e módulos. Cada **assunto** é um capítulo com número fixo (`0005 · printf`)
-e três seções, sempre nesta ordem:
+O guia tem módulos, e cada módulo tem **assuntos** com número fixo (`0005 · printf`). Todo assunto
+tem três partes, sempre nesta ordem:
 
-1. **Conceito**: a explicação em texto corrido, do problema à ideia, com a fonte de cada definição.
-   Leia com calma, como um livro.
-2. **Exemplos de uso**: um caso do dia a dia com desenho e fluxograma, e programas completos que
-   compilam sozinhos. Rode cada um, mude um valor e rode de novo.
+1. **Conceito**: a explicação completa em linguagem simples, com a fonte de cada definição.
+2. **Exemplo**: um caso do dia a dia com desenho, fluxograma e um programa que compila sozinho.
+   Rode, mude um valor e rode de novo. Outros programas prontos do assunto ficam em `material/`.
 3. **Exercícios**: do ★☆☆ (aquecimento) ao ★★★ (desafio). Cada um é um arquivo em `material/` com
    o esqueleto e as dicas; resolva sem olhar a resposta, que fica em `_respostas/`.
 
@@ -322,7 +321,7 @@ A ordem do sumário é a ordem de estudo: os módulos com ★ são bônus e entr
 
 <!-- sumario:fim -->
 
-### Depois do último capítulo
+### Depois do último assunto
 
 Treine no ritmo da prova:
 

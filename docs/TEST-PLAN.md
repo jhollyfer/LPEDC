@@ -36,9 +36,9 @@ resposta é conferida). Passa com `<modulo>: 0 com problema`.
 ## 3.2 Leitor do curso
 
 `node _gerador/conteudo.mjs --check` confere o índice dos Markdown e o sumário.
-No navegador, abra o prefácio e siga para o primeiro módulo. Avance um capítulo, volte e recarregue a rota.
+No navegador, abra o início do guia e siga para o primeiro módulo. Avance um assunto, volte e recarregue a rota.
 Confira figuras, código, tabelas e gabaritos. Abra um documento de uma subpasta pelo acervo.
-Na trilha do quiz, confira se **Estudar no curso** abre o capítulo correspondente.
+Na trilha do quiz, confira se **Estudar no curso** abre o assunto correspondente.
 
 ## 4. Definição de pronto
 

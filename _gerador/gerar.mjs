@@ -13,8 +13,9 @@
 //   npm run gerar -- 03-     só o módulo 03 (o .md e os desenhos)
 //   npm run gerar -- 0016    só o módulo do assunto 0016, redesenhando só a 0016
 //
-// Cada assunto sai inteiro, como um capítulo: ### Conceito, ### Exemplos de uso e
-// ### Exercícios, um depois do outro. No texto.md, o que vem antes de {{exemplo}}
+// Cada assunto sai inteiro, em três seções: ### Conceito, ### Exemplo e
+// ### Exercícios, uma depois da outra. O exemplo é o do texto.md; os programas A
+// ficam em material/ e a página só aponta para eles. No texto.md, o que vem antes de {{exemplo}}
 // é o conceito e o que vem depois é o exemplo trabalhado; {{ideia}} e
 // {{fluxograma}} viram as imagens. No modulo.md, {{indice}} vira a tabela de
 // assuntos e {{assuntos}} vira os assuntos em ordem, com a lista prática no fim.
@@ -121,7 +122,14 @@ const exercicio = (caminho, nome) => {
 }
 
 // exemplos (A) e exercícios (E) de um assunto
-const exemplosDoAssunto = (pasta) => ARQUIVOS[pasta.slice(0, 4)].A.map((a) => exemplo(a, a).join('\n')).join('\n\n')
+// os programas A não entram na página: só o nome e o título, com link para o arquivo
+const exemplosDoAssunto = (pasta) => {
+  const itens = ARQUIVOS[pasta.slice(0, 4)].A.map((a) => {
+    const titulo = exemplo(a, a)[0].replace(/^\*\*Exemplo \S+ · /, '').replace(/\*\*$/, '')
+    return `- [\`${a}\`](material/${a}): ${titulo}`
+  })
+  return itens.length ? ['Mais exemplos para rodar:', '', ...itens].join('\n') : ''
+}
 const exerciciosDoAssunto = (pasta) => ARQUIVOS[pasta.slice(0, 4)].E.map((a) => exercicio(a, a).join('\n')).join('\n\n')
 
 // Lista prática do módulo: material/P????.c vira a seção "Lista do módulo",
@@ -220,7 +228,7 @@ for (const modulo of readdirSync(pastaModulos).filter((n) => /^\d{2}-/.test(n)).
     capitulos.push([
       `## ${titulo}`, '',
       '### Conceito', '', conceito, '',
-      '### Exemplos de uso', '', trabalhado, '', exemplosDoAssunto(pasta), '',
+      '### Exemplo', '', trabalhado, '', exemplosDoAssunto(pasta), '',
       '### Exercícios', '', exerciciosDoAssunto(pasta),
     ].join('\n'))
   }
@@ -229,7 +237,7 @@ for (const modulo of readdirSync(pastaModulos).filter((n) => /^\d{2}-/.test(n)).
   const secaoLista = lista(modulo)
   const assuntosMd = [
     '> [!NOTE]',
-    '> Cada assunto é um capítulo: **Conceito** (a explicação), **Exemplos de uso** (programas que compilam sozinhos: rode com o comando abaixo de cada um e compare com a saída no fim do código) e **Exercícios** (cada um é um arquivo em `material/` com o esqueleto, as dicas e o espaço para a resposta; resoluções em `_respostas/' + modulo + '/`).',
+    '> Cada assunto tem três partes: **Conceito** (a explicação), **Exemplo** (um programa que compila sozinho: rode e compare com a saída no fim do código) e **Exercícios** (cada um é um arquivo em `material/` com o esqueleto e o espaço para a resposta; resoluções em `_respostas/' + modulo + '/`).',
     '',
     capitulos.join('\n\n---\n\n'),
     ...(secaoLista ? ['', '---', '', secaoLista.trimEnd()] : []),
@@ -247,7 +255,7 @@ for (const modulo of readdirSync(pastaModulos).filter((n) => /^\d{2}-/.test(n)).
 writeFileSync(join(MAT, 'legenda.svg'), desenharLegenda())
 
 // Sumário do README: a rota do jogo (fases.json), mundo por mundo, cada módulo
-// com seus assuntos e o link direto para o capítulo. Fica entre os marcadores
+// com seus assuntos e o link direto para cada um. Fica entre os marcadores
 // <!-- sumario:inicio --> e <!-- sumario:fim -->.
 const sumario = () => {
   const linhas = []

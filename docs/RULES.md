@@ -42,8 +42,9 @@ O sumário completo (módulos, assuntos e números) está em
 
 ## 3. Cada assunto (texto.md)
 
-Cada assunto é um **capítulo de livro**: no `.md` do módulo ele sai inteiro, com `### Conceito`,
-`### Exemplos de uso` e `### Exercícios`, um depois do outro (`DECISIONS.md` #13). O `texto.md`
+O curso é um **guia prático**: cada assunto mostra o conceito, um exemplo e parte para o
+exercício (`DECISIONS.md` #16). No `.md` do módulo ele sai inteiro, com `### Conceito`,
+`### Exemplo` e `### Exercícios`, um depois do outro. O `texto.md`
 alimenta as duas primeiras; o marcador `{{exemplo}}` separa uma da outra. Modelo:
 `_gerador/modulos/01-fundamentos/0005-printf/texto.md`.
 
@@ -79,9 +80,11 @@ Uma frase que puxa o fluxograma:
 {{fluxograma}}
 ```
 
-- **Lê como livro.** O conceito é texto corrido, em parágrafos que se encadeiam: o problema, a
-  intuição, a definição e as peças uma de cada vez, cada uma com um exemplo pequeno e o porquê.
-  Quem lê não precisa adivinhar nada: todo termo é explicado na primeira vez que aparece. Nada de
+- **Detalhado, em linguagem simples.** O conceito é texto corrido e direto: o que a coisa é, para
+  que serve e como se usa, uma peça por parágrafo, cada uma com um exemplo pequeno e o porquê.
+  Frase curta, uma ideia por frase, palavra do dia a dia; sequência de passos se escreve na ordem
+  em que acontece (pode ser lista numerada). O detalhe técnico fica todo, sem tom de narrativa e
+  sem as palavras "livro" e "capítulo". Todo termo é explicado na primeira vez que aparece. Nada de
   glossário em tópicos (`- **termo**: ...`); o `conferir-texto.py` reprova conceito com menos de 4
   parágrafos corridos ou com mais de 3 tópicos desse tipo.
 - **Fonte dentro do texto.** A frase que define ou afirma algo de livro termina com a obra, no
@@ -96,8 +99,9 @@ Uma frase que puxa o fluxograma:
   diagrama da ideia e o fluxograma mostram o **mesmo cenário com os mesmos valores**.
 - Assunto difícil (ponteiros, recursão, árvores) pode ter `### Passo a passo` depois do código,
   com um teste de mesa em tabela; o gerador o rebaixa para `####`.
-- O gerador cuida do resto: os exemplos A entram em "Exemplos de uso" e os exercícios E em
-  "Exercícios", no mesmo assunto.
+- O gerador cuida do resto: o exemplo do `texto.md` entra em "Exemplo", seguido de uma lista com
+  o nome e o link dos programas A (o código deles fica só em `material/`), e os exercícios E entram
+  em "Exercícios", no mesmo assunto.
 
 Estilo de escrita: frases curtas, voz ativa, sem emoji, sem "Neste assunto veremos". Frases de ligação entre as peças da explicação são bem-vindas; o que se corta é enchimento. Sem vícios de
 linguagem ("onde" como coringa, "de forma X", "através de", "realizar", "possuir", "vale
@@ -245,7 +249,7 @@ originais, normas, K&R, cppreference, man pages)
 ```
 
 O gerador troca `{{assuntos}}` pelos assuntos em ordem, cada um como `## NNNN · Título` com
-`### Conceito`, `### Exemplos de uso` e `### Exercícios`, e pela `## Lista do módulo` no fim.
+`### Conceito`, `### Exemplo` e `### Exercícios`, e pela `## Lista do módulo` no fim.
 Desafios, "Questões do POSCOMP", "Questões de provas do PPGI" e "Questões no estilo da prova" ficam
 em `##`.
 
@@ -284,3 +288,4 @@ Exceção: as questões das provas do PPGI/UFAM entram na íntegra, por decisão
 | 2026-11-10 | 4 exercícios por assunto, só de escrever código, com enunciado e saída esperada; sem dicas |
 | 2026-11-13 | Módulo em três partes (conceitos, exemplos, exercícios); conceito em tópicos com fonte citada; um WARNING só, sem TIP e NOTE |
 | 2026-11-13 | Assunto como capítulo de livro (conceito, exemplos, exercícios juntos); conceito em texto corrido com fonte, não em tópicos (`DECISIONS.md` #13) |
+| 2026-11-29 | Guia prático no lugar de livro: conceito detalhado em linguagem simples, um exemplo na página, programas A só por link (`DECISIONS.md` #16) |
