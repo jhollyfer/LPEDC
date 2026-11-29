@@ -40,7 +40,8 @@ ordem, que não é a ordem em que você lê a linha (CARVALHO, 2010):
 O passo é a última parte do cabeçalho, mas só acontece depois do corpo.
 
 O `for` é o `while` de cima escrito de outro jeito. O compilador trata os
-dois do mesmo jeito (KERNIGHAN; RITCHIE, 1988, cap. 3). Você escolhe pelo que
+dois do mesmo jeito (KERNIGHAN; RITCHIE, 1988, cap. 3). A única diferença
+aparece com o `continue` (assunto 0023): no `for`, o passo ainda roda. Você escolhe pelo que
 fica mais fácil de ler. Use `for` quando há um contador com começo, fim e
 passo conhecidos, como o carnê. Use `while` quando você só sabe a condição de
 parada, como no cofrinho do assunto 0020, em que o número de meses é a

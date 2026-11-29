@@ -61,8 +61,8 @@ multiplicação e um deslocamento. O processador faz as duas bem mais depressa q
 > [!WARNING]
 > O produto **tem que ser `uint32_t`**. A constante 2654435769 não cabe em `int`. Sem o `u`, ela
 > é `long`: `k * 2654435769` sai com 64 bits e, com `k = 10`, o `>> (32 - 4)` devolve 98, não 2.
-> Guardada num `int`, ela vira -1640531527 (o gcc avisa). Aí o produto estoura já com `k = 48`,
-> e isso é comportamento indefinido. Outra coisa: pegue os bits **de cima** (`>> (32 - p)`), não
+> Guardada num `int`, ela vira -1640531527 (o gcc avisa). Se `k` também for `int`, o produto estoura já
+> com `k = 2`, e isso é comportamento indefinido. Outra coisa: pegue os bits **de cima** (`>> (32 - p)`), não
 > os de baixo (`& (m - 1)`). Os de baixo repetem o problema da divisão por 2^p.
 
 {{exemplo}}

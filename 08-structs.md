@@ -697,7 +697,7 @@ entrega o endereço de uma memória que já foi liberada. A struct que precisa c
 depois da função vai para o heap, ou é devolvida por valor, como cópia.
 
 Há também o custo. Passar por valor copia a struct **a cada chamada**. Um `Cartao` de 48 bytes
-pesa pouco. Mas uma struct com `double leituras[1000]` copia 8016 bytes toda vez, contra os 8
+pesa pouco. Mas uma struct com `double leituras[1000]` copia mais de 8000 bytes toda vez, contra os 8
 bytes de um ponteiro. Por isso struct grande é passada por ponteiro mesmo quando a função só
 precisa ler. Nesse caso, escreva `const Cartao *c`. O `const` avisa a quem lê que a função não
 muda nada, e faz o compilador barrar uma mudança por engano (CELES; RANGEL, 2002).
@@ -1336,7 +1336,8 @@ comparam o bit 0 de um número com o bit 0 do outro, o bit 1 com o bit 1, e assi
 (BACKES, 2013). O `&` (E) dá 1 só se os dois bits são 1. O `|` (OU) dá 1 se algum deles é 1. O
 `^` (OU exclusivo) dá 1 se os bits são diferentes. O `~` (NÃO) inverte cada bit de um número só.
 Os deslocamentos movem a fileira inteira. `a << 1` anda uma casa para a esquerda e multiplica
-por 2. `a >> 1` anda uma casa para a direita e divide por 2, com divisão inteira. Com o
+por 2. `a >> 1` anda uma casa para a direita e divide por 2, com divisão inteira. Isso vale
+para `unsigned` e para valor que não é negativo. Com o
 deslocamento você escreve uma expressão muito usada: `1u << n` é o número com só o bit `n`
 ligado. A tabela resume os operadores, com `a = 0110` (6) e `b = 0011` (3):
 

@@ -62,7 +62,7 @@ compactado guarda a árvore, ou guarda as frequências e a regra de desempate
 
 {{exemplo}}
 
-A placa `BANANA NA CABANA` tem 16 letras e só 5 símbolos: A = 7, N = 4, B = 2, espaço =
+A placa `BANANA NA CABANA` tem 16 caracteres e só 5 símbolos: A = 7, N = 4, B = 2, espaço =
 2 e C = 1. C e espaço viram 3. Com o B, 5. Com o N, 9. Com o A, a raiz 16. O A ganha `0`
 e o C, `1110`:
 

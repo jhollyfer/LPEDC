@@ -42,8 +42,8 @@ lugares, você precisa corrigir todos quando algo muda. No módulo 04 o sorteio
 vira uma **função** chamada `lancar()`, escrita uma vez e usada em todos os
 lugares, e o programa fica menor.
 
-Por fim, como este laço termina. Ele sempre termina, porque a cada lançamento
-há chance de sair o ponto ou o 7. Mas isso só vale se as duas saídas
+Por fim, como este laço termina. Na prática ele termina, porque a cada lançamento
+há chance de sair o ponto ou o 7, e a chance de nunca sair é zero. Mas isso só vale se as duas saídas
 estiverem no código. É isso que o alerta manda conferir.
 
 > [!WARNING]

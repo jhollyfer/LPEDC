@@ -30,7 +30,7 @@ execução para execução (TENENBAUM; LANGSAM; AUGENSTEIN, 1995, cap. 6). O exe
 
 Para o tempo, `<time.h>` tem a função `clock()`, que devolve quantos tiques de processador o
 programa já gastou. A constante `CLOCKS_PER_SEC` diz quantos tiques cabem num segundo, e no
-Linux vale 1.000.000. Os dois são inteiros, e isso causa um erro comum. A conta
+Linux vale 1.000.000. No Linux os dois são inteiros, e isso causa um erro comum. A conta
 `(clock() - ini) / CLOCKS_PER_SEC` é divisão inteira e dá **0** para qualquer trecho abaixo de
 um segundo. Por isso o código põe `1000.0 *` na frente. Isso força a conta em `double` e já
 converte para milissegundos (CPPREFERENCE, s.d.). O exemplo compila sem otimização e com

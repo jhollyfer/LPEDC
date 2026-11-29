@@ -54,7 +54,7 @@ void coleta(const Trie *n, char buf[], int prof) {
 int compara(const void *a, const void *b) {
     const Sugestao *x = a, *y = b;
     if (x->vezes != y->vezes) {
-        return y->vezes - x->vezes;
+        return (y->vezes > x->vezes) - (y->vezes < x->vezes);
     }
     return strcmp(x->palavra, y->palavra);
 }

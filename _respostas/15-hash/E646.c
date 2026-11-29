@@ -14,7 +14,7 @@ int compara(const void *a, const void *b) {
     const Contagem *x = a;
     const Contagem *y = b;
     if (x->vezes != y->vezes) {
-        return y->vezes - x->vezes; // mais vezes primeiro
+        return (y->vezes > x->vezes) - (y->vezes < x->vezes); // mais vezes primeiro
     }
     return strcmp(x->palavra, y->palavra); // empate: ordem alfabética
 }

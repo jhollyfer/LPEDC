@@ -205,7 +205,7 @@ exatamente essa assinatura.
 
 <details><summary>Resposta</summary>
 
-42 está no **índice 5** (subtraia o ponteiro devolvido de `cods`); 10 dá
+42 está no **índice 5** (a conta é o ponteiro devolvido menos `cods`); 10 dá
 **NULL**. O meio fica em `(unsigned char *)v + meio * tam`. Compare
 `cmp(chave, meio)`: negativo, procure à esquerda; positivo, à direita; zero,
 achou. A busca binária em si é o assunto 0090.
@@ -375,7 +375,7 @@ printf("%td %td %d\n", (char *)(m + 1) - (char *)m,
 <details><summary>Gabarito</summary>
 
 **(D)**. O elemento de `m` é uma linha inteira (4 `int`), então `m + 1`
-anda 16 bytes. `m[0]` é o endereço do primeiro `int` da linha 0, e
+anda 16 bytes. `m[0]` é a linha 0, que decai para o endereço do primeiro `int` dela, e
 `m[0] + 1` anda 4. `*(*(m + 2) + 1)` é `m[2][1]` = 10. Veja 0047 e 0039.
 
 </details>

@@ -141,8 +141,8 @@ Hierholzer**:
    aresta livre.
 3. Dali ele faz um novo passeio fechado e o **encaixa** no circuito naquele ponto.
 
-Com lista de adjacência, o custo é O(V + E). Com matriz, procurar o próximo vizinho custa O(V)
-por vez, e o total vai a O(V²) (HIERHOLZER; WIENER, 1873).
+Com lista de adjacência, o custo é O(V + E). Com matriz, como no exemplo, procurar o próximo vizinho
+custa O(V) por vez. São umas 2E voltas, e o total vai a O(V · E) (HIERHOLZER; WIENER, 1873).
 
 > [!WARNING]
 > "Todos os graus pares" só garante o circuito se o grafo for **conexo**. Dois triângulos
@@ -2945,8 +2945,8 @@ mínima pesa 50. Entre quais valores está o ótimo? E a rota da pré-ordem?
 
 <details><summary>Resposta</summary>
 
-O ótimo é **maior que 50**: tirando uma aresta do ciclo ótimo sobra uma árvore geradora, que
-pesa pelo menos 50. A rota da pré-ordem é **no máximo 100**, duas vezes a árvore. Então 50 <
+O ótimo é **pelo menos 50**: tirando uma aresta do ciclo ótimo sobra uma árvore geradora, que
+pesa pelo menos 50. A rota da pré-ordem é **no máximo 100**, duas vezes a árvore. Então 50 ≤
 ótimo ≤ rota ≤ 100.
 
 </details>

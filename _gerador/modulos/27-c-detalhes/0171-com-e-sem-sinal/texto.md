@@ -29,8 +29,8 @@ Estourar um tipo **com sinal** é outra história. `INT_MAX + 1`, por exemplo,
 
 O perigo maior aparece quando uma expressão mistura tipos. Antes de
 calcular, o C aplica duas regras. A primeira é a **promoção inteira**: os
-tipos menores que `int` (`char`, `short`, `unsigned char`, `bool` e os
-`enum`) viram `int` antes de qualquer conta (ISO/IEC, 2018). Por isso dois
+tipos menores que `int` (`char`, `short`, `unsigned char` e `bool`) viram `int` antes de qualquer
+conta (ISO/IEC, 2018). As constantes de `enum` já são `int`. Por isso dois
 `unsigned char` valendo 200 e 100 somam 300, que é um `int`. O excesso só é
 cortado se você guardar o resultado num byte. Nesse caso sobra 44.
 

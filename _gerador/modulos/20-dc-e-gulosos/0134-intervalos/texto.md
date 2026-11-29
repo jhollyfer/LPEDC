@@ -117,7 +117,8 @@ int main(void) {
 // Reservas aceitas: 5 de 9
 ```
 
-"Começa primeiro" aceitaria a Iara e depois só o Hugo: 1 pedido em vez de 5. Depois da
+"Começa primeiro" aceitaria a Iara, que fica com a quadra das 7h às 17h, e mais ninguém: 1
+pedido em vez de 5. Depois da
 ordenação, o laço tem uma pergunta só. O caminho marcado mostra a Ana aceita e o Bruno
 recusado:
 

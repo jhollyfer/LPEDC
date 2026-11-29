@@ -737,9 +737,11 @@ Um programa que guarda dados precisa de três cuidados. O primeiro é **validar 
 O `strtod` com o teste `*fim != '\0'` impede que um "abc" digitado por engano entre na caderneta
 como R$ 0,00 (LINUX MAN-PAGES PROJECT, s.d.). Depois de gravado, o erro fica no arquivo.
 
-O segundo cuidado é **não gravar lixo**. O campo `categoria` tem 20 bytes, e "luz" ocupa só 4
-com o `'\0'`. Os outros 16 guardariam o que estivesse antes naquela parte da memória. O `memset`
-zera o campo inteiro antes do `strncpy`, e os bytes que sobram vão para o arquivo como zeros.
+O segundo cuidado é **não gravar lixo**. O `fwrite` grava os 32 bytes da struct, e 4 deles não
+são de campo nenhum: são o preenchimento entre `categoria` e `valor` (assunto 0059). Eles
+guardariam o que estivesse antes naquela parte da memória. O `memset` zera a struct inteira
+antes de preencher os campos, e esses bytes vão para o arquivo como zeros. Dentro de
+`categoria` não sobra lixo: o `strncpy` completa com `'\0'` o que vem depois de "luz".
 
 O terceiro é lembrar que **arquivo inexistente nem sempre é erro**. Se o `fopen` em `"rb"`
 devolve `NULL` no comando `lista`, quase sempre é porque ninguém anotou nada ainda. O programa
@@ -794,12 +796,12 @@ void uso(const char *programa) {
 int novo(const char *categoria, const char *texto_valor) {
     Gasto g;
     char *fim;
+    memset(&g, 0, sizeof g); // sem lixo no arquivo: zera a struct inteira
     g.valor = strtod(texto_valor, &fim);
     if (*fim != '\0' || g.valor <= 0) {
         fprintf(stderr, "Valor inválido: %s\n", texto_valor);
         return 1;
     }
-    memset(g.categoria, 0, sizeof g.categoria);          // sem lixo no arquivo
     strncpy(g.categoria, categoria, sizeof g.categoria - 1);
 
     FILE *arq = fopen(ARQUIVO, "ab"); // binário, sempre no fim

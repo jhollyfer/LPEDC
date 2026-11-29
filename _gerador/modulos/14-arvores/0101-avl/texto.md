@@ -60,6 +60,9 @@ cap. 7). A tabela resume os quatro casos:
 | esquerda-direita | +2 | -1 (esquerdo) | à esquerda no filho, depois à direita no nó |
 | direita-esquerda | -2 | +1 (direito) | à direita no filho, depois à esquerda no nó |
 
+O 0 na coluna do filho pesado só aparece na remoção (assunto 0176). Na
+inserção, o filho pesado tem sempre +1 ou -1.
+
 A AVL não é a única árvore que se equilibra. A **árvore rubro-negra** (assunto
 0177) e a **árvore B** (assunto 0146) também garantem O(log n), com regras
 diferentes (CORMEN et al., 2024, caps. 13 e 18).

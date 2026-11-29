@@ -1,7 +1,7 @@
 ## 0177 · Rubro-negra clássica
 
 Uma BST que recebe chaves quase em ordem vira uma corrente. Cada nó novo vai para a direita do
-anterior, a altura chega a n e a busca volta a custar O(n). No assunto 0145 você viu uma
+anterior, a altura chega a n - 1 e a busca volta a custar O(n). No assunto 0145 você viu uma
 solução, a rubro-negra **esquerdista** (LLRB). A prova cobra a versão **clássica**, a do Cormen.
 Ela usa as mesmas duas cores, mas tem outras regras de conserto e um ponteiro para o pai em cada
 nó.
@@ -37,8 +37,8 @@ subárvore de `x` tem pelo menos `2^bh(x) - 1` nós. Juntando as duas coisas, sa
 
 A **inserção** começa como a da BST: você desce até um lugar vazio e coloca o nó novo `z` ali.
 Depois pinta `z` de **vermelho**. O motivo: um nó vermelho não muda a contagem de pretos de
-nenhum caminho, então a propriedade 5 continua valendo. A única que pode quebrar é a 4, quando o
-pai de `z` também é vermelho. O conserto (`RB-INSERT-FIXUP`) olha o **tio** de `z`, que é o
+nenhum caminho, então a propriedade 5 continua valendo. Só duas podem quebrar: a 2, quando `z` é
+a raiz, e a 4, quando o pai de `z` também é vermelho. O conserto (`RB-INSERT-FIXUP`) olha o **tio** de `z`, que é o
 irmão do pai dele (CORMEN et al., 2024, cap. 13).
 
 Se o tio é vermelho (caso 1), não há rotação. O pai e o tio viram pretos e o avô vira vermelho.

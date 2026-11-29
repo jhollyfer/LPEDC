@@ -822,7 +822,8 @@ int main(void) {
 // Reservas aceitas: 5 de 9
 ```
 
-"Começa primeiro" aceitaria a Iara e depois só o Hugo: 1 pedido em vez de 5. Depois da
+"Começa primeiro" aceitaria a Iara, que fica com a quadra das 7h às 17h, e mais ninguém: 1
+pedido em vez de 5. Depois da
 ordenação, o laço tem uma pergunta só. O caminho marcado mostra a Ana aceita e o Bruno
 recusado:
 
@@ -1215,7 +1216,7 @@ compactado guarda a árvore, ou guarda as frequências e a regra de desempate
 
 ### Exemplo
 
-A placa `BANANA NA CABANA` tem 16 letras e só 5 símbolos: A = 7, N = 4, B = 2, espaço =
+A placa `BANANA NA CABANA` tem 16 caracteres e só 5 símbolos: A = 7, N = 4, B = 2, espaço =
 2 e C = 1. C e espaço viram 3. Com o B, 5. Com o N, 9. Com o A, a raiz 16. O A ganha `0`
 e o C, `1110`:
 

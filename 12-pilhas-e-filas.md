@@ -129,7 +129,7 @@ RANGEL, 2002).
 > [!WARNING]
 > Ler `itens[n]` antes de diminuir `n` pega a gaveta **vazia** acima do topo.
 > Aqui `n` é a próxima vaga: empilha em `itens[n]` e depois `n++`; desempilha
-> com `n--` e depois lê. Muito livro usa `topo = -1`: não misture convenções.
+> com `n--` e depois lê. Muitos autores usam `topo = -1`: não misture convenções.
 
 ### Exemplo
 
@@ -856,7 +856,7 @@ Inserir e retirar custam **O(1)**: uma conta de resto, uma atribuição e um
 ajuste de contador. Como na pilha, retirar não apaga nada. O valor fica na
 gaveta até alguém escrever por cima (FEOFILOFF, 2009). Um detalhe de
 desempenho: quando a capacidade é potência de 2, `i % 8` dá o mesmo que
-`i & 7`, e o compilador costuma fazer essa troca sozinho.
+`i & 7` para `i` que não é negativo, e o compilador costuma fazer essa troca sozinho.
 
 > [!WARNING]
 > O tamanho como `fim - inicio` dá negativo depois da volta: com início 4 e

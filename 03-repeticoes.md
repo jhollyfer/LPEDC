@@ -502,7 +502,8 @@ ordem, que não é a ordem em que você lê a linha (CARVALHO, 2010):
 O passo é a última parte do cabeçalho, mas só acontece depois do corpo.
 
 O `for` é o `while` de cima escrito de outro jeito. O compilador trata os
-dois do mesmo jeito (KERNIGHAN; RITCHIE, 1988, cap. 3). Você escolhe pelo que
+dois do mesmo jeito (KERNIGHAN; RITCHIE, 1988, cap. 3). A única diferença
+aparece com o `continue` (assunto 0023): no `for`, o passo ainda roda. Você escolhe pelo que
 fica mais fácil de ler. Use `for` quando há um contador com começo, fim e
 passo conhecidos, como o carnê. Use `while` quando você só sabe a condição de
 parada, como no cofrinho do assunto 0020, em que o número de meses é a
@@ -771,8 +772,9 @@ int main(void) {
 ```
 
 O laço tem **duas** setas de volta para "Ler preço": a do `continue`, que pula
-a soma, e a do fim normal do corpo. A **única** saída é o Sim de
-"preço == 0?", o `break`:
+a soma, e a do fim normal do corpo. A saída do desenho é o Sim de
+"preço == 0?", o `break`. O código tem mais um `break`, o da leitura que
+falha, e ele sai pelo mesmo lugar:
 
 <p align="center"><img src="material/0023-fluxograma.svg" alt="Fluxograma: Break e continue" width="726"></p>
 
@@ -1062,7 +1064,7 @@ Altura:
 
 ### Conceito
 
-Fim de semana de calor e você anotou a máxima de cada dia: 28, 31, 36, 25 e
+Dias de calor e você anotou a máxima de cada um: 28, 31, 36, 25 e
 30 °C. Agora quer saber quantos dias foram, qual a média, qual o dia mais
 quente e o mais frio, e se teve algum dia de 35 °C ou mais. O laço que lê as
 temperaturas você já sabe escrever. Falta saber o que fazer com cada valor
@@ -1541,8 +1543,8 @@ lugares, você precisa corrigir todos quando algo muda. No módulo 04 o sorteio
 vira uma **função** chamada `lancar()`, escrita uma vez e usada em todos os
 lugares, e o programa fica menor.
 
-Por fim, como este laço termina. Ele sempre termina, porque a cada lançamento
-há chance de sair o ponto ou o 7. Mas isso só vale se as duas saídas
+Por fim, como este laço termina. Na prática ele termina, porque a cada lançamento
+há chance de sair o ponto ou o 7, e a chance de nunca sair é zero. Mas isso só vale se as duas saídas
 estiverem no código. É isso que o alerta manda conferir.
 
 > [!WARNING]
@@ -2498,7 +2500,7 @@ são.
 São **11**: (3, 4, 5), (5, 12, 13), (6, 8, 10), (7, 24, 25), (8, 15, 17),
 (9, 12, 15), (10, 24, 26), (12, 16, 20), (15, 20, 25), (18, 24, 30) e (20, 21,
 29). Comece o laço de `b` em `a + 1` e o de `c` em `b + 1`. Assim cada tripla
-aparece uma vez só. Dá para tirar o terceiro laço: calcule `c * c` e
+aparece uma vez só. Dá para tirar o terceiro laço: calcule `a * a + b * b` e
 teste se é um quadrado perfeito.
 
 </details>

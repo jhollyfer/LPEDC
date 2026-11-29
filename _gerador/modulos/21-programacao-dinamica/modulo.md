@@ -203,8 +203,8 @@ só os itens `1..i` com capacidade `c`. Qual o valor de `t[4][7]`?
 <details><summary>Gabarito</summary>
 
 **(C).** A linha 4 da tabela fica `0 3 3 4 7 9 10 10`. Dois conjuntos empatam em 10:
-pesos 3 + 4 (4 + 6) e pesos 1 + 5 (3 + 7). O 13 (3 + 4 + 6) pesaria 8 kg. O 16 é a soma
-de todos os valores, sem limite de peso. Veja 0140.
+pesos 3 + 4 (4 + 6) e pesos 1 + 5 (3 + 7). O 13 (3 + 4 + 6) pesaria 8 kg. O 16 (3 + 6 + 7)
+pesaria 10 kg. Veja 0140.
 
 </details>
 

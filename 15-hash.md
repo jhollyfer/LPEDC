@@ -2041,7 +2041,7 @@ entre Ana e Bia: Ana Beto Bia
 
 O hash espalha os nomes sem ordem nenhuma. Para listar em ordem ou achar um
 intervalo, você teria de olhar a tabela inteira e ordenar. A árvore de busca
-guarda a ordem, e o percurso em ordem do assunto 0099 já resolve.
+guarda a ordem, e o percurso em ordem do assunto 0098 já resolve.
 
 </details>
 

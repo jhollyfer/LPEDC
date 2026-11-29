@@ -65,7 +65,7 @@ RANGEL, 2002).
 > [!WARNING]
 > Ler `itens[n]` antes de diminuir `n` pega a gaveta **vazia** acima do topo.
 > Aqui `n` é a próxima vaga: empilha em `itens[n]` e depois `n++`; desempilha
-> com `n--` e depois lê. Muito livro usa `topo = -1`: não misture convenções.
+> com `n--` e depois lê. Muitos autores usam `topo = -1`: não misture convenções.
 
 {{exemplo}}
 

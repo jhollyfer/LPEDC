@@ -66,7 +66,7 @@ custo quando o n dobra.
 > [!WARNING]
 > O(n) não é "sempre mais rápido" que O(n²). A notação fala do crescimento,
 > não do tempo para um n específico. Um algoritmo de 100n passos perde de um
-> de n² até n = 100. E um laço O(n) que chama, a cada volta, uma função O(n) dá
+> de n² para n menor que 100. E um laço O(n) que chama, a cada volta, uma função O(n) dá
 > **O(n²)**. É o que acontece com o `strlen(s)` na condição do `for`.
 
 {{exemplo}}

@@ -66,7 +66,8 @@ cap. 5).
 Dois números ajudam a prever o comportamento. O primeiro: uma árvore binária
 com `n` nós tem `n + 1` ponteiros `NULL`. São `2n` ponteiros no total, e só
 `n - 1` deles apontam para algum nó, porque todo nó menos a raiz tem um pai.
-O segundo: a recursão empilha altura + 1 chamadas de uma vez (TENENBAUM;
+O segundo: a recursão empilha até altura + 2 chamadas de uma vez, uma para
+cada nó do caminho mais comprido e mais uma para o `NULL` do fim (TENENBAUM;
 LANGSAM; AUGENSTEIN, 1995, cap. 7). Numa árvore equilibrada de um milhão de
 nós, isso dá uns 20 quadros na pilha. Numa árvore em fila indiana, em que
 cada nó tem um filho só, dá um milhão de quadros, e a pilha estoura.

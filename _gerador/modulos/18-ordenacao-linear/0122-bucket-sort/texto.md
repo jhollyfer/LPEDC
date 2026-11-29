@@ -40,7 +40,7 @@ assunto 0120.
 O custo depende de como os valores se espalham. Se eles estão bem distribuídos pelo intervalo e
 há uns `n` baldes, cada balde recebe em média um elemento. Ordenar baldes quase vazios é barato.
 O Cormen faz essa conta com duas suposições. A primeira: são `n` valores **uniformes** em [0,
-1), quer dizer, qualquer trecho do intervalo tem a mesma chance de receber um valor. A segunda:
+1), quer dizer, trechos de mesmo tamanho têm a mesma chance de receber um valor. A segunda:
 há `n` baldes, e `x` vai para o balde ⌊n · x⌋. Nessas condições, o custo esperado é Θ(n) (CORMEN
 et al., 2024, cap. 8).
 

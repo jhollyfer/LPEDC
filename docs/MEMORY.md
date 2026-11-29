@@ -95,8 +95,7 @@ ficou como no caderno ("setorne" na 023/2018 Q11, a alternativa truncada da 053/
   caderno e o proxy da sessão bloqueia o PDF.
 - Módulo 14: onze gabaritos de prova só com a letra (l. 435, 467, 597, 617, 681, 718, 779, 853, 980,
   1120 e 060/2019 Q02).
-- `_respostas/15-hash/E646.c` e `_respostas/22-arvores-avancadas/lista/P2229.c` ainda comparam com
-  `y->vezes - x->vezes`, a subtração que o 0096 manda evitar (o A216 e o 0108 foram trocados).
+- 0023: o fluxograma mostra só o `break` do preço zero; o código tem também o da leitura que falha.
 - Forma: letra do gabarito ora `**B.**`, ora `**(B).**`; `RULES.md` §5 pede "peça para modificar o
   programa" e também "todo exercício do zero", e §6 fala em "completar, consertar"; `PRD.md` §5
   ainda diz que o curso não tem site.

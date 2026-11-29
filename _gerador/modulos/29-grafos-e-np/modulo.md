@@ -170,8 +170,8 @@ mínima pesa 50. Entre quais valores está o ótimo? E a rota da pré-ordem?
 
 <details><summary>Resposta</summary>
 
-O ótimo é **maior que 50**: tirando uma aresta do ciclo ótimo sobra uma árvore geradora, que
-pesa pelo menos 50. A rota da pré-ordem é **no máximo 100**, duas vezes a árvore. Então 50 <
+O ótimo é **pelo menos 50**: tirando uma aresta do ciclo ótimo sobra uma árvore geradora, que
+pesa pelo menos 50. A rota da pré-ordem é **no máximo 100**, duas vezes a árvore. Então 50 ≤
 ótimo ≤ rota ≤ 100.
 
 </details>

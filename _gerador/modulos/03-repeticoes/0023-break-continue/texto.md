@@ -107,7 +107,8 @@ int main(void) {
 ```
 
 O laço tem **duas** setas de volta para "Ler preço": a do `continue`, que pula
-a soma, e a do fim normal do corpo. A **única** saída é o Sim de
-"preço == 0?", o `break`:
+a soma, e a do fim normal do corpo. A saída do desenho é o Sim de
+"preço == 0?", o `break`. O código tem mais um `break`, o da leitura que
+falha, e ele sai pelo mesmo lugar:
 
 {{fluxograma}}

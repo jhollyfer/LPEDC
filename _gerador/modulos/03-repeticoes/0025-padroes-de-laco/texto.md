@@ -1,6 +1,6 @@
 ## 0025 · Padrões de laço
 
-Fim de semana de calor e você anotou a máxima de cada dia: 28, 31, 36, 25 e
+Dias de calor e você anotou a máxima de cada um: 28, 31, 36, 25 e
 30 °C. Agora quer saber quantos dias foram, qual a média, qual o dia mais
 quente e o mais frio, e se teve algum dia de 35 °C ou mais. O laço que lê as
 temperaturas você já sabe escrever. Falta saber o que fazer com cada valor

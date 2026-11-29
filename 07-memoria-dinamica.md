@@ -111,7 +111,7 @@ que você pede (CELES; RANGEL, 2002). A tabela resume as quatro regiões:
 | **código** | as instruções e os literais (`"bom dia"`) | o compilador | o programa todo, só leitura |
 | **dados** | globais e `static` | o compilador | o programa todo |
 | **heap** | blocos pedidos com `malloc` | **você** pede e **você** devolve | até o `free` |
-| **pilha** | locais e parâmetros (os frames) | a chamada e o `return` | enquanto a função roda |
+| **pilha** | locais e parâmetros (os quadros) | a chamada e o `return` | enquanto a função roda |
 
 A coluna "Quem cria e quem apaga" traz uma responsabilidade nova para você. O C não tem
 **coletor de lixo** (*garbage collector*), quer dizer, um mecanismo que apaga sozinho o que

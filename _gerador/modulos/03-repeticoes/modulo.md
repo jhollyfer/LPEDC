@@ -155,7 +155,7 @@ são.
 São **11**: (3, 4, 5), (5, 12, 13), (6, 8, 10), (7, 24, 25), (8, 15, 17),
 (9, 12, 15), (10, 24, 26), (12, 16, 20), (15, 20, 25), (18, 24, 30) e (20, 21,
 29). Comece o laço de `b` em `a + 1` e o de `c` em `b + 1`. Assim cada tripla
-aparece uma vez só. Dá para tirar o terceiro laço: calcule `c * c` e
+aparece uma vez só. Dá para tirar o terceiro laço: calcule `a * a + b * b` e
 teste se é um quadrado perfeito.
 
 </details>

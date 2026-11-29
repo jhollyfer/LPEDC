@@ -1327,8 +1327,9 @@ Falta a potência. O C não tem operador para ela. O `^` existe, mas faz
 outra coisa (assunto 0065). Para elevar ao quadrado, multiplique, `x * x`,
 ou use a função `pow` do assunto 0010 (DEITEL; DEITEL, 2011, cap. 2).
 
-Por último, a divisão por zero. Com inteiros, ela derruba o programa na
-hora, com a mensagem `Floating point exception`. Com `double`, o programa
+Por último, a divisão por zero. Com inteiros, o padrão não diz o que
+acontece: é comportamento indefinido. No Linux x86 o programa cai na hora,
+com a mensagem `Floating point exception`. Com `double`, o programa
 continua e o resultado é `inf`, o infinito (ISO/IEC, 2018). Nos dois casos
 a conta está errada. Confira o divisor antes de dividir.
 

@@ -2311,7 +2311,7 @@ No mapa original, toda estrada está em algum ciclo (CD-Centro-Feira, Centro-Por
 Centro-Porto-Vila). Se uma estrada cai, sempre há outro caminho. A ponte nova é o único acesso à
 Ilha. Compare com o total de antes de apagar, não com `g->n`, porque no mapa original a Ilha já
 está fora. Passe só pelos pares com `b > a`, para testar cada estrada uma vez. O custo é O(E ·
-(V + E)), porque você roda uma DFS para cada estrada. Essas arestas se chamam **pontes**. Existe
+V²), porque você roda uma DFS para cada estrada, e a DFS com matriz custa O(V²). Essas arestas se chamam **pontes**. Existe
 um algoritmo com uma DFS só (Tarjan) que acha todas.
 
 </details>

@@ -57,7 +57,7 @@ Inserir e retirar custam **O(1)**: uma conta de resto, uma atribuição e um
 ajuste de contador. Como na pilha, retirar não apaga nada. O valor fica na
 gaveta até alguém escrever por cima (FEOFILOFF, 2009). Um detalhe de
 desempenho: quando a capacidade é potência de 2, `i % 8` dá o mesmo que
-`i & 7`, e o compilador costuma fazer essa troca sozinho.
+`i & 7` para `i` que não é negativo, e o compilador costuma fazer essa troca sozinho.
 
 > [!WARNING]
 > O tamanho como `fim - inicio` dá negativo depois da volta: com início 4 e
