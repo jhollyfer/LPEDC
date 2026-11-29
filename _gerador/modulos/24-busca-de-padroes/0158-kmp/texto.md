@@ -1,62 +1,66 @@
 ## 0158 · KMP
 
-A central do alarme desarma quando a senha `12123` aparece no teclado. Ela
-não guarda o histórico das teclas: só lembra quanto da senha já foi
-digitado. Você digita `1 2 1 2`, erra e aperta `1`. A central precisa
-recomeçar do zero? A força bruta recomeçaria: voltaria no texto e testaria o
-alinhamento seguinte. Só que as últimas teclas lidas, `1 2 1`, já formam o
-começo da senha, e jogar isso fora é desperdício.
+A central do alarme desarma quando a senha `12123` aparece no teclado. Ela não
+guarda o histórico das teclas. Só lembra quanto da senha já foi digitado. Você
+digita `1 2 1 2`, erra e aperta `1`. A força bruta recomeçaria do zero:
+voltaria no texto e testaria o alinhamento seguinte. Mas as últimas teclas
+lidas, `1 2 1`, já formam o começo da senha. Esquecer isso é desperdício, e a
+central não precisa recomeçar do zero.
 
-O **KMP**, de Knuth, Morris e Pratt, é a busca que nunca volta no texto: lê
-cada letra uma única vez, da esquerda para a direita, e custa **O(n + m)** em
-qualquer caso (KNUTH; MORRIS; PRATT, 1977). O segredo está numa observação
-simples. Se `k` letras já casaram e a próxima falhou, você sabe exatamente o
-que acabou de ler: as últimas `k` letras do texto são `padrao[0..k-1]`. Então
-a pergunta "quanto do que li ainda serve?" depende **só do padrão**, e pode
-ser respondida antes de olhar o texto (CORMEN et al., 2024, cap. 32).
+O **KMP**, de Knuth, Morris e Pratt, é uma busca que nunca volta no texto. Ele
+lê cada letra uma única vez, da esquerda para a direita, e custa **O(n + m)**
+em qualquer caso (KNUTH; MORRIS; PRATT, 1977). A ideia vem de uma observação
+simples. Se `k` letras já casaram, quer dizer, já foram iguais às do padrão, e
+a próxima falhou, você sabe exatamente o que acabou de ler: as últimas `k`
+letras do texto são `padrao[0..k-1]`. Então a pergunta "quanto do que li ainda
+serve?" depende **só do padrão**. Dá para responder antes de olhar o texto
+(CORMEN et al., 2024, cap. 32).
 
-A resposta tem nome. Um **prefixo próprio** de uma string é um pedaço do
-começo dela que não é ela inteira; um **sufixo** é um pedaço do fim. A
+A resposta usa três nomes. Um **prefixo próprio** de uma string é um pedaço do
+começo dela que não é ela inteira. Um **sufixo** é um pedaço do fim. A
 **borda** de uma string é o maior prefixo próprio que também é sufixo
-(SZWARCFITER; MARKENZON, 2010). Em `1212`, o prefixo `12` também fecha a
-string, então a borda é `12`. Em `121`, a borda é `1`. Em `1213`, nenhum
-prefixo próprio termina a string, e a borda é vazia, de tamanho 0. A borda
-diz quanto do casamento sobrevive a uma falha: se a central leu `1212` e a
-próxima tecla não serve, o `12` do fim ainda pode ser o começo da senha.
+(SZWARCFITER; MARKENZON, 2010). Em `1212`, o prefixo `12` também aparece no
+fim da string, então a borda é `12`. Em `121`, a borda é `1`. Em `1213`,
+nenhum prefixo próprio aparece no fim, e a borda é vazia, de tamanho 0. A
+borda diz quanto do casamento continua valendo depois de uma falha. Se a
+central leu `1212` e a próxima tecla não serve, o `12` do fim ainda pode ser o
+começo da senha.
 
 A **tabela π** (pi) guarda a borda de cada começo do padrão: `pi[j]` é o
 tamanho da borda de `padrao[0..j]`. Para `12123`, os pedaços são `1`, `12`,
-`121`, `1212` e `12123`, com bordas de tamanho 0, 0, 1, 2 e 0. Logo
-`pi = [0, 0, 1, 2, 0]`. A tabela se calcula com a mesma lógica da busca: é
-o padrão sendo procurado dentro dele mesmo, em O(m).
+`121`, `1212` e `12123`, com bordas de tamanho 0, 0, 1, 2 e 0. Então
+`pi = [0, 0, 1, 2, 0]`. A tabela é calculada com a mesma lógica da busca: você
+procura o padrão dentro dele mesmo. Isso custa O(m).
 
-Com a tabela pronta, a busca guarda um único número, `k`, quantas letras do
-padrão já casaram. Para cada letra do texto, três coisas podem acontecer. Se
-a letra é `padrao[k]`, o casamento cresce: `k++`. Se não é e `k > 0`, o
-casamento encolhe para a borda, `k = pi[k - 1]`, e a **mesma** letra é
-testada de novo; isso pode se repetir várias vezes, até a letra servir ou
-`k` chegar a 0. Se `k` chega a `m`, achou uma ocorrência, e `k` recua para
-`pi[m - 1]` para não perder ocorrências sobrepostas (CORMEN et al., 2024,
-cap. 32).
+Com a tabela pronta, a busca guarda um único número, `k`, que é quantas letras
+do padrão já casaram. Para cada letra do texto, ela faz o seguinte (CORMEN et
+al., 2024, cap. 32):
+
+1. Se a letra não é `padrao[k]` e `k > 0`, o casamento diminui para a borda:
+   `k = pi[k - 1]`. A **mesma** letra é testada de novo. Isso pode se repetir
+   várias vezes, até a letra servir ou `k` chegar a 0.
+2. Se a letra é `padrao[k]`, o casamento cresce: `k++`.
+3. Se `k` chega a `m`, a busca achou uma ocorrência. Então `k` volta para
+   `pi[m - 1]`, para não perder ocorrências sobrepostas.
 
 ```c
 while (k > 0 && texto[i] != padrao[k]) k = pi[k - 1];
 if (texto[i] == padrao[k]) k++;
 ```
 
-Volte ao alarme. As teclas `1 2 1 2` casam quatro letras, `k = 4`. A quinta
-tecla, `1`, não é o `3` esperado. A central consulta `pi[3] = 2`: o `12` do
-fim continua valendo, e `k` vira 2. Agora o `1` é testado contra
-`padrao[2]`, que é `1`, e casa. O padrão escorregou duas casas sem que a
-central relesse nada.
+Veja isso no alarme. As teclas `1 2 1 2` casam quatro letras, e `k = 4`. A
+quinta tecla, `1`, não é o `3` esperado. A central consulta `pi[3] = 2`: o
+`12` do fim continua valendo, e `k` vira 2. Depois o `1` é testado contra
+`padrao[2]`, que é `1`, e casa. O padrão andou duas posições, e a central não
+releu nenhuma tecla.
 
-Para ver por que o custo é linear, olhe o `k`. Ele sobe no máximo 1 por letra do
-texto, então sobe no máximo `n` vezes no total. Cada recuo o diminui pelo
-menos 1, e ele nunca fica negativo, então não dá para recuar mais vezes do
-que ele subiu. Somando subidas e recuos, a busca faz no máximo `2n`
-comparações. A tabela custa O(m) pelo mesmo argumento, e o total é
-O(n + m). A garantia vale para qualquer texto, inclusive os que levam a
-força bruta ao pior caso.
+O custo é linear, e o motivo está no `k`. Ele sobe no máximo 1 por letra do
+texto, então sobe no máximo `n` vezes no total. Cada recuo diminui o `k` em
+pelo menos 1, e ele nunca fica negativo. Então a busca não pode recuar mais
+vezes do que subiu. Somando subidas e recuos, ela faz no máximo `2n`
+comparações. A tabela custa O(m) pelo mesmo argumento, e o total é O(n + m).
+Essa garantia vale para qualquer texto, até para os que levam a força bruta ao
+pior caso.
 
 > [!WARNING]
 > O recuo é um `while`, não um `if`: depois de `k = pi[k - 1]` a letra pode
@@ -68,8 +72,8 @@ força bruta ao pior caso.
 {{exemplo}}
 
 A central de um alarme desarma quando a senha `12123` aparece no teclado, sem
-guardar histórico. Com as teclas `1 2 1 2 1 2 3`, a quinta tecla falha, a
-central usa `pi[3] = 2` e o padrão escorrega duas casas; a senha se completa na
+guardar histórico. As teclas são `1 2 1 2 1 2 3`. A quinta tecla falha. A
+central usa `pi[3] = 2`, e o padrão anda duas posições. A senha se completa na
 sétima tecla:
 
 {{ideia}}
@@ -153,7 +157,7 @@ int main(void) {
 
 ### Passo a passo
 
-A tabela π de `12123`; o `k` é a borda do pedaço anterior:
+Esta é a tabela π de `12123`. O `k` é a borda do pedaço anterior:
 
 | j | pedaço `p[0..j]` | `p[j]` vs `p[k]` | k depois | `pi[j]` | borda |
 | --- | --- | --- | --- | --- | --- |
@@ -163,8 +167,8 @@ A tabela π de `12123`; o `k` é a borda do pedaço anterior:
 | 3 | `1212` | `2` vs `2`: sim | 2 | 2 | `12` |
 | 4 | `12123` | `3` vs `1`: não, recua para `pi[1] = 0`; `3` vs `1`: não | 0 | 0 | nenhuma |
 
-Na busca, foram 8 comparações para 7 teclas (uma a mais pelo recuo). A força
-bruta faria 11.
+Na busca, foram 8 comparações para 7 teclas. A comparação a mais vem do recuo.
+A força bruta faria 11.
 
 O recuo é um laço **dentro** do laço do texto e mexe só em `k`. O índice `i`
 nunca anda para trás:

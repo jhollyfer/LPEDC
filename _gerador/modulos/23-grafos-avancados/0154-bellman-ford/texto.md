@@ -1,57 +1,58 @@
 ## 0154 · Bellman-Ford: pesos negativos
 
-O motoboy sai da Base e quer chegar em Casa gastando o mínimo. Alguns
-trechos coincidem com uma corrida que paga mais do que a gasolina custa. Do
-Shopping ao Centro, por exemplo, ele gasta R$ 2 e recebe R$ 6 de uma
-entrega: o **custo líquido** desse trecho é **R$ -4**. O mapa vira um grafo
-dirigido com **pesos negativos**, e um algoritmo que você conhece passa a
-errar.
+O motoboy sai da Base e quer chegar em Casa gastando o mínimo. Em alguns
+trechos ele aproveita uma corrida que paga mais do que a gasolina custa. Do
+Shopping ao Centro, por exemplo, ele gasta R$ 2 e recebe R$ 6 de uma entrega.
+O **custo líquido** desse trecho é **R$ -4**. O mapa vira um grafo dirigido
+com **pesos negativos**, e nesse tipo de grafo o Dijkstra passa a errar.
 
-O Dijkstra (assunto 0112) fixa a cada passo o vértice mais perto da origem
-e nunca mais mexe nele. Isso só é seguro se somar pesos nunca diminui um
-custo, porque aí nenhum caminho que passa por um vértice mais distante pode
-voltar mais barato (CORMEN et al., 2024, cap. 22). Com peso negativo, essa
-premissa cai. No mapa do motoboy, o Dijkstra fixa o Centro com R$ 4, direto
-da Base, antes de olhar o Shopping. Mas Base, Shopping, Centro custa
-6 - 4 = **R$ 2**. O erro se propaga, e ele diz que Casa custa R$ 12, quando
-custa R$ 10.
+O Dijkstra (assunto 0112) fixa a cada passo o vértice mais perto da origem e
+nunca mais mexe nele. Isso só é seguro se somar pesos nunca diminui um custo.
+Nesse caso, nenhum caminho que passa por um vértice mais distante pode chegar
+mais barato (CORMEN et al., 2024, cap. 22). Com peso negativo, isso deixa de
+valer. No mapa do motoboy, o Dijkstra fixa o Centro com R$ 4, direto da Base,
+antes de olhar o Shopping. Mas o caminho Base, Shopping, Centro custa
+6 - 4 = **R$ 2**. O erro passa para os vértices seguintes, e o Dijkstra diz
+que Casa custa R$ 12, quando custa R$ 10.
 
-Para consertar, é preciso uma operação que você já usou sem nome. **Relaxar**
-a aresta `u -> v` de custo `c` é perguntar: chegar a `v` passando por `u` é
-melhor do que o que eu já sei? Se `dist[u] + c < dist[v]`, sim, e você
-atualiza `dist[v]` com o valor novo e anota em `anterior[v]` que o melhor
-caminho chega por `u`. No Cormen, esse teste se chama `RELAX`, e os dois
-vetores são os atributos `v.d` e `v.π` (CORMEN et al., 2024, cap. 22).
+A correção usa uma operação que o Dijkstra já fazia, e que tem nome.
+**Relaxar** a aresta `u -> v` de custo `c` é perguntar: chegar a `v` passando
+por `u` é melhor do que o que eu já sei? A resposta é sim quando
+`dist[u] + c < dist[v]`. Nesse caso, você atualiza `dist[v]` com o valor novo
+e anota em `anterior[v]` que o melhor caminho chega por `u`. No Cormen, esse
+teste se chama `RELAX`, e os dois vetores são os atributos `v.d` e `v.π`
+(CORMEN et al., 2024, cap. 22).
 
-O **algoritmo de Bellman-Ford** não fixa ninguém cedo. Ele começa com
+O **algoritmo de Bellman-Ford** não fixa nenhum vértice cedo. Primeiro ele põe
 `dist[origem] = 0` e INFINITO para todos os outros. Depois faz **V - 1
-rodadas**, e em cada rodada relaxa **todas** as arestas do grafo, uma por
-uma, sem escolher a menor nem seguir ordem especial (BELLMAN, 1958). Um
-valor errado pode aparecer numa rodada e ser corrigido na seguinte; no
-mapa, a Casa aparece com 12 na rodada 3 e cai para 10 na rodada 4.
+rodadas**. Em cada rodada, ele relaxa **todas** as arestas do grafo, uma por
+uma, sem escolher a menor e sem ordem especial (BELLMAN, 1958). Um valor
+errado pode aparecer numa rodada e ser corrigido na seguinte. No mapa, a Casa
+aparece com 12 na rodada 3 e cai para 10 na rodada 4.
 
-V - 1 rodadas bastam porque um caminho mínimo nunca repete vértice, então
-tem no máximo V vértices e V - 1 arestas. Depois da primeira rodada, a
-primeira aresta desse caminho já foi relaxada na ordem certa; depois da
-segunda, a segunda; e assim por diante. Na rodada V - 1, o caminho inteiro
-está acertado. Se uma rodada passa sem mudar nada, as seguintes também não
-mudariam, e dá para parar antes.
+V - 1 rodadas bastam pelo seguinte motivo. Um caminho mínimo nunca repete
+vértice, então tem no máximo V vértices e V - 1 arestas. Depois da primeira
+rodada, a primeira aresta desse caminho já foi relaxada na ordem certa. Depois
+da segunda rodada, a segunda aresta. E assim por diante. Na rodada V - 1, o
+caminho inteiro está certo. Se uma rodada passa sem mudar nada, as seguintes
+também não mudariam nada, e você pode parar antes.
 
-Há um caso sem resposta. Um **ciclo negativo** é um circuito cuja soma de
-pesos é menor que zero. Se ele é alcançável da origem, dar uma volta nele
+Há um caso sem resposta. Um **ciclo negativo** é um ciclo cuja soma de pesos é
+menor que zero. Se dá para chegar nele a partir da origem, dar uma volta nele
 diminui o custo, dar duas diminui mais, e o caminho mínimo deixa de existir
 (CORMEN et al., 2024, cap. 22). O Bellman-Ford detecta isso com uma **rodada
-extra**. Depois das V - 1 rodadas, todos os caminhos mínimos já estariam
-certos; se alguma aresta ainda melhora, é porque há um ciclo negativo no
-caminho.
+extra**. Depois das V - 1 rodadas, todos os caminhos mínimos já deveriam estar
+certos. Se alguma aresta ainda melhora um valor, é porque há um ciclo negativo
+no caminho.
 
-O preço de aceitar peso negativo é o tempo. São V - 1 rodadas, cada uma
-olhando as E arestas: **O(V · E)**, contra O((V + E) log V) do Dijkstra com
-heap. A regra prática: com peso negativo, Bellman-Ford; sem ele, Dijkstra. Há
-um caso especial mais barato. Num DAG (assunto 0151), basta relaxar cada
-aresta uma vez, na ordem topológica, porque quando um vértice é processado
-tudo o que chega nele já foi. Isso dá os caminhos mínimos em O(V + E), mesmo com pesos
-negativos (CORMEN et al., 2024, cap. 22).
+Aceitar peso negativo custa tempo. São V - 1 rodadas, e cada uma olha as E
+arestas. Isso dá **O(V · E)**, contra O((V + E) log V) do Dijkstra com heap.
+Na prática, a regra é: com peso negativo, use Bellman-Ford; sem peso negativo,
+use Dijkstra. Há um caso especial mais barato. Num DAG (assunto 0151), você só
+precisa relaxar cada aresta uma vez, na ordem topológica. Isso funciona porque,
+quando um vértice é processado, tudo o que chega nele já foi processado. Assim
+os caminhos mínimos saem em O(V + E), mesmo com pesos negativos (CORMEN et
+al., 2024, cap. 22).
 
 > [!WARNING]
 > O teste `dist[u] != INFINITO` é obrigatório: `INT_MAX + (-4)` **não** estoura,
@@ -60,15 +61,15 @@ negativos (CORMEN et al., 2024, cap. 22).
 
 {{exemplo}}
 
-Um motoboy vai da Base para Casa, e alguns trechos pagam mais que a gasolina:
-do Shopping ao Centro o **custo líquido** é R$ -4. O Dijkstra diria R$ 12 até
-Casa; o certo é R$ 10. As setas mostram o custo, cada lugar a `dist` final, e
-embaixo o vetor `dist` a cada rodada:
+Um motoboy vai da Base para Casa, e alguns trechos pagam mais que a gasolina.
+Do Shopping ao Centro, o **custo líquido** é R$ -4. O Dijkstra diria R$ 12 até
+Casa, mas o certo é R$ 10. No desenho, as setas mostram o custo e cada lugar
+mostra a `dist` final. Embaixo está o vetor `dist` a cada rodada:
 
 {{ideia}}
 
-A lista de arestas começa de propósito pelas que chegam em Casa, para as
-rodadas aparecerem.
+A lista de arestas começa de propósito pelas que chegam em Casa. Nessa ordem,
+o programa precisa de várias rodadas, e dá para ver cada uma.
 
 ```c
 #include <stdbool.h>
@@ -135,15 +136,16 @@ int main(void) {
 // Até Casa (R$ 10): Base -> Shopping -> Centro -> Hospital -> Casa
 ```
 
-O fluxograma não escolhe o menor: rodadas por fora, arestas por dentro, com
-saída sem mudança ou após V - 1 rodadas. Depois vem a rodada extra:
+O fluxograma não escolhe o menor. O laço de fora conta as rodadas e o de
+dentro passa pelas arestas. Ele termina quando uma rodada não muda nada ou
+depois de V - 1 rodadas. Depois vem a rodada extra:
 
 {{fluxograma}}
 
 ### Passo a passo
 
-A Casa aparece com 12 na rodada 3 (o valor errado do Dijkstra) e cai para 10
-na rodada 4, quando a melhora do Centro chega até ela:
+A Casa aparece com 12 na rodada 3, que é o valor errado do Dijkstra. Na rodada
+4 ela cai para 10, quando a melhora do Centro chega até ela:
 
 | Rodada | O que muda | Base | Shopping | Centro | Faculdade | Hospital | Casa |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -154,4 +156,4 @@ na rodada 4, quando a melhora do Centro chega até ela:
 | 4 | Casa via Hospital: 7 + 3 | 0 | 6 | 2 | 11 | 7 | 10 |
 | 5 | nada muda: para | 0 | 6 | 2 | 11 | 7 | 10 |
 
-Com as arestas da Base primeiro na lista, uma rodada já bastaria (A308).
+Se as arestas da Base viessem primeiro na lista, uma rodada já bastaria (A308).

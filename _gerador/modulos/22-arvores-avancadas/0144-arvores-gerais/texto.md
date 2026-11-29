@@ -1,55 +1,58 @@
 ## 0144 · Árvores gerais: primeiro filho, próximo irmão
 
 O empreiteiro mandou o orçamento da reforma em tópicos. A reforma tem
-cozinha, banheiro e pintura; a cozinha tem piso e pia; o banheiro tem box e
-louças; as louças têm vaso e cuba. O total de cada tópico é a soma do que
+cozinha, banheiro e pintura. A cozinha tem piso e pia. O banheiro tem box e
+louças, e as louças têm vaso e cuba. O total de cada tópico é a soma do que
 está embaixo dele. Você quer guardar isso na memória e calcular os totais.
 
-A forma é uma árvore, mas não binária: a reforma tem três filhos, a cozinha
-tem dois, e nada impede um tópico de ter dez. Uma **árvore geral**, também
+Esse orçamento é uma árvore, mas não é binária. A reforma tem três filhos, a
+cozinha tem dois, e um tópico pode ter dez. Uma **árvore geral**, também
 chamada **n-ária**, é uma árvore em que cada nó pode ter qualquer número de
 filhos (SZWARCFITER; MARKENZON, 2010). Pastas e arquivos de um disco, o
 organograma de uma empresa e o sumário de um livro são árvores gerais.
 
-O primeiro impulso é dar a cada nó um vetor de ponteiros para os filhos,
-como o `filhos[4]` do A193, no módulo 14. Isso trava no quinto filho: o
-tópico com cinco subitens não cabe. E desperdiça memória, porque a maioria
-dos nós de uma árvore são folhas e carregam quatro ponteiros `NULL` sem uso.
-Aumentar o vetor piora o desperdício; diminuir piora a trava.
+A primeira ideia é dar a cada nó um vetor de ponteiros para os filhos, como
+o `filhos[4]` do A193, no módulo 14. Isso tem dois problemas. O primeiro é o
+limite: um tópico com cinco subitens não cabe. O segundo é o desperdício: a
+maioria dos nós de uma árvore são folhas, quer dizer, nós sem filhos, e cada
+folha carrega quatro ponteiros `NULL` sem uso. Se você aumenta o vetor, o
+desperdício cresce. Se diminui, o limite aperta.
 
-A saída é a representação **primeiro filho, próximo irmão** (*left-child,
-right-sibling*). Cada nó guarda só dois ponteiros, qualquer que seja o
-número de filhos: `filho` aponta para o primeiro filho do nó, e `irmao`
-aponta para o próximo filho do mesmo pai (CORMEN et al., 2024, cap. 10). Na
-reforma, `filho` aponta para a cozinha; a cozinha aponta, por `irmao`, para
-o banheiro; o banheiro, para a pintura; e o `irmao` da pintura é `NULL`.
+A solução é a representação **primeiro filho, próximo irmão** (*left-child,
+right-sibling*). Cada nó guarda só dois ponteiros, não importa quantos filhos
+tenha. O ponteiro `filho` aponta para o primeiro filho do nó. O ponteiro
+`irmao` aponta para o próximo filho do mesmo pai (CORMEN et al., 2024, cap.
+10). Na reforma, `filho` aponta para a cozinha. A cozinha aponta, por `irmao`,
+para o banheiro, e o banheiro aponta para a pintura. O `irmao` da pintura é
+`NULL`, porque ela é o último filho.
 
-Com isso, os filhos de um nó viram uma **lista encadeada**, que começa em
-`filho` e segue pelos `irmao` até o `NULL`. Visitar todos os filhos é
-percorrer essa lista, com o mesmo laço de sempre:
+Assim, os filhos de um nó formam uma **lista encadeada**. Ela começa em
+`filho` e segue pelos `irmao` até o `NULL`. Para visitar todos os filhos, você
+passa por essa lista com o laço de sempre:
 
 ```c
 for (const NoG *p = r->filho; p != NULL; p = p->irmao) { ... }
 ```
 
-Há um efeito curioso. Com dois ponteiros por nó, a estrutura na memória é
-uma **árvore binária**: `filho` faz o papel do ponteiro esquerdo e `irmao`,
-do direito (CELES; RANGEL, 2002). Toda árvore geral pode ser guardada como
-binária. Mas o significado muda: na binária, descer pela direita é descer um
-nível; aqui, andar pelo `irmao` é andar para o lado, no mesmo nível.
+Com dois ponteiros por nó, o que fica na memória é uma **árvore binária**:
+`filho` faz o papel do ponteiro esquerdo e `irmao`, do direito (CELES; RANGEL,
+2002). Por isso toda árvore geral pode ser guardada como binária. Mas o
+significado dos ponteiros muda. Na binária, ir para a direita é descer um
+nível. Aqui, seguir o `irmao` é andar para o lado, no mesmo nível.
 
-As funções sobre a árvore seguem um molde recursivo: resolvem o nó, pedem a
-resposta de cada filho percorrendo a lista e juntam tudo. O total de um
-tópico é o valor dele mais o total de cada filho. Essa ordem, em que os
-filhos ficam prontos antes do pai, é a **pós-ordem** (TENENBAUM; LANGSAM;
-AUGENSTEIN, 1995, cap. 5). No banheiro, a função soma o box (900) e as
-louças (700, que por sua vez já somaram vaso e cuba) e devolve 1600.
+As funções sobre a árvore seguem o mesmo molde recursivo. Primeiro a função
+resolve o próprio nó. Depois passa pela lista de filhos e pede a resposta de
+cada um. Por fim, junta tudo. O total de um tópico é o valor dele mais o total
+de cada filho. Nessa ordem, os filhos ficam prontos antes do pai, e ela se
+chama **pós-ordem** (TENENBAUM; LANGSAM; AUGENSTEIN, 1995, cap. 5). No
+banheiro, a função soma o box (900) e as louças (700, que já somaram vaso e
+cuba) e devolve 1600.
 
-O preço da economia está no acesso. Cada nó tem tamanho fixo, 40 bytes no
-TAD deste assunto, tenha ele um filho ou cem. Mas, para chegar ao k-ésimo
-filho, é preciso andar k passos pela lista de irmãos, enquanto o vetor
-chegava lá direto pelo índice. Para percorrer todos os filhos, que é o caso
-comum, a diferença some.
+A economia de memória tem um custo no acesso. Cada nó tem tamanho fixo, 40
+bytes no TAD deste assunto, tenha ele um filho ou cem. Mas, para chegar ao
+k-ésimo filho, você precisa dar k passos pela lista de irmãos. O vetor
+chegava lá direto pelo índice. Para passar por todos os filhos, que é o uso
+mais comum, a diferença some.
 
 > [!WARNING]
 > O irmão está no **mesmo nível**. A altura escrita como na binária,
@@ -58,9 +61,9 @@ comum, a diferença some.
 
 {{exemplo}}
 
-O orçamento de uma reforma em tópicos, com 10 nós; os tópicos que só agrupam
-valem 0. Em cima a árvore, embaixo a memória: setas verdes para o primeiro
-filho, roxas para o irmão:
+O orçamento de uma reforma em tópicos, com 10 nós. Os tópicos que só agrupam
+valem 0. Em cima está a árvore e embaixo, a memória. As setas verdes levam ao
+primeiro filho e as roxas, ao irmão:
 
 {{ideia}}
 
@@ -90,8 +93,8 @@ static void mostra(const NoG *r, int nivel) {
 }
 ```
 
-`ag_adiciona(pai, nome, valor)` pendura o filho novo no fim da fila de
-irmãos e devolve o ponteiro dele:
+`ag_adiciona(pai, nome, valor)` põe o filho novo no fim da lista de irmãos e
+devolve o ponteiro dele:
 
 ```c
 #include <stdio.h>
@@ -130,7 +133,7 @@ int main(void) {
 // Itens: 10 | altura: 3 | grau da raiz: 3
 ```
 
-O fluxograma segue `ag_total` no banheiro: soma o box (900) e as louças (700)
-e para quando `p` chega a `NULL`, devolvendo 1600:
+O fluxograma segue `ag_total` no banheiro. A função soma o box (900) e as
+louças (700). Quando `p` chega a `NULL`, ela para e devolve 1600:
 
 {{fluxograma}}

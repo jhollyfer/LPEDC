@@ -1,29 +1,30 @@
 ## 0160 · Rabin-Karp
 
 Você tem dois arquivos de 1 GB e quer saber se são iguais. Comparar byte a
-byte funciona, mas existe um atalho: calcular um **hash** de cada um, um
-número pequeno que resume o conteúdo (hashing, assunto 0105). O hash
-funciona como uma **impressão digital**. Se os hashes diferem, os arquivos
-com certeza diferem. Se batem, os arquivos provavelmente são iguais, e só
-então vale conferir byte a byte.
+byte funciona, mas existe um atalho. Você calcula um **hash** de cada um, quer
+dizer, um número pequeno que resume o conteúdo (hashing, assunto 0105). O hash
+funciona como uma **impressão digital**. Se os hashes são diferentes, os
+arquivos com certeza são diferentes. Se são iguais, os arquivos provavelmente
+são iguais, e só nesse caso você confere byte a byte.
 
-O **algoritmo de Rabin-Karp** leva essa ideia para a busca de padrão
-(KARP; RABIN, 1987). Ele calcula o hash do padrão uma vez. Depois calcula o
-hash de cada **janela** do texto, isto é, de cada trecho de `m` letras
-seguidas, e só compara letra a letra quando o hash da janela bate com o do
-padrão. A maioria das janelas é descartada por uma única comparação de
+O **algoritmo de Rabin-Karp** usa essa ideia na busca de padrão (KARP; RABIN,
+1987). Primeiro ele calcula o hash do padrão, uma vez só. Depois calcula o
+hash de cada **janela** do texto, quer dizer, de cada trecho de `m` letras
+seguidas. Ele só compara letra a letra quando o hash da janela é igual ao do
+padrão. A maioria das janelas é descartada com uma única comparação de
 números.
 
-Há um obstáculo. Calcular o hash de uma janela do zero custa `m` passos, e
-com `n - m + 1` janelas o custo volta ao O(n·m) da força bruta. A saída é o
-**hash rolante**: a janela seguinte é quase a mesma, perde uma letra à
-esquerda e ganha outra à direita, e o hash novo pode sair do antigo em O(1)
-(CORMEN et al., 2024, cap. 32).
+Isso tem um problema. Calcular o hash de uma janela do zero custa `m` passos.
+Com `n - m + 1` janelas, o custo volta ao O(n·m) da força bruta. A solução é o
+**hash rolante**. A janela seguinte é quase igual à atual: perde uma letra à
+esquerda e ganha outra à direita. Por isso dá para calcular o hash novo a
+partir do antigo em O(1) (CORMEN et al., 2024, cap. 32).
 
-Veja com dígitos, que é mais fácil. No texto `2718`, com `m = 3`, a primeira
-janela `271` é o número 271. A próxima, `718`, sai assim: tire o dígito que
-sai, multiplicado pelo peso dele (`2 · 100`), desloque uma casa
-multiplicando por 10 e some o dígito que entra.
+Com dígitos fica mais fácil de ver. No texto `2718`, com `m = 3`, a primeira
+janela `271` é o número 271. Para chegar à próxima, `718`, são três passos.
+Primeiro, tire o dígito que sai, multiplicado pelo peso dele (`2 · 100`).
+Depois, multiplique por 10, para deslocar uma posição. Por fim, some o dígito
+que entra.
 
 ```c
 // janela 271 -> janela 718
@@ -31,30 +32,30 @@ int nova = (271 - 2 * 100) * 10 + 8;   // 718
 ```
 
 O peso do dígito que sai é `10^(m-1)`, calculado uma vez antes da busca.
-Com letras a conta é a mesma, só que na base 256, já que cada letra é um
+Com letras a conta é a mesma, só que na base 256, porque cada letra é um
 byte.
 
-Só que um número de `m` letras na base 256 fica enorme e estoura qualquer
-tipo inteiro do C. Por isso toda conta é feita **módulo um primo `q`**:
-guarda-se só o resto da divisão por `q`, e as somas e multiplicações
-continuam funcionando sobre os restos (SEDGEWICK; WAYNE, 2011). Com letras,
-`q` deve ser um primo grande, como 1.000.003, e as contas vão em `long long`
-(assunto 0003), porque o produto de dois restos estoura um `int`, e overflow
-de inteiro com sinal é comportamento indefinido.
+Um número de `m` letras na base 256 fica enorme e estoura qualquer tipo
+inteiro do C. Por isso toda conta é feita **módulo um primo `q`**. Você guarda
+só o resto da divisão por `q`, e as somas e multiplicações continuam dando
+certo com os restos (SEDGEWICK; WAYNE, 2011). Com letras, `q` deve ser um
+primo grande, como 1.000.003, e as contas usam `long long` (assunto 0003). O
+motivo é que o produto de dois restos estoura um `int`, e overflow de inteiro
+com sinal é comportamento indefinido.
 
-O resto tem um preço. Janelas diferentes podem deixar o mesmo resto: com
-`q = 13`, `182` e `845` deixam resto 0. Isso é uma **colisão**, também
-chamada de **falso positivo**: o hash diz "talvez", e a janela não é o
-padrão. Por isso a conferência letra a letra nunca pode ser pulada. Quanto
-maior o `q`, mais raras as colisões; o A319 mostra os falsos positivos
-caindo de 48 para 0 conforme o `q` cresce.
+Usar o resto tem um custo. Janelas diferentes podem deixar o mesmo resto: com
+`q = 13`, `182` e `845` deixam resto 0. Isso é uma **colisão**, também chamada
+de **falso positivo**. O hash diz "talvez", mas a janela não é o padrão. Por
+isso você nunca pode pular a conferência letra a letra. Quanto maior o `q`,
+mais raras são as colisões. O A319 mostra os falsos positivos caindo de 48
+para 0 conforme o `q` cresce.
 
-O custo segue dessas duas peças. Com `q` grande, quase nenhuma janela pede
-conferência, e a busca custa O(n + m) na média. No pior caso, se toda janela
-colidir, cada uma pede `m` comparações, e o custo volta a O(n·m) (CORMEN et
-al., 2024, cap. 32). O ponto forte do Rabin-Karp é outro: como ele trata o
-texto como números, procurar vários padrões de mesmo tamanho ao mesmo tempo
-custa quase o mesmo que procurar um.
+O custo vem dessas duas partes, o hash rolante e as colisões. Com `q` grande,
+quase nenhuma janela pede conferência, e a busca custa O(n + m) na média. No
+pior caso, toda janela colide. Aí cada uma pede `m` comparações, e o custo
+volta a O(n·m) (CORMEN et al., 2024, cap. 32). O ponto forte do Rabin-Karp é
+outro. Ele trata o texto como números. Por isso procurar vários padrões de
+mesmo tamanho ao mesmo tempo custa quase o mesmo que procurar um.
 
 > [!WARNING]
 > Em C, o resto de número negativo é negativo: `-7 % 13` vale `-7`, não `6`.
@@ -65,8 +66,8 @@ custa quase o mesmo que procurar um.
 {{exemplo}}
 
 Procure `182` em `2718281828459` com `q = 13`, pequeno de propósito. O hash do
-padrão é 0, e nas 11 janelas o 0 aparece três vezes: duas são o `182` e uma é o
-`845`, um falso positivo:
+padrão é 0. Nas 11 janelas, o hash 0 aparece três vezes. Duas são o `182`, e
+uma é o `845`, um falso positivo:
 
 {{ideia}}
 
@@ -147,7 +148,8 @@ int main(void) {
 
 ### Passo a passo
 
-A primeira rolada, de `271` (hash 11) para `718`. O `pot` é `10² % 13 = 9`:
+A tabela mostra a primeira vez que o hash rola, de `271` (hash 11) para `718`.
+O `pot` é `10² % 13 = 9`:
 
 | Passo | Conta | Resultado |
 | --- | --- | --- |
@@ -155,7 +157,7 @@ A primeira rolada, de `271` (hash 11) para `718`. O `pot` é `10² % 13 = 9`:
 | desloca e põe o 8 | `(6 · 10 + 8) % 13 = 68 % 13` | **3** |
 | confere do zero | `718 % 13 = 718 - 715` | 3 |
 
-São duas operações por janela, com qualquer `m`. A conferência letra a letra
-quase nunca roda quando `q` é grande:
+São duas operações por janela, com qualquer `m`. Quando `q` é grande, a
+conferência letra a letra quase nunca roda:
 
 {{fluxograma}}

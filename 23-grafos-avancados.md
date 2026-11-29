@@ -16,43 +16,48 @@
 > - [ ] Enfrentar os desafios do módulo
 > - [ ] Chefão: resolver as questões de prova do módulo sem consultar
 
-Depois de BFS, DFS e Dijkstra (módulo 16), o que o grafo esconde: componentes,
-ciclos, ordem das tarefas, árvore geradora mínima, pesos negativos e caminhos
-entre todos os pares. Depende também de fila, heap, union-find (0148) e PD
-(módulo 21).
+Este módulo continua o estudo de grafos depois de BFS, DFS e Dijkstra (módulo
+16). Ele trata de componentes, ciclos, ordem das tarefas, árvore geradora
+mínima, pesos negativos e caminhos entre todos os pares. Você também vai usar
+fila, heap, union-find (0148) e PD (módulo 21).
 
 ## O que você vai aprender
 
 - **componentes conexos** e **ciclos**, com a DFS de três cores nos grafos
   dirigidos
-- **ordenação topológica**: **Kahn** (fila) e pós-ordem invertida da DFS
+- **ordenação topológica**: com o **Kahn** (fila) e com a pós-ordem invertida
+  da DFS
 - **árvore geradora mínima**: **Kruskal** (ordenação + union-find) e **Prim**
-  (heap), e a diferença entre Prim e Dijkstra, que mora numa linha
-- **pesos negativos** e **ciclo negativo** com **Bellman-Ford**
-- **todos os pares** com **Floyd-Warshall** e a reconstrução das rotas
-- escolher o algoritmo pela pergunta, num programa que planeja semestres e
+  (heap), e a diferença entre Prim e Dijkstra, que está em uma linha do código
+- **pesos negativos** e **ciclo negativo**, com o **Bellman-Ford**
+- caminhos entre **todos os pares**, com o **Floyd-Warshall**, e como montar as
+  rotas
+- como escolher o algoritmo pela pergunta, num programa que planeja semestres e
   rotas
 
 ## Antes de começar
 
 Revise o módulo 16 (matriz de adjacência, BFS 0110, DFS 0111 e Dijkstra 0112),
 fila (0085), heap (0102), `qsort` (0096), union-find (0148), recursão (0032),
-permutações (0126) e PD (módulo 21). Grau, circuitos, eulerianos,
+permutações (0126) e PD (módulo 21). Grau, circuitos, grafos eulerianos e
 hamiltonianos, pontes e articulações estão nos assuntos 0182 a 0184.
 
 Cada assunto traz o algoritmo inteiro num arquivo, sem TAD. Nos desenhos, a
-origem é roxa e as arestas verdes são as escolhidas; na DFS de três cores,
-amarelo é o cinza (na pilha) e verde é o preto (terminado).
+origem é roxa e as arestas verdes são as escolhidas. Na DFS de três cores, o
+amarelo representa o cinza (na pilha) e o verde representa o preto
+(terminado).
 
 Três convenções valem para o módulo:
 
-- vértices são números de 0 a V-1, com os nomes num vetor de strings à parte,
-  e os vizinhos são examinados em **ordem crescente de índice**; isso decide
-  os empates, e mudar a numeração pode mudar a saída sem errar;
-- na matriz de pesos, **0 quer dizer "sem aresta"**, salvo aviso (o A311
-  mostra o problema disso);
-- ao somar distâncias, o INFINITO é `1000000000`, que somado a outro INFINITO
-  ainda cabe num `int`; quando o código usa `INT_MAX`, testa antes de somar.
+- Os vértices são números de 0 a V-1, e os nomes ficam num vetor de strings à
+  parte. Os vizinhos são examinados em **ordem crescente de índice**. Isso
+  decide os empates. Se você mudar a numeração, a saída pode mudar e continuar
+  certa.
+- Na matriz de pesos, **0 quer dizer "sem aresta"**, a não ser que o texto
+  avise (o A311 mostra o problema disso).
+- Ao somar distâncias, o INFINITO é `1000000000`. Somado a outro INFINITO, ele
+  ainda cabe num `int`. Quando o código usa `INT_MAX`, ele testa antes de
+  somar.
 
 | # | Assunto |
 | --- | --- |
@@ -67,83 +72,86 @@ Três convenções valem para o módulo:
 ---
 
 > [!NOTE]
-> Cada assunto é um capítulo: **Conceito** (a explicação), **Exemplos de uso** (programas que compilam sozinhos: rode com o comando abaixo de cada um e compare com a saída no fim do código) e **Exercícios** (cada um é um arquivo em `material/` com o esqueleto, as dicas e o espaço para a resposta; resoluções em `_respostas/23-grafos-avancados/`).
+> Cada assunto tem três partes: **Conceito** (a explicação), **Exemplo** (um programa que compila sozinho: rode e compare com a saída no fim do código) e **Exercícios** (cada um é um arquivo em `material/` com o esqueleto e o espaço para a resposta; resoluções em `_respostas/23-grafos-avancados/`).
 
 ## 0150 · Componentes e ciclos
 
 ### Conceito
 
-Na planilha da reforma, a célula Total soma Obra e Frete, a Obra soma Tinta
-e Piso, e o Piso inclui o Frete. Em outra aba, os Juros usam o Saldo, o
-Saldo usa a Parcela, e alguém fez a Parcela usar os Juros. A planilha
-reclama: **referência circular**. Para chegar a essa mensagem, ela precisou
-responder duas perguntas sobre as fórmulas, e as duas têm resposta clássica
-com a busca em profundidade (DFS) do assunto 0111.
+Na planilha da reforma, a célula Total soma Obra e Frete. A Obra soma Tinta e
+Piso, e o Piso inclui o Frete. Em outra aba, os Juros usam o Saldo, o Saldo
+usa a Parcela, e alguém fez a Parcela usar os Juros. A planilha reclama:
+**referência circular**. Para chegar a essa mensagem, ela precisou responder
+duas perguntas sobre as fórmulas. As duas se resolvem com a busca em
+profundidade (DFS) do assunto 0111.
 
-Primeiro, veja a planilha como um **grafo dirigido**: cada célula é um
+Primeiro, veja a planilha como um **grafo dirigido**. Cada célula é um
 vértice, e a seta `a -> b` diz "a fórmula de `a` usa o valor de `b`". A
-primeira pergunta é quais pedaços da planilha são independentes, sem
-nenhuma ligação entre si. A segunda é se existe uma cadeia de fórmulas que
-volta ao ponto de partida.
+primeira pergunta é quais pedaços da planilha são independentes, sem nenhuma
+ligação entre si. A segunda é se existe uma sequência de fórmulas que volta ao
+ponto de partida.
 
-Os pedaços independentes são os **componentes conexos**: grupos em que todo
-vértice se liga a todo outro por algum caminho, sem olhar a direção das
-setas (ZIVIANI, 2010, cap. 7). Na planilha, Total, Obra, Tinta, Piso e Frete
-formam um componente; Juros, Saldo e Parcela formam outro. Mudar uma célula
-de um grupo nunca afeta o outro.
+Os pedaços independentes são os **componentes conexos**. Um componente conexo
+é um grupo em que todo vértice se liga a todo outro por algum caminho, sem
+olhar a direção das setas (ZIVIANI, 2010, cap. 7). Na planilha, Total, Obra,
+Tinta, Piso e Frete formam um componente. Juros, Saldo e Parcela formam
+outro. Mudar uma célula de um grupo nunca afeta o outro.
 
-Para achá-los, lembre que uma DFS que parte de um vértice marca tudo o que
-ele alcança, e isso é exatamente o componente dele. Então basta um **laço
-externo** que percorre os vértices em ordem e, a cada vértice ainda sem
-grupo, começa uma DFS nova com um número de grupo novo. Cada vértice e cada
-aresta são tratados uma vez, e o custo é O(V + E) com lista de adjacência,
-com V vértices e E arestas (CORMEN et al., 2024, cap. 20).
+Para achar os componentes, use este fato: uma DFS que parte de um vértice
+marca tudo o que ele alcança, e isso é exatamente o componente dele. Então
+você só precisa de um **laço externo** que passa pelos vértices em ordem.
+Cada vez que o laço encontra um vértice ainda sem grupo, ele começa uma DFS
+nova, com um número de grupo novo. Com lista de adjacência, o custo é
+O(V + E), em que V é o número de vértices e E o de arestas, porque cada
+vértice e cada aresta são tratados uma vez só (CORMEN et al., 2024, cap. 20).
 
 A segunda pergunta é sobre **ciclos**. Num grafo dirigido, um ciclo é um
-caminho que, seguindo as setas, volta ao vértice de onde saiu. A ideia
-óbvia é marcar os vértices visitados e acusar ciclo quando a DFS chega a um
-já visitado. Ela engana. O Total chega ao Frete direto e também por Obra e
-Piso. Na segunda vez, o Frete já foi visitado, mas isso são dois caminhos
-que se encontram, não um ciclo.
+caminho que, seguindo as setas, volta ao vértice de onde saiu. A primeira
+ideia é marcar os vértices visitados e avisar que há ciclo quando a DFS chega
+a um vértice já visitado. Essa ideia erra. O Total chega ao Frete direto e
+também por Obra e Piso. Na segunda vez, o Frete já foi visitado. Mas isso são
+dois caminhos que se encontram, não um ciclo.
 
-O que caracteriza um ciclo é voltar a um vértice cuja chamada **ainda não
-terminou**, que ainda está na pilha da recursão. Para enxergar isso, a DFS
-usa **três cores**. **Branco** é o vértice nunca visto. **Cinza** é o vértice
-cuja chamada começou e não terminou: ele está na pilha, e a DFS está
-explorando o que vem abaixo dele. **Preto** é o vértice terminado, com tudo
-abaixo dele já explorado (CORMEN et al., 2024, cap. 20).
+Existe ciclo quando a DFS volta a um vértice cuja chamada **ainda não
+terminou**, quer dizer, que ainda está na pilha da recursão. Para saber
+isso, a DFS usa **três cores**. **Branco** é o vértice que ela nunca viu.
+**Cinza** é o vértice cuja chamada começou e não terminou: ele está na pilha,
+e a DFS está explorando o que vem abaixo dele. **Preto** é o vértice
+terminado, com tudo abaixo dele já explorado (CORMEN et al., 2024, cap. 20).
 
-Com as cores, a regra fica precisa. Uma seta para um vértice **cinza** fecha
-um ciclo: você saiu dele, andou pelas setas e voltou antes de ele terminar.
-Uma seta para um **preto** leva a algo já resolvido, sem ciclo. Para mostrar
-o ciclo, a DFS guarda em `pai[]` de onde veio cada vértice e sobe por ele até
-o cinza. O Cormen chama a seta para um cinza de **aresta de retorno** (*back
-edge*) e prova: um grafo dirigido é acíclico se e só se a DFS não encontra
-nenhuma aresta de retorno (CORMEN et al., 2024, cap. 20).
+Com as cores, a regra fica exata. Uma seta para um vértice **cinza** fecha um
+ciclo: você saiu dele, andou pelas setas e voltou antes de ele terminar. Uma
+seta para um **preto** leva a algo já resolvido, sem ciclo. Para mostrar o
+ciclo, a DFS guarda em `pai[]` de onde veio cada vértice e sobe por esse vetor
+até o cinza. O Cormen chama a seta para um cinza de **aresta de retorno**
+(*back edge*). Ele prova que um grafo dirigido é acíclico, quer dizer, não tem
+ciclo, se e só se a DFS não encontra nenhuma aresta de retorno (CORMEN et al.,
+2024, cap. 20).
 
-Há um nome para cada jeito de ser conexo. Estar ligado ignorando a direção
-das setas é ser **fracamente conexo**. Num **componente fortemente conexo**,
-cada vértice alcança cada outro **seguindo** as setas: Juros, Saldo e
-Parcela formam um, porque o ciclo leva de qualquer um a qualquer outro. Os
-componentes fortemente conexos saem com duas DFS, a segunda no grafo com
-as setas invertidas, também em O(V + E) (SEDGEWICK; WAYNE, 2011). Pontes e
-vértices de articulação ficam para o assunto 0184.
+Cada jeito de ser conexo tem um nome. Um grupo é **fracamente conexo** quando
+está ligado se você ignora a direção das setas. Num **componente fortemente
+conexo**, cada vértice alcança cada outro **seguindo** as setas. Juros, Saldo
+e Parcela formam um, porque o ciclo leva de qualquer um a qualquer outro. Para
+achar os componentes fortemente conexos, você roda duas DFS, a segunda no
+grafo com as setas invertidas. O custo também é O(V + E) (SEDGEWICK; WAYNE,
+2011). Pontes e vértices de articulação ficam para o assunto 0184.
 
 > [!WARNING]
 > Só com `visitado[]`, o ciclo dá **alarme falso**: dois caminhos que se
 > encontram não são ciclo. Pergunte "ainda está na pilha?", não "já vi?". No
 > grafo **não dirigido**, o pai sempre parece ciclo: ignore-o.
 
-### Exemplos de uso
+### Exemplo
 
-Uma planilha de reforma vira grafo: a seta `a -> b` diz "a fórmula de `a` usa
-`b`". Os números dão a ordem de descoberta; a obra fica preta (verde), o
-financiamento cinza (amarelo), e a seta de Parcela para Juros aponta para um
-cinza:
+Uma planilha de reforma vira um grafo. A seta `a -> b` diz "a fórmula de `a`
+usa `b`". Os números mostram a ordem em que a DFS descobre as células. As
+células da obra terminam pretas (em verde no desenho). As do financiamento
+ficam cinza (em amarelo). A seta de Parcela para Juros aponta para um cinza:
 
 <p align="center"><img src="material/0150-ideia.svg" alt="Diagrama da ideia: Componentes e ciclos" width="858"></p>
 
-Os grupos ignoram a direção; o ciclo a respeita e usa as cores:
+A função dos grupos ignora a direção das setas. A do ciclo segue a direção e
+usa as cores:
 
 ```c
 #include <stdbool.h>
@@ -217,14 +225,15 @@ int main(void) {
 // Referência circular: Juros -> Saldo -> Parcela -> Juros
 ```
 
-No fluxograma, cada vizinho de `u` é cinza (ciclo), branco (desce) ou preto
-(ignorado). Sem vizinhos novos, `u` fica preto:
+No fluxograma, cada vizinho de `u` cai em um de três casos. Se é cinza, há
+ciclo. Se é branco, a DFS desce nele. Se é preto, ela ignora. Quando acabam os
+vizinhos, `u` fica preto:
 
 <p align="center"><img src="material/0150-fluxograma.svg" alt="Fluxograma: Componentes e ciclos" width="817"></p>
 
 #### Passo a passo
 
-O Frete visto de Total já está preto: sem alarme.
+Quando o Total olha o Frete, ele já está preto. Por isso não há alarme.
 
 | Evento | Cinza (na pilha) | Preto |
 | --- | --- | --- |
@@ -237,135 +246,13 @@ O Frete visto de Total já está preto: sem alarme.
 | entra em Juros, Saldo, Parcela | Juros, Saldo, Parcela | os 5 da obra |
 | Parcela olha Juros: **cinza**, ciclo | | |
 
-O A299 faz o mesmo num grafo não dirigido; o A300 conta grupos com o
+O A299 faz o mesmo num grafo não dirigido. O A300 conta os grupos com o
 union-find (assunto 0148).
 
-**Exemplo A299 · O laço de cabos na rede do escritório**
+Mais exemplos para rodar:
 
-```c
-#include <stdbool.h>
-#include <stdio.h>
-
-#define V 7
-
-// grafo NÃO dirigido: cabo de rede entre os switches de cada sala
-const char *salas[V] = {"TI", "Recepcao", "RH", "Financeiro", "Diretoria", "Deposito", "Copa"};
-int cabo[V][V];
-bool visitado[V];
-int pai[V];       // de onde a DFS chegou em cada sala
-bool laco = false;
-
-void explora(int u) {
-    visitado[u] = true;
-    for (int v = 0; v < V; v++) {
-        if (!cabo[u][v] || v == pai[u]) continue; // o cabo por onde cheguei não conta
-        if (!visitado[v]) {
-            pai[v] = u;
-            explora(v);
-        } else if (!laco) { // vizinho já visto que não é o pai: fecha um laço
-            laco = true;
-            printf("Laço de cabos: %s", salas[v]);
-            for (int w = u; w != v; w = pai[w]) printf(" - %s", salas[w]);
-            printf(" - %s\n", salas[v]);
-        }
-    }
-}
-
-int main(void) {
-    int cabos[][2] = {{0, 1}, {0, 2}, {2, 3}, {3, 4}, {4, 2}, {5, 6}};
-    for (int k = 0; k < 6; k++) {
-        cabo[cabos[k][0]][cabos[k][1]] = 1;
-        cabo[cabos[k][1]][cabos[k][0]] = 1; // mão dupla
-    }
-
-    int redes = 0;
-    for (int u = 0; u < V; u++) {
-        if (visitado[u]) continue;
-        redes++; // cada recomeço é uma rede separada
-        pai[u] = -1;
-        explora(u);
-    }
-    printf("Redes separadas: %d\n", redes);
-    printf("%s\n", laco ? "Desligue um cabo do laço" : "Rede sem laços");
-    return 0;
-}
-// Saída:
-// Laço de cabos: RH - Diretoria - Financeiro - RH
-// Redes separadas: 2
-// Desligue um cabo do laço
-//
-// Um laço de cabos entre switches faz os pacotes de broadcast girarem sem
-// parar e derruba a rede. Por isso o teste ignora só o PAI: num grafo não
-// dirigido, o cabo de volta para quem chamou sempre aparece.
-```
-
-```bash
-gcc ~/LPEDC/material/A299.c -o ~/LPEDC/material/A299 && ~/LPEDC/material/A299
-```
-
-**Exemplo A300 · Grupos de corrida que se juntam**
-
-```c
-#include <stdio.h>
-
-#define N 8
-
-const char *nomes[N] = {"Ana", "Beto", "Caio", "Dani", "Eli", "Fabi", "Gil", "Hugo"};
-int pai[N], tamanho[N];
-
-// union-find (assunto 0148): cada grupo é uma árvore; a raiz é o representante
-int acha(int x) {
-    if (pai[x] != x) pai[x] = acha(pai[x]); // compressão de caminho
-    return pai[x];
-}
-
-int main(void) {
-    for (int i = 0; i < N; i++) {
-        pai[i] = i;
-        tamanho[i] = 1;
-    }
-    int grupos = N;
-
-    // as amizades chegam pelo aplicativo, uma de cada vez
-    int amizades[][2] = {{0, 1}, {2, 3}, {1, 3}, {4, 5}, {0, 2}, {6, 7}, {5, 7}, {3, 6}};
-    for (int k = 0; k < 8; k++) {
-        int a = amizades[k][0], b = amizades[k][1];
-        int ra = acha(a), rb = acha(b);
-        printf("%-4s + %-4s: ", nomes[a], nomes[b]);
-        if (ra == rb) {
-            printf("já estavam no mesmo grupo (fecha um ciclo)\n");
-            continue;
-        }
-        if (tamanho[ra] < tamanho[rb]) { // o menor grupo pendura no maior
-            int t = ra;
-            ra = rb;
-            rb = t;
-        }
-        pai[rb] = ra;
-        tamanho[ra] += tamanho[rb];
-        grupos--;
-        printf("%d grupo%s (o de %s tem %d)\n", grupos, grupos == 1 ? "" : "s", nomes[ra], tamanho[ra]);
-    }
-    return 0;
-}
-// Saída:
-// Ana  + Beto: 7 grupos (o de Ana tem 2)
-// Caio + Dani: 6 grupos (o de Caio tem 2)
-// Beto + Dani: 5 grupos (o de Ana tem 4)
-// Eli  + Fabi: 4 grupos (o de Eli tem 2)
-// Ana  + Caio: já estavam no mesmo grupo (fecha um ciclo)
-// Gil  + Hugo: 3 grupos (o de Gil tem 2)
-// Fabi + Hugo: 2 grupos (o de Eli tem 4)
-// Dani + Gil : 1 grupo (o de Ana tem 8)
-//
-// A DFS conta os componentes de um grafo pronto. Quando as arestas chegam
-// aos poucos, refazer a DFS a cada amizade custaria O(V + E) cada vez; o
-// union-find responde em tempo quase constante.
-```
-
-```bash
-gcc ~/LPEDC/material/A300.c -o ~/LPEDC/material/A300 && ~/LPEDC/material/A300
-```
+- [`A299.c`](material/A299.c): O laço de cabos na rede do escritório
+- [`A300.c`](material/A300.c): Grupos de corrida que se juntam
 
 ### Exercícios
 
@@ -463,67 +350,73 @@ Impossível: Caio e Ana cairiam no mesmo turno
 ### Conceito
 
 O mestre de obras tem oito serviços para encaixar no cronograma. Não dá para
-levantar parede sem fundação, nem pintar com o reboco molhado, nem pôr o
-piso antes da hidráulica. Ele precisa de uma lista em que **todo serviço
-apareça depois dos que ele espera**. A mesma necessidade aparece na ordem
-das disciplinas de um curso com pré-requisitos e na ordem em que um
-compilador processa arquivos que dependem uns dos outros.
+levantar parede sem fundação, nem pintar com o reboco molhado, nem pôr o piso
+antes da hidráulica. Ele precisa de uma lista em que **todo serviço apareça
+depois dos que ele espera**. O mesmo problema aparece na ordem das disciplinas
+de um curso com pré-requisitos. Aparece também na ordem em que um compilador
+processa arquivos que dependem uns dos outros.
 
 Cada regra "a vem antes de b" vira uma seta `a -> b` num grafo dirigido. A
-lista que o mestre de obras quer é uma **ordenação topológica**: uma ordem
-dos vértices em que toda seta aponta para a frente, de um vértice para outro
-que aparece depois dele (CORMEN et al., 2024, cap. 20). Ela só existe se o
-grafo não tem ciclo: se a Parede espera o Reboco e o Reboco espera a Parede,
-nenhum dos dois pode vir primeiro. Um grafo dirigido sem ciclos se chama
-**DAG** (*directed acyclic graph*).
+lista que o mestre de obras quer é uma **ordenação topológica**: uma ordem dos
+vértices em que toda seta aponta para a frente, de um vértice para outro que
+aparece depois dele (CORMEN et al., 2024, cap. 20). Ela só existe se o grafo
+não tem ciclo. Se a Parede espera o Reboco e o Reboco espera a Parede, nenhum
+dos dois pode vir primeiro. Um grafo dirigido sem ciclos se chama **DAG**
+(*directed acyclic graph*).
 
-Para montar a lista, o algoritmo mais intuitivo faz o que o mestre de obras
-faria no papel: começa pelo que não espera ninguém. Para isso, conte, para
-cada serviço, quantas setas chegam nele. Esse número é o **grau de
-entrada**, e diz quantos serviços ele ainda espera. A Fundação tem grau de
-entrada 0; a Pintura, que espera Piso e Reboco, tem 2.
+O jeito mais natural de montar a lista é o que o mestre de obras faria no
+papel: começar pelo que não espera ninguém. Para isso, conte, para cada
+serviço, quantas setas chegam nele. Esse número é o **grau de entrada**, e diz
+quantos serviços ele ainda espera. A Fundação tem grau de entrada 0. A
+Pintura, que espera Piso e Reboco, tem 2.
 
-O **algoritmo de Kahn** funciona assim. Ponha numa fila (assunto 0085)
-todos os serviços com grau de entrada 0, os que podem começar já. Depois,
-repita: tire um serviço da fila e escreva-o na lista. Como ele está feito,
-cada serviço que esperava por ele passa a esperar **um a menos**, e o grau
-dele diminui (`grau[v]--`). Quem chegar a 0 ficou livre e entra na fila.
-Quando a fila esvaziar, a lista está pronta (KAHN, 1962).
+O **algoritmo de Kahn** usa uma fila (assunto 0085) e segue estes passos
+(KAHN, 1962):
 
-O Kahn detecta ciclo de brinde. Num ciclo, cada vértice espera outro do
-mesmo ciclo, então nenhum chega a grau 0 e nenhum entra na fila. Se a lista
-terminar com menos de V vértices, os que sobraram estão num ciclo ou
-dependem de algum. Cada vértice entra na fila uma vez, e cada seta diminui
-um grau uma vez: o custo é O(V + E) com lista de adjacência e O(V²) com
-matriz, porque achar os vizinhos de um vértice custa uma linha inteira
-(SZWARCFITER; MARKENZON, 2010).
+1. Ponha na fila todos os serviços com grau de entrada 0. São os que podem
+   começar já.
+2. Tire um serviço da fila e escreva na lista.
+3. Esse serviço está feito. Então cada serviço que esperava por ele passa a
+   esperar **um a menos**: diminua o grau dele (`grau[v]--`).
+4. Quem chegar a grau 0 ficou livre e entra na fila.
+5. Repita os passos 2 a 4. Quando a fila esvaziar, a lista está pronta.
+
+O Kahn também detecta ciclo, sem código a mais. Num ciclo, cada vértice espera
+outro do mesmo ciclo. Então nenhum deles chega a grau 0, e nenhum entra na
+fila. Se a lista terminar com menos de V vértices, os que sobraram estão num
+ciclo ou dependem de algum. Cada vértice entra na fila uma vez, e cada seta
+diminui um grau uma vez. Por isso o custo é O(V + E) com lista de adjacência.
+Com matriz, o custo é O(V²), porque achar os vizinhos de um vértice custa uma
+linha inteira (SZWARCFITER; MARKENZON, 2010).
 
 A ordenação topológica **não é única**. Depois das Paredes, Elétrica,
 Hidráulica e Telhado ficam livres juntos, e qualquer ordem entre os três
-respeita as regras. Quem decide é a ordem em que entram na fila, que no
-programa segue o índice dos vértices.
+respeita as regras. O que decide é a ordem em que eles entram na fila. No
+programa, essa ordem segue o índice dos vértices.
 
-Há um segundo caminho, pela DFS do assunto 0111. Pense no momento em que
-`dfs(u)` termina: tudo o que `u` alcança, ou seja, tudo o que depende de
-`u`, já terminou antes. Então a ordem de término, a **pós-ordem**, lida de
-trás para a frente, põe cada vértice antes de tudo o que depende dele. Basta
-empilhar `u` no fim de `dfs(u)` e, no final, desempilhar tudo. É a versão do
-Cormen, que ordena pelo tempo de término decrescente; o exemplo A301 a
-mostra em C (CORMEN et al., 2024, cap. 20).
+Dá para fazer a mesma coisa com a DFS do assunto 0111. Quando `dfs(u)`
+termina, tudo o que `u` alcança já terminou antes. E o que `u` alcança é tudo
+o que depende de `u`. A ordem em que os vértices terminam se chama
+**pós-ordem**. Lida de trás para a frente, ela põe cada vértice antes de tudo
+o que depende dele. Então você empilha `u` no fim de `dfs(u)` e, no final,
+desempilha tudo. Essa é a versão do Cormen, que ordena pelo tempo de término
+decrescente. O exemplo A301 mostra essa versão em C (CORMEN et al., 2024, cap.
+20).
 
 > [!WARNING]
 > O grau que importa é o de **entrada**: `grau[b] += antes[a][b]`, somando pela
 > coluna. Pela linha dá o de saída e acusa ciclo que não existe. Sem
 > `feitas < V`, um ciclo gera uma lista incompleta que parece certa.
 
-### Exemplos de uso
+### Exemplo
 
-Oito serviços de uma obra: não dá para levantar parede sem fundação nem pintar
-com o reboco molhado. O número em cada serviço é a posição dele na lista:
+Uma obra tem oito serviços. Não dá para levantar parede sem fundação nem
+pintar com o reboco molhado. O número em cada serviço é a posição dele na
+lista:
 
 <p align="center"><img src="material/0151-ideia.svg" alt="Diagrama da ideia: Ordenação topológica" width="864"></p>
 
-A fila é um vetor: cada vértice entra uma vez, então V posições bastam.
+A fila é um vetor. Cada vértice entra uma vez, então V posições bastam.
 
 ```c
 #include <stdio.h>
@@ -570,8 +463,8 @@ int main(void) {
 // 8. Pintura
 ```
 
-O laço do fluxograma só pergunta "a fila tem alguém?". O ciclo vem no fim:
-quantos saíram, comparado com V.
+O laço do fluxograma só pergunta "a fila tem alguém?". O teste de ciclo vem no
+fim: ele compara quantos serviços saíram da fila com V.
 
 <p align="center"><img src="material/0151-fluxograma.svg" alt="Fluxograma: Ordenação topológica" width="647"></p>
 
@@ -591,127 +484,10 @@ quantos saíram, comparado com V.
 
 O A302 usa o Kahn para contar o mínimo de semestres de um curso.
 
-**Exemplo A301 · Ordem de compilação pela DFS**
+Mais exemplos para rodar:
 
-```c
-#include <stdbool.h>
-#include <stdio.h>
-
-#define V 7
-enum { BRANCO, CINZA, PRETO };
-
-const char *modulos[V] = {"main", "menu", "estoque", "banco", "relatorio", "util", "log"};
-int usa[V][V]; // usa[a][b] = 1: a.c faz #include "b.h" (b precisa estar pronto antes)
-int cor[V];
-int pos_ordem[V], n_pos; // a ordem em que as chamadas da DFS terminam
-
-bool dfs(int u) {
-    cor[u] = CINZA;
-    for (int v = 0; v < V; v++) {
-        if (!usa[u][v]) continue;
-        if (cor[v] == CINZA) {
-            printf("Include circular: %s -> %s\n", modulos[u], modulos[v]);
-            return false;
-        }
-        if (cor[v] == BRANCO && !dfs(v)) return false;
-    }
-    cor[u] = PRETO;
-    pos_ordem[n_pos++] = u; // u termina depois de tudo de que ele depende
-    return true;
-}
-
-void ordem_de_compilacao(void) {
-    for (int v = 0; v < V; v++) cor[v] = BRANCO;
-    n_pos = 0;
-    for (int u = 0; u < V; u++)
-        if (cor[u] == BRANCO && !dfs(u)) return;
-    printf("Compilar:");
-    for (int i = 0; i < n_pos; i++) printf(" %s", modulos[pos_ordem[i]]);
-    printf("\n");
-}
-
-int main(void) {
-    int includes[][2] = {{0, 1}, {0, 4}, {1, 2}, {2, 3}, {4, 2},
-                         {4, 5}, {3, 6}, {5, 6}, {2, 5}};
-    for (int k = 0; k < 9; k++) usa[includes[k][0]][includes[k][1]] = 1;
-    ordem_de_compilacao();
-
-    usa[6][1] = 1; // alguém fez o log incluir o menu
-    ordem_de_compilacao();
-    return 0;
-}
-// Saída:
-// Compilar: log banco util estoque menu relatorio main
-// Include circular: log -> menu
-//
-// Aqui as setas apontam para quem precisa vir ANTES (a usa b). Por isso a
-// própria pós-ordem já é a resposta. Com setas no sentido "a antes de b",
-// como na obra do texto, a resposta é a pós-ordem lida de trás para frente.
-```
-
-```bash
-gcc ~/LPEDC/material/A301.c -o ~/LPEDC/material/A301 && ~/LPEDC/material/A301
-```
-
-**Exemplo A302 · Quantos semestres até o TCC**
-
-```c
-#include <stdio.h>
-
-#define V 10
-
-int main(void) {
-    const char *disc[V] = {"Algoritmos", "Cálculo I", "Cálculo II", "Estruturas", "Banco de Dados",
-                           "Redes", "Sist. Operacionais", "Compiladores", "TCC", "Inglês"};
-    int pre[V][V] = {0}; // pre[a][b] = 1: a é pré-requisito de b
-    int regras[][2] = {{0, 3}, {0, 4}, {1, 2}, {3, 6}, {3, 7},
-                       {2, 7}, {6, 5}, {4, 8}, {7, 8}, {5, 8}};
-    for (int k = 0; k < 10; k++) pre[regras[k][0]][regras[k][1]] = 1;
-
-    int grau[V] = {0};
-    for (int a = 0; a < V; a++)
-        for (int b = 0; b < V; b++) grau[b] += pre[a][b];
-
-    // Kahn por rodadas: cada rodada pega TODO mundo que já está liberado
-    int atual[V], n_atual = 0;
-    for (int v = 0; v < V; v++)
-        if (grau[v] == 0) atual[n_atual++] = v;
-
-    int semestre = 0, cursadas = 0;
-    while (n_atual > 0) {
-        printf("Semestre %d:", ++semestre);
-        int prox[V], n_prox = 0;
-        for (int i = 0; i < n_atual; i++) {
-            int u = atual[i];
-            printf("%s %s", i > 0 ? "," : "", disc[u]);
-            cursadas++;
-            for (int v = 0; v < V; v++)
-                if (pre[u][v] && --grau[v] == 0) prox[n_prox++] = v; // libera para a próxima rodada
-        }
-        printf("\n");
-        for (int i = 0; i < n_prox; i++) atual[i] = prox[i];
-        n_atual = n_prox;
-    }
-    if (cursadas < V) printf("Grade com pré-requisito circular!\n");
-    else printf("Mínimo: %d semestres\n", semestre);
-    return 0;
-}
-// Saída:
-// Semestre 1: Algoritmos, Cálculo I, Inglês
-// Semestre 2: Estruturas, Banco de Dados, Cálculo II
-// Semestre 3: Sist. Operacionais, Compiladores
-// Semestre 4: Redes
-// Semestre 5: TCC
-// Mínimo: 5 semestres
-//
-// O número de rodadas é o tamanho do caminho mais longo do DAG, contado em
-// vértices: Algoritmos -> Estruturas -> Sist. Operacionais -> Redes -> TCC.
-// Nenhuma grade, por mais matérias que você pegue, termina antes disso.
-```
-
-```bash
-gcc ~/LPEDC/material/A302.c -o ~/LPEDC/material/A302 && ~/LPEDC/material/A302
-```
+- [`A301.c`](material/A301.c): Ordem de compilação pela DFS
+- [`A302.c`](material/A302.c): Quantos semestres até o TCC
 
 ### Exercícios
 
@@ -830,74 +606,79 @@ Total com 6 tarefas: 30
 ### Conceito
 
 A prefeitura quer asfaltar estradas entre seis vilas: Sede, Ponte, Brejo,
-Serra, Lagoa e Vale. A engenharia orçou nove trechos possíveis, de R$ 2 mil
-a R$ 9 mil cada. Depois da obra, deve dar para ir de qualquer vila a
-qualquer outra pelo asfalto, e a prefeitura quer gastar o mínimo. O pedido
-não é o caminho mais curto entre duas vilas: é um conjunto de estradas que
-**ligue todo mundo** com a **menor soma**.
+Serra, Lagoa e Vale. A engenharia orçou nove trechos possíveis, de R$ 2 mil a
+R$ 9 mil cada. Depois da obra, deve dar para ir de qualquer vila a qualquer
+outra pelo asfalto, e a prefeitura quer gastar o mínimo. O que ela pede não é
+o caminho mais curto entre duas vilas. É um conjunto de estradas que **ligue
+todo mundo** com a **menor soma**.
 
-Esse conjunto nunca tem ciclo. Se três estradas formassem um triângulo,
-dava para tirar a mais cara delas e as vilas continuariam ligadas pelas
-outras duas, gastando menos. Um grafo conexo e sem ciclo se chama
-**árvore**, e uma árvore com V vértices tem sempre **V - 1 arestas**: menos
-que isso deixa alguém de fora, mais que isso fecha um ciclo. As seis vilas
-ficam ligadas com exatamente cinco estradas.
+Esse conjunto nunca tem ciclo. Imagine três estradas formando um triângulo.
+Você pode tirar a mais cara, e as vilas continuam ligadas pelas outras duas,
+com um gasto menor. Um grafo conexo e sem ciclo se chama **árvore**. Uma
+árvore com V vértices tem sempre **V - 1 arestas**: com menos, alguma vila
+fica de fora, e com mais, fecha um ciclo. Então as seis vilas ficam ligadas
+com exatamente cinco estradas.
 
-O problema tem nome. Uma **árvore geradora** de um grafo é uma árvore que
-usa arestas do grafo e toca todos os vértices dele. A **árvore geradora
-mínima** (MST, de *minimum spanning tree*) é a de menor soma de pesos, num
-grafo **não dirigido** e ponderado, em que cada aresta tem um peso (CORMEN et
-al., 2024, cap. 21). Redes elétricas, de água e de cabos se planejam assim.
+O problema tem nome. Uma **árvore geradora** de um grafo é uma árvore que usa
+arestas do grafo e toca todos os vértices dele. A **árvore geradora mínima**
+(MST, de *minimum spanning tree*) é a árvore geradora de menor soma de pesos.
+Ela é definida num grafo **não dirigido** e ponderado, quer dizer, em que cada
+aresta tem um peso (CORMEN et al., 2024, cap. 21). Redes elétricas, de água e
+de cabos são planejadas assim.
 
-O **algoritmo de Kruskal** é um guloso (assunto 0133) com uma regra só.
-Ordene as arestas da mais barata para a mais cara. Percorra a lista e
-**aceite** cada aresta que **não feche ciclo** com as já aceitas; recuse as
-que fecham. Pare quando tiver V - 1 arestas (KRUSKAL, 1956). Nas vilas, a
-Serra-Lagoa (2) entra, a Ponte-Brejo (3) entra, e assim por diante, até que
-a Sede-Ponte (6) aparece quando Sede e Ponte já estão ligadas pelo Brejo, e
-é recusada.
+O **algoritmo de Kruskal** é um guloso (assunto 0133) com uma regra só
+(KRUSKAL, 1956):
 
-O passo delicado é saber se uma aresta fecha ciclo. Ela fecha quando as
-duas pontas já estão ligadas por arestas aceitas, ou seja, no mesmo grupo.
-Grupos que se juntam e nunca se separam são o caso exato do **union-find**
-(assunto 0148). Cada grupo de vilas já ligadas é um conjunto. Para a aresta
-`a-b`, se `acha(a)` e `acha(b)` dão o mesmo representante, ela fecharia um
-ciclo; se não, ela entra e `une` junta os dois grupos (SEDGEWICK; WAYNE,
-2011).
+1. Ordene as arestas da mais barata para a mais cara.
+2. Passe pela lista. **Aceite** cada aresta que **não feche ciclo** com as já
+   aceitas, e recuse as que fecham.
+3. Pare quando tiver V - 1 arestas.
 
-A ordenação das arestas domina o custo, O(E log E). Como um grafo simples
-tem E < V², log E < 2 log V, e o custo também se escreve O(E log V). As
-operações do union-find, com os dois truques do assunto 0148, custam quase
-O(1) cada (CORMEN et al., 2024, cap. 21).
+Nas vilas, a Serra-Lagoa (2) entra, a Ponte-Brejo (3) entra, e assim por
+diante. Quando chega a vez da Sede-Ponte (6), Sede e Ponte já estão ligadas
+pelo Brejo. Por isso ela é recusada.
 
-Resta entender por que o guloso acerta. Divida os vértices em dois grupos
-quaisquer, um **corte**. Toda árvore que liga tudo precisa de pelo menos uma aresta
-cruzando de um grupo ao outro. A aresta mais barata que cruza o corte se
-chama **leve**, e a **propriedade do corte** garante que ela é **segura**:
-sempre existe uma MST que a contém, então aceitá-la não estraga nada (CORMEN
-et al., 2024, cap. 21). Quando o Kruskal aceita uma aresta, ela é a mais
-barata que liga o grupo de uma ponta ao resto, porque todas as mais baratas
-já foram vistas antes.
+A parte difícil é saber se uma aresta fecha ciclo. Ela fecha quando as duas
+pontas já estão ligadas por arestas aceitas, quer dizer, já estão no mesmo
+grupo. Grupos que se juntam e nunca se separam são o caso exato do
+**union-find** (assunto 0148). Cada grupo de vilas já ligadas é um conjunto.
+Para a aresta `a-b`, compare `acha(a)` com `acha(b)`. Se dão o mesmo
+representante, a aresta fecharia um ciclo. Se não, ela entra, e `une` junta os
+dois grupos (SEDGEWICK; WAYNE, 2011).
+
+A parte mais cara do algoritmo é ordenar as arestas, O(E log E). Um grafo
+simples tem E < V², então log E < 2 log V. Por isso o custo também se escreve
+O(E log V). As operações do union-find, com as duas técnicas do assunto 0148,
+custam quase O(1) cada (CORMEN et al., 2024, cap. 21).
+
+O guloso acerta por causa da propriedade a seguir. Divida os vértices em dois
+grupos quaisquer. Essa divisão se chama **corte**. Toda árvore que liga tudo
+precisa de pelo menos uma aresta que cruza de um grupo ao outro. A aresta mais
+barata que cruza o corte se chama **leve**. A **propriedade do corte** garante
+que ela é **segura**: sempre existe uma MST que a contém, então aceitá-la
+nunca leva a um resultado pior (CORMEN et al., 2024, cap. 21). Quando o
+Kruskal aceita uma aresta, ela é a mais barata que liga o grupo de uma ponta
+ao resto, porque todas as mais baratas já foram vistas antes.
 
 Com pesos repetidos, pode haver mais de uma MST. Nas vilas, a Lagoa-Vale
-também custa 7; se viesse antes da Serra-Vale na lista ordenada, entraria no
-lugar dela. A árvore muda, mas o custo mínimo, R$ 21 mil, é o mesmo.
+também custa 7. Se ela viesse antes da Serra-Vale na lista ordenada, entraria
+no lugar dela. A árvore muda, mas o custo mínimo, R$ 21 mil, é o mesmo.
 
 > [!WARNING]
 > Testar `pai[a] != pai[b]` no lugar de `acha(a) != acha(b)` é o erro clássico:
 > `pai` não é o representante. E no `qsort`, `x->custo - y->custo` estoura perto
 > de `INT_MAX`; use `(x->custo > y->custo) - (x->custo < y->custo)`.
 
-### Exemplos de uso
+### Exemplo
 
-A prefeitura quer asfaltar estradas entre seis vilas com o menor custo, a partir
-de nove trechos orçados. Verde entrou, vermelho fecharia ciclo e cinza nem foi
-olhado, porque as 5 arestas já tinham saído:
+A prefeitura quer asfaltar estradas entre seis vilas com o menor custo, e tem
+nove trechos orçados. No desenho, a aresta verde entrou e a vermelha fecharia
+ciclo. As cinza nem foram olhadas, porque as 5 arestas já estavam escolhidas:
 
 <p align="center"><img src="material/0152-ideia.svg" alt="Diagrama da ideia: Kruskal: árvore geradora mínima" width="858"></p>
 
-A lista de arestas é ordenada com o `qsort` (assunto 0096); o union-find usa
-compressão de caminho e união por tamanho:
+O programa ordena a lista de arestas com o `qsort` (assunto 0096). O
+union-find usa compressão de caminho e união por tamanho:
 
 ```c
 #include <stdio.h>
@@ -971,8 +752,8 @@ int main(void) {
 // Total: R$ 21 mil em 5 estradas
 ```
 
-O laço do fluxograma sai ao acabar a lista ou ao completar V - 1 arestas; o
-union-find decide cada aresta:
+O laço do fluxograma termina quando a lista acaba ou quando há V - 1 arestas
+aceitas. O union-find decide cada aresta:
 
 <p align="center"><img src="material/0152-fluxograma.svg" alt="Fluxograma: Kruskal: árvore geradora mínima" width="568"></p>
 
@@ -991,145 +772,13 @@ Brejo:
 | Sede-Ponte 6 | **iguais** | ciclo | (igual) |
 | Serra-Vale 7 | diferentes | aceita | todas juntas: 5 arestas, para |
 
-Lagoa-Vale também custa 7: se viesse antes, entraria no lugar de Serra-Vale,
+A Lagoa-Vale também custa 7. Se viesse antes, entraria no lugar da Serra-Vale,
 com o **mesmo total**.
 
-**Exemplo A303 · Kruskal parado no meio: três regiões de entrega**
+Mais exemplos para rodar:
 
-```c
-#include <stdio.h>
-#include <stdlib.h>
-
-#define N 8
-#define K 3 // quantas regiões a transportadora quer
-
-typedef struct {
-    int a, b, dist;
-} Aresta;
-
-const char *clientes[N] = {"Ana", "Bruno", "Carla", "Davi", "Edu", "Fê", "Gabi", "Hélio"};
-int x[N] = {1, 2, 3, 10, 11, 12, 5, 6}; // posição no mapa, em quadras
-int y[N] = {1, 3, 1, 2, 4, 1, 10, 12};
-int pai[N];
-
-int acha(int v) {
-    if (pai[v] != v) pai[v] = acha(pai[v]);
-    return pai[v];
-}
-
-int compara(const void *p, const void *q) {
-    const Aresta *e = p, *f = q;
-    return e->dist - f->dist;
-}
-
-int main(void) {
-    Aresta pares[N * (N - 1) / 2]; // grafo completo: todo par de clientes
-    int m = 0;
-    for (int i = 0; i < N; i++)
-        for (int j = i + 1; j < N; j++)
-            pares[m++] = (Aresta){i, j, abs(x[i] - x[j]) + abs(y[i] - y[j])}; // quadras andando
-    qsort(pares, m, sizeof(Aresta), compara);
-
-    for (int v = 0; v < N; v++) pai[v] = v;
-    int grupos = N, k = 0;
-    while (grupos > K) { // Kruskal normal, mas para com K grupos em vez de 1
-        int ra = acha(pares[k].a), rb = acha(pares[k].b);
-        if (ra != rb) {
-            pai[rb] = ra;
-            grupos--;
-        }
-        k++;
-    }
-    while (acha(pares[k].a) == acha(pares[k].b)) k++; // a próxima que juntaria duas regiões
-
-    int regiao = 0;
-    for (int v = 0; v < N; v++) {
-        if (acha(v) != v) continue; // só os representantes abrem uma região
-        printf("Região %d:", ++regiao);
-        for (int w = 0; w < N; w++)
-            if (acha(w) == v) printf(" %s", clientes[w]);
-        printf("\n");
-    }
-    printf("Distância mínima entre regiões: %d quadras (%s e %s)\n", pares[k].dist,
-           clientes[pares[k].a], clientes[pares[k].b]);
-    return 0;
-}
-// Saída:
-// Região 1: Ana Bruno Carla
-// Região 2: Davi Edu Fê
-// Região 3: Gabi Hélio
-// Distância mínima entre regiões: 8 quadras (Carla e Davi)
-//
-// Parar o Kruskal com K grupos dá o agrupamento em que as regiões ficam o
-// mais afastadas possível umas das outras: as arestas que faltam são
-// justamente as mais longas.
-```
-
-```bash
-gcc ~/LPEDC/material/A303.c -o ~/LPEDC/material/A303 && ~/LPEDC/material/A303
-```
-
-**Exemplo A304 · A árvore de MAIOR soma: o melhor sinal do Wi-Fi mesh**
-
-```c
-#include <stdio.h>
-#include <stdlib.h>
-
-#define V 6
-#define E 10
-
-typedef struct {
-    int a, b, sinal; // qualidade do sinal entre dois roteadores, de 0 a 100
-} Link;
-
-const char *pontos[V] = {"Sala", "Cozinha", "Quarto", "Escritório", "Varanda", "Garagem"};
-int pai[V];
-
-int acha(int v) {
-    if (pai[v] != v) pai[v] = acha(pai[v]);
-    return pai[v];
-}
-
-int do_maior(const void *p, const void *q) { // ordem DECRESCENTE
-    const Link *x = p, *y = q;
-    return y->sinal - x->sinal;
-}
-
-int main(void) {
-    Link links[E] = {{0, 1, 92}, {0, 2, 70}, {0, 3, 85}, {1, 2, 40}, {1, 4, 66},
-                     {2, 3, 88}, {3, 4, 35}, {4, 5, 58}, {1, 5, 61}, {2, 5, 20}};
-    qsort(links, E, sizeof(Link), do_maior);
-
-    for (int v = 0; v < V; v++) pai[v] = v;
-    int soma = 0, pior = 100, usados = 0;
-    for (int k = 0; k < E && usados < V - 1; k++) {
-        int ra = acha(links[k].a), rb = acha(links[k].b);
-        if (ra == rb) continue; // já tem caminho melhor entre os dois
-        pai[rb] = ra;
-        usados++;
-        soma += links[k].sinal;
-        if (links[k].sinal < pior) pior = links[k].sinal;
-        printf("%s - %s: %d\n", pontos[links[k].a], pontos[links[k].b], links[k].sinal);
-    }
-    printf("Soma dos sinais: %d; elo mais fraco: %d\n", soma, pior);
-    return 0;
-}
-// Saída:
-// Sala - Cozinha: 92
-// Quarto - Escritório: 88
-// Sala - Escritório: 85
-// Cozinha - Varanda: 66
-// Cozinha - Garagem: 61
-// Soma dos sinais: 392; elo mais fraco: 61
-//
-// Basta inverter a ordem do qsort. Bônus: o elo mais fraco desta árvore é o
-// maior possível. Nenhuma outra árvore que liga a casa toda tem todos os
-// links com sinal acima de 61.
-```
-
-```bash
-gcc ~/LPEDC/material/A304.c -o ~/LPEDC/material/A304 && ~/LPEDC/material/A304
-```
+- [`A303.c`](material/A303.c): Kruskal parado no meio: três regiões de entrega
+- [`A304.c`](material/A304.c): A árvore de MAIOR soma: o melhor sinal do Wi-Fi mesh
 
 ### Exercícios
 
@@ -1243,53 +892,53 @@ Total: R$ 32 mil
 
 ### Conceito
 
-Cinco chácaras vão dividir a água de um poço artesiano. O encanador mediu
-os trechos por onde dá para passar cano: do Poço à chácara da Ana são 4 m,
-da Ana ao Beto 3 m, do Poço ao Beto 6 m, e assim por diante. O objetivo é o
-mesmo do Kruskal (assunto 0152): ligar todo mundo com o **mínimo de cano**. O que
-muda é o jeito de trabalhar.
+Cinco chácaras vão dividir a água de um poço artesiano. O encanador mediu os
+trechos por onde dá para passar cano: do Poço à chácara da Ana são 4 m, da Ana
+ao Beto 3 m, do Poço ao Beto 6 m, e assim por diante. O objetivo é o mesmo do
+Kruskal (assunto 0152): ligar todo mundo com o **mínimo de cano**. O que muda
+é o jeito de trabalhar.
 
-O encanador não sai comprando o cano mais barato da lista inteira. Ele
-começa no Poço e vai **esticando a rede**: a cada passo, olha os canos que
-ligam uma casa que já tem água a uma que ainda não tem, e instala o **mais
-curto**. A casa nova passa a ter água, e o passo se repete. Esse é o
-**algoritmo de Prim**: parte de um vértice e, a cada passo, escolhe a
-aresta mais leve entre um vértice da árvore e um de fora (PRIM, 1957).
+O encanador não compra o cano mais barato da lista inteira. Ele começa no Poço
+e vai **esticando a rede**. A cada passo, ele olha os canos que ligam uma casa
+que já tem água a uma que ainda não tem, e instala o **mais curto**. A casa
+nova passa a ter água, e o passo se repete. Esse é o **algoritmo de Prim**:
+ele parte de um vértice e, a cada passo, escolhe a aresta mais leve entre um
+vértice da árvore e um de fora (PRIM, 1957).
 
-A diferença para o Kruskal está na forma da solução enquanto ela se monta.
-O Kruskal junta pedaços espalhados, uma floresta de grupos que vão se
-fundindo. O Prim mantém **uma árvore só**, que cresce a partir da origem e
-nunca se separa. No fim, os dois chegam a uma árvore geradora mínima.
+A diferença para o Kruskal está na forma da solução enquanto ela é montada. O
+Kruskal junta pedaços espalhados: uma floresta de grupos que vão se unindo. O
+Prim mantém **uma árvore só**, que cresce a partir da origem e nunca se
+separa. No fim, os dois chegam a uma árvore geradora mínima.
 
-O Prim também é guloso, e acerta pelo mesmo motivo do Kruskal, a
-propriedade do corte (assunto 0152). Em cada passo, o corte separa as casas
-com água das casas sem água. O cano mais curto que cruza esse corte é uma
-aresta leve, e uma aresta leve sempre cabe numa árvore mínima (CORMEN et
-al., 2024, cap. 21).
+O Prim também é guloso, e acerta pelo mesmo motivo do Kruskal, a propriedade
+do corte (assunto 0152). Em cada passo, o corte separa as casas com água das
+casas sem água. O cano mais curto que cruza esse corte é uma aresta leve, e
+uma aresta leve sempre faz parte de alguma árvore mínima (CORMEN et al., 2024,
+cap. 21).
 
-O trabalho de cada passo é achar o cano mais curto que sai da rede. Para
-não procurar na lista toda, o Prim guarda os candidatos num **heap de
-mínimo** (assunto 0102), que entrega o menor na hora. Cada item do heap diz
-"dá para ligar `v` com `chave` metros a partir de `de`". Quando uma casa
-entra na rede, os canos que saem dela para casas de fora entram no heap.
+O trabalho de cada passo é achar o cano mais curto que sai da rede. Para não
+procurar na lista toda, o Prim guarda os candidatos num **heap de mínimo**
+(assunto 0102), que entrega o menor item sem procurar. Cada item do heap diz
+"dá para ligar `v` com `chave` metros a partir de `de`". Quando uma casa entra
+na rede, os canos que saem dela para casas de fora entram no heap.
 
-Um item pode envelhecer. O Beto entra no heap com 6 m, pelo Poço, e depois
-com 3 m, pela Ana. Quando o de 3 m sai, o Beto entra na rede, e o item de 6
-m continua no heap, inútil. Na **versão preguiçosa**, ninguém atualiza nada
-dentro do heap: quando um item sai e a casa dele já está na rede, ele é
-**descartado** (SEDGEWICK; WAYNE, 2011).
+Um item do heap pode ficar velho. O Beto entra no heap com 6 m, pelo Poço, e
+depois com 3 m, pela Ana. Quando o item de 3 m sai, o Beto entra na rede. O
+item de 6 m continua no heap, sem utilidade. Na **versão preguiçosa**, ninguém
+atualiza nada dentro do heap. Quando um item sai e a casa dele já está na
+rede, ele é **descartado** (SEDGEWICK; WAYNE, 2011).
 
-A versão do Cormen, `MST-PRIM`, faz diferente. Ela põe todos os vértices no
-heap desde o começo, com chave infinita, e, quando acha um cano mais curto
-para um vértice, baixa a chave dele no lugar, com a operação
-`DECREASE-KEY`. Não sobram itens velhos. Com heap binário, as duas versões
-custam O(E log V) (CORMEN et al., 2024, cap. 21).
+A versão do Cormen, `MST-PRIM`, faz diferente. Primeiro ela põe todos os
+vértices no heap, com chave infinita. Depois, quando acha um cano mais curto
+para um vértice, ela diminui a chave dele dentro do heap, com a operação
+`DECREASE-KEY`. Assim não sobram itens velhos. Com heap binário, as duas
+versões custam O(E log V) (CORMEN et al., 2024, cap. 21).
 
-Se o código lembrou o Dijkstra (assunto 0112), não é por acaso: é o mesmo
-laço, e só muda a chave com que um vizinho entra no heap. No Prim, a chave é o cano que
-liga o vizinho à rede. No Dijkstra, é a distância acumulada desde a origem.
-Por isso as árvores saem diferentes: no exemplo, o Prim gasta 18 m de cano e
-a árvore do Dijkstra, 21 m. A tabela resume:
+O código é parecido com o do Dijkstra (assunto 0112) porque o laço é o mesmo.
+Só muda a chave com que um vizinho entra no heap. No Prim, a chave é o cano
+que liga o vizinho à rede. No Dijkstra, é a distância somada desde a origem.
+Por isso as árvores saem diferentes: no exemplo, o Prim gasta 18 m de cano, e
+a árvore do Dijkstra gasta 21 m. A tabela resume:
 
 | | chave de `w` ao sair de `v` | o que a árvore minimiza |
 | --- | --- | --- |
@@ -1301,16 +950,16 @@ a árvore do Dijkstra, 21 m. A tabela resume:
 > (aqui, 49 m). Sem `!na_rede[w]`, o heap enche de itens inúteis e `CAP` pode
 > estourar. Prim e Kruskal só valem para grafo **não dirigido**.
 
-### Exemplos de uso
+### Exemplo
 
 Cinco chácaras vão dividir a água de um poço com o mínimo de cano. Os números
-são a ordem de entrada na rede, as arestas verdes são os canos escolhidos, e à
-direita está o heap logo depois que a Ana entra:
+mostram a ordem em que as casas entram na rede. As arestas verdes são os canos
+escolhidos. À direita está o heap logo depois que a Ana entra:
 
 <p align="center"><img src="material/0153-ideia.svg" alt="Diagrama da ideia: Prim: a árvore que cresce" width="864"></p>
 
-O heap guarda structs e compara pela `chave`, com `sobe` e `desce` do
-assunto 0102 em sinais trocados:
+O heap guarda structs e compara pela `chave`. Ele usa o `sobe` e o `desce` do
+assunto 0102, com os sinais das comparações trocados:
 
 ```c
 #include <stdbool.h>
@@ -1396,8 +1045,8 @@ int main(void) {
 // Total: 18 m de cano
 ```
 
-O fluxograma é o laço do Dijkstra com heap. "Já está na rede?" descarta os
-itens velhos:
+O fluxograma é o laço do Dijkstra com heap. O teste "Já está na rede?"
+descarta os itens velhos:
 
 <p align="center"><img src="material/0153-fluxograma.svg" alt="Fluxograma: Prim: a árvore que cresce" width="602"></p>
 
@@ -1413,150 +1062,13 @@ itens velhos:
 | Elza (4) | | sobram 4 itens velhos, todos descartados |
 
 O Dijkstra a partir do Poço ligaria o Beto direto ao Poço (6 m, contra 7 pela
-Ana) e gastaria **21 m**; o Prim gasta **18 m**. Outra pergunta, outra árvore.
+Ana) e gastaria **21 m**. O Prim gasta **18 m**. As árvores são diferentes
+porque as perguntas são diferentes.
 
-**Exemplo A305 · Prim sem heap: fiação dos postes de um loteamento**
+Mais exemplos para rodar:
 
-```c
-#include <math.h>
-#include <stdbool.h>
-#include <stdio.h>
-
-#define N 7
-
-int main(void) {
-    // posição de cada poste, em metros; qualquer poste pode ligar em qualquer outro
-    double x[N] = {0, 30, 62, 10, 45, 82, 25};
-    double y[N] = {0, 10, 0, 40, 35, 28, 70};
-
-    double chave[N]; // o fio mais curto conhecido que liga o poste à rede
-    int pai[N];
-    bool na_rede[N] = {false};
-    for (int v = 0; v < N; v++) {
-        chave[v] = INFINITY; // da math.h: maior que qualquer double
-        pai[v] = -1;
-    }
-    chave[0] = 0; // o transformador fica no poste 0
-
-    double total = 0;
-    for (int passo = 0; passo < N; passo++) {
-        int u = -1;
-        for (int v = 0; v < N; v++) // O(V): procura a menor chave num vetor
-            if (!na_rede[v] && (u == -1 || chave[v] < chave[u])) u = v;
-        na_rede[u] = true;
-        total += chave[u];
-        if (pai[u] != -1) printf("poste %d - poste %d: %.1f m\n", pai[u], u, chave[u]);
-        for (int v = 0; v < N; v++) {
-            if (na_rede[v]) continue;
-            double d = hypot(x[u] - x[v], y[u] - y[v]); // distância em linha reta
-            if (d < chave[v]) {
-                chave[v] = d; // Prim: só o fio, sem somar o caminho até o transformador
-                pai[v] = u;
-            }
-        }
-    }
-    printf("Fio total: %.1f m\n", total);
-    return 0;
-}
-// Saída:
-// poste 0 - poste 1: 31.6 m
-// poste 1 - poste 4: 29.2 m
-// poste 1 - poste 2: 33.5 m
-// poste 2 - poste 5: 34.4 m
-// poste 4 - poste 3: 35.4 m
-// poste 3 - poste 6: 33.5 m
-// Fio total: 197.6 m
-//
-// Num grafo completo, E é quase V²/2. O heap custaria O(E log V); o vetor,
-// O(V²). Aqui o Prim sem heap é o mais rápido, e nem precisa guardar as
-// arestas: a distância é calculada na hora.
-```
-
-```bash
-gcc ~/LPEDC/material/A305.c -o ~/LPEDC/material/A305 -lm && ~/LPEDC/material/A305
-```
-
-**Exemplo A306 · Prim e Dijkstra: a mesma função, uma linha diferente**
-
-```c
-#include <limits.h>
-#include <stdbool.h>
-#include <stdio.h>
-
-#define V 5
-#define INFINITO INT_MAX
-
-const char *salas[V] = {"Servidor", "Recepção", "Vendas", "Estoque", "Diretoria"};
-int cabo[V][V]; // metros de cabo entre duas salas; 0 = sem passagem
-
-// dijkstra = false: Prim (árvore de menor soma de cabo)
-// dijkstra = true:  Dijkstra (cada sala o mais perto possível do servidor)
-void arvore(bool dijkstra) {
-    int chave[V], pai[V];
-    bool pronto[V] = {false};
-    for (int v = 0; v < V; v++) {
-        chave[v] = INFINITO;
-        pai[v] = -1;
-    }
-    chave[0] = 0;
-    for (int passo = 0; passo < V; passo++) {
-        int u = -1;
-        for (int v = 0; v < V; v++)
-            if (!pronto[v] && chave[v] != INFINITO && (u == -1 || chave[v] < chave[u])) u = v;
-        if (u == -1) break;
-        pronto[u] = true;
-        for (int v = 0; v < V; v++) {
-            if (!cabo[u][v] || pronto[v]) continue;
-            int nova = dijkstra ? chave[u] + cabo[u][v] : cabo[u][v]; // A linha que muda
-            if (nova < chave[v]) {
-                chave[v] = nova;
-                pai[v] = u;
-            }
-        }
-    }
-    int soma = 0;
-    printf("%s:", dijkstra ? "Dijkstra" : "Prim");
-    for (int v = 1; v < V; v++) {
-        printf(" %s-%s", salas[pai[v]], salas[v]);
-        soma += cabo[pai[v]][v];
-    }
-    printf("\n  cabo instalado: %d m\n", soma);
-    printf("  distância de cada sala ao servidor pela árvore:");
-    for (int v = 1; v < V; v++) {
-        int d = 0;
-        for (int w = v; pai[w] != -1; w = pai[w]) d += cabo[pai[w]][w];
-        printf(" %d", d);
-    }
-    printf("\n");
-}
-
-int main(void) {
-    int trechos[][3] = {{0, 1, 10}, {0, 2, 14}, {0, 3, 20}, {1, 2, 5},
-                        {2, 3, 7}, {3, 4, 6}, {1, 4, 25}, {0, 4, 24}};
-    for (int k = 0; k < 8; k++) {
-        cabo[trechos[k][0]][trechos[k][1]] = trechos[k][2];
-        cabo[trechos[k][1]][trechos[k][0]] = trechos[k][2];
-    }
-    arvore(false);
-    arvore(true);
-    return 0;
-}
-// Saída:
-// Prim: Servidor-Recepção Recepção-Vendas Vendas-Estoque Estoque-Diretoria
-//   cabo instalado: 28 m
-//   distância de cada sala ao servidor pela árvore: 10 15 22 28
-// Dijkstra: Servidor-Recepção Servidor-Vendas Servidor-Estoque Servidor-Diretoria
-//   cabo instalado: 68 m
-//   distância de cada sala ao servidor pela árvore: 10 14 20 24
-//
-// O Prim gasta 40 m a menos de cabo; o Dijkstra deixa cada sala com o
-// caminho mais curto até o servidor (a Diretoria fica a 24 m, contra 28).
-// Qual é "melhor" depende da pergunta: custo da obra ou atraso do sinal.
-```
-
-```bash
-gcc ~/LPEDC/material/A306.c -o ~/LPEDC/material/A306 && ~/LPEDC/material/A306
-```
+- [`A305.c`](material/A305.c): Prim sem heap: fiação dos postes de um loteamento
+- [`A306.c`](material/A306.c): Prim e Dijkstra: a mesma função, uma linha diferente
 
 ### Exercícios
 
@@ -1676,75 +1188,76 @@ Total: R$ 17 mil (2 poços)
 
 ### Conceito
 
-O motoboy sai da Base e quer chegar em Casa gastando o mínimo. Alguns
-trechos coincidem com uma corrida que paga mais do que a gasolina custa. Do
-Shopping ao Centro, por exemplo, ele gasta R$ 2 e recebe R$ 6 de uma
-entrega: o **custo líquido** desse trecho é **R$ -4**. O mapa vira um grafo
-dirigido com **pesos negativos**, e um algoritmo que você conhece passa a
-errar.
+O motoboy sai da Base e quer chegar em Casa gastando o mínimo. Em alguns
+trechos ele aproveita uma corrida que paga mais do que a gasolina custa. Do
+Shopping ao Centro, por exemplo, ele gasta R$ 2 e recebe R$ 6 de uma entrega.
+O **custo líquido** desse trecho é **R$ -4**. O mapa vira um grafo dirigido
+com **pesos negativos**, e nesse tipo de grafo o Dijkstra passa a errar.
 
-O Dijkstra (assunto 0112) fixa a cada passo o vértice mais perto da origem
-e nunca mais mexe nele. Isso só é seguro se somar pesos nunca diminui um
-custo, porque aí nenhum caminho que passa por um vértice mais distante pode
-voltar mais barato (CORMEN et al., 2024, cap. 22). Com peso negativo, essa
-premissa cai. No mapa do motoboy, o Dijkstra fixa o Centro com R$ 4, direto
-da Base, antes de olhar o Shopping. Mas Base, Shopping, Centro custa
-6 - 4 = **R$ 2**. O erro se propaga, e ele diz que Casa custa R$ 12, quando
-custa R$ 10.
+O Dijkstra (assunto 0112) fixa a cada passo o vértice mais perto da origem e
+nunca mais mexe nele. Isso só é seguro se somar pesos nunca diminui um custo.
+Nesse caso, nenhum caminho que passa por um vértice mais distante pode chegar
+mais barato (CORMEN et al., 2024, cap. 22). Com peso negativo, isso deixa de
+valer. No mapa do motoboy, o Dijkstra fixa o Centro com R$ 4, direto da Base,
+antes de olhar o Shopping. Mas o caminho Base, Shopping, Centro custa
+6 - 4 = **R$ 2**. O erro passa para os vértices seguintes, e o Dijkstra diz
+que Casa custa R$ 12, quando custa R$ 10.
 
-Para consertar, é preciso uma operação que você já usou sem nome. **Relaxar**
-a aresta `u -> v` de custo `c` é perguntar: chegar a `v` passando por `u` é
-melhor do que o que eu já sei? Se `dist[u] + c < dist[v]`, sim, e você
-atualiza `dist[v]` com o valor novo e anota em `anterior[v]` que o melhor
-caminho chega por `u`. No Cormen, esse teste se chama `RELAX`, e os dois
-vetores são os atributos `v.d` e `v.π` (CORMEN et al., 2024, cap. 22).
+A correção usa uma operação que o Dijkstra já fazia, e que tem nome.
+**Relaxar** a aresta `u -> v` de custo `c` é perguntar: chegar a `v` passando
+por `u` é melhor do que o que eu já sei? A resposta é sim quando
+`dist[u] + c < dist[v]`. Nesse caso, você atualiza `dist[v]` com o valor novo
+e anota em `anterior[v]` que o melhor caminho chega por `u`. No Cormen, esse
+teste se chama `RELAX`, e os dois vetores são os atributos `v.d` e `v.π`
+(CORMEN et al., 2024, cap. 22).
 
-O **algoritmo de Bellman-Ford** não fixa ninguém cedo. Ele começa com
+O **algoritmo de Bellman-Ford** não fixa nenhum vértice cedo. Primeiro ele põe
 `dist[origem] = 0` e INFINITO para todos os outros. Depois faz **V - 1
-rodadas**, e em cada rodada relaxa **todas** as arestas do grafo, uma por
-uma, sem escolher a menor nem seguir ordem especial (BELLMAN, 1958). Um
-valor errado pode aparecer numa rodada e ser corrigido na seguinte; no
-mapa, a Casa aparece com 12 na rodada 3 e cai para 10 na rodada 4.
+rodadas**. Em cada rodada, ele relaxa **todas** as arestas do grafo, uma por
+uma, sem escolher a menor e sem ordem especial (BELLMAN, 1958). Um valor
+errado pode aparecer numa rodada e ser corrigido na seguinte. No mapa, a Casa
+aparece com 12 na rodada 3 e cai para 10 na rodada 4.
 
-V - 1 rodadas bastam porque um caminho mínimo nunca repete vértice, então
-tem no máximo V vértices e V - 1 arestas. Depois da primeira rodada, a
-primeira aresta desse caminho já foi relaxada na ordem certa; depois da
-segunda, a segunda; e assim por diante. Na rodada V - 1, o caminho inteiro
-está acertado. Se uma rodada passa sem mudar nada, as seguintes também não
-mudariam, e dá para parar antes.
+V - 1 rodadas bastam pelo seguinte motivo. Um caminho mínimo nunca repete
+vértice, então tem no máximo V vértices e V - 1 arestas. Depois da primeira
+rodada, a primeira aresta desse caminho já foi relaxada na ordem certa. Depois
+da segunda rodada, a segunda aresta. E assim por diante. Na rodada V - 1, o
+caminho inteiro está certo. Se uma rodada passa sem mudar nada, as seguintes
+também não mudariam nada, e você pode parar antes.
 
-Há um caso sem resposta. Um **ciclo negativo** é um circuito cuja soma de
-pesos é menor que zero. Se ele é alcançável da origem, dar uma volta nele
+Há um caso sem resposta. Um **ciclo negativo** é um ciclo cuja soma de pesos é
+menor que zero. Se dá para chegar nele a partir da origem, dar uma volta nele
 diminui o custo, dar duas diminui mais, e o caminho mínimo deixa de existir
 (CORMEN et al., 2024, cap. 22). O Bellman-Ford detecta isso com uma **rodada
-extra**. Depois das V - 1 rodadas, todos os caminhos mínimos já estariam
-certos; se alguma aresta ainda melhora, é porque há um ciclo negativo no
-caminho.
+extra**. Depois das V - 1 rodadas, todos os caminhos mínimos já deveriam estar
+certos. Se alguma aresta ainda melhora um valor, é porque há um ciclo negativo
+no caminho.
 
-O preço de aceitar peso negativo é o tempo. São V - 1 rodadas, cada uma
-olhando as E arestas: **O(V · E)**, contra O((V + E) log V) do Dijkstra com
-heap. A regra prática: com peso negativo, Bellman-Ford; sem ele, Dijkstra. Há
-um caso especial mais barato. Num DAG (assunto 0151), basta relaxar cada
-aresta uma vez, na ordem topológica, porque quando um vértice é processado
-tudo o que chega nele já foi. Isso dá os caminhos mínimos em O(V + E), mesmo com pesos
-negativos (CORMEN et al., 2024, cap. 22).
+Aceitar peso negativo custa tempo. São V - 1 rodadas, e cada uma olha as E
+arestas. Isso dá **O(V · E)**, contra O((V + E) log V) do Dijkstra com heap.
+Na prática, a regra é: com peso negativo, use Bellman-Ford; sem peso negativo,
+use Dijkstra. Há um caso especial mais barato. Num DAG (assunto 0151), você só
+precisa relaxar cada aresta uma vez, na ordem topológica. Isso funciona porque,
+quando um vértice é processado, tudo o que chega nele já foi processado. Assim
+os caminhos mínimos saem em O(V + E), mesmo com pesos negativos (CORMEN et
+al., 2024, cap. 22).
 
 > [!WARNING]
 > O teste `dist[u] != INFINITO` é obrigatório: `INT_MAX + (-4)` **não** estoura,
 > e um vértice inalcançável "melhora" outro com distância falsa. Em grafo **não
 > dirigido**, uma aresta negativa já é um ciclo negativo (ir e voltar).
 
-### Exemplos de uso
+### Exemplo
 
-Um motoboy vai da Base para Casa, e alguns trechos pagam mais que a gasolina:
-do Shopping ao Centro o **custo líquido** é R$ -4. O Dijkstra diria R$ 12 até
-Casa; o certo é R$ 10. As setas mostram o custo, cada lugar a `dist` final, e
-embaixo o vetor `dist` a cada rodada:
+Um motoboy vai da Base para Casa, e alguns trechos pagam mais que a gasolina.
+Do Shopping ao Centro, o **custo líquido** é R$ -4. O Dijkstra diria R$ 12 até
+Casa, mas o certo é R$ 10. No desenho, as setas mostram o custo e cada lugar
+mostra a `dist` final. Embaixo está o vetor `dist` a cada rodada:
 
 <p align="center"><img src="material/0154-ideia.svg" alt="Diagrama da ideia: Bellman-Ford: pesos negativos" width="858"></p>
 
-A lista de arestas começa de propósito pelas que chegam em Casa, para as
-rodadas aparecerem.
+A lista de arestas começa de propósito pelas que chegam em Casa. Nessa ordem,
+o programa precisa de várias rodadas, e dá para ver cada uma.
 
 ```c
 #include <stdbool.h>
@@ -1811,15 +1324,16 @@ int main(void) {
 // Até Casa (R$ 10): Base -> Shopping -> Centro -> Hospital -> Casa
 ```
 
-O fluxograma não escolhe o menor: rodadas por fora, arestas por dentro, com
-saída sem mudança ou após V - 1 rodadas. Depois vem a rodada extra:
+O fluxograma não escolhe o menor. O laço de fora conta as rodadas e o de
+dentro passa pelas arestas. Ele termina quando uma rodada não muda nada ou
+depois de V - 1 rodadas. Depois vem a rodada extra:
 
 <p align="center"><img src="material/0154-fluxograma.svg" alt="Fluxograma: Bellman-Ford: pesos negativos" width="621"></p>
 
 #### Passo a passo
 
-A Casa aparece com 12 na rodada 3 (o valor errado do Dijkstra) e cai para 10
-na rodada 4, quando a melhora do Centro chega até ela:
+A Casa aparece com 12 na rodada 3, que é o valor errado do Dijkstra. Na rodada
+4 ela cai para 10, quando a melhora do Centro chega até ela:
 
 | Rodada | O que muda | Base | Shopping | Centro | Faculdade | Hospital | Casa |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -1830,145 +1344,12 @@ na rodada 4, quando a melhora do Centro chega até ela:
 | 4 | Casa via Hospital: 7 + 3 | 0 | 6 | 2 | 11 | 7 | 10 |
 | 5 | nada muda: para | 0 | 6 | 2 | 11 | 7 | 10 |
 
-Com as arestas da Base primeiro na lista, uma rodada já bastaria (A308).
+Se as arestas da Base viessem primeiro na lista, uma rodada já bastaria (A308).
 
-**Exemplo A307 · Ciclo negativo no câmbio: dinheiro que se multiplica**
+Mais exemplos para rodar:
 
-```c
-#include <math.h>
-#include <stdio.h>
-
-#define V 4
-#define E 10
-
-typedef struct {
-    int de, para;
-    double taxa; // 1 unidade de "de" vira taxa unidades de "para"
-} Troca;
-
-const char *moedas[V] = {"Real", "Dólar", "Euro", "Peso"};
-
-int main(void) {
-    Troca t[E] = {{0, 1, 0.20}, {1, 0, 4.95}, {1, 2, 0.92}, {2, 1, 1.07}, {2, 0, 5.45},
-                  {0, 2, 0.18}, {0, 3, 180}, {3, 0, 0.0054}, {1, 3, 880}, {3, 1, 0.0011}};
-
-    // multiplicar taxas vira somar logaritmos; "ganhar" (produto > 1) vira soma < 0
-    double dist[V];
-    int anterior[V];
-    for (int v = 0; v < V; v++) {
-        dist[v] = INFINITY;
-        anterior[v] = -1;
-    }
-    dist[0] = 0;
-    for (int rodada = 1; rodada <= V - 1; rodada++)
-        for (int k = 0; k < E; k++) {
-            double peso = -log(t[k].taxa);
-            if (dist[t[k].de] + peso < dist[t[k].para]) {
-                dist[t[k].para] = dist[t[k].de] + peso;
-                anterior[t[k].para] = t[k].de;
-            }
-        }
-
-    int x = -1; // rodada extra: alguém ainda melhora?
-    for (int k = 0; k < E && x == -1; k++)
-        if (dist[t[k].de] - log(t[k].taxa) < dist[t[k].para] - 1e-12) x = t[k].para;
-    if (x == -1) {
-        printf("Sem arbitragem: nenhuma volta dá lucro\n");
-        return 0;
-    }
-    for (int i = 0; i < V; i++) x = anterior[x]; // V passos para trás: com certeza dentro do ciclo
-
-    int ciclo[V + 1], n = 0, v = x;
-    do { // anda pelos anteriores até voltar a x
-        ciclo[n++] = v;
-        v = anterior[v];
-    } while (v != x);
-
-    double produto = 1;
-    printf("Ciclo: %s", moedas[x]);
-    for (int i = n - 1; i >= 0; i--) { // os anteriores vêm de trás para frente
-        int de = ciclo[(i + 1) % n], para = ciclo[i];
-        for (int k = 0; k < E; k++)
-            if (t[k].de == de && t[k].para == para) produto *= t[k].taxa;
-        printf(" -> %s", moedas[para]);
-    }
-    printf("\nR$ 1000.00 viram R$ %.2f numa volta\n", 1000 * produto);
-    return 0;
-}
-// Saída:
-// Ciclo: Real -> Dólar -> Euro -> Real
-// R$ 1000.00 viram R$ 1002.80 numa volta
-//
-// Um ciclo negativo, aqui, é dinheiro infinito: cada volta multiplica o
-// valor por 1,0028. Na vida real, a cotação se ajusta em segundos, e as
-// taxas de cada troca comem o lucro.
-```
-
-```bash
-gcc ~/LPEDC/material/A307.c -o ~/LPEDC/material/A307 -lm && ~/LPEDC/material/A307
-```
-
-**Exemplo A308 · A ordem da lista muda o número de rodadas**
-
-```c
-#include <stdbool.h>
-#include <stdio.h>
-
-#define V 6
-#define E 7
-#define INFINITO 1000000000
-
-typedef struct {
-    int de, para, custo;
-} Aresta;
-
-// roda o Bellman-Ford e conta rodadas e relaxamentos (vezes que uma dist caiu)
-void bellman_ford(const Aresta a[], const char *nome) {
-    int dist[V];
-    for (int v = 0; v < V; v++) dist[v] = INFINITO;
-    dist[0] = 0;
-    int rodadas = 0, relaxou = 0;
-    bool mudou = true;
-    while (mudou && rodadas < V - 1) {
-        mudou = false;
-        rodadas++;
-        for (int k = 0; k < E; k++)
-            if (dist[a[k].de] != INFINITO && dist[a[k].de] + a[k].custo < dist[a[k].para]) {
-                dist[a[k].para] = dist[a[k].de] + a[k].custo;
-                relaxou++;
-                mudou = true;
-            }
-    }
-    printf("%s: %d rodadas, %d relaxamentos, dist final:", nome, rodadas, relaxou);
-    for (int v = 0; v < V; v++) printf(" %d", dist[v]);
-    printf("\n");
-}
-
-int main(void) {
-    // paradas 0 a 5 de uma linha de ônibus; o -2 é o desconto da integração
-    Aresta na_ordem[E] = {{0, 1, 4}, {0, 2, 9}, {1, 2, 3}, {2, 3, -2},
-                          {3, 4, 5}, {1, 4, 12}, {4, 5, 1}};
-    Aresta invertida[E];
-    for (int k = 0; k < E; k++) invertida[k] = na_ordem[E - 1 - k];
-
-    bellman_ford(na_ordem, "na ordem do caminho");
-    bellman_ford(invertida, "ordem invertida    ");
-    return 0;
-}
-// Saída:
-// na ordem do caminho: 2 rodadas, 6 relaxamentos, dist final: 0 4 7 5 10 11
-// ordem invertida    : 5 rodadas, 11 relaxamentos, dist final: 0 4 7 5 10 11
-//
-// A resposta é a mesma; o trabalho, não. Na ordem do caminho, cada aresta
-// já encontra a dist de origem pronta, e a 2ª rodada só confirma. Invertida,
-// cada rodada avança uma aresta do caminho, e a parada 5 só fica certa na
-// 5ª rodada, a última permitida. O limite de V - 1 rodadas é o pior caso, e
-// ele acontece.
-```
-
-```bash
-gcc ~/LPEDC/material/A308.c -o ~/LPEDC/material/A308 && ~/LPEDC/material/A308
-```
+- [`A307.c`](material/A307.c): Ciclo negativo no câmbio: dinheiro que se multiplica
+- [`A308.c`](material/A308.c): A ordem da lista muda o número de rodadas
 
 ### Exercícios
 
@@ -2079,32 +1460,32 @@ Até 3 trechos: R$ 700
 
 ### Conceito
 
-Um aplicativo de corrida precisa do tempo de viagem de cada bairro para
-cada outro, para estimar o preço antes de chamar o motorista. A cidade tem
-cinco bairros ligados por ruas de **mão única**: Centro, Porto, Vila, Alto e
-Feira. A pergunta não é mais "da origem para todo mundo", como no Dijkstra
-(assunto 0112). É "**de todo mundo para todo mundo**".
+Um aplicativo de corrida precisa do tempo de viagem de cada bairro para cada
+outro, para estimar o preço antes de chamar o motorista. A cidade tem cinco
+bairros ligados por ruas de **mão única**: Centro, Porto, Vila, Alto e Feira.
+No Dijkstra (assunto 0112), a pergunta era "da origem para todo mundo". Agora
+é "**de todo mundo para todo mundo**".
 
-Esse é o problema dos **caminhos mínimos entre todos os pares**: achar a
-menor distância de cada vértice a cada outro e guardar tudo numa matriz
-`d`, em que `d[i][j]` é a distância de `i` até `j` (CORMEN et al., 2024, cap.
-23). Dá para rodar o Dijkstra uma vez a partir de cada bairro. O
-**algoritmo de Floyd-Warshall** faz diferente: monta a matriz inteira com
-três laços aninhados e quase nenhum código (FLOYD, 1962).
+Esse é o problema dos **caminhos mínimos entre todos os pares**. Você precisa
+achar a menor distância de cada vértice a cada outro e guardar tudo numa
+matriz `d`, em que `d[i][j]` é a distância de `i` até `j` (CORMEN et al.,
+2024, cap. 23). Uma solução é rodar o Dijkstra uma vez a partir de cada
+bairro. O **algoritmo de Floyd-Warshall** faz de outro jeito: monta a matriz
+inteira com três laços, um dentro do outro, em poucas linhas de código (FLOYD,
+1962).
 
-A ideia vem da programação dinâmica (módulo 21), e o truque está em qual
-subproblema escolher. Em vez de pensar em caminhos inteiros, pense nos
-bairros que um caminho tem permissão de usar **como passagem**, isto é, por
-onde ele pode passar no meio, sem ser origem nem destino. No começo, nenhum
-bairro pode ser passagem, e `d[i][j]` é só o tempo da rua direta de `i` para
-`j`: INFINITO se a rua não existe e 0 na diagonal, porque ir de um bairro a
-ele mesmo não custa nada (FLOYD, 1962).
+A ideia vem da programação dinâmica (módulo 21). O ponto principal é a escolha
+do subproblema. Em vez de pensar em caminhos inteiros, pense nos bairros que
+um caminho pode usar **como passagem**. Passagem é um bairro por onde o
+caminho passa no meio, sem ser origem nem destino. No começo, nenhum bairro
+pode ser passagem. Então `d[i][j]` é só o tempo da rua direta de `i` para `j`.
+Se a rua não existe, o valor é INFINITO. Na diagonal o valor é 0, porque ir de
+um bairro a ele mesmo não custa nada (FLOYD, 1962).
 
-Agora libere o Centro como passagem. Para cada par `i`, `j`, pergunte: ir
-de `i` ao Centro e do Centro a `j` sai mais barato que o melhor que eu
-conhecia? Se sim, atualize. Depois libere o Porto, fazendo a mesma pergunta
-com o Porto no meio, e depois a Vila, o Alto e a Feira. Cada bairro liberado
-é uma rodada:
+Depois libere o Centro como passagem. Para cada par `i`, `j`, pergunte: ir de
+`i` ao Centro e do Centro a `j` sai mais barato que o melhor que eu conhecia?
+Se sim, atualize. Depois libere o Porto e faça a mesma pergunta com o Porto no
+meio. Depois a Vila, o Alto e a Feira. Cada bairro liberado é uma rodada:
 
 ```text
 para cada k:            (o bairro que passa a valer como passagem)
@@ -2112,47 +1493,49 @@ para cada k:            (o bairro que passa a valer como passagem)
         d[i][j] = mínimo(d[i][j], d[i][k] + d[k][j])
 ```
 
-O que garante que isso funciona é a afirmação que vale depois de cada
-rodada: terminada a rodada `k`, `d[i][j]` é o melhor tempo de `i` a `j` que
-usa como passagem só os bairros de 0 a `k`. Na rodada seguinte, o melhor
-caminho com o bairro `k + 1` liberado ou não passa por ele, e já está em
-`d[i][j]`, ou passa uma vez, e é a soma do trecho até ele com o trecho a
-partir dele, dois valores já prontos. Por isso o `k` **tem** de ser o laço
-de fora: ele é a rodada, e os laços de `i` e `j` só fazem sentido com a
-rodada anterior completa.
+Isso funciona por causa de uma afirmação que vale depois de cada rodada.
+Terminada a rodada `k`, `d[i][j]` é o melhor tempo de `i` a `j` que usa como
+passagem só os bairros de 0 a `k`. Na rodada seguinte, o bairro `k + 1` fica
+liberado, e o melhor caminho tem duas opções. Ou ele não passa por esse
+bairro, e o valor já está em `d[i][j]`. Ou ele passa uma vez, e o valor é a
+soma do trecho até o bairro com o trecho a partir dele, dois valores que já
+estão prontos. Por isso o `k` **tem** de ser o laço de fora. Ele é a rodada, e
+os laços de `i` e `j` só dão o resultado certo com a rodada anterior completa.
 
-Veja a casa `d[Centro][Alto]` evoluir. Não há rua direta, então ela começa
-em INFINITO. Com o Porto liberado, vira 10 (Centro, Porto, Alto). Com a Vila,
-cai para 9, porque Centro, Vila, Porto custa menos que Centro, Porto. Com a
-Feira, cai para 8.
+Acompanhe a posição `d[Centro][Alto]`. Não há rua direta, então ela começa em
+INFINITO. Com o Porto liberado, vira 10 (Centro, Porto, Alto). Com a Vila, cai
+para 9, porque Centro, Vila, Porto custa menos que Centro, Porto. Com a Feira,
+cai para 8.
 
-O custo é fácil de contar: três laços de V voltas, **O(V³)** de tempo, e a
-matriz de V × V, O(V²) de memória. São 125 passos para 5 bairros e 64
-milhões para 400. Para grafos grandes e esparsos, como um mapa com 100 mil
-esquinas e poucas ruas por esquina, o Dijkstra com heap a partir de cada
+O custo sai direto dos laços. São três laços de V voltas cada, então o tempo é
+**O(V³)**. A matriz tem V × V posições, então a memória é O(V²). São 125
+passos para 5 bairros e 64 milhões para 400. Um grafo grande e esparso, quer
+dizer, com poucas arestas por vértice, é outro caso. Num mapa com 100 mil
+esquinas e poucas ruas por esquina, rodar o Dijkstra com heap a partir de cada
 origem sai muito mais barato (CORMEN et al., 2024, cap. 23).
 
-O Floyd-Warshall aceita pesos negativos, desde que não haja ciclo negativo.
-Se houver, ele avisa sozinho: no fim, algum `d[i][i]` fica menor que zero,
-porque sair de `i` e voltar a `i` pelo ciclo "custa" menos que ficar
-parado.
+O Floyd-Warshall aceita pesos negativos, desde que não haja ciclo negativo. Se
+houver, o próprio resultado mostra: no fim, algum `d[i][i]` fica menor que
+zero. Isso acontece porque sair de `i` e voltar a `i` pelo ciclo "custa" menos
+que ficar parado.
 
-A mesma estrutura de três laços responde outra pergunta. Troque os números
-por verdadeiro ou falso, o `+` por `&&` e o `mínimo` por `||`. Agora
-`d[i][j]` diz se **existe caminho** de `i` a `j`. Essa matriz é o **fecho
-transitivo** do grafo, e essa versão é o algoritmo de Warshall (TENENBAUM;
-LANGSAM; AUGENSTEIN, 1995, cap. 8).
+Os mesmos três laços respondem outra pergunta. Troque os números por
+verdadeiro ou falso, o `+` por `&&` e o `mínimo` por `||`. Agora `d[i][j]` diz
+se **existe caminho** de `i` a `j`. Essa matriz é o **fecho transitivo** do
+grafo, e essa versão é o algoritmo de Warshall (TENENBAUM; LANGSAM;
+AUGENSTEIN, 1995, cap. 8).
 
 > [!WARNING]
 > Pôr o `k` no laço de **dentro** compila, roda e erra sem aviso: `d[i][k]` e
 > `d[k][j]` ainda não estão prontos. E `d[i][k] + d[k][j]` precisa do teste de
 > INFINITO: com `INT_MAX`, estoura.
 
-### Exemplos de uso
+### Exemplo
 
 Um aplicativo de corrida quer o tempo de cada bairro a cada outro, com ruas de
-**mão única**. As setas são as ruas em minutos, e o melhor caminho de Centro
-até Alto, em verde, passa por três bairros. Embaixo, a tabela final:
+**mão única**. As setas são as ruas, com o tempo em minutos. O melhor caminho
+de Centro até Alto, em verde, passa por três bairros. Embaixo está a tabela
+final:
 
 <p align="center"><img src="material/0155-ideia.svg" alt="Diagrama da ideia: Floyd-Warshall: todos os pares" width="876"></p>
 
@@ -2197,14 +1580,14 @@ int main(void) {
 // Feira         6     11      8      1      0
 ```
 
-O fluxograma tem três contadores e uma comparação no miolo, repetida V³
-vezes:
+O fluxograma tem três contadores e, dentro deles, uma comparação que se repete
+V³ vezes:
 
 <p align="center"><img src="material/0155-fluxograma.svg" alt="Fluxograma: Floyd-Warshall: todos os pares" width="633"></p>
 
 #### Passo a passo
 
-A casa `d[Centro][Alto]`, rodada a rodada:
+A tabela acompanha a posição `d[Centro][Alto]`, rodada a rodada:
 
 | Rodada (passagem liberada) | `d[Centro][Alto]` | Caminho por trás do número |
 | --- | --- | --- |
@@ -2215,122 +1598,13 @@ A casa `d[Centro][Alto]`, rodada a rodada:
 | k = Alto | 9 | passar pelo próprio destino não ajuda |
 | k = Feira | 8 | Centro → Vila → Porto → Feira → Alto: 2 + 3 + 2 + 1 |
 
-Cada rodada aproveita as anteriores: na da Vila, `d[Vila][Alto]` já vale 7,
-calculado na rodada do Porto.
+Cada rodada aproveita as anteriores. Na rodada da Vila, `d[Vila][Alto]` já
+vale 7, calculado na rodada do Porto.
 
-**Exemplo A309 · Floyd-Warshall com rota: o mapa do metrô**
+Mais exemplos para rodar:
 
-```c
-#include <stdio.h>
-
-#define V 6
-#define INFINITO 1000000000
-
-const char *estacoes[V] = {"Sé", "Luz", "Brás", "Paraíso", "Consolação", "Pinheiros"};
-int d[V][V];    // minutos
-int prox[V][V]; // prox[i][j]: a primeira estação depois de i no melhor caminho até j
-
-void rota(int i, int j) {
-    printf("%s", estacoes[i]);
-    while (i != j) {
-        i = prox[i][j]; // anda um passo
-        printf(" -> %s", estacoes[i]);
-    }
-}
-
-int main(void) {
-    for (int i = 0; i < V; i++)
-        for (int j = 0; j < V; j++) {
-            d[i][j] = (i == j) ? 0 : INFINITO;
-            prox[i][j] = (i == j) ? i : -1;
-        }
-    int trilhos[][3] = {{0, 1, 3}, {0, 2, 4}, {0, 3, 5}, {3, 4, 4}, {4, 5, 6}, {1, 4, 9}, {3, 5, 12}};
-    for (int t = 0; t < 7; t++) {
-        int a = trilhos[t][0], b = trilhos[t][1];
-        d[a][b] = d[b][a] = trilhos[t][2]; // o metrô anda nos dois sentidos
-        prox[a][b] = b;
-        prox[b][a] = a;
-    }
-
-    for (int k = 0; k < V; k++)
-        for (int i = 0; i < V; i++)
-            for (int j = 0; j < V; j++)
-                if (d[i][k] != INFINITO && d[k][j] != INFINITO && d[i][k] + d[k][j] < d[i][j]) {
-                    d[i][j] = d[i][k] + d[k][j];
-                    prox[i][j] = prox[i][k]; // para ir a j por k, o primeiro passo é o de ir a k
-                }
-
-    int pedidos[][2] = {{2, 5}, {1, 5}, {5, 1}};
-    for (int p = 0; p < 3; p++) {
-        int i = pedidos[p][0], j = pedidos[p][1];
-        printf("%d min: ", d[i][j]);
-        rota(i, j);
-        printf("\n");
-    }
-    return 0;
-}
-// Saída:
-// 19 min: Brás -> Sé -> Paraíso -> Consolação -> Pinheiros
-// 15 min: Luz -> Consolação -> Pinheiros
-// 15 min: Pinheiros -> Consolação -> Luz
-//
-// Uma matriz de V × V próximos passos guarda TODAS as rotas: em vez de
-// guardar V² caminhos inteiros, cada casa guarda só um número.
-```
-
-```bash
-gcc ~/LPEDC/material/A309.c -o ~/LPEDC/material/A309 && ~/LPEDC/material/A309
-```
-
-**Exemplo A310 · Fecho transitivo: de qual terminal dá para chegar em qual**
-
-```c
-#include <stdbool.h>
-#include <stdio.h>
-
-#define V 5
-
-int main(void) {
-    const char *terminais[V] = {"Norte", "Sul", "Leste", "Oeste", "Centro"};
-    bool chega[V][V] = {{false}}; // linhas de ônibus de mão única
-    int linhas[][2] = {{0, 4}, {4, 1}, {1, 4}, {2, 0}, {3, 3}};
-    for (int k = 0; k < 5; k++) chega[linhas[k][0]][linhas[k][1]] = true;
-
-    // Warshall: o Floyd-Warshall com || no lugar de min e && no lugar de +
-    for (int k = 0; k < V; k++)
-        for (int i = 0; i < V; i++)
-            for (int j = 0; j < V; j++)
-                chega[i][j] = chega[i][j] || (chega[i][k] && chega[k][j]);
-
-    printf("%-8s", "de\\para");
-    for (int j = 0; j < V; j++) printf(j < V - 1 ? "%-7s" : "%s\n", terminais[j]);
-    for (int i = 0; i < V; i++) {
-        int quantos = 0;
-        printf("%-8s", terminais[i]);
-        for (int j = 0; j < V; j++) {
-            printf("%-7s", chega[i][j] ? "sim" : ".");
-            quantos += chega[i][j] && i != j;
-        }
-        printf("(%d)\n", quantos);
-    }
-    return 0;
-}
-// Saída:
-// de\para Norte  Sul    Leste  Oeste  Centro
-// Norte   .      sim    .      .      sim    (2)
-// Sul     .      sim    .      .      sim    (1)
-// Leste   sim    sim    .      .      sim    (3)
-// Oeste   .      .      .      sim    .      (0)
-// Centro  .      sim    .      .      sim    (1)
-//
-// Repare na diagonal: Sul chega no próprio Sul (vai ao Centro e volta),
-// Oeste tem uma linha circular que volta para ele, e Leste não volta nunca.
-// O número entre parênteses conta os OUTROS terminais alcançáveis.
-```
-
-```bash
-gcc ~/LPEDC/material/A310.c -o ~/LPEDC/material/A310 && ~/LPEDC/material/A310
-```
+- [`A309.c`](material/A309.c): Floyd-Warshall com rota: o mapa do metrô
+- [`A310.c`](material/A310.c): Fecho transitivo: de qual terminal dá para chegar em qual
 
 ### Exercícios
 
@@ -2438,52 +1712,52 @@ Confere com o Floyd completo: sim
 
 ### Conceito
 
-O calouro tem duas dúvidas. A primeira é de calendário: com os
-pré-requisitos do curso, em quantos semestres ele se forma, e o que cursa
-em cada um? A segunda é de geografia: qual o caminho mais rápido a pé entre
-os prédios do campus? As duas viram grafos, mas grafos diferentes, e cada
-uma pede um algoritmo diferente do módulo.
+O calouro tem duas dúvidas. A primeira é de calendário: com os pré-requisitos
+do curso, em quantos semestres ele se forma, e o que cursa em cada um? A
+segunda é de geografia: qual é o caminho mais rápido a pé entre os prédios do
+campus? As duas viram grafos, mas grafos diferentes. Cada uma pede um
+algoritmo diferente do módulo.
 
-Essa é a habilidade que o projeto treina: olhar para um problema e
-reconhecer qual técnica ele pede. A escolha depende de duas coisas. Uma é o
-tipo do grafo: dirigido ou não, com peso nas arestas ou sem. A outra é a
-pergunta: ligar, ordenar, achar ciclo, achar caminho de uma origem ou entre
-todos os pares (ZIVIANI, 2010, cap. 7). A tabela no fim desta seção reúne o
-módulo nesse formato.
+Para resolver um problema de grafo, você primeiro reconhece qual técnica ele
+pede. A escolha depende de duas coisas. Uma é o tipo do grafo: dirigido ou
+não, com peso nas arestas ou sem. A outra é a pergunta: ligar, ordenar, achar
+ciclo, achar caminho de uma origem ou entre todos os pares (ZIVIANI, 2010,
+cap. 7). A tabela no fim desta seção organiza o módulo desse jeito.
 
-A grade de disciplinas é um grafo **dirigido**: cada seta `a -> b` diz "a
-vem antes de b". Não há peso, porque um pré-requisito não custa mais que
-outro. E não pode haver ciclo, ou nenhuma das disciplinas do ciclo poderia
-ser cursada. É um **DAG**, e a pergunta "em que ordem cursar" é a ordenação
-topológica do assunto 0151 (CORMEN et al., 2024, cap. 20).
+A grade de disciplinas é um grafo **dirigido**: cada seta `a -> b` diz "a vem
+antes de b". As arestas não têm peso, porque um pré-requisito não custa mais
+que outro. E o grafo não pode ter ciclo, porque nenhuma disciplina do ciclo
+poderia ser cursada. Então a grade é um **DAG**, e a pergunta "em que ordem
+cursar" é a ordenação topológica do assunto 0151 (CORMEN et al., 2024, cap.
+20).
 
-"Quantos semestres" pede uma variação: o Kahn **por rodadas**, do exemplo
-A302. Em vez de tirar um vértice por vez da fila, cada rodada tira todos os
-que estão livres naquele momento, porque o calouro cursa em paralelo tudo o
-que já foi liberado. Cada rodada é um semestre. Se sobrarem disciplinas que
-nunca ficam livres, há um pré-requisito circular, e o programa avisa em vez
-de inventar uma grade.
+A pergunta "quantos semestres" pede uma variação: o Kahn **por rodadas**, do
+exemplo A302. Em vez de tirar um vértice por vez da fila, cada rodada tira
+todos os que estão livres naquele momento. Isso representa o calouro, que
+cursa ao mesmo tempo tudo o que já foi liberado. Cada rodada é um semestre. Se
+sobrarem disciplinas que nunca ficam livres, há um pré-requisito circular.
+Nesse caso o programa avisa, em vez de montar uma grade errada.
 
-O campus é outro tipo de grafo: **não dirigido**, porque a trilha entre dois
-prédios se anda nos dois sentidos, e **ponderado**, com o tempo a pé em
-minutos. A pergunta é de caminho mínimo, e o calouro vai perguntar várias
-rotas diferentes ao longo do semestre. Nesse caso, compensa pagar uma vez o
-Floyd-Warshall (assunto 0155), que calcula a tabela de todos os pares, e
+O campus é outro tipo de grafo. Ele é **não dirigido**, porque a trilha entre
+dois prédios serve nos dois sentidos. E é **ponderado**, com o tempo a pé em
+minutos como peso. A pergunta é de caminho mínimo, e o calouro vai pedir
+várias rotas diferentes ao longo do semestre. Por isso compensa rodar uma vez
+o Floyd-Warshall (assunto 0155), que calcula a tabela de todos os pares, e
 depois só consultar a matriz (CORMEN et al., 2024, cap. 23).
 
-A matriz de distâncias diz quantos minutos, mas não por onde ir. Para
-reconstruir a rota, o programa guarda uma segunda matriz, a do **próximo
-passo**: `prox[i][j]` é o primeiro prédio depois de `i` no melhor caminho
-até `j`. Toda vez que o Floyd-Warshall melhora `d[i][j]` passando por `k`, o
-próximo passo de `i` para `j` passa a ser o mesmo de `i` para `k`. Para
-imprimir a rota, basta seguir `prox` a partir da origem até chegar ao
-destino, como no exemplo A309.
+A matriz de distâncias diz quantos minutos, mas não diz por onde ir. Para
+montar a rota, o programa guarda uma segunda matriz, a do **próximo passo**:
+`prox[i][j]` é o primeiro prédio depois de `i` no melhor caminho até `j`. Toda
+vez que o Floyd-Warshall melhora `d[i][j]` passando por `k`, o próximo passo
+de `i` para `j` passa a ser o mesmo de `i` para `k`. Para imprimir a rota,
+você segue `prox` a partir da origem até chegar ao destino, como no exemplo
+A309.
 
-Um único tipo `Grafo` serve aos dois mapas: o número de vértices, os nomes e
-a matriz de pesos. Na grade, o peso 1 só marca que a seta existe; no campus,
-o peso é o tempo em minutos. A struct inteira passa de 300 bytes, então as
-funções a recebem como `const Grafo *`: o ponteiro evita copiar tudo a cada
-chamada, e o `const` promete que a função só lê.
+Um único tipo `Grafo` serve para os dois mapas. Ele guarda o número de
+vértices, os nomes e a matriz de pesos. Na grade, o peso 1 só marca que a seta
+existe. No campus, o peso é o tempo em minutos. A struct inteira passa de 300
+bytes. Por isso as funções a recebem como `const Grafo *`: o ponteiro evita
+copiar tudo a cada chamada, e o `const` garante que a função só lê.
 
 | Pergunta | Algoritmo | Custo |
 | --- | --- | --- |
@@ -2500,11 +1774,11 @@ chamada, e o `const` promete que a função só lê.
 > as perguntas: Floyd-Warshall com 100 mil vértices é inviável (10¹⁵ passos), e
 > a árvore mínima não dá caminho mínimo (21 m contra 18 m no 0153).
 
-### Exemplos de uso
+### Exemplo
 
-O calouro quer saber em quantos semestres se forma e qual o caminho mais rápido
-entre os prédios do campus. O desenho mostra a grade, com o semestre de cada
-disciplina, e o campus, com as duas rotas em verde:
+O calouro quer saber em quantos semestres se forma e qual é o caminho mais
+rápido entre os prédios do campus. O desenho mostra a grade, com o semestre de
+cada disciplina. Mostra também o campus, com as duas rotas em verde:
 
 <p align="center"><img src="material/0156-ideia.svg" alt="Diagrama da ideia: Juntando tudo: o assistente do calouro" width="858"></p>
 
@@ -2616,197 +1890,15 @@ int main(void) {
 //   8 min: Lab -> Reitoria -> Ginásio
 ```
 
-O fluxograma é o `main`: a grade passa pelo Kahn, e o campus passa uma vez
-pelo Floyd-Warshall e depois só consulta a tabela:
+O fluxograma é o `main`. A grade passa pelo Kahn. O campus passa uma vez pelo
+Floyd-Warshall, e depois o programa só consulta a tabela:
 
 <p align="center"><img src="material/0156-fluxograma.svg" alt="Fluxograma: Juntando tudo: o assistente do calouro" width="587"></p>
 
-**Exemplo A311 · O planejador escolhe: Dijkstra ou Bellman-Ford**
+Mais exemplos para rodar:
 
-```c
-#include <stdbool.h>
-#include <stdio.h>
-
-#define MAX 6
-#define INFINITO 1000000000
-
-typedef struct {
-    int n;
-    const char *nomes[MAX];
-    int custo[MAX][MAX];
-    bool tem[MAX][MAX]; // existe o trecho? (aqui custo 0 é um custo de verdade)
-} Mapa;
-
-bool tem_negativo(const Mapa *m) {
-    for (int i = 0; i < m->n; i++)
-        for (int j = 0; j < m->n; j++)
-            if (m->tem[i][j] && m->custo[i][j] < 0) return true;
-    return false;
-}
-
-void dijkstra(const Mapa *m, int dist[]) {
-    bool fixo[MAX] = {false};
-    for (int v = 0; v < m->n; v++) dist[v] = INFINITO;
-    dist[0] = 0;
-    for (int passo = 0; passo < m->n; passo++) {
-        int u = -1;
-        for (int v = 0; v < m->n; v++)
-            if (!fixo[v] && dist[v] != INFINITO && (u == -1 || dist[v] < dist[u])) u = v;
-        if (u == -1) break;
-        fixo[u] = true;
-        for (int v = 0; v < m->n; v++)
-            if (m->tem[u][v] && dist[u] + m->custo[u][v] < dist[v]) dist[v] = dist[u] + m->custo[u][v];
-    }
-}
-
-bool bellman_ford(const Mapa *m, int dist[]) { // false: ciclo negativo
-    for (int v = 0; v < m->n; v++) dist[v] = INFINITO;
-    dist[0] = 0;
-    for (int r = 0; r <= m->n - 1; r++) { // a última volta (r == n - 1) é a extra
-        bool mudou = false;
-        for (int u = 0; u < m->n; u++)
-            for (int v = 0; v < m->n; v++)
-                if (m->tem[u][v] && dist[u] != INFINITO && dist[u] + m->custo[u][v] < dist[v]) {
-                    dist[v] = dist[u] + m->custo[u][v];
-                    mudou = true;
-                }
-        if (!mudou) return true;
-        if (r == m->n - 1) return false; // mudou até na rodada extra
-    }
-    return true;
-}
-
-void planeja(const Mapa *m, const char *titulo) {
-    int dist[MAX];
-    printf("%s: ", titulo);
-    if (tem_negativo(m)) {
-        printf("tem trecho negativo, uso Bellman-Ford\n");
-        if (!bellman_ford(m, dist)) {
-            printf("  ciclo negativo: não existe rota mais barata\n");
-            return;
-        }
-    } else {
-        printf("tudo >= 0, uso Dijkstra\n");
-        dijkstra(m, dist);
-    }
-    for (int v = 1; v < m->n; v++) printf("  %s: R$ %d\n", m->nomes[v], dist[v]);
-}
-
-void trecho(Mapa *m, int a, int b, int c) {
-    m->tem[a][b] = true;
-    m->custo[a][b] = c;
-}
-
-int main(void) {
-    Mapa dia = {.n = 4, .nomes = {"Loja", "Bairro A", "Bairro B", "Bairro C"}};
-    trecho(&dia, 0, 1, 8);
-    trecho(&dia, 0, 2, 3);
-    trecho(&dia, 2, 1, 4);
-    trecho(&dia, 1, 3, 2);
-    planeja(&dia, "Entrega de dia");
-
-    Mapa noite = dia;         // copia a struct inteira
-    trecho(&noite, 2, 1, -2); // à noite, levar o reciclável do B ao A paga R$ 2
-    planeja(&noite, "Coleta de noite");
-
-    Mapa feriado = noite;
-    trecho(&feriado, 1, 2, 0); // no feriado, voltar do A ao B não custa nada
-    planeja(&feriado, "Coleta no feriado");
-    return 0;
-}
-// Saída:
-// Entrega de dia: tudo >= 0, uso Dijkstra
-//   Bairro A: R$ 7
-//   Bairro B: R$ 3
-//   Bairro C: R$ 9
-// Coleta de noite: tem trecho negativo, uso Bellman-Ford
-//   Bairro A: R$ 1
-//   Bairro B: R$ 3
-//   Bairro C: R$ 3
-// Coleta no feriado: tem trecho negativo, uso Bellman-Ford
-//   ciclo negativo: não existe rota mais barata
-//
-// No feriado, A -> B -> A custa 0 - 2 = -2: cada volta "paga" R$ 2. O vetor
-// tem[][] separado do custo deixa o 0 ser um custo de verdade (o trecho
-// A -> B grátis), coisa que a matriz com "0 = sem aresta" não permitiria.
-```
-
-```bash
-gcc ~/LPEDC/material/A311.c -o ~/LPEDC/material/A311 && ~/LPEDC/material/A311
-```
-
-**Exemplo A312 · Instalar só o necessário, na ordem certa**
-
-```c
-#include <stdbool.h>
-#include <stdio.h>
-
-#define V 8
-enum { BRANCO, CINZA, PRETO };
-
-const char *pacotes[V] = {"editor", "jogo", "interface", "som", "imagem", "fontes", "zlib", "libc"};
-int precisa[V][V]; // precisa[a][b] = 1: a só funciona com b instalado
-bool instalado[V];
-int cor[V];
-
-// DFS a partir do pedido: instala as dependências antes (pós-ordem)
-bool instala(int u) {
-    if (instalado[u]) return true; // já está no sistema: nada a fazer
-    cor[u] = CINZA;
-    for (int v = 0; v < V; v++) {
-        if (!precisa[u][v]) continue;
-        if (cor[v] == CINZA) {
-            printf("  erro: %s e %s dependem um do outro\n", pacotes[u], pacotes[v]);
-            return false;
-        }
-        if (!instala(v)) return false;
-    }
-    cor[u] = PRETO;
-    instalado[u] = true;
-    printf("  instalando %s\n", pacotes[u]);
-    return true;
-}
-
-void pede(int p) {
-    printf("> instalar %s\n", pacotes[p]);
-    for (int v = 0; v < V; v++)
-        if (!instalado[v]) cor[v] = BRANCO;
-    if (instalado[p]) printf("  %s já está instalado\n", pacotes[p]);
-    else instala(p);
-}
-
-int main(void) {
-    int deps[][2] = {{0, 2}, {0, 5}, {1, 2}, {1, 3}, {1, 4}, {2, 5}, {2, 7},
-                     {3, 7}, {4, 6}, {5, 6}, {6, 7}};
-    for (int k = 0; k < 11; k++) precisa[deps[k][0]][deps[k][1]] = 1;
-
-    pede(0); // editor
-    pede(1); // jogo: boa parte já veio com o editor
-    pede(5); // fontes
-    return 0;
-}
-// Saída:
-// > instalar editor
-//   instalando libc
-//   instalando zlib
-//   instalando fontes
-//   instalando interface
-//   instalando editor
-// > instalar jogo
-//   instalando som
-//   instalando imagem
-//   instalando jogo
-// > instalar fontes
-//   fontes já está instalado
-//
-// A DFS só visita o que o pedido alcança: o jogo não instala nada do editor,
-// e o editor não puxa som nem imagem. É uma ordenação topológica do pedaço
-// do grafo que interessa, não do grafo inteiro.
-```
-
-```bash
-gcc ~/LPEDC/material/A312.c -o ~/LPEDC/material/A312 && ~/LPEDC/material/A312
-```
+- [`A311.c`](material/A311.c): O planejador escolhe: Dijkstra ou Bellman-Ford
+- [`A312.c`](material/A312.c): Instalar só o necessário, na ordem certa
 
 ### Exercícios
 
@@ -3851,8 +2943,8 @@ Ruas novas, no mínimo: 2
 
 ## Desafios do módulo
 
-Problemas para resolver no papel e, quando fizer sentido, num arquivo `.c`
-seu. Eles misturam os assuntos do módulo.
+Resolva estes problemas no papel. Quando fizer sentido, confira num arquivo
+`.c` seu. Os problemas misturam os assuntos do módulo.
 
 **1. Três cores à mão.** Grafo dirigido: A → B, A → C, B → C, C → D, D → B.
 Rode a DFS de três cores a partir de A, examinando os vizinhos em ordem
@@ -3861,11 +2953,11 @@ nesse momento?
 
 <details><summary>Resposta</summary>
 
-Existe. A DFS entra em A, B, C e D, todos cinza. D olha B, que está
-**cinza**: a seta **D → B** fecha o ciclo **B → C → D → B**. A seta A → C, que
-seria examinada depois, nem chega a ser vista. Com um `visitado[]` simples o
-ciclo também seria achado aqui, mas por sorte: troque D → B por A → D e o
-`visitado[]` gritaria "ciclo" sem haver nenhum.
+Existe. A DFS entra em A, B, C e D, e os quatro ficam cinza. D olha B, que
+está **cinza**. Então a seta **D → B** fecha o ciclo **B → C → D → B**. A seta
+A → C seria examinada depois, e a DFS nem chega a olhar para ela. Aqui um
+`visitado[]` simples também acharia o ciclo, mas só por coincidência. Troque
+D → B por A → D: o `visitado[]` avisaria "ciclo" sem haver nenhum.
 
 </details>
 
@@ -3874,9 +2966,10 @@ topológicas existem? Qual o Kahn com fila mostra?
 
 <details><summary>Resposta</summary>
 
-**4**: 0 e 1 vêm antes de 2 em qualquer ordem (2 jeitos), e 3 e 4 vêm depois,
-em qualquer ordem (2 jeitos): 2 × 2. O Kahn mostra **0 1 2 3 4**. O vértice 2
-é um "gargalo": todo mundo antes dele, todo mundo depois.
+**4**. O 0 e o 1 vêm antes do 2, em qualquer ordem (2 jeitos). O 3 e o 4 vêm
+depois, em qualquer ordem (2 jeitos). Isso dá 2 × 2. O Kahn mostra
+**0 1 2 3 4**. O vértice 2 é um "gargalo": todos os outros vêm antes dele ou
+depois dele.
 
 </details>
 
@@ -3885,10 +2978,10 @@ Kruskal. Em que ordem os canos entram? O total muda?
 
 <details><summary>Resposta</summary>
 
-Ordem: Cida-Davi 2, Ana-Beto 3, Poço-Ana 4, Davi-Elza 4, Beto-Cida 5. Depois
-disso já são 5 canos. Total **18 m**, o mesmo do Prim, com os mesmos canos.
-Só a ordem muda: o Kruskal começa pelo cano mais curto do mapa inteiro, longe
-do Poço; o Prim cresce a partir do Poço.
+A ordem é: Cida-Davi 2, Ana-Beto 3, Poço-Ana 4, Davi-Elza 4, Beto-Cida 5.
+Depois disso já são 5 canos. O total é **18 m**, o mesmo do Prim, com os mesmos
+canos. Só a ordem muda. O Kruskal começa pelo cano mais curto do mapa inteiro,
+longe do Poço. O Prim cresce a partir do Poço.
 
 </details>
 
@@ -3897,9 +2990,9 @@ C-D (3). Quantas árvores geradoras mínimas existem e qual o custo?
 
 <details><summary>Resposta</summary>
 
-**Duas**, ambas com custo **6**: {A-B, B-C, C-D} e {A-B, A-C, C-D}. O empate
-entre B-C e A-C permite qualquer um dos dois. Com todos os pesos diferentes,
-a árvore mínima seria única.
+**Duas**, as duas com custo **6**: {A-B, B-C, C-D} e {A-B, A-C, C-D}. B-C e
+A-C empatam, então qualquer uma das duas pode entrar. Com todos os pesos
+diferentes, a árvore mínima seria única.
 
 </details>
 
@@ -3909,11 +3002,12 @@ A → T (3), S → T (2).
 
 <details><summary>Resposta</summary>
 
-**Não resolve.** O certo é S → A → T, custo **1**. Somando 10: S → A vira 8 e
-A → T vira 13, total 21; S → T vira 12, e o Dijkstra escolhe S → T. Somar uma
-constante castiga mais os caminhos com mais arestas, e a ordem entre eles
-muda. Para isso existe o Bellman-Ford (e, para todos os pares, o algoritmo
-de Johnson, que repondera os pesos com uma rodada de Bellman-Ford).
+**Não resolve.** O certo é S → A → T, com custo **1**. Somando 10, S → A vira 8
+e A → T vira 13, total 21. Já S → T vira 12, e o Dijkstra escolhe S → T. Somar
+uma constante aumenta mais o custo dos caminhos com mais arestas, e por isso a
+ordem entre os caminhos muda. Para pesos negativos existe o Bellman-Ford. Para
+todos os pares existe o algoritmo de Johnson, que recalcula os pesos com uma
+rodada de Bellman-Ford.
 
 </details>
 
@@ -3923,9 +3017,10 @@ com a lista na ordem do caminho? E com a lista invertida?
 
 <details><summary>Resposta</summary>
 
-Na ordem: **2** (a primeira já acerta tudo, a segunda confirma que nada mudou).
-Invertida: **5**, uma aresta do caminho por rodada, e a quinta já é a última
-permitida (V - 1). É o que o A308 mede.
+Na ordem do caminho: **2**. A primeira rodada já acerta tudo, e a segunda
+confirma que nada mudou. Com a lista invertida: **5**. Cada rodada acerta uma
+aresta do caminho, e a quinta já é a última permitida (V - 1). É o que o A308
+mede.
 
 </details>
 
@@ -3934,9 +3029,9 @@ Dê a matriz depois de cada rodada (k = A, B, C).
 
 <details><summary>Resposta</summary>
 
-k = A: C → B passa a valer 3 + 5 = **8**. k = B: A → C cai de 9 para 5 + 2 =
-**7**. k = C: B → A passa a valer 2 + 3 = **5**. Matriz final, linhas A, B, C:
-**(0, 5, 7)**, **(5, 0, 2)**, **(3, 8, 0)**.
+Com k = A, C → B passa a valer 3 + 5 = **8**. Com k = B, A → C cai de 9 para
+5 + 2 = **7**. Com k = C, B → A passa a valer 2 + 3 = **5**. Matriz final,
+linhas A, B, C: **(0, 5, 7)**, **(5, 0, 2)**, **(3, 8, 0)**.
 
 </details>
 
@@ -3949,10 +3044,12 @@ negativos.
 
 <details><summary>Resposta</summary>
 
-(a) **Kruskal ou Prim**; (b) **ordenação topológica** (Kahn ou DFS); (c)
-**Bellman-Ford** com pesos -log(taxa), procurando ciclo negativo (A307); (d)
-**Floyd-Warshall** (50³ = 125 mil passos); (e) **union-find** (A300); (f)
-**Dijkstra** com heap.
+- (a) **Kruskal ou Prim**.
+- (b) **Ordenação topológica** (Kahn ou DFS).
+- (c) **Bellman-Ford** com pesos -log(taxa), procurando ciclo negativo (A307).
+- (d) **Floyd-Warshall** (50³ = 125 mil passos).
+- (e) **Union-find** (A300).
+- (f) **Dijkstra** com heap.
 
 </details>
 
@@ -3963,10 +3060,11 @@ atrasar sem atrasar a obra?
 
 <details><summary>Resposta</summary>
 
-Prazo **8 dias**: A termina no dia 3, C no dia 7, D começa no 7 e termina no 8.
-Caminho crítico: **A → C → D**. B pode começar no dia 3 e precisa terminar até
-o dia 7 (quando D começa): tem **2 dias de folga**. É o E904 com uma conta a
-mais, a do "mais tarde possível", feita de trás para frente.
+O prazo é de **8 dias**. A termina no dia 3 e C termina no dia 7. D começa no
+dia 7 e termina no 8. O caminho crítico é **A → C → D**. B pode começar no dia
+3 e precisa terminar até o dia 7, quando D começa. Como B dura 2 dias, tem **2
+dias de folga**. É o E904 com uma conta a mais, a do "mais tarde possível",
+feita de trás para a frente.
 
 </details>
 
@@ -3977,11 +3075,12 @@ sempre as de maior altura, quantos semestres são necessários?
 
 <details><summary>Resposta</summary>
 
-Alturas: Algoritmos 3 (Estruturas, Redes, TCC), Cálculo I 2, Estruturas 2,
-Cálculo II 1, Redes 1, Física 0, Inglês 0, TCC 0. Semestres (empate decidido
-pelo índice): {Algoritmos, Cálculo I}, {Estruturas, Cálculo II}, {Redes,
-Inglês}, {TCC, Física}: **4**. A altura sai de uma DFS com memória:
-altura(u) = 1 + maior altura dos sucessores (0 se não tem nenhum).
+As alturas são: Algoritmos 3 (Estruturas, Redes, TCC), Cálculo I 2, Estruturas
+2, Cálculo II 1, Redes 1, Física 0, Inglês 0, TCC 0. Os semestres, com o empate
+decidido pelo índice, ficam: {Algoritmos, Cálculo I}, {Estruturas, Cálculo II},
+{Redes, Inglês}, {TCC, Física}. São **4**. A altura sai de uma DFS que guarda
+os resultados já calculados: altura(u) = 1 + maior altura dos sucessores (0 se
+não tem nenhum).
 
 </details>
 
@@ -3991,9 +3090,10 @@ se o grafo tivesse 15 arestas no total, quantas formariam ciclo?
 
 <details><summary>Resposta</summary>
 
-Cada aresta aceita junta dois grupos: 10 - 7 = **3 componentes**. Das 15
-arestas, 7 entraram e **8** foram recusadas por fechar ciclo. Rodado até o
-fim, o Kruskal também conta componentes, como o union-find do A300.
+Cada aresta aceita junta dois grupos, então sobram 10 - 7 = **3 componentes**.
+Das 15 arestas, 7 entraram e **8** foram recusadas porque fechavam ciclo.
+Quando roda até o fim da lista, o Kruskal também conta componentes, como o
+union-find do A300.
 
 </details>
 
@@ -4010,9 +3110,9 @@ O gabarito oficial de 2025 não estava disponível quando este material foi mont
 
 ## Questões no estilo da prova
 
-Questões objetivas no formato da Prova de Conhecimentos do PPGI: uma
-alternativa certa. As questões 1 e 2 usam o mesmo grafo **não dirigido**,
-com as arestas (peso):
+Questões objetivas no formato da Prova de Conhecimentos do PPGI, com uma
+alternativa certa cada. As questões 1 e 2 usam o mesmo grafo **não dirigido**,
+com estas arestas e pesos:
 
 ```text
 A-B 4   A-C 1   B-C 2   B-D 5   C-D 8
@@ -4030,11 +3130,11 @@ rejeitada e qual o peso total da árvore geradora mínima?
 
 <details><summary>Gabarito</summary>
 
-**(D).** Em ordem: A-C 1, B-C 2, D-E 2 e E-F 3 entram; A-B 4 fecharia o
-ciclo A-C-B (A e B já estão no mesmo conjunto) e é a primeira rejeitada;
-B-D 5 entra e completa as V - 1 = 5 arestas. Total 1 + 2 + 2 + 3 + 5 = 13.
-B-D não pode ser rejeitada: é a única ligação barata entre {A, B, C} e
-{D, E, F}. Veja 0152.
+**(D).** Na ordem dos pesos, A-C 1, B-C 2, D-E 2 e E-F 3 entram. A-B 4
+fecharia o ciclo A-C-B, porque A e B já estão no mesmo conjunto. Ela é a
+primeira rejeitada. Depois B-D 5 entra e completa as V - 1 = 5 arestas. O
+total é 1 + 2 + 2 + 3 + 5 = 13. B-D não pode ser rejeitada, porque é a ligação
+mais barata entre {A, B, C} e {D, E, F}. Veja 0152.
 
 </details>
 
@@ -4049,11 +3149,11 @@ ordem?
 
 <details><summary>Gabarito</summary>
 
-**(A).** O Prim mantém uma árvore só e sempre pega a aresta mais leve que
-sai dela: de {A}, A-C 1; de {A, C}, C-B 2; de {A, B, C}, a mais leve para
-fora é B-D 5 (C-D custa 8, C-E 10); depois D-E 2 e E-F 3. Mesmo total do
-Kruskal (13), outra ordem. A alternativa B é a ordem do **Kruskal**. Veja
-0153.
+**(A).** O Prim mantém uma árvore só e sempre pega a aresta mais leve que sai
+dela. De {A}, pega A-C 1. De {A, C}, pega C-B 2. De {A, B, C}, a mais leve
+para fora é B-D 5, porque C-D custa 8 e C-E custa 10. Depois vêm D-E 2 e
+E-F 3. O total é o mesmo do Kruskal (13), em outra ordem. A alternativa B é a
+ordem do **Kruskal**. Veja 0153.
 
 </details>
 
@@ -4069,9 +3169,9 @@ F→E, qual sequência **não** é uma ordenação topológica?
 <details><summary>Gabarito</summary>
 
 **(E).** A aresta D→E exige D antes de E, e em (E) o E vem antes do D. As
-outras respeitam todas as setas: a ordenação topológica raramente é única.
-No Cormen, ela sai da DFS em ordem decrescente do tempo de término; o Kahn
-dá outra ordem válida. Veja 0151.
+outras sequências respeitam todas as setas, o que mostra que a ordenação
+topológica raramente é única. No Cormen, ela sai da DFS em ordem decrescente
+do tempo de término. O Kahn dá outra ordem válida. Veja 0151.
 
 </details>
 
@@ -4086,11 +3186,11 @@ s→a (2), a→b (3), c→d (-3) e d→c (1). O que ele devolve?
 
 <details><summary>Gabarito</summary>
 
-**(B).** O ciclo c→d→c pesa -2, mas não é **alcançável** a partir de `s`:
-`c.d` e `d.d` continuam ∞, nenhuma aresta melhora na rodada extra, e o
-algoritmo devolve VERDADEIRO. Ele termina sempre (são V - 1 rodadas fixas)
-e aceita pesos negativos; só devolve FALSO com ciclo negativo alcançável.
-Acrescente b→c (1) e a resposta vira FALSO. Veja 0154.
+**(B).** O ciclo c→d→c pesa -2, mas não é **alcançável** a partir de `s`. Por
+isso `c.d` e `d.d` continuam ∞, nenhuma aresta melhora na rodada extra, e o
+algoritmo devolve VERDADEIRO. Ele sempre termina, porque faz V - 1 rodadas
+fixas, e aceita pesos negativos. Só devolve FALSO quando há ciclo negativo
+alcançável. Acrescente b→c (1) e a resposta vira FALSO. Veja 0154.
 
 </details>
 
@@ -4112,11 +3212,12 @@ Marque a alternativa **CORRETA**.
 
 <details><summary>Gabarito</summary>
 
-**(C).** I é falsa: o Dijkstra pode errar com qualquer peso negativo, mesmo
-sem ciclo negativo (o exemplo do motoboy no 0154); quem aceita pesos
-negativos sem ciclo negativo é o Bellman-Ford, em O(V · E). II: três laços de
-V voltas e uma matriz V × V. III: no DAG não há ciclo, e cada vértice é
-relaxado depois de todos os seus antecessores. Veja 0151, 0154 e 0155.
+**(C).** A I é falsa: o Dijkstra pode errar com qualquer peso negativo, mesmo
+sem ciclo negativo (veja o exemplo do motoboy no 0154). O algoritmo que aceita
+pesos negativos sem ciclo negativo é o Bellman-Ford, em O(V · E). A II vale:
+são três laços de V voltas e uma matriz V × V. A III vale: no DAG não há
+ciclo, e cada vértice é relaxado depois de todos os seus antecessores. Veja
+0151, 0154 e 0155.
 
 </details>
 
@@ -4134,7 +3235,7 @@ Quanto valem `d14^(2)` e `d14^(4)`?
 <details><summary>Gabarito</summary>
 
 **(E).** Não há aresta 1→4, então `d14^(0) = d14^(1) = ∞`. Com o 2 liberado,
-1→2→4 = 3 + 7 = 10. Com o 3, 1→2→3→4 = 3 + 2 + 1 = 6, e liberar o 4 não
+1→2→4 = 3 + 7 = 10. Com o 3 liberado, 1→2→3→4 = 3 + 2 + 1 = 6. Liberar o 4 não
 melhora. Veja 0155.
 
 </details>
@@ -4176,12 +3277,13 @@ int main(void) {
 
 <details><summary>Gabarito</summary>
 
-**(C).** A DFS desce 0, 1, 2; de 2, a aresta 2→0 chega a um vértice cinza (uma
-aresta de retorno, e o ciclo 0, 1, 2). A aresta 2→4 é de árvore: o 4 ainda é
-branco e a DFS desce por ele. De 4, vai para 3 (branco); do 3, a aresta 3→4
-chega ao 4, que está cinza: segunda aresta de retorno, o ciclo 3, 4. A aresta
-4→3 já foi tratada como aresta da árvore, e 0→3 chega depois ao 3, já preto.
-Cinza na pilha significa ciclo. Veja 0150.
+**(C).** A DFS desce por 0, 1 e 2. Do 2, a aresta 2→0 chega a um vértice
+cinza. É a primeira aresta de retorno, e ela fecha o ciclo 0, 1, 2. A aresta
+2→4 é de árvore: o 4 ainda é branco, e a DFS desce por ele. Do 4, ela vai para
+o 3, que é branco. Do 3, a aresta 3→4 chega ao 4, que está cinza. É a segunda
+aresta de retorno, e ela fecha o ciclo 3, 4. A aresta 4→3 já foi tratada como
+aresta da árvore, e 0→3 chega depois ao 3, já preto. Uma seta para um vértice
+cinza, que ainda está na pilha, significa ciclo. Veja 0150.
 
 </details>
 
@@ -4197,10 +3299,11 @@ os vértices 1 a 8 e as arestas 1→2, 2→3, 3→1, 3→4, 4→5, 5→4, 5→6,
 
 <details><summary>Gabarito</summary>
 
-**(D).** {1, 2, 3}, {4, 5} e {6, 7, 8}: dentro de cada grupo, todo mundo
-alcança todo mundo seguindo as setas. As setas 3→4 e 5→6 só vão para a
-frente, então os grupos não se fundem. Ignorando a direção, o grafo é um
-componente só (A), que é a conectividade **fraca**. Veja 0150.
+**(D).** Os componentes são {1, 2, 3}, {4, 5} e {6, 7, 8}. Dentro de cada
+grupo, todo vértice alcança todos os outros seguindo as setas. As setas 3→4 e
+5→6 só vão para a frente, então os grupos não se juntam. Se você ignora a
+direção, o grafo é um componente só (A). Essa é a conectividade **fraca**.
+Veja 0150.
 
 </details>
 
@@ -4223,9 +3326,9 @@ Marque a alternativa **CORRETA**.
 
 <details><summary>Gabarito</summary>
 
-**(A).** I e II decorrem da propriedade do corte: a aresta leve que cruza um
-corte é segura, e com empates há mais de uma MST de mesmo total. III é falsa:
-no 0153, a árvore do Dijkstra gasta 21 m e a do Prim, 18 m. IV é falsa: a
+**(A).** I e II vêm da propriedade do corte: a aresta leve que cruza um corte
+é segura, e com empates há mais de uma MST com o mesmo total. A III é falsa:
+no 0153, a árvore do Dijkstra gasta 21 m e a do Prim, 18 m. A IV é falsa: a
 aresta mais pesada de um ciclo, se for a única com aquele peso, não entra em
 MST nenhuma. Veja 0152 e 0153.
 
@@ -4243,11 +3346,11 @@ vértices e `E` arestas?
 
 <details><summary>Gabarito</summary>
 
-**(B).** No Kruskal, a ordenação domina o custo: O(E log E) = O(E log V)
-porque E < V². O Prim faz até E operações no heap, cada uma O(log V). O
-Prim com vetor em vez de heap é que custa O(V²), bom para grafo denso (o
-A305); com um heap de Fibonacci, o Prim chega a O(E + V log V). Veja 0152 e
-0153.
+**(B).** No Kruskal, a parte mais cara é a ordenação: O(E log E), que é igual
+a O(E log V) porque E < V². O Prim faz até E operações no heap, e cada uma
+custa O(log V). O Prim que custa O(V²) é o que usa vetor em vez de heap, bom
+para grafo denso (o A305). Com um heap de Fibonacci, o Prim chega a
+O(E + V log V). Veja 0152 e 0153.
 
 </details>
 

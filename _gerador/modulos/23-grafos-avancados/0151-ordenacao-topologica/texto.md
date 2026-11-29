@@ -1,53 +1,58 @@
 ## 0151 · Ordenação topológica
 
 O mestre de obras tem oito serviços para encaixar no cronograma. Não dá para
-levantar parede sem fundação, nem pintar com o reboco molhado, nem pôr o
-piso antes da hidráulica. Ele precisa de uma lista em que **todo serviço
-apareça depois dos que ele espera**. A mesma necessidade aparece na ordem
-das disciplinas de um curso com pré-requisitos e na ordem em que um
-compilador processa arquivos que dependem uns dos outros.
+levantar parede sem fundação, nem pintar com o reboco molhado, nem pôr o piso
+antes da hidráulica. Ele precisa de uma lista em que **todo serviço apareça
+depois dos que ele espera**. O mesmo problema aparece na ordem das disciplinas
+de um curso com pré-requisitos. Aparece também na ordem em que um compilador
+processa arquivos que dependem uns dos outros.
 
 Cada regra "a vem antes de b" vira uma seta `a -> b` num grafo dirigido. A
-lista que o mestre de obras quer é uma **ordenação topológica**: uma ordem
-dos vértices em que toda seta aponta para a frente, de um vértice para outro
-que aparece depois dele (CORMEN et al., 2024, cap. 20). Ela só existe se o
-grafo não tem ciclo: se a Parede espera o Reboco e o Reboco espera a Parede,
-nenhum dos dois pode vir primeiro. Um grafo dirigido sem ciclos se chama
-**DAG** (*directed acyclic graph*).
+lista que o mestre de obras quer é uma **ordenação topológica**: uma ordem dos
+vértices em que toda seta aponta para a frente, de um vértice para outro que
+aparece depois dele (CORMEN et al., 2024, cap. 20). Ela só existe se o grafo
+não tem ciclo. Se a Parede espera o Reboco e o Reboco espera a Parede, nenhum
+dos dois pode vir primeiro. Um grafo dirigido sem ciclos se chama **DAG**
+(*directed acyclic graph*).
 
-Para montar a lista, o algoritmo mais intuitivo faz o que o mestre de obras
-faria no papel: começa pelo que não espera ninguém. Para isso, conte, para
-cada serviço, quantas setas chegam nele. Esse número é o **grau de
-entrada**, e diz quantos serviços ele ainda espera. A Fundação tem grau de
-entrada 0; a Pintura, que espera Piso e Reboco, tem 2.
+O jeito mais natural de montar a lista é o que o mestre de obras faria no
+papel: começar pelo que não espera ninguém. Para isso, conte, para cada
+serviço, quantas setas chegam nele. Esse número é o **grau de entrada**, e diz
+quantos serviços ele ainda espera. A Fundação tem grau de entrada 0. A
+Pintura, que espera Piso e Reboco, tem 2.
 
-O **algoritmo de Kahn** funciona assim. Ponha numa fila (assunto 0085)
-todos os serviços com grau de entrada 0, os que podem começar já. Depois,
-repita: tire um serviço da fila e escreva-o na lista. Como ele está feito,
-cada serviço que esperava por ele passa a esperar **um a menos**, e o grau
-dele diminui (`grau[v]--`). Quem chegar a 0 ficou livre e entra na fila.
-Quando a fila esvaziar, a lista está pronta (KAHN, 1962).
+O **algoritmo de Kahn** usa uma fila (assunto 0085) e segue estes passos
+(KAHN, 1962):
 
-O Kahn detecta ciclo de brinde. Num ciclo, cada vértice espera outro do
-mesmo ciclo, então nenhum chega a grau 0 e nenhum entra na fila. Se a lista
-terminar com menos de V vértices, os que sobraram estão num ciclo ou
-dependem de algum. Cada vértice entra na fila uma vez, e cada seta diminui
-um grau uma vez: o custo é O(V + E) com lista de adjacência e O(V²) com
-matriz, porque achar os vizinhos de um vértice custa uma linha inteira
-(SZWARCFITER; MARKENZON, 2010).
+1. Ponha na fila todos os serviços com grau de entrada 0. São os que podem
+   começar já.
+2. Tire um serviço da fila e escreva na lista.
+3. Esse serviço está feito. Então cada serviço que esperava por ele passa a
+   esperar **um a menos**: diminua o grau dele (`grau[v]--`).
+4. Quem chegar a grau 0 ficou livre e entra na fila.
+5. Repita os passos 2 a 4. Quando a fila esvaziar, a lista está pronta.
+
+O Kahn também detecta ciclo, sem código a mais. Num ciclo, cada vértice espera
+outro do mesmo ciclo. Então nenhum deles chega a grau 0, e nenhum entra na
+fila. Se a lista terminar com menos de V vértices, os que sobraram estão num
+ciclo ou dependem de algum. Cada vértice entra na fila uma vez, e cada seta
+diminui um grau uma vez. Por isso o custo é O(V + E) com lista de adjacência.
+Com matriz, o custo é O(V²), porque achar os vizinhos de um vértice custa uma
+linha inteira (SZWARCFITER; MARKENZON, 2010).
 
 A ordenação topológica **não é única**. Depois das Paredes, Elétrica,
 Hidráulica e Telhado ficam livres juntos, e qualquer ordem entre os três
-respeita as regras. Quem decide é a ordem em que entram na fila, que no
-programa segue o índice dos vértices.
+respeita as regras. O que decide é a ordem em que eles entram na fila. No
+programa, essa ordem segue o índice dos vértices.
 
-Há um segundo caminho, pela DFS do assunto 0111. Pense no momento em que
-`dfs(u)` termina: tudo o que `u` alcança, ou seja, tudo o que depende de
-`u`, já terminou antes. Então a ordem de término, a **pós-ordem**, lida de
-trás para a frente, põe cada vértice antes de tudo o que depende dele. Basta
-empilhar `u` no fim de `dfs(u)` e, no final, desempilhar tudo. É a versão do
-Cormen, que ordena pelo tempo de término decrescente; o exemplo A301 a
-mostra em C (CORMEN et al., 2024, cap. 20).
+Dá para fazer a mesma coisa com a DFS do assunto 0111. Quando `dfs(u)`
+termina, tudo o que `u` alcança já terminou antes. E o que `u` alcança é tudo
+o que depende de `u`. A ordem em que os vértices terminam se chama
+**pós-ordem**. Lida de trás para a frente, ela põe cada vértice antes de tudo
+o que depende dele. Então você empilha `u` no fim de `dfs(u)` e, no final,
+desempilha tudo. Essa é a versão do Cormen, que ordena pelo tempo de término
+decrescente. O exemplo A301 mostra essa versão em C (CORMEN et al., 2024, cap.
+20).
 
 > [!WARNING]
 > O grau que importa é o de **entrada**: `grau[b] += antes[a][b]`, somando pela
@@ -56,12 +61,13 @@ mostra em C (CORMEN et al., 2024, cap. 20).
 
 {{exemplo}}
 
-Oito serviços de uma obra: não dá para levantar parede sem fundação nem pintar
-com o reboco molhado. O número em cada serviço é a posição dele na lista:
+Uma obra tem oito serviços. Não dá para levantar parede sem fundação nem
+pintar com o reboco molhado. O número em cada serviço é a posição dele na
+lista:
 
 {{ideia}}
 
-A fila é um vetor: cada vértice entra uma vez, então V posições bastam.
+A fila é um vetor. Cada vértice entra uma vez, então V posições bastam.
 
 ```c
 #include <stdio.h>
@@ -108,8 +114,8 @@ int main(void) {
 // 8. Pintura
 ```
 
-O laço do fluxograma só pergunta "a fila tem alguém?". O ciclo vem no fim:
-quantos saíram, comparado com V.
+O laço do fluxograma só pergunta "a fila tem alguém?". O teste de ciclo vem no
+fim: ele compara quantos serviços saíram da fila com V.
 
 {{fluxograma}}
 

@@ -1,42 +1,47 @@
 # Módulo 23 · Grafos: estrutura e caminhos
 
-Depois de BFS, DFS e Dijkstra (módulo 16), o que o grafo esconde: componentes,
-ciclos, ordem das tarefas, árvore geradora mínima, pesos negativos e caminhos
-entre todos os pares. Depende também de fila, heap, union-find (0148) e PD
-(módulo 21).
+Este módulo continua o estudo de grafos depois de BFS, DFS e Dijkstra (módulo
+16). Ele trata de componentes, ciclos, ordem das tarefas, árvore geradora
+mínima, pesos negativos e caminhos entre todos os pares. Você também vai usar
+fila, heap, union-find (0148) e PD (módulo 21).
 
 ## O que você vai aprender
 
 - **componentes conexos** e **ciclos**, com a DFS de três cores nos grafos
   dirigidos
-- **ordenação topológica**: **Kahn** (fila) e pós-ordem invertida da DFS
+- **ordenação topológica**: com o **Kahn** (fila) e com a pós-ordem invertida
+  da DFS
 - **árvore geradora mínima**: **Kruskal** (ordenação + union-find) e **Prim**
-  (heap), e a diferença entre Prim e Dijkstra, que mora numa linha
-- **pesos negativos** e **ciclo negativo** com **Bellman-Ford**
-- **todos os pares** com **Floyd-Warshall** e a reconstrução das rotas
-- escolher o algoritmo pela pergunta, num programa que planeja semestres e
+  (heap), e a diferença entre Prim e Dijkstra, que está em uma linha do código
+- **pesos negativos** e **ciclo negativo**, com o **Bellman-Ford**
+- caminhos entre **todos os pares**, com o **Floyd-Warshall**, e como montar as
+  rotas
+- como escolher o algoritmo pela pergunta, num programa que planeja semestres e
   rotas
 
 ## Antes de começar
 
 Revise o módulo 16 (matriz de adjacência, BFS 0110, DFS 0111 e Dijkstra 0112),
 fila (0085), heap (0102), `qsort` (0096), union-find (0148), recursão (0032),
-permutações (0126) e PD (módulo 21). Grau, circuitos, eulerianos,
+permutações (0126) e PD (módulo 21). Grau, circuitos, grafos eulerianos e
 hamiltonianos, pontes e articulações estão nos assuntos 0182 a 0184.
 
 Cada assunto traz o algoritmo inteiro num arquivo, sem TAD. Nos desenhos, a
-origem é roxa e as arestas verdes são as escolhidas; na DFS de três cores,
-amarelo é o cinza (na pilha) e verde é o preto (terminado).
+origem é roxa e as arestas verdes são as escolhidas. Na DFS de três cores, o
+amarelo representa o cinza (na pilha) e o verde representa o preto
+(terminado).
 
 Três convenções valem para o módulo:
 
-- vértices são números de 0 a V-1, com os nomes num vetor de strings à parte,
-  e os vizinhos são examinados em **ordem crescente de índice**; isso decide
-  os empates, e mudar a numeração pode mudar a saída sem errar;
-- na matriz de pesos, **0 quer dizer "sem aresta"**, salvo aviso (o A311
-  mostra o problema disso);
-- ao somar distâncias, o INFINITO é `1000000000`, que somado a outro INFINITO
-  ainda cabe num `int`; quando o código usa `INT_MAX`, testa antes de somar.
+- Os vértices são números de 0 a V-1, e os nomes ficam num vetor de strings à
+  parte. Os vizinhos são examinados em **ordem crescente de índice**. Isso
+  decide os empates. Se você mudar a numeração, a saída pode mudar e continuar
+  certa.
+- Na matriz de pesos, **0 quer dizer "sem aresta"**, a não ser que o texto
+  avise (o A311 mostra o problema disso).
+- Ao somar distâncias, o INFINITO é `1000000000`. Somado a outro INFINITO, ele
+  ainda cabe num `int`. Quando o código usa `INT_MAX`, ele testa antes de
+  somar.
 
 {{indice}}
 
@@ -48,8 +53,8 @@ Três convenções valem para o módulo:
 
 ## Desafios do módulo
 
-Problemas para resolver no papel e, quando fizer sentido, num arquivo `.c`
-seu. Eles misturam os assuntos do módulo.
+Resolva estes problemas no papel. Quando fizer sentido, confira num arquivo
+`.c` seu. Os problemas misturam os assuntos do módulo.
 
 **1. Três cores à mão.** Grafo dirigido: A → B, A → C, B → C, C → D, D → B.
 Rode a DFS de três cores a partir de A, examinando os vizinhos em ordem
@@ -58,11 +63,11 @@ nesse momento?
 
 <details><summary>Resposta</summary>
 
-Existe. A DFS entra em A, B, C e D, todos cinza. D olha B, que está
-**cinza**: a seta **D → B** fecha o ciclo **B → C → D → B**. A seta A → C, que
-seria examinada depois, nem chega a ser vista. Com um `visitado[]` simples o
-ciclo também seria achado aqui, mas por sorte: troque D → B por A → D e o
-`visitado[]` gritaria "ciclo" sem haver nenhum.
+Existe. A DFS entra em A, B, C e D, e os quatro ficam cinza. D olha B, que
+está **cinza**. Então a seta **D → B** fecha o ciclo **B → C → D → B**. A seta
+A → C seria examinada depois, e a DFS nem chega a olhar para ela. Aqui um
+`visitado[]` simples também acharia o ciclo, mas só por coincidência. Troque
+D → B por A → D: o `visitado[]` avisaria "ciclo" sem haver nenhum.
 
 </details>
 
@@ -71,9 +76,10 @@ topológicas existem? Qual o Kahn com fila mostra?
 
 <details><summary>Resposta</summary>
 
-**4**: 0 e 1 vêm antes de 2 em qualquer ordem (2 jeitos), e 3 e 4 vêm depois,
-em qualquer ordem (2 jeitos): 2 × 2. O Kahn mostra **0 1 2 3 4**. O vértice 2
-é um "gargalo": todo mundo antes dele, todo mundo depois.
+**4**. O 0 e o 1 vêm antes do 2, em qualquer ordem (2 jeitos). O 3 e o 4 vêm
+depois, em qualquer ordem (2 jeitos). Isso dá 2 × 2. O Kahn mostra
+**0 1 2 3 4**. O vértice 2 é um "gargalo": todos os outros vêm antes dele ou
+depois dele.
 
 </details>
 
@@ -82,10 +88,10 @@ Kruskal. Em que ordem os canos entram? O total muda?
 
 <details><summary>Resposta</summary>
 
-Ordem: Cida-Davi 2, Ana-Beto 3, Poço-Ana 4, Davi-Elza 4, Beto-Cida 5. Depois
-disso já são 5 canos. Total **18 m**, o mesmo do Prim, com os mesmos canos.
-Só a ordem muda: o Kruskal começa pelo cano mais curto do mapa inteiro, longe
-do Poço; o Prim cresce a partir do Poço.
+A ordem é: Cida-Davi 2, Ana-Beto 3, Poço-Ana 4, Davi-Elza 4, Beto-Cida 5.
+Depois disso já são 5 canos. O total é **18 m**, o mesmo do Prim, com os mesmos
+canos. Só a ordem muda. O Kruskal começa pelo cano mais curto do mapa inteiro,
+longe do Poço. O Prim cresce a partir do Poço.
 
 </details>
 
@@ -94,9 +100,9 @@ C-D (3). Quantas árvores geradoras mínimas existem e qual o custo?
 
 <details><summary>Resposta</summary>
 
-**Duas**, ambas com custo **6**: {A-B, B-C, C-D} e {A-B, A-C, C-D}. O empate
-entre B-C e A-C permite qualquer um dos dois. Com todos os pesos diferentes,
-a árvore mínima seria única.
+**Duas**, as duas com custo **6**: {A-B, B-C, C-D} e {A-B, A-C, C-D}. B-C e
+A-C empatam, então qualquer uma das duas pode entrar. Com todos os pesos
+diferentes, a árvore mínima seria única.
 
 </details>
 
@@ -106,11 +112,12 @@ A → T (3), S → T (2).
 
 <details><summary>Resposta</summary>
 
-**Não resolve.** O certo é S → A → T, custo **1**. Somando 10: S → A vira 8 e
-A → T vira 13, total 21; S → T vira 12, e o Dijkstra escolhe S → T. Somar uma
-constante castiga mais os caminhos com mais arestas, e a ordem entre eles
-muda. Para isso existe o Bellman-Ford (e, para todos os pares, o algoritmo
-de Johnson, que repondera os pesos com uma rodada de Bellman-Ford).
+**Não resolve.** O certo é S → A → T, com custo **1**. Somando 10, S → A vira 8
+e A → T vira 13, total 21. Já S → T vira 12, e o Dijkstra escolhe S → T. Somar
+uma constante aumenta mais o custo dos caminhos com mais arestas, e por isso a
+ordem entre os caminhos muda. Para pesos negativos existe o Bellman-Ford. Para
+todos os pares existe o algoritmo de Johnson, que recalcula os pesos com uma
+rodada de Bellman-Ford.
 
 </details>
 
@@ -120,9 +127,10 @@ com a lista na ordem do caminho? E com a lista invertida?
 
 <details><summary>Resposta</summary>
 
-Na ordem: **2** (a primeira já acerta tudo, a segunda confirma que nada mudou).
-Invertida: **5**, uma aresta do caminho por rodada, e a quinta já é a última
-permitida (V - 1). É o que o A308 mede.
+Na ordem do caminho: **2**. A primeira rodada já acerta tudo, e a segunda
+confirma que nada mudou. Com a lista invertida: **5**. Cada rodada acerta uma
+aresta do caminho, e a quinta já é a última permitida (V - 1). É o que o A308
+mede.
 
 </details>
 
@@ -131,9 +139,9 @@ Dê a matriz depois de cada rodada (k = A, B, C).
 
 <details><summary>Resposta</summary>
 
-k = A: C → B passa a valer 3 + 5 = **8**. k = B: A → C cai de 9 para 5 + 2 =
-**7**. k = C: B → A passa a valer 2 + 3 = **5**. Matriz final, linhas A, B, C:
-**(0, 5, 7)**, **(5, 0, 2)**, **(3, 8, 0)**.
+Com k = A, C → B passa a valer 3 + 5 = **8**. Com k = B, A → C cai de 9 para
+5 + 2 = **7**. Com k = C, B → A passa a valer 2 + 3 = **5**. Matriz final,
+linhas A, B, C: **(0, 5, 7)**, **(5, 0, 2)**, **(3, 8, 0)**.
 
 </details>
 
@@ -146,10 +154,12 @@ negativos.
 
 <details><summary>Resposta</summary>
 
-(a) **Kruskal ou Prim**; (b) **ordenação topológica** (Kahn ou DFS); (c)
-**Bellman-Ford** com pesos -log(taxa), procurando ciclo negativo (A307); (d)
-**Floyd-Warshall** (50³ = 125 mil passos); (e) **union-find** (A300); (f)
-**Dijkstra** com heap.
+- (a) **Kruskal ou Prim**.
+- (b) **Ordenação topológica** (Kahn ou DFS).
+- (c) **Bellman-Ford** com pesos -log(taxa), procurando ciclo negativo (A307).
+- (d) **Floyd-Warshall** (50³ = 125 mil passos).
+- (e) **Union-find** (A300).
+- (f) **Dijkstra** com heap.
 
 </details>
 
@@ -160,10 +170,11 @@ atrasar sem atrasar a obra?
 
 <details><summary>Resposta</summary>
 
-Prazo **8 dias**: A termina no dia 3, C no dia 7, D começa no 7 e termina no 8.
-Caminho crítico: **A → C → D**. B pode começar no dia 3 e precisa terminar até
-o dia 7 (quando D começa): tem **2 dias de folga**. É o E904 com uma conta a
-mais, a do "mais tarde possível", feita de trás para frente.
+O prazo é de **8 dias**. A termina no dia 3 e C termina no dia 7. D começa no
+dia 7 e termina no 8. O caminho crítico é **A → C → D**. B pode começar no dia
+3 e precisa terminar até o dia 7, quando D começa. Como B dura 2 dias, tem **2
+dias de folga**. É o E904 com uma conta a mais, a do "mais tarde possível",
+feita de trás para a frente.
 
 </details>
 
@@ -174,11 +185,12 @@ sempre as de maior altura, quantos semestres são necessários?
 
 <details><summary>Resposta</summary>
 
-Alturas: Algoritmos 3 (Estruturas, Redes, TCC), Cálculo I 2, Estruturas 2,
-Cálculo II 1, Redes 1, Física 0, Inglês 0, TCC 0. Semestres (empate decidido
-pelo índice): {Algoritmos, Cálculo I}, {Estruturas, Cálculo II}, {Redes,
-Inglês}, {TCC, Física}: **4**. A altura sai de uma DFS com memória:
-altura(u) = 1 + maior altura dos sucessores (0 se não tem nenhum).
+As alturas são: Algoritmos 3 (Estruturas, Redes, TCC), Cálculo I 2, Estruturas
+2, Cálculo II 1, Redes 1, Física 0, Inglês 0, TCC 0. Os semestres, com o empate
+decidido pelo índice, ficam: {Algoritmos, Cálculo I}, {Estruturas, Cálculo II},
+{Redes, Inglês}, {TCC, Física}. São **4**. A altura sai de uma DFS que guarda
+os resultados já calculados: altura(u) = 1 + maior altura dos sucessores (0 se
+não tem nenhum).
 
 </details>
 
@@ -188,9 +200,10 @@ se o grafo tivesse 15 arestas no total, quantas formariam ciclo?
 
 <details><summary>Resposta</summary>
 
-Cada aresta aceita junta dois grupos: 10 - 7 = **3 componentes**. Das 15
-arestas, 7 entraram e **8** foram recusadas por fechar ciclo. Rodado até o
-fim, o Kruskal também conta componentes, como o union-find do A300.
+Cada aresta aceita junta dois grupos, então sobram 10 - 7 = **3 componentes**.
+Das 15 arestas, 7 entraram e **8** foram recusadas porque fechavam ciclo.
+Quando roda até o fim da lista, o Kruskal também conta componentes, como o
+union-find do A300.
 
 </details>
 
@@ -208,9 +221,9 @@ O gabarito oficial de 2025 não estava disponível quando este material foi mont
 
 ## Questões no estilo da prova
 
-Questões objetivas no formato da Prova de Conhecimentos do PPGI: uma
-alternativa certa. As questões 1 e 2 usam o mesmo grafo **não dirigido**,
-com as arestas (peso):
+Questões objetivas no formato da Prova de Conhecimentos do PPGI, com uma
+alternativa certa cada. As questões 1 e 2 usam o mesmo grafo **não dirigido**,
+com estas arestas e pesos:
 
 ```text
 A-B 4   A-C 1   B-C 2   B-D 5   C-D 8
@@ -228,11 +241,11 @@ rejeitada e qual o peso total da árvore geradora mínima?
 
 <details><summary>Gabarito</summary>
 
-**(D).** Em ordem: A-C 1, B-C 2, D-E 2 e E-F 3 entram; A-B 4 fecharia o
-ciclo A-C-B (A e B já estão no mesmo conjunto) e é a primeira rejeitada;
-B-D 5 entra e completa as V - 1 = 5 arestas. Total 1 + 2 + 2 + 3 + 5 = 13.
-B-D não pode ser rejeitada: é a única ligação barata entre {A, B, C} e
-{D, E, F}. Veja 0152.
+**(D).** Na ordem dos pesos, A-C 1, B-C 2, D-E 2 e E-F 3 entram. A-B 4
+fecharia o ciclo A-C-B, porque A e B já estão no mesmo conjunto. Ela é a
+primeira rejeitada. Depois B-D 5 entra e completa as V - 1 = 5 arestas. O
+total é 1 + 2 + 2 + 3 + 5 = 13. B-D não pode ser rejeitada, porque é a ligação
+mais barata entre {A, B, C} e {D, E, F}. Veja 0152.
 
 </details>
 
@@ -247,11 +260,11 @@ ordem?
 
 <details><summary>Gabarito</summary>
 
-**(A).** O Prim mantém uma árvore só e sempre pega a aresta mais leve que
-sai dela: de {A}, A-C 1; de {A, C}, C-B 2; de {A, B, C}, a mais leve para
-fora é B-D 5 (C-D custa 8, C-E 10); depois D-E 2 e E-F 3. Mesmo total do
-Kruskal (13), outra ordem. A alternativa B é a ordem do **Kruskal**. Veja
-0153.
+**(A).** O Prim mantém uma árvore só e sempre pega a aresta mais leve que sai
+dela. De {A}, pega A-C 1. De {A, C}, pega C-B 2. De {A, B, C}, a mais leve
+para fora é B-D 5, porque C-D custa 8 e C-E custa 10. Depois vêm D-E 2 e
+E-F 3. O total é o mesmo do Kruskal (13), em outra ordem. A alternativa B é a
+ordem do **Kruskal**. Veja 0153.
 
 </details>
 
@@ -267,9 +280,9 @@ F→E, qual sequência **não** é uma ordenação topológica?
 <details><summary>Gabarito</summary>
 
 **(E).** A aresta D→E exige D antes de E, e em (E) o E vem antes do D. As
-outras respeitam todas as setas: a ordenação topológica raramente é única.
-No Cormen, ela sai da DFS em ordem decrescente do tempo de término; o Kahn
-dá outra ordem válida. Veja 0151.
+outras sequências respeitam todas as setas, o que mostra que a ordenação
+topológica raramente é única. No Cormen, ela sai da DFS em ordem decrescente
+do tempo de término. O Kahn dá outra ordem válida. Veja 0151.
 
 </details>
 
@@ -284,11 +297,11 @@ s→a (2), a→b (3), c→d (-3) e d→c (1). O que ele devolve?
 
 <details><summary>Gabarito</summary>
 
-**(B).** O ciclo c→d→c pesa -2, mas não é **alcançável** a partir de `s`:
-`c.d` e `d.d` continuam ∞, nenhuma aresta melhora na rodada extra, e o
-algoritmo devolve VERDADEIRO. Ele termina sempre (são V - 1 rodadas fixas)
-e aceita pesos negativos; só devolve FALSO com ciclo negativo alcançável.
-Acrescente b→c (1) e a resposta vira FALSO. Veja 0154.
+**(B).** O ciclo c→d→c pesa -2, mas não é **alcançável** a partir de `s`. Por
+isso `c.d` e `d.d` continuam ∞, nenhuma aresta melhora na rodada extra, e o
+algoritmo devolve VERDADEIRO. Ele sempre termina, porque faz V - 1 rodadas
+fixas, e aceita pesos negativos. Só devolve FALSO quando há ciclo negativo
+alcançável. Acrescente b→c (1) e a resposta vira FALSO. Veja 0154.
 
 </details>
 
@@ -310,11 +323,12 @@ Marque a alternativa **CORRETA**.
 
 <details><summary>Gabarito</summary>
 
-**(C).** I é falsa: o Dijkstra pode errar com qualquer peso negativo, mesmo
-sem ciclo negativo (o exemplo do motoboy no 0154); quem aceita pesos
-negativos sem ciclo negativo é o Bellman-Ford, em O(V · E). II: três laços de
-V voltas e uma matriz V × V. III: no DAG não há ciclo, e cada vértice é
-relaxado depois de todos os seus antecessores. Veja 0151, 0154 e 0155.
+**(C).** A I é falsa: o Dijkstra pode errar com qualquer peso negativo, mesmo
+sem ciclo negativo (veja o exemplo do motoboy no 0154). O algoritmo que aceita
+pesos negativos sem ciclo negativo é o Bellman-Ford, em O(V · E). A II vale:
+são três laços de V voltas e uma matriz V × V. A III vale: no DAG não há
+ciclo, e cada vértice é relaxado depois de todos os seus antecessores. Veja
+0151, 0154 e 0155.
 
 </details>
 
@@ -332,7 +346,7 @@ Quanto valem `d14^(2)` e `d14^(4)`?
 <details><summary>Gabarito</summary>
 
 **(E).** Não há aresta 1→4, então `d14^(0) = d14^(1) = ∞`. Com o 2 liberado,
-1→2→4 = 3 + 7 = 10. Com o 3, 1→2→3→4 = 3 + 2 + 1 = 6, e liberar o 4 não
+1→2→4 = 3 + 7 = 10. Com o 3 liberado, 1→2→3→4 = 3 + 2 + 1 = 6. Liberar o 4 não
 melhora. Veja 0155.
 
 </details>
@@ -374,12 +388,13 @@ int main(void) {
 
 <details><summary>Gabarito</summary>
 
-**(C).** A DFS desce 0, 1, 2; de 2, a aresta 2→0 chega a um vértice cinza (uma
-aresta de retorno, e o ciclo 0, 1, 2). A aresta 2→4 é de árvore: o 4 ainda é
-branco e a DFS desce por ele. De 4, vai para 3 (branco); do 3, a aresta 3→4
-chega ao 4, que está cinza: segunda aresta de retorno, o ciclo 3, 4. A aresta
-4→3 já foi tratada como aresta da árvore, e 0→3 chega depois ao 3, já preto.
-Cinza na pilha significa ciclo. Veja 0150.
+**(C).** A DFS desce por 0, 1 e 2. Do 2, a aresta 2→0 chega a um vértice
+cinza. É a primeira aresta de retorno, e ela fecha o ciclo 0, 1, 2. A aresta
+2→4 é de árvore: o 4 ainda é branco, e a DFS desce por ele. Do 4, ela vai para
+o 3, que é branco. Do 3, a aresta 3→4 chega ao 4, que está cinza. É a segunda
+aresta de retorno, e ela fecha o ciclo 3, 4. A aresta 4→3 já foi tratada como
+aresta da árvore, e 0→3 chega depois ao 3, já preto. Uma seta para um vértice
+cinza, que ainda está na pilha, significa ciclo. Veja 0150.
 
 </details>
 
@@ -395,10 +410,11 @@ os vértices 1 a 8 e as arestas 1→2, 2→3, 3→1, 3→4, 4→5, 5→4, 5→6,
 
 <details><summary>Gabarito</summary>
 
-**(D).** {1, 2, 3}, {4, 5} e {6, 7, 8}: dentro de cada grupo, todo mundo
-alcança todo mundo seguindo as setas. As setas 3→4 e 5→6 só vão para a
-frente, então os grupos não se fundem. Ignorando a direção, o grafo é um
-componente só (A), que é a conectividade **fraca**. Veja 0150.
+**(D).** Os componentes são {1, 2, 3}, {4, 5} e {6, 7, 8}. Dentro de cada
+grupo, todo vértice alcança todos os outros seguindo as setas. As setas 3→4 e
+5→6 só vão para a frente, então os grupos não se juntam. Se você ignora a
+direção, o grafo é um componente só (A). Essa é a conectividade **fraca**.
+Veja 0150.
 
 </details>
 
@@ -421,9 +437,9 @@ Marque a alternativa **CORRETA**.
 
 <details><summary>Gabarito</summary>
 
-**(A).** I e II decorrem da propriedade do corte: a aresta leve que cruza um
-corte é segura, e com empates há mais de uma MST de mesmo total. III é falsa:
-no 0153, a árvore do Dijkstra gasta 21 m e a do Prim, 18 m. IV é falsa: a
+**(A).** I e II vêm da propriedade do corte: a aresta leve que cruza um corte
+é segura, e com empates há mais de uma MST com o mesmo total. A III é falsa:
+no 0153, a árvore do Dijkstra gasta 21 m e a do Prim, 18 m. A IV é falsa: a
 aresta mais pesada de um ciclo, se for a única com aquele peso, não entra em
 MST nenhuma. Veja 0152 e 0153.
 
@@ -441,11 +457,11 @@ vértices e `E` arestas?
 
 <details><summary>Gabarito</summary>
 
-**(B).** No Kruskal, a ordenação domina o custo: O(E log E) = O(E log V)
-porque E < V². O Prim faz até E operações no heap, cada uma O(log V). O
-Prim com vetor em vez de heap é que custa O(V²), bom para grafo denso (o
-A305); com um heap de Fibonacci, o Prim chega a O(E + V log V). Veja 0152 e
-0153.
+**(B).** No Kruskal, a parte mais cara é a ordenação: O(E log E), que é igual
+a O(E log V) porque E < V². O Prim faz até E operações no heap, e cada uma
+custa O(log V). O Prim que custa O(V²) é o que usa vetor em vez de heap, bom
+para grafo denso (o A305). Com um heap de Fibonacci, o Prim chega a
+O(E + V log V). Veja 0152 e 0153.
 
 </details>
 

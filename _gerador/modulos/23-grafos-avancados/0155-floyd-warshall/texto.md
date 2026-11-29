@@ -1,31 +1,31 @@
 ## 0155 · Floyd-Warshall: todos os pares
 
-Um aplicativo de corrida precisa do tempo de viagem de cada bairro para
-cada outro, para estimar o preço antes de chamar o motorista. A cidade tem
-cinco bairros ligados por ruas de **mão única**: Centro, Porto, Vila, Alto e
-Feira. A pergunta não é mais "da origem para todo mundo", como no Dijkstra
-(assunto 0112). É "**de todo mundo para todo mundo**".
+Um aplicativo de corrida precisa do tempo de viagem de cada bairro para cada
+outro, para estimar o preço antes de chamar o motorista. A cidade tem cinco
+bairros ligados por ruas de **mão única**: Centro, Porto, Vila, Alto e Feira.
+No Dijkstra (assunto 0112), a pergunta era "da origem para todo mundo". Agora
+é "**de todo mundo para todo mundo**".
 
-Esse é o problema dos **caminhos mínimos entre todos os pares**: achar a
-menor distância de cada vértice a cada outro e guardar tudo numa matriz
-`d`, em que `d[i][j]` é a distância de `i` até `j` (CORMEN et al., 2024, cap.
-23). Dá para rodar o Dijkstra uma vez a partir de cada bairro. O
-**algoritmo de Floyd-Warshall** faz diferente: monta a matriz inteira com
-três laços aninhados e quase nenhum código (FLOYD, 1962).
+Esse é o problema dos **caminhos mínimos entre todos os pares**. Você precisa
+achar a menor distância de cada vértice a cada outro e guardar tudo numa
+matriz `d`, em que `d[i][j]` é a distância de `i` até `j` (CORMEN et al.,
+2024, cap. 23). Uma solução é rodar o Dijkstra uma vez a partir de cada
+bairro. O **algoritmo de Floyd-Warshall** faz de outro jeito: monta a matriz
+inteira com três laços, um dentro do outro, em poucas linhas de código (FLOYD,
+1962).
 
-A ideia vem da programação dinâmica (módulo 21), e o truque está em qual
-subproblema escolher. Em vez de pensar em caminhos inteiros, pense nos
-bairros que um caminho tem permissão de usar **como passagem**, isto é, por
-onde ele pode passar no meio, sem ser origem nem destino. No começo, nenhum
-bairro pode ser passagem, e `d[i][j]` é só o tempo da rua direta de `i` para
-`j`: INFINITO se a rua não existe e 0 na diagonal, porque ir de um bairro a
-ele mesmo não custa nada (FLOYD, 1962).
+A ideia vem da programação dinâmica (módulo 21). O ponto principal é a escolha
+do subproblema. Em vez de pensar em caminhos inteiros, pense nos bairros que
+um caminho pode usar **como passagem**. Passagem é um bairro por onde o
+caminho passa no meio, sem ser origem nem destino. No começo, nenhum bairro
+pode ser passagem. Então `d[i][j]` é só o tempo da rua direta de `i` para `j`.
+Se a rua não existe, o valor é INFINITO. Na diagonal o valor é 0, porque ir de
+um bairro a ele mesmo não custa nada (FLOYD, 1962).
 
-Agora libere o Centro como passagem. Para cada par `i`, `j`, pergunte: ir
-de `i` ao Centro e do Centro a `j` sai mais barato que o melhor que eu
-conhecia? Se sim, atualize. Depois libere o Porto, fazendo a mesma pergunta
-com o Porto no meio, e depois a Vila, o Alto e a Feira. Cada bairro liberado
-é uma rodada:
+Depois libere o Centro como passagem. Para cada par `i`, `j`, pergunte: ir de
+`i` ao Centro e do Centro a `j` sai mais barato que o melhor que eu conhecia?
+Se sim, atualize. Depois libere o Porto e faça a mesma pergunta com o Porto no
+meio. Depois a Vila, o Alto e a Feira. Cada bairro liberado é uma rodada:
 
 ```text
 para cada k:            (o bairro que passa a valer como passagem)
@@ -33,36 +33,37 @@ para cada k:            (o bairro que passa a valer como passagem)
         d[i][j] = mínimo(d[i][j], d[i][k] + d[k][j])
 ```
 
-O que garante que isso funciona é a afirmação que vale depois de cada
-rodada: terminada a rodada `k`, `d[i][j]` é o melhor tempo de `i` a `j` que
-usa como passagem só os bairros de 0 a `k`. Na rodada seguinte, o melhor
-caminho com o bairro `k + 1` liberado ou não passa por ele, e já está em
-`d[i][j]`, ou passa uma vez, e é a soma do trecho até ele com o trecho a
-partir dele, dois valores já prontos. Por isso o `k` **tem** de ser o laço
-de fora: ele é a rodada, e os laços de `i` e `j` só fazem sentido com a
-rodada anterior completa.
+Isso funciona por causa de uma afirmação que vale depois de cada rodada.
+Terminada a rodada `k`, `d[i][j]` é o melhor tempo de `i` a `j` que usa como
+passagem só os bairros de 0 a `k`. Na rodada seguinte, o bairro `k + 1` fica
+liberado, e o melhor caminho tem duas opções. Ou ele não passa por esse
+bairro, e o valor já está em `d[i][j]`. Ou ele passa uma vez, e o valor é a
+soma do trecho até o bairro com o trecho a partir dele, dois valores que já
+estão prontos. Por isso o `k` **tem** de ser o laço de fora. Ele é a rodada, e
+os laços de `i` e `j` só dão o resultado certo com a rodada anterior completa.
 
-Veja a casa `d[Centro][Alto]` evoluir. Não há rua direta, então ela começa
-em INFINITO. Com o Porto liberado, vira 10 (Centro, Porto, Alto). Com a Vila,
-cai para 9, porque Centro, Vila, Porto custa menos que Centro, Porto. Com a
-Feira, cai para 8.
+Acompanhe a posição `d[Centro][Alto]`. Não há rua direta, então ela começa em
+INFINITO. Com o Porto liberado, vira 10 (Centro, Porto, Alto). Com a Vila, cai
+para 9, porque Centro, Vila, Porto custa menos que Centro, Porto. Com a Feira,
+cai para 8.
 
-O custo é fácil de contar: três laços de V voltas, **O(V³)** de tempo, e a
-matriz de V × V, O(V²) de memória. São 125 passos para 5 bairros e 64
-milhões para 400. Para grafos grandes e esparsos, como um mapa com 100 mil
-esquinas e poucas ruas por esquina, o Dijkstra com heap a partir de cada
+O custo sai direto dos laços. São três laços de V voltas cada, então o tempo é
+**O(V³)**. A matriz tem V × V posições, então a memória é O(V²). São 125
+passos para 5 bairros e 64 milhões para 400. Um grafo grande e esparso, quer
+dizer, com poucas arestas por vértice, é outro caso. Num mapa com 100 mil
+esquinas e poucas ruas por esquina, rodar o Dijkstra com heap a partir de cada
 origem sai muito mais barato (CORMEN et al., 2024, cap. 23).
 
-O Floyd-Warshall aceita pesos negativos, desde que não haja ciclo negativo.
-Se houver, ele avisa sozinho: no fim, algum `d[i][i]` fica menor que zero,
-porque sair de `i` e voltar a `i` pelo ciclo "custa" menos que ficar
-parado.
+O Floyd-Warshall aceita pesos negativos, desde que não haja ciclo negativo. Se
+houver, o próprio resultado mostra: no fim, algum `d[i][i]` fica menor que
+zero. Isso acontece porque sair de `i` e voltar a `i` pelo ciclo "custa" menos
+que ficar parado.
 
-A mesma estrutura de três laços responde outra pergunta. Troque os números
-por verdadeiro ou falso, o `+` por `&&` e o `mínimo` por `||`. Agora
-`d[i][j]` diz se **existe caminho** de `i` a `j`. Essa matriz é o **fecho
-transitivo** do grafo, e essa versão é o algoritmo de Warshall (TENENBAUM;
-LANGSAM; AUGENSTEIN, 1995, cap. 8).
+Os mesmos três laços respondem outra pergunta. Troque os números por
+verdadeiro ou falso, o `+` por `&&` e o `mínimo` por `||`. Agora `d[i][j]` diz
+se **existe caminho** de `i` a `j`. Essa matriz é o **fecho transitivo** do
+grafo, e essa versão é o algoritmo de Warshall (TENENBAUM; LANGSAM;
+AUGENSTEIN, 1995, cap. 8).
 
 > [!WARNING]
 > Pôr o `k` no laço de **dentro** compila, roda e erra sem aviso: `d[i][k]` e
@@ -72,8 +73,9 @@ LANGSAM; AUGENSTEIN, 1995, cap. 8).
 {{exemplo}}
 
 Um aplicativo de corrida quer o tempo de cada bairro a cada outro, com ruas de
-**mão única**. As setas são as ruas em minutos, e o melhor caminho de Centro
-até Alto, em verde, passa por três bairros. Embaixo, a tabela final:
+**mão única**. As setas são as ruas, com o tempo em minutos. O melhor caminho
+de Centro até Alto, em verde, passa por três bairros. Embaixo está a tabela
+final:
 
 {{ideia}}
 
@@ -118,14 +120,14 @@ int main(void) {
 // Feira         6     11      8      1      0
 ```
 
-O fluxograma tem três contadores e uma comparação no miolo, repetida V³
-vezes:
+O fluxograma tem três contadores e, dentro deles, uma comparação que se repete
+V³ vezes:
 
 {{fluxograma}}
 
 ### Passo a passo
 
-A casa `d[Centro][Alto]`, rodada a rodada:
+A tabela acompanha a posição `d[Centro][Alto]`, rodada a rodada:
 
 | Rodada (passagem liberada) | `d[Centro][Alto]` | Caminho por trás do número |
 | --- | --- | --- |
@@ -136,5 +138,5 @@ A casa `d[Centro][Alto]`, rodada a rodada:
 | k = Alto | 9 | passar pelo próprio destino não ajuda |
 | k = Feira | 8 | Centro → Vila → Porto → Feira → Alto: 2 + 3 + 2 + 1 |
 
-Cada rodada aproveita as anteriores: na da Vila, `d[Vila][Alto]` já vale 7,
-calculado na rodada do Porto.
+Cada rodada aproveita as anteriores. Na rodada da Vila, `d[Vila][Alto]` já
+vale 7, calculado na rodada do Porto.

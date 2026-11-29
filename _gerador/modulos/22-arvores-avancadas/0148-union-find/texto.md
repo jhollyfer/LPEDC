@@ -1,56 +1,57 @@
 ## 0148 · Union-find: conjuntos disjuntos
 
-Numa turma, quem se conhece, mesmo que só como "amigo de amigo", cai no
-mesmo sorteio de amigo secreto. As amizades chegam aos poucos, uma por vez,
-e a qualquer momento alguém pergunta: "Ana e Duda caem no mesmo sorteio?".
-Você precisa responder rápido e continuar aceitando amizades novas.
+Numa turma, quem se conhece cai no mesmo sorteio de amigo secreto, mesmo que
+seja só "amigo de amigo". As amizades chegam aos poucos, uma por vez. A
+qualquer momento alguém pergunta: "Ana e Duda caem no mesmo sorteio?". Você
+precisa responder rápido e continuar aceitando amizades novas.
 
-O que está em jogo são **conjuntos disjuntos**: grupos de elementos que não
-se misturam, em que cada elemento pertence a exatamente um grupo (CORMEN et
-al., 2024, cap. 19). A estrutura que cuida deles oferece duas operações. A
-operação **acha(x)** devolve o **representante** do grupo de x, um elemento
-escolhido para responder pelo grupo inteiro. A operação **une(a, b)** junta
-o grupo de a com o grupo de b num só. A pergunta do sorteio vira uma
+Os grupos da turma são **conjuntos disjuntos**: grupos de elementos que não se
+misturam, em que cada elemento pertence a exatamente um grupo (CORMEN et al.,
+2024, cap. 19). A estrutura que cuida deles tem duas operações. A operação
+**acha(x)** devolve o **representante** do grupo de x, quer dizer, um elemento
+escolhido para responder pelo grupo inteiro. A operação **une(a, b)** junta o
+grupo de a com o grupo de b num só. Com isso, a pergunta do sorteio vira uma
 comparação: dois elementos estão no mesmo grupo se `acha` devolve o mesmo
 representante para os dois.
 
-O **union-find** guarda cada grupo como uma árvore, e todas as árvores, a
-floresta, cabem num vetor só. A posição `pai[x]` diz quem é o pai de x. A
-raiz é quem aponta para si mesma (`pai[x] == x`), e ela é o representante.
-Assim, `acha(x)` sobe de pai em pai até a raiz, e `une(a, b)` acha as duas
-raízes e pendura uma na outra (SEDGEWICK; WAYNE, 2011). No começo, cada
-pessoa é um grupo sozinho: `pai[x] = x` para todo x.
+O **union-find** guarda cada grupo como uma árvore. O conjunto de todas as
+árvores se chama floresta, e ela cabe inteira num vetor só. A posição `pai[x]`
+diz quem é o pai de x. A raiz é quem aponta para si mesma (`pai[x] == x`), e
+ela é o representante do grupo. Então `acha(x)` sobe de pai em pai até a raiz.
+Já `une(a, b)` acha as duas raízes e faz uma virar filha da outra (SEDGEWICK;
+WAYNE, 2011). No começo, cada pessoa é um grupo sozinho: `pai[x] = x` para
+todo x.
 
-Do jeito ingênuo, pendurando sempre a primeira raiz na segunda, a árvore
-pode virar uma fila comprida, e `acha` passa a custar O(n). Dois truques
-resolvem isso.
+Se você sempre põe a primeira raiz embaixo da segunda, a árvore pode virar uma
+fila comprida. Aí `acha` passa a custar O(n), porque pode ter de subir por
+todos os elementos. Duas técnicas resolvem isso.
 
-O primeiro é a **união por tamanho**. Guarde, em `tam[raiz]`, quantos
-elementos tem cada grupo, e na união pendure a raiz do grupo **menor** na do
-maior. Isso segura a altura porque um elemento só desce um nível quando o
-grupo dele é o menor da união, e então o grupo resultante tem pelo menos o
-dobro do tamanho. Um grupo só pode dobrar log₂ n vezes antes de passar de
-n, então nenhum elemento desce mais que log₂ n níveis (LINTZMAYER; MOTA,
-2023).
+A primeira é a **união por tamanho**. Guarde, em `tam[raiz]`, quantos
+elementos tem cada grupo. Na união, ponha a raiz do grupo **menor** embaixo da
+raiz do maior. Isso mantém a árvore baixa pelo seguinte motivo. Um elemento só
+desce um nível quando o grupo dele é o menor da união. Nesse caso, o grupo que
+resulta tem pelo menos o dobro do tamanho do grupo dele. Um grupo só pode
+dobrar log₂ n vezes antes de passar de n. Então nenhum elemento desce mais que
+log₂ n níveis (LINTZMAYER; MOTA, 2023).
 
-O segundo é a **compressão de caminho**. Quando `acha(x)` sobe até a raiz,
-ele já sabe a resposta para todos os nós do caminho. Então, antes de
-devolver, faz cada um desses nós apontar **direto** para a raiz. A próxima
-consulta a qualquer um deles dá um passo só. Isso tem uma consequência no
-código: consultar **modifica** o vetor `pai`, e por isso `acha` não pode
-receber a estrutura como `const`.
+A segunda é a **compressão de caminho**. Quando `acha(x)` sobe até a raiz, ele
+já sabe a resposta para todos os nós do caminho. Então, antes de devolver, faz
+cada um desses nós apontar **direto** para a raiz. A próxima consulta a
+qualquer um deles dá um passo só. Isso afeta o código: consultar **modifica**
+o vetor `pai`. Por isso `acha` não pode receber a estrutura como `const`.
 
-Com os dois truques juntos, uma sequência de m operações custa O(m · α(n)),
-em que α é o inverso da função de Ackermann, uma função que cresce tão
-devagar que não passa de 4 para nenhum n que caiba num computador (TARJAN,
-1975). Na prática, cada operação custa O(1) amortizado (assunto 0116).
+Com as duas técnicas juntas, uma sequência de m operações custa O(m · α(n)).
+O α é o inverso da função de Ackermann. Essa função cresce tão devagar que não
+passa de 4 para nenhum n que caiba num computador (TARJAN, 1975). Na prática,
+cada operação custa O(1) amortizado (assunto 0116).
 
 O Cormen chama as operações de `MAKE-SET` (criar um grupo de um elemento só),
-`FIND-SET` (o acha) e `UNION` (o une). No lugar do tamanho, ele usa a
-**união por posto** (*rank*): cada raiz guarda um limite superior da altura
-da sua árvore, que só cresce 1 quando duas raízes de mesmo posto se juntam.
-A garantia é a mesma. O algoritmo de Kruskal (assunto 0152) usa essa
-estrutura para saber se uma aresta fecha um ciclo (CORMEN et al., 2024, cap. 19).
+`FIND-SET` (o acha) e `UNION` (o une). No lugar do tamanho, ele usa a **união
+por posto** (*rank*). Nela, cada raiz guarda um limite superior da altura da
+sua árvore, quer dizer, um número que a altura nunca passa. Esse número só
+cresce 1 quando duas raízes de mesmo posto se juntam. A garantia é a mesma. O
+algoritmo de Kruskal (assunto 0152) usa o union-find para saber se uma aresta
+fecha um ciclo (CORMEN et al., 2024, cap. 19).
 
 > [!WARNING]
 > O representante é a **raiz**. `pai[a] = b` arranca o `a` do grupo; o certo é
@@ -59,9 +60,9 @@ estrutura para saber se uma aresta fecha um ciclo (CORMEN et al., 2024, cap. 19)
 
 {{exemplo}}
 
-Oito colegas de uma turma, de 0 (Ana) a 7 (Hugo), e sete amizades: quem se
-conhece cai no mesmo sorteio de amigo secreto. Sobram dois grupos, e Duda e Hugo
-ficam a dois passos da raiz até as perguntas comprimirem o caminho:
+Uma turma tem oito colegas, de 0 (Ana) a 7 (Hugo), e sete amizades. Quem se
+conhece cai no mesmo sorteio de amigo secreto. No fim sobram dois grupos. Duda
+e Hugo ficam a dois passos da raiz, até as perguntas comprimirem o caminho:
 
 {{ideia}}
 
@@ -141,7 +142,7 @@ int main(void) {
 ```
 
 No empate de tamanhos, a raiz de `a` continua raiz. O fluxograma segue `uf_une`
-em "Fia e Hugo": as raízes 4 (Edu) e 6 (Gui) têm grupos de 2, e o Gui, com o
-Hugo, vira filho do Edu:
+em "Fia e Hugo". As raízes 4 (Edu) e 6 (Gui) têm grupos de 2. Então o Gui, com
+o Hugo embaixo dele, vira filho do Edu:
 
 {{fluxograma}}

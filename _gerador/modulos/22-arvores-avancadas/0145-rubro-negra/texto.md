@@ -1,48 +1,55 @@
 ## 0145 · Rubro-negra esquerdista (LLRB): inserção
 
-O síndico cadastra as tags da cancela do condomínio a qualquer hora, e o
-sistema precisa achar uma tag rápido quando o carro chega. Uma árvore
-binária de busca (BST) degenera numa lista se as tags chegarem em ordem
-crescente, e a busca vira O(n). A AVL resolve, mas guarda alturas em cada
-nó e tem quatro casos de rotação. A **rubro-negra** chega ao mesmo
-equilíbrio com regras mais curtas, e a versão esquerdista de Sedgewick é a
-mais fácil de programar.
+O síndico cadastra as tags da cancela do condomínio a qualquer hora. Quando
+um carro chega, o sistema precisa achar a tag rápido. Uma árvore binária de
+busca (BST) não garante isso: se as tags chegarem em ordem crescente, ela
+vira uma lista, e a busca passa a custar O(n). A AVL resolve, mas guarda a
+altura em cada nó e tem quatro casos de rotação. A **rubro-negra** chega ao
+mesmo equilíbrio com regras mais curtas. A versão esquerdista de Sedgewick é
+a mais fácil de programar.
 
-Para entendê-la, comece por outra árvore. Na **árvore 2-3**, cada nó tem
-**uma chave** e 2 filhos, ou **duas chaves** e 3 filhos (SEDGEWICK; WAYNE,
-2011). Toda chave nova entra numa folha. Se a folha tinha uma chave, passa a
-ter duas, e acabou. Se já tinha duas, fica com três por um instante e
-**estoura**: a chave do meio sobe para o pai, e as outras duas viram nós
-separados. Se o pai também estourar, o processo se repete para cima. A
-árvore só ganha altura quando a raiz estoura, e aí todos os caminhos crescem
-juntos. Por isso **todas as folhas ficam no mesmo nível**, sempre.
+Para entender a rubro-negra, comece por outra árvore. Na **árvore 2-3**, cada
+nó tem **uma chave** e 2 filhos, ou **duas chaves** e 3 filhos (SEDGEWICK;
+WAYNE, 2011). Toda chave nova entra numa folha. O que acontece depois depende
+de quantas chaves a folha tinha:
 
-A 2-3 é equilibrada, mas nós de tamanhos diferentes são chatos de programar.
-A **rubro-negra esquerdista** (*left-leaning red-black*, LLRB) guarda a
-mesma árvore 2-3 usando só nós binários (SEDGEWICK, 2008). Um nó de duas
-chaves `[a b]` vira dois nós binários: o `b`, com o `a` pendurado à esquerda
-por um **link vermelho**. Os outros links, que ligam nós de verdade da 2-3,
-são **pretos**. Como cada nó tem um único pai, ele guarda a cor do link que
-chega nele, num `bool vermelho` (SEDGEWICK, 2008).
+1. Se a folha tinha uma chave, passa a ter duas, e a inserção acabou.
+2. Se já tinha duas, fica com três por um instante e **estoura**: a chave do
+   meio sobe para o pai, e as outras duas viram nós separados.
+3. Se o pai também estourar, o mesmo acontece com ele, e assim para cima.
 
-As regras da LLRB são a árvore 2-3 escrita em cores. Link vermelho **só à
-esquerda**, porque é assim que se escolheu desenhar o nó de duas chaves.
-Nunca **dois vermelhos seguidos**, porque isso seria um nó de três chaves,
-que na 2-3 não existe. E todo caminho da raiz até um `NULL` passa pelo mesmo
-número de links pretos, a **altura preta**, porque na 2-3 todas as folhas
-estão no mesmo nível. A raiz é sempre preta (SEDGEWICK, 2008).
+A árvore só ganha altura quando a raiz estoura. Nesse momento todos os
+caminhos crescem juntos. Por isso **todas as folhas ficam no mesmo nível**,
+sempre.
 
-Dessas regras sai a garantia de altura. O caminho mais curto possível só
-tem pretos; o mais longo alterna preto e vermelho, sem dois vermelhos
-juntos. Então o mais longo tem no máximo o dobro do mais curto, e a altura
-fica abaixo de 2 · log₂(n + 1). Busca, inserção e remoção custam O(log n)
-(CORMEN et al., 2024, cap. 13).
+A 2-3 é equilibrada, mas programar nós de tamanhos diferentes dá trabalho. A
+**rubro-negra esquerdista** (*left-leaning red-black*, LLRB) guarda a mesma
+árvore 2-3 usando só nós binários (SEDGEWICK, 2008). Um nó de duas chaves
+`[a b]` vira dois nós binários: o `b`, com o `a` preso à esquerda por um
+**link vermelho**. Os outros links ligam nós que já eram separados na 2-3, e
+são **pretos**. Cada nó tem um único pai. Por isso ele mesmo guarda a cor do
+link que chega nele, num `bool vermelho` (SEDGEWICK, 2008).
 
-A inserção começa como na BST: desce comparando e pendura um nó novo, sempre
-**vermelho**, porque a chave nova se junta a um nó da 2-3 que já existe. Isso
-pode quebrar uma regra. Na volta da recursão, cada ancestral `h` confere três
-situações e aplica o conserto de cada uma, **nesta ordem**. A tabela mostra
-cada conserto e o que ele faz na árvore 2-3 por trás:
+As regras da LLRB são a árvore 2-3 escrita em cores. São três, e cada uma tem
+seu motivo. Link vermelho **só à esquerda**, porque foi assim que se escolheu
+desenhar o nó de duas chaves. Nunca **dois vermelhos seguidos**, porque isso
+seria um nó de três chaves, que na 2-3 não existe. E todo caminho da raiz até
+um `NULL` passa pelo mesmo número de links pretos, porque na 2-3 todas as
+folhas estão no mesmo nível. Esse número é a **altura preta**. Além disso, a
+raiz é sempre preta (SEDGEWICK, 2008).
+
+Essas regras garantem que a árvore fica baixa. O caminho mais curto possível
+só tem links pretos. O mais longo alterna preto e vermelho, porque não pode
+ter dois vermelhos juntos. Então o caminho mais longo tem no máximo o dobro do
+mais curto, e a altura fica abaixo de 2 · log₂(n + 1). Por isso busca,
+inserção e remoção custam O(log n) (CORMEN et al., 2024, cap. 13).
+
+A inserção começa como na BST. Primeiro você desce comparando e põe um nó novo
+no lugar vazio. O nó novo é sempre **vermelho**, porque a chave nova se junta
+a um nó da 2-3 que já existe. Isso pode quebrar uma regra. Depois, na volta da
+recursão, cada ancestral `h` confere três situações e aplica o conserto de
+cada uma, **nesta ordem**. A tabela mostra cada conserto e o que ele faz na
+árvore 2-3 por trás:
 
 | Situação em `h` | Conserto | Na árvore 2-3 |
 | --- | --- | --- |
@@ -50,17 +57,17 @@ cada conserto e o que ele faz na árvore 2-3 por trás:
 | filho esquerdo e neto esquerdo vermelhos | rotação à direita | arruma um nó de 3 chaves temporário |
 | os dois filhos vermelhos | inverte as cores | o nó de 3 chaves estoura e a do meio sobe |
 
-O último conserto, a **inversão de cores**, pinta os dois filhos de `h` de
-preto e o próprio `h` de vermelho. Na 2-3, é o estouro: as
-chaves dos lados viram nós separados, e a do meio, `h`, passa a fazer parte
-do nó do pai. Lá em cima, esse vermelho novo pode disparar os consertos de
-novo, como o estouro que sobe na 2-3.
+O último conserto é a **inversão de cores**. Ela pinta os dois filhos de `h`
+de preto e o próprio `h` de vermelho. Na 2-3, isso é o estouro: as chaves dos
+lados viram nós separados, e a do meio, `h`, passa a fazer parte do nó do
+pai. Esse vermelho novo em `h` pode quebrar uma regra no nó de cima. Então os
+consertos se repetem lá, como o estouro que sobe na 2-3.
 
-A LLRB é a variante de Sedgewick. A **rubro-negra clássica** do Cormen, que
-é a cobrada na prova do PPGI, põe a cor no **nó**, aceita filho vermelho dos
-dois lados (o que equivale a uma árvore 2-3-4), usa folhas `NIL` pretas e
-conserta a inserção pelos casos do **tio**, com no máximo duas rotações. O
-assunto 0177 trata dela (CORMEN et al., 2024, cap. 13).
+A LLRB é a variante de Sedgewick. A prova do PPGI cobra outra, a
+**rubro-negra clássica** do Cormen. Ela põe a cor no **nó** e aceita filho
+vermelho dos dois lados, o que equivale a uma árvore 2-3-4. Usa folhas `NIL`
+pretas. E conserta a inserção olhando a cor do **tio**, com no máximo duas
+rotações. O assunto 0177 trata dela (CORMEN et al., 2024, cap. 13).
 
 > [!WARNING]
 > Na rotação, quem sobe herda a cor de quem desce (`x->vermelho = h->vermelho`);
@@ -69,13 +76,14 @@ assunto 0177 trata dela (CORMEN et al., 2024, cap. 13).
 
 {{exemplo}}
 
-As tags da cancela de um condomínio: 30, 10 e 20 formam um zigue-zague e
-disparam os três consertos. Com 50 e 40, o 20 vermelho fica colado no 40, o nó
-2-3 `[20 40]`:
+As tags da cancela de um condomínio chegam nesta ordem: 30, 10, 20, 50 e 40.
+As três primeiras formam um zigue-zague e disparam os três consertos. Com 50 e
+40, o 20 vermelho fica colado no 40 e os dois formam o nó 2-3 `[20 40]`:
 
 {{ideia}}
 
-A inserção de `rubronegra.c`. A rotação é a da AVL, e a cor do link sobe junto:
+Esta é a inserção de `rubronegra.c`. A rotação é a mesma da AVL, e a cor do
+link sobe junto:
 
 ```c
 static NoRN *gira_esquerda(NoRN *h) {
@@ -117,7 +125,7 @@ NoRN *rn_insere(NoRN *raiz, int chave) {
 }
 ```
 
-`eh_vermelho(NULL)` devolve `false`: `NULL` conta como preto. O cliente
+`eh_vermelho(NULL)` devolve `false`, porque `NULL` conta como preto. O cliente
 cadastra as tags e mostra a árvore em pré-ordem, com `*` nos vermelhos:
 
 ```c
@@ -149,14 +157,14 @@ int main(void) {
 ```
 
 O fluxograma mostra os três `if` da volta. O caminho verde é o do nó 30 quando
-a tag 20 chega: ele faz o segundo e o terceiro conserto:
+a tag 20 chega. Nele, o nó faz o segundo e o terceiro conserto:
 
 {{fluxograma}}
 
 ### Passo a passo
 
-A tag 40 desce 20, 50, 30 e vira filha direita vermelha do 30, que também é
-vermelho:
+A tag 40 desce pelo 20, pelo 50 e pelo 30. Ela vira filha direita vermelha do
+30, que também é vermelho:
 
 | Nó na volta | O que encontra | Conserto | Como fica a subárvore |
 | --- | --- | --- | --- |
@@ -165,4 +173,4 @@ vermelho:
 | 40 | dois filhos vermelhos | inverte as cores | 40* com 30 e 50 pretos |
 | 20 | filho direito 40 vermelho | rotação à esquerda | 40 com 20* (10, 30) e 50 |
 
-Três rotações e uma inversão neste exemplo.
+Essa inserção fez três rotações e uma inversão.

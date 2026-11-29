@@ -16,19 +16,20 @@
 > - [ ] Enfrentar os desafios do módulo
 > - [ ] Chefão: resolver as questões de prova do módulo sem consultar
 
-Árvores e conjuntos além da BST do módulo 14: árvore geral, rubro-negra
-esquerdista, árvore B, trie e union-find. O fim junta a trie com a distância de
-edição do módulo 21 num corretor ortográfico e compara trie, hash e BST.
+Este módulo traz árvores e conjuntos que vão além da BST do módulo 14: árvore
+geral, rubro-negra esquerdista, árvore B, trie e union-find. O último assunto
+junta a trie com a distância de edição do módulo 21 para montar um corretor
+ortográfico. Ele também compara trie, hash e BST.
 
 ## O que você vai aprender
 
-- **árvores gerais** com primeiro filho / próximo irmão
+- **árvores gerais**, guardadas com primeiro filho / próximo irmão
 - a **rubro-negra esquerdista** (LLRB): três regras, três consertos e a
   árvore 2-3 por trás
 - a **árvore B**: busca, **divisão** do nó cheio e crescimento pela raiz
-- a **trie**: prefixo como endereço e **autocompletar**
+- a **trie**: o prefixo como endereço e o **autocompletar**
 - o **union-find**: **união por tamanho** e **compressão de caminho**
-- um **corretor ortográfico** comparando trie, hash e BST
+- um **corretor ortográfico** que compara trie, hash e BST
 
 ## Antes de começar
 
@@ -37,17 +38,19 @@ e `free` (0054 e 0055), TAD (0074), BST e rotações da AVL (0099 a 0101), hash
 (0105 a 0108), distância de edição (0142) e análise amortizada (0116).
 
 Cada assunto tem um TAD na pasta (`arvgen.h`, `rubronegra.h`, `arvoreb.h`,
-`trie.h`, `uniao.h`, `corretor.h`). Compile junto os `.c` de apoio:
+`trie.h`, `uniao.h`, `corretor.h`). Para rodar um exemplo, compile o arquivo
+dele junto com o `.c` de apoio:
 
 ```bash
 gcc ~/LPEDC/material/A293.c ~/LPEDC/material/0147-trie.c -o ~/LPEDC/material/A293 && ~/LPEDC/material/A293
 ```
 
-Convenções: **altura conta arestas** (folha tem altura 0). A árvore B usa o
-**grau mínimo** `t` do Cormen; outros livros usam "ordem m". A rubro-negra do
-0145 é a esquerdista; a clássica do Cormen, cobrada no PPGI, está no 0177. Nos
-desenhos, o nó preto da rubro-negra é cinza; na trie, nó verde termina palavra;
-no union-find, a raiz verde representa o grupo.
+O módulo segue estas convenções. A **altura conta arestas**, então uma folha
+tem altura 0. A árvore B usa o **grau mínimo** `t` do Cormen. Outros livros
+usam "ordem m". A rubro-negra do 0145 é a esquerdista. A clássica do Cormen,
+que o PPGI cobra, está no 0177. Nos desenhos, o nó preto da rubro-negra aparece
+em cinza. Na trie, o nó verde termina uma palavra. No union-find, a raiz verde
+representa o grupo.
 
 | # | Assunto |
 | --- | --- |
@@ -61,73 +64,76 @@ no union-find, a raiz verde representa o grupo.
 ---
 
 > [!NOTE]
-> Cada assunto é um capítulo: **Conceito** (a explicação), **Exemplos de uso** (programas que compilam sozinhos: rode com o comando abaixo de cada um e compare com a saída no fim do código) e **Exercícios** (cada um é um arquivo em `material/` com o esqueleto, as dicas e o espaço para a resposta; resoluções em `_respostas/22-arvores-avancadas/`).
+> Cada assunto tem três partes: **Conceito** (a explicação), **Exemplo** (um programa que compila sozinho: rode e compare com a saída no fim do código) e **Exercícios** (cada um é um arquivo em `material/` com o esqueleto e o espaço para a resposta; resoluções em `_respostas/22-arvores-avancadas/`).
 
 ## 0144 · Árvores gerais: primeiro filho, próximo irmão
 
 ### Conceito
 
 O empreiteiro mandou o orçamento da reforma em tópicos. A reforma tem
-cozinha, banheiro e pintura; a cozinha tem piso e pia; o banheiro tem box e
-louças; as louças têm vaso e cuba. O total de cada tópico é a soma do que
+cozinha, banheiro e pintura. A cozinha tem piso e pia. O banheiro tem box e
+louças, e as louças têm vaso e cuba. O total de cada tópico é a soma do que
 está embaixo dele. Você quer guardar isso na memória e calcular os totais.
 
-A forma é uma árvore, mas não binária: a reforma tem três filhos, a cozinha
-tem dois, e nada impede um tópico de ter dez. Uma **árvore geral**, também
+Esse orçamento é uma árvore, mas não é binária. A reforma tem três filhos, a
+cozinha tem dois, e um tópico pode ter dez. Uma **árvore geral**, também
 chamada **n-ária**, é uma árvore em que cada nó pode ter qualquer número de
 filhos (SZWARCFITER; MARKENZON, 2010). Pastas e arquivos de um disco, o
 organograma de uma empresa e o sumário de um livro são árvores gerais.
 
-O primeiro impulso é dar a cada nó um vetor de ponteiros para os filhos,
-como o `filhos[4]` do A193, no módulo 14. Isso trava no quinto filho: o
-tópico com cinco subitens não cabe. E desperdiça memória, porque a maioria
-dos nós de uma árvore são folhas e carregam quatro ponteiros `NULL` sem uso.
-Aumentar o vetor piora o desperdício; diminuir piora a trava.
+A primeira ideia é dar a cada nó um vetor de ponteiros para os filhos, como
+o `filhos[4]` do A193, no módulo 14. Isso tem dois problemas. O primeiro é o
+limite: um tópico com cinco subitens não cabe. O segundo é o desperdício: a
+maioria dos nós de uma árvore são folhas, quer dizer, nós sem filhos, e cada
+folha carrega quatro ponteiros `NULL` sem uso. Se você aumenta o vetor, o
+desperdício cresce. Se diminui, o limite aperta.
 
-A saída é a representação **primeiro filho, próximo irmão** (*left-child,
-right-sibling*). Cada nó guarda só dois ponteiros, qualquer que seja o
-número de filhos: `filho` aponta para o primeiro filho do nó, e `irmao`
-aponta para o próximo filho do mesmo pai (CORMEN et al., 2024, cap. 10). Na
-reforma, `filho` aponta para a cozinha; a cozinha aponta, por `irmao`, para
-o banheiro; o banheiro, para a pintura; e o `irmao` da pintura é `NULL`.
+A solução é a representação **primeiro filho, próximo irmão** (*left-child,
+right-sibling*). Cada nó guarda só dois ponteiros, não importa quantos filhos
+tenha. O ponteiro `filho` aponta para o primeiro filho do nó. O ponteiro
+`irmao` aponta para o próximo filho do mesmo pai (CORMEN et al., 2024, cap.
+10). Na reforma, `filho` aponta para a cozinha. A cozinha aponta, por `irmao`,
+para o banheiro, e o banheiro aponta para a pintura. O `irmao` da pintura é
+`NULL`, porque ela é o último filho.
 
-Com isso, os filhos de um nó viram uma **lista encadeada**, que começa em
-`filho` e segue pelos `irmao` até o `NULL`. Visitar todos os filhos é
-percorrer essa lista, com o mesmo laço de sempre:
+Assim, os filhos de um nó formam uma **lista encadeada**. Ela começa em
+`filho` e segue pelos `irmao` até o `NULL`. Para visitar todos os filhos, você
+passa por essa lista com o laço de sempre:
 
 ```c
 for (const NoG *p = r->filho; p != NULL; p = p->irmao) { ... }
 ```
 
-Há um efeito curioso. Com dois ponteiros por nó, a estrutura na memória é
-uma **árvore binária**: `filho` faz o papel do ponteiro esquerdo e `irmao`,
-do direito (CELES; RANGEL, 2002). Toda árvore geral pode ser guardada como
-binária. Mas o significado muda: na binária, descer pela direita é descer um
-nível; aqui, andar pelo `irmao` é andar para o lado, no mesmo nível.
+Com dois ponteiros por nó, o que fica na memória é uma **árvore binária**:
+`filho` faz o papel do ponteiro esquerdo e `irmao`, do direito (CELES; RANGEL,
+2002). Por isso toda árvore geral pode ser guardada como binária. Mas o
+significado dos ponteiros muda. Na binária, ir para a direita é descer um
+nível. Aqui, seguir o `irmao` é andar para o lado, no mesmo nível.
 
-As funções sobre a árvore seguem um molde recursivo: resolvem o nó, pedem a
-resposta de cada filho percorrendo a lista e juntam tudo. O total de um
-tópico é o valor dele mais o total de cada filho. Essa ordem, em que os
-filhos ficam prontos antes do pai, é a **pós-ordem** (TENENBAUM; LANGSAM;
-AUGENSTEIN, 1995, cap. 5). No banheiro, a função soma o box (900) e as
-louças (700, que por sua vez já somaram vaso e cuba) e devolve 1600.
+As funções sobre a árvore seguem o mesmo molde recursivo. Primeiro a função
+resolve o próprio nó. Depois passa pela lista de filhos e pede a resposta de
+cada um. Por fim, junta tudo. O total de um tópico é o valor dele mais o total
+de cada filho. Nessa ordem, os filhos ficam prontos antes do pai, e ela se
+chama **pós-ordem** (TENENBAUM; LANGSAM; AUGENSTEIN, 1995, cap. 5). No
+banheiro, a função soma o box (900) e as louças (700, que já somaram vaso e
+cuba) e devolve 1600.
 
-O preço da economia está no acesso. Cada nó tem tamanho fixo, 40 bytes no
-TAD deste assunto, tenha ele um filho ou cem. Mas, para chegar ao k-ésimo
-filho, é preciso andar k passos pela lista de irmãos, enquanto o vetor
-chegava lá direto pelo índice. Para percorrer todos os filhos, que é o caso
-comum, a diferença some.
+A economia de memória tem um custo no acesso. Cada nó tem tamanho fixo, 40
+bytes no TAD deste assunto, tenha ele um filho ou cem. Mas, para chegar ao
+k-ésimo filho, você precisa dar k passos pela lista de irmãos. O vetor
+chegava lá direto pelo índice. Para passar por todos os filhos, que é o uso
+mais comum, a diferença some.
 
 > [!WARNING]
 > O irmão está no **mesmo nível**. A altura escrita como na binária,
 > `1 + maior(altura(r->filho), altura(r->irmao))`, conta cada irmão como um
 > andar: no orçamento dá 6 em vez de 3. Só `filho` desce um nível.
 
-### Exemplos de uso
+### Exemplo
 
-O orçamento de uma reforma em tópicos, com 10 nós; os tópicos que só agrupam
-valem 0. Em cima a árvore, embaixo a memória: setas verdes para o primeiro
-filho, roxas para o irmão:
+O orçamento de uma reforma em tópicos, com 10 nós. Os tópicos que só agrupam
+valem 0. Em cima está a árvore e embaixo, a memória. As setas verdes levam ao
+primeiro filho e as roxas, ao irmão:
 
 <p align="center"><img src="material/0144-ideia.svg" alt="Diagrama da ideia: Árvores gerais: primeiro filho, próximo irmão" width="893"></p>
 
@@ -157,8 +163,8 @@ static void mostra(const NoG *r, int nivel) {
 }
 ```
 
-`ag_adiciona(pai, nome, valor)` pendura o filho novo no fim da fila de
-irmãos e devolve o ponteiro dele:
+`ag_adiciona(pai, nome, valor)` põe o filho novo no fim da lista de irmãos e
+devolve o ponteiro dele:
 
 ```c
 #include <stdio.h>
@@ -197,154 +203,15 @@ int main(void) {
 // Itens: 10 | altura: 3 | grau da raiz: 3
 ```
 
-O fluxograma segue `ag_total` no banheiro: soma o box (900) e as louças (700)
-e para quando `p` chega a `NULL`, devolvendo 1600:
+O fluxograma segue `ag_total` no banheiro. A função soma o box (900) e as
+louças (700). Quando `p` chega a `NULL`, ela para e devolve 1600:
 
 <p align="center"><img src="material/0144-fluxograma.svg" alt="Fluxograma: Árvores gerais: primeiro filho, próximo irmão" width="481"></p>
 
-**Exemplo A287 · O sumário numerado da apostila**
+Mais exemplos para rodar:
 
-```c
-#include <stdio.h>
-#include "0144-arvgen.h"
-
-// numera como num sumário: o número de um nó é o do pai + a posição dele
-// entre os irmãos (1, 2, 3...). O prefixo vai crescendo na descida.
-void sumario(const NoG *r, const char *prefixo) {
-    int pos = 1;
-    for (const NoG *p = r->filho; p != NULL; p = p->irmao, pos++) {
-        char numero[32];
-        if (prefixo[0] == '\0') {
-            snprintf(numero, sizeof numero, "%d", pos);
-        } else {
-            snprintf(numero, sizeof numero, "%s.%d", prefixo, pos);
-        }
-        if (p->filho == NULL) {
-            printf("%-6s %-14s %3d pág.\n", numero, p->nome, p->valor);
-        } else {
-            printf("%-6s %-14s %3d pág. no total\n", numero, p->nome, ag_total(p));
-        }
-        sumario(p, numero); // os filhos de p herdam o número dele
-    }
-}
-
-int main(void) {
-    NoG *apostila = ag_cria("apostila", 0);
-    NoG *c1 = ag_adiciona(apostila, "Fundamentos", 0);
-    ag_adiciona(c1, "Algoritmos", 6);
-    ag_adiciona(c1, "Tipos", 9);
-    NoG *c2 = ag_adiciona(apostila, "Condicionais", 0);
-    ag_adiciona(c2, "if e else", 8);
-    NoG *sw = ag_adiciona(c2, "switch", 0);
-    ag_adiciona(sw, "case", 4);
-    ag_adiciona(sw, "break", 3);
-    ag_adiciona(apostila, "Projetos", 15); // capítulo sem seções: é folha
-
-    sumario(apostila, "");
-    printf("Total: %d páginas em %d capítulos\n", ag_total(apostila), ag_grau(apostila));
-
-    ag_libera(apostila);
-    return 0;
-}
-// Saída:
-// 1      Fundamentos     15 pág. no total
-// 1.1    Algoritmos       6 pág.
-// 1.2    Tipos            9 pág.
-// 2      Condicionais    15 pág. no total
-// 2.1    if e else        8 pág.
-// 2.2    switch           7 pág. no total
-// 2.2.1  case             4 pág.
-// 2.2.2  break            3 pág.
-// 3      Projetos        15 pág.
-// Total: 45 páginas em 3 capítulos
-```
-
-```bash
-gcc ~/LPEDC/material/A287.c ~/LPEDC/material/0144-arvgen.c -o ~/LPEDC/material/A287 && ~/LPEDC/material/A287
-```
-
-**Exemplo A288 · A família vista como árvore binária**
-
-```c
-#include <stdio.h>
-#include "0144-arvgen.h"
-
-// Lendo filho como "esquerdo" e irmão como "direito", o NoG vira um nó de
-// árvore binária. As funções abaixo percorrem as DUAS leituras.
-
-void pre_geral(const NoG *r) { // o nó, depois cada filho
-    printf(" %s", r->nome);
-    for (const NoG *p = r->filho; p != NULL; p = p->irmao) {
-        pre_geral(p);
-    }
-}
-
-void pos_geral(const NoG *r) { // cada filho, depois o nó
-    for (const NoG *p = r->filho; p != NULL; p = p->irmao) {
-        pos_geral(p);
-    }
-    printf(" %s", r->nome);
-}
-
-void pre_binaria(const NoG *r) { // raiz, esquerda (filho), direita (irmão)
-    if (r != NULL) {
-        printf(" %s", r->nome);
-        pre_binaria(r->filho);
-        pre_binaria(r->irmao);
-    }
-}
-
-void em_ordem_binaria(const NoG *r) { // esquerda, raiz, direita
-    if (r != NULL) {
-        em_ordem_binaria(r->filho);
-        printf(" %s", r->nome);
-        em_ordem_binaria(r->irmao);
-    }
-}
-
-int altura_binaria(const NoG *r) { // irmão conta como mais um nível aqui
-    if (r == NULL) {
-        return -1;
-    }
-    int he = altura_binaria(r->filho);
-    int hd = altura_binaria(r->irmao);
-    return 1 + (he > hd ? he : hd);
-}
-
-int main(void) {
-    NoG *lucia = ag_cria("Lucia", 0);
-    NoG *ana = ag_adiciona(lucia, "Ana", 0);
-    ag_adiciona(ana, "Bia", 0);
-    ag_adiciona(ana, "Caio", 0);
-    ag_adiciona(lucia, "Davi", 0);
-    NoG *eva = ag_adiciona(lucia, "Eva", 0);
-    ag_adiciona(eva, "Fabio", 0);
-
-    printf("Pré-ordem da geral:    ");
-    pre_geral(lucia);
-    printf("\nPré-ordem da binária:  ");
-    pre_binaria(lucia);
-    printf("\nPós-ordem da geral:    ");
-    pos_geral(lucia);
-    printf("\nEm ordem da binária:   ");
-    em_ordem_binaria(lucia);
-    printf("\nAltura da geral: %d | altura da binária: %d\n",
-           ag_altura(lucia), altura_binaria(lucia));
-
-    ag_libera(lucia);
-    return 0;
-}
-// Saída:
-// Pré-ordem da geral:     Lucia Ana Bia Caio Davi Eva Fabio
-// Pré-ordem da binária:   Lucia Ana Bia Caio Davi Eva Fabio
-// Pós-ordem da geral:     Bia Caio Ana Davi Fabio Eva Lucia
-// Em ordem da binária:    Bia Caio Ana Davi Fabio Eva Lucia
-// Altura da geral: 2 | altura da binária: 4
-```
-
-```bash
-gcc ~/LPEDC/material/A288.c ~/LPEDC/material/0144-arvgen.c -o ~/LPEDC/material/A288 && ~/LPEDC/material/A288
-```
+- [`A287.c`](material/A287.c): O sumário numerado da apostila
+- [`A288.c`](material/A288.c): A família vista como árvore binária
 
 ### Exercícios
 
@@ -479,49 +346,56 @@ gcc ~/LPEDC/material/E864.c ~/LPEDC/material/0144-arvgen.c -o ~/LPEDC/material/E
 
 ### Conceito
 
-O síndico cadastra as tags da cancela do condomínio a qualquer hora, e o
-sistema precisa achar uma tag rápido quando o carro chega. Uma árvore
-binária de busca (BST) degenera numa lista se as tags chegarem em ordem
-crescente, e a busca vira O(n). A AVL resolve, mas guarda alturas em cada
-nó e tem quatro casos de rotação. A **rubro-negra** chega ao mesmo
-equilíbrio com regras mais curtas, e a versão esquerdista de Sedgewick é a
-mais fácil de programar.
+O síndico cadastra as tags da cancela do condomínio a qualquer hora. Quando
+um carro chega, o sistema precisa achar a tag rápido. Uma árvore binária de
+busca (BST) não garante isso: se as tags chegarem em ordem crescente, ela
+vira uma lista, e a busca passa a custar O(n). A AVL resolve, mas guarda a
+altura em cada nó e tem quatro casos de rotação. A **rubro-negra** chega ao
+mesmo equilíbrio com regras mais curtas. A versão esquerdista de Sedgewick é
+a mais fácil de programar.
 
-Para entendê-la, comece por outra árvore. Na **árvore 2-3**, cada nó tem
-**uma chave** e 2 filhos, ou **duas chaves** e 3 filhos (SEDGEWICK; WAYNE,
-2011). Toda chave nova entra numa folha. Se a folha tinha uma chave, passa a
-ter duas, e acabou. Se já tinha duas, fica com três por um instante e
-**estoura**: a chave do meio sobe para o pai, e as outras duas viram nós
-separados. Se o pai também estourar, o processo se repete para cima. A
-árvore só ganha altura quando a raiz estoura, e aí todos os caminhos crescem
-juntos. Por isso **todas as folhas ficam no mesmo nível**, sempre.
+Para entender a rubro-negra, comece por outra árvore. Na **árvore 2-3**, cada
+nó tem **uma chave** e 2 filhos, ou **duas chaves** e 3 filhos (SEDGEWICK;
+WAYNE, 2011). Toda chave nova entra numa folha. O que acontece depois depende
+de quantas chaves a folha tinha:
 
-A 2-3 é equilibrada, mas nós de tamanhos diferentes são chatos de programar.
-A **rubro-negra esquerdista** (*left-leaning red-black*, LLRB) guarda a
-mesma árvore 2-3 usando só nós binários (SEDGEWICK, 2008). Um nó de duas
-chaves `[a b]` vira dois nós binários: o `b`, com o `a` pendurado à esquerda
-por um **link vermelho**. Os outros links, que ligam nós de verdade da 2-3,
-são **pretos**. Como cada nó tem um único pai, ele guarda a cor do link que
-chega nele, num `bool vermelho` (SEDGEWICK, 2008).
+1. Se a folha tinha uma chave, passa a ter duas, e a inserção acabou.
+2. Se já tinha duas, fica com três por um instante e **estoura**: a chave do
+   meio sobe para o pai, e as outras duas viram nós separados.
+3. Se o pai também estourar, o mesmo acontece com ele, e assim para cima.
 
-As regras da LLRB são a árvore 2-3 escrita em cores. Link vermelho **só à
-esquerda**, porque é assim que se escolheu desenhar o nó de duas chaves.
-Nunca **dois vermelhos seguidos**, porque isso seria um nó de três chaves,
-que na 2-3 não existe. E todo caminho da raiz até um `NULL` passa pelo mesmo
-número de links pretos, a **altura preta**, porque na 2-3 todas as folhas
-estão no mesmo nível. A raiz é sempre preta (SEDGEWICK, 2008).
+A árvore só ganha altura quando a raiz estoura. Nesse momento todos os
+caminhos crescem juntos. Por isso **todas as folhas ficam no mesmo nível**,
+sempre.
 
-Dessas regras sai a garantia de altura. O caminho mais curto possível só
-tem pretos; o mais longo alterna preto e vermelho, sem dois vermelhos
-juntos. Então o mais longo tem no máximo o dobro do mais curto, e a altura
-fica abaixo de 2 · log₂(n + 1). Busca, inserção e remoção custam O(log n)
-(CORMEN et al., 2024, cap. 13).
+A 2-3 é equilibrada, mas programar nós de tamanhos diferentes dá trabalho. A
+**rubro-negra esquerdista** (*left-leaning red-black*, LLRB) guarda a mesma
+árvore 2-3 usando só nós binários (SEDGEWICK, 2008). Um nó de duas chaves
+`[a b]` vira dois nós binários: o `b`, com o `a` preso à esquerda por um
+**link vermelho**. Os outros links ligam nós que já eram separados na 2-3, e
+são **pretos**. Cada nó tem um único pai. Por isso ele mesmo guarda a cor do
+link que chega nele, num `bool vermelho` (SEDGEWICK, 2008).
 
-A inserção começa como na BST: desce comparando e pendura um nó novo, sempre
-**vermelho**, porque a chave nova se junta a um nó da 2-3 que já existe. Isso
-pode quebrar uma regra. Na volta da recursão, cada ancestral `h` confere três
-situações e aplica o conserto de cada uma, **nesta ordem**. A tabela mostra
-cada conserto e o que ele faz na árvore 2-3 por trás:
+As regras da LLRB são a árvore 2-3 escrita em cores. São três, e cada uma tem
+seu motivo. Link vermelho **só à esquerda**, porque foi assim que se escolheu
+desenhar o nó de duas chaves. Nunca **dois vermelhos seguidos**, porque isso
+seria um nó de três chaves, que na 2-3 não existe. E todo caminho da raiz até
+um `NULL` passa pelo mesmo número de links pretos, porque na 2-3 todas as
+folhas estão no mesmo nível. Esse número é a **altura preta**. Além disso, a
+raiz é sempre preta (SEDGEWICK, 2008).
+
+Essas regras garantem que a árvore fica baixa. O caminho mais curto possível
+só tem links pretos. O mais longo alterna preto e vermelho, porque não pode
+ter dois vermelhos juntos. Então o caminho mais longo tem no máximo o dobro do
+mais curto, e a altura fica abaixo de 2 · log₂(n + 1). Por isso busca,
+inserção e remoção custam O(log n) (CORMEN et al., 2024, cap. 13).
+
+A inserção começa como na BST. Primeiro você desce comparando e põe um nó novo
+no lugar vazio. O nó novo é sempre **vermelho**, porque a chave nova se junta
+a um nó da 2-3 que já existe. Isso pode quebrar uma regra. Depois, na volta da
+recursão, cada ancestral `h` confere três situações e aplica o conserto de
+cada uma, **nesta ordem**. A tabela mostra cada conserto e o que ele faz na
+árvore 2-3 por trás:
 
 | Situação em `h` | Conserto | Na árvore 2-3 |
 | --- | --- | --- |
@@ -529,32 +403,33 @@ cada conserto e o que ele faz na árvore 2-3 por trás:
 | filho esquerdo e neto esquerdo vermelhos | rotação à direita | arruma um nó de 3 chaves temporário |
 | os dois filhos vermelhos | inverte as cores | o nó de 3 chaves estoura e a do meio sobe |
 
-O último conserto, a **inversão de cores**, pinta os dois filhos de `h` de
-preto e o próprio `h` de vermelho. Na 2-3, é o estouro: as
-chaves dos lados viram nós separados, e a do meio, `h`, passa a fazer parte
-do nó do pai. Lá em cima, esse vermelho novo pode disparar os consertos de
-novo, como o estouro que sobe na 2-3.
+O último conserto é a **inversão de cores**. Ela pinta os dois filhos de `h`
+de preto e o próprio `h` de vermelho. Na 2-3, isso é o estouro: as chaves dos
+lados viram nós separados, e a do meio, `h`, passa a fazer parte do nó do
+pai. Esse vermelho novo em `h` pode quebrar uma regra no nó de cima. Então os
+consertos se repetem lá, como o estouro que sobe na 2-3.
 
-A LLRB é a variante de Sedgewick. A **rubro-negra clássica** do Cormen, que
-é a cobrada na prova do PPGI, põe a cor no **nó**, aceita filho vermelho dos
-dois lados (o que equivale a uma árvore 2-3-4), usa folhas `NIL` pretas e
-conserta a inserção pelos casos do **tio**, com no máximo duas rotações. O
-assunto 0177 trata dela (CORMEN et al., 2024, cap. 13).
+A LLRB é a variante de Sedgewick. A prova do PPGI cobra outra, a
+**rubro-negra clássica** do Cormen. Ela põe a cor no **nó** e aceita filho
+vermelho dos dois lados, o que equivale a uma árvore 2-3-4. Usa folhas `NIL`
+pretas. E conserta a inserção olhando a cor do **tio**, com no máximo duas
+rotações. O assunto 0177 trata dela (CORMEN et al., 2024, cap. 13).
 
 > [!WARNING]
 > Na rotação, quem sobe herda a cor de quem desce (`x->vermelho = h->vermelho`);
 > sem isso, a altura preta se desencontra. E a raiz pode ficar vermelha após
 > uma inversão no topo: `rn_insere` a pinta de preto em **toda** inserção.
 
-### Exemplos de uso
+### Exemplo
 
-As tags da cancela de um condomínio: 30, 10 e 20 formam um zigue-zague e
-disparam os três consertos. Com 50 e 40, o 20 vermelho fica colado no 40, o nó
-2-3 `[20 40]`:
+As tags da cancela de um condomínio chegam nesta ordem: 30, 10, 20, 50 e 40.
+As três primeiras formam um zigue-zague e disparam os três consertos. Com 50 e
+40, o 20 vermelho fica colado no 40 e os dois formam o nó 2-3 `[20 40]`:
 
 <p align="center"><img src="material/0145-ideia.svg" alt="Diagrama da ideia: Rubro-negra esquerdista (LLRB): inserção" width="858"></p>
 
-A inserção de `rubronegra.c`. A rotação é a da AVL, e a cor do link sobe junto:
+Esta é a inserção de `rubronegra.c`. A rotação é a mesma da AVL, e a cor do
+link sobe junto:
 
 ```c
 static NoRN *gira_esquerda(NoRN *h) {
@@ -596,7 +471,7 @@ NoRN *rn_insere(NoRN *raiz, int chave) {
 }
 ```
 
-`eh_vermelho(NULL)` devolve `false`: `NULL` conta como preto. O cliente
+`eh_vermelho(NULL)` devolve `false`, porque `NULL` conta como preto. O cliente
 cadastra as tags e mostra a árvore em pré-ordem, com `*` nos vermelhos:
 
 ```c
@@ -628,14 +503,14 @@ int main(void) {
 ```
 
 O fluxograma mostra os três `if` da volta. O caminho verde é o do nó 30 quando
-a tag 20 chega: ele faz o segundo e o terceiro conserto:
+a tag 20 chega. Nele, o nó faz o segundo e o terceiro conserto:
 
 <p align="center"><img src="material/0145-fluxograma.svg" alt="Fluxograma: Rubro-negra esquerdista (LLRB): inserção" width="412"></p>
 
 #### Passo a passo
 
-A tag 40 desce 20, 50, 30 e vira filha direita vermelha do 30, que também é
-vermelho:
+A tag 40 desce pelo 20, pelo 50 e pelo 30. Ela vira filha direita vermelha do
+30, que também é vermelho:
 
 | Nó na volta | O que encontra | Conserto | Como fica a subárvore |
 | --- | --- | --- | --- |
@@ -644,127 +519,12 @@ vermelho:
 | 40 | dois filhos vermelhos | inverte as cores | 40* com 30 e 50 pretos |
 | 20 | filho direito 40 vermelho | rotação à esquerda | 40 com 20* (10, 30) e 50 |
 
-Três rotações e uma inversão neste exemplo.
+Essa inserção fez três rotações e uma inversão.
 
-**Exemplo A289 · Mil chaves em ordem, mil ao contrário**
+Mais exemplos para rodar:
 
-```c
-#include <math.h>
-#include <stdio.h>
-#include "0145-rubronegra.h"
-
-void relata(const char *nome, const NoRN *r, int rot, int inv) {
-    printf("%-12s altura %2d | altura preta %2d | rotações %4d | inversões %4d\n",
-           nome, rn_altura(r), rn_altura_preta(r), rot, inv);
-}
-
-int main(void) {
-    int n = 1000;
-    NoRN *cresce = NULL;
-    for (int i = 1; i <= n; i++) {
-        cresce = rn_insere(cresce, i);
-    }
-    int rot1 = rn_rotacoes(), inv1 = rn_inversoes();
-    relata("crescente:", cresce, rot1, inv1);
-
-    NoRN *desce = NULL; // os contadores são acumulados: desconte os de antes
-    for (int i = n; i >= 1; i--) {
-        desce = rn_insere(desce, i);
-    }
-    relata("decrescente:", desce, rn_rotacoes() - rot1, rn_inversoes() - inv1);
-
-    NoRN *mistura = NULL; // 1000 chaves embaralhadas: i * 7919 % 1000
-    int rot2 = rn_rotacoes(), inv2 = rn_inversoes();
-    for (int i = 0; i < n; i++) {
-        mistura = rn_insere(mistura, i * 7919 % n);
-    }
-    relata("embaralhada:", mistura, rn_rotacoes() - rot2, rn_inversoes() - inv2);
-
-    printf("Limite teórico: altura <= 2 log2(n + 1) = %.1f\n", 2 * log2(n + 1.0));
-    printf("Busca 777 na crescente: %s\n", rn_busca(cresce, 777) ? "achou" : "não achou");
-
-    cresce = rn_libera(cresce);
-    desce = rn_libera(desce);
-    mistura = rn_libera(mistura);
-    return 0;
-}
-// Saída:
-// crescente:   altura  9 | altura preta  9 | rotações  991 | inversões  985
-// decrescente: altura 14 | altura preta  9 | rotações  985 | inversões  985
-// embaralhada: altura 11 | altura preta  8 | rotações  546 | inversões  658
-// Limite teórico: altura <= 2 log2(n + 1) = 19.9
-// Busca 777 na crescente: achou
-```
-
-```bash
-gcc ~/LPEDC/material/A289.c ~/LPEDC/material/0145-rubronegra.c -o ~/LPEDC/material/A289 -lm && ~/LPEDC/material/A289
-```
-
-**Exemplo A290 · A árvore 2-3 escondida na rubro-negra**
-
-```c
-#include <stdio.h>
-#include "0145-rubronegra.h"
-
-// Cole cada nó vermelho no pai: os dois viram um nó de 2 chaves (um "3-nó",
-// com 3 filhos). O resultado é uma árvore 2-3, com todas as folhas no mesmo
-// nível. Esta função mostra os nós 2-3 que estão no nível alvo.
-void nivel_23(const NoRN *h, int alvo) {
-    if (h == NULL) {
-        return;
-    }
-    const NoRN *e = h->esq;
-    bool tres = e != NULL && e->vermelho; // h + filho vermelho = 3-nó
-    if (alvo == 0) {
-        if (tres) {
-            printf(" [%d %d]", e->chave, h->chave);
-        } else {
-            printf(" [%d]", h->chave);
-        }
-        return;
-    }
-    if (tres) { // os 3 filhos do 3-nó
-        nivel_23(e->esq, alvo - 1);
-        nivel_23(e->dir, alvo - 1);
-    } else {
-        nivel_23(h->esq, alvo - 1);
-    }
-    nivel_23(h->dir, alvo - 1);
-}
-
-int main(void) {
-    int chaves[] = {50, 20, 80, 10, 30, 60, 90, 40, 70, 25};
-    NoRN *raiz = NULL;
-    for (int i = 0; i < 10; i++) {
-        raiz = rn_insere(raiz, chaves[i]);
-    }
-
-    printf("Rubro-negra (pré, * = vermelho):");
-    rn_pre_ordem(raiz);
-    printf("\nAltura: %d | altura preta: %d\n", rn_altura(raiz), rn_altura_preta(raiz));
-
-    printf("Vista como árvore 2-3:\n");
-    for (int d = 0; d < rn_altura_preta(raiz); d++) {
-        printf("  nível %d:", d);
-        nivel_23(raiz, d);
-        printf("\n");
-    }
-
-    raiz = rn_libera(raiz);
-    return 0;
-}
-// Saída:
-// Rubro-negra (pré, * = vermelho): 50 30 20* 10 25 40 80 70 60* 90
-// Altura: 3 | altura preta: 3
-// Vista como árvore 2-3:
-//   nível 0: [50]
-//   nível 1: [20 30] [80]
-//   nível 2: [10] [25] [40] [60 70] [90]
-```
-
-```bash
-gcc ~/LPEDC/material/A290.c ~/LPEDC/material/0145-rubronegra.c -o ~/LPEDC/material/A290 && ~/LPEDC/material/A290
-```
+- [`A289.c`](material/A289.c): Mil chaves em ordem, mil ao contrário
+- [`A290.c`](material/A290.c): A árvore 2-3 escondida na rubro-negra
 
 ### Exercícios
 
@@ -880,59 +640,64 @@ gcc ~/LPEDC/material/E870.c ~/LPEDC/material/0145-rubronegra.c -o ~/LPEDC/materi
 
 ### Conceito
 
-O acervo de uma biblioteca tem milhões de fichas guardadas no disco. Ler
-algo da memória leva nanossegundos; ler um bloco de um HD leva uns 10
+O acervo de uma biblioteca tem milhões de fichas guardadas no disco. Ler algo
+da memória leva nanossegundos. Ler um bloco de um HD leva uns 10
 milissegundos, um milhão de vezes mais. Numa AVL com 2 milhões de livros, a
-busca desce uns 21 nós, e cada nó pode estar num bloco diferente: 21 idas ao
-disco, um quinto de segundo por busca (ZIVIANI, 2010, cap. 6). Quando os
-dados moram no disco, o que importa é **ler poucos nós**, e para isso cada
-nó precisa decidir muito mais que "esquerda ou direita".
+busca desce uns 21 nós, e cada nó pode estar num bloco diferente. São 21
+leituras do disco, um quinto de segundo por busca (ZIVIANI, 2010, cap. 6).
+Quando os dados ficam no disco, o que importa é **ler poucos nós**. Para isso,
+cada nó precisa escolher entre muito mais caminhos do que "esquerda ou
+direita".
 
-A **árvore B** é uma árvore de busca com nós gordos, feita para disco. Cada
-nó guarda **várias chaves em ordem** e tem um filho a mais do que chaves.
-Num banco de dados, um nó costuma ocupar exatamente um bloco do disco, e
-uma leitura traz o nó inteiro (BAYER; McCREIGHT, 1972). As chaves do nó
-separam os filhos: num nó `[40 70]`, o filho 0 guarda as chaves menores que
-40, o filho 1 as que ficam entre 40 e 70, e o filho 2 as maiores que 70. É a
-mesma regra da BST, generalizada para várias chaves.
+A **árvore B** é uma árvore de busca com nós grandes, feita para disco. Cada
+nó guarda **várias chaves em ordem** e tem um filho a mais do que chaves. Num
+banco de dados, um nó costuma ocupar exatamente um bloco do disco, e uma
+leitura traz o nó inteiro (BAYER; McCREIGHT, 1972). As chaves do nó separam os
+filhos. Num nó `[40 70]`, o filho 0 guarda as chaves menores que 40, o filho 1
+guarda as que ficam entre 40 e 70, e o filho 2 guarda as maiores que 70. É a
+mesma regra da BST, só que com várias chaves por nó.
 
-O tamanho dos nós é controlado pelo **grau mínimo** `t`, um número fixo da
-árvore. Todo nó, menos a raiz, tem de `t - 1` a `2t - 1` chaves; a raiz pode
-ter só uma. Um nó interno, que não é folha, com `k` chaves tem `k + 1`
-filhos. E **todas as folhas ficam no mesmo nível** (CORMEN et al., 2024, cap.
-18). O mínimo de `t - 1` chaves impede nós quase vazios, que fariam a árvore
-crescer em altura à toa.
+O tamanho dos nós depende do **grau mínimo** `t`, um número fixo da árvore.
+Todo nó, menos a raiz, tem de `t - 1` a `2t - 1` chaves. A raiz pode ter só
+uma. Um nó interno, quer dizer, um nó que não é folha, com `k` chaves tem
+`k + 1` filhos. E **todas as folhas ficam no mesmo nível** (CORMEN et al.,
+2024, cap. 18). O mínimo de `t - 1` chaves existe para impedir nós quase
+vazios, que fariam a árvore ganhar altura sem necessidade.
 
 O TAD deste assunto usa `t = 2`: cada nó tem de 1 a 3 chaves e de 2 a 4
-filhos. Essa árvore B pequena tem nome próprio, árvore 2-3-4, e é a prima da
-2-3 que você viu na rubro-negra (assunto 0145). Com `t` pequeno, os desenhos
-cabem na página; num banco de dados de verdade, `t` passa de cem.
+filhos. Essa árvore B pequena tem nome próprio, árvore 2-3-4. Ela é parecida
+com a 2-3 que você viu na rubro-negra (assunto 0145), com uma chave a mais
+por nó. Com `t` pequeno, os desenhos cabem na página. Num banco de dados de
+verdade, `t` passa de cem.
 
-Como cada nó abaixo da raiz tem pelo menos `t` filhos, a árvore se alarga
-muito a cada nível e a altura fica pequena: com `n` chaves, `h ≤
+Cada nó abaixo da raiz tem pelo menos `t` filhos. Por isso a árvore fica muito
+mais larga a cada nível, e a altura fica pequena: com `n` chaves, `h ≤
 log_t((n + 1) / 2)` (CORMEN et al., 2024, cap. 18). Com chaves `int` e
 ponteiros de 8 bytes, `t = 170` faz um nó caber num bloco de 4096 bytes, e um
-bilhão de chaves fica em altura 3. São 4 blocos lidos por busca, contra uns
-30 de uma árvore binária.
+bilhão de chaves fica em altura 3. São 4 blocos lidos por busca. Uma árvore
+binária leria uns 30.
 
-A **busca** é a da BST com um laço dentro do nó. Ande pelas chaves do nó
-até achar uma maior ou igual à procurada. Se for igual, achou. Se não, desça
-pelo filho daquela posição e repita. Ela lê um nó por nível, altura + 1 nós
-no total (CORMEN et al., 2024, cap. 18).
+A **busca** é a da BST com um laço dentro do nó. Ela lê um nó por nível, então
+lê altura + 1 nós no total (CORMEN et al., 2024, cap. 18). Em cada nó, os
+passos são estes:
 
-A **inserção** sempre põe a chave nova numa folha. Se a folha tem espaço,
-basta encaixar a chave em ordem. Se está cheia, com `2t - 1` chaves,
-acontece a **divisão**: o nó vira dois nós de `t - 1` chaves cada, e a
-**chave do meio sobe** para o pai, entre os dois (CORMEN et al., 2024, cap.
-18). Com `t = 2`, a folha `[10 20 30]` vira `[10]` e `[30]`, e o 20 sobe.
+1. Ande pelas chaves do nó até achar uma maior ou igual à procurada.
+2. Se for igual, achou.
+3. Se não for, desça pelo filho daquela posição e repita.
 
-E se o pai também estiver cheio? A chave que sobe não teria onde ficar. O
-TAD evita isso dividindo **na descida**: a caminho da folha, todo nó cheio
-encontrado é dividido antes de entrar nele. Assim o pai de quem se divide
-sempre tem espaço. Se a própria raiz está cheia, ela se divide e a chave do
-meio vira uma raiz nova, acima das duas metades (CORMEN et al., 2024, cap.
-18). A árvore B só cresce **por cima**, pela raiz, e é por isso que as
-folhas continuam todas no mesmo nível.
+A **inserção** sempre põe a chave nova numa folha. Se a folha tem espaço, você
+só encaixa a chave em ordem. Se a folha está cheia, com `2t - 1` chaves,
+acontece a **divisão**: o nó vira dois nós de `t - 1` chaves cada, e a **chave
+do meio sobe** para o pai, entre os dois (CORMEN et al., 2024, cap. 18). Com
+`t = 2`, a folha `[10 20 30]` vira `[10]` e `[30]`, e o 20 sobe.
+
+Se o pai também estiver cheio, a chave que sobe não tem onde ficar. O TAD
+evita isso dividindo **na descida**. A caminho da folha, ele divide todo nó
+cheio que encontra, antes de entrar nele. Assim o pai de quem se divide sempre
+tem espaço. Se a própria raiz está cheia, ela se divide e a chave do meio vira
+uma raiz nova, acima das duas metades (CORMEN et al., 2024, cap. 18). Então a
+árvore B só cresce **por cima**, pela raiz. É por isso que as folhas continuam
+todas no mesmo nível.
 
 > [!WARNING]
 > Depois de `divide(x, i)`, a chave que subiu está em `x->chave[i]`. Sem
@@ -940,11 +705,11 @@ folhas continuam todas no mesmo nível.
 > "ordem m" muda de livro para livro (m filhos no Knuth, de m a 2m registros no
 > Ziviani); o curso usa o `t` do Cormen.
 
-### Exemplos de uso
+### Exemplo
 
 O acervo de uma biblioteca recebe 11 livros: 40, 10, 70, 20, 50, 80, 30, 60, 90,
-25 e 85. O 25 divide a folha `[10 20 30]` e o 20 sobe; o 85 divide a raiz
-`[20 40 70]` e o 40 vira a raiz nova. A busca pelo 60 lê três nós:
+25 e 85. O 25 divide a folha `[10 20 30]`, e o 20 sobe. O 85 divide a raiz
+`[20 40 70]`, e o 40 vira a raiz nova. A busca pelo 60 lê três nós:
 
 <p align="center"><img src="material/0146-ideia.svg" alt="Diagrama da ideia: Árvore B: busca, divisão e inserção" width="899"></p>
 
@@ -994,8 +759,8 @@ NoB *ab_insere(NoB *raiz, int chave) {
 }
 ```
 
-A `divide` só diminui `y->n`: as chaves do fim ficam no vetor, fora da parte em uso.
-O cliente:
+A `divide` só diminui `y->n`. As chaves do fim continuam no vetor, mas fora da
+parte em uso. O cliente:
 
 ```c
 #include <stdio.h>
@@ -1033,132 +798,15 @@ int main(void) {
 ```
 
 O fluxograma segue `insere_nao_cheio` na raiz `[40 70]` quando o 25 chega. O
-filho 0, cheio, se divide e o 20 sobe. Como 25 > 20, o `i++` leva a chave à
-metade nova, folha `[30]`:
+filho 0 está cheio, então se divide, e o 20 sobe. Como 25 > 20, o `i++` leva a
+chave para a metade nova, a folha `[30]`:
 
 <p align="center"><img src="material/0146-fluxograma.svg" alt="Fluxograma: Árvore B: busca, divisão e inserção" width="608"></p>
 
-**Exemplo A291 · Quantas idas ao disco**
+Mais exemplos para rodar:
 
-```c
-#include <math.h>
-#include <stdio.h>
-#include "0146-arvoreb.h"
-
-// Num banco de dados, cada nó da árvore B é um bloco do disco, e ler um bloco
-// custa muito mais que comparar chaves na memória. O que importa é a altura.
-
-int main(void) {
-    // 1. na prática, com o TAD (T = 2, até 3 chaves por nó)
-    NoB *r = NULL;
-    int n = 100000;
-    for (int i = 1; i <= n; i++) {
-        r = ab_insere(r, i);
-    }
-    int lidos;
-    ab_busca(r, 77777, &lidos);
-    printf("TAD com T = 2 e %d chaves: altura %d, busca do 77777 leu %d nós\n",
-           n, ab_altura(r), lidos);
-    printf("Uma árvore binária perfeita com %d chaves teria altura %d\n",
-           n, (int)floor(log2(n)));
-    r = ab_libera(r);
-
-    // 2. na teoria: altura máxima de uma árvore B, h <= log_t((n + 1) / 2)
-    int ts[] = {2, 50, 500};
-    double ns[] = {1e6, 1e9};
-    printf("\nAltura máxima (nós lidos = altura + 1):\n");
-    printf("%14s %8s %8s %8s\n", "chaves", "T=2", "T=50", "T=500");
-    for (int j = 0; j < 2; j++) {
-        printf("%14.0f", ns[j]);
-        for (int i = 0; i < 3; i++) {
-            double h = log((ns[j] + 1) / 2) / log(ts[i]); // log na base t
-            printf(" %8d", (int)floor(h));
-        }
-        printf("\n");
-    }
-    return 0;
-}
-// Saída:
-// TAD com T = 2 e 100000 chaves: altura 15, busca do 77777 leu 16 nós
-// Uma árvore binária perfeita com 100000 chaves teria altura 16
-//
-// Altura máxima (nós lidos = altura + 1):
-//         chaves      T=2     T=50    T=500
-//        1000000       18        3        2
-//     1000000000       28        5        3
-```
-
-```bash
-gcc ~/LPEDC/material/A291.c ~/LPEDC/material/0146-arvoreb.c -o ~/LPEDC/material/A291 -lm && ~/LPEDC/material/A291
-```
-
-**Exemplo A292 · As notas fiscais em ordem**
-
-```c
-#include <stdio.h>
-#include "0146-arvoreb.h"
-
-// Em ordem num nó de várias chaves: filho 0, chave 0, filho 1, chave 1, ...,
-// chave n-1, filho n. Cada chave fica entre as subárvores das menores e das
-// maiores que ela, como na BST.
-void em_ordem(const NoB *r) {
-    for (int i = 0; i < r->n; i++) {
-        if (!r->folha) {
-            em_ordem(r->filho[i]);
-        }
-        printf(" %d", r->chave[i]);
-    }
-    if (!r->folha) {
-        em_ordem(r->filho[r->n]); // o último filho, depois da última chave
-    }
-}
-
-// quantas chaves há em cada nível (nivel conta a partir da raiz)
-void conta_por_nivel(const NoB *r, int nivel, int qtd[]) {
-    qtd[nivel] += r->n;
-    if (!r->folha) {
-        for (int i = 0; i <= r->n; i++) {
-            conta_por_nivel(r->filho[i], nivel + 1, qtd);
-        }
-    }
-}
-
-int main(void) {
-    int notas[] = {512, 87, 340, 905, 23, 678, 150, 401, 799, 266, 33, 960, 610, 445, 118};
-    NoB *r = NULL;
-    for (int i = 0; i < 15; i++) {
-        r = ab_insere(r, notas[i]);
-    }
-
-    printf("Por nível:\n");
-    ab_mostra(r);
-    printf("Em ordem:");
-    em_ordem(r);
-    printf("\n");
-
-    int qtd[10] = {0};
-    conta_por_nivel(r, 0, qtd);
-    for (int d = 0; d <= ab_altura(r); d++) {
-        printf("chaves no nível %d: %d\n", d, qtd[d]);
-    }
-
-    r = ab_libera(r);
-    return 0;
-}
-// Saída:
-// Por nível:
-//   nível 0: [340]
-//   nível 1: [87] [512 678]
-//   nível 2: [23 33] [118 150 266] [401 445] [610] [799 905 960]
-// Em ordem: 23 33 87 118 150 266 340 401 445 512 610 678 799 905 960
-// chaves no nível 0: 1
-// chaves no nível 1: 3
-// chaves no nível 2: 11
-```
-
-```bash
-gcc ~/LPEDC/material/A292.c ~/LPEDC/material/0146-arvoreb.c -o ~/LPEDC/material/A292 && ~/LPEDC/material/A292
-```
+- [`A291.c`](material/A291.c): Quantas idas ao disco
+- [`A292.c`](material/A292.c): As notas fiscais em ordem
 
 ### Exercícios
 
@@ -1256,67 +904,73 @@ gcc ~/LPEDC/material/E876.c ~/LPEDC/material/0146-arvoreb.c -o ~/LPEDC/material/
 
 Você digita `bol` no celular e o teclado oferece "bola", "boleto", "bolo" e
 "bolsa" na hora. Ele não compara `bol` com cada uma das milhares de palavras
-do dicionário. Ele vai direto ao lugar onde moram as palavras que começam
-com `bol`, como quem abre um dicionário de papel na letra B, depois no
-pedaço "bo", depois em "bol". Na estrutura que ele usa, **o prefixo é o
-endereço**.
+do dicionário. Ele vai direto ao lugar onde ficam as palavras que começam com
+`bol`. É como abrir um dicionário de papel na letra B, depois no pedaço "bo",
+depois em "bol". Na estrutura que ele usa, **o prefixo é o endereço**.
 
-Essa estrutura é a **trie**, nome tirado de *retrieval* (recuperação),
-também chamada **árvore de prefixos**. Cada aresta da árvore **é** uma
-letra, e o caminho da raiz até um nó soletra um prefixo. Da raiz, a aresta
-`b` leva ao nó de "b"; dele, a aresta `o` leva ao nó de "bo"; dele, a `l`
-leva ao nó de "bol". Todas as palavras que começam com "bol" moram na
-subárvore desse nó (FREDKIN, 1960).
+Essa estrutura é a **trie**, também chamada **árvore de prefixos**. O nome vem
+de *retrieval* (recuperação). Na trie, cada aresta da árvore **é** uma letra,
+e o caminho da raiz até um nó soletra um prefixo, quer dizer, o começo de uma
+palavra. Da raiz, a aresta `b` leva ao nó de "b". Desse nó, a aresta `o` leva
+ao nó de "bo". Dele, a `l` leva ao nó de "bol". Todas as palavras que começam
+com "bol" ficam na subárvore desse nó (FREDKIN, 1960).
 
-Os nós não guardam palavras inteiras. A palavra está espalhada no caminho,
-uma letra por aresta. Isso cria uma dúvida: o nó de "bol" existe,
-porque "bolo" passa por ele, mas "bol" não é uma palavra. Para separar os
-dois casos, cada nó guarda um `bool fim`, verdadeiro quando alguma palavra
-**termina** ali (ZIVIANI, 2010, cap. 5). O nó do `o` depois de "bol" tem `fim`
-verdadeiro, porque "bolo" é palavra; o nó de "bol" tem `fim` falso.
+Os nós não guardam palavras inteiras. A palavra fica espalhada no caminho, uma
+letra por aresta. Isso cria uma dúvida. O nó de "bol" existe, porque "bolo"
+passa por ele, mas "bol" não é uma palavra. Para separar os dois casos, cada
+nó guarda um `bool fim`, que é verdadeiro quando alguma palavra **termina**
+ali (ZIVIANI, 2010, cap. 5). O nó do `o` depois de "bol" tem `fim` verdadeiro,
+porque "bolo" é palavra. O nó de "bol" tem `fim` falso.
 
-Resta achar o filho de uma letra. Com letras minúsculas sem acento, cada nó
-tem um vetor de 26 ponteiros, um por letra. O filho da letra `c` fica em
-`filho[c - 'a']`: a conta transforma `'a'` em 0, `'b'` em 1, e assim até
-`'z'` em 25 (CORTÉS, 2015). Ponteiro `NULL` quer dizer que nenhuma palavra
-segue por aquela letra.
+Falta saber como achar o filho de uma letra. Com letras minúsculas sem acento,
+cada nó tem um vetor de 26 ponteiros, um por letra. O filho da letra `c` fica
+em `filho[c - 'a']`. Essa conta transforma `'a'` em 0, `'b'` em 1, e assim até
+`'z'` em 25 (CORTÉS, 2015). Um ponteiro `NULL` quer dizer que nenhuma palavra
+continua por aquela letra.
 
-Com isso, as operações são curtas. Para **inserir** uma palavra, desça
-letra por letra pelo filho correspondente; se o filho não existe, crie-o.
-Ao fim da palavra, marque `fim = true` no nó onde você parou. Para
-**buscar**, desça do mesmo jeito; se faltar um filho no meio, a palavra não
-existe. Se chegar ao fim do texto, a resposta é o `fim` daquele nó (ZIVIANI,
-2010, cap. 5).
+Com isso, as operações ficam curtas. Para **inserir** uma palavra, desça letra
+por letra, sempre pelo filho da letra da vez. Se o filho não existe, crie. No
+fim da palavra, marque `fim = true` no nó onde você parou. Para **buscar**,
+desça do mesmo jeito. Se faltar um filho no meio, a palavra não existe. Se
+você chegar ao fim do texto, a resposta é o `fim` daquele nó (ZIVIANI, 2010,
+cap. 5).
 
-O **autocompletar** junta as duas ideias. Desça até o nó do prefixo
-digitado. Depois percorra toda a subárvore dele, filho por filho, de `a` a
-`z`, montando as letras do caminho; cada vez que encontrar um nó com `fim`
-verdadeiro, imprima a palavra montada. Como os filhos são visitados em
-ordem alfabética, as sugestões já saem ordenadas.
+O **autocompletar** junta as duas ideias:
 
-O custo é a grande vantagem. Inserir e buscar custam **O(L)**, com L o
-tamanho da palavra, e **não dependem de quantas palavras** existem: "bolsa"
-desce 5 nós num dicionário de 10 palavras ou de 100 mil. Uma BST com 100 mil
-palavras faria umas 17 comparações de strings, cada uma podendo olhar várias
-letras (SEDGEWICK; WAYNE, 2011).
+1. Desça até o nó do prefixo digitado.
+2. Passe por toda a subárvore dele, filho por filho, de `a` a `z`, montando as
+   letras do caminho.
+3. Cada vez que encontrar um nó com `fim` verdadeiro, imprima a palavra
+   montada.
 
-O preço é memória. Cada nó com 26 ponteiros e o `fim` ocupa 216 bytes, e
-quase todos os ponteiros são `NULL`, porque poucas letras seguem cada
-prefixo. Oito palavras curtas cabem em 45 bytes como strings e, numa trie,
-ocupam 22 nós, quase 5 KB. Guardar os filhos numa lista, como no primeiro
-filho, próximo irmão (assunto 0144), ou numa BST por nó, a árvore ternária,
-gasta bem menos, ao custo de achar o filho com mais passos.
+Como os filhos são visitados em ordem alfabética, as sugestões já saem
+ordenadas.
+
+A vantagem da trie é o custo. Inserir e buscar custam **O(L)**, em que L é o
+tamanho da palavra, porque você desce um nó por letra. Esse custo **não
+depende de quantas palavras** existem: "bolsa" desce 5 nós num dicionário de
+10 palavras ou de 100 mil. Uma BST com 100 mil palavras faria umas 17
+comparações de strings, e cada comparação pode olhar várias letras
+(SEDGEWICK; WAYNE, 2011).
+
+A desvantagem é a memória. Cada nó, com 26 ponteiros e o `fim`, ocupa 216
+bytes. Quase todos os ponteiros são `NULL`, porque poucas letras aparecem
+depois de cada prefixo. Oito palavras curtas cabem em 45 bytes como strings.
+Numa trie, elas ocupam 22 nós, quase 5 KB. Dá para gastar bem menos guardando
+os filhos de outro jeito: numa lista, como no primeiro filho, próximo irmão
+(assunto 0144), ou numa BST por nó, que é a árvore ternária. Em troca, achar o
+filho de uma letra leva mais passos.
 
 > [!WARNING]
 > Achar o nó não é achar a palavra: a busca olha o `fim`
 > (`return n != NULL && n->fim;`). E o índice só vale de `'a'` a `'z'`:
 > `'B' - 'a'` dá -31 e `'ã'` não é um `char` só em UTF-8.
 
-### Exemplos de uso
+### Exemplo
 
 Um teclado guarda bolo, bola, bolsa, boleto, bom, bombom, pão e pastel (sem
-acento: `pao`). No ramo do `b`, o caminho verde é o prefixo "bol"; os nós verdes
-marcam o fim de uma palavra:
+acento: `pao`). No ramo do `b`, o caminho verde é o prefixo "bol". Os nós
+verdes marcam o fim de uma palavra:
 
 <p align="center"><img src="material/0147-ideia.svg" alt="Diagrama da ideia: Trie: árvore de prefixos e autocompletar" width="876"></p>
 
@@ -1379,136 +1033,15 @@ int main(void) {
 // Nós: 22 (216 bytes cada)
 ```
 
-O fluxograma mostra a inserção de "bom". O `b` e o `o` já existem; o `m` é novo
-e recebe `fim = true`:
+O fluxograma mostra a inserção de "bom". O `b` e o `o` já existem. O `m` é
+novo e recebe `fim = true`:
 
 <p align="center"><img src="material/0147-fluxograma.svg" alt="Fluxograma: Trie: árvore de prefixos e autocompletar" width="650"></p>
 
-**Exemplo A293 · Quanto custa uma trie**
+Mais exemplos para rodar:
 
-```c
-#include <stdio.h>
-#include <string.h>
-#include "0147-trie.h"
-
-// conta os ponteiros de filho que estão em NULL (vagas sem uso)
-int nulos(const NoTrie *r) {
-    int total = 0;
-    for (int i = 0; i < TRIE_LETRAS; i++) {
-        if (r->filho[i] == NULL) {
-            total++;
-        } else {
-            total += nulos(r->filho[i]);
-        }
-    }
-    return total;
-}
-
-int main(void) {
-    const char *feira[] = {"alface", "alho", "abacate", "abacaxi", "banana", "batata",
-                           "beterraba", "cebola", "cenoura", "chuchu", "couve", "laranja",
-                           "limao", "mamao", "manga", "maracuja", "melancia", "milho",
-                           "tomate", "uva", "Pera", "caqui!"};
-    int n = sizeof feira / sizeof feira[0];
-    NoTrie *t = trie_cria();
-    int aceitas = 0;
-    size_t letras = 0;
-    for (int i = 0; i < n; i++) {
-        if (trie_insere(t, feira[i])) {
-            aceitas++;
-            letras += strlen(feira[i]);
-        } else {
-            printf("recusada: %s (só a-z)\n", feira[i]);
-        }
-    }
-
-    int nos = trie_nos(t);
-    printf("%d palavras, %zu letras no total\n", aceitas, letras);
-    printf("trie: %d nós x %zu bytes = %zu bytes\n", nos, sizeof(NoTrie), nos * sizeof(NoTrie));
-    printf("as mesmas palavras em strings: %zu bytes (letras + um '\\0' cada)\n",
-           letras + aceitas);
-    printf("ponteiros em NULL: %d de %d (%.1f%%)\n", nulos(t), nos * TRIE_LETRAS,
-           100.0 * nulos(t) / (nos * TRIE_LETRAS));
-
-    trie_libera(t);
-    return 0;
-}
-// Saída:
-// recusada: Pera (só a-z)
-// recusada: caqui! (só a-z)
-// 20 palavras, 121 letras no total
-// trie: 100 nós x 216 bytes = 21600 bytes
-// as mesmas palavras em strings: 141 bytes (letras + um '\0' cada)
-// ponteiros em NULL: 2501 de 2600 (96.2%)
-```
-
-```bash
-gcc ~/LPEDC/material/A293.c ~/LPEDC/material/0147-trie.c -o ~/LPEDC/material/A293 && ~/LPEDC/material/A293
-```
-
-**Exemplo A294 · A trie ordena e acha o prefixo comum**
-
-```c
-#include <stdio.h>
-#include "0147-trie.h"
-
-// quantos filhos o nó tem e, em *unico, o índice do último achado
-int filhos(const NoTrie *n, int *unico) {
-    int qtd = 0;
-    for (int i = 0; i < TRIE_LETRAS; i++) {
-        if (n->filho[i] != NULL) {
-            qtd++;
-            *unico = i;
-        }
-    }
-    return qtd;
-}
-
-// maior prefixo comum a TODAS as palavras: desce enquanto o caminho não se
-// divide (um filho só) e nenhuma palavra termina no meio do caminho
-void prefixo_comum(const NoTrie *r, char saida[]) {
-    int k = 0, i = 0;
-    while (!r->fim && filhos(r, &i) == 1 && k < TRIE_MAX - 1) {
-        saida[k++] = (char)('a' + i);
-        r = r->filho[i];
-    }
-    saida[k] = '\0';
-}
-
-int main(void) {
-    const char *obra[] = {"pedreiro", "pedra", "pedregulho", "pedrada", "pedrisco"};
-    NoTrie *t = trie_cria();
-    for (int i = 0; i < 5; i++) {
-        trie_insere(t, obra[i]);
-    }
-
-    printf("Em ordem alfabética:");
-    trie_autocompleta(t, "", 100); // prefixo vazio: a trie inteira
-    char pc[TRIE_MAX];
-    prefixo_comum(t, pc);
-    printf("\nPrefixo comum: \"%s\"\n", pc);
-
-    trie_insere(t, "pe"); // uma palavra curta corta o prefixo comum
-    prefixo_comum(t, pc);
-    printf("Com \"pe\" no dicionário: \"%s\"\n", pc);
-
-    trie_insere(t, "areia"); // outra letra inicial: não sobra prefixo
-    prefixo_comum(t, pc);
-    printf("Com \"areia\" também: \"%s\"\n", pc);
-
-    trie_libera(t);
-    return 0;
-}
-// Saída:
-// Em ordem alfabética: pedra pedrada pedregulho pedreiro pedrisco
-// Prefixo comum: "pedr"
-// Com "pe" no dicionário: "pe"
-// Com "areia" também: ""
-```
-
-```bash
-gcc ~/LPEDC/material/A294.c ~/LPEDC/material/0147-trie.c -o ~/LPEDC/material/A294 && ~/LPEDC/material/A294
-```
+- [`A293.c`](material/A293.c): Quanto custa uma trie
+- [`A294.c`](material/A294.c): A trie ordena e acha o prefixo comum
 
 ### Exercícios
 
@@ -1645,68 +1178,69 @@ gcc ~/LPEDC/material/E882.c ~/LPEDC/material/0147-trie.c -o ~/LPEDC/material/E88
 
 ### Conceito
 
-Numa turma, quem se conhece, mesmo que só como "amigo de amigo", cai no
-mesmo sorteio de amigo secreto. As amizades chegam aos poucos, uma por vez,
-e a qualquer momento alguém pergunta: "Ana e Duda caem no mesmo sorteio?".
-Você precisa responder rápido e continuar aceitando amizades novas.
+Numa turma, quem se conhece cai no mesmo sorteio de amigo secreto, mesmo que
+seja só "amigo de amigo". As amizades chegam aos poucos, uma por vez. A
+qualquer momento alguém pergunta: "Ana e Duda caem no mesmo sorteio?". Você
+precisa responder rápido e continuar aceitando amizades novas.
 
-O que está em jogo são **conjuntos disjuntos**: grupos de elementos que não
-se misturam, em que cada elemento pertence a exatamente um grupo (CORMEN et
-al., 2024, cap. 19). A estrutura que cuida deles oferece duas operações. A
-operação **acha(x)** devolve o **representante** do grupo de x, um elemento
-escolhido para responder pelo grupo inteiro. A operação **une(a, b)** junta
-o grupo de a com o grupo de b num só. A pergunta do sorteio vira uma
+Os grupos da turma são **conjuntos disjuntos**: grupos de elementos que não se
+misturam, em que cada elemento pertence a exatamente um grupo (CORMEN et al.,
+2024, cap. 19). A estrutura que cuida deles tem duas operações. A operação
+**acha(x)** devolve o **representante** do grupo de x, quer dizer, um elemento
+escolhido para responder pelo grupo inteiro. A operação **une(a, b)** junta o
+grupo de a com o grupo de b num só. Com isso, a pergunta do sorteio vira uma
 comparação: dois elementos estão no mesmo grupo se `acha` devolve o mesmo
 representante para os dois.
 
-O **union-find** guarda cada grupo como uma árvore, e todas as árvores, a
-floresta, cabem num vetor só. A posição `pai[x]` diz quem é o pai de x. A
-raiz é quem aponta para si mesma (`pai[x] == x`), e ela é o representante.
-Assim, `acha(x)` sobe de pai em pai até a raiz, e `une(a, b)` acha as duas
-raízes e pendura uma na outra (SEDGEWICK; WAYNE, 2011). No começo, cada
-pessoa é um grupo sozinho: `pai[x] = x` para todo x.
+O **union-find** guarda cada grupo como uma árvore. O conjunto de todas as
+árvores se chama floresta, e ela cabe inteira num vetor só. A posição `pai[x]`
+diz quem é o pai de x. A raiz é quem aponta para si mesma (`pai[x] == x`), e
+ela é o representante do grupo. Então `acha(x)` sobe de pai em pai até a raiz.
+Já `une(a, b)` acha as duas raízes e faz uma virar filha da outra (SEDGEWICK;
+WAYNE, 2011). No começo, cada pessoa é um grupo sozinho: `pai[x] = x` para
+todo x.
 
-Do jeito ingênuo, pendurando sempre a primeira raiz na segunda, a árvore
-pode virar uma fila comprida, e `acha` passa a custar O(n). Dois truques
-resolvem isso.
+Se você sempre põe a primeira raiz embaixo da segunda, a árvore pode virar uma
+fila comprida. Aí `acha` passa a custar O(n), porque pode ter de subir por
+todos os elementos. Duas técnicas resolvem isso.
 
-O primeiro é a **união por tamanho**. Guarde, em `tam[raiz]`, quantos
-elementos tem cada grupo, e na união pendure a raiz do grupo **menor** na do
-maior. Isso segura a altura porque um elemento só desce um nível quando o
-grupo dele é o menor da união, e então o grupo resultante tem pelo menos o
-dobro do tamanho. Um grupo só pode dobrar log₂ n vezes antes de passar de
-n, então nenhum elemento desce mais que log₂ n níveis (LINTZMAYER; MOTA,
-2023).
+A primeira é a **união por tamanho**. Guarde, em `tam[raiz]`, quantos
+elementos tem cada grupo. Na união, ponha a raiz do grupo **menor** embaixo da
+raiz do maior. Isso mantém a árvore baixa pelo seguinte motivo. Um elemento só
+desce um nível quando o grupo dele é o menor da união. Nesse caso, o grupo que
+resulta tem pelo menos o dobro do tamanho do grupo dele. Um grupo só pode
+dobrar log₂ n vezes antes de passar de n. Então nenhum elemento desce mais que
+log₂ n níveis (LINTZMAYER; MOTA, 2023).
 
-O segundo é a **compressão de caminho**. Quando `acha(x)` sobe até a raiz,
-ele já sabe a resposta para todos os nós do caminho. Então, antes de
-devolver, faz cada um desses nós apontar **direto** para a raiz. A próxima
-consulta a qualquer um deles dá um passo só. Isso tem uma consequência no
-código: consultar **modifica** o vetor `pai`, e por isso `acha` não pode
-receber a estrutura como `const`.
+A segunda é a **compressão de caminho**. Quando `acha(x)` sobe até a raiz, ele
+já sabe a resposta para todos os nós do caminho. Então, antes de devolver, faz
+cada um desses nós apontar **direto** para a raiz. A próxima consulta a
+qualquer um deles dá um passo só. Isso afeta o código: consultar **modifica**
+o vetor `pai`. Por isso `acha` não pode receber a estrutura como `const`.
 
-Com os dois truques juntos, uma sequência de m operações custa O(m · α(n)),
-em que α é o inverso da função de Ackermann, uma função que cresce tão
-devagar que não passa de 4 para nenhum n que caiba num computador (TARJAN,
-1975). Na prática, cada operação custa O(1) amortizado (assunto 0116).
+Com as duas técnicas juntas, uma sequência de m operações custa O(m · α(n)).
+O α é o inverso da função de Ackermann. Essa função cresce tão devagar que não
+passa de 4 para nenhum n que caiba num computador (TARJAN, 1975). Na prática,
+cada operação custa O(1) amortizado (assunto 0116).
 
 O Cormen chama as operações de `MAKE-SET` (criar um grupo de um elemento só),
-`FIND-SET` (o acha) e `UNION` (o une). No lugar do tamanho, ele usa a
-**união por posto** (*rank*): cada raiz guarda um limite superior da altura
-da sua árvore, que só cresce 1 quando duas raízes de mesmo posto se juntam.
-A garantia é a mesma. O algoritmo de Kruskal (assunto 0152) usa essa
-estrutura para saber se uma aresta fecha um ciclo (CORMEN et al., 2024, cap. 19).
+`FIND-SET` (o acha) e `UNION` (o une). No lugar do tamanho, ele usa a **união
+por posto** (*rank*). Nela, cada raiz guarda um limite superior da altura da
+sua árvore, quer dizer, um número que a altura nunca passa. Esse número só
+cresce 1 quando duas raízes de mesmo posto se juntam. A garantia é a mesma. O
+algoritmo de Kruskal (assunto 0152) usa o union-find para saber se uma aresta
+fecha um ciclo (CORMEN et al., 2024, cap. 19).
 
 > [!WARNING]
 > O representante é a **raiz**. `pai[a] = b` arranca o `a` do grupo; o certo é
 > `pai[acha(a)] = acha(b)`. Testar `pai[a] == pai[b]` falha com mais de um nível:
 > o teste é `acha(a) == acha(b)`. E `tam[x]` só vale na raiz.
 
-### Exemplos de uso
+### Exemplo
 
-Oito colegas de uma turma, de 0 (Ana) a 7 (Hugo), e sete amizades: quem se
-conhece cai no mesmo sorteio de amigo secreto. Sobram dois grupos, e Duda e Hugo
-ficam a dois passos da raiz até as perguntas comprimirem o caminho:
+Uma turma tem oito colegas, de 0 (Ana) a 7 (Hugo), e sete amizades. Quem se
+conhece cai no mesmo sorteio de amigo secreto. No fim sobram dois grupos. Duda
+e Hugo ficam a dois passos da raiz, até as perguntas comprimirem o caminho:
 
 <p align="center"><img src="material/0148-ideia.svg" alt="Diagrama da ideia: Union-find: conjuntos disjuntos" width="879"></p>
 
@@ -1786,175 +1320,15 @@ int main(void) {
 ```
 
 No empate de tamanhos, a raiz de `a` continua raiz. O fluxograma segue `uf_une`
-em "Fia e Hugo": as raízes 4 (Edu) e 6 (Gui) têm grupos de 2, e o Gui, com o
-Hugo, vira filho do Edu:
+em "Fia e Hugo". As raízes 4 (Edu) e 6 (Gui) têm grupos de 2. Então o Gui, com
+o Hugo embaixo dele, vira filho do Edu:
 
 <p align="center"><img src="material/0148-fluxograma.svg" alt="Fluxograma: Union-find: conjuntos disjuntos" width="665"></p>
 
-**Exemplo A295 · Sem os dois truques, a árvore vira lista**
+Mais exemplos para rodar:
 
-```c
-#include <stdbool.h>
-#include <stdio.h>
-#include <stdlib.h>
-
-#define N 10000
-
-int pai[N], tam[N];
-long passos; // quantas vezes alguém subiu de um nó para o pai
-
-void inicia(void) {
-    for (int i = 0; i < N; i++) {
-        pai[i] = i;
-        tam[i] = 1;
-    }
-    passos = 0;
-}
-
-int acha(int x, bool comprime) {
-    int raiz = x;
-    while (pai[raiz] != raiz) {
-        raiz = pai[raiz];
-        passos++;
-    }
-    while (comprime && pai[x] != raiz) {
-        int prox = pai[x];
-        pai[x] = raiz;
-        x = prox;
-    }
-    return raiz;
-}
-
-void une(int a, int b, bool por_tamanho, bool comprime) {
-    int ra = acha(a, comprime), rb = acha(b, comprime);
-    if (ra == rb) {
-        return;
-    }
-    if (por_tamanho && tam[ra] < tam[rb]) {
-        int t = ra;
-        ra = rb;
-        rb = t;
-    }
-    if (por_tamanho) {
-        pai[rb] = ra; // o menor vai para baixo do maior
-        tam[ra] += tam[rb];
-    } else {
-        pai[ra] = rb; // ingênuo: o grupo de a vai sempre para baixo do de b
-    }
-}
-
-int profundidade_maxima(void) {
-    int maior = 0;
-    for (int i = 0; i < N; i++) {
-        int d = 0;
-        for (int x = i; pai[x] != x; x = pai[x]) {
-            d++;
-        }
-        if (d > maior) {
-            maior = d;
-        }
-    }
-    return maior;
-}
-
-void testa(const char *nome, bool por_tamanho, bool comprime) {
-    inicia();
-    for (int i = 1; i < N; i++) {
-        une(0, i, por_tamanho, comprime); // o 0 chama todo mundo para o grupo dele
-    }
-    long nas_unioes = passos;
-    int prof = profundidade_maxima();
-    passos = 0;
-    for (int i = 0; i < N; i++) {
-        acha(i, comprime); // depois, cada um pergunta quem é o representante
-    }
-    printf("%s passos nas uniões: %9ld | profundidade: %4d | passos nas buscas: %8ld\n",
-           nome, nas_unioes, prof, passos);
-}
-
-int main(void) {
-    testa("ingênuo:             ", false, false);
-    testa("só por tamanho:      ", true, false);
-    testa("ingênuo + compressão:", false, true);
-    return 0;
-}
-// Saída:
-// ingênuo:              passos nas uniões:  49985001 | profundidade: 9999 | passos nas buscas: 49995000
-// só por tamanho:       passos nas uniões:         0 | profundidade:    1 | passos nas buscas:     9999
-// ingênuo + compressão: passos nas uniões:     19995 | profundidade: 9998 | passos nas buscas:    19997
-```
-
-```bash
-gcc ~/LPEDC/material/A295.c ~/LPEDC/material/0148-uniao.c -o ~/LPEDC/material/A295 && ~/LPEDC/material/A295
-```
-
-**Exemplo A296 · As ilhas do mapa**
-
-```c
-#include <stdio.h>
-#include "0148-uniao.h"
-
-#define LIN 5
-#define COL 8
-
-// cada célula (i, j) vira o elemento i * COL + j do union-find
-int main(void) {
-    const char *mapa[LIN] = {
-        "##..#...",
-        "#...##..",
-        "..#..#.#",
-        ".###...#",
-        "....##.#",
-    };
-    UF *u = uf_cria(LIN * COL);
-    int terra = 0;
-    for (int i = 0; i < LIN; i++) {
-        for (int j = 0; j < COL; j++) {
-            if (mapa[i][j] != '#') {
-                continue;
-            }
-            terra++;
-            // basta olhar para a direita e para baixo: as outras duas
-            // direções já foram vistas pelas células anteriores
-            if (j + 1 < COL && mapa[i][j + 1] == '#') {
-                uf_une(u, i * COL + j, i * COL + j + 1);
-            }
-            if (i + 1 < LIN && mapa[i + 1][j] == '#') {
-                uf_une(u, i * COL + j, (i + 1) * COL + j);
-            }
-        }
-    }
-    // os grupos do union-find contam também as células de água (sozinhas)
-    int agua = LIN * COL - terra;
-    printf("Ilhas: %d\n", uf_grupos(u) - agua);
-
-    int maior = 0, onde = 0;
-    for (int c = 0; c < LIN * COL; c++) {
-        if (mapa[c / COL][c % COL] == '#' && uf_tamanho(u, c) > maior) {
-            maior = uf_tamanho(u, c);
-            onde = c;
-        }
-    }
-    printf("Maior ilha: %d células, uma delas na linha %d, coluna %d\n",
-           maior, onde / COL, onde % COL);
-    printf("(0, 4) e (2, 5) na mesma ilha? %s\n",
-           uf_juntos(u, 0 * COL + 4, 2 * COL + 5) ? "sim" : "não");
-    printf("(2, 2) e (4, 4) na mesma ilha? %s\n",
-           uf_juntos(u, 2 * COL + 2, 4 * COL + 4) ? "sim" : "não");
-
-    uf_libera(u);
-    return 0;
-}
-// Saída:
-// Ilhas: 5
-// Maior ilha: 4 células, uma delas na linha 0, coluna 4
-// (0, 4) e (2, 5) na mesma ilha? sim
-// (2, 2) e (4, 4) na mesma ilha? não
-```
-
-```bash
-gcc ~/LPEDC/material/A296.c ~/LPEDC/material/0148-uniao.c -o ~/LPEDC/material/A296 && ~/LPEDC/material/A296
-```
+- [`A295.c`](material/A295.c): Sem os dois truques, a árvore vira lista
+- [`A296.c`](material/A296.c): As ilhas do mapa
 
 ### Exercícios
 
@@ -2061,40 +1435,40 @@ gcc ~/LPEDC/material/E888.c ~/LPEDC/material/0148-uniao.c -o ~/LPEDC/material/E8
 ### Conceito
 
 O secretário da associação do bairro quer um programa que leia o aviso da
-semana, como "o onibus pasou" ou "a fiera da rua", aponte as palavras que
-não existem e sugira a correção. É um corretor ortográfico, e ele junta
-várias estruturas do curso.
+semana, como "o onibus pasou" ou "a fiera da rua". O programa deve apontar as
+palavras que não existem e sugerir a correção. É um corretor ortográfico, e
+ele junta várias estruturas do curso.
 
-Por baixo, o corretor faz **duas perguntas ao dicionário**, milhares de
-vezes por texto. A primeira é "esta palavra existe?", uma busca exata. A
-segunda é "quais palavras de verdade estão perto desta?". Perto, aqui, quer
-dizer a poucas **edições** de distância, no sentido do assunto 0142: tirar
-uma letra, pôr uma letra, trocar uma letra por outra ou trocar duas letras
-vizinhas de lugar. Essa última operação não estava na distância de
-Levenshtein, mas é o erro de digitação mais comum.
+O corretor faz **duas perguntas ao dicionário**, milhares de vezes por texto.
+A primeira é "esta palavra existe?", uma busca exata. A segunda é "quais
+palavras de verdade estão perto desta?". Perto, aqui, quer dizer a poucas
+**edições** de distância, no sentido do assunto 0142. Uma edição é tirar uma
+letra, pôr uma letra, trocar uma letra por outra ou trocar duas letras
+vizinhas de lugar. Essa última não fazia parte da distância de Levenshtein,
+mas é o erro de digitação mais comum.
 
-A segunda pergunta parece exigir comparar a palavra errada com o
-dicionário inteiro. O corretor faz o contrário: **gera candidatos**. Ele
-aplica à palavra errada todas as edições possíveis e pergunta, para cada
+Para responder à segunda pergunta, você poderia comparar a palavra errada com
+o dicionário inteiro. O corretor faz o contrário: **gera candidatos**. Ele
+aplica à palavra errada todas as edições possíveis. Depois pergunta, para cada
 resultado, se ele existe. Para "fiera", com 5 letras, são 5 jeitos de tirar
 uma letra, 4 de trocar duas vizinhas, 5 × 25 de trocar uma letra e 6 × 26 de
-pôr uma letra: 290 candidatos. Desses, só "feira" existe. A segunda pergunta
-virou 290 buscas exatas, e o custo delas depende de como o dicionário está
-guardado.
+pôr uma letra. Isso dá 290 candidatos, e só "feira" existe. Então a segunda
+pergunta vira 290 buscas exatas. O custo delas depende de como o dicionário
+está guardado.
 
-O dicionário fica numa **trie** (assunto 0147). Cada busca custa O(L), com
-L o tamanho da palavra, sem depender do tamanho do dicionário. E a trie tem
-uma vantagem extra para candidatos: ela descobre cedo que uma palavra não
-existe. Um candidato que começa com "fx" morre no segundo nó, porque nenhuma
+O dicionário fica numa **trie** (assunto 0147). Cada busca custa O(L), em que
+L é o tamanho da palavra, e não depende do tamanho do dicionário. A trie tem
+outra vantagem para os candidatos: ela descobre cedo que uma palavra não
+existe. Um candidato que começa com "fx" para no segundo nó, porque nenhuma
 palavra começa assim (ZIVIANI, 2010, cap. 5).
 
-Há outras opções para o dicionário. Uma **tabela hash** faz a busca exata em
-O(1) na média, calculando direto a posição da palavra. Uma **BST** faz em
-O(log n) comparações de string (SZWARCFITER; MARKENZON, 2010). O exemplo
-A297 monta as três com o mesmo dicionário de 2500 palavras de duas sílabas
-e faz 5000 buscas, metade de palavras que existem e metade de palavras que
-não existem. A tabela resume o que ele mede e o que cada estrutura sabe
-fazer:
+O dicionário também poderia ficar em outras estruturas. Uma **tabela hash**
+faz a busca exata em O(1) na média, porque calcula direto a posição da
+palavra. Uma **BST** faz a busca em O(log n) comparações de string
+(SZWARCFITER; MARKENZON, 2010). O exemplo A297 monta as três com o mesmo
+dicionário de 2500 palavras de duas sílabas e faz 5000 buscas. Metade é de
+palavras que existem e metade, de palavras que não existem. A tabela resume o
+que ele mede e o que cada estrutura sabe fazer:
 
 | | BST | Tabela hash | Trie |
 | --- | --- | --- | --- |
@@ -2104,31 +1478,34 @@ fazer:
 | ordem alfabética | percurso em ordem | não dá | percurso por letra |
 | depende de n? | sim, log n | não (com fator de carga bom) | não |
 
-Leia a tabela pela linha da memória. A trie de 84 palavras do exemplo deste
-assunto tem 239 nós de 216 bytes, cerca de 51 KB, e cada nó fica num ponto
-diferente do heap. Andar de nó em nó obriga o processador a buscar memória
-que não está no cache, a memória rápida perto dele. A hash lê poucas
-posições próximas e costuma vencer a trie na busca exata.
+Na tabela, olhe primeiro a linha da memória. A trie de 84 palavras do exemplo
+deste assunto tem 239 nós de 216 bytes, cerca de 51 KB, e cada nó fica num
+ponto diferente do heap. O processador tem uma memória rápida perto dele, o
+cache. Para andar de nó em nó, ele precisa buscar memória que não está no
+cache, e isso é lento. A hash lê poucas posições, próximas umas das outras.
+Por isso ela costuma ser mais rápida que a trie na busca exata.
 
-A trie ganha em tudo que envolve **prefixo**: autocompletar, listar em
-ordem alfabética e cortar candidatos que já nascem errados. A hash ganha na
-pergunta "existe?" pura. Por isso um corretor de verdade combina as duas.
+A trie é melhor em tudo que usa **prefixo**: autocompletar, listar em ordem
+alfabética e descartar cedo os candidatos que já começam errados. A hash é
+melhor na pergunta "existe?" sozinha. Por isso um corretor de verdade combina
+as duas.
 
 > [!WARNING]
 > `cor_proxima` só reconhece `'a'` a `'z'`: maiúscula e acento viram separadores
 > ("Hoje" sai "oje"; "pão" sai "p" e "o"). E `cor_sugere` usa um vetor de
 > `COR_MAX + 1` posições, porque pôr uma letra aumenta a palavra.
 
-### Exemplos de uso
+### Exemplo
 
 O secretário da associação do bairro quer revisar o aviso da semana. São 18
-palavras e cinco problemas: três erros com uma sugestão só, um "caa" que pode
-ser três palavras e um "esquina" certo, mas fora do dicionário de 84 palavras:
+palavras e cinco problemas. Três são erros com uma sugestão só. Um é "caa",
+que pode ser três palavras. O último é "esquina", que está certo, mas fora do
+dicionário de 84 palavras:
 
 <p align="center"><img src="material/0149-ideia.svg" alt="Diagrama da ideia: Juntando tudo: corretor ortográfico" width="887"></p>
 
-No miolo de `cor_sugere`, `anota` confere cada candidato na trie, descarta
-repetidos e mantém a lista em ordem alfabética:
+Dentro de `cor_sugere`, a função `anota` confere cada candidato na trie,
+descarta os repetidos e mantém a lista em ordem alfabética:
 
 ```c
 int cor_sugere(const NoC *d, const char *palavra, char sug[][COR_MAX], int max) {
@@ -2213,268 +1590,15 @@ int main(void) {
 // 18 palavras, 5 para revisar
 ```
 
-O fluxograma é um laço sobre as palavras: só as desconhecidas pagam o preço dos
+O fluxograma é um laço que passa pelas palavras. Só as desconhecidas geram
 candidatos. O caminho verde é o de "fiera", seguido do fim do texto:
 
 <p align="center"><img src="material/0149-fluxograma.svg" alt="Fluxograma: Juntando tudo: corretor ortográfico" width="615"></p>
 
-**Exemplo A297 · Trie, hash e BST no mesmo dicionário**
+Mais exemplos para rodar:
 
-```c
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-#include "0149-corretor.h"
-
-// dicionário sintético: as 2500 palavras de duas sílabas (ba, be, ..., zu)
-#define N 2500
-#define BALDES 2503 // primo, perto de N
-
-long passos; // comparações de string (BST e hash) ou nós visitados (trie)
-
-// ---- BST de strings ----
-typedef struct NoS {
-    char p[8];
-    struct NoS *esq, *dir;
-} NoS;
-
-NoS *bst_poe(NoS *r, const char *p) {
-    if (r == NULL) {
-        NoS *n = malloc(sizeof(NoS));
-        if (n == NULL) {
-            exit(1);
-        }
-        strcpy(n->p, p);
-        n->esq = n->dir = NULL;
-        return n;
-    }
-    int c = strcmp(p, r->p);
-    if (c < 0) {
-        r->esq = bst_poe(r->esq, p);
-    } else if (c > 0) {
-        r->dir = bst_poe(r->dir, p);
-    }
-    return r;
-}
-
-int bst_tem(const NoS *r, const char *p) {
-    while (r != NULL) {
-        passos++;
-        int c = strcmp(p, r->p);
-        if (c == 0) {
-            return 1;
-        }
-        r = c < 0 ? r->esq : r->dir;
-    }
-    return 0;
-}
-
-int bst_altura(const NoS *r) {
-    if (r == NULL) {
-        return -1;
-    }
-    int e = bst_altura(r->esq), d = bst_altura(r->dir);
-    return 1 + (e > d ? e : d);
-}
-
-void bst_solta(NoS *r) {
-    if (r != NULL) {
-        bst_solta(r->esq);
-        bst_solta(r->dir);
-        free(r);
-    }
-}
-
-// ---- tabela hash com encadeamento ----
-typedef struct NoH {
-    char p[8];
-    struct NoH *prox;
-} NoH;
-
-unsigned espalha(const char *p) { // djb2
-    unsigned h = 5381;
-    for (; *p != '\0'; p++) {
-        h = h * 33 + (unsigned char)*p;
-    }
-    return h % BALDES;
-}
-
-void hash_poe(NoH *t[], const char *p) {
-    NoH *n = malloc(sizeof(NoH));
-    if (n == NULL) {
-        exit(1);
-    }
-    strcpy(n->p, p);
-    unsigned b = espalha(p);
-    n->prox = t[b];
-    t[b] = n;
-}
-
-int hash_tem(NoH *t[], const char *p) {
-    for (const NoH *n = t[espalha(p)]; n != NULL; n = n->prox) {
-        passos++;
-        if (strcmp(n->p, p) == 0) {
-            return 1;
-        }
-    }
-    return 0;
-}
-
-// ---- trie (do TAD): conta os nós visitados ----
-int trie_tem(const NoC *d, const char *p) {
-    for (; *p != '\0' && d != NULL; p++) {
-        passos++;
-        d = d->filho[*p - 'a'];
-    }
-    return d != NULL && d->fim;
-}
-
-int main(void) {
-    const char *cons = "bcdfglmprz", *vog = "aeiou";
-    static char pal[N][8];
-    for (int i = 0; i < N; i++) { // sílaba 1 = i / 50, sílaba 2 = i % 50
-        int s1 = i / 50, s2 = i % 50;
-        snprintf(pal[i], 8, "%c%c%c%c", cons[s1 / 5], vog[s1 % 5], cons[s2 / 5], vog[s2 % 5]);
-    }
-
-    // embaralha a ordem de inserção (Fisher-Yates com um gerador fixo), senão
-    // a BST receberia as palavras em ordem alfabética e viraria uma lista
-    static int ordem[N];
-    unsigned x = 2024;
-    for (int i = 0; i < N; i++) {
-        ordem[i] = i;
-    }
-    for (int i = N - 1; i > 0; i--) {
-        x = x * 1103515245u + 12345u;
-        int j = (int)((x >> 8) % (unsigned)(i + 1));
-        int t = ordem[i];
-        ordem[i] = ordem[j];
-        ordem[j] = t;
-    }
-
-    NoS *bst = NULL;
-    static NoH *tabela[BALDES];
-    NoC *trie = cor_cria();
-    for (int i = 0; i < N; i++) {
-        const char *p = pal[ordem[i]];
-        bst = bst_poe(bst, p);
-        hash_poe(tabela, p);
-        cor_insere(trie, p);
-    }
-
-    // 2500 buscas que acham e 2500 que não acham (troca a última vogal por 'x')
-    long pb = 0, ph = 0, pt = 0;
-    for (int i = 0; i < N; i++) {
-        char falsa[8];
-        strcpy(falsa, pal[i]);
-        falsa[3] = 'x';
-        passos = 0; bst_tem(bst, pal[i]); bst_tem(bst, falsa); pb += passos;
-        passos = 0; hash_tem(tabela, pal[i]); hash_tem(tabela, falsa); ph += passos;
-        passos = 0; trie_tem(trie, pal[i]); trie_tem(trie, falsa); pt += passos;
-    }
-    int maior_balde = 0;
-    for (int b = 0; b < BALDES; b++) {
-        int k = 0;
-        for (const NoH *n = tabela[b]; n != NULL; n = n->prox) {
-            k++;
-        }
-        maior_balde = k > maior_balde ? k : maior_balde;
-    }
-
-    printf("%d palavras, %d buscas\n", N, 2 * N);
-    printf("BST:  %4.1f comparações de string por busca | altura %d | %zu bytes\n",
-           (double)pb / (2 * N), bst_altura(bst), N * sizeof(NoS));
-    printf("hash: %4.1f comparações de string por busca | maior balde %d | %zu bytes\n",
-           (double)ph / (2 * N), maior_balde, N * sizeof(NoH) + BALDES * sizeof(NoH *));
-    printf("trie: %4.1f nós visitados por busca         | %d nós | %zu bytes\n",
-           (double)pt / (2 * N), cor_nos(trie), cor_nos(trie) * sizeof(NoC));
-
-    bst_solta(bst);
-    for (int b = 0; b < BALDES; b++) {
-        while (tabela[b] != NULL) {
-            NoH *prox = tabela[b]->prox;
-            free(tabela[b]);
-            tabela[b] = prox;
-        }
-    }
-    cor_libera(trie);
-    return 0;
-}
-// Saída:
-// 2500 palavras, 5000 buscas
-// BST:  17.2 comparações de string por busca | altura 29 | 60000 bytes
-// hash:  1.3 comparações de string por busca | maior balde 5 | 60024 bytes
-// trie:  4.0 nós visitados por busca         | 3061 nós | 661176 bytes
-```
-
-```bash
-gcc ~/LPEDC/material/A297.c ~/LPEDC/material/0149-corretor.c -o ~/LPEDC/material/A297 && ~/LPEDC/material/A297
-```
-
-**Exemplo A298 · O corretor que aprende palavras novas**
-
-```c
-#include <stdio.h>
-#include "0149-corretor.h"
-
-// Lê o texto linha por linha. Uma linha que começa com '+' ensina palavras
-// novas ao dicionário; as outras são conferidas.
-//
-//   printf 'hoje tem fieira na rua\n+ pastel esquina\na fiera da esquina tem pastel\n' | ~/LPEDC/rodar 22-arvores-avancadas/0149-juntando-tudo/A298.c
-
-int main(void) {
-    NoC *dic = cor_cria();
-    cor_carrega_basico(dic);
-    int nos_antes = cor_nos(dic);
-
-    char linha[256], palavra[COR_MAX], sug[3][COR_MAX];
-    int num = 0, aprendidas = 0;
-    while (fgets(linha, sizeof linha, stdin) != NULL) {
-        num++;
-        const char *p = linha;
-        if (linha[0] == '+') {
-            int antes = aprendidas;
-            while (cor_proxima(&p, palavra)) {
-                if (!cor_contem(dic, palavra) && cor_insere(dic, palavra)) {
-                    aprendidas++;
-                }
-            }
-            printf("linha %d: aprendi %d palavra(s)\n", num, aprendidas - antes);
-            continue;
-        }
-        int erros = 0;
-        while (cor_proxima(&p, palavra)) {
-            if (cor_contem(dic, palavra)) {
-                continue;
-            }
-            erros++;
-            int k = cor_sugere(dic, palavra, sug, 3);
-            printf("linha %d: \"%s\"?", num, palavra);
-            for (int i = 0; i < k; i++) {
-                printf(" %s", sug[i]);
-            }
-            printf("\n");
-        }
-        if (erros == 0) {
-            printf("linha %d: tudo certo\n", num);
-        }
-    }
-    printf("Palavras aprendidas: %d (a trie foi de %d para %d nós)\n",
-           aprendidas, nos_antes, cor_nos(dic));
-
-    cor_libera(dic);
-    return 0;
-}
-// Saída:
-// linha 1: "fieira"? feira
-// linha 2: aprendi 2 palavra(s)
-// linha 3: "fiera"? feira
-// Palavras aprendidas: 2 (a trie foi de 239 para 247 nós)
-```
-
-```bash
-gcc ~/LPEDC/material/A298.c ~/LPEDC/material/0149-corretor.c -o ~/LPEDC/material/A298 && ~/LPEDC/material/A298
-```
+- [`A297.c`](material/A297.c): Trie, hash e BST no mesmo dicionário
+- [`A298.c`](material/A298.c): O corretor que aprende palavras novas
 
 ### Exercícios
 
@@ -3381,8 +2505,8 @@ Embaralhadas: comum 24, rubro-negra 13, B 8 níveis
 
 ## Desafios do módulo
 
-Problemas para resolver no papel e, quando fizer sentido, num arquivo `.c` seu
-usando os TADs do módulo. Eles misturam os assuntos.
+Resolva estes problemas no papel. Quando fizer sentido, confira num arquivo
+`.c` seu, usando os TADs do módulo. Os problemas misturam os assuntos.
 
 **1. A geral e a binária.** A árvore geral A tem os filhos B, C e D, nesta
 ordem; B tem os filhos E e F; D tem o filho G. Dê a pré-ordem e a pós-ordem da
@@ -3392,10 +2516,10 @@ binária (filho à esquerda, irmão à direita) e dê a em ordem e a altura dela
 <details><summary>Resposta</summary>
 
 Pré-ordem: **A B E F C D G**. Pós-ordem: **E F B C G D A**. Na binária, A tem B
-à esquerda; B tem E à esquerda e C à direita; E tem F à direita; C tem D à
-direita; D tem G à esquerda. A em ordem da binária é **E F B C G D A**, igual à
-pós-ordem da geral (o A288 mostra isso no código). A altura da geral é **2**; a
-da binária é **4** (A, B, C, D, G), porque cada irmão vira um degrau.
+à esquerda. B tem E à esquerda e C à direita. E tem F à direita. C tem D à
+direita. D tem G à esquerda. A em ordem da binária é **E F B C G D A**, igual à
+pós-ordem da geral (o A288 mostra isso no código). A altura da geral é **2**. A
+da binária é **4** (A, B, C, D, G), porque cada irmão vira um nível a mais.
 
 </details>
 
@@ -3405,10 +2529,11 @@ rotações e quantas inversões de cor aconteceram?
 
 <details><summary>Resposta</summary>
 
-Pré-ordem **4 2 1 3 6 5 7**, todos pretos: a árvore 2-3 equivalente é perfeita,
-com sete nós de uma chave. Foram **4 rotações** (todas à direita: dois vermelhos
-seguidos à esquerda) e **4 inversões**. Altura 2, altura preta 3. Confira com
-`rn_pre_ordem`, `rn_rotacoes` e `rn_inversoes`.
+A pré-ordem é **4 2 1 3 6 5 7**, com todos os nós pretos. A árvore 2-3
+equivalente é perfeita, com sete nós de uma chave. Foram **4 rotações** e **4
+inversões**. Todas as rotações foram à direita, porque cada chave menor criava
+dois vermelhos seguidos à esquerda. A altura é 2 e a altura preta é 3. Confira
+com `rn_pre_ordem`, `rn_rotacoes` e `rn_inversoes`.
 
 </details>
 
@@ -3419,10 +2544,10 @@ ela pode ter?
 <details><summary>Resposta</summary>
 
 Pense na árvore 2-3 equivalente, com 3 níveis. No mínimo, todo nó tem uma
-chave: 1 + 2 + 4 = **7** nós, todos pretos. No máximo, todo nó tem duas chaves e
-três filhos: 1 + 3 + 9 = 13 nós 2-3, com 26 chaves. Na LLRB, são **26** nós: 13
-pretos, cada um com um vermelho colado à esquerda. Em geral, com altura preta b,
-a LLRB tem de 2^b - 1 a 3^b - 1 nós.
+chave. São 1 + 2 + 4 = **7** nós, todos pretos. No máximo, todo nó tem duas
+chaves e três filhos. São 1 + 3 + 9 = 13 nós 2-3, com 26 chaves. Na LLRB, isso
+dá **26** nós: 13 pretos, cada um com um vermelho colado à esquerda. Em geral,
+com altura preta b, a LLRB tem de 2^b - 1 a 3^b - 1 nós.
 
 </details>
 
@@ -3432,10 +2557,10 @@ vermelhos. Que ordem de inserção produz exatamente essa árvore?
 
 <details><summary>Resposta</summary>
 
-Pré-ordem **40 20\* 10 30 60 50\***: cada nó de duas chaves vira a chave maior
-preta com a menor vermelha à esquerda. A ordem 20, 40, 10, 30, 50, 60 produz essa
-árvore (confira com o TAD). A LLRB nunca tem o vermelho à direita: o
-`[50 60]` vira 60 com 50 pendurado à esquerda, e não 50 com 60 à direita.
+A pré-ordem é **40 20\* 10 30 60 50\***. Cada nó de duas chaves vira a chave
+maior, preta, com a menor, vermelha, à esquerda. A ordem 20, 40, 10, 30, 50, 60
+produz essa árvore (confira com o TAD). A LLRB nunca tem o vermelho à direita.
+Por isso o `[50 60]` vira 60 com 50 à esquerda, e não 50 com 60 à direita.
 
 </details>
 
@@ -3445,10 +2570,11 @@ altura 2?
 
 <details><summary>Resposta</summary>
 
-Maior: todos os nós com 5 chaves e 6 filhos: 5 + 6 · 5 + 36 · 5 = **215**, ou
-6³ - 1. Menor: a raiz com 1 chave e 2 filhos, e cada nó abaixo com 2 chaves e 3
-filhos: 1 + 2 · 2 + 6 · 2 = **17**, ou 2 · t² - 1. A busca em qualquer
-árvore B de altura 2 lê três nós, tenha ela 17 ou 215 chaves.
+O maior número aparece quando todos os nós têm 5 chaves e 6 filhos:
+5 + 6 · 5 + 36 · 5 = **215**, ou 6³ - 1. O menor aparece quando a raiz tem 1
+chave e 2 filhos, e cada nó abaixo tem 2 chaves e 3 filhos:
+1 + 2 · 2 + 6 · 2 = **17**, ou 2 · t² - 1. A busca em qualquer árvore B de
+altura 2 lê três nós, tenha ela 17 ou 215 chaves.
 
 </details>
 
@@ -3459,9 +2585,9 @@ filhos: 1 + 2 · 2 + 6 · 2 = **17**, ou 2 · t² - 1. A busca em qualquer
 <details><summary>Resposta</summary>
 
 **13 nós**: raiz, c, a; s, a (casa), c, o (casaco), o (caso); m, a (cama), e, l, o
-(camelo). Com "cam" começam **2** (cama e camelo). O maior prefixo comum é
-**"ca"**: no nó do `a`, o caminho se divide em `s` e `m`. Confira com `trie_nos`
-e com o `prefixo_comum` do A294.
+(camelo). Com "cam" começam **2** palavras (cama e camelo). O maior prefixo
+comum é **"ca"**, porque no nó do `a` o caminho se divide em `s` e `m`. Confira
+com `trie_nos` e com o `prefixo_comum` do A294.
 
 </details>
 
@@ -3471,11 +2597,11 @@ une(0,2), une(4,6), une(0,4), une(8,9), une(9,7). Qual é o vetor `pai` no fim?
 
 <details><summary>Resposta</summary>
 
-**pai = 0 0 0 2 0 4 0 0 0 8**. Até une(0,4), as raízes vão se pendurando (nos
-empates, a raiz de a fica). Em une(9,7), `acha(7)` sobe 7, 6, 4, 0 e comprime: o
-7 e o 6 passam a apontar direto para o 0. Depois, o grupo do 8 (tamanho 2) vai
-para baixo do 0 (tamanho 8). O 3, o 5 e o 9 continuam a dois passos da raiz até
-alguém perguntar por eles.
+**pai = 0 0 0 2 0 4 0 0 0 8**. Até une(0,4), cada união põe uma raiz embaixo da
+outra (nos empates, a raiz de a continua raiz). Em une(9,7), `acha(7)` sobe por
+7, 6, 4, 0 e comprime o caminho: o 7 e o 6 passam a apontar direto para o 0.
+Depois, o grupo do 8 (tamanho 2) vai para baixo do 0 (tamanho 8). O 3, o 5 e o
+9 continuam a dois passos da raiz até alguém perguntar por eles.
 
 </details>
 
@@ -3485,11 +2611,12 @@ union-find responde isso para mil restrições?
 
 <details><summary>Resposta</summary>
 
-**Não dá.** As quatro igualdades juntam x1, x2, x3, x4 e x5 num grupo só, e aí
-x4 ≠ x5 é uma contradição. O método: primeiro faça une(a, b) para cada igualdade;
-depois, para cada diferença, confira `uf_juntos(a, b)`: se der verdadeiro, é
-impossível. Custo quase linear no número de restrições. A ordem importa: as
-diferenças só podem ser conferidas depois de todas as igualdades.
+**Não dá.** As quatro igualdades juntam x1, x2, x3, x4 e x5 num grupo só. Aí
+x4 ≠ x5 é uma contradição. O método tem dois passos. Primeiro, faça une(a, b)
+para cada igualdade. Depois, para cada diferença, confira `uf_juntos(a, b)`: se
+der verdadeiro, é impossível. O custo é quase linear no número de restrições. A
+ordem importa: você só pode conferir as diferenças depois de processar todas as
+igualdades.
 
 </details>
 
@@ -3503,10 +2630,12 @@ minuto.
 
 <details><summary>Resposta</summary>
 
-(a) **trie**: o prefixo leva direto às cidades; (b) **hash**: só busca exata, a
-mais rápida; (c) **árvore B**: poucos blocos lidos do disco por busca; (d)
-**rubro-negra**: inserção em O(log n) no pior caso e percurso em ordem; (e)
-**union-find**: cada amizade é um une, cada pergunta é um acha.
+- (a) **trie**: o prefixo leva direto às cidades.
+- (b) **hash**: o problema só pede busca exata, e a hash é a mais rápida nisso.
+- (c) **árvore B**: cada busca lê poucos blocos do disco.
+- (d) **rubro-negra**: a inserção custa O(log n) no pior caso, e o percurso em
+  ordem lista os compromissos por horário.
+- (e) **union-find**: cada amizade é um une, e cada pergunta é um acha.
 
 </details>
 
@@ -3518,9 +2647,10 @@ como strings, com média de 9 letras?
 
 Cada nó tem 216 bytes: 250 000 · 216 = 54 000 000 bytes, cerca de **54 MB**. As
 strings ocupam 100 000 · (9 + 1) = 1 000 000 bytes, cerca de **1 MB**. A trie
-gasta mais de 50 vezes mais, quase tudo em ponteiros `NULL`. É por isso que
-tries de verdade usam nós menores: lista de filhos (a ideia do 0144), vetor só
-das letras que existem ou árvore ternária de busca.
+gasta mais de 50 vezes mais, quase tudo em ponteiros `NULL`. Por isso as tries
+usadas na prática têm nós menores. Elas guardam os filhos numa lista (a ideia
+do 0144), num vetor só com as letras que existem ou numa árvore ternária de
+busca.
 
 </details>
 
@@ -3530,13 +2660,18 @@ das letras que existem ou árvore ternária de busca.
 
 <details><summary>Resposta</summary>
 
-O 87 divide a folha `[80 85 90]` (o 85 sobe para `[70 85]`) e entra em
-`[87 90]`. O 95 vai para `[87 90 95]`. O 97 encontra essa folha cheia, que se
-divide (o 90 sobe: `[70 85 90]`), e entra em `[95 97]`. O 99 encontra o nó
-`[70 85 90]` cheio no caminho: ele se divide antes de descer (o 85 sobe para a
-raiz, `[40 85]`), e o 99 termina em `[95 97 99]`. São **3 divisões**. Por nível:
-`[40 85]`; `[20] [70] [90]`; `[10] [25 30] [50 60] [80] [87] [95 97 99]`. A
-altura continua 2. Confira com `ab_insere` e `ab_mostra`.
+1. O 87 divide a folha `[80 85 90]`. O 85 sobe e o pai fica `[70 85]`. O 87
+   entra em `[87 90]`.
+2. O 95 entra na mesma folha, que fica `[87 90 95]`.
+3. O 97 encontra essa folha cheia e ela se divide. O 90 sobe e o pai fica
+   `[70 85 90]`. O 97 entra em `[95 97]`.
+4. O 99 encontra o nó `[70 85 90]` cheio no caminho. O nó se divide antes da
+   descida, e o 85 sobe para a raiz, que fica `[40 85]`. O 99 termina em
+   `[95 97 99]`.
+
+São **3 divisões**. Por nível: `[40 85]`; `[20] [70] [90]`;
+`[10] [25 30] [50 60] [80] [87] [95 97 99]`. A altura continua 2. Confira com
+`ab_insere` e `ab_mostra`.
 
 </details>
 
@@ -3553,11 +2688,11 @@ O gabarito de 2023 vem de um blog de terceiros que reproduz o gabarito definitiv
 
 ## Questões no estilo da prova
 
-Questões objetivas no formato da Prova de Conhecimentos do PPGI: uma
-alternativa certa. As definições seguem o Cormen: rubro-negra **clássica**
-(cor no nó, assunto 0177), árvore B pelo **grau mínimo** `t` (a raiz no
-nível 0 quando o enunciado falar em altura da B) e união por posto com
-compressão de caminho.
+Questões objetivas no formato da Prova de Conhecimentos do PPGI, com uma
+alternativa certa cada. As definições seguem o Cormen. A rubro-negra é a
+**clássica**, com a cor no nó (assunto 0177). A árvore B é definida pelo **grau
+mínimo** `t`, e a raiz fica no nível 0 quando o enunciado fala em altura. O
+union-find usa união por posto com compressão de caminho.
 
 **1.** Considere as afirmações sobre árvores rubro-negras (Cormen):
 
@@ -3576,11 +2711,12 @@ Estão corretas:
 
 <details><summary>Gabarito</summary>
 
-**B.** A I é uma das propriedades. A II confunde: é todo **caminho a partir de
-um mesmo nó** que tem o mesmo número de nós pretos; a raiz tem altura negra
-maior que a dos filhos pretos. A III é o teorema do Cormen. Na IV, "com
-certeza" derruba: o nó novo entra vermelho, e se o pai é preto nada muda; se
-o tio é vermelho, só há recoloração. Veja 0145 e 0177.
+**B.** A I é uma das propriedades. A II está errada: o que tem o mesmo número
+de nós pretos é todo **caminho a partir de um mesmo nó**. Nós diferentes podem
+ter alturas negras diferentes: a da raiz é maior que a dos filhos pretos. A III é
+o teorema do Cormen. A IV está errada por causa do "com certeza". O nó novo
+entra vermelho. Se o pai é preto, nada muda. Se o tio é vermelho, a árvore só
+troca cores, sem rotação. Veja 0145 e 0177.
 
 </details>
 
@@ -3596,10 +2732,10 @@ cuja raiz tem `bh = 5`?
 
 <details><summary>Gabarito</summary>
 
-**D.** A subárvore de um nó `x` tem pelo menos 2^bh(x) - 1 nós internos, e o
-mínimo vem da árvore toda preta e perfeita: 2^5 - 1 = 31. O 32 erra por um, e
-o 63 usa `bh = 6`. É esse limite que leva à altura de até 2 lg(n + 1): pelo
-menos metade dos nós de um caminho é preta. Veja 0145 e 0177.
+**D.** A subárvore de um nó `x` tem pelo menos 2^bh(x) - 1 nós internos. O
+mínimo acontece na árvore toda preta e perfeita: 2^5 - 1 = 31. O 32 erra por
+um, e o 63 usa `bh = 6`. Esse limite leva à altura de até 2 lg(n + 1), porque
+pelo menos metade dos nós de um caminho é preta. Veja 0145 e 0177.
 
 </details>
 
@@ -3618,11 +2754,11 @@ de nó que aconteceram?
 <details><summary>Gabarito</summary>
 
 **A.** As três primeiras chaves enchem a raiz `8 15 23`. O 4 encontra a raiz
-cheia: divisão 1, o 15 sobe e a raiz fica `15` com filhos `4 8` e `23`.
-Depois entram 42 e 16 (o filho `23` vira `16 23 42`). O 31 encontra esse
-filho cheio: divisão 2, o 23 sobe, e a raiz fica `15 23`. O 12, o 27 e o 19
-só entram nas folhas, que terminam em `4 8 12`, `16 19` e `27 31 42`. A altura
-não passou de 1. Veja 0146.
+cheia e acontece a divisão 1: o 15 sobe, e a raiz fica `15` com os filhos `4 8`
+e `23`. Depois entram o 42 e o 16, e o filho `23` vira `16 23 42`. O 31
+encontra esse filho cheio e acontece a divisão 2: o 23 sobe, e a raiz fica
+`15 23`. O 12, o 27 e o 19 só entram nas folhas, que terminam em `4 8 12`,
+`16 19` e `27 31 42`. A altura não passou de 1. Veja 0146.
 
 </details>
 
@@ -3639,9 +2775,9 @@ número máximo de chaves da árvore?
 <details><summary>Gabarito</summary>
 
 **E.** Cada nó cheio tem 9 chaves e 10 filhos. Os níveis 0 a 3 têm 1, 10, 100
-e 1000 nós: 1 111 nós, e 1 111 · 9 = 9 999 chaves, que é (2t)^(h+1) - 1. A
-(A) conta nós em vez de chaves e a (B), só o último nível de uma árvore de
-altura 2. Veja 0146.
+e 1000 nós, o que dá 1 111 nós. Então são 1 111 · 9 = 9 999 chaves, que é
+(2t)^(h+1) - 1. A (A) conta nós em vez de chaves. A (B) conta só o último
+nível de uma árvore de altura 2. Veja 0146.
 
 </details>
 
@@ -3661,12 +2797,13 @@ dele e quais nós mudam de pai nesse `FIND-SET`?
 
 <details><summary>Gabarito</summary>
 
-**C.** Os conjuntos crescem assim: `2` sobre o 1 (posto 1), `4` sobre o 3,
-depois `4` sobre o 2 (posto 2); `6` sobre o 5, `8` sobre o 7, depois `8`
-sobre o 6 (posto 2); o 9, de posto 0, vai para baixo do 8. Na última união
-as raízes 4 e 8 têm posto 2: o 4 vai para baixo do 8, que ganha posto 3. O
-caminho do 1 é 1, 2, 4, 8: a compressão liga o 1 e o 2 direto ao 8, e o 4 já
-estava. A compressão nunca altera o posto. Veja 0148.
+**C.** Os conjuntos crescem assim. De um lado, o `2` fica sobre o 1 (posto 1),
+o `4` sobre o 3, e depois o `4` sobre o 2 (posto 2). Do outro, o `6` fica sobre
+o 5, o `8` sobre o 7, e depois o `8` sobre o 6 (posto 2). O 9, de posto 0, vai
+para baixo do 8. Na última união, as raízes 4 e 8 têm posto 2. Então o 4 vai
+para baixo do 8, que ganha posto 3. O caminho do 1 é 1, 2, 4, 8. A compressão
+liga o 1 e o 2 direto ao 8, e o 4 já estava ligado. A compressão nunca altera o
+posto. Veja 0148.
 
 </details>
 
@@ -3684,11 +2821,11 @@ nós a trie tem?
 <details><summary>Gabarito</summary>
 
 **D.** Cada nó é uma letra nova num prefixo novo. De `rio` saem `r`, `i`, `o`
-(3); `rios` acrescenta o `s` (4); `rima` aproveita `ri` e cria `m`, `a` (6);
-`rimar`, o `r` (7); `pia` cria `p`, `i`, `a` (10); `pio` só o `o` (11);
-`piano` aproveita `pia` e cria `n`, `o` (13); o `rio` repetido não cria nada,
-só reafirma a marca de fim. A (C) soma as letras de todas as palavras
-distintas, como se não houvesse prefixo comum. Veja 0147.
+(3). O `rios` acrescenta o `s` (4). O `rima` aproveita `ri` e cria `m`, `a`
+(6). O `rimar` cria o `r` (7). O `pia` cria `p`, `i`, `a` (10). O `pio` cria só
+o `o` (11). O `piano` aproveita `pia` e cria `n`, `o` (13). O `rio` repetido
+não cria nada, só marca de novo o fim da palavra. A (C) soma as letras de todas
+as palavras distintas, como se não houvesse prefixo comum. Veja 0147.
 
 </details>
 
@@ -3712,11 +2849,11 @@ Estão corretas:
 
 <details><summary>Gabarito</summary>
 
-**A.** A I vale: a busca anda uma letra por nível. A II cai no "sempre": com
-vetor de 26 ponteiros por nó, e chaves que quase não dividem prefixo, a trie
-gasta muito mais que o hash. A III vale: um prefixo é visitado antes das
-palavras que o estendem (`rio` antes de `rios`), e os irmãos saem em ordem
-alfabética. Veja 0147.
+**A.** A I vale, porque a busca anda uma letra por nível. A II está errada por
+causa do "sempre": com um vetor de 26 ponteiros por nó e chaves que quase não
+têm prefixo em comum, a trie gasta muito mais que o hash. A III vale. Um
+prefixo é visitado antes das palavras que continuam a partir dele (`rio` antes
+de `rios`), e os irmãos saem em ordem alfabética. Veja 0147.
 
 </details>
 
@@ -3754,13 +2891,13 @@ void ins(T *r, const char *s) {
 
 <details><summary>Gabarito</summary>
 
-**C.** O `malloc` devolve memória com lixo: só o `fim` é inicializado, e os 26
-ponteiros de `f` ficam indeterminados. Então `!r->f[c]` pode ser falso para um
-filho que nunca existiu, e o código anda por um endereço inválido. No
-valgrind, aparece "Conditional jump depends on uninitialised value". A
-correção é `calloc(1, sizeof(T))`, que deixa tudo em `NULL` e `0`. A raiz não
-muda dentro de `ins` (A), o `malloc` devolve memória do heap (B), e `'z' - 'a'`
-é 25, dentro do vetor (E). Veja 0147.
+**C.** O `malloc` devolve memória com lixo. O código só inicializa o `fim`, e
+os 26 ponteiros de `f` ficam indeterminados. Então `!r->f[c]` pode ser falso
+para um filho que nunca existiu, e o código segue por um endereço inválido. No
+valgrind, aparece "Conditional jump depends on uninitialised value". A correção
+é `calloc(1, sizeof(T))`, que deixa tudo em `NULL` e `0`. As outras estão
+erradas: a raiz não muda dentro de `ins` (A), o `malloc` devolve memória do
+heap (B), e `'z' - 'a'` é 25, dentro do vetor (E). Veja 0147.
 
 </details>
 
@@ -3776,11 +2913,11 @@ filho e o do próximo irmão. Quantos desses ponteiros valem `NULL`?
 
 <details><summary>Gabarito</summary>
 
-**E.** São 2n = 40 ponteiros. Os não nulos apontam cada um para um nó
-diferente, e todo nó, menos a raiz, é apontado exatamente uma vez: 19
-ponteiros. Sobram 40 - 19 = 21 nulos, o que dá n + 1 para qualquer n. É a
-mesma conta da árvore binária de n nós, que tem n + 1 subárvores vazias. Veja
-0144.
+**E.** São 2n = 40 ponteiros. Cada ponteiro não nulo aponta para um nó
+diferente, e todo nó, menos a raiz, é apontado exatamente uma vez. Então são 19
+ponteiros não nulos. Sobram 40 - 19 = 21 nulos, o que dá n + 1 para qualquer n.
+É a mesma conta da árvore binária de n nós, que tem n + 1 subárvores vazias.
+Veja 0144.
 
 </details>
 
@@ -3801,12 +2938,12 @@ Estão corretas:
 
 <details><summary>Gabarito</summary>
 
-**B.** A I é a razão de a busca ter sempre o mesmo custo no pior caso. A II
-vale: dividir uma folha ou um nó interno só passa uma chave ao pai, e a
-altura sobe apenas quando é a raiz que se divide. Na III, "nunca" derruba: se
-a raiz fica sem chave depois de uma fusão dos dois únicos filhos, o filho
-vira a raiz e a altura diminui. Na IV, um nó que não é raiz tem de 2 a 5
-chaves para `t = 3`. Veja 0146.
+**B.** A I vale, e é por causa dela que a busca tem sempre o mesmo custo no
+pior caso. A II vale: dividir uma folha ou um nó interno só passa uma chave ao
+pai, e a altura só aumenta quando quem se divide é a raiz. A III está errada
+por causa do "nunca". Se os dois únicos filhos da raiz se fundem e a raiz fica
+sem chave, o filho vira a raiz e a altura diminui. A IV está errada: com
+`t = 3`, um nó que não é raiz tem de 2 a 5 chaves. Veja 0146.
 
 </details>
 
@@ -3834,7 +2971,7 @@ estão CORRETOS os itens
 
 <details><summary>Gabarito</summary>
 
-**C.** I, II e V são as propriedades da árvore B; III é falsa (balanceia pouco) e IV é falsa (k filhos têm k-1 chaves). Assunto 0146.
+**C.** I, II e V são propriedades da árvore B. A III é falsa, porque a árvore B se rebalanceia pouco. A IV é falsa, porque um nó com k filhos tem k - 1 chaves. Assunto 0146.
 
 </details>
 
@@ -3850,7 +2987,7 @@ Para remoção de uma chave cuja página esteja com o número mínimo, em árvor
 
 <details><summary>Gabarito</summary>
 
-**E.** Com uma só página (raiz folha), remover não pede balanceamento. As outras confundem split com remoção. Assunto 0146.
+**E.** Com uma só página, a raiz é folha, e remover dela não pede balanceamento. As outras alternativas confundem a divisão (split), que é da inserção, com a remoção. Assunto 0146.
 
 </details>
 
@@ -3873,7 +3010,7 @@ e assinale a alternativa CORRETA.
 
 <details><summary>Gabarito</summary>
 
-**E.** I, II, III e IV são falsas: nó com 2 filhos é possível, não vem da AVL, folhas no mesmo nível, árvore B foi feita para armazenamento secundário. Assunto 0146.
+**E.** As quatro são falsas. Na I, um nó de árvore B pode ter 2 filhos. Na II, o campo de folha não vem da AVL. Na III, as folhas ficam todas no mesmo nível. Na IV, a árvore B foi feita para armazenamento secundário. Assunto 0146.
 
 </details>
 

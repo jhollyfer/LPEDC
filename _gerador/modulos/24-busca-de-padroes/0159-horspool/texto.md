@@ -5,36 +5,38 @@ bruta e o KMP leem todas as letras do texto, uma por uma. Dá para ler
 **menos** do que isso, se você olhar primeiro para o lugar certo.
 
 A ideia é comparar o padrão **da direita para a esquerda**. Encoste o padrão
-no texto e olhe primeiro a letra do texto que está sob a **última** casa do
-padrão. Se essa letra nem existe no padrão, nenhum alinhamento que a cubra
-pode dar certo, e o padrão pode pular `m` casas de uma vez (FEOFILOFF, 2009,
-cap. 13). Procurando "MANGA" (`m = 5`), se sob a última casa aparece um `E`,
-você avança cinco posições sem olhar as outras quatro letras.
+no texto e olhe primeiro a letra do texto que está sob a **última** posição do
+padrão. Se essa letra nem existe no padrão, nenhum alinhamento que passe por
+ela pode dar certo. Então o padrão pode pular `m` posições de uma vez
+(FEOFILOFF, 2009, cap. 13). Procurando "MANGA" (`m = 5`), se sob a última
+posição aparece um `E`, você avança cinco posições sem olhar as outras quatro
+letras.
 
-Se a letra existe no padrão, ela pode fazer parte de uma ocorrência, e o
-salto tem de ser menor. O **algoritmo de Horspool** move o padrão até
-que a ocorrência **mais à direita** dessa letra no padrão fique exatamente
-sob ela (HORSPOOL, 1980). Ele é uma versão simplificada do **Boyer-Moore**,
-de quem ele herda a comparação da direita para a esquerda.
+Se a letra existe no padrão, ela pode fazer parte de uma ocorrência, e o salto
+tem de ser menor. O **algoritmo de Horspool** move o padrão até que a
+ocorrência **mais à direita** dessa letra no padrão fique exatamente sob ela
+(HORSPOOL, 1980). Ele é uma versão simplificada do **Boyer-Moore**, que também
+compara da direita para a esquerda.
 
-Os saltos dependem só do padrão, e por isso ficam numa **tabela de saltos**
-calculada antes da busca. Como uma letra em C é um byte, a tabela tem uma
-casa para cada um dos 256 valores possíveis. Ela se monta em dois passos
-(ZIVIANI, 2010, cap. 8). Primeiro, toda letra recebe `m`, o salto de quem
-não está no padrão. Depois, para cada `j` de 0 até `m - 2`,
-`salto[padrao[j]] = m - 1 - j`, a distância da posição `j` até a última
-casa. Como `j` cresce, uma letra repetida fica com o valor da ocorrência mais
-à direita, que é o menor salto e o mais seguro.
+Os saltos dependem só do padrão. Por isso ficam numa **tabela de saltos**,
+calculada antes da busca. Uma letra em C é um byte, então a tabela tem uma
+posição para cada um dos 256 valores possíveis. Ela é montada em dois passos
+(ZIVIANI, 2010, cap. 8). Primeiro, toda letra recebe `m`, que é o salto de
+quem não está no padrão. Depois, para cada `j` de 0 até `m - 2`,
+`salto[padrao[j]] = m - 1 - j`, que é a distância da posição `j` até a última
+posição. Como `j` cresce, uma letra repetida fica com o valor da ocorrência
+mais à direita. Esse é o menor salto, e o mais seguro, porque um salto maior
+poderia passar por cima de uma ocorrência.
 
-Para "MANGA", o `M` está na posição 0 e salta `5 - 1 - 0 = 4`; o primeiro
-`A` daria 3, o `N` dá 2 e o `G` dá 1. O último `A`, na posição 4, fica de
-fora: seu salto seria 0, e a busca não sairia do lugar. Assim, a tabela fica
+Para "MANGA", o `M` está na posição 0 e salta `5 - 1 - 0 = 4`. O primeiro `A`
+dá 3, o `N` dá 2 e o `G` dá 1. O último `A`, na posição 4, fica de fora: o
+salto dele seria 0, e a busca não sairia do lugar. Assim, a tabela fica
 M = 4, A = 3, N = 2, G = 1, e 5 para todas as outras letras.
 
-A busca em si é curta. Em cada alinhamento `i`, compare de `j = m - 1` para
-trás enquanto as letras baterem. Achando ou não, o próximo alinhamento é
-`i + salto[texto[i + m - 1]]`: quem decide o salto é sempre a letra do texto
-sob a última casa do padrão.
+A busca é curta. Em cada alinhamento `i`, compare de `j = m - 1` para trás
+enquanto as letras forem iguais. Achando ou não, o próximo alinhamento é
+`i + salto[texto[i + m - 1]]`. Quem decide o salto é sempre a letra do texto
+sob a última posição do padrão.
 
 ```c
 while (i <= n - m) {
@@ -45,18 +47,18 @@ while (i <= n - m) {
 }
 ```
 
-O ganho aparece com alfabeto grande, como o das letras e sinais de um texto
-comum. A maioria das letras do texto não está no padrão, o salto fica perto
-de `m` e a busca olha mais ou menos `n / m` letras. Daí uma propriedade que
-surpreende: quanto **maior** o padrão, **mais rápida** a busca (ZIVIANI,
-2010, cap. 8). O A317 mede isso. O pior caso, porém, continua O(n·m):
-procurar "baaa" num texto só de `a` compara quatro letras e salta só uma
-casa por alinhamento (E952).
+O ganho aparece quando o alfabeto é grande, como o das letras e sinais de um
+texto comum. Nesse caso, a maioria das letras do texto não está no padrão.
+Então o salto fica perto de `m`, e a busca olha mais ou menos `n / m` letras.
+Disso sai uma propriedade: quanto **maior** o padrão, **mais rápida** a busca
+(ZIVIANI, 2010, cap. 8). O A317 mede isso. Mas o pior caso continua O(n·m).
+Procurar "baaa" num texto só de `a` compara quatro letras e salta só uma
+posição por alinhamento (E952).
 
-O Boyer-Moore completo acrescenta uma segunda tabela, a do **bom sufixo**,
-que aproveita as letras que já casaram e garante busca linear. O Horspool
-abre mão dessa garantia em troca de um código de poucas linhas, que no texto
-do dia a dia é tão rápido quanto.
+O Boyer-Moore completo tem uma segunda tabela, a do **bom sufixo**. Ela
+aproveita as letras que já casaram e garante busca linear. O Horspool não tem
+essa garantia. Em troca, o código dele tem poucas linhas, e em texto do dia a
+dia ele é tão rápido quanto o Boyer-Moore.
 
 > [!WARNING]
 > O índice da tabela tem que ser `unsigned char`. Em UTF-8, o `ã` começa com
@@ -67,8 +69,8 @@ do dia a dia é tão rápido quanto.
 {{exemplo}}
 
 Procure "MANGA" (`m = 5`) na placa "A BANCA VENDE MANGA" (19 letras). Os saltos
-são M = 4, A = 3, N = 2, G = 1 e 5 para as outras; o padrão salta 2, 3, 5 e 4
-até casar no alinhamento 14:
+são M = 4, A = 3, N = 2, G = 1 e 5 para as outras letras. O padrão salta 2, 3,
+5 e 4, até casar no alinhamento 14:
 
 {{ideia}}
 
@@ -139,7 +141,8 @@ int main(void) {
 
 ### Passo a passo
 
-Os cinco alinhamentos; a última letra de `texto[i..i+4]` decide o salto:
+A tabela mostra os cinco alinhamentos. A última letra de `texto[i..i+4]`
+decide o salto:
 
 | i | janela | comparações (da direita) | última letra | salto |
 | --- | --- | --- | --- | --- |
@@ -149,7 +152,7 @@ Os cinco alinhamentos; a última letra de `texto[i..i+4]` decide o salto:
 | 10 | `NDE M` | 1 | `M` | 4 |
 | 14 | `MANGA` | 5: **achou** | `A` | 3 (passa do fim) |
 
-Foram 10 comparações; a força bruta faz 19. O passo do `i` vem da tabela,
-pela última letra da janela:
+Foram 10 comparações, e a força bruta faz 19. No fluxograma, o quanto o `i`
+avança vem da tabela, pela última letra da janela:
 
 {{fluxograma}}

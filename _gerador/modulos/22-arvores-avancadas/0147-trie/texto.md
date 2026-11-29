@@ -2,56 +2,62 @@
 
 Você digita `bol` no celular e o teclado oferece "bola", "boleto", "bolo" e
 "bolsa" na hora. Ele não compara `bol` com cada uma das milhares de palavras
-do dicionário. Ele vai direto ao lugar onde moram as palavras que começam
-com `bol`, como quem abre um dicionário de papel na letra B, depois no
-pedaço "bo", depois em "bol". Na estrutura que ele usa, **o prefixo é o
-endereço**.
+do dicionário. Ele vai direto ao lugar onde ficam as palavras que começam com
+`bol`. É como abrir um dicionário de papel na letra B, depois no pedaço "bo",
+depois em "bol". Na estrutura que ele usa, **o prefixo é o endereço**.
 
-Essa estrutura é a **trie**, nome tirado de *retrieval* (recuperação),
-também chamada **árvore de prefixos**. Cada aresta da árvore **é** uma
-letra, e o caminho da raiz até um nó soletra um prefixo. Da raiz, a aresta
-`b` leva ao nó de "b"; dele, a aresta `o` leva ao nó de "bo"; dele, a `l`
-leva ao nó de "bol". Todas as palavras que começam com "bol" moram na
-subárvore desse nó (FREDKIN, 1960).
+Essa estrutura é a **trie**, também chamada **árvore de prefixos**. O nome vem
+de *retrieval* (recuperação). Na trie, cada aresta da árvore **é** uma letra,
+e o caminho da raiz até um nó soletra um prefixo, quer dizer, o começo de uma
+palavra. Da raiz, a aresta `b` leva ao nó de "b". Desse nó, a aresta `o` leva
+ao nó de "bo". Dele, a `l` leva ao nó de "bol". Todas as palavras que começam
+com "bol" ficam na subárvore desse nó (FREDKIN, 1960).
 
-Os nós não guardam palavras inteiras. A palavra está espalhada no caminho,
-uma letra por aresta. Isso cria uma dúvida: o nó de "bol" existe,
-porque "bolo" passa por ele, mas "bol" não é uma palavra. Para separar os
-dois casos, cada nó guarda um `bool fim`, verdadeiro quando alguma palavra
-**termina** ali (ZIVIANI, 2010, cap. 5). O nó do `o` depois de "bol" tem `fim`
-verdadeiro, porque "bolo" é palavra; o nó de "bol" tem `fim` falso.
+Os nós não guardam palavras inteiras. A palavra fica espalhada no caminho, uma
+letra por aresta. Isso cria uma dúvida. O nó de "bol" existe, porque "bolo"
+passa por ele, mas "bol" não é uma palavra. Para separar os dois casos, cada
+nó guarda um `bool fim`, que é verdadeiro quando alguma palavra **termina**
+ali (ZIVIANI, 2010, cap. 5). O nó do `o` depois de "bol" tem `fim` verdadeiro,
+porque "bolo" é palavra. O nó de "bol" tem `fim` falso.
 
-Resta achar o filho de uma letra. Com letras minúsculas sem acento, cada nó
-tem um vetor de 26 ponteiros, um por letra. O filho da letra `c` fica em
-`filho[c - 'a']`: a conta transforma `'a'` em 0, `'b'` em 1, e assim até
-`'z'` em 25 (CORTÉS, 2015). Ponteiro `NULL` quer dizer que nenhuma palavra
-segue por aquela letra.
+Falta saber como achar o filho de uma letra. Com letras minúsculas sem acento,
+cada nó tem um vetor de 26 ponteiros, um por letra. O filho da letra `c` fica
+em `filho[c - 'a']`. Essa conta transforma `'a'` em 0, `'b'` em 1, e assim até
+`'z'` em 25 (CORTÉS, 2015). Um ponteiro `NULL` quer dizer que nenhuma palavra
+continua por aquela letra.
 
-Com isso, as operações são curtas. Para **inserir** uma palavra, desça
-letra por letra pelo filho correspondente; se o filho não existe, crie-o.
-Ao fim da palavra, marque `fim = true` no nó onde você parou. Para
-**buscar**, desça do mesmo jeito; se faltar um filho no meio, a palavra não
-existe. Se chegar ao fim do texto, a resposta é o `fim` daquele nó (ZIVIANI,
-2010, cap. 5).
+Com isso, as operações ficam curtas. Para **inserir** uma palavra, desça letra
+por letra, sempre pelo filho da letra da vez. Se o filho não existe, crie. No
+fim da palavra, marque `fim = true` no nó onde você parou. Para **buscar**,
+desça do mesmo jeito. Se faltar um filho no meio, a palavra não existe. Se
+você chegar ao fim do texto, a resposta é o `fim` daquele nó (ZIVIANI, 2010,
+cap. 5).
 
-O **autocompletar** junta as duas ideias. Desça até o nó do prefixo
-digitado. Depois percorra toda a subárvore dele, filho por filho, de `a` a
-`z`, montando as letras do caminho; cada vez que encontrar um nó com `fim`
-verdadeiro, imprima a palavra montada. Como os filhos são visitados em
-ordem alfabética, as sugestões já saem ordenadas.
+O **autocompletar** junta as duas ideias:
 
-O custo é a grande vantagem. Inserir e buscar custam **O(L)**, com L o
-tamanho da palavra, e **não dependem de quantas palavras** existem: "bolsa"
-desce 5 nós num dicionário de 10 palavras ou de 100 mil. Uma BST com 100 mil
-palavras faria umas 17 comparações de strings, cada uma podendo olhar várias
-letras (SEDGEWICK; WAYNE, 2011).
+1. Desça até o nó do prefixo digitado.
+2. Passe por toda a subárvore dele, filho por filho, de `a` a `z`, montando as
+   letras do caminho.
+3. Cada vez que encontrar um nó com `fim` verdadeiro, imprima a palavra
+   montada.
 
-O preço é memória. Cada nó com 26 ponteiros e o `fim` ocupa 216 bytes, e
-quase todos os ponteiros são `NULL`, porque poucas letras seguem cada
-prefixo. Oito palavras curtas cabem em 45 bytes como strings e, numa trie,
-ocupam 22 nós, quase 5 KB. Guardar os filhos numa lista, como no primeiro
-filho, próximo irmão (assunto 0144), ou numa BST por nó, a árvore ternária,
-gasta bem menos, ao custo de achar o filho com mais passos.
+Como os filhos são visitados em ordem alfabética, as sugestões já saem
+ordenadas.
+
+A vantagem da trie é o custo. Inserir e buscar custam **O(L)**, em que L é o
+tamanho da palavra, porque você desce um nó por letra. Esse custo **não
+depende de quantas palavras** existem: "bolsa" desce 5 nós num dicionário de
+10 palavras ou de 100 mil. Uma BST com 100 mil palavras faria umas 17
+comparações de strings, e cada comparação pode olhar várias letras
+(SEDGEWICK; WAYNE, 2011).
+
+A desvantagem é a memória. Cada nó, com 26 ponteiros e o `fim`, ocupa 216
+bytes. Quase todos os ponteiros são `NULL`, porque poucas letras aparecem
+depois de cada prefixo. Oito palavras curtas cabem em 45 bytes como strings.
+Numa trie, elas ocupam 22 nós, quase 5 KB. Dá para gastar bem menos guardando
+os filhos de outro jeito: numa lista, como no primeiro filho, próximo irmão
+(assunto 0144), ou numa BST por nó, que é a árvore ternária. Em troca, achar o
+filho de uma letra leva mais passos.
 
 > [!WARNING]
 > Achar o nó não é achar a palavra: a busca olha o `fim`
@@ -61,8 +67,8 @@ gasta bem menos, ao custo de achar o filho com mais passos.
 {{exemplo}}
 
 Um teclado guarda bolo, bola, bolsa, boleto, bom, bombom, pão e pastel (sem
-acento: `pao`). No ramo do `b`, o caminho verde é o prefixo "bol"; os nós verdes
-marcam o fim de uma palavra:
+acento: `pao`). No ramo do `b`, o caminho verde é o prefixo "bol". Os nós
+verdes marcam o fim de uma palavra:
 
 {{ideia}}
 
@@ -125,7 +131,7 @@ int main(void) {
 // Nós: 22 (216 bytes cada)
 ```
 
-O fluxograma mostra a inserção de "bom". O `b` e o `o` já existem; o `m` é novo
-e recebe `fim = true`:
+O fluxograma mostra a inserção de "bom". O `b` e o `o` já existem. O `m` é
+novo e recebe `fim = true`:
 
 {{fluxograma}}

@@ -1,17 +1,17 @@
 ## 0161 · Juntando tudo
 
 O síndico quer ler só os avisos do condomínio que falam da garagem. No
-terminal, `grep garagem avisos.txt` resolve: o **grep** é o programa que
+terminal, `grep garagem avisos.txt` resolve. O **grep** é o programa que
 mostra as linhas de um arquivo que contêm um padrão (KERNIGHAN; RITCHIE,
-1989). Aqui você monta um mini-grep com os quatro algoritmos do módulo e
-usa o próprio programa para medir qual deles trabalha menos. O seu grep
-trata só **padrões fixos**, palavras exatas, sem os curingas do grep de
-verdade.
+1989). Neste assunto você monta um mini-grep com os quatro algoritmos do
+módulo. Depois usa o próprio programa para medir qual deles trabalha menos. O
+seu grep só aceita **padrões fixos**, quer dizer, palavras exatas, sem os
+curingas do grep de verdade.
 
-Para trocar de algoritmo sem reescrever o programa, os quatro precisam
-aceitar os mesmos parâmetros e devolver a mesma coisa. Eles ficam num TAD,
-com a interface em `padroes.h` e a implementação em `padroes.c`, todos com a
-mesma **assinatura**, a lista de tipos dos parâmetros e do retorno:
+Para trocar de algoritmo sem reescrever o programa, os quatro precisam receber
+os mesmos parâmetros e devolver a mesma coisa. Eles ficam num TAD, com a
+interface em `padroes.h` e a implementação em `padroes.c`. Todos têm a mesma
+**assinatura**, que é a lista de tipos dos parâmetros e do retorno:
 
 ```c
 typedef int (*Busca)(const char *texto, int n, const char *padrao, int m,
@@ -23,35 +23,36 @@ int pb_horspool(...);
 int pb_rabin_karp(...);
 ```
 
-Cada função devolve quantas ocorrências achou. As posições das primeiras
-`max` ocorrências vão no vetor `pos`; se `pos` for `NULL`, a função só
-conta. O último parâmetro é um contador: a função **soma** em
-`*comparacoes` as comparações de letra que fez, em vez de zerar. Assim, ao
-chamar a busca linha a linha, o contador acumula o custo do arquivo inteiro.
+Cada função devolve quantas ocorrências achou. As posições das primeiras `max`
+ocorrências vão para o vetor `pos`. Se `pos` for `NULL`, a função só conta. O
+último parâmetro é um contador. A função **soma** em `*comparacoes` as
+comparações de letra que fez, em vez de zerar. Assim, quando você chama a
+busca linha a linha, o contador junta o custo do arquivo inteiro.
 
-O `typedef` da primeira linha cria o tipo `Busca`, um **ponteiro para
-função** (assunto 0050): uma variável que guarda o endereço de uma função e
-permite chamá-la depois (KERNIGHAN; RITCHIE, 1989). Qualquer um dos quatro
-algoritmos cabe numa variável `Busca`, porque todos têm a assinatura certa.
-Com um vetor de structs `{nome, busca}`, cada posição guarda o nome de um
-algoritmo e o ponteiro para ele, e trocar de algoritmo vira trocar o índice:
-`algs[a].busca(...)`.
+O `typedef` da primeira linha cria o tipo `Busca`, um **ponteiro para função**
+(assunto 0050). É uma variável que guarda o endereço de uma função e deixa
+você chamar essa função depois (KERNIGHAN; RITCHIE, 1989). Qualquer um dos
+quatro algoritmos cabe numa variável `Busca`, porque todos têm a assinatura
+certa. O programa usa um vetor de structs `{nome, busca}`. Cada posição guarda
+o nome de um algoritmo e o ponteiro para ele. Então, para trocar de algoritmo,
+você só troca o índice: `algs[a].busca(...)`.
 
-Para comparar os quatro, o programa conta **comparações de letra**. Esse
-número é um cronômetro que não depende da máquina: dá o mesmo resultado no
-seu computador e no de qualquer outra pessoa. Só que ele não é tempo. O
-Rabin-Karp troca comparações de letra por multiplicações e restos, que o
-contador não vê, e o Horspool consulta a tabela de saltos a cada
-alinhamento. Para medir tempo de verdade, use `clock()`, de `<time.h>`, que
-devolve o tempo de processador em tiques: a diferença entre duas chamadas,
-dividida por `CLOCKS_PER_SEC`, dá segundos. Meça trechos grandes, de
-milhões de letras, porque uma busca curta termina antes de o relógio andar.
-E cuidado com a otimização: com `-O2`, o `gcc` pode apagar uma busca cujo
+Para comparar os quatro, o programa conta **comparações de letra**. Essa
+medida não depende da máquina: dá o mesmo resultado no seu computador e no de
+qualquer outra pessoa. Mas ela não é tempo. O Rabin-Karp troca comparações de
+letra por multiplicações e restos, que o contador não conta. O Horspool
+consulta a tabela de saltos a cada alinhamento, e isso também fica de fora.
+
+Para medir tempo de verdade, use `clock()`, de `<time.h>`. Ela devolve o tempo
+de processador em tiques. A diferença entre duas chamadas, dividida por
+`CLOCKS_PER_SEC`, dá o tempo em segundos. Meça trechos grandes, de milhões de
+letras, porque uma busca curta termina antes de o relógio mudar. Tome cuidado
+também com a otimização: com `-O2`, o `gcc` pode apagar uma busca cujo
 resultado ninguém usa. Por isso o A321 imprime o total achado.
 
-Nenhum dos quatro vence sempre, e a tabela resume quando cada um compensa.
-O **preparo** é o que o algoritmo calcula antes de ler o texto; a **memória
-extra** é o que ele guarda além do texto e do padrão:
+Nenhum dos quatro é o melhor em todos os casos. A tabela resume quando cada
+um compensa. O **preparo** é o que o algoritmo calcula antes de ler o texto. A
+**memória extra** é o que ele guarda além do texto e do padrão:
 
 | | preparo | memória extra | pior caso | caso comum | ponto forte |
 | --- | --- | --- | --- | --- | --- |
@@ -60,11 +61,11 @@ extra** é o que ele guarda além do texto e do padrão:
 | Horspool | saltos, O(256 + m) | 256 inteiros | O(n·m) | perto de `n / m` | pula letras; melhora com padrão longo |
 | Rabin-Karp | hash do padrão, O(m) | nenhuma | O(n·m) | O(n + m) | vários padrões de uma vez; texto como números |
 
-Repare na coluna do caso comum. Num texto do dia a dia, a força bruta
-falha logo na primeira letra de quase todo alinhamento, e o KMP, que paga o
-preço de recuar, pode fazer até mais comparações que ela. O KMP só mostra a
-vantagem quando o texto tem muita repetição parcial do padrão. O Horspool,
-que pula letras, costuma ser o mais rápido em texto comum.
+Olhe a coluna do caso comum. Num texto do dia a dia, a força bruta falha na
+primeira letra de quase todo alinhamento. O KMP faz comparações a mais quando
+recua, e por isso pode fazer até mais comparações que ela. A vantagem do KMP
+só aparece quando o texto repete muitos pedaços do começo do padrão. O
+Horspool, que pula letras, costuma ser o mais rápido em texto comum.
 
 > [!WARNING]
 > Os algoritmos trabalham com **bytes**, não com letras. Em UTF-8,
@@ -74,9 +75,9 @@ que pula letras, costuma ser o mais rápido em texto comum.
 
 {{exemplo}}
 
-O síndico quer os avisos do condomínio que falam da garagem. São 8 avisos e o
+O síndico quer os avisos do condomínio que falam da garagem. São 8 avisos, e o
 grep mostra as linhas 3, 5 e 8 (a 3 tem duas ocorrências). Os quatro algoritmos
-dão o mesmo resultado, com trabalho diferente:
+dão o mesmo resultado, mas cada um faz uma quantidade diferente de trabalho:
 
 {{ideia}}
 
@@ -149,10 +150,10 @@ int main(void) {
 //   4 ocorrências,  28 comparações: Rabin-Karp
 ```
 
-O grep é um laço sobre as linhas com uma chamada de busca no meio:
+O grep é um laço que passa pelas linhas e chama a busca em cada uma:
 
 {{fluxograma}}
 
-O KMP fez **mais** comparações que a força bruta: em texto comum ela falha na
-primeira letra. O número do Rabin-Karp só conta a conferência; as contas de hash
-das 317 janelas não entram.
+O KMP fez **mais** comparações que a força bruta, porque em texto comum ela
+falha na primeira letra. O número do Rabin-Karp só conta a conferência letra a
+letra. As contas de hash das 317 janelas não entram.

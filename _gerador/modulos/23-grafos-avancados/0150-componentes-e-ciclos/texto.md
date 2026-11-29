@@ -1,60 +1,62 @@
 ## 0150 · Componentes e ciclos
 
-Na planilha da reforma, a célula Total soma Obra e Frete, a Obra soma Tinta
-e Piso, e o Piso inclui o Frete. Em outra aba, os Juros usam o Saldo, o
-Saldo usa a Parcela, e alguém fez a Parcela usar os Juros. A planilha
-reclama: **referência circular**. Para chegar a essa mensagem, ela precisou
-responder duas perguntas sobre as fórmulas, e as duas têm resposta clássica
-com a busca em profundidade (DFS) do assunto 0111.
+Na planilha da reforma, a célula Total soma Obra e Frete. A Obra soma Tinta e
+Piso, e o Piso inclui o Frete. Em outra aba, os Juros usam o Saldo, o Saldo
+usa a Parcela, e alguém fez a Parcela usar os Juros. A planilha reclama:
+**referência circular**. Para chegar a essa mensagem, ela precisou responder
+duas perguntas sobre as fórmulas. As duas se resolvem com a busca em
+profundidade (DFS) do assunto 0111.
 
-Primeiro, veja a planilha como um **grafo dirigido**: cada célula é um
+Primeiro, veja a planilha como um **grafo dirigido**. Cada célula é um
 vértice, e a seta `a -> b` diz "a fórmula de `a` usa o valor de `b`". A
-primeira pergunta é quais pedaços da planilha são independentes, sem
-nenhuma ligação entre si. A segunda é se existe uma cadeia de fórmulas que
-volta ao ponto de partida.
+primeira pergunta é quais pedaços da planilha são independentes, sem nenhuma
+ligação entre si. A segunda é se existe uma sequência de fórmulas que volta ao
+ponto de partida.
 
-Os pedaços independentes são os **componentes conexos**: grupos em que todo
-vértice se liga a todo outro por algum caminho, sem olhar a direção das
-setas (ZIVIANI, 2010, cap. 7). Na planilha, Total, Obra, Tinta, Piso e Frete
-formam um componente; Juros, Saldo e Parcela formam outro. Mudar uma célula
-de um grupo nunca afeta o outro.
+Os pedaços independentes são os **componentes conexos**. Um componente conexo
+é um grupo em que todo vértice se liga a todo outro por algum caminho, sem
+olhar a direção das setas (ZIVIANI, 2010, cap. 7). Na planilha, Total, Obra,
+Tinta, Piso e Frete formam um componente. Juros, Saldo e Parcela formam
+outro. Mudar uma célula de um grupo nunca afeta o outro.
 
-Para achá-los, lembre que uma DFS que parte de um vértice marca tudo o que
-ele alcança, e isso é exatamente o componente dele. Então basta um **laço
-externo** que percorre os vértices em ordem e, a cada vértice ainda sem
-grupo, começa uma DFS nova com um número de grupo novo. Cada vértice e cada
-aresta são tratados uma vez, e o custo é O(V + E) com lista de adjacência,
-com V vértices e E arestas (CORMEN et al., 2024, cap. 20).
+Para achar os componentes, use este fato: uma DFS que parte de um vértice
+marca tudo o que ele alcança, e isso é exatamente o componente dele. Então
+você só precisa de um **laço externo** que passa pelos vértices em ordem.
+Cada vez que o laço encontra um vértice ainda sem grupo, ele começa uma DFS
+nova, com um número de grupo novo. Com lista de adjacência, o custo é
+O(V + E), em que V é o número de vértices e E o de arestas, porque cada
+vértice e cada aresta são tratados uma vez só (CORMEN et al., 2024, cap. 20).
 
 A segunda pergunta é sobre **ciclos**. Num grafo dirigido, um ciclo é um
-caminho que, seguindo as setas, volta ao vértice de onde saiu. A ideia
-óbvia é marcar os vértices visitados e acusar ciclo quando a DFS chega a um
-já visitado. Ela engana. O Total chega ao Frete direto e também por Obra e
-Piso. Na segunda vez, o Frete já foi visitado, mas isso são dois caminhos
-que se encontram, não um ciclo.
+caminho que, seguindo as setas, volta ao vértice de onde saiu. A primeira
+ideia é marcar os vértices visitados e avisar que há ciclo quando a DFS chega
+a um vértice já visitado. Essa ideia erra. O Total chega ao Frete direto e
+também por Obra e Piso. Na segunda vez, o Frete já foi visitado. Mas isso são
+dois caminhos que se encontram, não um ciclo.
 
-O que caracteriza um ciclo é voltar a um vértice cuja chamada **ainda não
-terminou**, que ainda está na pilha da recursão. Para enxergar isso, a DFS
-usa **três cores**. **Branco** é o vértice nunca visto. **Cinza** é o vértice
-cuja chamada começou e não terminou: ele está na pilha, e a DFS está
-explorando o que vem abaixo dele. **Preto** é o vértice terminado, com tudo
-abaixo dele já explorado (CORMEN et al., 2024, cap. 20).
+Existe ciclo quando a DFS volta a um vértice cuja chamada **ainda não
+terminou**, quer dizer, que ainda está na pilha da recursão. Para saber
+isso, a DFS usa **três cores**. **Branco** é o vértice que ela nunca viu.
+**Cinza** é o vértice cuja chamada começou e não terminou: ele está na pilha,
+e a DFS está explorando o que vem abaixo dele. **Preto** é o vértice
+terminado, com tudo abaixo dele já explorado (CORMEN et al., 2024, cap. 20).
 
-Com as cores, a regra fica precisa. Uma seta para um vértice **cinza** fecha
-um ciclo: você saiu dele, andou pelas setas e voltou antes de ele terminar.
-Uma seta para um **preto** leva a algo já resolvido, sem ciclo. Para mostrar
-o ciclo, a DFS guarda em `pai[]` de onde veio cada vértice e sobe por ele até
-o cinza. O Cormen chama a seta para um cinza de **aresta de retorno** (*back
-edge*) e prova: um grafo dirigido é acíclico se e só se a DFS não encontra
-nenhuma aresta de retorno (CORMEN et al., 2024, cap. 20).
+Com as cores, a regra fica exata. Uma seta para um vértice **cinza** fecha um
+ciclo: você saiu dele, andou pelas setas e voltou antes de ele terminar. Uma
+seta para um **preto** leva a algo já resolvido, sem ciclo. Para mostrar o
+ciclo, a DFS guarda em `pai[]` de onde veio cada vértice e sobe por esse vetor
+até o cinza. O Cormen chama a seta para um cinza de **aresta de retorno**
+(*back edge*). Ele prova que um grafo dirigido é acíclico, quer dizer, não tem
+ciclo, se e só se a DFS não encontra nenhuma aresta de retorno (CORMEN et al.,
+2024, cap. 20).
 
-Há um nome para cada jeito de ser conexo. Estar ligado ignorando a direção
-das setas é ser **fracamente conexo**. Num **componente fortemente conexo**,
-cada vértice alcança cada outro **seguindo** as setas: Juros, Saldo e
-Parcela formam um, porque o ciclo leva de qualquer um a qualquer outro. Os
-componentes fortemente conexos saem com duas DFS, a segunda no grafo com
-as setas invertidas, também em O(V + E) (SEDGEWICK; WAYNE, 2011). Pontes e
-vértices de articulação ficam para o assunto 0184.
+Cada jeito de ser conexo tem um nome. Um grupo é **fracamente conexo** quando
+está ligado se você ignora a direção das setas. Num **componente fortemente
+conexo**, cada vértice alcança cada outro **seguindo** as setas. Juros, Saldo
+e Parcela formam um, porque o ciclo leva de qualquer um a qualquer outro. Para
+achar os componentes fortemente conexos, você roda duas DFS, a segunda no
+grafo com as setas invertidas. O custo também é O(V + E) (SEDGEWICK; WAYNE,
+2011). Pontes e vértices de articulação ficam para o assunto 0184.
 
 > [!WARNING]
 > Só com `visitado[]`, o ciclo dá **alarme falso**: dois caminhos que se
@@ -63,14 +65,15 @@ vértices de articulação ficam para o assunto 0184.
 
 {{exemplo}}
 
-Uma planilha de reforma vira grafo: a seta `a -> b` diz "a fórmula de `a` usa
-`b`". Os números dão a ordem de descoberta; a obra fica preta (verde), o
-financiamento cinza (amarelo), e a seta de Parcela para Juros aponta para um
-cinza:
+Uma planilha de reforma vira um grafo. A seta `a -> b` diz "a fórmula de `a`
+usa `b`". Os números mostram a ordem em que a DFS descobre as células. As
+células da obra terminam pretas (em verde no desenho). As do financiamento
+ficam cinza (em amarelo). A seta de Parcela para Juros aponta para um cinza:
 
 {{ideia}}
 
-Os grupos ignoram a direção; o ciclo a respeita e usa as cores:
+A função dos grupos ignora a direção das setas. A do ciclo segue a direção e
+usa as cores:
 
 ```c
 #include <stdbool.h>
@@ -144,14 +147,15 @@ int main(void) {
 // Referência circular: Juros -> Saldo -> Parcela -> Juros
 ```
 
-No fluxograma, cada vizinho de `u` é cinza (ciclo), branco (desce) ou preto
-(ignorado). Sem vizinhos novos, `u` fica preto:
+No fluxograma, cada vizinho de `u` cai em um de três casos. Se é cinza, há
+ciclo. Se é branco, a DFS desce nele. Se é preto, ela ignora. Quando acabam os
+vizinhos, `u` fica preto:
 
 {{fluxograma}}
 
 ### Passo a passo
 
-O Frete visto de Total já está preto: sem alarme.
+Quando o Total olha o Frete, ele já está preto. Por isso não há alarme.
 
 | Evento | Cinza (na pilha) | Preto |
 | --- | --- | --- |
@@ -164,5 +168,5 @@ O Frete visto de Total já está preto: sem alarme.
 | entra em Juros, Saldo, Parcela | Juros, Saldo, Parcela | os 5 da obra |
 | Parcela olha Juros: **cinza**, ciclo | | |
 
-O A299 faz o mesmo num grafo não dirigido; o A300 conta grupos com o
+O A299 faz o mesmo num grafo não dirigido. O A300 conta os grupos com o
 union-find (assunto 0148).

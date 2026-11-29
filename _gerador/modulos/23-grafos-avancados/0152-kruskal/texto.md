@@ -1,58 +1,63 @@
 ## 0152 · Kruskal: árvore geradora mínima
 
 A prefeitura quer asfaltar estradas entre seis vilas: Sede, Ponte, Brejo,
-Serra, Lagoa e Vale. A engenharia orçou nove trechos possíveis, de R$ 2 mil
-a R$ 9 mil cada. Depois da obra, deve dar para ir de qualquer vila a
-qualquer outra pelo asfalto, e a prefeitura quer gastar o mínimo. O pedido
-não é o caminho mais curto entre duas vilas: é um conjunto de estradas que
-**ligue todo mundo** com a **menor soma**.
+Serra, Lagoa e Vale. A engenharia orçou nove trechos possíveis, de R$ 2 mil a
+R$ 9 mil cada. Depois da obra, deve dar para ir de qualquer vila a qualquer
+outra pelo asfalto, e a prefeitura quer gastar o mínimo. O que ela pede não é
+o caminho mais curto entre duas vilas. É um conjunto de estradas que **ligue
+todo mundo** com a **menor soma**.
 
-Esse conjunto nunca tem ciclo. Se três estradas formassem um triângulo,
-dava para tirar a mais cara delas e as vilas continuariam ligadas pelas
-outras duas, gastando menos. Um grafo conexo e sem ciclo se chama
-**árvore**, e uma árvore com V vértices tem sempre **V - 1 arestas**: menos
-que isso deixa alguém de fora, mais que isso fecha um ciclo. As seis vilas
-ficam ligadas com exatamente cinco estradas.
+Esse conjunto nunca tem ciclo. Imagine três estradas formando um triângulo.
+Você pode tirar a mais cara, e as vilas continuam ligadas pelas outras duas,
+com um gasto menor. Um grafo conexo e sem ciclo se chama **árvore**. Uma
+árvore com V vértices tem sempre **V - 1 arestas**: com menos, alguma vila
+fica de fora, e com mais, fecha um ciclo. Então as seis vilas ficam ligadas
+com exatamente cinco estradas.
 
-O problema tem nome. Uma **árvore geradora** de um grafo é uma árvore que
-usa arestas do grafo e toca todos os vértices dele. A **árvore geradora
-mínima** (MST, de *minimum spanning tree*) é a de menor soma de pesos, num
-grafo **não dirigido** e ponderado, em que cada aresta tem um peso (CORMEN et
-al., 2024, cap. 21). Redes elétricas, de água e de cabos se planejam assim.
+O problema tem nome. Uma **árvore geradora** de um grafo é uma árvore que usa
+arestas do grafo e toca todos os vértices dele. A **árvore geradora mínima**
+(MST, de *minimum spanning tree*) é a árvore geradora de menor soma de pesos.
+Ela é definida num grafo **não dirigido** e ponderado, quer dizer, em que cada
+aresta tem um peso (CORMEN et al., 2024, cap. 21). Redes elétricas, de água e
+de cabos são planejadas assim.
 
-O **algoritmo de Kruskal** é um guloso (assunto 0133) com uma regra só.
-Ordene as arestas da mais barata para a mais cara. Percorra a lista e
-**aceite** cada aresta que **não feche ciclo** com as já aceitas; recuse as
-que fecham. Pare quando tiver V - 1 arestas (KRUSKAL, 1956). Nas vilas, a
-Serra-Lagoa (2) entra, a Ponte-Brejo (3) entra, e assim por diante, até que
-a Sede-Ponte (6) aparece quando Sede e Ponte já estão ligadas pelo Brejo, e
-é recusada.
+O **algoritmo de Kruskal** é um guloso (assunto 0133) com uma regra só
+(KRUSKAL, 1956):
 
-O passo delicado é saber se uma aresta fecha ciclo. Ela fecha quando as
-duas pontas já estão ligadas por arestas aceitas, ou seja, no mesmo grupo.
-Grupos que se juntam e nunca se separam são o caso exato do **union-find**
-(assunto 0148). Cada grupo de vilas já ligadas é um conjunto. Para a aresta
-`a-b`, se `acha(a)` e `acha(b)` dão o mesmo representante, ela fecharia um
-ciclo; se não, ela entra e `une` junta os dois grupos (SEDGEWICK; WAYNE,
-2011).
+1. Ordene as arestas da mais barata para a mais cara.
+2. Passe pela lista. **Aceite** cada aresta que **não feche ciclo** com as já
+   aceitas, e recuse as que fecham.
+3. Pare quando tiver V - 1 arestas.
 
-A ordenação das arestas domina o custo, O(E log E). Como um grafo simples
-tem E < V², log E < 2 log V, e o custo também se escreve O(E log V). As
-operações do union-find, com os dois truques do assunto 0148, custam quase
-O(1) cada (CORMEN et al., 2024, cap. 21).
+Nas vilas, a Serra-Lagoa (2) entra, a Ponte-Brejo (3) entra, e assim por
+diante. Quando chega a vez da Sede-Ponte (6), Sede e Ponte já estão ligadas
+pelo Brejo. Por isso ela é recusada.
 
-Resta entender por que o guloso acerta. Divida os vértices em dois grupos
-quaisquer, um **corte**. Toda árvore que liga tudo precisa de pelo menos uma aresta
-cruzando de um grupo ao outro. A aresta mais barata que cruza o corte se
-chama **leve**, e a **propriedade do corte** garante que ela é **segura**:
-sempre existe uma MST que a contém, então aceitá-la não estraga nada (CORMEN
-et al., 2024, cap. 21). Quando o Kruskal aceita uma aresta, ela é a mais
-barata que liga o grupo de uma ponta ao resto, porque todas as mais baratas
-já foram vistas antes.
+A parte difícil é saber se uma aresta fecha ciclo. Ela fecha quando as duas
+pontas já estão ligadas por arestas aceitas, quer dizer, já estão no mesmo
+grupo. Grupos que se juntam e nunca se separam são o caso exato do
+**union-find** (assunto 0148). Cada grupo de vilas já ligadas é um conjunto.
+Para a aresta `a-b`, compare `acha(a)` com `acha(b)`. Se dão o mesmo
+representante, a aresta fecharia um ciclo. Se não, ela entra, e `une` junta os
+dois grupos (SEDGEWICK; WAYNE, 2011).
+
+A parte mais cara do algoritmo é ordenar as arestas, O(E log E). Um grafo
+simples tem E < V², então log E < 2 log V. Por isso o custo também se escreve
+O(E log V). As operações do union-find, com as duas técnicas do assunto 0148,
+custam quase O(1) cada (CORMEN et al., 2024, cap. 21).
+
+O guloso acerta por causa da propriedade a seguir. Divida os vértices em dois
+grupos quaisquer. Essa divisão se chama **corte**. Toda árvore que liga tudo
+precisa de pelo menos uma aresta que cruza de um grupo ao outro. A aresta mais
+barata que cruza o corte se chama **leve**. A **propriedade do corte** garante
+que ela é **segura**: sempre existe uma MST que a contém, então aceitá-la
+nunca leva a um resultado pior (CORMEN et al., 2024, cap. 21). Quando o
+Kruskal aceita uma aresta, ela é a mais barata que liga o grupo de uma ponta
+ao resto, porque todas as mais baratas já foram vistas antes.
 
 Com pesos repetidos, pode haver mais de uma MST. Nas vilas, a Lagoa-Vale
-também custa 7; se viesse antes da Serra-Vale na lista ordenada, entraria no
-lugar dela. A árvore muda, mas o custo mínimo, R$ 21 mil, é o mesmo.
+também custa 7. Se ela viesse antes da Serra-Vale na lista ordenada, entraria
+no lugar dela. A árvore muda, mas o custo mínimo, R$ 21 mil, é o mesmo.
 
 > [!WARNING]
 > Testar `pai[a] != pai[b]` no lugar de `acha(a) != acha(b)` é o erro clássico:
@@ -61,14 +66,14 @@ lugar dela. A árvore muda, mas o custo mínimo, R$ 21 mil, é o mesmo.
 
 {{exemplo}}
 
-A prefeitura quer asfaltar estradas entre seis vilas com o menor custo, a partir
-de nove trechos orçados. Verde entrou, vermelho fecharia ciclo e cinza nem foi
-olhado, porque as 5 arestas já tinham saído:
+A prefeitura quer asfaltar estradas entre seis vilas com o menor custo, e tem
+nove trechos orçados. No desenho, a aresta verde entrou e a vermelha fecharia
+ciclo. As cinza nem foram olhadas, porque as 5 arestas já estavam escolhidas:
 
 {{ideia}}
 
-A lista de arestas é ordenada com o `qsort` (assunto 0096); o union-find usa
-compressão de caminho e união por tamanho:
+O programa ordena a lista de arestas com o `qsort` (assunto 0096). O
+union-find usa compressão de caminho e união por tamanho:
 
 ```c
 #include <stdio.h>
@@ -142,8 +147,8 @@ int main(void) {
 // Total: R$ 21 mil em 5 estradas
 ```
 
-O laço do fluxograma sai ao acabar a lista ou ao completar V - 1 arestas; o
-union-find decide cada aresta:
+O laço do fluxograma termina quando a lista acaba ou quando há V - 1 arestas
+aceitas. O union-find decide cada aresta:
 
 {{fluxograma}}
 
@@ -162,5 +167,5 @@ Brejo:
 | Sede-Ponte 6 | **iguais** | ciclo | (igual) |
 | Serra-Vale 7 | diferentes | aceita | todas juntas: 5 arestas, para |
 
-Lagoa-Vale também custa 7: se viesse antes, entraria no lugar de Serra-Vale,
+A Lagoa-Vale também custa 7. Se viesse antes, entraria no lugar da Serra-Vale,
 com o **mesmo total**.

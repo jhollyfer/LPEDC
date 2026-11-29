@@ -16,35 +16,43 @@
 > - [ ] Enfrentar os desafios do módulo
 > - [ ] Chefão: resolver as questões de prova do módulo sem consultar
 
-Achar um **padrão** de `m` letras num **texto** de `n` letras: força bruta,
-KMP, Horspool e Rabin-Karp, e no fim um **mini-grep** que compara os quatro.
-Depende de strings (0041), hashing (0105) e ponteiros para função (0050). É
-complemento: não cai direto na prova do PPGI.
+Este módulo ensina a achar um **padrão** de `m` letras num **texto** de `n`
+letras. São quatro algoritmos: força bruta, KMP, Horspool e Rabin-Karp. No
+fim, um **mini-grep** compara os quatro. Você vai usar strings (0041), hashing
+(0105) e ponteiros para função (0050). O módulo é um complemento: o conteúdo
+não cai direto na prova do PPGI.
 
 ## O que você vai aprender
 
 - a **força bruta** e o `strstr`: ocorrências sobrepostas e a armadilha do
   `size_t`
-- o **KMP**: bordas, tabela π e busca O(n + m) sem voltar no texto
-- o **Horspool**: comparar da direita para a esquerda e saltar com uma tabela
-  de 256 posições
-- o **Rabin-Karp**: hash rolante, aritmética modular e falsos positivos
-- a comparar algoritmos por **comparações de letra** e por `clock()`
+- o **KMP**: bordas, tabela π e busca em O(n + m), sem voltar no texto
+- o **Horspool**: como comparar da direita para a esquerda e saltar com uma
+  tabela de 256 posições
+- o **Rabin-Karp**: hash rolante, contas com resto (aritmética modular) e
+  falsos positivos
+- como comparar algoritmos por **comparações de letra** e por `clock()`
 
 ## Antes de começar
 
 Revise strings (0041), ponteiros (0047), `size_t` (0003), análise de custo
 (0072), invariantes (0073), hashing (0105) e ponteiros para função (0050).
 
-Nos diagramas, o texto é uma fileira de gavetas com o padrão embaixo. **Verde**
-é letra que bateu ou ocorrência achada, **vermelha** a que falhou (ou o falso
-positivo), **amarela** a que decide o próximo passo, **roxa** o padrão, **azul**
-texto ainda não comparado e **cinza** o que não precisou ser olhado.
+Nos diagramas, o texto é uma fileira de gavetas com o padrão embaixo. As cores
+querem dizer o seguinte:
+
+- **verde**: letra que bateu ou ocorrência achada;
+- **vermelha**: letra que falhou, ou falso positivo;
+- **amarela**: letra que decide o próximo passo;
+- **roxa**: o padrão;
+- **azul**: texto ainda não comparado;
+- **cinza**: texto que não precisou ser olhado.
 
 Os exemplos contam **comparações de letra**, que dão o mesmo número em qualquer
-máquina; o tempo de relógio só aparece no A321. No 0161 os algoritmos viram o
-TAD `padroes.h`, compilado junto com os exemplos da pasta. Tudo trabalha com
-**bytes**: letra acentuada em UTF-8 quebra o uso como índice (0159).
+máquina. O tempo de relógio só aparece no A321. No 0161, os algoritmos passam
+para o TAD `padroes.h`, que você compila junto com os exemplos da pasta. Todos
+os algoritmos trabalham com **bytes**. Por isso uma letra acentuada em UTF-8
+não pode ser usada direto como índice (0159).
 
 | # | Assunto |
 | --- | --- |
@@ -57,35 +65,35 @@ TAD `padroes.h`, compilado junto com os exemplos da pasta. Tudo trabalha com
 ---
 
 > [!NOTE]
-> Cada assunto é um capítulo: **Conceito** (a explicação), **Exemplos de uso** (programas que compilam sozinhos: rode com o comando abaixo de cada um e compare com a saída no fim do código) e **Exercícios** (cada um é um arquivo em `material/` com o esqueleto, as dicas e o espaço para a resposta; resoluções em `_respostas/24-busca-de-padroes/`).
+> Cada assunto tem três partes: **Conceito** (a explicação), **Exemplo** (um programa que compila sozinho: rode e compare com a saída no fim do código) e **Exercícios** (cada um é um arquivo em `material/` com o esqueleto e o espaço para a resposta; resoluções em `_respostas/24-busca-de-padroes/`).
 
 ## 0157 · Força bruta
 
 ### Conceito
 
-Você aperta Ctrl+F no PDF do contrato de aluguel e digita "multa". Em menos
-de um segundo o leitor pinta cada lugar em que a palavra aparece. Por trás
-disso há um problema clássico: dado um **texto** de `n` letras e um
-**padrão** de `m` letras, com `m <= n`, dizer em que posições o padrão
-aparece. É o mesmo problema que o `grep` resolve num arquivo e que um
-antivírus resolve ao procurar a assinatura de um vírus dentro de um programa
-(CORMEN et al., 2024, cap. 32). Este módulo apresenta quatro jeitos de
-resolvê-lo, e o primeiro é o mais direto de todos.
+Você aperta Ctrl+F no PDF do contrato de aluguel e digita "multa". Em menos de
+um segundo o programa marca cada lugar em que a palavra aparece. Por trás disso
+há um problema clássico. Você tem um **texto** de `n` letras e um **padrão**
+de `m` letras, com `m <= n`, e quer saber em que posições o padrão aparece. É
+o mesmo problema que o `grep` resolve num arquivo. Um antivírus também resolve
+esse problema quando procura a assinatura de um vírus dentro de um programa
+(CORMEN et al., 2024, cap. 32). O módulo tem quatro algoritmos para ele, e a
+força bruta é o mais direto.
 
 Imagine uma régua de papel com o padrão escrito nela, deitada sobre o texto.
-Você encosta a régua no começo do texto, confere letra por letra e depois
-escorrega a régua uma casa para a direita. Cada posição da régua é um
-**alinhamento**: encostar o padrão no texto a partir da posição `i`. Se as
-`m` letras do padrão batem com `texto[i..i+m-1]`, há uma **ocorrência** em
-`i`. Em "banana", o padrão "ana" tem ocorrência em 1, porque `texto[1..3]` é
-"ana".
+Você encosta a régua no começo do texto e confere letra por letra. Depois
+desliza a régua uma posição para a direita e confere de novo. Cada posição da
+régua é um **alinhamento**, quer dizer, o padrão encostado no texto a partir
+da posição `i`. Se as `m` letras do padrão são iguais a `texto[i..i+m-1]`, há
+uma **ocorrência** em `i`. Em "banana", o padrão "ana" tem ocorrência em 1,
+porque `texto[1..3]` é "ana".
 
-A **força bruta**, também chamada de busca ingênua, é a régua: ela testa
-todos os alinhamentos, de `i = 0` até `i = n - m`, e em cada um compara da
-esquerda para a direita, desistindo na primeira letra diferente (FEOFILOFF,
-2009, cap. 13). O último alinhamento é `n - m` porque, a partir
-dele, o padrão já não cabe no que sobra do texto. Com `n = 6` e `m = 3`, os
-alinhamentos são 0, 1, 2 e 3: quatro ao todo, ou `n - m + 1`.
+A **força bruta**, também chamada de busca ingênua, faz o que a régua faz. Ela
+testa todos os alinhamentos, de `i = 0` até `i = n - m`. Em cada um, compara
+da esquerda para a direita e desiste na primeira letra diferente (FEOFILOFF,
+2009, cap. 13). O último alinhamento é `n - m` porque, depois dele, o padrão
+não cabe mais no que sobra do texto. Com `n = 6` e `m = 3`, os alinhamentos
+são 0, 1, 2 e 3. São quatro ao todo, ou `n - m + 1`.
 
 ```c
 for (int i = 0; i <= n - m; i++) {
@@ -95,33 +103,35 @@ for (int i = 0; i <= n - m; i++) {
 }
 ```
 
-Como a régua anda sempre de uma em uma casa, a força bruta acha também as
-ocorrências que se **sobrepõem**, isto é, que dividem letras. Em "banana",
-"ana" aparece em 1 e em 3, e as duas ocorrências compartilham o "a" da
-posição 3. Um algoritmo que pulasse o padrão inteiro depois de achar perderia
-a segunda.
+A régua sempre anda uma posição por vez. Por isso a força bruta também acha as
+ocorrências que se **sobrepõem**, quer dizer, que têm letras em comum. Em
+"banana", "ana" aparece em 1 e em 3, e as duas ocorrências usam o mesmo "a" da
+posição 3. Um algoritmo que pulasse o padrão inteiro depois de achar a
+primeira perderia a segunda.
 
-O custo se mede em **comparações de letra**. Num texto comum, quase todo
-alinhamento falha logo na primeira ou na segunda letra, então o total fica
-perto de `n`. O **pior caso** aparece quando quase todo
-alinhamento casa o padrão inteiro antes de falhar na última letra: procurar
-`"00001"` num código de vinte zeros compara cinco letras em cada um dos 16
-alinhamentos. No geral, o teto é `(n - m + 1) · m` comparações, o que dá
-**O(n·m)**. A memória extra é O(1): só os índices `i` e `j` (ZIVIANI, 2010,
-cap. 8). O A314 mede esse pior caso.
+O custo é medido em **comparações de letra**. Num texto comum, quase todo
+alinhamento falha na primeira ou na segunda letra, então o total fica perto de
+`n`. O **pior caso** acontece quando quase todo alinhamento acerta o padrão
+inteiro e só falha na última letra. Por exemplo, procurar `"00001"` num código
+de vinte zeros compara cinco letras em cada um dos 16 alinhamentos. No geral,
+o máximo é `(n - m + 1) · m` comparações, o que dá **O(n·m)**. A memória extra
+é O(1), porque a busca só usa os índices `i` e `j` (ZIVIANI, 2010, cap. 8). O
+A314 mede esse pior caso.
 
-A biblioteca padrão já traz uma busca pronta. `strstr(texto, padrao)`, de
+A biblioteca padrão já tem uma busca pronta. `strstr(texto, padrao)`, de
 `string.h`, devolve um ponteiro para a primeira ocorrência, ou `NULL` se o
-padrão não aparece (DEITEL; DEITEL, 2011, cap. 8). A posição sai da
-diferença de ponteiros, `p - texto`. Para achar a próxima, chame de novo a
-partir de `p + 1`; se chamar a partir de `p + m`, as sobreposições somem (o
-A313 compara os dois). Não escreva pelo ponteiro que o `strstr` devolve
-quando o texto é um literal: isso é comportamento indefinido (assunto 0048).
+padrão não aparece (DEITEL; DEITEL, 2011, cap. 8). Para ter a posição, faça a
+diferença de ponteiros, `p - texto`. Para achar a próxima ocorrência, chame de
+novo a partir de `p + 1`. Se você chamar a partir de `p + m`, perde as
+ocorrências sobrepostas (o A313 compara os dois). Quando o texto é um literal,
+não escreva pelo ponteiro que o `strstr` devolve: isso é comportamento
+indefinido (assunto 0048).
 
-Os próximos assuntos atacam o desperdício da força bruta. Depois de casar
-`k` letras e falhar, ela joga fora tudo o que leu e recomeça uma casa
-adiante. O KMP aproveita o que já leu; o Horspool pula casas; o Rabin-Karp
-troca a comparação de letras por uma conta.
+A força bruta desperdiça trabalho. Depois de acertar `k` letras e falhar, ela
+esquece tudo o que leu e recomeça uma posição adiante. Os próximos assuntos
+reduzem esse desperdício, cada um de um jeito. O KMP aproveita o que já leu. O
+Horspool pula posições. O Rabin-Karp troca a comparação de letras por uma
+conta.
 
 > [!WARNING]
 > O laço vai até `i <= n - m`, **inclusive**: com `<`, a última ocorrência
@@ -129,14 +139,14 @@ troca a comparação de letras por uma conta.
 > padrão maior que o texto `n - m` **dá a volta**, vira um número enorme e o
 > laço lê além do `'\0'`.
 
-### Exemplos de uso
+### Exemplo
 
-Procure "ana" em "banana bacana": são 11 alinhamentos, com ocorrências no 1, no
+Procure "ana" em "banana bacana". São 11 alinhamentos, com ocorrências no 1, no
 3 e no 10. O 0 falha no "b" e o 5 falha no espaço:
 
 <p align="center"><img src="material/0157-ideia.svg" alt="Diagrama da ideia: Força bruta" width="858"></p>
 
-Em C, contando as comparações de letra:
+Em C, com um contador das comparações de letra:
 
 ```c
 #include <stdio.h>
@@ -184,7 +194,8 @@ int main(void) {
 
 #### Passo a passo
 
-As 19 comparações, alinhamento por alinhamento (`n = 13`, `m = 3`):
+A tabela mostra as 19 comparações, alinhamento por alinhamento (`n = 13`,
+`m = 3`):
 
 | i | trecho do texto | comparações | resultado |
 | --- | --- | --- | --- |
@@ -199,110 +210,17 @@ As 19 comparações, alinhamento por alinhamento (`n = 13`, `m = 3`):
 | 9 | `can` | 1 | falha |
 | 10 | `ana` | 3 | **ocorrência** |
 
-O teto seria `11 · 3 = 33`; deu 19 porque quase todo alinhamento falha cedo.
+O máximo seria `11 · 3 = 33`. Deu 19 porque quase todo alinhamento falha cedo.
 
-O laço de fora anda o alinhamento `i`, o de dentro anda a letra `j`. O `i`
-sempre avança 1, tenha achado ou não:
+O laço de fora avança o alinhamento `i`, e o de dentro avança a letra `j`. O
+`i` sempre avança 1, tenha achado ou não:
 
 <p align="center"><img src="material/0157-fluxograma.svg" alt="Fluxograma: Força bruta" width="503"></p>
 
-**Exemplo A313 · O strstr e as risadas do grupo**
+Mais exemplos para rodar:
 
-```c
-#include <stdio.h>
-#include <string.h>
-
-// conta as ocorrências de padrao com strstr; depois de achar, recomeça
-// 'pulo' letras à frente: 1 conta as sobrepostas, strlen(padrao) não conta
-int conta(const char *texto, const char *padrao, size_t pulo) {
-    int total = 0;
-    const char *p = strstr(texto, padrao);
-    while (p != NULL) {
-        printf(" %td", p - texto); // posição = endereço achado - início
-        total++;
-        p = strstr(p + pulo, padrao);
-    }
-    return total;
-}
-
-int main(void) {
-    const char *msg = "kkkkkk boa";
-
-    printf("\"kk\" com pulo 1, posições:");
-    int a = conta(msg, "kk", 1);
-    printf(" -> %d vezes\n", a);
-
-    printf("\"kk\" com pulo 2, posições:");
-    int b = conta(msg, "kk", strlen("kk"));
-    printf(" -> %d vezes\n", b);
-
-    // strstr devolve NULL quando não acha e o próprio texto para padrão vazio
-    printf("\"haha\": %s\n", strstr(msg, "haha") == NULL ? "NULL" : "achou");
-    printf("\"\": aponta para a posição %td\n", strstr(msg, "") - msg);
-    return 0;
-}
-// Saída:
-// "kk" com pulo 1, posições: 0 1 2 3 4 -> 5 vezes
-// "kk" com pulo 2, posições: 0 2 4 -> 3 vezes
-// "haha": NULL
-// "": aponta para a posição 0
-```
-
-```bash
-gcc ~/LPEDC/material/A313.c -o ~/LPEDC/material/A313 && ~/LPEDC/material/A313
-```
-
-**Exemplo A314 · O pior caso: um código cheio de zeros**
-
-```c
-#include <stdio.h>
-#include <string.h>
-
-// força bruta que só conta: devolve as comparações de letra feitas
-long comparacoes(const char *texto, const char *padrao, int *achados) {
-    int n = (int) strlen(texto);
-    int m = (int) strlen(padrao);
-    long comp = 0;
-    *achados = 0;
-    for (int i = 0; i <= n - m; i++) {
-        int j = 0;
-        while (j < m) {
-            comp++;
-            if (texto[i + j] != padrao[j]) {
-                break;
-            }
-            j++;
-        }
-        if (j == m) {
-            (*achados)++;
-        }
-    }
-    return comp;
-}
-
-int main(void) {
-    // 20 dígitos: dezenove zeros e um 1 no fim (n = 20)
-    const char *codigo = "00000000000000000001";
-    const char *padroes[] = {"10000", "00001", "00000"};
-    int achados;
-
-    for (int k = 0; k < 3; k++) {
-        long c = comparacoes(codigo, padroes[k], &achados);
-        printf("%s: %d ocorrência(s), %3ld comparações\n", padroes[k], achados, c);
-    }
-    printf("teto (n - m + 1) * m = %d\n", (20 - 5 + 1) * 5);
-    return 0;
-}
-// Saída:
-// 10000: 0 ocorrência(s),  16 comparações
-// 00001: 1 ocorrência(s),  80 comparações
-// 00000: 15 ocorrência(s),  80 comparações
-// teto (n - m + 1) * m = 80
-```
-
-```bash
-gcc ~/LPEDC/material/A314.c -o ~/LPEDC/material/A314 && ~/LPEDC/material/A314
-```
+- [`A313.c`](material/A313.c): O strstr e as risadas do grupo
+- [`A314.c`](material/A314.c): O pior caso: um código cheio de zeros
 
 ### Exercícios
 
@@ -398,63 +316,67 @@ RIO: não está na grade
 
 ### Conceito
 
-A central do alarme desarma quando a senha `12123` aparece no teclado. Ela
-não guarda o histórico das teclas: só lembra quanto da senha já foi
-digitado. Você digita `1 2 1 2`, erra e aperta `1`. A central precisa
-recomeçar do zero? A força bruta recomeçaria: voltaria no texto e testaria o
-alinhamento seguinte. Só que as últimas teclas lidas, `1 2 1`, já formam o
-começo da senha, e jogar isso fora é desperdício.
+A central do alarme desarma quando a senha `12123` aparece no teclado. Ela não
+guarda o histórico das teclas. Só lembra quanto da senha já foi digitado. Você
+digita `1 2 1 2`, erra e aperta `1`. A força bruta recomeçaria do zero:
+voltaria no texto e testaria o alinhamento seguinte. Mas as últimas teclas
+lidas, `1 2 1`, já formam o começo da senha. Esquecer isso é desperdício, e a
+central não precisa recomeçar do zero.
 
-O **KMP**, de Knuth, Morris e Pratt, é a busca que nunca volta no texto: lê
-cada letra uma única vez, da esquerda para a direita, e custa **O(n + m)** em
-qualquer caso (KNUTH; MORRIS; PRATT, 1977). O segredo está numa observação
-simples. Se `k` letras já casaram e a próxima falhou, você sabe exatamente o
-que acabou de ler: as últimas `k` letras do texto são `padrao[0..k-1]`. Então
-a pergunta "quanto do que li ainda serve?" depende **só do padrão**, e pode
-ser respondida antes de olhar o texto (CORMEN et al., 2024, cap. 32).
+O **KMP**, de Knuth, Morris e Pratt, é uma busca que nunca volta no texto. Ele
+lê cada letra uma única vez, da esquerda para a direita, e custa **O(n + m)**
+em qualquer caso (KNUTH; MORRIS; PRATT, 1977). A ideia vem de uma observação
+simples. Se `k` letras já casaram, quer dizer, já foram iguais às do padrão, e
+a próxima falhou, você sabe exatamente o que acabou de ler: as últimas `k`
+letras do texto são `padrao[0..k-1]`. Então a pergunta "quanto do que li ainda
+serve?" depende **só do padrão**. Dá para responder antes de olhar o texto
+(CORMEN et al., 2024, cap. 32).
 
-A resposta tem nome. Um **prefixo próprio** de uma string é um pedaço do
-começo dela que não é ela inteira; um **sufixo** é um pedaço do fim. A
+A resposta usa três nomes. Um **prefixo próprio** de uma string é um pedaço do
+começo dela que não é ela inteira. Um **sufixo** é um pedaço do fim. A
 **borda** de uma string é o maior prefixo próprio que também é sufixo
-(SZWARCFITER; MARKENZON, 2010). Em `1212`, o prefixo `12` também fecha a
-string, então a borda é `12`. Em `121`, a borda é `1`. Em `1213`, nenhum
-prefixo próprio termina a string, e a borda é vazia, de tamanho 0. A borda
-diz quanto do casamento sobrevive a uma falha: se a central leu `1212` e a
-próxima tecla não serve, o `12` do fim ainda pode ser o começo da senha.
+(SZWARCFITER; MARKENZON, 2010). Em `1212`, o prefixo `12` também aparece no
+fim da string, então a borda é `12`. Em `121`, a borda é `1`. Em `1213`,
+nenhum prefixo próprio aparece no fim, e a borda é vazia, de tamanho 0. A
+borda diz quanto do casamento continua valendo depois de uma falha. Se a
+central leu `1212` e a próxima tecla não serve, o `12` do fim ainda pode ser o
+começo da senha.
 
 A **tabela π** (pi) guarda a borda de cada começo do padrão: `pi[j]` é o
 tamanho da borda de `padrao[0..j]`. Para `12123`, os pedaços são `1`, `12`,
-`121`, `1212` e `12123`, com bordas de tamanho 0, 0, 1, 2 e 0. Logo
-`pi = [0, 0, 1, 2, 0]`. A tabela se calcula com a mesma lógica da busca: é
-o padrão sendo procurado dentro dele mesmo, em O(m).
+`121`, `1212` e `12123`, com bordas de tamanho 0, 0, 1, 2 e 0. Então
+`pi = [0, 0, 1, 2, 0]`. A tabela é calculada com a mesma lógica da busca: você
+procura o padrão dentro dele mesmo. Isso custa O(m).
 
-Com a tabela pronta, a busca guarda um único número, `k`, quantas letras do
-padrão já casaram. Para cada letra do texto, três coisas podem acontecer. Se
-a letra é `padrao[k]`, o casamento cresce: `k++`. Se não é e `k > 0`, o
-casamento encolhe para a borda, `k = pi[k - 1]`, e a **mesma** letra é
-testada de novo; isso pode se repetir várias vezes, até a letra servir ou
-`k` chegar a 0. Se `k` chega a `m`, achou uma ocorrência, e `k` recua para
-`pi[m - 1]` para não perder ocorrências sobrepostas (CORMEN et al., 2024,
-cap. 32).
+Com a tabela pronta, a busca guarda um único número, `k`, que é quantas letras
+do padrão já casaram. Para cada letra do texto, ela faz o seguinte (CORMEN et
+al., 2024, cap. 32):
+
+1. Se a letra não é `padrao[k]` e `k > 0`, o casamento diminui para a borda:
+   `k = pi[k - 1]`. A **mesma** letra é testada de novo. Isso pode se repetir
+   várias vezes, até a letra servir ou `k` chegar a 0.
+2. Se a letra é `padrao[k]`, o casamento cresce: `k++`.
+3. Se `k` chega a `m`, a busca achou uma ocorrência. Então `k` volta para
+   `pi[m - 1]`, para não perder ocorrências sobrepostas.
 
 ```c
 while (k > 0 && texto[i] != padrao[k]) k = pi[k - 1];
 if (texto[i] == padrao[k]) k++;
 ```
 
-Volte ao alarme. As teclas `1 2 1 2` casam quatro letras, `k = 4`. A quinta
-tecla, `1`, não é o `3` esperado. A central consulta `pi[3] = 2`: o `12` do
-fim continua valendo, e `k` vira 2. Agora o `1` é testado contra
-`padrao[2]`, que é `1`, e casa. O padrão escorregou duas casas sem que a
-central relesse nada.
+Veja isso no alarme. As teclas `1 2 1 2` casam quatro letras, e `k = 4`. A
+quinta tecla, `1`, não é o `3` esperado. A central consulta `pi[3] = 2`: o
+`12` do fim continua valendo, e `k` vira 2. Depois o `1` é testado contra
+`padrao[2]`, que é `1`, e casa. O padrão andou duas posições, e a central não
+releu nenhuma tecla.
 
-Para ver por que o custo é linear, olhe o `k`. Ele sobe no máximo 1 por letra do
-texto, então sobe no máximo `n` vezes no total. Cada recuo o diminui pelo
-menos 1, e ele nunca fica negativo, então não dá para recuar mais vezes do
-que ele subiu. Somando subidas e recuos, a busca faz no máximo `2n`
-comparações. A tabela custa O(m) pelo mesmo argumento, e o total é
-O(n + m). A garantia vale para qualquer texto, inclusive os que levam a
-força bruta ao pior caso.
+O custo é linear, e o motivo está no `k`. Ele sobe no máximo 1 por letra do
+texto, então sobe no máximo `n` vezes no total. Cada recuo diminui o `k` em
+pelo menos 1, e ele nunca fica negativo. Então a busca não pode recuar mais
+vezes do que subiu. Somando subidas e recuos, ela faz no máximo `2n`
+comparações. A tabela custa O(m) pelo mesmo argumento, e o total é O(n + m).
+Essa garantia vale para qualquer texto, até para os que levam a força bruta ao
+pior caso.
 
 > [!WARNING]
 > O recuo é um `while`, não um `if`: depois de `k = pi[k - 1]` a letra pode
@@ -463,11 +385,11 @@ força bruta ao pior caso.
 > tabela (começando em 1, deslocada, com -1): misturar convenções dá erro de
 > um.
 
-### Exemplos de uso
+### Exemplo
 
 A central de um alarme desarma quando a senha `12123` aparece no teclado, sem
-guardar histórico. Com as teclas `1 2 1 2 1 2 3`, a quinta tecla falha, a
-central usa `pi[3] = 2` e o padrão escorrega duas casas; a senha se completa na
+guardar histórico. As teclas são `1 2 1 2 1 2 3`. A quinta tecla falha. A
+central usa `pi[3] = 2`, e o padrão anda duas posições. A senha se completa na
 sétima tecla:
 
 <p align="center"><img src="material/0158-ideia.svg" alt="Diagrama da ideia: KMP" width="858"></p>
@@ -551,7 +473,7 @@ int main(void) {
 
 #### Passo a passo
 
-A tabela π de `12123`; o `k` é a borda do pedaço anterior:
+Esta é a tabela π de `12123`. O `k` é a borda do pedaço anterior:
 
 | j | pedaço `p[0..j]` | `p[j]` vs `p[k]` | k depois | `pi[j]` | borda |
 | --- | --- | --- | --- | --- | --- |
@@ -561,138 +483,18 @@ A tabela π de `12123`; o `k` é a borda do pedaço anterior:
 | 3 | `1212` | `2` vs `2`: sim | 2 | 2 | `12` |
 | 4 | `12123` | `3` vs `1`: não, recua para `pi[1] = 0`; `3` vs `1`: não | 0 | 0 | nenhuma |
 
-Na busca, foram 8 comparações para 7 teclas (uma a mais pelo recuo). A força
-bruta faria 11.
+Na busca, foram 8 comparações para 7 teclas. A comparação a mais vem do recuo.
+A força bruta faria 11.
 
 O recuo é um laço **dentro** do laço do texto e mexe só em `k`. O índice `i`
 nunca anda para trás:
 
 <p align="center"><img src="material/0158-fluxograma.svg" alt="Fluxograma: KMP" width="647"></p>
 
-**Exemplo A315 · Todas as bordas de uma palavra**
+Mais exemplos para rodar:
 
-```c
-#include <stdio.h>
-#include <string.h>
-
-#define MAX 32
-
-void calcula_pi(const char *p, int m, int pi[]) {
-    int k = 0;
-    pi[0] = 0;
-    for (int j = 1; j < m; j++) {
-        while (k > 0 && p[j] != p[k]) {
-            k = pi[k - 1];
-        }
-        if (p[j] == p[k]) {
-            k++;
-        }
-        pi[j] = k;
-    }
-}
-
-// a maior borda de p tem pi[m-1] letras; a borda da borda tem pi[b-1], e assim
-// por diante: seguir a corrente de pi dá TODAS as bordas, da maior à menor
-void mostra_bordas(const char *p) {
-    int m = (int) strlen(p);
-    int pi[MAX];
-    calcula_pi(p, m, pi);
-
-    printf("%-9s pi =", p);
-    for (int j = 0; j < m; j++) {
-        printf(" %d", pi[j]);
-    }
-    printf("   bordas:");
-    int b = pi[m - 1];
-    if (b == 0) {
-        printf(" nenhuma");
-    }
-    while (b > 0) {
-        printf(" \"%.*s\"", b, p);   // as b primeiras letras
-        b = pi[b - 1];
-    }
-    printf("\n");
-}
-
-int main(void) {
-    mostra_bordas("arara");
-    mostra_bordas("ananas");
-    mostra_bordas("aaaa");
-    mostra_bordas("cacaraca");
-    mostra_bordas("brasil");
-    return 0;
-}
-// Saída:
-// arara     pi = 0 0 1 2 3   bordas: "ara" "a"
-// ananas    pi = 0 0 1 2 3 0   bordas: nenhuma
-// aaaa      pi = 0 1 2 3   bordas: "aaa" "aa" "a"
-// cacaraca  pi = 0 0 1 2 0 0 1 2   bordas: "ca"
-// brasil    pi = 0 0 0 0 0 0   bordas: nenhuma
-```
-
-```bash
-gcc ~/LPEDC/material/A315.c -o ~/LPEDC/material/A315 && ~/LPEDC/material/A315
-```
-
-**Exemplo A316 · O refrão que se repete**
-
-```c
-#include <stdio.h>
-#include <string.h>
-
-#define MAX 32
-
-void calcula_pi(const char *p, int m, int pi[]) {
-    int k = 0;
-    pi[0] = 0;
-    for (int j = 1; j < m; j++) {
-        while (k > 0 && p[j] != p[k]) {
-            k = pi[k - 1];
-        }
-        if (p[j] == p[k]) {
-            k++;
-        }
-        pi[j] = k;
-    }
-}
-
-// a string é um pedaço repetido? Se a maior borda tem b letras, a string
-// "anda" de m - b em m - b: esse é o menor período. Se ele divide m, a
-// string inteira é o pedaço do começo repetido m / período vezes.
-void analisa(const char *s) {
-    int m = (int) strlen(s);
-    int pi[MAX];
-    calcula_pi(s, m, pi);
-    int periodo = m - pi[m - 1];
-
-    if (periodo < m && m % periodo == 0) {
-        printf("%-12s = \"%.*s\" x %d\n", s, periodo, s, m / periodo);
-    } else {
-        printf("%-12s não é repetição (período %d)\n", s, periodo);
-    }
-}
-
-int main(void) {
-    analisa("chachacha");
-    analisa("bombom");
-    analisa("lelele");
-    analisa("tictac");
-    analisa("arara");      // "ar" de novo e de novo, mas sobra um "a"
-    analisa("xxxxxxxx");
-    return 0;
-}
-// Saída:
-// chachacha    = "cha" x 3
-// bombom       = "bom" x 2
-// lelele       = "le" x 3
-// tictac       não é repetição (período 6)
-// arara        não é repetição (período 2)
-// xxxxxxxx     = "x" x 8
-```
-
-```bash
-gcc ~/LPEDC/material/A316.c -o ~/LPEDC/material/A316 && ~/LPEDC/material/A316
-```
+- [`A315.c`](material/A315.c): Todas as bordas de uma palavra
+- [`A316.c`](material/A316.c): O refrão que se repete
 
 ### Exercícios
 
@@ -779,36 +581,38 @@ bruta e o KMP leem todas as letras do texto, uma por uma. Dá para ler
 **menos** do que isso, se você olhar primeiro para o lugar certo.
 
 A ideia é comparar o padrão **da direita para a esquerda**. Encoste o padrão
-no texto e olhe primeiro a letra do texto que está sob a **última** casa do
-padrão. Se essa letra nem existe no padrão, nenhum alinhamento que a cubra
-pode dar certo, e o padrão pode pular `m` casas de uma vez (FEOFILOFF, 2009,
-cap. 13). Procurando "MANGA" (`m = 5`), se sob a última casa aparece um `E`,
-você avança cinco posições sem olhar as outras quatro letras.
+no texto e olhe primeiro a letra do texto que está sob a **última** posição do
+padrão. Se essa letra nem existe no padrão, nenhum alinhamento que passe por
+ela pode dar certo. Então o padrão pode pular `m` posições de uma vez
+(FEOFILOFF, 2009, cap. 13). Procurando "MANGA" (`m = 5`), se sob a última
+posição aparece um `E`, você avança cinco posições sem olhar as outras quatro
+letras.
 
-Se a letra existe no padrão, ela pode fazer parte de uma ocorrência, e o
-salto tem de ser menor. O **algoritmo de Horspool** move o padrão até
-que a ocorrência **mais à direita** dessa letra no padrão fique exatamente
-sob ela (HORSPOOL, 1980). Ele é uma versão simplificada do **Boyer-Moore**,
-de quem ele herda a comparação da direita para a esquerda.
+Se a letra existe no padrão, ela pode fazer parte de uma ocorrência, e o salto
+tem de ser menor. O **algoritmo de Horspool** move o padrão até que a
+ocorrência **mais à direita** dessa letra no padrão fique exatamente sob ela
+(HORSPOOL, 1980). Ele é uma versão simplificada do **Boyer-Moore**, que também
+compara da direita para a esquerda.
 
-Os saltos dependem só do padrão, e por isso ficam numa **tabela de saltos**
-calculada antes da busca. Como uma letra em C é um byte, a tabela tem uma
-casa para cada um dos 256 valores possíveis. Ela se monta em dois passos
-(ZIVIANI, 2010, cap. 8). Primeiro, toda letra recebe `m`, o salto de quem
-não está no padrão. Depois, para cada `j` de 0 até `m - 2`,
-`salto[padrao[j]] = m - 1 - j`, a distância da posição `j` até a última
-casa. Como `j` cresce, uma letra repetida fica com o valor da ocorrência mais
-à direita, que é o menor salto e o mais seguro.
+Os saltos dependem só do padrão. Por isso ficam numa **tabela de saltos**,
+calculada antes da busca. Uma letra em C é um byte, então a tabela tem uma
+posição para cada um dos 256 valores possíveis. Ela é montada em dois passos
+(ZIVIANI, 2010, cap. 8). Primeiro, toda letra recebe `m`, que é o salto de
+quem não está no padrão. Depois, para cada `j` de 0 até `m - 2`,
+`salto[padrao[j]] = m - 1 - j`, que é a distância da posição `j` até a última
+posição. Como `j` cresce, uma letra repetida fica com o valor da ocorrência
+mais à direita. Esse é o menor salto, e o mais seguro, porque um salto maior
+poderia passar por cima de uma ocorrência.
 
-Para "MANGA", o `M` está na posição 0 e salta `5 - 1 - 0 = 4`; o primeiro
-`A` daria 3, o `N` dá 2 e o `G` dá 1. O último `A`, na posição 4, fica de
-fora: seu salto seria 0, e a busca não sairia do lugar. Assim, a tabela fica
+Para "MANGA", o `M` está na posição 0 e salta `5 - 1 - 0 = 4`. O primeiro `A`
+dá 3, o `N` dá 2 e o `G` dá 1. O último `A`, na posição 4, fica de fora: o
+salto dele seria 0, e a busca não sairia do lugar. Assim, a tabela fica
 M = 4, A = 3, N = 2, G = 1, e 5 para todas as outras letras.
 
-A busca em si é curta. Em cada alinhamento `i`, compare de `j = m - 1` para
-trás enquanto as letras baterem. Achando ou não, o próximo alinhamento é
-`i + salto[texto[i + m - 1]]`: quem decide o salto é sempre a letra do texto
-sob a última casa do padrão.
+A busca é curta. Em cada alinhamento `i`, compare de `j = m - 1` para trás
+enquanto as letras forem iguais. Achando ou não, o próximo alinhamento é
+`i + salto[texto[i + m - 1]]`. Quem decide o salto é sempre a letra do texto
+sob a última posição do padrão.
 
 ```c
 while (i <= n - m) {
@@ -819,18 +623,18 @@ while (i <= n - m) {
 }
 ```
 
-O ganho aparece com alfabeto grande, como o das letras e sinais de um texto
-comum. A maioria das letras do texto não está no padrão, o salto fica perto
-de `m` e a busca olha mais ou menos `n / m` letras. Daí uma propriedade que
-surpreende: quanto **maior** o padrão, **mais rápida** a busca (ZIVIANI,
-2010, cap. 8). O A317 mede isso. O pior caso, porém, continua O(n·m):
-procurar "baaa" num texto só de `a` compara quatro letras e salta só uma
-casa por alinhamento (E952).
+O ganho aparece quando o alfabeto é grande, como o das letras e sinais de um
+texto comum. Nesse caso, a maioria das letras do texto não está no padrão.
+Então o salto fica perto de `m`, e a busca olha mais ou menos `n / m` letras.
+Disso sai uma propriedade: quanto **maior** o padrão, **mais rápida** a busca
+(ZIVIANI, 2010, cap. 8). O A317 mede isso. Mas o pior caso continua O(n·m).
+Procurar "baaa" num texto só de `a` compara quatro letras e salta só uma
+posição por alinhamento (E952).
 
-O Boyer-Moore completo acrescenta uma segunda tabela, a do **bom sufixo**,
-que aproveita as letras que já casaram e garante busca linear. O Horspool
-abre mão dessa garantia em troca de um código de poucas linhas, que no texto
-do dia a dia é tão rápido quanto.
+O Boyer-Moore completo tem uma segunda tabela, a do **bom sufixo**. Ela
+aproveita as letras que já casaram e garante busca linear. O Horspool não tem
+essa garantia. Em troca, o código dele tem poucas linhas, e em texto do dia a
+dia ele é tão rápido quanto o Boyer-Moore.
 
 > [!WARNING]
 > O índice da tabela tem que ser `unsigned char`. Em UTF-8, o `ã` começa com
@@ -838,11 +642,11 @@ do dia a dia é tão rápido quanto.
 > fora do vetor sem erro de compilação. Converta: `salto[(unsigned char) c]`.
 > E não ponha a última letra do padrão na tabela.
 
-### Exemplos de uso
+### Exemplo
 
 Procure "MANGA" (`m = 5`) na placa "A BANCA VENDE MANGA" (19 letras). Os saltos
-são M = 4, A = 3, N = 2, G = 1 e 5 para as outras; o padrão salta 2, 3, 5 e 4
-até casar no alinhamento 14:
+são M = 4, A = 3, N = 2, G = 1 e 5 para as outras letras. O padrão salta 2, 3,
+5 e 4, até casar no alinhamento 14:
 
 <p align="center"><img src="material/0159-ideia.svg" alt="Diagrama da ideia: Horspool" width="865"></p>
 
@@ -913,7 +717,8 @@ int main(void) {
 
 #### Passo a passo
 
-Os cinco alinhamentos; a última letra de `texto[i..i+4]` decide o salto:
+A tabela mostra os cinco alinhamentos. A última letra de `texto[i..i+4]`
+decide o salto:
 
 | i | janela | comparações (da direita) | última letra | salto |
 | --- | --- | --- | --- | --- |
@@ -923,150 +728,15 @@ Os cinco alinhamentos; a última letra de `texto[i..i+4]` decide o salto:
 | 10 | `NDE M` | 1 | `M` | 4 |
 | 14 | `MANGA` | 5: **achou** | `A` | 3 (passa do fim) |
 
-Foram 10 comparações; a força bruta faz 19. O passo do `i` vem da tabela,
-pela última letra da janela:
+Foram 10 comparações, e a força bruta faz 19. No fluxograma, o quanto o `i`
+avança vem da tabela, pela última letra da janela:
 
 <p align="center"><img src="material/0159-fluxograma.svg" alt="Fluxograma: Horspool" width="495"></p>
 
-**Exemplo A317 · Padrão comprido, busca mais rápida**
+Mais exemplos para rodar:
 
-```c
-#include <stdio.h>
-#include <string.h>
-
-#define ALFABETO 256
-#define TAM 4000
-
-// força bruta: devolve as comparações de letra
-long forca_bruta(const char *t, int n, const char *p, int m) {
-    long comp = 0;
-    for (int i = 0; i <= n - m; i++) {
-        int j = 0;
-        while (j < m) {
-            comp++;
-            if (t[i + j] != p[j]) {
-                break;
-            }
-            j++;
-        }
-    }
-    return comp;
-}
-
-// Horspool: devolve as comparações de letra
-long horspool(const char *t, int n, const char *p, int m) {
-    int salto[ALFABETO];
-    for (int c = 0; c < ALFABETO; c++) {
-        salto[c] = m;
-    }
-    for (int j = 0; j < m - 1; j++) {
-        salto[(unsigned char) p[j]] = m - 1 - j;
-    }
-    long comp = 0;
-    int i = 0;
-    while (i <= n - m) {
-        int j = m - 1;
-        while (j >= 0) {
-            comp++;
-            if (t[i + j] != p[j]) {
-                break;
-            }
-            j--;
-        }
-        i += salto[(unsigned char) t[i + m - 1]];
-    }
-    return comp;
-}
-
-int main(void) {
-    // um texto de 2800 letras: a mesma frase de 28 letras, 100 vezes
-    char texto[TAM] = "";
-    for (int r = 0; r < 100; r++) {
-        strcat(texto, "o rato roeu a roupa do rei. ");
-    }
-    int n = (int) strlen(texto);
-
-    // nenhum destes padrões aparece: as duas buscas varrem o texto todo
-    const char *padroes[] = {"rua", "rainha", "rei de roma", "a rainha roeu a ropa"};
-    printf("n = %d\n", n);
-    for (int k = 0; k < 4; k++) {
-        int m = (int) strlen(padroes[k]);
-        printf("m = %2d: força bruta %5ld, Horspool %5ld\n", m,
-               forca_bruta(texto, n, padroes[k], m), horspool(texto, n, padroes[k], m));
-    }
-    return 0;
-}
-// Saída:
-// n = 2800
-// m =  3: força bruta  3198, Horspool  1200
-// m =  6: força bruta  3294, Horspool   598
-// m = 11: força bruta  3387, Horspool   546
-// m = 20: força bruta  3376, Horspool   498
-```
-
-```bash
-gcc ~/LPEDC/material/A317.c -o ~/LPEDC/material/A317 && ~/LPEDC/material/A317
-```
-
-**Exemplo A318 · Acentos são bytes: por que unsigned char**
-
-```c
-#include <stdio.h>
-#include <string.h>
-
-#define ALFABETO 256
-
-int main(void) {
-    const char *texto = "informação e ação";
-    const char *padrao = "ação";
-    int n = (int) strlen(texto);
-    int m = (int) strlen(padrao);
-
-    // em UTF-8, 'ç' e 'ã' ocupam 2 bytes cada: "ação" tem 4 letras e 6 bytes
-    printf("strlen(\"ação\") = %d bytes:", m);
-    for (int j = 0; j < m; j++) {
-        printf(" %d", padrao[j]);                  // char com sinal: negativo
-    }
-    printf("\ncomo unsigned char:      ");
-    for (int j = 0; j < m; j++) {
-        printf(" %d", (unsigned char) padrao[j]);  // de 0 a 255: índice válido
-    }
-    printf("\n");
-
-    int salto[ALFABETO];
-    for (int c = 0; c < ALFABETO; c++) {
-        salto[c] = m;
-    }
-    for (int j = 0; j < m - 1; j++) {
-        salto[(unsigned char) padrao[j]] = m - 1 - j;
-    }
-    printf("saltos: 'a'=%d 0xC3=%d 0xA7=%d 0xA3=%d outras=%d\n",
-           salto['a'], salto[0xC3], salto[0xA7], salto[0xA3], salto['z']);
-
-    int i = 0;
-    while (i <= n - m) {
-        int j = m - 1;
-        while (j >= 0 && texto[i + j] == padrao[j]) {
-            j--;
-        }
-        if (j < 0) {
-            printf("achou no byte %d\n", i);
-        }
-        i += salto[(unsigned char) texto[i + m - 1]];
-    }
-    return 0;
-}
-// Saída:
-// strlen("ação") = 6 bytes: 97 -61 -89 -61 -93 111
-// como unsigned char:       97 195 167 195 163 111
-// saltos: 'a'=5 0xC3=2 0xA7=3 0xA3=1 outras=6
-// achou no byte 6
-// achou no byte 15
-```
-
-```bash
-gcc ~/LPEDC/material/A318.c -o ~/LPEDC/material/A318 && ~/LPEDC/material/A318
-```
+- [`A317.c`](material/A317.c): Padrão comprido, busca mais rápida
+- [`A318.c`](material/A318.c): Acentos são bytes: por que unsigned char
 
 ### Exercícios
 
@@ -1146,29 +816,30 @@ FRANGO: Horspool  9 alinhamentos, Sunday  8 (achou 0 e 0)
 ### Conceito
 
 Você tem dois arquivos de 1 GB e quer saber se são iguais. Comparar byte a
-byte funciona, mas existe um atalho: calcular um **hash** de cada um, um
-número pequeno que resume o conteúdo (hashing, assunto 0105). O hash
-funciona como uma **impressão digital**. Se os hashes diferem, os arquivos
-com certeza diferem. Se batem, os arquivos provavelmente são iguais, e só
-então vale conferir byte a byte.
+byte funciona, mas existe um atalho. Você calcula um **hash** de cada um, quer
+dizer, um número pequeno que resume o conteúdo (hashing, assunto 0105). O hash
+funciona como uma **impressão digital**. Se os hashes são diferentes, os
+arquivos com certeza são diferentes. Se são iguais, os arquivos provavelmente
+são iguais, e só nesse caso você confere byte a byte.
 
-O **algoritmo de Rabin-Karp** leva essa ideia para a busca de padrão
-(KARP; RABIN, 1987). Ele calcula o hash do padrão uma vez. Depois calcula o
-hash de cada **janela** do texto, isto é, de cada trecho de `m` letras
-seguidas, e só compara letra a letra quando o hash da janela bate com o do
-padrão. A maioria das janelas é descartada por uma única comparação de
+O **algoritmo de Rabin-Karp** usa essa ideia na busca de padrão (KARP; RABIN,
+1987). Primeiro ele calcula o hash do padrão, uma vez só. Depois calcula o
+hash de cada **janela** do texto, quer dizer, de cada trecho de `m` letras
+seguidas. Ele só compara letra a letra quando o hash da janela é igual ao do
+padrão. A maioria das janelas é descartada com uma única comparação de
 números.
 
-Há um obstáculo. Calcular o hash de uma janela do zero custa `m` passos, e
-com `n - m + 1` janelas o custo volta ao O(n·m) da força bruta. A saída é o
-**hash rolante**: a janela seguinte é quase a mesma, perde uma letra à
-esquerda e ganha outra à direita, e o hash novo pode sair do antigo em O(1)
-(CORMEN et al., 2024, cap. 32).
+Isso tem um problema. Calcular o hash de uma janela do zero custa `m` passos.
+Com `n - m + 1` janelas, o custo volta ao O(n·m) da força bruta. A solução é o
+**hash rolante**. A janela seguinte é quase igual à atual: perde uma letra à
+esquerda e ganha outra à direita. Por isso dá para calcular o hash novo a
+partir do antigo em O(1) (CORMEN et al., 2024, cap. 32).
 
-Veja com dígitos, que é mais fácil. No texto `2718`, com `m = 3`, a primeira
-janela `271` é o número 271. A próxima, `718`, sai assim: tire o dígito que
-sai, multiplicado pelo peso dele (`2 · 100`), desloque uma casa
-multiplicando por 10 e some o dígito que entra.
+Com dígitos fica mais fácil de ver. No texto `2718`, com `m = 3`, a primeira
+janela `271` é o número 271. Para chegar à próxima, `718`, são três passos.
+Primeiro, tire o dígito que sai, multiplicado pelo peso dele (`2 · 100`).
+Depois, multiplique por 10, para deslocar uma posição. Por fim, some o dígito
+que entra.
 
 ```c
 // janela 271 -> janela 718
@@ -1176,30 +847,30 @@ int nova = (271 - 2 * 100) * 10 + 8;   // 718
 ```
 
 O peso do dígito que sai é `10^(m-1)`, calculado uma vez antes da busca.
-Com letras a conta é a mesma, só que na base 256, já que cada letra é um
+Com letras a conta é a mesma, só que na base 256, porque cada letra é um
 byte.
 
-Só que um número de `m` letras na base 256 fica enorme e estoura qualquer
-tipo inteiro do C. Por isso toda conta é feita **módulo um primo `q`**:
-guarda-se só o resto da divisão por `q`, e as somas e multiplicações
-continuam funcionando sobre os restos (SEDGEWICK; WAYNE, 2011). Com letras,
-`q` deve ser um primo grande, como 1.000.003, e as contas vão em `long long`
-(assunto 0003), porque o produto de dois restos estoura um `int`, e overflow
-de inteiro com sinal é comportamento indefinido.
+Um número de `m` letras na base 256 fica enorme e estoura qualquer tipo
+inteiro do C. Por isso toda conta é feita **módulo um primo `q`**. Você guarda
+só o resto da divisão por `q`, e as somas e multiplicações continuam dando
+certo com os restos (SEDGEWICK; WAYNE, 2011). Com letras, `q` deve ser um
+primo grande, como 1.000.003, e as contas usam `long long` (assunto 0003). O
+motivo é que o produto de dois restos estoura um `int`, e overflow de inteiro
+com sinal é comportamento indefinido.
 
-O resto tem um preço. Janelas diferentes podem deixar o mesmo resto: com
-`q = 13`, `182` e `845` deixam resto 0. Isso é uma **colisão**, também
-chamada de **falso positivo**: o hash diz "talvez", e a janela não é o
-padrão. Por isso a conferência letra a letra nunca pode ser pulada. Quanto
-maior o `q`, mais raras as colisões; o A319 mostra os falsos positivos
-caindo de 48 para 0 conforme o `q` cresce.
+Usar o resto tem um custo. Janelas diferentes podem deixar o mesmo resto: com
+`q = 13`, `182` e `845` deixam resto 0. Isso é uma **colisão**, também chamada
+de **falso positivo**. O hash diz "talvez", mas a janela não é o padrão. Por
+isso você nunca pode pular a conferência letra a letra. Quanto maior o `q`,
+mais raras são as colisões. O A319 mostra os falsos positivos caindo de 48
+para 0 conforme o `q` cresce.
 
-O custo segue dessas duas peças. Com `q` grande, quase nenhuma janela pede
-conferência, e a busca custa O(n + m) na média. No pior caso, se toda janela
-colidir, cada uma pede `m` comparações, e o custo volta a O(n·m) (CORMEN et
-al., 2024, cap. 32). O ponto forte do Rabin-Karp é outro: como ele trata o
-texto como números, procurar vários padrões de mesmo tamanho ao mesmo tempo
-custa quase o mesmo que procurar um.
+O custo vem dessas duas partes, o hash rolante e as colisões. Com `q` grande,
+quase nenhuma janela pede conferência, e a busca custa O(n + m) na média. No
+pior caso, toda janela colide. Aí cada uma pede `m` comparações, e o custo
+volta a O(n·m) (CORMEN et al., 2024, cap. 32). O ponto forte do Rabin-Karp é
+outro. Ele trata o texto como números. Por isso procurar vários padrões de
+mesmo tamanho ao mesmo tempo custa quase o mesmo que procurar um.
 
 > [!WARNING]
 > Em C, o resto de número negativo é negativo: `-7 % 13` vale `-7`, não `6`.
@@ -1207,11 +878,11 @@ custa quase o mesmo que procurar um.
 > bate com o do padrão: a busca **perde ocorrências** sem erro. Por isso a
 > linha é `(ht - t[i] * pot % Q + Q) % Q`.
 
-### Exemplos de uso
+### Exemplo
 
 Procure `182` em `2718281828459` com `q = 13`, pequeno de propósito. O hash do
-padrão é 0, e nas 11 janelas o 0 aparece três vezes: duas são o `182` e uma é o
-`845`, um falso positivo:
+padrão é 0. Nas 11 janelas, o hash 0 aparece três vezes. Duas são o `182`, e
+uma é o `845`, um falso positivo:
 
 <p align="center"><img src="material/0160-ideia.svg" alt="Diagrama da ideia: Rabin-Karp" width="870"></p>
 
@@ -1292,7 +963,8 @@ int main(void) {
 
 #### Passo a passo
 
-A primeira rolada, de `271` (hash 11) para `718`. O `pot` é `10² % 13 = 9`:
+A tabela mostra a primeira vez que o hash rola, de `271` (hash 11) para `718`.
+O `pot` é `10² % 13 = 9`:
 
 | Passo | Conta | Resultado |
 | --- | --- | --- |
@@ -1300,163 +972,15 @@ A primeira rolada, de `271` (hash 11) para `718`. O `pot` é `10² % 13 = 9`:
 | desloca e põe o 8 | `(6 · 10 + 8) % 13 = 68 % 13` | **3** |
 | confere do zero | `718 % 13 = 718 - 715` | 3 |
 
-São duas operações por janela, com qualquer `m`. A conferência letra a letra
-quase nunca roda quando `q` é grande:
+São duas operações por janela, com qualquer `m`. Quando `q` é grande, a
+conferência letra a letra quase nunca roda:
 
 <p align="center"><img src="material/0160-fluxograma.svg" alt="Fluxograma: Rabin-Karp" width="677"></p>
 
-**Exemplo A319 · O tamanho do primo e os alarmes falsos**
+Mais exemplos para rodar:
 
-```c
-#include <stdio.h>
-#include <string.h>
-
-#define BASE 256  // cada byte é um "dígito" na base 256
-
-int iguais(const char *t, const char *p, int m) {
-    for (int j = 0; j < m; j++) {
-        if (t[j] != p[j]) {
-            return 0;
-        }
-    }
-    return 1;
-}
-
-// Rabin-Karp com módulo q; conta ocorrências e falsos positivos
-void rabin_karp(const char *t, const char *p, long long q) {
-    int n = (int) strlen(t);
-    int m = (int) strlen(p);
-    long long pot = 1, hp = 0, ht = 0;
-    for (int j = 0; j < m - 1; j++) {
-        pot = pot * BASE % q;
-    }
-    for (int j = 0; j < m; j++) {
-        hp = (hp * BASE + (unsigned char) p[j]) % q;
-        ht = (ht * BASE + (unsigned char) t[j]) % q;
-    }
-    int achados = 0, falsos = 0;
-    for (int i = 0; i <= n - m; i++) {
-        if (ht == hp) {
-            if (iguais(t + i, p, m)) {
-                achados++;
-            } else {
-                falsos++;            // hash igual, letras diferentes
-            }
-        }
-        if (i < n - m) {
-            ht = (ht - (unsigned char) t[i] * pot % q + q) % q;
-            ht = (ht * BASE + (unsigned char) t[i + m]) % q;
-        }
-    }
-    printf("q = %7lld: %d ocorrências, %2d falsos positivos\n", q, achados, falsos);
-}
-
-int main(void) {
-    const char *cronica =
-        "na feira de domingo a barraca do seu jorge vende pastel de queijo e caldo de cana, "
-        "a dona rita grita o preco da banana e do abacaxi, o menino do pastel corre com a bandeja, "
-        "o fiscal confere a balanca, a fila do caldo de cana dobra a esquina e o sol de meio dia "
-        "derrete o gelo do isopor enquanto o radio toca um samba antigo perto da banca de peixe";
-
-    printf("%zu letras\n", strlen(cronica));
-    long long primos[] = {7, 11, 101, 1009, 1000003};
-    for (int k = 0; k < 5; k++) {
-        rabin_karp(cronica, "caldo de cana", primos[k]);
-    }
-    return 0;
-}
-// Saída:
-// 347 letras
-// q =       7: 2 ocorrências, 48 falsos positivos
-// q =      11: 2 ocorrências, 28 falsos positivos
-// q =     101: 2 ocorrências,  4 falsos positivos
-// q =    1009: 2 ocorrências,  0 falsos positivos
-// q = 1000003: 2 ocorrências,  0 falsos positivos
-```
-
-```bash
-gcc ~/LPEDC/material/A319.c -o ~/LPEDC/material/A319 && ~/LPEDC/material/A319
-```
-
-**Exemplo A320 · Vários padrões numa passada só: o filtro de spoiler**
-
-```c
-#include <stdio.h>
-#include <string.h>
-
-#define BASE 256
-#define Q 1000003LL
-#define NPAD 3
-
-long long hash(const char *s, int m) {
-    long long h = 0;
-    for (int j = 0; j < m; j++) {
-        h = (h * BASE + (unsigned char) s[j]) % Q;
-    }
-    return h;
-}
-
-int iguais(const char *t, const char *p, int m) {
-    for (int j = 0; j < m; j++) {
-        if (t[j] != p[j]) {
-            return 0;
-        }
-    }
-    return 1;
-}
-
-int main(void) {
-    // todos os padrões têm o MESMO tamanho: a janela rolante é uma só
-    const char *proibidas[NPAD] = {"final", "morre", "vilao"};
-    char msg[] = "sem spoiler: no final o vilao morre? nao conto, mas o final e bom";
-    int n = (int) strlen(msg);
-    int m = 5;
-
-    long long hp[NPAD];
-    for (int k = 0; k < NPAD; k++) {
-        hp[k] = hash(proibidas[k], m);   // um hash por padrão, antes da busca
-    }
-    long long pot = 1;
-    for (int j = 0; j < m - 1; j++) {
-        pot = pot * BASE % Q;
-    }
-
-    long long ht = hash(msg, m);
-    int marcar[sizeof msg] = {0};        // onde começa cada palavra proibida
-    for (int i = 0; i <= n - m; i++) {
-        for (int k = 0; k < NPAD; k++) {
-            if (ht == hp[k] && iguais(msg + i, proibidas[k], m)) {
-                printf("\"%s\" na posição %d\n", proibidas[k], i);
-                marcar[i] = 1;
-            }
-        }
-        if (i < n - m) {
-            ht = (ht - (unsigned char) msg[i] * pot % Q + Q) % Q;
-            ht = (ht * BASE + (unsigned char) msg[i + m]) % Q;
-        }
-    }
-    // só depois da busca troca as letras: trocar antes mudaria as janelas
-    for (int i = 0; i < n; i++) {
-        if (marcar[i]) {
-            for (int j = 0; j < m; j++) {
-                msg[i + j] = '*';
-            }
-        }
-    }
-    printf("%s\n", msg);
-    return 0;
-}
-// Saída:
-// "final" na posição 16
-// "vilao" na posição 24
-// "morre" na posição 30
-// "final" na posição 54
-// sem spoiler: no ***** o ***** *****? nao conto, mas o ***** e bom
-```
-
-```bash
-gcc ~/LPEDC/material/A320.c -o ~/LPEDC/material/A320 && ~/LPEDC/material/A320
-```
+- [`A319.c`](material/A319.c): O tamanho do primo e os alarmes falsos
+- [`A320.c`](material/A320.c): Vários padrões numa passada só: o filtro de spoiler
 
 ### Exercícios
 
@@ -1538,17 +1062,17 @@ polinomial: 2 verificações, 2 ocorrências
 ### Conceito
 
 O síndico quer ler só os avisos do condomínio que falam da garagem. No
-terminal, `grep garagem avisos.txt` resolve: o **grep** é o programa que
+terminal, `grep garagem avisos.txt` resolve. O **grep** é o programa que
 mostra as linhas de um arquivo que contêm um padrão (KERNIGHAN; RITCHIE,
-1989). Aqui você monta um mini-grep com os quatro algoritmos do módulo e
-usa o próprio programa para medir qual deles trabalha menos. O seu grep
-trata só **padrões fixos**, palavras exatas, sem os curingas do grep de
-verdade.
+1989). Neste assunto você monta um mini-grep com os quatro algoritmos do
+módulo. Depois usa o próprio programa para medir qual deles trabalha menos. O
+seu grep só aceita **padrões fixos**, quer dizer, palavras exatas, sem os
+curingas do grep de verdade.
 
-Para trocar de algoritmo sem reescrever o programa, os quatro precisam
-aceitar os mesmos parâmetros e devolver a mesma coisa. Eles ficam num TAD,
-com a interface em `padroes.h` e a implementação em `padroes.c`, todos com a
-mesma **assinatura**, a lista de tipos dos parâmetros e do retorno:
+Para trocar de algoritmo sem reescrever o programa, os quatro precisam receber
+os mesmos parâmetros e devolver a mesma coisa. Eles ficam num TAD, com a
+interface em `padroes.h` e a implementação em `padroes.c`. Todos têm a mesma
+**assinatura**, que é a lista de tipos dos parâmetros e do retorno:
 
 ```c
 typedef int (*Busca)(const char *texto, int n, const char *padrao, int m,
@@ -1560,35 +1084,36 @@ int pb_horspool(...);
 int pb_rabin_karp(...);
 ```
 
-Cada função devolve quantas ocorrências achou. As posições das primeiras
-`max` ocorrências vão no vetor `pos`; se `pos` for `NULL`, a função só
-conta. O último parâmetro é um contador: a função **soma** em
-`*comparacoes` as comparações de letra que fez, em vez de zerar. Assim, ao
-chamar a busca linha a linha, o contador acumula o custo do arquivo inteiro.
+Cada função devolve quantas ocorrências achou. As posições das primeiras `max`
+ocorrências vão para o vetor `pos`. Se `pos` for `NULL`, a função só conta. O
+último parâmetro é um contador. A função **soma** em `*comparacoes` as
+comparações de letra que fez, em vez de zerar. Assim, quando você chama a
+busca linha a linha, o contador junta o custo do arquivo inteiro.
 
-O `typedef` da primeira linha cria o tipo `Busca`, um **ponteiro para
-função** (assunto 0050): uma variável que guarda o endereço de uma função e
-permite chamá-la depois (KERNIGHAN; RITCHIE, 1989). Qualquer um dos quatro
-algoritmos cabe numa variável `Busca`, porque todos têm a assinatura certa.
-Com um vetor de structs `{nome, busca}`, cada posição guarda o nome de um
-algoritmo e o ponteiro para ele, e trocar de algoritmo vira trocar o índice:
-`algs[a].busca(...)`.
+O `typedef` da primeira linha cria o tipo `Busca`, um **ponteiro para função**
+(assunto 0050). É uma variável que guarda o endereço de uma função e deixa
+você chamar essa função depois (KERNIGHAN; RITCHIE, 1989). Qualquer um dos
+quatro algoritmos cabe numa variável `Busca`, porque todos têm a assinatura
+certa. O programa usa um vetor de structs `{nome, busca}`. Cada posição guarda
+o nome de um algoritmo e o ponteiro para ele. Então, para trocar de algoritmo,
+você só troca o índice: `algs[a].busca(...)`.
 
-Para comparar os quatro, o programa conta **comparações de letra**. Esse
-número é um cronômetro que não depende da máquina: dá o mesmo resultado no
-seu computador e no de qualquer outra pessoa. Só que ele não é tempo. O
-Rabin-Karp troca comparações de letra por multiplicações e restos, que o
-contador não vê, e o Horspool consulta a tabela de saltos a cada
-alinhamento. Para medir tempo de verdade, use `clock()`, de `<time.h>`, que
-devolve o tempo de processador em tiques: a diferença entre duas chamadas,
-dividida por `CLOCKS_PER_SEC`, dá segundos. Meça trechos grandes, de
-milhões de letras, porque uma busca curta termina antes de o relógio andar.
-E cuidado com a otimização: com `-O2`, o `gcc` pode apagar uma busca cujo
+Para comparar os quatro, o programa conta **comparações de letra**. Essa
+medida não depende da máquina: dá o mesmo resultado no seu computador e no de
+qualquer outra pessoa. Mas ela não é tempo. O Rabin-Karp troca comparações de
+letra por multiplicações e restos, que o contador não conta. O Horspool
+consulta a tabela de saltos a cada alinhamento, e isso também fica de fora.
+
+Para medir tempo de verdade, use `clock()`, de `<time.h>`. Ela devolve o tempo
+de processador em tiques. A diferença entre duas chamadas, dividida por
+`CLOCKS_PER_SEC`, dá o tempo em segundos. Meça trechos grandes, de milhões de
+letras, porque uma busca curta termina antes de o relógio mudar. Tome cuidado
+também com a otimização: com `-O2`, o `gcc` pode apagar uma busca cujo
 resultado ninguém usa. Por isso o A321 imprime o total achado.
 
-Nenhum dos quatro vence sempre, e a tabela resume quando cada um compensa.
-O **preparo** é o que o algoritmo calcula antes de ler o texto; a **memória
-extra** é o que ele guarda além do texto e do padrão:
+Nenhum dos quatro é o melhor em todos os casos. A tabela resume quando cada
+um compensa. O **preparo** é o que o algoritmo calcula antes de ler o texto. A
+**memória extra** é o que ele guarda além do texto e do padrão:
 
 | | preparo | memória extra | pior caso | caso comum | ponto forte |
 | --- | --- | --- | --- | --- | --- |
@@ -1597,11 +1122,11 @@ extra** é o que ele guarda além do texto e do padrão:
 | Horspool | saltos, O(256 + m) | 256 inteiros | O(n·m) | perto de `n / m` | pula letras; melhora com padrão longo |
 | Rabin-Karp | hash do padrão, O(m) | nenhuma | O(n·m) | O(n + m) | vários padrões de uma vez; texto como números |
 
-Repare na coluna do caso comum. Num texto do dia a dia, a força bruta
-falha logo na primeira letra de quase todo alinhamento, e o KMP, que paga o
-preço de recuar, pode fazer até mais comparações que ela. O KMP só mostra a
-vantagem quando o texto tem muita repetição parcial do padrão. O Horspool,
-que pula letras, costuma ser o mais rápido em texto comum.
+Olhe a coluna do caso comum. Num texto do dia a dia, a força bruta falha na
+primeira letra de quase todo alinhamento. O KMP faz comparações a mais quando
+recua, e por isso pode fazer até mais comparações que ela. A vantagem do KMP
+só aparece quando o texto repete muitos pedaços do começo do padrão. O
+Horspool, que pula letras, costuma ser o mais rápido em texto comum.
 
 > [!WARNING]
 > Os algoritmos trabalham com **bytes**, não com letras. Em UTF-8,
@@ -1609,11 +1134,11 @@ que pula letras, costuma ser o mais rápido em texto comum.
 > byte, e "garagem" não acha "GARAGEM", porque maiúscula e minúscula são
 > bytes diferentes (E963 e E951).
 
-### Exemplos de uso
+### Exemplo
 
-O síndico quer os avisos do condomínio que falam da garagem. São 8 avisos e o
+O síndico quer os avisos do condomínio que falam da garagem. São 8 avisos, e o
 grep mostra as linhas 3, 5 e 8 (a 3 tem duas ocorrências). Os quatro algoritmos
-dão o mesmo resultado, com trabalho diferente:
+dão o mesmo resultado, mas cada um faz uma quantidade diferente de trabalho:
 
 <p align="center"><img src="material/0161-ideia.svg" alt="Diagrama da ideia: Juntando tudo" width="858"></p>
 
@@ -1686,214 +1211,18 @@ int main(void) {
 //   4 ocorrências,  28 comparações: Rabin-Karp
 ```
 
-O grep é um laço sobre as linhas com uma chamada de busca no meio:
+O grep é um laço que passa pelas linhas e chama a busca em cada uma:
 
 <p align="center"><img src="material/0161-fluxograma.svg" alt="Fluxograma: Juntando tudo" width="649"></p>
 
-O KMP fez **mais** comparações que a força bruta: em texto comum ela falha na
-primeira letra. O número do Rabin-Karp só conta a conferência; as contas de hash
-das 317 janelas não entram.
+O KMP fez **mais** comparações que a força bruta, porque em texto comum ela
+falha na primeira letra. O número do Rabin-Karp só conta a conferência letra a
+letra. As contas de hash das 317 janelas não entram.
 
-**Exemplo A321 · O cronômetro: 2 milhões de letras, quatro algoritmos**
+Mais exemplos para rodar:
 
-```c
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-#include <time.h>
-#include "0161-padroes.h"
-
-#define N 2000000
-
-typedef struct {
-    const char *nome;
-    Busca busca;
-} Algoritmo;
-
-static const Algoritmo algs[] = {
-    {"força bruta", pb_forca_bruta},
-    {"KMP", pb_kmp},
-    {"Horspool", pb_horspool},
-    {"Rabin-Karp", pb_rabin_karp},
-};
-
-// gerador próprio (sempre a mesma sequência, em qualquer máquina)
-static unsigned long semente = 2026;
-static int sorteia(int limite) {
-    semente = (semente * 1103515245UL + 12345UL) % 2147483648UL;
-    return (int) (semente / 65536 % (unsigned long) limite);
-}
-
-void mede(const char *titulo, const char *texto, const char *padrao) {
-    int n = (int) strlen(texto);
-    int m = (int) strlen(padrao);
-    printf("%s, m = %d:\n", titulo, m);
-    for (int a = 0; a < 4; a++) {
-        long comp = 0;
-        clock_t ini = clock();
-        int achou = algs[a].busca(texto, n, padrao, m, NULL, 0, &comp);
-        double ms = 1000.0 * (double) (clock() - ini) / CLOCKS_PER_SEC;
-        printf("  %5d ocorrências %8ld comparações %6.1f ms  %s\n",
-               achou, comp, ms, algs[a].nome);
-    }
-}
-
-int main(void) {
-    char *dna = malloc(N + 1);
-    char *prosa = malloc(N + 1);
-    if (dna == NULL || prosa == NULL) {
-        free(dna);
-        free(prosa);
-        return 1;
-    }
-    const char *bases = "ACGT";
-    for (int i = 0; i < N; i++) {
-        dna[i] = bases[sorteia(4)];         // alfabeto de 4 letras
-    }
-    dna[N] = '\0';
-
-    const char *frase = "o menino do pastel corre com a bandeja enquanto a fila "
-                        "do caldo de cana dobra a esquina; ";
-    int tf = (int) strlen(frase);
-    for (int i = 0; i < N; i++) {
-        prosa[i] = frase[i % tf];           // texto comum, alfabeto maior
-    }
-    prosa[N] = '\0';
-
-    mede("DNA", dna, "GATTACA");
-    mede("DNA", dna, "ACGTACGTTGCATGCAACGTACGTTGCATGCA");
-    mede("prosa", prosa, "caldo de cana");
-    mede("prosa", prosa, "a fila do caldo de cana dobra a esquina");
-
-    free(dna);
-    free(prosa);
-    return 0;
-}
-// Saída (as comparações são sempre estas; os milissegundos variam de máquina
-// para máquina e de uma execução para outra):
-// DNA, m = 7:
-//      89 ocorrências  2666712 comparações   22.6 ms  força bruta
-//      89 ocorrências  2499967 comparações   21.3 ms  KMP
-//      89 ocorrências   938338 comparações   12.5 ms  Horspool
-//      89 ocorrências      623 comparações   16.0 ms  Rabin-Karp
-// DNA, m = 32:
-//       0 ocorrências  2666474 comparações   22.8 ms  força bruta
-//       0 ocorrências  2500062 comparações   22.7 ms  KMP
-//       0 ocorrências  1124384 comparações   15.0 ms  Horspool
-//       0 ocorrências        0 comparações   18.2 ms  Rabin-Karp
-// prosa, m = 13:
-//   22472 ocorrências  2359540 comparações   14.9 ms  força bruta
-//   22472 ocorrências  2044944 comparações   11.8 ms  KMP
-//   22472 ocorrências   808985 comparações    7.8 ms  Horspool
-//   22472 ocorrências   292136 comparações   19.3 ms  Rabin-Karp
-// prosa, m = 39:
-//   22471 ocorrências  3258344 comparações   19.9 ms  força bruta
-//   22471 ocorrências  2134831 comparações   13.1 ms  KMP
-//   22471 ocorrências  1190966 comparações    8.2 ms  Horspool
-//   22471 ocorrências   876369 comparações   22.3 ms  Rabin-Karp
-```
-
-```bash
-gcc ~/LPEDC/material/A321.c ~/LPEDC/material/0161-padroes.c -o ~/LPEDC/material/A321 && ~/LPEDC/material/A321
-```
-
-**Exemplo A322 · O mini-grep de verdade: arquivo, argumentos e algoritmo**
-
-```c
-#include <stdio.h>
-#include <string.h>
-#include "0161-padroes.h"
-
-#define LINHA 512
-
-typedef struct {
-    const char *nome;
-    Busca busca;
-} Algoritmo;
-
-static const Algoritmo algs[] = {
-    {"bruta", pb_forca_bruta},
-    {"kmp", pb_kmp},
-    {"horspool", pb_horspool},
-    {"rk", pb_rabin_karp},
-};
-
-// sem arquivo na linha de comando, cria um de exemplo em /tmp
-static const char *arquivo_exemplo(void) {
-    const char *caminho = "/tmp/lpedc-pedidos.txt";
-    FILE *f = fopen(caminho, "w");
-    if (f == NULL) {
-        return NULL;
-    }
-    fputs("pedido 101: pastel de queijo, caldo de cana\n", f);
-    fputs("pedido 102: pastel de carne\n", f);
-    fputs("pedido 103: caldo de cana grande, caldo de cana pequeno\n", f);
-    fputs("pedido 104: tapioca de coco\n", f);
-    fclose(f);
-    return caminho;
-}
-
-// uso: A322 padrão [arquivo] [bruta|kmp|horspool|rk]
-int main(int argc, char *argv[]) {
-    const char *padrao = argc > 1 ? argv[1] : "caldo de cana";
-    const char *caminho = argc > 2 ? argv[2] : arquivo_exemplo();
-    const char *escolha = argc > 3 ? argv[3] : "horspool";
-
-    const Algoritmo *alg = NULL;
-    for (int a = 0; a < 4; a++) {
-        if (strcmp(escolha, algs[a].nome) == 0) {
-            alg = &algs[a];
-        }
-    }
-    if (alg == NULL || caminho == NULL) {
-        fprintf(stderr, "uso: %s padrão [arquivo] [bruta|kmp|horspool|rk]\n", argv[0]);
-        return 1;
-    }
-    FILE *f = fopen(caminho, "r");
-    if (f == NULL) {
-        perror(caminho);
-        return 1;
-    }
-
-    char linha[LINHA];
-    int m = (int) strlen(padrao), num = 0, linhas_com = 0, total = 0;
-    long comp = 0;
-    while (fgets(linha, sizeof linha, f) != NULL) {
-        num++;
-        int n = (int) strlen(linha);
-        if (n > 0 && linha[n - 1] == '\n') {
-            linha[--n] = '\0';
-        }
-        int pos[16];
-        int k = alg->busca(linha, n, padrao, m, pos, 16, &comp);
-        if (k > 0) {
-            printf("%d:%s  (coluna", num, linha);
-            for (int i = 0; i < k && i < 16; i++) {
-                printf(" %d", pos[i] + 1);
-            }
-            printf(")\n");
-            linhas_com++;
-            total += k;
-        }
-    }
-    fclose(f);
-    printf("%s: %d ocorrência(s) em %d linha(s), %ld comparações\n",
-            alg->nome, total, linhas_com, comp);
-    return linhas_com > 0 ? 0 : 1;   // como o grep: 0 se achou, 1 se não
-}
-// Saída (sem argumentos):
-// 1:pedido 101: pastel de queijo, caldo de cana  (coluna 31)
-// 3:pedido 103: caldo de cana grande, caldo de cana pequeno  (coluna 13 35)
-// horspool: 3 ocorrência(s) em 2 linha(s), 54 comparações
-//
-// Outros jeitos de rodar:
-//   ~/LPEDC/rodar A322.c pastel /tmp/lpedc-pedidos.txt kmp
-//   ~/LPEDC/rodar A322.c include ~/LPEDC/24-busca-de-padroes/0161-juntando-tudo/A322.c bruta
-```
-
-```bash
-gcc ~/LPEDC/material/A322.c ~/LPEDC/material/0161-padroes.c -o ~/LPEDC/material/A322 && ~/LPEDC/material/A322
-```
+- [`A321.c`](material/A321.c): O cronômetro: 2 milhões de letras, quatro algoritmos
+- [`A322.c`](material/A322.c): O mini-grep de verdade: arquivo, argumentos e algoritmo
 
 ### Exercícios
 
@@ -2759,7 +2088,7 @@ aa: 10* (1)
 
 ## Desafios do módulo
 
-Problemas para fechar o módulo, misturando os assuntos. Escreva em C e rode
+Estes problemas fecham o módulo e misturam os assuntos. Escreva em C e rode
 com as flags de estudo.
 
 **1. O curinga.** Adapte a força bruta para aceitar `?` no padrão, valendo
@@ -2767,11 +2096,11 @@ qualquer letra. Procure `c?sa` em `"casa cosa cesta case"`.
 
 <details><summary>Resposta</summary>
 
-A única mudança é a comparação do laço de dentro: a letra casa se
+A única mudança é a comparação do laço de dentro. A letra casa se
 `padrao[j] == '?' || padrao[j] == texto[i + j]`. As ocorrências ficam em **0**
-("casa") e **5** ("cosa"); "cesta" falha no `t` e "case" no `e`. O KMP e o
-Horspool não se adaptam tão fácil: a tabela π e a de saltos supõem que
-cada letra do padrão é uma letra só.
+("casa") e **5** ("cosa"). "cesta" falha no `t` e "case" falha no `e`. O KMP e
+o Horspool não se adaptam com essa facilidade, porque a tabela π e a de saltos
+supõem que cada letra do padrão é uma letra só.
 
 </details>
 
@@ -2781,10 +2110,11 @@ bruta faz?
 
 <details><summary>Resposta</summary>
 
-Sobrepostas: **999** (uma para cada `i` de 0 a 998). Sem sobreposição
-(recomeçando em `i + m` depois de achar): **500**. A força bruta testa os 999
-alinhamentos e compara as 2 letras em todos: **1998** comparações. Aqui ela
-faz o máximo possível, porque todo alinhamento é uma ocorrência.
+Contando as sobrepostas: **999**, uma para cada `i` de 0 a 998. Sem contar as
+sobrepostas, quer dizer, recomeçando em `i + m` depois de achar: **500**. A
+força bruta testa os 999 alinhamentos e compara as 2 letras em todos. São
+**1998** comparações. Aqui ela faz o máximo possível, porque todo alinhamento é
+uma ocorrência.
 
 </details>
 
@@ -2794,9 +2124,9 @@ a maior borda da palavra inteira.
 <details><summary>Resposta</summary>
 
 `pi = 0 0 0 0 1 2 3 4 5 6`. A maior borda tem **6** letras: `parapa`, que é o
-começo e também o fim de `paraparapa`. Seguindo a corrente, `pi[5] = 2` dá a
-borda seguinte, `pa`. O menor período é `10 - 6 = 4` ("para"), mas 4 não divide
-10: a palavra não é uma repetição exata (sobra um "pa").
+começo e também o fim de `paraparapa`. A borda seguinte sai da própria tabela:
+`pi[5] = 2`, que é `pa`. O menor período é `10 - 6 = 4` ("para"). Mas 4 não
+divide 10, então a palavra não é uma repetição exata: sobra um "pa".
 
 </details>
 
@@ -2806,11 +2136,11 @@ E a força bruta?
 
 <details><summary>Resposta</summary>
 
-Toda letra sob a última casa está fora do padrão, então todo salto é 3: os
-alinhamentos são `i = 0, 3, ..., 2997`, **1000** ao todo, com 1 comparação
-cada: **1000** comparações. A força bruta testa os 2998 alinhamentos, com uma
-comparação cada (o `x` nunca bate): **2998**. É o melhor caso do Horspool,
-`n / m`.
+Toda letra sob a última posição do padrão está fora do padrão, então todo
+salto é 3. Os alinhamentos são `i = 0, 3, ..., 2997`, **1000** ao todo. Cada um
+faz 1 comparação, o que dá **1000** comparações. A força bruta testa os 2998
+alinhamentos, com uma comparação cada, porque o `x` nunca bate. São **2998**.
+Esse é o melhor caso do Horspool, `n / m`.
 
 </details>
 
@@ -2820,11 +2150,11 @@ em O(n).
 
 <details><summary>Resposta</summary>
 
-Se os tamanhos diferem, não é. Senão, monte `a + a` (por exemplo,
-`pedrapedra`) e procure `b` nela com o KMP: toda rotação de `a` aparece dentro
-de `a + a`. `drape` aparece na posição 2, então **é** rotação; `perda` não
-aparece, então **não é**. Custo O(n) com o KMP; a força bruta aqui pode chegar
-a O(n²).
+Se os tamanhos são diferentes, não é rotação. Se são iguais, monte `a + a`
+(por exemplo, `pedrapedra`) e procure `b` nela com o KMP. Isso funciona porque
+toda rotação de `a` aparece dentro de `a + a`. `drape` aparece na posição 2,
+então **é** rotação. `perda` não aparece, então **não é**. Com o KMP o custo é
+O(n). Com a força bruta, pode chegar a O(n²).
 
 </details>
 
@@ -2833,11 +2163,11 @@ a O(n²).
 
 <details><summary>Resposta</summary>
 
-Força bruta que conta as diferenças de cada alinhamento e desiste quando passa
-de 1. Aparecem `cosa` na posição **2**, `caza` na **11** e `casa` (exata) na
-**19**. Os algoritmos espertos do módulo supõem casamento exato; busca
-aproximada é outra família (a distância de edição, do assunto 0142, é o
-começo dela).
+Use uma força bruta que conta as diferenças de cada alinhamento e desiste
+quando passa de 1. Aparecem `cosa` na posição **2**, `caza` na **11** e `casa`
+(exata) na **19**. O KMP, o Horspool e o Rabin-Karp supõem casamento exato. A
+busca aproximada é outra família de algoritmos, que começa na distância de
+edição do assunto 0142.
 
 </details>
 
@@ -2847,12 +2177,13 @@ mesmo tamanho. Como estender o Rabin-Karp para `{"final", "morre", "vilao",
 
 <details><summary>Resposta</summary>
 
-Agrupe os padrões por tamanho: aqui, 5 letras (`final`, `morre`, `vilao`,
-`beijo`) e 4 (`mata`). Faça uma passada com janela rolante de 5 e outra de 4
-(ou as duas no mesmo laço, com dois hashes rolando juntos). Com `k` tamanhos
-diferentes, o custo é O(k·n) mais as conferências. Para dezenas de tamanhos,
-a estrutura certa é uma trie com ligações de falha (o algoritmo de
-Aho-Corasick, um "KMP para vários padrões").
+Agrupe os padrões por tamanho. Aqui são 5 letras (`final`, `morre`, `vilao`,
+`beijo`) e 4 letras (`mata`). Passe pelo texto uma vez com janela rolante de 5
+e outra vez com janela de 4. Você também pode fazer as duas no mesmo laço, com
+dois hashes rolando juntos. Com `k` tamanhos diferentes, o custo é O(k·n) mais
+as conferências. Para dezenas de tamanhos, a estrutura certa é uma trie com
+ligações de falha. Esse é o algoritmo de Aho-Corasick, um "KMP para vários
+padrões".
 
 </details>
 
@@ -2863,10 +2194,10 @@ Rabin-Karp faz `(n - m + 1) · m` comparações de letra, por maior que seja o
 <details><summary>Resposta</summary>
 
 Texto `aaaa...a` e padrão `aaa`. Todas as janelas são iguais ao padrão, então
-todos os hashes batem, e **não são** falsos positivos: cada conferência é
+todos os hashes batem. E **não são** falsos positivos: cada conferência é
 necessária e compara `m` letras. Nenhuma escolha de `q` evita isso. O mesmo
-texto deixa a força bruta e o Horspool no máximo também; só o KMP fica em O(n),
-porque depois de achar ele reaproveita a borda.
+texto também leva a força bruta e o Horspool ao máximo. Só o KMP fica em O(n),
+porque depois de achar uma ocorrência ele reaproveita a borda.
 
 </details>
 
@@ -2876,11 +2207,11 @@ aparece **sozinha** em `"desde cedo, de dia e de noite, ele decide"`, usando
 
 <details><summary>Resposta</summary>
 
-Chame `strstr` a partir de `p + 1` depois de cada achado e, para cada `p`,
+Chame `strstr` a partir de `p + 1` depois de cada achado. Para cada `p`,
 confira se a letra antes (se existir) e a letra em `p + 2` não são letras. Os
-`de` de "desde" (dois) e de "decide" (dois, no começo e no fim) ficam de fora;
-sobram **2**: "de dia" e "de noite". O cuidado é não ler `p[-1]` quando `p` é
-o começo do texto.
+`de` de "desde" (dois) e de "decide" (dois, no começo e no fim) ficam de fora.
+Sobram **2**: "de dia" e "de noite". Tome cuidado para não ler `p[-1]` quando
+`p` é o começo do texto.
 
 </details>
 
@@ -2890,20 +2221,26 @@ duas ocorrências estão perto.
 
 <details><summary>Resposta</summary>
 
-Guarde a linha anterior num segundo buffer (copiando com `strcpy` antes de
-ler a próxima) e um contador "faltam mostrar depois". Ao achar, mostre a
-anterior se ela ainda não saiu, mostre a atual e ponha o contador em 1. Numa
-linha sem o padrão, se o contador é positivo, mostre e decremente. Uma variável
-com o número da última linha impressa evita repetição. É um exercício de
-máquina de estados com `fgets`, e a busca continua sendo uma chamada só.
+Você precisa de três coisas a mais. A primeira é um segundo buffer com a linha
+anterior, que você copia com `strcpy` antes de ler a próxima. A segunda é um
+contador "faltam mostrar depois". A terceira é uma variável com o número da
+última linha impressa, para não repetir linhas. O laço fica assim:
+
+1. Se a linha tem o padrão, mostre a anterior, se ela ainda não saiu. Depois
+   mostre a atual e ponha o contador em 1.
+2. Se a linha não tem o padrão e o contador é positivo, mostre a linha e
+   diminua o contador.
+
+É um exercício de máquina de estados com `fgets`, e a busca continua sendo uma
+chamada só.
 
 </details>
 
 ## Questões no estilo da prova
 
-Questões no formato da prova do PPGI. O assunto é complemento, mas o jeito
-de resolver é o que a prova cobra: contar passos, reconhecer a complexidade e
-seguir uma tabela à mão. Uma alternativa certa em cada.
+Questões no formato da prova do PPGI, com uma alternativa certa em cada. O
+assunto é complemento, mas o jeito de resolver é o que a prova cobra: contar
+passos, reconhecer a complexidade e seguir uma tabela à mão.
 
 **1.** Qual é a tabela π (função prefixo do KMP, `pi[j]` = tamanho da maior
 borda de `p[0..j]`) do padrão `aabaaab`?
@@ -2916,9 +2253,10 @@ borda de `p[0..j]`) do padrão `aabaaab`?
 
 <details><summary>Gabarito</summary>
 
-**(C).** `a` (0), `aa` (borda `a`, 1), `aab` (0), `aaba` (`a`, 1), `aabaa`
-(`aa`, 2), `aabaaa` (`aa`, 2: a borda `aab` não serve, o recuo cai em
-`pi[1] = 1` e o `a` casa), `aabaaab` (`aab`, 3). Veja 0158.
+**(C).** Pedaço por pedaço: `a` (0), `aa` (borda `a`, 1), `aab` (0), `aaba`
+(`a`, 1), `aabaa` (`aa`, 2), `aabaaa` (`aa`, 2) e `aabaaab` (`aab`, 3). No
+`aabaaa`, a borda `aab` não serve. Então o recuo vai para `pi[1] = 1`, e o `a`
+casa. Veja 0158.
 
 </details>
 
@@ -2955,10 +2293,10 @@ int main(void) {
 
 <details><summary>Gabarito</summary>
 
-**(A).** Há `n - m + 1 = 5` alinhamentos, e em cada um os três `a` casam e o
-`b` falha: 4 comparações. São 5 × 4 = 20, o pior caso `(n - m + 1) · m`, que
-é O(n·m), e nenhum alinhamento casa (-1). O KMP faria no máximo `2n = 16`.
-Veja 0157.
+**(A).** Há `n - m + 1 = 5` alinhamentos. Em cada um, os três `a` casam e o
+`b` falha, o que dá 4 comparações. São 5 × 4 = 20, o pior caso
+`(n - m + 1) · m`, que é O(n·m). Nenhum alinhamento casa, então a posição é
+-1. O KMP faria no máximo `2n = 16`. Veja 0157.
 
 </details>
 
@@ -2980,10 +2318,10 @@ Marque a alternativa **CORRETA**.
 
 <details><summary>Gabarito</summary>
 
-**(C).** II é verdadeira: na busca, `k` sobe no máximo uma vez por letra do
-texto e cada recuo o diminui, então avanços e recuos somam no máximo `2n`; o
-mesmo argumento vale para montar a tabela. Por isso I é falsa. III é
-verdadeira: o salto do Horspool ajuda na média, não na pior entrada. Veja
+**(C).** A II é verdadeira. Na busca, `k` sobe no máximo uma vez por letra do
+texto, e cada recuo diminui o `k`. Então avanços e recuos somam no máximo
+`2n`. O mesmo argumento vale para montar a tabela. Por isso a I é falsa. A III
+é verdadeira: o salto do Horspool ajuda na média, não na pior entrada. Veja
 0158 e 0159.
 
 </details>
@@ -3001,9 +2339,9 @@ números na base 10 e hash módulo `q = 11`. Quantos **falsos positivos**
 <details><summary>Gabarito</summary>
 
 **(B).** O hash do padrão é 26 mod 11 = 4. As janelas 15, 59 e 92 também
-deixam resto 4 e são conferidas letra a letra à toa; a 26 é a única
-ocorrência de verdade. Quatro janelas batem no hash (D), mas uma delas é
-verdadeira. Veja 0160.
+deixam resto 4, e a conferência letra a letra delas não acha nada. A 26 é a
+única ocorrência de verdade. Quatro janelas têm o hash igual ao do padrão (D),
+mas uma delas é ocorrência. Veja 0160.
 
 </details>
 
@@ -3020,9 +2358,9 @@ padrão `banana`, quais os saltos de `a`, `n`, `b` e `x`?
 <details><summary>Gabarito</summary>
 
 **(D).** Em `banan` (sem a última letra), o último `a` está na posição 3
-(salto 2), o último `n` na 4 (salto 1) e o `b` na 0 (salto 5). O `x` não
-aparece: salto `m = 6`. A última letra do padrão fica de fora para que
-nenhum salto seja 0 (alternativa B). Veja 0159.
+(salto 2), o último `n` está na 4 (salto 1) e o `b` está na 0 (salto 5). O `x`
+não aparece, então o salto é `m = 6`. A última letra do padrão fica de fora
+para que nenhum salto seja 0 (alternativa B). Veja 0159.
 
 </details>
 
@@ -3045,9 +2383,9 @@ Marque a alternativa **CORRETA**.
 
 <details><summary>Gabarito</summary>
 
-**(D).** I é falsa: hash igual pode ser colisão (falso positivo), então a
-conferência letra a letra é obrigatória. II, III e IV são verdadeiras; com
-`q` grande e poucas ocorrências, o tempo esperado é O(n + m). Veja 0160.
+**(D).** A I é falsa: hash igual pode ser colisão (falso positivo), então a
+conferência letra a letra é obrigatória. II, III e IV são verdadeiras. Com `q`
+grande e poucas ocorrências, o tempo esperado é O(n + m). Veja 0160.
 
 </details>
 
@@ -3062,9 +2400,9 @@ sobrepõem?
 
 <details><summary>Gabarito</summary>
 
-**(E).** Nas posições 0, 2 e 4. Para achar as sobrepostas, o KMP recua para
-`pi[m - 1]` depois de cada ocorrência, em vez de zerar o `k`; quem zera
-acharia só 2 (A). Veja 0158.
+**(E).** As ocorrências ficam nas posições 0, 2 e 4. Para achar as
+sobrepostas, o KMP recua para `pi[m - 1]` depois de cada ocorrência, em vez de
+zerar o `k`. Se zerasse, acharia só 2 (A). Veja 0158.
 
 </details>
 
@@ -3081,10 +2419,10 @@ janela seguinte, `718`?
 
 <details><summary>Gabarito</summary>
 
-**(A).** 100 mod 13 = 9; 11 - 2 · 9 = -7, que vira 6 no intervalo 0..12;
-6 · 10 + 8 = 68, e 68 mod 13 = 3. Confere: 718 = 13 · 55 + 3. Em C, o `%`
-de número negativo dá resultado negativo, por isso o código soma `q` antes.
-Veja 0160.
+**(A).** Primeiro, 100 mod 13 = 9. Depois, 11 - 2 · 9 = -7, que vira 6 no
+intervalo 0..12. Por fim, 6 · 10 + 8 = 68, e 68 mod 13 = 3. Para conferir:
+718 = 13 · 55 + 3. Em C, o `%` de número negativo dá resultado negativo. Por
+isso o código soma `q` antes. Veja 0160.
 
 </details>
 

@@ -1,18 +1,19 @@
 # Módulo 22 · Árvores e conjuntos avançados
 
-Árvores e conjuntos além da BST do módulo 14: árvore geral, rubro-negra
-esquerdista, árvore B, trie e union-find. O fim junta a trie com a distância de
-edição do módulo 21 num corretor ortográfico e compara trie, hash e BST.
+Este módulo traz árvores e conjuntos que vão além da BST do módulo 14: árvore
+geral, rubro-negra esquerdista, árvore B, trie e union-find. O último assunto
+junta a trie com a distância de edição do módulo 21 para montar um corretor
+ortográfico. Ele também compara trie, hash e BST.
 
 ## O que você vai aprender
 
-- **árvores gerais** com primeiro filho / próximo irmão
+- **árvores gerais**, guardadas com primeiro filho / próximo irmão
 - a **rubro-negra esquerdista** (LLRB): três regras, três consertos e a
   árvore 2-3 por trás
 - a **árvore B**: busca, **divisão** do nó cheio e crescimento pela raiz
-- a **trie**: prefixo como endereço e **autocompletar**
+- a **trie**: o prefixo como endereço e o **autocompletar**
 - o **union-find**: **união por tamanho** e **compressão de caminho**
-- um **corretor ortográfico** comparando trie, hash e BST
+- um **corretor ortográfico** que compara trie, hash e BST
 
 ## Antes de começar
 
@@ -21,17 +22,19 @@ e `free` (0054 e 0055), TAD (0074), BST e rotações da AVL (0099 a 0101), hash
 (0105 a 0108), distância de edição (0142) e análise amortizada (0116).
 
 Cada assunto tem um TAD na pasta (`arvgen.h`, `rubronegra.h`, `arvoreb.h`,
-`trie.h`, `uniao.h`, `corretor.h`). Compile junto os `.c` de apoio:
+`trie.h`, `uniao.h`, `corretor.h`). Para rodar um exemplo, compile o arquivo
+dele junto com o `.c` de apoio:
 
 ```bash
 gcc ~/LPEDC/material/A293.c ~/LPEDC/material/0147-trie.c -o ~/LPEDC/material/A293 && ~/LPEDC/material/A293
 ```
 
-Convenções: **altura conta arestas** (folha tem altura 0). A árvore B usa o
-**grau mínimo** `t` do Cormen; outros livros usam "ordem m". A rubro-negra do
-0145 é a esquerdista; a clássica do Cormen, cobrada no PPGI, está no 0177. Nos
-desenhos, o nó preto da rubro-negra é cinza; na trie, nó verde termina palavra;
-no union-find, a raiz verde representa o grupo.
+O módulo segue estas convenções. A **altura conta arestas**, então uma folha
+tem altura 0. A árvore B usa o **grau mínimo** `t` do Cormen. Outros livros
+usam "ordem m". A rubro-negra do 0145 é a esquerdista. A clássica do Cormen,
+que o PPGI cobra, está no 0177. Nos desenhos, o nó preto da rubro-negra aparece
+em cinza. Na trie, o nó verde termina uma palavra. No union-find, a raiz verde
+representa o grupo.
 
 {{indice}}
 
@@ -43,8 +46,8 @@ no union-find, a raiz verde representa o grupo.
 
 ## Desafios do módulo
 
-Problemas para resolver no papel e, quando fizer sentido, num arquivo `.c` seu
-usando os TADs do módulo. Eles misturam os assuntos.
+Resolva estes problemas no papel. Quando fizer sentido, confira num arquivo
+`.c` seu, usando os TADs do módulo. Os problemas misturam os assuntos.
 
 **1. A geral e a binária.** A árvore geral A tem os filhos B, C e D, nesta
 ordem; B tem os filhos E e F; D tem o filho G. Dê a pré-ordem e a pós-ordem da
@@ -54,10 +57,10 @@ binária (filho à esquerda, irmão à direita) e dê a em ordem e a altura dela
 <details><summary>Resposta</summary>
 
 Pré-ordem: **A B E F C D G**. Pós-ordem: **E F B C G D A**. Na binária, A tem B
-à esquerda; B tem E à esquerda e C à direita; E tem F à direita; C tem D à
-direita; D tem G à esquerda. A em ordem da binária é **E F B C G D A**, igual à
-pós-ordem da geral (o A288 mostra isso no código). A altura da geral é **2**; a
-da binária é **4** (A, B, C, D, G), porque cada irmão vira um degrau.
+à esquerda. B tem E à esquerda e C à direita. E tem F à direita. C tem D à
+direita. D tem G à esquerda. A em ordem da binária é **E F B C G D A**, igual à
+pós-ordem da geral (o A288 mostra isso no código). A altura da geral é **2**. A
+da binária é **4** (A, B, C, D, G), porque cada irmão vira um nível a mais.
 
 </details>
 
@@ -67,10 +70,11 @@ rotações e quantas inversões de cor aconteceram?
 
 <details><summary>Resposta</summary>
 
-Pré-ordem **4 2 1 3 6 5 7**, todos pretos: a árvore 2-3 equivalente é perfeita,
-com sete nós de uma chave. Foram **4 rotações** (todas à direita: dois vermelhos
-seguidos à esquerda) e **4 inversões**. Altura 2, altura preta 3. Confira com
-`rn_pre_ordem`, `rn_rotacoes` e `rn_inversoes`.
+A pré-ordem é **4 2 1 3 6 5 7**, com todos os nós pretos. A árvore 2-3
+equivalente é perfeita, com sete nós de uma chave. Foram **4 rotações** e **4
+inversões**. Todas as rotações foram à direita, porque cada chave menor criava
+dois vermelhos seguidos à esquerda. A altura é 2 e a altura preta é 3. Confira
+com `rn_pre_ordem`, `rn_rotacoes` e `rn_inversoes`.
 
 </details>
 
@@ -81,10 +85,10 @@ ela pode ter?
 <details><summary>Resposta</summary>
 
 Pense na árvore 2-3 equivalente, com 3 níveis. No mínimo, todo nó tem uma
-chave: 1 + 2 + 4 = **7** nós, todos pretos. No máximo, todo nó tem duas chaves e
-três filhos: 1 + 3 + 9 = 13 nós 2-3, com 26 chaves. Na LLRB, são **26** nós: 13
-pretos, cada um com um vermelho colado à esquerda. Em geral, com altura preta b,
-a LLRB tem de 2^b - 1 a 3^b - 1 nós.
+chave. São 1 + 2 + 4 = **7** nós, todos pretos. No máximo, todo nó tem duas
+chaves e três filhos. São 1 + 3 + 9 = 13 nós 2-3, com 26 chaves. Na LLRB, isso
+dá **26** nós: 13 pretos, cada um com um vermelho colado à esquerda. Em geral,
+com altura preta b, a LLRB tem de 2^b - 1 a 3^b - 1 nós.
 
 </details>
 
@@ -94,10 +98,10 @@ vermelhos. Que ordem de inserção produz exatamente essa árvore?
 
 <details><summary>Resposta</summary>
 
-Pré-ordem **40 20\* 10 30 60 50\***: cada nó de duas chaves vira a chave maior
-preta com a menor vermelha à esquerda. A ordem 20, 40, 10, 30, 50, 60 produz essa
-árvore (confira com o TAD). A LLRB nunca tem o vermelho à direita: o
-`[50 60]` vira 60 com 50 pendurado à esquerda, e não 50 com 60 à direita.
+A pré-ordem é **40 20\* 10 30 60 50\***. Cada nó de duas chaves vira a chave
+maior, preta, com a menor, vermelha, à esquerda. A ordem 20, 40, 10, 30, 50, 60
+produz essa árvore (confira com o TAD). A LLRB nunca tem o vermelho à direita.
+Por isso o `[50 60]` vira 60 com 50 à esquerda, e não 50 com 60 à direita.
 
 </details>
 
@@ -107,10 +111,11 @@ altura 2?
 
 <details><summary>Resposta</summary>
 
-Maior: todos os nós com 5 chaves e 6 filhos: 5 + 6 · 5 + 36 · 5 = **215**, ou
-6³ - 1. Menor: a raiz com 1 chave e 2 filhos, e cada nó abaixo com 2 chaves e 3
-filhos: 1 + 2 · 2 + 6 · 2 = **17**, ou 2 · t² - 1. A busca em qualquer
-árvore B de altura 2 lê três nós, tenha ela 17 ou 215 chaves.
+O maior número aparece quando todos os nós têm 5 chaves e 6 filhos:
+5 + 6 · 5 + 36 · 5 = **215**, ou 6³ - 1. O menor aparece quando a raiz tem 1
+chave e 2 filhos, e cada nó abaixo tem 2 chaves e 3 filhos:
+1 + 2 · 2 + 6 · 2 = **17**, ou 2 · t² - 1. A busca em qualquer árvore B de
+altura 2 lê três nós, tenha ela 17 ou 215 chaves.
 
 </details>
 
@@ -121,9 +126,9 @@ filhos: 1 + 2 · 2 + 6 · 2 = **17**, ou 2 · t² - 1. A busca em qualquer
 <details><summary>Resposta</summary>
 
 **13 nós**: raiz, c, a; s, a (casa), c, o (casaco), o (caso); m, a (cama), e, l, o
-(camelo). Com "cam" começam **2** (cama e camelo). O maior prefixo comum é
-**"ca"**: no nó do `a`, o caminho se divide em `s` e `m`. Confira com `trie_nos`
-e com o `prefixo_comum` do A294.
+(camelo). Com "cam" começam **2** palavras (cama e camelo). O maior prefixo
+comum é **"ca"**, porque no nó do `a` o caminho se divide em `s` e `m`. Confira
+com `trie_nos` e com o `prefixo_comum` do A294.
 
 </details>
 
@@ -133,11 +138,11 @@ une(0,2), une(4,6), une(0,4), une(8,9), une(9,7). Qual é o vetor `pai` no fim?
 
 <details><summary>Resposta</summary>
 
-**pai = 0 0 0 2 0 4 0 0 0 8**. Até une(0,4), as raízes vão se pendurando (nos
-empates, a raiz de a fica). Em une(9,7), `acha(7)` sobe 7, 6, 4, 0 e comprime: o
-7 e o 6 passam a apontar direto para o 0. Depois, o grupo do 8 (tamanho 2) vai
-para baixo do 0 (tamanho 8). O 3, o 5 e o 9 continuam a dois passos da raiz até
-alguém perguntar por eles.
+**pai = 0 0 0 2 0 4 0 0 0 8**. Até une(0,4), cada união põe uma raiz embaixo da
+outra (nos empates, a raiz de a continua raiz). Em une(9,7), `acha(7)` sobe por
+7, 6, 4, 0 e comprime o caminho: o 7 e o 6 passam a apontar direto para o 0.
+Depois, o grupo do 8 (tamanho 2) vai para baixo do 0 (tamanho 8). O 3, o 5 e o
+9 continuam a dois passos da raiz até alguém perguntar por eles.
 
 </details>
 
@@ -147,11 +152,12 @@ union-find responde isso para mil restrições?
 
 <details><summary>Resposta</summary>
 
-**Não dá.** As quatro igualdades juntam x1, x2, x3, x4 e x5 num grupo só, e aí
-x4 ≠ x5 é uma contradição. O método: primeiro faça une(a, b) para cada igualdade;
-depois, para cada diferença, confira `uf_juntos(a, b)`: se der verdadeiro, é
-impossível. Custo quase linear no número de restrições. A ordem importa: as
-diferenças só podem ser conferidas depois de todas as igualdades.
+**Não dá.** As quatro igualdades juntam x1, x2, x3, x4 e x5 num grupo só. Aí
+x4 ≠ x5 é uma contradição. O método tem dois passos. Primeiro, faça une(a, b)
+para cada igualdade. Depois, para cada diferença, confira `uf_juntos(a, b)`: se
+der verdadeiro, é impossível. O custo é quase linear no número de restrições. A
+ordem importa: você só pode conferir as diferenças depois de processar todas as
+igualdades.
 
 </details>
 
@@ -165,10 +171,12 @@ minuto.
 
 <details><summary>Resposta</summary>
 
-(a) **trie**: o prefixo leva direto às cidades; (b) **hash**: só busca exata, a
-mais rápida; (c) **árvore B**: poucos blocos lidos do disco por busca; (d)
-**rubro-negra**: inserção em O(log n) no pior caso e percurso em ordem; (e)
-**union-find**: cada amizade é um une, cada pergunta é um acha.
+- (a) **trie**: o prefixo leva direto às cidades.
+- (b) **hash**: o problema só pede busca exata, e a hash é a mais rápida nisso.
+- (c) **árvore B**: cada busca lê poucos blocos do disco.
+- (d) **rubro-negra**: a inserção custa O(log n) no pior caso, e o percurso em
+  ordem lista os compromissos por horário.
+- (e) **union-find**: cada amizade é um une, e cada pergunta é um acha.
 
 </details>
 
@@ -180,9 +188,10 @@ como strings, com média de 9 letras?
 
 Cada nó tem 216 bytes: 250 000 · 216 = 54 000 000 bytes, cerca de **54 MB**. As
 strings ocupam 100 000 · (9 + 1) = 1 000 000 bytes, cerca de **1 MB**. A trie
-gasta mais de 50 vezes mais, quase tudo em ponteiros `NULL`. É por isso que
-tries de verdade usam nós menores: lista de filhos (a ideia do 0144), vetor só
-das letras que existem ou árvore ternária de busca.
+gasta mais de 50 vezes mais, quase tudo em ponteiros `NULL`. Por isso as tries
+usadas na prática têm nós menores. Elas guardam os filhos numa lista (a ideia
+do 0144), num vetor só com as letras que existem ou numa árvore ternária de
+busca.
 
 </details>
 
@@ -192,13 +201,18 @@ das letras que existem ou árvore ternária de busca.
 
 <details><summary>Resposta</summary>
 
-O 87 divide a folha `[80 85 90]` (o 85 sobe para `[70 85]`) e entra em
-`[87 90]`. O 95 vai para `[87 90 95]`. O 97 encontra essa folha cheia, que se
-divide (o 90 sobe: `[70 85 90]`), e entra em `[95 97]`. O 99 encontra o nó
-`[70 85 90]` cheio no caminho: ele se divide antes de descer (o 85 sobe para a
-raiz, `[40 85]`), e o 99 termina em `[95 97 99]`. São **3 divisões**. Por nível:
-`[40 85]`; `[20] [70] [90]`; `[10] [25 30] [50 60] [80] [87] [95 97 99]`. A
-altura continua 2. Confira com `ab_insere` e `ab_mostra`.
+1. O 87 divide a folha `[80 85 90]`. O 85 sobe e o pai fica `[70 85]`. O 87
+   entra em `[87 90]`.
+2. O 95 entra na mesma folha, que fica `[87 90 95]`.
+3. O 97 encontra essa folha cheia e ela se divide. O 90 sobe e o pai fica
+   `[70 85 90]`. O 97 entra em `[95 97]`.
+4. O 99 encontra o nó `[70 85 90]` cheio no caminho. O nó se divide antes da
+   descida, e o 85 sobe para a raiz, que fica `[40 85]`. O 99 termina em
+   `[95 97 99]`.
+
+São **3 divisões**. Por nível: `[40 85]`; `[20] [70] [90]`;
+`[10] [25 30] [50 60] [80] [87] [95 97 99]`. A altura continua 2. Confira com
+`ab_insere` e `ab_mostra`.
 
 </details>
 
@@ -216,11 +230,11 @@ O gabarito de 2023 vem de um blog de terceiros que reproduz o gabarito definitiv
 
 ## Questões no estilo da prova
 
-Questões objetivas no formato da Prova de Conhecimentos do PPGI: uma
-alternativa certa. As definições seguem o Cormen: rubro-negra **clássica**
-(cor no nó, assunto 0177), árvore B pelo **grau mínimo** `t` (a raiz no
-nível 0 quando o enunciado falar em altura da B) e união por posto com
-compressão de caminho.
+Questões objetivas no formato da Prova de Conhecimentos do PPGI, com uma
+alternativa certa cada. As definições seguem o Cormen. A rubro-negra é a
+**clássica**, com a cor no nó (assunto 0177). A árvore B é definida pelo **grau
+mínimo** `t`, e a raiz fica no nível 0 quando o enunciado fala em altura. O
+union-find usa união por posto com compressão de caminho.
 
 **1.** Considere as afirmações sobre árvores rubro-negras (Cormen):
 
@@ -239,11 +253,12 @@ Estão corretas:
 
 <details><summary>Gabarito</summary>
 
-**B.** A I é uma das propriedades. A II confunde: é todo **caminho a partir de
-um mesmo nó** que tem o mesmo número de nós pretos; a raiz tem altura negra
-maior que a dos filhos pretos. A III é o teorema do Cormen. Na IV, "com
-certeza" derruba: o nó novo entra vermelho, e se o pai é preto nada muda; se
-o tio é vermelho, só há recoloração. Veja 0145 e 0177.
+**B.** A I é uma das propriedades. A II está errada: o que tem o mesmo número
+de nós pretos é todo **caminho a partir de um mesmo nó**. Nós diferentes podem
+ter alturas negras diferentes: a da raiz é maior que a dos filhos pretos. A III é
+o teorema do Cormen. A IV está errada por causa do "com certeza". O nó novo
+entra vermelho. Se o pai é preto, nada muda. Se o tio é vermelho, a árvore só
+troca cores, sem rotação. Veja 0145 e 0177.
 
 </details>
 
@@ -259,10 +274,10 @@ cuja raiz tem `bh = 5`?
 
 <details><summary>Gabarito</summary>
 
-**D.** A subárvore de um nó `x` tem pelo menos 2^bh(x) - 1 nós internos, e o
-mínimo vem da árvore toda preta e perfeita: 2^5 - 1 = 31. O 32 erra por um, e
-o 63 usa `bh = 6`. É esse limite que leva à altura de até 2 lg(n + 1): pelo
-menos metade dos nós de um caminho é preta. Veja 0145 e 0177.
+**D.** A subárvore de um nó `x` tem pelo menos 2^bh(x) - 1 nós internos. O
+mínimo acontece na árvore toda preta e perfeita: 2^5 - 1 = 31. O 32 erra por
+um, e o 63 usa `bh = 6`. Esse limite leva à altura de até 2 lg(n + 1), porque
+pelo menos metade dos nós de um caminho é preta. Veja 0145 e 0177.
 
 </details>
 
@@ -281,11 +296,11 @@ de nó que aconteceram?
 <details><summary>Gabarito</summary>
 
 **A.** As três primeiras chaves enchem a raiz `8 15 23`. O 4 encontra a raiz
-cheia: divisão 1, o 15 sobe e a raiz fica `15` com filhos `4 8` e `23`.
-Depois entram 42 e 16 (o filho `23` vira `16 23 42`). O 31 encontra esse
-filho cheio: divisão 2, o 23 sobe, e a raiz fica `15 23`. O 12, o 27 e o 19
-só entram nas folhas, que terminam em `4 8 12`, `16 19` e `27 31 42`. A altura
-não passou de 1. Veja 0146.
+cheia e acontece a divisão 1: o 15 sobe, e a raiz fica `15` com os filhos `4 8`
+e `23`. Depois entram o 42 e o 16, e o filho `23` vira `16 23 42`. O 31
+encontra esse filho cheio e acontece a divisão 2: o 23 sobe, e a raiz fica
+`15 23`. O 12, o 27 e o 19 só entram nas folhas, que terminam em `4 8 12`,
+`16 19` e `27 31 42`. A altura não passou de 1. Veja 0146.
 
 </details>
 
@@ -302,9 +317,9 @@ número máximo de chaves da árvore?
 <details><summary>Gabarito</summary>
 
 **E.** Cada nó cheio tem 9 chaves e 10 filhos. Os níveis 0 a 3 têm 1, 10, 100
-e 1000 nós: 1 111 nós, e 1 111 · 9 = 9 999 chaves, que é (2t)^(h+1) - 1. A
-(A) conta nós em vez de chaves e a (B), só o último nível de uma árvore de
-altura 2. Veja 0146.
+e 1000 nós, o que dá 1 111 nós. Então são 1 111 · 9 = 9 999 chaves, que é
+(2t)^(h+1) - 1. A (A) conta nós em vez de chaves. A (B) conta só o último
+nível de uma árvore de altura 2. Veja 0146.
 
 </details>
 
@@ -324,12 +339,13 @@ dele e quais nós mudam de pai nesse `FIND-SET`?
 
 <details><summary>Gabarito</summary>
 
-**C.** Os conjuntos crescem assim: `2` sobre o 1 (posto 1), `4` sobre o 3,
-depois `4` sobre o 2 (posto 2); `6` sobre o 5, `8` sobre o 7, depois `8`
-sobre o 6 (posto 2); o 9, de posto 0, vai para baixo do 8. Na última união
-as raízes 4 e 8 têm posto 2: o 4 vai para baixo do 8, que ganha posto 3. O
-caminho do 1 é 1, 2, 4, 8: a compressão liga o 1 e o 2 direto ao 8, e o 4 já
-estava. A compressão nunca altera o posto. Veja 0148.
+**C.** Os conjuntos crescem assim. De um lado, o `2` fica sobre o 1 (posto 1),
+o `4` sobre o 3, e depois o `4` sobre o 2 (posto 2). Do outro, o `6` fica sobre
+o 5, o `8` sobre o 7, e depois o `8` sobre o 6 (posto 2). O 9, de posto 0, vai
+para baixo do 8. Na última união, as raízes 4 e 8 têm posto 2. Então o 4 vai
+para baixo do 8, que ganha posto 3. O caminho do 1 é 1, 2, 4, 8. A compressão
+liga o 1 e o 2 direto ao 8, e o 4 já estava ligado. A compressão nunca altera o
+posto. Veja 0148.
 
 </details>
 
@@ -347,11 +363,11 @@ nós a trie tem?
 <details><summary>Gabarito</summary>
 
 **D.** Cada nó é uma letra nova num prefixo novo. De `rio` saem `r`, `i`, `o`
-(3); `rios` acrescenta o `s` (4); `rima` aproveita `ri` e cria `m`, `a` (6);
-`rimar`, o `r` (7); `pia` cria `p`, `i`, `a` (10); `pio` só o `o` (11);
-`piano` aproveita `pia` e cria `n`, `o` (13); o `rio` repetido não cria nada,
-só reafirma a marca de fim. A (C) soma as letras de todas as palavras
-distintas, como se não houvesse prefixo comum. Veja 0147.
+(3). O `rios` acrescenta o `s` (4). O `rima` aproveita `ri` e cria `m`, `a`
+(6). O `rimar` cria o `r` (7). O `pia` cria `p`, `i`, `a` (10). O `pio` cria só
+o `o` (11). O `piano` aproveita `pia` e cria `n`, `o` (13). O `rio` repetido
+não cria nada, só marca de novo o fim da palavra. A (C) soma as letras de todas
+as palavras distintas, como se não houvesse prefixo comum. Veja 0147.
 
 </details>
 
@@ -375,11 +391,11 @@ Estão corretas:
 
 <details><summary>Gabarito</summary>
 
-**A.** A I vale: a busca anda uma letra por nível. A II cai no "sempre": com
-vetor de 26 ponteiros por nó, e chaves que quase não dividem prefixo, a trie
-gasta muito mais que o hash. A III vale: um prefixo é visitado antes das
-palavras que o estendem (`rio` antes de `rios`), e os irmãos saem em ordem
-alfabética. Veja 0147.
+**A.** A I vale, porque a busca anda uma letra por nível. A II está errada por
+causa do "sempre": com um vetor de 26 ponteiros por nó e chaves que quase não
+têm prefixo em comum, a trie gasta muito mais que o hash. A III vale. Um
+prefixo é visitado antes das palavras que continuam a partir dele (`rio` antes
+de `rios`), e os irmãos saem em ordem alfabética. Veja 0147.
 
 </details>
 
@@ -417,13 +433,13 @@ void ins(T *r, const char *s) {
 
 <details><summary>Gabarito</summary>
 
-**C.** O `malloc` devolve memória com lixo: só o `fim` é inicializado, e os 26
-ponteiros de `f` ficam indeterminados. Então `!r->f[c]` pode ser falso para um
-filho que nunca existiu, e o código anda por um endereço inválido. No
-valgrind, aparece "Conditional jump depends on uninitialised value". A
-correção é `calloc(1, sizeof(T))`, que deixa tudo em `NULL` e `0`. A raiz não
-muda dentro de `ins` (A), o `malloc` devolve memória do heap (B), e `'z' - 'a'`
-é 25, dentro do vetor (E). Veja 0147.
+**C.** O `malloc` devolve memória com lixo. O código só inicializa o `fim`, e
+os 26 ponteiros de `f` ficam indeterminados. Então `!r->f[c]` pode ser falso
+para um filho que nunca existiu, e o código segue por um endereço inválido. No
+valgrind, aparece "Conditional jump depends on uninitialised value". A correção
+é `calloc(1, sizeof(T))`, que deixa tudo em `NULL` e `0`. As outras estão
+erradas: a raiz não muda dentro de `ins` (A), o `malloc` devolve memória do
+heap (B), e `'z' - 'a'` é 25, dentro do vetor (E). Veja 0147.
 
 </details>
 
@@ -439,11 +455,11 @@ filho e o do próximo irmão. Quantos desses ponteiros valem `NULL`?
 
 <details><summary>Gabarito</summary>
 
-**E.** São 2n = 40 ponteiros. Os não nulos apontam cada um para um nó
-diferente, e todo nó, menos a raiz, é apontado exatamente uma vez: 19
-ponteiros. Sobram 40 - 19 = 21 nulos, o que dá n + 1 para qualquer n. É a
-mesma conta da árvore binária de n nós, que tem n + 1 subárvores vazias. Veja
-0144.
+**E.** São 2n = 40 ponteiros. Cada ponteiro não nulo aponta para um nó
+diferente, e todo nó, menos a raiz, é apontado exatamente uma vez. Então são 19
+ponteiros não nulos. Sobram 40 - 19 = 21 nulos, o que dá n + 1 para qualquer n.
+É a mesma conta da árvore binária de n nós, que tem n + 1 subárvores vazias.
+Veja 0144.
 
 </details>
 
@@ -464,12 +480,12 @@ Estão corretas:
 
 <details><summary>Gabarito</summary>
 
-**B.** A I é a razão de a busca ter sempre o mesmo custo no pior caso. A II
-vale: dividir uma folha ou um nó interno só passa uma chave ao pai, e a
-altura sobe apenas quando é a raiz que se divide. Na III, "nunca" derruba: se
-a raiz fica sem chave depois de uma fusão dos dois únicos filhos, o filho
-vira a raiz e a altura diminui. Na IV, um nó que não é raiz tem de 2 a 5
-chaves para `t = 3`. Veja 0146.
+**B.** A I vale, e é por causa dela que a busca tem sempre o mesmo custo no
+pior caso. A II vale: dividir uma folha ou um nó interno só passa uma chave ao
+pai, e a altura só aumenta quando quem se divide é a raiz. A III está errada
+por causa do "nunca". Se os dois únicos filhos da raiz se fundem e a raiz fica
+sem chave, o filho vira a raiz e a altura diminui. A IV está errada: com
+`t = 3`, um nó que não é raiz tem de 2 a 5 chaves. Veja 0146.
 
 </details>
 
@@ -497,7 +513,7 @@ estão CORRETOS os itens
 
 <details><summary>Gabarito</summary>
 
-**C.** I, II e V são as propriedades da árvore B; III é falsa (balanceia pouco) e IV é falsa (k filhos têm k-1 chaves). Assunto 0146.
+**C.** I, II e V são propriedades da árvore B. A III é falsa, porque a árvore B se rebalanceia pouco. A IV é falsa, porque um nó com k filhos tem k - 1 chaves. Assunto 0146.
 
 </details>
 
@@ -513,7 +529,7 @@ Para remoção de uma chave cuja página esteja com o número mínimo, em árvor
 
 <details><summary>Gabarito</summary>
 
-**E.** Com uma só página (raiz folha), remover não pede balanceamento. As outras confundem split com remoção. Assunto 0146.
+**E.** Com uma só página, a raiz é folha, e remover dela não pede balanceamento. As outras alternativas confundem a divisão (split), que é da inserção, com a remoção. Assunto 0146.
 
 </details>
 
@@ -536,7 +552,7 @@ e assinale a alternativa CORRETA.
 
 <details><summary>Gabarito</summary>
 
-**E.** I, II, III e IV são falsas: nó com 2 filhos é possível, não vem da AVL, folhas no mesmo nível, árvore B foi feita para armazenamento secundário. Assunto 0146.
+**E.** As quatro são falsas. Na I, um nó de árvore B pode ter 2 filhos. Na II, o campo de folha não vem da AVL. Na III, as folhas ficam todas no mesmo nível. Na IV, a árvore B foi feita para armazenamento secundário. Assunto 0146.
 
 </details>
 

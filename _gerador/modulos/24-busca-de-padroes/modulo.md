@@ -1,34 +1,42 @@
 # Módulo 24 · Busca de padrões em texto
 
-Achar um **padrão** de `m` letras num **texto** de `n` letras: força bruta,
-KMP, Horspool e Rabin-Karp, e no fim um **mini-grep** que compara os quatro.
-Depende de strings (0041), hashing (0105) e ponteiros para função (0050). É
-complemento: não cai direto na prova do PPGI.
+Este módulo ensina a achar um **padrão** de `m` letras num **texto** de `n`
+letras. São quatro algoritmos: força bruta, KMP, Horspool e Rabin-Karp. No
+fim, um **mini-grep** compara os quatro. Você vai usar strings (0041), hashing
+(0105) e ponteiros para função (0050). O módulo é um complemento: o conteúdo
+não cai direto na prova do PPGI.
 
 ## O que você vai aprender
 
 - a **força bruta** e o `strstr`: ocorrências sobrepostas e a armadilha do
   `size_t`
-- o **KMP**: bordas, tabela π e busca O(n + m) sem voltar no texto
-- o **Horspool**: comparar da direita para a esquerda e saltar com uma tabela
-  de 256 posições
-- o **Rabin-Karp**: hash rolante, aritmética modular e falsos positivos
-- a comparar algoritmos por **comparações de letra** e por `clock()`
+- o **KMP**: bordas, tabela π e busca em O(n + m), sem voltar no texto
+- o **Horspool**: como comparar da direita para a esquerda e saltar com uma
+  tabela de 256 posições
+- o **Rabin-Karp**: hash rolante, contas com resto (aritmética modular) e
+  falsos positivos
+- como comparar algoritmos por **comparações de letra** e por `clock()`
 
 ## Antes de começar
 
 Revise strings (0041), ponteiros (0047), `size_t` (0003), análise de custo
 (0072), invariantes (0073), hashing (0105) e ponteiros para função (0050).
 
-Nos diagramas, o texto é uma fileira de gavetas com o padrão embaixo. **Verde**
-é letra que bateu ou ocorrência achada, **vermelha** a que falhou (ou o falso
-positivo), **amarela** a que decide o próximo passo, **roxa** o padrão, **azul**
-texto ainda não comparado e **cinza** o que não precisou ser olhado.
+Nos diagramas, o texto é uma fileira de gavetas com o padrão embaixo. As cores
+querem dizer o seguinte:
+
+- **verde**: letra que bateu ou ocorrência achada;
+- **vermelha**: letra que falhou, ou falso positivo;
+- **amarela**: letra que decide o próximo passo;
+- **roxa**: o padrão;
+- **azul**: texto ainda não comparado;
+- **cinza**: texto que não precisou ser olhado.
 
 Os exemplos contam **comparações de letra**, que dão o mesmo número em qualquer
-máquina; o tempo de relógio só aparece no A321. No 0161 os algoritmos viram o
-TAD `padroes.h`, compilado junto com os exemplos da pasta. Tudo trabalha com
-**bytes**: letra acentuada em UTF-8 quebra o uso como índice (0159).
+máquina. O tempo de relógio só aparece no A321. No 0161, os algoritmos passam
+para o TAD `padroes.h`, que você compila junto com os exemplos da pasta. Todos
+os algoritmos trabalham com **bytes**. Por isso uma letra acentuada em UTF-8
+não pode ser usada direto como índice (0159).
 
 {{indice}}
 
@@ -40,7 +48,7 @@ TAD `padroes.h`, compilado junto com os exemplos da pasta. Tudo trabalha com
 
 ## Desafios do módulo
 
-Problemas para fechar o módulo, misturando os assuntos. Escreva em C e rode
+Estes problemas fecham o módulo e misturam os assuntos. Escreva em C e rode
 com as flags de estudo.
 
 **1. O curinga.** Adapte a força bruta para aceitar `?` no padrão, valendo
@@ -48,11 +56,11 @@ qualquer letra. Procure `c?sa` em `"casa cosa cesta case"`.
 
 <details><summary>Resposta</summary>
 
-A única mudança é a comparação do laço de dentro: a letra casa se
+A única mudança é a comparação do laço de dentro. A letra casa se
 `padrao[j] == '?' || padrao[j] == texto[i + j]`. As ocorrências ficam em **0**
-("casa") e **5** ("cosa"); "cesta" falha no `t` e "case" no `e`. O KMP e o
-Horspool não se adaptam tão fácil: a tabela π e a de saltos supõem que
-cada letra do padrão é uma letra só.
+("casa") e **5** ("cosa"). "cesta" falha no `t` e "case" falha no `e`. O KMP e
+o Horspool não se adaptam com essa facilidade, porque a tabela π e a de saltos
+supõem que cada letra do padrão é uma letra só.
 
 </details>
 
@@ -62,10 +70,11 @@ bruta faz?
 
 <details><summary>Resposta</summary>
 
-Sobrepostas: **999** (uma para cada `i` de 0 a 998). Sem sobreposição
-(recomeçando em `i + m` depois de achar): **500**. A força bruta testa os 999
-alinhamentos e compara as 2 letras em todos: **1998** comparações. Aqui ela
-faz o máximo possível, porque todo alinhamento é uma ocorrência.
+Contando as sobrepostas: **999**, uma para cada `i` de 0 a 998. Sem contar as
+sobrepostas, quer dizer, recomeçando em `i + m` depois de achar: **500**. A
+força bruta testa os 999 alinhamentos e compara as 2 letras em todos. São
+**1998** comparações. Aqui ela faz o máximo possível, porque todo alinhamento é
+uma ocorrência.
 
 </details>
 
@@ -75,9 +84,9 @@ a maior borda da palavra inteira.
 <details><summary>Resposta</summary>
 
 `pi = 0 0 0 0 1 2 3 4 5 6`. A maior borda tem **6** letras: `parapa`, que é o
-começo e também o fim de `paraparapa`. Seguindo a corrente, `pi[5] = 2` dá a
-borda seguinte, `pa`. O menor período é `10 - 6 = 4` ("para"), mas 4 não divide
-10: a palavra não é uma repetição exata (sobra um "pa").
+começo e também o fim de `paraparapa`. A borda seguinte sai da própria tabela:
+`pi[5] = 2`, que é `pa`. O menor período é `10 - 6 = 4` ("para"). Mas 4 não
+divide 10, então a palavra não é uma repetição exata: sobra um "pa".
 
 </details>
 
@@ -87,11 +96,11 @@ E a força bruta?
 
 <details><summary>Resposta</summary>
 
-Toda letra sob a última casa está fora do padrão, então todo salto é 3: os
-alinhamentos são `i = 0, 3, ..., 2997`, **1000** ao todo, com 1 comparação
-cada: **1000** comparações. A força bruta testa os 2998 alinhamentos, com uma
-comparação cada (o `x` nunca bate): **2998**. É o melhor caso do Horspool,
-`n / m`.
+Toda letra sob a última posição do padrão está fora do padrão, então todo
+salto é 3. Os alinhamentos são `i = 0, 3, ..., 2997`, **1000** ao todo. Cada um
+faz 1 comparação, o que dá **1000** comparações. A força bruta testa os 2998
+alinhamentos, com uma comparação cada, porque o `x` nunca bate. São **2998**.
+Esse é o melhor caso do Horspool, `n / m`.
 
 </details>
 
@@ -101,11 +110,11 @@ em O(n).
 
 <details><summary>Resposta</summary>
 
-Se os tamanhos diferem, não é. Senão, monte `a + a` (por exemplo,
-`pedrapedra`) e procure `b` nela com o KMP: toda rotação de `a` aparece dentro
-de `a + a`. `drape` aparece na posição 2, então **é** rotação; `perda` não
-aparece, então **não é**. Custo O(n) com o KMP; a força bruta aqui pode chegar
-a O(n²).
+Se os tamanhos são diferentes, não é rotação. Se são iguais, monte `a + a`
+(por exemplo, `pedrapedra`) e procure `b` nela com o KMP. Isso funciona porque
+toda rotação de `a` aparece dentro de `a + a`. `drape` aparece na posição 2,
+então **é** rotação. `perda` não aparece, então **não é**. Com o KMP o custo é
+O(n). Com a força bruta, pode chegar a O(n²).
 
 </details>
 
@@ -114,11 +123,11 @@ a O(n²).
 
 <details><summary>Resposta</summary>
 
-Força bruta que conta as diferenças de cada alinhamento e desiste quando passa
-de 1. Aparecem `cosa` na posição **2**, `caza` na **11** e `casa` (exata) na
-**19**. Os algoritmos espertos do módulo supõem casamento exato; busca
-aproximada é outra família (a distância de edição, do assunto 0142, é o
-começo dela).
+Use uma força bruta que conta as diferenças de cada alinhamento e desiste
+quando passa de 1. Aparecem `cosa` na posição **2**, `caza` na **11** e `casa`
+(exata) na **19**. O KMP, o Horspool e o Rabin-Karp supõem casamento exato. A
+busca aproximada é outra família de algoritmos, que começa na distância de
+edição do assunto 0142.
 
 </details>
 
@@ -128,12 +137,13 @@ mesmo tamanho. Como estender o Rabin-Karp para `{"final", "morre", "vilao",
 
 <details><summary>Resposta</summary>
 
-Agrupe os padrões por tamanho: aqui, 5 letras (`final`, `morre`, `vilao`,
-`beijo`) e 4 (`mata`). Faça uma passada com janela rolante de 5 e outra de 4
-(ou as duas no mesmo laço, com dois hashes rolando juntos). Com `k` tamanhos
-diferentes, o custo é O(k·n) mais as conferências. Para dezenas de tamanhos,
-a estrutura certa é uma trie com ligações de falha (o algoritmo de
-Aho-Corasick, um "KMP para vários padrões").
+Agrupe os padrões por tamanho. Aqui são 5 letras (`final`, `morre`, `vilao`,
+`beijo`) e 4 letras (`mata`). Passe pelo texto uma vez com janela rolante de 5
+e outra vez com janela de 4. Você também pode fazer as duas no mesmo laço, com
+dois hashes rolando juntos. Com `k` tamanhos diferentes, o custo é O(k·n) mais
+as conferências. Para dezenas de tamanhos, a estrutura certa é uma trie com
+ligações de falha. Esse é o algoritmo de Aho-Corasick, um "KMP para vários
+padrões".
 
 </details>
 
@@ -144,10 +154,10 @@ Rabin-Karp faz `(n - m + 1) · m` comparações de letra, por maior que seja o
 <details><summary>Resposta</summary>
 
 Texto `aaaa...a` e padrão `aaa`. Todas as janelas são iguais ao padrão, então
-todos os hashes batem, e **não são** falsos positivos: cada conferência é
+todos os hashes batem. E **não são** falsos positivos: cada conferência é
 necessária e compara `m` letras. Nenhuma escolha de `q` evita isso. O mesmo
-texto deixa a força bruta e o Horspool no máximo também; só o KMP fica em O(n),
-porque depois de achar ele reaproveita a borda.
+texto também leva a força bruta e o Horspool ao máximo. Só o KMP fica em O(n),
+porque depois de achar uma ocorrência ele reaproveita a borda.
 
 </details>
 
@@ -157,11 +167,11 @@ aparece **sozinha** em `"desde cedo, de dia e de noite, ele decide"`, usando
 
 <details><summary>Resposta</summary>
 
-Chame `strstr` a partir de `p + 1` depois de cada achado e, para cada `p`,
+Chame `strstr` a partir de `p + 1` depois de cada achado. Para cada `p`,
 confira se a letra antes (se existir) e a letra em `p + 2` não são letras. Os
-`de` de "desde" (dois) e de "decide" (dois, no começo e no fim) ficam de fora;
-sobram **2**: "de dia" e "de noite". O cuidado é não ler `p[-1]` quando `p` é
-o começo do texto.
+`de` de "desde" (dois) e de "decide" (dois, no começo e no fim) ficam de fora.
+Sobram **2**: "de dia" e "de noite". Tome cuidado para não ler `p[-1]` quando
+`p` é o começo do texto.
 
 </details>
 
@@ -171,20 +181,26 @@ duas ocorrências estão perto.
 
 <details><summary>Resposta</summary>
 
-Guarde a linha anterior num segundo buffer (copiando com `strcpy` antes de
-ler a próxima) e um contador "faltam mostrar depois". Ao achar, mostre a
-anterior se ela ainda não saiu, mostre a atual e ponha o contador em 1. Numa
-linha sem o padrão, se o contador é positivo, mostre e decremente. Uma variável
-com o número da última linha impressa evita repetição. É um exercício de
-máquina de estados com `fgets`, e a busca continua sendo uma chamada só.
+Você precisa de três coisas a mais. A primeira é um segundo buffer com a linha
+anterior, que você copia com `strcpy` antes de ler a próxima. A segunda é um
+contador "faltam mostrar depois". A terceira é uma variável com o número da
+última linha impressa, para não repetir linhas. O laço fica assim:
+
+1. Se a linha tem o padrão, mostre a anterior, se ela ainda não saiu. Depois
+   mostre a atual e ponha o contador em 1.
+2. Se a linha não tem o padrão e o contador é positivo, mostre a linha e
+   diminua o contador.
+
+É um exercício de máquina de estados com `fgets`, e a busca continua sendo uma
+chamada só.
 
 </details>
 
 ## Questões no estilo da prova
 
-Questões no formato da prova do PPGI. O assunto é complemento, mas o jeito
-de resolver é o que a prova cobra: contar passos, reconhecer a complexidade e
-seguir uma tabela à mão. Uma alternativa certa em cada.
+Questões no formato da prova do PPGI, com uma alternativa certa em cada. O
+assunto é complemento, mas o jeito de resolver é o que a prova cobra: contar
+passos, reconhecer a complexidade e seguir uma tabela à mão.
 
 **1.** Qual é a tabela π (função prefixo do KMP, `pi[j]` = tamanho da maior
 borda de `p[0..j]`) do padrão `aabaaab`?
@@ -197,9 +213,10 @@ borda de `p[0..j]`) do padrão `aabaaab`?
 
 <details><summary>Gabarito</summary>
 
-**(C).** `a` (0), `aa` (borda `a`, 1), `aab` (0), `aaba` (`a`, 1), `aabaa`
-(`aa`, 2), `aabaaa` (`aa`, 2: a borda `aab` não serve, o recuo cai em
-`pi[1] = 1` e o `a` casa), `aabaaab` (`aab`, 3). Veja 0158.
+**(C).** Pedaço por pedaço: `a` (0), `aa` (borda `a`, 1), `aab` (0), `aaba`
+(`a`, 1), `aabaa` (`aa`, 2), `aabaaa` (`aa`, 2) e `aabaaab` (`aab`, 3). No
+`aabaaa`, a borda `aab` não serve. Então o recuo vai para `pi[1] = 1`, e o `a`
+casa. Veja 0158.
 
 </details>
 
@@ -236,10 +253,10 @@ int main(void) {
 
 <details><summary>Gabarito</summary>
 
-**(A).** Há `n - m + 1 = 5` alinhamentos, e em cada um os três `a` casam e o
-`b` falha: 4 comparações. São 5 × 4 = 20, o pior caso `(n - m + 1) · m`, que
-é O(n·m), e nenhum alinhamento casa (-1). O KMP faria no máximo `2n = 16`.
-Veja 0157.
+**(A).** Há `n - m + 1 = 5` alinhamentos. Em cada um, os três `a` casam e o
+`b` falha, o que dá 4 comparações. São 5 × 4 = 20, o pior caso
+`(n - m + 1) · m`, que é O(n·m). Nenhum alinhamento casa, então a posição é
+-1. O KMP faria no máximo `2n = 16`. Veja 0157.
 
 </details>
 
@@ -261,10 +278,10 @@ Marque a alternativa **CORRETA**.
 
 <details><summary>Gabarito</summary>
 
-**(C).** II é verdadeira: na busca, `k` sobe no máximo uma vez por letra do
-texto e cada recuo o diminui, então avanços e recuos somam no máximo `2n`; o
-mesmo argumento vale para montar a tabela. Por isso I é falsa. III é
-verdadeira: o salto do Horspool ajuda na média, não na pior entrada. Veja
+**(C).** A II é verdadeira. Na busca, `k` sobe no máximo uma vez por letra do
+texto, e cada recuo diminui o `k`. Então avanços e recuos somam no máximo
+`2n`. O mesmo argumento vale para montar a tabela. Por isso a I é falsa. A III
+é verdadeira: o salto do Horspool ajuda na média, não na pior entrada. Veja
 0158 e 0159.
 
 </details>
@@ -282,9 +299,9 @@ números na base 10 e hash módulo `q = 11`. Quantos **falsos positivos**
 <details><summary>Gabarito</summary>
 
 **(B).** O hash do padrão é 26 mod 11 = 4. As janelas 15, 59 e 92 também
-deixam resto 4 e são conferidas letra a letra à toa; a 26 é a única
-ocorrência de verdade. Quatro janelas batem no hash (D), mas uma delas é
-verdadeira. Veja 0160.
+deixam resto 4, e a conferência letra a letra delas não acha nada. A 26 é a
+única ocorrência de verdade. Quatro janelas têm o hash igual ao do padrão (D),
+mas uma delas é ocorrência. Veja 0160.
 
 </details>
 
@@ -301,9 +318,9 @@ padrão `banana`, quais os saltos de `a`, `n`, `b` e `x`?
 <details><summary>Gabarito</summary>
 
 **(D).** Em `banan` (sem a última letra), o último `a` está na posição 3
-(salto 2), o último `n` na 4 (salto 1) e o `b` na 0 (salto 5). O `x` não
-aparece: salto `m = 6`. A última letra do padrão fica de fora para que
-nenhum salto seja 0 (alternativa B). Veja 0159.
+(salto 2), o último `n` está na 4 (salto 1) e o `b` está na 0 (salto 5). O `x`
+não aparece, então o salto é `m = 6`. A última letra do padrão fica de fora
+para que nenhum salto seja 0 (alternativa B). Veja 0159.
 
 </details>
 
@@ -326,9 +343,9 @@ Marque a alternativa **CORRETA**.
 
 <details><summary>Gabarito</summary>
 
-**(D).** I é falsa: hash igual pode ser colisão (falso positivo), então a
-conferência letra a letra é obrigatória. II, III e IV são verdadeiras; com
-`q` grande e poucas ocorrências, o tempo esperado é O(n + m). Veja 0160.
+**(D).** A I é falsa: hash igual pode ser colisão (falso positivo), então a
+conferência letra a letra é obrigatória. II, III e IV são verdadeiras. Com `q`
+grande e poucas ocorrências, o tempo esperado é O(n + m). Veja 0160.
 
 </details>
 
@@ -343,9 +360,9 @@ sobrepõem?
 
 <details><summary>Gabarito</summary>
 
-**(E).** Nas posições 0, 2 e 4. Para achar as sobrepostas, o KMP recua para
-`pi[m - 1]` depois de cada ocorrência, em vez de zerar o `k`; quem zera
-acharia só 2 (A). Veja 0158.
+**(E).** As ocorrências ficam nas posições 0, 2 e 4. Para achar as
+sobrepostas, o KMP recua para `pi[m - 1]` depois de cada ocorrência, em vez de
+zerar o `k`. Se zerasse, acharia só 2 (A). Veja 0158.
 
 </details>
 
@@ -362,10 +379,10 @@ janela seguinte, `718`?
 
 <details><summary>Gabarito</summary>
 
-**(A).** 100 mod 13 = 9; 11 - 2 · 9 = -7, que vira 6 no intervalo 0..12;
-6 · 10 + 8 = 68, e 68 mod 13 = 3. Confere: 718 = 13 · 55 + 3. Em C, o `%`
-de número negativo dá resultado negativo, por isso o código soma `q` antes.
-Veja 0160.
+**(A).** Primeiro, 100 mod 13 = 9. Depois, 11 - 2 · 9 = -7, que vira 6 no
+intervalo 0..12. Por fim, 6 · 10 + 8 = 68, e 68 mod 13 = 3. Para conferir:
+718 = 13 · 55 + 3. Em C, o `%` de número negativo dá resultado negativo. Por
+isso o código soma `q` antes. Veja 0160.
 
 </details>
 
