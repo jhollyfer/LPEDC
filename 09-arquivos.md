@@ -16,10 +16,10 @@
 > - [ ] Enfrentar os desafios do módulo
 > - [ ] Chefão: resolver as questões de prova do módulo sem consultar
 
-Como fazer o programa **lembrar** depois de terminar: arquivos texto, arquivos
-binários com acesso direto a um registro e argumentos da linha de comando.
-Depende de structs (módulo 08), `fgets` (0042) e ponteiros; prepara o módulo
-10 e a busca binária em disco (0090).
+Este módulo mostra como o programa **guarda dados** para depois que ele termina: arquivos texto,
+arquivos binários com acesso direto a um registro e argumentos da linha de comando. Ele depende
+de structs (módulo 08), `fgets` (0042) e ponteiros. Ele prepara o módulo 10 e a busca binária em
+disco (0090).
 
 ## O que você vai aprender
 
@@ -32,17 +32,16 @@ Depende de structs (módulo 08), `fgets` (0042) e ponteiros; prepara o módulo
 
 ## Antes de começar
 
-Os exemplos gravam em `/tmp` e quase todos apagam o arquivo no fim com
-`remove`; quando um o deixa lá, o comentário avisa. Nenhum depende de arquivo
-pré-existente. Para passar argumentos, escreva-os depois do executável:
+Os exemplos gravam em `/tmp`, e quase todos apagam o arquivo no fim com `remove`. Quando um
+exemplo deixa o arquivo lá, o comentário avisa. Nenhum exemplo precisa de um arquivo que já
+exista. Para passar argumentos, escreva-os depois do executável:
 
 ```bash
 gcc ~/LPEDC/material/A137.c -o ~/LPEDC/material/A137 && ~/LPEDC/material/A137 -r 7 -a 4
 ```
 
-Duas ferramentas mostram o que os programas gravam: `od -A d -t x1 arquivo`
-(bytes em hexadecimal, já vem no sistema) e o `strace` (chamadas ao sistema,
-como cada `write`):
+Duas ferramentas mostram o que os programas gravam. O `od -A d -t x1 arquivo` mostra os bytes em
+hexadecimal e já vem no sistema. O `strace` mostra as chamadas ao sistema, como cada `write`:
 
 ```bash
 sudo pacman -S strace       # Arch Linux
@@ -59,41 +58,37 @@ sudo apt install strace     # Debian / Ubuntu
 ---
 
 > [!NOTE]
-> Cada assunto é um capítulo: **Conceito** (a explicação), **Exemplos de uso** (programas que compilam sozinhos: rode com o comando abaixo de cada um e compare com a saída no fim do código) e **Exercícios** (cada um é um arquivo em `material/` com o esqueleto, as dicas e o espaço para a resposta; resoluções em `_respostas/09-arquivos/`).
+> Cada assunto tem três partes: **Conceito** (a explicação), **Exemplo** (um programa que compila sozinho: rode e compare com a saída no fim do código) e **Exercícios** (cada um é um arquivo em `material/` com o esqueleto e o espaço para a resposta; resoluções em `_respostas/09-arquivos/`).
 
 ## 0067 · Arquivos texto
 
 ### Conceito
 
-Todo programa que você escreveu até aqui esquece tudo ao terminar. As
-variáveis moram na RAM, a memória de trabalho do computador, e **somem quando
-o programa acaba**. Se ele calcula as despesas do mês, na próxima execução
-começa do zero. Para lembrar de uma vez para outra, o programa precisa
-guardar os dados no disco, que mantém o conteúdo mesmo com a máquina
-desligada.
+Todo programa que você escreveu até aqui esquece tudo ao terminar. As variáveis moram na RAM, a
+memória de trabalho do computador, e **somem quando o programa acaba**. Se o programa calcula as
+despesas do mês, na próxima execução ele começa do zero. Para manter os dados de uma execução
+para a outra, o programa precisa guardá-los no disco. O disco mantém o conteúdo mesmo com a
+máquina desligada.
 
-É a diferença entre anotar as despesas de cabeça e anotar num caderno. O
-caderno do programa é o **arquivo**: uma sequência de bytes guardada no
-disco, com um nome, que continua lá depois que o programa termina (BACKES,
-2013, cap. 12). Num **arquivo texto**, esses bytes são caracteres que você
-lê num editor comum. O número 152.40 não fica guardado como um `double` de 8
-bytes, mas como os seis caracteres `'1' '5' '2' '.' '4' '0'` (BACKES, 2013,
-cap. 12). O assunto 0068 mostra a outra opção, o arquivo binário.
+É a diferença entre guardar as despesas de cabeça e anotar num caderno. O caderno do programa é
+o **arquivo**: uma sequência de bytes guardada no disco, com um nome, que continua lá depois que
+o programa termina (BACKES, 2013, cap. 12). Num **arquivo texto**, esses bytes são caracteres
+que você lê num editor comum. O número 152.40 não fica guardado como um `double` de 8 bytes. Ele
+fica como os seis caracteres `'1' '5' '2' '.' '4' '0'` (BACKES, 2013, cap. 12). A outra opção, o
+arquivo binário, está no assunto 0068.
 
-Trabalhar com arquivo sempre segue três passos: **abrir**, **ler ou
-escrever** e **fechar**. Todas as funções vêm do `<stdio.h>`, o mesmo
-cabeçalho do `printf` (KERNIGHAN; RITCHIE, 1989, cap. 7).
+Trabalhar com arquivo sempre tem três passos: **abrir**, **ler ou escrever** e **fechar**. Todas
+as funções vêm do `<stdio.h>`, o mesmo cabeçalho do `printf` (KERNIGHAN; RITCHIE, 1989, cap. 7).
 
-Para abrir, use `fopen(caminho, modo)`. O caminho é o nome do arquivo, como
-`"despesas.txt"` ou `"/tmp/despesas.txt"`. O modo diz o que você quer fazer:
-`"r"` para ler, `"w"` para escrever do zero, `"a"` para acrescentar no fim.
-O `fopen` devolve um `FILE *`, um ponteiro para uma struct que a biblioteca
-usa para controlar o arquivo; você nunca mexe nos campos dela, só passa o
-ponteiro adiante. Se o arquivo não abrir, porque a pasta não existe, falta
-permissão ou o disco encheu, o `fopen` devolve `NULL`. Por isso todo `fopen`
-vem seguido de um `if`, e o `perror("Erro ao abrir")` escreve o motivo, como
-`No such file or directory` (CELES; RANGEL, 2002). A tabela mostra o que
-cada modo faz com um arquivo que existe ou não:
+Para abrir, use `fopen(caminho, modo)`. O caminho é o nome do arquivo, como `"despesas.txt"` ou
+`"/tmp/despesas.txt"`. O modo diz o que você quer fazer: `"r"` para ler, `"w"` para escrever do
+zero, `"a"` para acrescentar no fim. O `fopen` devolve um `FILE *`, um ponteiro para uma struct
+que a biblioteca usa para controlar o arquivo. Você nunca mexe nos campos dela, só passa o
+ponteiro para as outras funções. Se o arquivo não abrir, o `fopen` devolve `NULL`. Isso acontece
+quando a pasta não existe, falta permissão ou o disco encheu. Por isso todo `fopen` vem seguido
+de um `if`. O `perror("Erro ao abrir")` escreve o motivo, como `No such file or directory`
+(CELES; RANGEL, 2002). A tabela mostra o que cada modo faz quando o arquivo existe e quando não
+existe:
 
 | modo | o que faz | se o arquivo não existe | se já existe |
 | --- | --- | --- | --- |
@@ -103,30 +98,27 @@ cada modo faz com um arquivo que existe ou não:
 | `"r+"` `"w+"` `"a+"` | leitura e escrita | como `r`, `w` e `a` | como `r`, `w` e `a` |
 
 Para escrever, você já conhece quase tudo. `fprintf(arq, "Luz %.2f\n",
-98.75)` é o `printf` com o arquivo como primeiro argumento, e usa o mesmo
-molde do assunto 0005. `fputs(texto, arq)` grava uma string inteira, sem
-acrescentar `\n`, e `fputc(c, arq)` grava um caractere (BACKES, 2013,
-cap. 12).
+98.75)` é o `printf` com o arquivo como primeiro argumento, e usa os mesmos formatos do assunto
+0005. `fputs(texto, arq)` grava uma string inteira, sem acrescentar `\n`. `fputc(c, arq)` grava
+um caractere (BACKES, 2013, cap. 12).
 
-Para ler, há três jeitos, e cada um devolve um valor que diz se deu certo
-(CELES; RANGEL, 2002). `fgets(linha, tamanho, arq)` traz uma linha inteira,
-com o `\n` no fim, e devolve `NULL` quando o arquivo acaba; é o mesmo `fgets`
-do assunto 0042, lendo do arquivo. `fscanf(arq, "%s %lf", nome, &valor)` lê
-campos com formato, como o `scanf`, e devolve quantos campos conseguiu ler.
-`fgetc(arq)` lê um caractere e devolve um `int`, que vale a constante `EOF`
-(*end of file*, fim de arquivo) quando não há mais nada.
+Para ler, há três funções, e cada uma devolve um valor que diz se a leitura deu certo (CELES;
+RANGEL, 2002). `fgets(linha, tamanho, arq)` traz uma linha inteira, com o `\n` no fim, e devolve
+`NULL` quando o arquivo acaba. É o mesmo `fgets` do assunto 0042, agora lendo do arquivo.
+`fscanf(arq, "%s %lf", nome, &valor)` lê campos com formato, como o `scanf`, e devolve quantos
+campos conseguiu ler. `fgetc(arq)` lê um caractere e devolve um `int`. Esse `int` vale a
+constante `EOF` (*end of file*, fim de arquivo) quando não há mais nada para ler.
 
-Por fim, `fclose(arq)` fecha. Ele importa mais do que parece, por causa do
-**buffer**: o `fprintf` não vai ao disco a cada chamada, porque o disco é
-lento. Ele copia os bytes para uma área na RAM, e só quando essa área enche,
-ou no `fflush(arq)`, ou no `fclose`, os bytes descem para o disco. Se o
-programa cair antes do `fclose`, o que estava no buffer se perde (BACKES,
-2013, cap. 12). Como no `malloc`: abriu, fecha.
+Por fim, `fclose(arq)` fecha o arquivo. Ele é necessário por causa do **buffer**, quer dizer,
+uma área na RAM em que a biblioteca junta os bytes antes de gravar. O disco é lento, então o
+`fprintf` não grava no disco a cada chamada: ele copia os bytes para o buffer. Os bytes só vão
+para o disco em três momentos: quando o buffer enche, no `fflush(arq)` ou no `fclose`. Se o
+programa quebrar antes do `fclose`, o que estava no buffer se perde (BACKES, 2013, cap. 12). A
+regra é a mesma do `malloc`: tudo o que você abre, você fecha.
 
-Você já usou três arquivos sem abrir nenhum. `stdin` (o teclado), `stdout` (a
-tela) e `stderr` (a saída de erros) são `FILE *` que o programa recebe
-abertos. `printf("oi")` é o mesmo que `fprintf(stdout, "oi")`, e
-`fgets(linha, 100, stdin)` lê do teclado (FEOFILOFF, 2009, ap. H).
+Você já usou três arquivos sem abrir nenhum. `stdin` (o teclado), `stdout` (a tela) e `stderr`
+(a saída de erros) são `FILE *` que o programa já recebe abertos. `printf("oi")` é o mesmo que
+`fprintf(stdout, "oi")`, e `fgets(linha, 100, stdin)` lê do teclado (FEOFILOFF, 2009, ap. H).
 
 > [!WARNING]
 > Não use `while (!feof(arq))`: o `feof` só fica verdadeiro **depois** que uma
@@ -134,11 +126,10 @@ abertos. `printf("oi")` é o mesmo que `fprintf(stdout, "oi")`, e
 > leitura (`fgets(...) != NULL`, `fscanf(...) == 2`). Com `fgetc`, guarde em
 > `int`, não em `char`: num `char`, o `EOF` (-1) se confunde com um byte real.
 
-### Exemplos de uso
+### Exemplo
 
-O programa grava as três despesas do mês (mercado, luz, internet) em
-`/tmp/despesas.txt`, reabre o arquivo em leitura e o `fgets` traz as linhas,
-uma por vez:
+O programa grava as três despesas do mês (mercado, luz, internet) em `/tmp/despesas.txt`. Depois
+abre o arquivo de novo para leitura, e o `fgets` traz as linhas, uma por vez:
 
 <p align="center"><img src="material/0067-ideia.svg" alt="Diagrama da ideia: Arquivos texto" width="858"></p>
 
@@ -181,127 +172,15 @@ int main(void) {
 // 3 linhas em /tmp/despesas.txt
 ```
 
-A leitura é um laço que testa o retorno do `fgets`: o fim do arquivo é
-anunciado pela leitura que falhou:
+A leitura é um laço que testa o retorno do `fgets`. O programa sabe que o arquivo acabou quando
+uma leitura falha:
 
 <p align="center"><img src="material/0067-fluxograma.svg" alt="Fluxograma: Arquivos texto" width="730"></p>
 
-**Exemplo A133 · A linha maior que o buffer**
+Mais exemplos para rodar:
 
-```c
-#include <stdio.h>
-#include <string.h>
-
-// O fgets nunca passa do tamanho que você dá: se a linha não cabe, ela chega
-// em pedaços. Quem diz se a linha acabou é o '\n' no fim do pedaço.
-int main(void) {
-    const char *caminho = "/tmp/recados.txt";
-
-    FILE *arq = fopen(caminho, "w");
-    if (arq == NULL) {
-        perror(caminho);
-        return 1;
-    }
-    fputs("Pagar luz\n", arq);                         // 9 letras + '\n'
-    fputs("Levar o carro na revisao de sabado\n", arq); // não cabe em 12
-    fputs("Pix\n", arq);
-    fclose(arq);
-
-    arq = fopen(caminho, "r");
-    if (arq == NULL) {
-        perror(caminho);
-        return 1;
-    }
-    char pedaco[12]; // cabem 11 caracteres + o '\0'
-    int chamadas = 0;
-    int linhas = 0;
-    while (fgets(pedaco, sizeof pedaco, arq) != NULL) {
-        chamadas++;
-        size_t n = strlen(pedaco);
-        int fim_da_linha = n > 0 && pedaco[n - 1] == '\n';
-        if (fim_da_linha) {
-            pedaco[n - 1] = '\0'; // tira o '\n' só para mostrar
-            linhas++;
-        }
-        printf("fgets %d: [%s]%s\n", chamadas, pedaco,
-               fim_da_linha ? " <- fim da linha" : "");
-    }
-    fclose(arq);
-    remove(caminho);
-
-    printf("%d chamadas do fgets, %d linhas\n", chamadas, linhas);
-    return 0;
-}
-// Saída:
-// fgets 1: [Pagar luz] <- fim da linha
-// fgets 2: [Levar o car]
-// fgets 3: [ro na revis]
-// fgets 4: [ao de sabad]
-// fgets 5: [o] <- fim da linha
-// fgets 6: [Pix] <- fim da linha
-// 6 chamadas do fgets, 3 linhas
-```
-
-```bash
-gcc ~/LPEDC/material/A133.c -o ~/LPEDC/material/A133 && ~/LPEDC/material/A133
-```
-
-**Exemplo A134 · Acrescentar e somar**
-
-```c
-#include <stdio.h>
-
-// Grava duas contas com "w", acrescenta uma terceira com "a" e depois lê tudo
-// com fscanf para somar. No fim apaga o arquivo com remove.
-int main(void) {
-    const char *caminho = "/tmp/contas-do-mes.txt";
-
-    FILE *arq = fopen(caminho, "w");
-    if (arq == NULL) {
-        perror(caminho);
-        return 1;
-    }
-    fprintf(arq, "Aluguel 1200.00\n");
-    fprintf(arq, "Academia 89.90\n");
-    fclose(arq);
-
-    arq = fopen(caminho, "a"); // "a": escreve no fim, sem apagar nada
-    if (arq == NULL) {
-        perror(caminho);
-        return 1;
-    }
-    fprintf(arq, "Streaming 39.90\n");
-    fclose(arq);
-
-    arq = fopen(caminho, "r");
-    if (arq == NULL) {
-        perror(caminho);
-        return 1;
-    }
-    char nome[30];
-    double valor;
-    double total = 0.0;
-    // fscanf devolve quantos campos conseguiu ler: 2 = linha completa
-    while (fscanf(arq, "%29s %lf", nome, &valor) == 2) {
-        printf("%-10s R$ %8.2f\n", nome, valor);
-        total += valor;
-    }
-    fclose(arq);
-    printf("%-10s R$ %8.2f\n", "Total", total);
-
-    remove(caminho); // apaga o arquivo do disco
-    return 0;
-}
-// Saída:
-// Aluguel    R$  1200.00
-// Academia   R$    89.90
-// Streaming  R$    39.90
-// Total      R$  1329.80
-```
-
-```bash
-gcc ~/LPEDC/material/A134.c -o ~/LPEDC/material/A134 && ~/LPEDC/material/A134
-```
+- [`A133.c`](material/A133.c): A linha maior que o buffer
+- [`A134.c`](material/A134.c): Acrescentar e somar
 
 ### Exercícios
 
@@ -402,57 +281,52 @@ Comprar:
 ### Conceito
 
 O arquivo texto tem um limite. Cada linha tem um tamanho diferente: "Luz
-98.75" tem 9 caracteres, "Internet 99.90" tem 14. Para chegar à linha 500, o
-programa precisa ler as 499 anteriores, contando os `\n`, porque não há como
-saber em que byte ela começa. E cada número passa por uma conversão na ida
-(`double` para texto) e outra na volta (texto para `double`).
+98.75" tem 9 caracteres, "Internet 99.90" tem 14. Para chegar à linha 500, o programa precisa
+ler as 499 anteriores, contando os `\n`, porque ele não tem como saber em que byte a linha 500
+começa. Além disso, cada número é convertido duas vezes: de `double` para texto na gravação e de
+texto para `double` na leitura.
 
-Pense no estoque do mercadinho guardado em fichas todas do mesmo tamanho,
-numa gaveta. Para pegar a terceira ficha, ninguém lê as duas primeiras: mede
-com o dedo e puxa. O **arquivo binário** permite isso. Ele grava os bytes
-**exatamente como estão na memória**, sem converter nada em texto, e por
-isso um `int` ocupa sempre 4 bytes no disco, e uma struct ocupa sempre o seu
-`sizeof` (BACKES, 2013, cap. 12).
+Pense no estoque do mercadinho guardado em fichas todas do mesmo tamanho, numa gaveta. Para
+pegar a terceira ficha, ninguém lê as duas primeiras: mede com o dedo e puxa. O **arquivo
+binário** deixa você fazer isso. Ele grava os bytes **exatamente como estão na memória**, sem
+converter nada em texto. Por isso um `int` ocupa sempre 4 bytes no disco, e uma struct ocupa
+sempre o seu `sizeof` (BACKES, 2013, cap. 12).
 
-Quando todos os registros têm o mesmo tamanho, a posição de cada um vira uma
-conta. Um **registro** aqui é uma struct gravada no arquivo, como um
-`Produto` de 32 bytes. O registro 0 começa no byte 0, o registro 1 no byte
-32, e o registro `i` começa no byte `i * sizeof(Produto)` (DEITEL; DEITEL,
-2011, cap. 11). Com essa conta, o programa vai direto ao registro que quer.
+Um **registro**, aqui, é uma struct gravada no arquivo, como um `Produto` de 32 bytes. Quando
+todos os registros têm o mesmo tamanho, você calcula a posição de cada um com uma conta. O
+registro 0 começa no byte 0, o registro 1 no byte 32, e o registro `i` começa no byte
+`i * sizeof(Produto)` (DEITEL; DEITEL, 2011, cap. 11). Com essa conta, o programa vai direto ao
+registro que quer.
 
-Para abrir um arquivo binário, acrescente um `b` ao modo: `"wb"`, `"rb"`,
-`"ab"`, `"rb+"`. No Linux e no Mac, o `b` não muda nada. No Windows, sem ele,
-a biblioteca troca cada `\n` por `\r\n` ao gravar, e qualquer byte de valor
-10 no meio de um número sai estragado (BACKES, 2013, cap. 12). Escreva o `b`
-sempre, e o programa funciona nos três sistemas.
+Para abrir um arquivo binário, acrescente um `b` ao modo: `"wb"`, `"rb"`, `"ab"`, `"rb+"`. No
+Linux e no Mac, o `b` não muda nada. No Windows, sem ele, a biblioteca troca cada `\n` por
+`\r\n` ao gravar. Então qualquer byte de valor 10 no meio de um número sai estragado (BACKES,
+2013, cap. 12). Escreva o `b` sempre, e o programa funciona nos três sistemas.
 
-Para gravar, use `fwrite(endereco, tamanho, quantidade, arq)`. Ele copia
-`tamanho * quantidade` bytes a partir do endereço que você deu. Uma variável
-ou uma struct vai com `&` (`fwrite(&p, sizeof p, 1, arq)`); um vetor já é
-endereço e vai sem `&` (`fwrite(estoque, sizeof(Produto), 3, arq)` grava os
-três produtos de uma vez). O `fread`, com os mesmos argumentos, faz o caminho
-de volta. Os dois devolvem **quantos itens** processaram, e não quantos
-bytes. Se o `fread` devolver menos que o pedido, o arquivo acabou ou deu erro,
-e é esse retorno que vai na condição do `while` (BACKES, 2013, cap. 12).
+Para gravar, use `fwrite(endereco, tamanho, quantidade, arq)`. Ele copia `tamanho * quantidade`
+bytes a partir do endereço que você deu. Uma variável ou uma struct vai com `&`
+(`fwrite(&p, sizeof p, 1, arq)`). Um vetor já é endereço e vai sem `&`
+(`fwrite(estoque, sizeof(Produto), 3, arq)` grava os três produtos de uma vez). O `fread` tem os
+mesmos argumentos e faz o contrário: copia do arquivo para a memória. Os dois devolvem **quantos
+itens** copiaram, e não quantos bytes. Se o `fread` devolver menos que o pedido, o arquivo acabou
+ou deu erro. É esse retorno que você testa na condição do `while` (BACKES, 2013, cap. 12).
 
-Para pular até um registro, use `fseek(arq, deslocamento, origem)`. A origem
-diz de onde contar: `SEEK_SET` é o começo do arquivo, `SEEK_CUR` é a posição
-atual e `SEEK_END` é o fim. O deslocamento é um `long` e pode ser negativo.
-`fseek(arq, 2 * sizeof(Produto), SEEK_SET)` põe a posição no byte 64, e o
-próximo `fread` traz o registro 2. O `fseek` não lê nada: ele só troca um
-número guardado no `FILE`. Pular para o registro 2 custa o mesmo que pular
-para o registro 2 milhões (DEITEL; DEITEL, 2011, cap. 11).
+Para pular até um registro, use `fseek(arq, deslocamento, origem)`. A origem diz de onde contar:
+`SEEK_SET` é o começo do arquivo, `SEEK_CUR` é a posição atual e `SEEK_END` é o fim. O
+deslocamento é um `long` e pode ser negativo. `fseek(arq, 2 * sizeof(Produto), SEEK_SET)` põe a
+posição no byte 64, e o próximo `fread` traz o registro 2. O `fseek` não lê nada: ele só troca
+um número guardado no `FILE`. Por isso pular para o registro 2 custa o mesmo que pular para o
+registro 2 milhões (DEITEL; DEITEL, 2011, cap. 11).
 
-Duas funções completam o conjunto. `ftell(arq)` devolve a posição atual em
-bytes, e `rewind(arq)` volta ao byte 0. Juntando `fseek(arq, 0, SEEK_END)` e
-`ftell(arq)`, você mede o arquivo; dividindo pelo `sizeof` do registro,
-descobre quantos registros ele tem (BACKES, 2013, cap. 12).
+Há mais duas funções de posição. `ftell(arq)` devolve a posição atual em bytes, e `rewind(arq)`
+volta ao byte 0. Para medir o arquivo, chame `fseek(arq, 0, SEEK_END)` e depois `ftell(arq)`.
+Dividindo esse tamanho pelo `sizeof` do registro, você descobre quantos registros o arquivo tem
+(BACKES, 2013, cap. 12).
 
-O acesso direto abre uma possibilidade grande. Com os registros gravados em
-ordem de código, dá para fazer **busca binária direto no arquivo**: `fseek`
-no registro do meio, `fread`, compara, descarta a metade que não serve e
-repete. Uns 20 `fread` acham um registro entre 1 milhão, sem carregar o
-arquivo na RAM (ZIVIANI, 2010). A busca binária é o assunto 0090.
+Com o acesso direto, e com os registros gravados em ordem de código, dá para fazer **busca
+binária direto no arquivo**. Os passos são: `fseek` no registro do meio, `fread`, comparar,
+descartar a metade que não serve e repetir. Uns 20 `fread` acham um registro entre 1 milhão, sem
+carregar o arquivo na RAM (ZIVIANI, 2010). A busca binária é o assunto 0090.
 
 A tabela resume o que muda entre os dois tipos de arquivo:
 
@@ -470,11 +344,10 @@ A tabela resume o que muda entre os dois tipos de arquivo:
 > `char nome[20]`. E um `.bin` pode não ser lido igual em outra máquina
 > (tamanho do `int`, alinhamento, ordem dos bytes): para trocar dados, use texto.
 
-### Exemplos de uso
+### Exemplo
 
-O estoque do mercadinho tem três produtos de 32 bytes cada. Um `fwrite` grava
-os três (96 bytes). Para ler o café, o programa pula 2 × 32 = 64 bytes e faz um
-`fread` de um registro:
+O estoque do mercadinho tem três produtos de 32 bytes cada. Um `fwrite` grava os três (96
+bytes). Para ler o café, o programa pula 2 × 32 = 64 bytes e faz um `fread` de um registro:
 
 <p align="center"><img src="material/0068-ideia.svg" alt="Diagrama da ideia: Arquivos binários" width="858"></p>
 
@@ -529,142 +402,15 @@ int main(void) {
 // Registro 2: Café, 4 un., R$ 18.50
 ```
 
-Não há laço até o café: são dois `fseek` e um `fread`, com 3 registros ou 3
-milhões:
+O programa não usa laço para chegar ao café. São dois `fseek` e um `fread`, com 3 registros ou
+com 3 milhões:
 
 <p align="center"><img src="material/0068-fluxograma.svg" alt="Fluxograma: Arquivos binários" width="441"></p>
 
-**Exemplo A135 · Ler em lotes: o retorno do fread**
+Mais exemplos para rodar:
 
-```c
-#include <stdio.h>
-
-// O fread devolve quantos itens leu de verdade. Pedindo 3 de cada vez num
-// arquivo com 7, vêm 3, 3, 1 e depois 0. O último lote vem incompleto, e é o
-// retorno (não o tamanho do vetor) que diz quantos valem.
-int main(void) {
-    const char *caminho = "/tmp/passos.bin";
-    int passos[7] = {8200, 10450, 6300, 12010, 9800, 4100, 11500}; // da semana
-
-    FILE *arq = fopen(caminho, "wb");
-    if (arq == NULL) {
-        perror(caminho);
-        return 1;
-    }
-    fwrite(passos, sizeof(int), 7, arq);
-    fclose(arq);
-
-    arq = fopen(caminho, "rb");
-    if (arq == NULL) {
-        perror(caminho);
-        return 1;
-    }
-    int lote[3];
-    size_t lidos;
-    long total = 0;
-    int dia = 1;
-    while ((lidos = fread(lote, sizeof(int), 3, arq)) > 0) {
-        printf("Pedi 3, vieram %zu:", lidos);
-        for (size_t i = 0; i < lidos; i++) { // só os que vieram
-            printf(" dia %d=%d", dia, lote[i]);
-            total += lote[i];
-            dia++;
-        }
-        printf("\n");
-    }
-    printf("Pedi 3, vieram 0: fim (feof = %d)\n", feof(arq) != 0);
-
-    // fseek para depois do fim não dá erro, mas o fread não acha nada
-    fseek(arq, 100 * (long) sizeof(int), SEEK_SET);
-    long posicao = ftell(arq);
-    int x = -1;
-    size_t r = fread(&x, sizeof x, 1, arq);
-    printf("No byte %ld: fread devolveu %zu, x continua %d\n", posicao, r, x);
-    fclose(arq);
-    remove(caminho);
-
-    printf("Total da semana: %ld passos\n", total);
-    return 0;
-}
-// Saída:
-// Pedi 3, vieram 3: dia 1=8200 dia 2=10450 dia 3=6300
-// Pedi 3, vieram 3: dia 4=12010 dia 5=9800 dia 6=4100
-// Pedi 3, vieram 1: dia 7=11500
-// Pedi 3, vieram 0: fim (feof = 1)
-// No byte 400: fread devolveu 0, x continua -1
-// Total da semana: 62360 passos
-```
-
-```bash
-gcc ~/LPEDC/material/A135.c -o ~/LPEDC/material/A135 && ~/LPEDC/material/A135
-```
-
-**Exemplo A136 · O mesmo número em texto e em binário**
-
-```c
-#include <stdio.h>
-
-// Mostra o tamanho do arquivo e cada byte dele em hexadecimal
-void mostrar_bytes(const char *caminho) {
-    FILE *arq = fopen(caminho, "rb");
-    if (arq == NULL) {
-        perror(caminho);
-        return;
-    }
-    fseek(arq, 0, SEEK_END);
-    long tamanho = ftell(arq);
-    rewind(arq); // volta para o byte 0
-
-    printf("%-18s %ld bytes:", caminho, tamanho);
-    int c;
-    while ((c = fgetc(arq)) != EOF) {
-        printf(" %02X", c);
-    }
-    printf("\n");
-    fclose(arq);
-}
-
-int main(void) {
-    int codigo = 12345678;
-
-    FILE *txt = fopen("/tmp/codigo.txt", "w");
-    FILE *bin = fopen("/tmp/codigo.bin", "wb");
-    if (txt == NULL || bin == NULL) {
-        perror("fopen");
-        if (txt != NULL) fclose(txt);
-        if (bin != NULL) fclose(bin);
-        return 1;
-    }
-    fprintf(txt, "%d", codigo);               // vira os caracteres '1' '2' ... '8'
-    fwrite(&codigo, sizeof codigo, 1, bin);   // copia os 4 bytes do int
-    fclose(txt);
-    fclose(bin);
-
-    mostrar_bytes("/tmp/codigo.txt");
-    mostrar_bytes("/tmp/codigo.bin");
-
-    // ler de volta o binário: os 4 bytes voltam direto para um int
-    int lido = 0;
-    bin = fopen("/tmp/codigo.bin", "rb");
-    if (bin != NULL) {
-        if (fread(&lido, sizeof lido, 1, bin) == 1) {
-            printf("Lido do binário: %d\n", lido);
-        }
-        fclose(bin);
-    }
-    remove("/tmp/codigo.txt");
-    remove("/tmp/codigo.bin");
-    return 0;
-}
-// Saída:
-// /tmp/codigo.txt    8 bytes: 31 32 33 34 35 36 37 38
-// /tmp/codigo.bin    4 bytes: 4E 61 BC 00
-// Lido do binário: 12345678
-```
-
-```bash
-gcc ~/LPEDC/material/A136.c -o ~/LPEDC/material/A136 && ~/LPEDC/material/A136
-```
+- [`A135.c`](material/A135.c): Ler em lotes: o retorno do fread
+- [`A136.c`](material/A136.c): O mesmo número em texto e em binário
 
 ### Exercícios
 
@@ -750,65 +496,57 @@ Saldo: R$ 1876.20
 
 ### Conceito
 
-Fim do rodízio de pizza, conta de R$ 187,40 para 4 pessoas. Um programa
-poderia perguntar o total e o número de pessoas com `scanf`. Mas repare nos
-programas de terminal que você já usa: `cp origem destino`,
-`gcc -o prog prog.c`, `git commit -m "msg"`. Nenhum deles pergunta nada. Os
-dados vão escritos **junto do comando**, na mesma linha, e o programa já
-começa sabendo o que fazer. Isso permite usar o programa dentro de scripts,
-sem ninguém digitando.
+Fim do rodízio de pizza, conta de R$ 187,40 para 4 pessoas. Um programa poderia perguntar o
+total e o número de pessoas com `scanf`. Mas veja os programas de terminal que você já usa:
+`cp origem destino`, `gcc -o prog prog.c`, `git commit -m "msg"`. Nenhum deles pergunta nada. Os
+dados vão escritos **junto do comando**, na mesma linha, e o programa já começa sabendo o que
+fazer. Assim dá para usar o programa dentro de scripts, sem ninguém digitando.
 
-É como pedir um café no balcão já dizendo tudo de uma vez: "um expresso
-duplo, sem açúcar". O atendente não precisa fazer perguntas. Os dados que vão
-junto do comando se chamam **argumentos da linha de comando**, e no C eles
-chegam como parâmetros do `main` (BACKES, 2013, cap. 13). Até aqui o `main`
-tinha `void` entre os parênteses; para receber argumentos, ele ganha dois
+É como pedir um café no balcão já dizendo tudo de uma vez: "um expresso duplo, sem açúcar". O
+atendente não precisa fazer perguntas. Os dados que vão junto do comando se chamam **argumentos
+da linha de comando**. No C eles chegam como parâmetros do `main` (BACKES, 2013, cap. 13). Até
+aqui o `main` tinha `void` entre os parênteses. Para receber argumentos, ele passa a ter dois
 parâmetros:
 
 ```c
 int main(int argc, char *argv[])
 ```
 
-O primeiro, `argc` (*argument count*, contagem de argumentos), diz quantos
-itens vieram na linha, **contando o nome do programa**. Por isso ele vale
-pelo menos 1 (FEOFILOFF, 2009, ap. H). Em `./racha 187.40 4`, `argc` vale 3:
-o nome do programa e os dois números.
+O primeiro, `argc` (*argument count*, contagem de argumentos), diz quantos itens vieram na
+linha, **contando o nome do programa**. Por isso ele vale pelo menos 1 (FEOFILOFF, 2009, ap. H).
+Em `./racha 187.40 4`, `argc` vale 3: o nome do programa e os dois números.
 
-O segundo, `argv` (*argument vector*, vetor de argumentos), é um vetor de
-`char *`, com uma string por item. `argv[0]` é o nome do programa,
-`./racha`; `argv[1]` é `"187.40"`, o primeiro argumento seu; `argv[2]` é
-`"4"`. Depois do último vem `argv[argc]`, que vale `NULL` e marca o fim do
-vetor, do mesmo jeito que o `'\0'` marca o fim de uma string (KERNIGHAN;
-RITCHIE, 1989). Como vetor em parâmetro vira ponteiro, `char **argv` é outra
-forma de escrever a mesma coisa.
+O segundo, `argv` (*argument vector*, vetor de argumentos), é um vetor de `char *`, com uma
+string por item. `argv[0]` é o nome do programa, `./racha`. `argv[1]` é `"187.40"`, o primeiro
+argumento que você passou. `argv[2]` é `"4"`. Depois do último vem `argv[argc]`, que vale `NULL`
+e marca o fim do vetor, do mesmo jeito que o `'\0'` marca o fim de uma string (KERNIGHAN;
+RITCHIE, 1989). Como vetor em parâmetro vira ponteiro, `char **argv` é outra forma de escrever a
+mesma coisa.
 
-Quem separa a linha em pedaços não é o seu programa, é o **shell**, o
-programa que lê o que você digita no terminal (bash, zsh). Antes de o seu
-programa começar, o shell corta a linha nos espaços, tira as aspas e troca
-coringas como `*` pelos nomes de arquivos. Assim, `"São Paulo"` entre aspas
-chega como um argumento só; sem aspas, chega como dois. E o `> saida.txt` de
-um redirecionamento é tratado pelo shell e nem aparece no `argv`.
+Quem separa a linha em pedaços não é o seu programa. É o **shell**, o programa que lê o que você
+digita no terminal (bash, zsh). Antes de o seu programa começar, o shell faz três coisas: corta
+a linha nos espaços, tira as aspas e troca coringas como `*` pelos nomes de arquivos. Por isso
+`"São Paulo"` entre aspas chega como um argumento só, e sem aspas chega como dois. O
+`> saida.txt` de um redirecionamento também é tratado pelo shell e nem aparece no `argv`.
 
-Tudo no `argv` é **texto**. O `4` chega como a string `"4"`, e
-`argv[2] * 2` nem compila. Para virar número, é preciso converter. A função
-`strtol(texto, &fim, 10)` converte para `long` na base 10, e
-`strtod(texto, &fim)` converte para `double`. As duas apontam `fim` para o
-primeiro caractere que não conseguiram converter. Se `*fim` não for `'\0'`,
-sobrou lixo no texto, como em `"4x"` ou `"quatro"`, e o programa pode recusar
-a entrada (LINUX MAN-PAGES PROJECT, s.d.).
+Tudo no `argv` é **texto**. O `4` chega como a string `"4"`, e `argv[2] * 2` nem compila. Para
+usar como número, você precisa converter. A função `strtol(texto, &fim, 10)` converte para
+`long` na base 10, e `strtod(texto, &fim)` converte para `double`. As duas fazem `fim` apontar
+para o primeiro caractere que não conseguiram converter. Se `*fim` não for `'\0'`, sobrou algo
+que não é número no texto, como em `"4x"` ou `"quatro"`, e o programa pode recusar a entrada
+(LINUX MAN-PAGES PROJECT, s.d.).
 
-Existem atalhos mais curtos, `atoi` e `atof`, mas eles não avisam erro:
-`atoi("quatro")` devolve 0, igual a `atoi("0")`, e o programa não tem como
-saber se o usuário digitou zero ou bobagem. Servem para um teste rápido, não
-para entrada de usuário (BACKES, 2013, cap. 13).
+Existem funções mais curtas, `atoi` e `atof`, mas elas não avisam quando há erro.
+`atoi("quatro")` devolve 0, igual a `atoi("0")`. O programa não tem como saber se o usuário
+digitou zero ou um texto inválido. Elas servem para um teste rápido, não para entrada de usuário
+(BACKES, 2013, cap. 13).
 
-Dois costumes de programas de terminal fecham o assunto (ROCHA; BORGES,
-s.d.). Mensagens de erro vão para o `stderr`, com
-`fprintf(stderr, ...)`. Quem redireciona a saída para um arquivo continua
-vendo o erro na tela, porque o `>` só desvia o `stdout`. E o `return` do
-`main` vira o **código de saída** do programa: 0 quer dizer sucesso, e
-qualquer outro valor quer dizer falha. O shell guarda esse número na variável
-`$?`, e o `&&` só roda o comando seguinte se o anterior devolveu 0.
+Programas de terminal seguem mais dois costumes (ROCHA; BORGES, s.d.). O primeiro: mensagens de
+erro vão para o `stderr`, com `fprintf(stderr, ...)`. Quem redireciona a saída para um arquivo
+continua vendo o erro na tela, porque o `>` só desvia o `stdout`. O segundo: o `return` do `main`
+vira o **código de saída** do programa. O valor 0 quer dizer sucesso, e qualquer outro valor
+quer dizer falha. O shell guarda esse número na variável `$?`, e o `&&` só roda o comando
+seguinte se o anterior devolveu 0.
 
 > [!WARNING]
 > Nunca use `argv[1]` sem conferir o `argc`: sem argumentos, ele é `NULL` e
@@ -816,16 +554,16 @@ qualquer outro valor quer dizer falha. O shell guarda esse número na variável
 > pelos nomes dos arquivos da pasta antes de o programa rodar; use aspas
 > (`'*'`) ou outro símbolo, como `x`.
 
-### Exemplos de uso
+### Exemplo
 
-Fim do rodízio de pizza: conta de R$ 187,40 para 4 pessoas. O comando
-`./racha 187.40 4` chega com `argc = 3`. O programa confere a quantidade,
-converte `argv[1]` e `argv[2]` e divide:
+Fim do rodízio de pizza: conta de R$ 187,40 para 4 pessoas. O comando `./racha 187.40 4` chega
+com `argc = 3`. O programa confere a quantidade de argumentos, converte `argv[1]` e `argv[2]` e
+divide:
 
 <p align="center"><img src="material/0069-ideia.svg" alt="Diagrama da ideia: Argumentos da linha de comando" width="870"></p>
 
-Salve como `racha.c`, compile com as flags de estudo e `-o racha` e passe os
-argumentos depois do executável: `./racha 187.40 4`.
+Salve como `racha.c` e compile com as flags de estudo e `-o racha`. Depois passe os argumentos
+logo após o executável: `./racha 187.40 4`.
 
 ```c
 #include <stdio.h>
@@ -863,131 +601,15 @@ int main(int argc, char *argv[]) {
 // Número de pessoas inválido: quatro
 ```
 
-Duas perguntas antes da conta: veio a quantidade certa de argumentos, e são
-números de verdade? O programa só trabalha no caminho verde:
+O programa faz duas perguntas antes da conta. Veio a quantidade certa de argumentos? Os dois são
+números válidos? Ele só faz a divisão no caminho verde:
 
 <p align="center"><img src="material/0069-fluxograma.svg" alt="Fluxograma: Argumentos da linha de comando" width="634"></p>
 
-**Exemplo A137 · Opções com hífen**
+Mais exemplos para rodar:
 
-```c
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-#include <stdbool.h>
-
-// Uma tabuada com opções, no estilo dos programas de terminal:
-//   tabuada [-a ate] [-r] <numero>
-// -a muda até onde vai (padrão 10) e precisa de um valor logo depois;
-// -r mostra de trás para frente. As opções podem vir em qualquer ordem.
-//
-// Rode assim:  ~/LPEDC/rodar 09-arquivos/0069-argumentos/A137.c -r 7 -a 4
-
-// converte texto em inteiro positivo; devolve 0 se não for
-long positivo(const char *texto) {
-    char *fim;
-    long n = strtol(texto, &fim, 10);
-    if (fim == texto || *fim != '\0' || n <= 0) {
-        return 0;
-    }
-    return n;
-}
-
-int main(int argc, char *argv[]) {
-    long numero = 0;
-    long ate = 10;
-    bool inverso = false;
-
-    for (int i = 1; i < argc; i++) {
-        if (strcmp(argv[i], "-r") == 0) {
-            inverso = true;
-        } else if (strcmp(argv[i], "-a") == 0) {
-            if (i + 1 >= argc) { // -a era o último: falta o valor
-                fprintf(stderr, "A opção -a precisa de um valor\n");
-                return 1;
-            }
-            i++; // o valor é consumido aqui; o laço não olha para ele de novo
-            ate = positivo(argv[i]);
-            if (ate == 0) {
-                fprintf(stderr, "Valor inválido para -a: %s\n", argv[i]);
-                return 1;
-            }
-        } else if (argv[i][0] == '-') {
-            fprintf(stderr, "Opção desconhecida: %s\n", argv[i]);
-            return 1;
-        } else {
-            numero = positivo(argv[i]);
-            if (numero == 0) {
-                fprintf(stderr, "Número inválido: %s\n", argv[i]);
-                return 1;
-            }
-        }
-    }
-    if (numero == 0) {
-        fprintf(stderr, "Uso: %s [-a ate] [-r] <numero>\n", argv[0]);
-        return 1;
-    }
-
-    for (long k = 1; k <= ate; k++) {
-        long m = inverso ? ate - k + 1 : k;
-        printf("%ld x %ld = %ld\n", numero, m, numero * m);
-    }
-    return 0;
-}
-// $ rodar A137.c -r 7 -a 4
-// 7 x 4 = 28
-// 7 x 3 = 21
-// 7 x 2 = 14
-// 7 x 1 = 7
-//
-// $ rodar A137.c 3 -a 2
-// 3 x 1 = 3
-// 3 x 2 = 6
-//
-// $ rodar A137.c 7 -a
-// A opção -a precisa de um valor
-//
-// $ rodar A137.c 7 -x
-// Opção desconhecida: -x
-```
-
-```bash
-gcc ~/LPEDC/material/A137.c -o ~/LPEDC/material/A137 && ~/LPEDC/material/A137
-```
-
-**Exemplo A138 · O que chega no argv**
-
-```c
-#include <stdio.h>
-#include <string.h>
-
-// Rode assim:  ~/LPEDC/rodar 09-arquivos/0069-argumentos/A138.c 10 -v "São Paulo" 3.5
-int main(int argc, char *argv[]) {
-    printf("argc = %d\n", argc);
-    // argv[0] é o caminho do executável; os seus argumentos começam no 1
-    for (int i = 1; i < argc; i++) {
-        printf("argv[%d] = \"%s\" (%zu bytes)", i, argv[i], strlen(argv[i]));
-        if (argv[i][0] == '-') {
-            printf("  <- parece uma opção");
-        }
-        printf("\n");
-    }
-    // o vetor termina com um ponteiro NULL, como uma string termina em '\0'
-    printf("argv[%d] é %s\n", argc, argv[argc] == NULL ? "NULL" : "outra coisa");
-    return 0;
-}
-// $ rodar A138.c 10 -v "São Paulo" 3.5
-// argc = 5
-// argv[1] = "10" (2 bytes)
-// argv[2] = "-v" (2 bytes)  <- parece uma opção
-// argv[3] = "São Paulo" (10 bytes)
-// argv[4] = "3.5" (3 bytes)
-// argv[5] é NULL
-```
-
-```bash
-gcc ~/LPEDC/material/A138.c -o ~/LPEDC/material/A138 && ~/LPEDC/material/A138
-```
+- [`A137.c`](material/A137.c): Opções com hífen
+- [`A138.c`](material/A138.c): O que chega no argv
 
 ### Exercícios
 
@@ -1083,58 +705,49 @@ Saída esperada (em stderr):
 
 ### Conceito
 
-Fim de mês, e a pergunta de sempre: para onde foi o dinheiro? Com o que o
-módulo mostrou, você monta um controle de gastos de terminal. Cada comando é
-uma execução separada do programa, e os dados ficam guardados num arquivo
-entre uma execução e outra. São quatro comandos: `gastos novo` anota um gasto,
-`gastos lista` mostra tudo e o total, `gastos exporta` gera uma planilha e
+Fim de mês, e você quer saber para onde foi o dinheiro. Com os assuntos deste módulo, você monta
+um controle de gastos de terminal. Cada comando é uma execução separada do programa, e os dados
+ficam guardados num arquivo entre uma execução e outra. São quatro comandos: `gastos novo` anota
+um gasto, `gastos lista` mostra tudo e o total, `gastos exporta` gera uma planilha e
 `gastos limpa` começa do zero.
 
-Pense numa caderneta de papel que mora na gaveta. Cada vez que você gasta,
-abre, anota no fim e guarda. No fim do mês, abre e soma. O programa faz o
-mesmo, e cada peça do módulo cuida de uma parte do trabalho.
+Pense numa caderneta de papel que fica na gaveta. Cada vez que você gasta, abre a caderneta,
+anota no fim e guarda. No fim do mês, abre e soma. O programa faz o mesmo, e cada assunto do
+módulo resolve uma parte do trabalho.
 
-A primeira peça são os argumentos do assunto 0069. O `argv[1]` diz **o que**
-fazer (`novo`, `lista`, `exporta`, `limpa`), e os argumentos seguintes trazem
-os dados daquele comando. É o mesmo arranjo do `git`, um programa só com
-vários **subcomandos** (`git commit`, `git log`). O `main` confere o `argc`,
-compara o `argv[1]` com cada nome e chama a função certa; se nada bater, ou
-se faltar argumento, mostra a mensagem de uso (FEOFILOFF, 2009, ap. H).
+A primeira parte usa os argumentos do assunto 0069. O `argv[1]` diz **o que** fazer (`novo`,
+`lista`, `exporta`, `limpa`), e os argumentos seguintes trazem os dados daquele comando. É a
+mesma organização do `git`, um programa só com vários **subcomandos** (`git commit`, `git log`).
+O `main` confere o `argc`, compara o `argv[1]` com cada nome e chama a função certa. Se nenhum
+nome for igual, ou se faltar argumento, ele mostra a mensagem de uso (FEOFILOFF, 2009, ap. H).
 
-A segunda peça é o arquivo binário do assunto 0068, que serve de caderneta.
-Cada gasto é um registro `Gasto`, de tamanho fixo, gravado com `fwrite`. O
-modo `"ab"` abre para acrescentar no fim, sem ler nem apagar o que já existe.
-Como todos os registros têm o mesmo tamanho, `ftell(arq) / sizeof(Gasto)`
-diz quantos já estão gravados: logo depois de gravar o terceiro, a posição é
-96 e a conta dá 3 (DEITEL; DEITEL, 2011, cap. 11).
+A segunda parte usa o arquivo binário do assunto 0068, que serve de caderneta. Cada gasto é um
+registro `Gasto`, de tamanho fixo, gravado com `fwrite`. O modo `"ab"` abre para acrescentar no
+fim, sem ler nem apagar o que já existe. Como todos os registros têm o mesmo tamanho,
+`ftell(arq) / sizeof(Gasto)` diz quantos já estão gravados. Logo depois de gravar o terceiro, a
+posição é 96 e a conta dá 3 (DEITEL; DEITEL, 2011, cap. 11).
 
-A terceira peça é o arquivo texto do assunto 0067, para a exportação.
-Ninguém abre um `.dat` numa planilha. O comando `exporta` lê os registros
-binários com `fread` e escreve cada um com `fprintf` numa linha de **CSV**
-(*comma-separated values*, valores separados por vírgula), um formato de
-texto em que cada linha é uma linha da planilha e um separador divide as
-colunas. Aqui o separador é o `;`, que as planilhas em português abrem direto
-(BACKES, 2013, cap. 12).
+A terceira parte usa o arquivo texto do assunto 0067, para a exportação, porque uma planilha não
+abre um `.dat`. O comando `exporta` lê os registros binários com `fread` e escreve cada um com
+`fprintf` numa linha de **CSV** (*comma-separated values*, valores separados por vírgula). O CSV
+é um formato de texto em que cada linha é uma linha da planilha e um separador divide as colunas.
+Aqui o separador é o `;`, que as planilhas em português abrem direto (BACKES, 2013, cap. 12).
 
-Quem guarda dados precisa de três cuidados. O primeiro é **validar antes de
-gravar**: `strtod` com o teste `*fim != '\0'` impede que um "abc" digitado
-por engano entre na caderneta como R$ 0,00 (LINUX MAN-PAGES PROJECT, s.d.).
-Depois de gravado, o erro fica lá para sempre.
+Um programa que guarda dados precisa de três cuidados. O primeiro é **validar antes de gravar**.
+O `strtod` com o teste `*fim != '\0'` impede que um "abc" digitado por engano entre na caderneta
+como R$ 0,00 (LINUX MAN-PAGES PROJECT, s.d.). Depois de gravado, o erro fica no arquivo.
 
-O segundo cuidado é **não gravar lixo**. O campo `categoria` tem 20 bytes, e
-"luz" ocupa só 4 com o `'\0'`. Os outros 16 guardariam o que estivesse antes
-naquela parte da memória. O `memset` zera o campo inteiro antes do
-`strncpy`, e os bytes que sobram vão para o arquivo como zeros.
+O segundo cuidado é **não gravar lixo**. O campo `categoria` tem 20 bytes, e "luz" ocupa só 4
+com o `'\0'`. Os outros 16 guardariam o que estivesse antes naquela parte da memória. O `memset`
+zera o campo inteiro antes do `strncpy`, e os bytes que sobram vão para o arquivo como zeros.
 
-O terceiro é lembrar que **arquivo inexistente nem sempre é erro**. Se o
-`fopen` em `"rb"` devolve `NULL` no comando `lista`, quase sempre quer dizer
-que ninguém anotou nada ainda. O programa responde "Nenhum gasto ainda." e
-termina com sucesso, em vez de mostrar uma mensagem de falha.
+O terceiro é lembrar que **arquivo inexistente nem sempre é erro**. Se o `fopen` em `"rb"`
+devolve `NULL` no comando `lista`, quase sempre é porque ninguém anotou nada ainda. O programa
+responde "Nenhum gasto ainda." e termina com sucesso, em vez de mostrar uma mensagem de falha.
 
-Um detalhe do modo `"ab"` protege a caderneta: nele, **toda** escrita vai
-para o fim do arquivo, mesmo que alguém tenha chamado `fseek` antes. O
-sistema garante isso, e por isso dois programas anotando gastos ao mesmo
-tempo não escrevem um por cima do outro (LINUX MAN-PAGES PROJECT, s.d.).
+O modo `"ab"` também protege a caderneta. Nele, **toda** escrita vai para o fim do arquivo, mesmo
+que alguém tenha chamado `fseek` antes. O sistema garante isso. Por isso dois programas anotando
+gastos ao mesmo tempo não escrevem um por cima do outro (LINUX MAN-PAGES PROJECT, s.d.).
 
 > [!WARNING]
 > Trocar `"ab"` por `"wb"` no `novo` apaga os gastos anteriores a cada
@@ -1142,7 +755,7 @@ tempo não escrevem um por cima do outro (LINUX MAN-PAGES PROJECT, s.d.).
 > escrever antes do `fclose` (ou `fflush`): os bytes ainda estão no buffer, e
 > a leitura acha o arquivo vazio ou pela metade.
 
-### Exemplos de uso
+### Exemplo
 
 O controle de gastos do mês roda no terminal, um comando por execução:
 
@@ -1153,13 +766,13 @@ gastos exporta /tmp/gastos.csv # gera uma planilha
 gastos limpa                   # começa do zero
 ```
 
-O `novo` acrescenta um registro de 32 bytes em `gastos.dat`, o `lista` o lê de
-volta com `fread` e o `exporta` transforma o binário em texto:
+O `novo` acrescenta um registro de 32 bytes em `gastos.dat`. O `lista` lê os registros de volta
+com `fread`. O `exporta` transforma o binário em texto:
 
 <p align="center"><img src="material/0070-ideia.svg" alt="Diagrama da ideia: Juntando tudo: a caderneta de gastos" width="870"></p>
 
-Cada função repete os exemplos dos três assuntos anteriores, e o `main` só
-despacha. Salve como `gastos.c`.
+Cada função repete o que os exemplos dos três assuntos anteriores fazem. O `main` só escolhe
+qual função chamar. Salve como `gastos.c`.
 
 ```c
 #include <stdio.h>
@@ -1290,246 +903,16 @@ int main(int argc, char *argv[]) {
 // 3 gastos exportados para /tmp/gastos.csv
 ```
 
-O fluxograma segue o comando `lista`. O `main` testa o comando até achar um
-conhecido; comando desconhecido, ou com argumentos faltando, cai na mensagem de
-uso:
+O fluxograma mostra o comando `lista`. O `main` compara o comando com cada nome conhecido até
+achar um igual. Se o comando é desconhecido, ou se faltam argumentos, o programa mostra a
+mensagem de uso:
 
 <p align="center"><img src="material/0070-fluxograma.svg" alt="Fluxograma: Juntando tudo: a caderneta de gastos" width="749"></p>
 
-**Exemplo A139 · Apagar um registro do meio**
+Mais exemplos para rodar:
 
-```c
-#include <stdio.h>
-#include <stdlib.h>
-
-// Arquivo binário não tem "apagar a linha 2". O jeito clássico: copiar todos
-// os registros, menos o que sai, para um arquivo temporário e depois trocar
-// um pelo outro com rename. O número do registro vem pela linha de comando.
-//
-// Rode assim:  ~/LPEDC/rodar 09-arquivos/0070-juntando-tudo/A139.c 1
-
-#define ARQUIVO "/tmp/caderneta.dat"
-#define TEMPORARIO "/tmp/caderneta.tmp"
-
-typedef struct {
-    char categoria[20];
-    double valor;
-} Gasto;
-
-void listar(const char *titulo) {
-    FILE *arq = fopen(ARQUIVO, "rb");
-    if (arq == NULL) {
-        perror(ARQUIVO);
-        return;
-    }
-    printf("%s\n", titulo);
-    Gasto g;
-    int i = 0;
-    while (fread(&g, sizeof g, 1, arq) == 1) {
-        printf("  %d  %-10s R$ %7.2f\n", i, g.categoria, g.valor);
-        i++;
-    }
-    fclose(arq);
-}
-
-// copia tudo menos o registro "alvo"; devolve quantos copiou (-1 = erro)
-int apagar(long alvo) {
-    FILE *ent = fopen(ARQUIVO, "rb");
-    if (ent == NULL) {
-        perror(ARQUIVO);
-        return -1;
-    }
-    FILE *sai = fopen(TEMPORARIO, "wb");
-    if (sai == NULL) {
-        perror(TEMPORARIO);
-        fclose(ent);
-        return -1;
-    }
-    Gasto g;
-    long i = 0;
-    int copiados = 0;
-    while (fread(&g, sizeof g, 1, ent) == 1) {
-        if (i != alvo) {
-            fwrite(&g, sizeof g, 1, sai);
-            copiados++;
-        }
-        i++;
-    }
-    fclose(ent);
-    fclose(sai);                           // tudo no disco antes de trocar
-    if (rename(TEMPORARIO, ARQUIVO) != 0) { // o temporário vira a caderneta
-        perror("rename");
-        return -1;
-    }
-    return copiados;
-}
-
-int main(int argc, char *argv[]) {
-    if (argc != 2) {
-        fprintf(stderr, "Uso: %s <registro>\n", argv[0]);
-        return 1;
-    }
-    // uma caderneta de exemplo, recriada a cada execução
-    Gasto gastos[4] = {
-        {"mercado", 152.40}, {"luz", 98.75}, {"farmacia", 45.30}, {"gas", 120.00},
-    };
-    FILE *arq = fopen(ARQUIVO, "wb");
-    if (arq == NULL) {
-        perror(ARQUIVO);
-        return 1;
-    }
-    fwrite(gastos, sizeof(Gasto), 4, arq);
-    fclose(arq);
-
-    char *fim;
-    long alvo = strtol(argv[1], &fim, 10);
-    if (fim == argv[1] || *fim != '\0' || alvo < 0 || alvo >= 4) {
-        fprintf(stderr, "Registro inválido: %s (use 0 a 3)\n", argv[1]);
-        remove(ARQUIVO);
-        return 1;
-    }
-
-    listar("Antes:");
-    int restantes = apagar(alvo);
-    if (restantes < 0) {
-        remove(ARQUIVO);
-        return 1;
-    }
-    listar("Depois:");
-    printf("Registro %ld apagado, sobraram %d\n", alvo, restantes);
-    remove(ARQUIVO);
-    return 0;
-}
-// $ rodar A139.c 1
-// Antes:
-//   0  mercado    R$  152.40
-//   1  luz        R$   98.75
-//   2  farmacia   R$   45.30
-//   3  gas        R$  120.00
-// Depois:
-//   0  mercado    R$  152.40
-//   1  farmacia   R$   45.30
-//   2  gas        R$  120.00
-// Registro 1 apagado, sobraram 3
-//
-// $ rodar A139.c 9
-// Registro inválido: 9 (use 0 a 3)
-```
-
-```bash
-gcc ~/LPEDC/material/A139.c -o ~/LPEDC/material/A139 && ~/LPEDC/material/A139
-```
-
-**Exemplo A140 · Do texto para o binário**
-
-```c
-#include <stdio.h>
-#include <stdlib.h>
-
-// Converte uma lista de alunos em texto (fácil de editar) para um arquivo
-// binário de registros fixos (fácil de consultar). Com um número na linha de
-// comando, mostra só aquele aluno, indo direto ao registro com fseek.
-//
-// Rode assim:  ~/LPEDC/rodar 09-arquivos/0070-juntando-tudo/A140.c 2
-
-typedef struct {
-    char nome[20];
-    double n1, n2;
-} Aluno;
-
-const char *TEXTO = "/tmp/turma.txt";
-const char *BINARIO = "/tmp/turma.bin";
-
-// lê o texto e grava o binário; devolve quantos alunos converteu (-1 = erro)
-int converter(void) {
-    FILE *ent = fopen(TEXTO, "r");
-    if (ent == NULL) {
-        perror(TEXTO);
-        return -1;
-    }
-    FILE *sai = fopen(BINARIO, "wb");
-    if (sai == NULL) {
-        perror(BINARIO);
-        fclose(ent);
-        return -1;
-    }
-    Aluno a = {0};
-    int n = 0;
-    while (fscanf(ent, "%19s %lf %lf", a.nome, &a.n1, &a.n2) == 3) {
-        fwrite(&a, sizeof a, 1, sai);
-        n++;
-    }
-    fclose(ent);
-    fclose(sai);
-    return n;
-}
-
-void mostrar(int i, const Aluno *a) {
-    printf("Aluno %d: %-6s média %.2f\n", i, a->nome, (a->n1 + a->n2) / 2);
-}
-
-int main(int argc, char *argv[]) {
-    // 1. o arquivo texto, como alguém digitaria num editor
-    FILE *arq = fopen(TEXTO, "w");
-    if (arq == NULL) {
-        perror(TEXTO);
-        return 1;
-    }
-    fprintf(arq, "Ana 8.5 7.0\nBruno 6.0 5.5\nCarla 9.0 9.0\nDavi 7.5 8.0\n");
-    fclose(arq);
-
-    // 2. texto -> binário
-    int total = converter();
-    if (total < 0) {
-        return 1;
-    }
-    printf("%d alunos convertidos (%zu bytes cada)\n", total, sizeof(Aluno));
-
-    // 3. consulta: um aluno direto pelo número, ou todos
-    arq = fopen(BINARIO, "rb");
-    if (arq == NULL) {
-        perror(BINARIO);
-        return 1;
-    }
-    Aluno a;
-    if (argc == 2) {
-        char *fim;
-        long i = strtol(argv[1], &fim, 10);
-        if (*fim != '\0' || fim == argv[1] || i < 0 || i >= total) {
-            fprintf(stderr, "Não existe o aluno %s (use 0 a %d)\n", argv[1], total - 1);
-        } else {
-            fseek(arq, i * (long) sizeof(Aluno), SEEK_SET);
-            if (fread(&a, sizeof a, 1, arq) == 1) {
-                mostrar((int) i, &a);
-            }
-        }
-    } else {
-        int i = 0;
-        while (fread(&a, sizeof a, 1, arq) == 1) {
-            mostrar(i, &a);
-            i++;
-        }
-    }
-    fclose(arq);
-    remove(TEXTO);
-    remove(BINARIO);
-    return 0;
-}
-// $ rodar A140.c
-// 4 alunos convertidos (40 bytes cada)
-// Aluno 0: Ana    média 7.75
-// Aluno 1: Bruno  média 5.75
-// Aluno 2: Carla  média 9.00
-// Aluno 3: Davi   média 7.75
-//
-// $ rodar A140.c 2
-// 4 alunos convertidos (40 bytes cada)
-// Aluno 2: Carla  média 9.00
-```
-
-```bash
-gcc ~/LPEDC/material/A140.c -o ~/LPEDC/material/A140 && ~/LPEDC/material/A140
-```
+- [`A139.c`](material/A139.c): Apagar um registro do meio
+- [`A140.c`](material/A140.c): Do texto para o binário
 
 ### Exercícios
 
@@ -2475,7 +1858,7 @@ Saída esperada:
 
 ## Desafios do módulo
 
-Problemas do médio ao difícil. Crie os arquivos de teste com
+Os problemas vão do médio ao difícil. Crie os arquivos de teste com
 `printf '...' > /tmp/teste.txt`.
 
 **1. O seu `cp`.** Escreva `copia <origem> <destino>`, que copia qualquer
@@ -2487,9 +1870,9 @@ quantos bytes copiou. Teste copiando o próprio executável e comparando com
 
 Abra a origem com `"rb"` e o destino com `"wb"`. Se o segundo `fopen` falhar,
 feche o primeiro. O laço é `while ((c = fgetc(ent)) != EOF) { fputc(c, sai);
-n++; }` com `int c`. Com `char c`, um byte 0xFF no meio do arquivo vira -1, o
-laço para antes da hora e a cópia de um executável sai cortada. Use o modo
-`b` para funcionar no Windows também.
+n++; }` com `int c`. Com `char c`, um byte 0xFF no meio do arquivo vira -1, que é igual ao `EOF`.
+O laço para antes da hora e a cópia de um executável sai cortada. Use o modo `b` para o programa
+funcionar no Windows também.
 
 </details>
 
@@ -2499,11 +1882,10 @@ Para `printf 'um\ndois\ntres\n'`, a saída é `tres`, `dois`, `um`.
 
 <details><summary>Resposta</summary>
 
-Leia com `fgets` e guarde cada linha num vetor de `char *` que cresce com
-`realloc` (dobrando a capacidade), com uma cópia de cada linha feita com
-`malloc` + `strcpy`. Depois imprima do último para o primeiro e libere cada
-linha e o vetor. Outro caminho, sem guardar tudo: anote com `ftell` onde cada
-linha começa e depois volte com `fseek`.
+Leia com `fgets` e guarde cada linha num vetor de `char *` que cresce com `realloc` (dobrando a
+capacidade). Cada linha guardada é uma cópia feita com `malloc` + `strcpy`. Depois imprima da
+última linha para a primeira e libere cada linha e o vetor. Há outro jeito, sem guardar tudo:
+anote com `ftell` em que byte cada linha começa e depois volte a cada uma com `fseek`.
 
 </details>
 
@@ -2513,9 +1895,9 @@ que aparecem. Para um arquivo com `Banana`, a saída é `a: 3`, `b: 1`, `n: 2`.
 
 <details><summary>Resposta</summary>
 
-Um `int freq[26] = {0}`, um laço com `fgetc` e, para cada `c` com
-`isalpha(c)`, `freq[tolower(c) - 'a']++`. Letras acentuadas em UTF-8 ocupam 2
-bytes que não são letras ASCII, então ficam de fora: isso é esperado.
+Use um `int freq[26] = {0}` e um laço com `fgetc`. Para cada `c` com `isalpha(c)`, faça
+`freq[tolower(c) - 'a']++`. Letras acentuadas em UTF-8 ocupam 2 bytes que não são letras ASCII.
+Por isso elas ficam de fora, e esse é o resultado esperado.
 
 </details>
 
@@ -2527,8 +1909,8 @@ continuam.
 <details><summary>Resposta</summary>
 
 Para cada `argv[i]`, de 1 a `argc - 1`: `fopen` com `"rb"`, `fseek(f, 0,
-SEEK_END)`, `ftell(f)`, `fclose`. Se o `fopen` falhar, `perror(argv[i])` e
-`continue`. O código de saída pode ser 1 se algum falhou, como faz o `ls`.
+SEEK_END)`, `ftell(f)`, `fclose`. Se o `fopen` falhar, chame `perror(argv[i])` e `continue`. O
+código de saída pode ser 1 se algum arquivo falhou, como faz o `ls`.
 
 </details>
 
@@ -2538,11 +1920,11 @@ código 4321 lendo o mínimo possível de registros. No máximo, quantos `fread`
 
 <details><summary>Resposta</summary>
 
-Busca binária com `fseek`: `ini = 0`, `fim = 999`; leia o registro do `meio`
-com `fseek(f, meio * (long) sizeof(Registro), SEEK_SET)` e um `fread`; compare
-e corte metade. São no máximo **10 leituras**, porque 2¹⁰ = 1024 ≥ 1000. Isso
-depende de os registros terem tamanho fixo: num arquivo texto, você não sabe
-onde fica o "meio".
+Use a busca binária com `fseek`. Comece com `ini = 0` e `fim = 999`. Leia o registro do `meio`
+com `fseek(f, meio * (long) sizeof(Registro), SEEK_SET)` e um `fread`. Compare o código e
+descarte a metade que não serve. São no máximo **10 leituras**, porque 2¹⁰ = 1024 ≥ 1000. Isso
+só funciona porque os registros têm tamanho fixo. Num arquivo texto, você não sabe em que byte
+fica o "meio".
 
 </details>
 
@@ -2553,9 +1935,9 @@ memória.
 
 <details><summary>Resposta</summary>
 
-Abra com `"rb+"`. Para cada registro: `fread`, `p.preco *= 1.10`,
-`fseek(f, -(long) sizeof p, SEEK_CUR)` para voltar, `fwrite`, e um
-`fseek(f, 0, SEEK_CUR)` antes do próximo `fread`: o C exige um
+Abra com `"rb+"`. Para cada registro, faça nesta ordem: `fread`, `p.preco *= 1.10`,
+`fseek(f, -(long) sizeof p, SEEK_CUR)` para voltar ao começo do registro, `fwrite`, e um
+`fseek(f, 0, SEEK_CUR)` antes do próximo `fread`. Esse último `fseek` existe porque o C exige um
 posicionamento entre escrever e ler no mesmo `FILE`. Sem a volta, o `fwrite`
 gravaria por cima do registro **seguinte**.
 
@@ -2568,10 +1950,14 @@ ordem, lendo cada arquivo uma vez só. Com `1 4 9` e `2 3 10`, sai
 
 <details><summary>Resposta</summary>
 
-Leia o primeiro número de cada arquivo. Enquanto os dois tiverem número,
-grave o menor e leia o próximo **daquele** arquivo. Quando um acabar, copie o
-resto do outro. É a etapa de intercalação do merge sort (assunto 0094), e é
-assim que se ordena um arquivo maior que a RAM.
+Faça assim:
+
+1. Leia o primeiro número de cada arquivo.
+2. Enquanto os dois tiverem número, grave o menor e leia o próximo **daquele** arquivo.
+3. Quando um arquivo acabar, copie o resto do outro.
+
+É a etapa de intercalação do merge sort (assunto 0094). É também o jeito de ordenar um arquivo
+maior que a RAM.
 
 </details>
 
@@ -2595,10 +1981,10 @@ binario:
 ```
 
 Dica: tire o `'\n'` do `fgets` antes de imprimir, e use `fseek(f, 0,
-SEEK_SET)` entre escrever e ler. No texto, a linha nova tem 11 bytes, ocupa os
-7 da linha da Ana e os 4 primeiros da Bia (`Bia `) e sobra o `31` solto:
-arquivo não "abre espaço" no meio, escrever é sempre sobrescrever. Com
-registros de tamanho fixo, o novo valor ocupa exatamente os bytes do antigo.
+SEEK_SET)` entre escrever e ler. No texto, a linha nova tem 11 bytes. Ela ocupa os 7 bytes da
+linha da Ana e os 4 primeiros da linha da Bia (`Bia `), e sobra o `31` sozinho. Um arquivo não
+abre espaço no meio: escrever é sempre gravar por cima. Com registros de tamanho fixo, o valor
+novo ocupa exatamente os bytes do antigo.
 
 </details>
 
@@ -2609,10 +1995,9 @@ saída 0 se iguais, 1 se diferentes.
 
 <details><summary>Resposta</summary>
 
-Leia os dois com `fgetc` no mesmo laço, contando a posição. Pare quando os
-bytes forem diferentes ou quando um dos dois for `EOF`. Se só um acabou, os
-arquivos diferem no tamanho: um é o começo do outro. Se os dois acabaram
-juntos, são iguais.
+Leia os dois arquivos com `fgetc` no mesmo laço, contando a posição. Pare quando os bytes forem
+diferentes ou quando um dos dois for `EOF`. Se só um arquivo acabou, os dois diferem no tamanho:
+um é o começo do outro. Se os dois acabaram juntos, são iguais.
 
 </details>
 
@@ -2630,20 +2015,20 @@ binario: 4000000 bytes
 o texto ocupa 72.2% a mais
 ```
 
-Dica: escreva uma `long tamanho(const char *nome)` que abre com `"rb"`, vai
-ao fim com `fseek(f, 0, SEEK_END)` e devolve o `ftell`. A conta bate com o
-papel: binário é 1.000.000 × 4; texto é 10 × 1 + 90 × 2 + 900 × 3 + 9.000 × 4
-+ 90.000 × 5 + 900.000 × 6 dígitos, mais 1.000.000 de `\n`. Para números
-pequenos o texto até ganha (`7\n` tem 2 bytes); para grandes, o binário ganha.
+Dica: escreva uma `long tamanho(const char *nome)` que abre com `"rb"`, vai ao fim com
+`fseek(f, 0, SEEK_END)` e devolve o `ftell`. O resultado é o mesmo da conta no papel. O binário
+tem 1.000.000 × 4 bytes. O texto tem 10 × 1 + 90 × 2 + 900 × 3 + 9.000 × 4
++ 90.000 × 5 + 900.000 × 6 dígitos, mais 1.000.000 de `\n`. Para números pequenos o texto ocupa
+menos (`7\n` tem 2 bytes). Para números grandes, o binário ocupa menos.
 
 </details>
 
 ## Questões no estilo da prova
 
-Formato da prova do mestrado do PPGI/UFAM. Resolva no papel, marque uma letra
-e só depois abra o gabarito. Os trechos foram compilados com
-`gcc -std=c17 -Wall -Wextra` e rodados no Linux. Neles, a conferência de `NULL`
-depois do `fopen` foi omitida para encurtar; no seu código, é obrigatória.
+Formato da prova do mestrado do PPGI/UFAM. Resolva no papel, marque uma letra e só depois abra o
+gabarito. Os trechos foram compilados com `gcc -std=c17 -Wall -Wextra` e rodados no Linux. Para
+encurtar, eles não conferem o `NULL` depois do `fopen`. No seu código, essa conferência é
+obrigatória.
 
 **Questão 1.** Sobre arquivos em C, considere as afirmações e marque a alternativa CORRETA.
 
@@ -2681,8 +2066,8 @@ f = fopen("g.txt", "a");       fprintf(f, "z");   fclose(f);
 
 <details><summary>Gabarito</summary>
 
-**(B)**. O segundo `"w"` zera o arquivo e joga fora o `abcde`. Depois dele
-ficam `xy` e o `z` acrescentado no fim. Veja 0067.
+**(B)**. O segundo `"w"` apaga o conteúdo do arquivo, e o `abcde` se perde. Depois dele ficam o
+`xy` e o `z`, acrescentado no fim. Veja 0067.
 
 </details>
 
@@ -2704,9 +2089,9 @@ size_t n = fwrite(v, sizeof(int), 3, b);
 
 <details><summary>Gabarito</summary>
 
-**(A)**. O `fwrite` devolve **quantos itens** gravou (3), não quantos
-bytes. No texto, cada número vira seus dígitos mais o `\n`: 2 + 3 + 5 = 10
-bytes. No binário, cada `int` ocupa sempre 4 bytes: 12. Veja 0068.
+**(A)**. O `fwrite` devolve **quantos itens** gravou (3), não quantos bytes. No texto, cada
+número vira os seus dígitos mais o `\n`: 2 + 3 + 5 = 10 bytes. No binário, cada `int` ocupa
+sempre 4 bytes: 12. Veja 0068.
 
 </details>
 
@@ -2728,9 +2113,8 @@ qual registro está em `p` (contando de 0) e quanto vale `ftell(f)`?
 
 <details><summary>Gabarito</summary>
 
-**(E)**. O registro `i` começa no byte `i * 32`: o 3 começa no 96. O `fread`
-lê 32 bytes e deixa a posição no fim do que leu, 128, que é o começo do
-registro 4. Veja 0068.
+**(E)**. O registro `i` começa no byte `i * 32`, então o registro 3 começa no byte 96. O `fread`
+lê 32 bytes e deixa a posição no fim do que leu, 128, que é o começo do registro 4. Veja 0068.
 
 </details>
 
@@ -2749,7 +2133,7 @@ registro 4. Veja 0068.
 
 <details><summary>Gabarito</summary>
 
-**(D).** I é verdadeira. II é falsa: as linhas não têm tamanho fixo, então não há conta para chegar à linha `k`. III é verdadeira, e é por isso que a busca binária direto no arquivo funciona. IV é verdadeira: testar `feof` antes de ler leva à volta extra clássica. Veja 0067 e 0068.
+**(D).** I é verdadeira. II é falsa: as linhas não têm tamanho fixo, então não existe conta para chegar à linha `k`. III é verdadeira, e é por isso que a busca binária direto no arquivo funciona. IV é verdadeira: quem testa `feof` antes de ler faz uma volta a mais no laço. Veja 0067 e 0068.
 
 </details>
 
@@ -2778,10 +2162,10 @@ while (fscanf(f, "%19s %lf", nome, &preco) == 2) lidos++;
 
 <details><summary>Gabarito</summary>
 
-**(B)**. O `fscanf` devolve quantos campos converteu. Nas duas primeiras
-linhas, 2. Na terceira, `x` não é número: devolve 1, o laço para e `leite`
-nem é lido. Com `!= EOF` no lugar de `== 2`, o laço daria 5 voltas e
-"leria" `cafe` e `x` com o preço velho (8.90) ainda em `preco`. Veja 0067.
+**(B)**. O `fscanf` devolve quantos campos converteu. Nas duas primeiras linhas, devolve 2. Na
+terceira, `x` não é número: ele devolve 1, o laço para e `leite` nem é lido. Com `!= EOF` no
+lugar de `== 2`, o laço daria 5 voltas e "leria" `cafe` e `x` com o preço antigo (8.90) ainda em
+`preco`. Veja 0067.
 
 </details>
 
@@ -2803,9 +2187,8 @@ int main(int argc, char *argv[]) {
 
 <details><summary>Gabarito</summary>
 
-**(D)**. `argv[0]` é o nome do programa, então são 4 argumentos. `argv[2]`
-é `"25.90"` (texto, não número) e `argv[3][1]` é o segundo caractere de
-`"maria"`. Veja 0069.
+**(D)**. `argv[0]` é o nome do programa, então `argc` vale 4. `argv[2]` é `"25.90"` (texto, não
+número). `argv[3][1]` é o segundo caractere de `"maria"`. Veja 0069.
 
 </details>
 
@@ -2822,11 +2205,10 @@ cerca de quantas leituras?
 
 <details><summary>Gabarito</summary>
 
-**(A)**. Cada leitura descarta metade dos registros que sobram, e
-2²⁰ = 1.048.576 ≥ 1.000.000: no máximo ⌊log₂ n⌋ + 1 = 20 leituras. Isso só
-funciona porque o registro `i` está no byte `i * sizeof(registro)`. Num
-arquivo texto, com linhas de tamanhos diferentes, não dá para pular para o
-meio. Veja 0068 e 0090.
+**(A)**. Cada leitura descarta metade dos registros que sobram, e 2²⁰ = 1.048.576 ≥ 1.000.000.
+Por isso são no máximo ⌊log₂ n⌋ + 1 = 20 leituras. Isso só funciona porque o registro `i` está
+no byte `i * sizeof(registro)`. Num arquivo texto, com linhas de tamanhos diferentes, não dá
+para pular para o meio. Veja 0068 e 0090.
 
 </details>
 
@@ -2846,10 +2228,9 @@ typedef struct { char *nome; int idade; } Cliente;
 
 <details><summary>Gabarito</summary>
 
-**(E)**. O `fwrite` copia os bytes da struct, e o campo `nome` é um
-endereço (8 bytes num sistema de 64 bits). O texto apontado nunca vai para o
-arquivo. Para gravar em binário, use `char nome[40]` dentro da struct.
-Veja 0068.
+**(E)**. O `fwrite` copia os bytes da struct, e o campo `nome` é um endereço (8 bytes num
+sistema de 64 bits). O texto para onde ele aponta nunca vai para o arquivo. Para gravar em
+binário, use `char nome[40]` dentro da struct. Veja 0068.
 
 </details>
 
@@ -2865,11 +2246,10 @@ abertura serve?
 
 <details><summary>Gabarito</summary>
 
-**(C)**. `"rb+"` abre para leitura **e** escrita sem apagar nada: dá para
-`fseek` até o registro, `fread`, alterar e `fwrite` por cima (com um `fseek`
-entre a leitura e a escrita). `"wb"` e `"wb+"` apagam o arquivo. `"ab"`
-escreve sempre no fim, mesmo depois de um `fseek`. `"rb"` não deixa
-escrever. Veja 0068 e 0070.
+**(C)**. `"rb+"` abre para leitura **e** escrita sem apagar nada. Com ele você faz `fseek` até o
+registro, `fread`, muda o preço e grava por cima com `fwrite` (com um `fseek` entre a leitura e
+a escrita). `"wb"` e `"wb+"` apagam o arquivo. `"ab"` escreve sempre no fim, mesmo depois de um
+`fseek`. `"rb"` não deixa escrever. Veja 0068 e 0070.
 
 </details>
 

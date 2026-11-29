@@ -1,48 +1,43 @@
 ## 0058 · Juntando tudo
 
-O mercadinho anota o fiado num caderno: o nome do cliente e quanto ele deve.
-Cliente novo ganha uma linha, cliente antigo soma na conta e quem paga fica
-zerado. O caderno não tem número fixo de páginas, e cada nome tem um
-tamanho. Os dois problemas, quantidade desconhecida e tamanhos diferentes,
-são o que o módulo ensinou a resolver.
+O mercadinho anota o fiado num caderno: o nome do cliente e quanto ele deve. Cliente novo ganha
+uma linha. Cliente antigo tem a compra somada na conta. Quem paga fica com a conta zerada. O
+caderno não tem número fixo de páginas, e cada nome tem um tamanho. São dois problemas:
+quantidade desconhecida e tamanhos diferentes. Os assuntos deste módulo resolvem os dois.
 
-Comece por onde o caderno mora. Ele precisa durar o programa todo e crescer
-conforme chegam clientes, então não cabe num frame da pilha; mora no **heap**
-(assunto 0053). Quem decide quando ele some é o próprio programa, no fim
-(CELES; RANGEL, 2002).
+O caderno precisa durar o programa todo e crescer conforme chegam clientes. Por isso ele não cabe
+num quadro da pilha e mora no **heap** (assunto 0053). Quem decide quando ele some é o próprio
+programa, no fim (CELES; RANGEL, 2002).
 
-Cada nome digitado chega numa variável temporária, que vai ser reaproveitada
-na próxima leitura. Para guardá-lo de vez, a função `duplicar` pede ao
-`malloc` (assunto 0054) um bloco do tamanho exato, `strlen(nome) + 1` bytes,
-e copia o texto para lá. O `+ 1` é o lugar do `'\0'` (BACKES, 2013, cap. 11).
-"Bia" ocupa 4 bytes e "Dona Cida", 10; nenhum espaço é desperdiçado.
+Cada nome digitado chega numa variável temporária, que vai ser usada de novo na próxima leitura.
+Para guardar o nome de vez, a função `duplicar` pede ao `malloc` (assunto 0054) um bloco do
+tamanho exato, `strlen(nome) + 1` bytes, e copia o texto para lá. O `+ 1` é o lugar do `'\0'`
+(BACKES, 2013, cap. 11). "Bia" ocupa 4 bytes e "Dona Cida" ocupa 10. Nenhum byte sobra.
 
-O caderno em si são **dois vetores paralelos**: `nomes`, com o endereço do
-nome de cada cliente, e `centavos`, com o quanto cada um deve, na mesma
-posição. Quando os dois enchem, a função `crescer` dobra a capacidade dos
-dois juntos com `realloc` (assunto 0055), sempre por um ponteiro temporário,
-para não perder o bloco se o pedido falhar (CELES; RANGEL, 2002).
+O caderno é formado por **dois vetores paralelos**. O vetor `nomes` guarda o endereço do nome de
+cada cliente. O vetor `centavos` guarda quanto cada um deve, na mesma posição. Quando os dois
+enchem, a função `crescer` dobra a capacidade dos dois juntos com `realloc` (assunto 0055). Ela
+sempre usa um ponteiro temporário, para não perder o bloco se o pedido falhar (CELES; RANGEL,
+2002).
 
-O vetor `nomes` tem tipo `char **`: é um vetor de `char *`, e cada item
-aponta para um bloco de tamanho próprio. É a mesma forma da matriz dinâmica
-com linhas de tamanhos diferentes (assunto 0056) (BACKES, 2013, cap. 11).
+O vetor `nomes` tem tipo `char **`. Ele é um vetor de `char *`, e cada item aponta para um bloco
+de tamanho próprio. É a mesma forma da matriz dinâmica com linhas de tamanhos diferentes (assunto
+0056) (BACKES, 2013, cap. 11).
 
-A novidade do programa está no parâmetro de `crescer`. O `realloc` pode
-mudar o bloco de lugar, então a função precisa **mudar** o ponteiro `nomes`
-do `main`. Pela regra do assunto 0049, ela recebe o endereço desse ponteiro.
-Como `nomes` é `char **`, o endereço dele é um `char ***`: três estrelas,
-uma para cada salto até a letra (FEOFILOFF, 2009, ap. F). O mesmo raciocínio
-dá `int **` para o vetor `centavos`.
+O ponto novo do programa é o parâmetro de `crescer`. O `realloc` pode mudar o bloco de lugar.
+Então a função precisa **mudar** o ponteiro `nomes` do `main`. Pela regra do assunto 0049, para
+mudar uma variável de quem chamou, a função recebe o endereço dela. Aqui a variável é o ponteiro
+`nomes`. Como `nomes` é `char **`, o endereço dele é um `char ***`: três estrelas, uma para cada
+salto até a letra (FEOFILOFF, 2009, ap. F). Pelo mesmo motivo, a função recebe um `int **` para
+o vetor `centavos`.
 
-Os valores ficam em **centavos**, guardados em `int`. Um `double` não
-representa 0,10 com exatidão, e somas de muitos valores acumulam erro de
-arredondamento; inteiros não têm esse problema. R$ 12,50 vira `1250`, e a
-conversão para reais acontece só na hora de mostrar.
+Os valores ficam em **centavos**, guardados em `int`. Um `double` não representa 0,10 com
+exatidão, e somas de muitos valores acumulam erro de arredondamento. Inteiros não têm esse
+problema. R$ 12,50 vira `1250`, e a conversão para reais acontece só na hora de mostrar.
 
-Por fim, a limpeza segue a ordem do assunto 0056: primeiro cada nome, depois
-os dois vetores. Os dois vetores paralelos funcionam, mas são um remendo. A
-`struct` do módulo 08 junta "nome e saldo" numa coisa só, e um vetor de
-`struct cliente` precisa de um `realloc` só.
+Por fim, a limpeza segue a ordem do assunto 0056: primeiro cada nome, depois os dois vetores. Os
+dois vetores paralelos funcionam, mas são um remendo. A `struct` do módulo 08 junta "nome e
+saldo" numa coisa só, e um vetor de `struct cliente` precisa de um `realloc` só.
 
 > [!WARNING]
 > Liberar só `nomes` vaza todos os nomes: cada `nomes[i]` tem seu `malloc`,
@@ -52,10 +47,9 @@ os dois vetores. Os dois vetores paralelos funcionam, mas são um remendo. A
 
 {{exemplo}}
 
-Chegam seis anotações: Dona Cida (R$ 12,50), Seu Jorge (R$ 8,30), Dona Cida de
-novo (R$ 4,70), Bia (R$ 20,00), Tonho (R$ 3,15) e Rosa (R$ 5,60). São 5
-clientes, então o caderno cresce de 2 para 4 e de 4 para 8. Depois Seu Jorge
-paga tudo:
+Chegam seis anotações: Dona Cida (R$ 12,50), Seu Jorge (R$ 8,30), Dona Cida de novo (R$ 4,70),
+Bia (R$ 20,00), Tonho (R$ 3,15) e Rosa (R$ 5,60). São 5 clientes, então o caderno cresce de 2
+para 4 e de 4 para 8. Depois Seu Jorge paga tudo:
 
 {{ideia}}
 
@@ -175,7 +169,8 @@ int main(void) {
 // Total na rua: R$ 45.95
 ```
 
-Cada anotação passa por uma busca. Achou, soma; não achou, talvez cresça e cria
-a linha. Todo caminho de erro termina em `liberar`:
+Cada anotação começa por uma busca. Se achou o cliente, o programa soma na conta dele. Se não
+achou, cresce o caderno quando ele está cheio e cria a linha. Todo caminho de erro termina em
+`liberar`:
 
 {{fluxograma}}

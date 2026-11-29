@@ -1,25 +1,25 @@
 # Módulo 08 · Tipos compostos
 
-Como guardar dados que vêm em pacote: struct, typedef, vetor de structs,
-ponteiro para struct, enum, union e, no nível do bit, máscaras e flags. Depende
-de ponteiros (módulo 06) e de `malloc`/`realloc` (módulo 07); struct com
-ponteiro é a peça das estruturas de dados que começam no módulo 11.
+Este módulo mostra como guardar dados que andam juntos: struct, typedef, vetor de structs,
+ponteiro para struct, enum e union. Mostra também como mexer em cada bit de um inteiro, com
+máscaras e flags. Ele depende de ponteiros (módulo 06) e de `malloc`/`realloc` (módulo 07). A
+struct com ponteiro é a base das estruturas de dados que começam no módulo 11.
 
 ## O que você vai aprender
 
 - **struct**: campos, ponto, cópia por atribuição e alinhamento
-- **typedef**, e por que não cria um tipo novo
-- **vetores de structs**: montar, percorrer e ordenar
-- **ponteiro para struct**: seta `->`, struct no heap e custo de passar por valor
+- **typedef**, e por que ele não cria um tipo novo
+- **vetores de structs**: como montar, passar por todos os itens e ordenar
+- **ponteiro para struct**: seta `->`, struct no heap e o custo de passar por valor
 - **enum** para estados e opções
 - **union** e **endianness**
 - **bits** com `& | ^ ~ << >>`, máscaras e flags (as permissões `rwx` do Linux)
 
 ## Antes de começar
 
-Revise o módulo 07 se `int *p = malloc(n * sizeof *p);` não parece natural. Os
-valores de `sizeof` e de ordem de bytes valem para um PC de 64 bits com Linux;
-em outra máquina podem mudar.
+Revise o módulo 07 se você ainda tem dúvida em `int *p = malloc(n * sizeof *p);`. Os valores de
+`sizeof` e de ordem de bytes deste módulo valem para um PC de 64 bits com Linux. Em outra
+máquina eles podem mudar.
 
 ```bash
 gcc ~/LPEDC/material/A117.c -o ~/LPEDC/material/A117 && ~/LPEDC/material/A117
@@ -35,8 +35,7 @@ gcc ~/LPEDC/material/A117.c -o ~/LPEDC/material/A117 && ~/LPEDC/material/A117
 
 ## Desafios do módulo
 
-Resolva num arquivo seu, misturando os assuntos do módulo, do médio ao
-difícil.
+Resolva num arquivo seu. Os desafios misturam os assuntos do módulo e vão do médio ao difícil.
 
 **1. Agenda com busca.** Monte uma agenda com 5 contatos (nome, telefone,
 aniversário como struct `Data`). Leia um nome com `fgets` e mostre o contato,
@@ -44,11 +43,10 @@ ou "não encontrado". Depois mostre quem faz aniversário no mês 10.
 
 <details><summary>Resposta</summary>
 
-Um vetor de `Contato`, cada um com um campo `Data` aninhado
+Use um vetor de `Contato`, cada um com um campo `Data` dentro
 (`agenda[i].aniversario.mes`). A busca é um laço com
-`strcmp(agenda[i].nome, nome) == 0`; tire o `'\n'` do `fgets` antes de
-comparar, senão nada bate. Devolva o **índice** encontrado (ou -1), não uma
-cópia.
+`strcmp(agenda[i].nome, nome) == 0`. Tire o `'\n'` que o `fgets` deixa no fim antes de comparar,
+senão nenhum nome é encontrado. Devolva o **índice** do contato (ou -1), não uma cópia.
 
 </details>
 
@@ -57,10 +55,11 @@ empate, por saldo de gols; no empate, por gols marcados; e, por fim, pelo nome.
 
 <details><summary>Resposta</summary>
 
-Uma comparadora para o `qsort` com uma cascata de `if`: compare pontos; se
-diferentes, devolva a diferença invertida (maior primeiro); senão passe para o
-saldo, depois gols, e termine com `strcmp` nos nomes. O último critério garante
-uma ordem única, porque o `qsort` não é estável.
+Escreva uma função de comparação para o `qsort` com vários `if` em sequência. Primeiro compare
+os pontos. Se forem diferentes, devolva a diferença invertida (maior primeiro). Se forem iguais,
+passe para o saldo, depois para os gols, e termine com `strcmp` nos nomes. O último critério
+garante uma ordem única. Ele é necessário porque o `qsort` não é estável, quer dizer, não garante
+a ordem original entre itens que empatam.
 
 </details>
 
@@ -73,8 +72,8 @@ Retangulo b)`. Teste com (0,0)-(4,3) e (3,2)-(6,5), e com (0,0)-(2,2) e
 
 Dois retângulos **não** se sobrepõem quando um está todo à esquerda, à
 direita, acima ou abaixo do outro: `a.sup.x < b.inf.x || b.sup.x < a.inf.x ||
-a.sup.y < b.inf.y || b.sup.y < a.inf.y`. Negue isso. O primeiro par se
-sobrepõe (no quadrado de (3,2) a (4,3)); o segundo, não.
+a.sup.y < b.inf.y || b.sup.y < a.inf.y`. A função devolve a negação disso. O primeiro par se
+sobrepõe (no quadrado de (3,2) a (4,3)). O segundo par não se sobrepõe.
 
 </details>
 
@@ -86,9 +85,9 @@ sensores.
 
 <details><summary>Resposta</summary>
 
-`id` no byte 0, 7 de sobra, `leitura` no 8, `status` no 16, 3 de sobra,
-`contador` no 20: **24 bytes**. Na ordem `double`, `int`, `char`, `char`: 8 + 4
-+ 1 + 1 = 14, arredondado para **16**. São 8 bytes por sensor, 8 MB a menos no
+`id` fica no byte 0, sobram 7 bytes, `leitura` fica no 8, `status` no 16, sobram 3 bytes e
+`contador` fica no 20: **24 bytes**. Na ordem `double`, `int`, `char`, `char`, a soma é 8 + 4
++ 1 + 1 = 14, arredondada para **16**. São 8 bytes a menos por sensor, ou 8 MB a menos no
 vetor. Confira com `sizeof` e `offsetof`.
 
 </details>
@@ -100,7 +99,7 @@ mantissa (bits 22 a 0).
 <details><summary>Resposta</summary>
 
 Os bits são `0xC0C80000`. Sinal: `bits >> 31` = **1** (negativo). Expoente:
-`(bits >> 23) & 0xFF` = **129**, que, menos o desvio de 127, dá 2. Mantissa:
+`(bits >> 23) & 0xFF` = **129**. Tirando o desvio de 127, o expoente é 2. Mantissa:
 `bits & 0x7FFFFF` = `0x480000`, que representa a parte fracionária de
 1,5625. E 1,5625 × 2² = 6,25.
 
@@ -112,9 +111,9 @@ Hamming). Quanto dá para 11 e 6?
 
 <details><summary>Resposta</summary>
 
-O `^` liga exatamente as casas diferentes; depois é só contar os bits 1:
-`11 ^ 6` = `1011 ^ 0110` = `1101`, **3 bits**. É assim que códigos de correção
-de erro medem quantos bits uma transmissão estragou.
+O `^` liga exatamente as casas em que os bits são diferentes. Depois você conta os bits 1:
+`11 ^ 6` = `1011 ^ 0110` = `1101`, **3 bits**. Os códigos de correção de erro medem assim
+quantos bits uma transmissão estragou.
 
 </details>
 
@@ -124,10 +123,10 @@ bits de `n` e de `n - 1`, um embaixo do outro, para ver por que funciona.
 
 <details><summary>Resposta</summary>
 
-Uma potência de 2 tem **um** bit ligado (`64` = `1000000`). Subtrair 1 apaga
-esse bit e liga todos à direita (`63` = `0111111`), então o `&` dá zero. Se
-houver mais de um bit ligado (`96` = `1100000`, `95` = `1011111`), o bit mais
-alto sobrevive ao `&`. 64 e 1 dão verdadeiro; 96, falso.
+Uma potência de 2 tem **um** bit ligado (`64` = `1000000`). Subtrair 1 apaga esse bit e liga
+todos os que ficam à direita (`63` = `0111111`). Por isso o `&` dá zero. Se houver mais de um
+bit ligado (`96` = `1100000`, `95` = `1011111`), o bit mais alto continua ligado depois do `&`.
+64 e 1 dão verdadeiro, e 96 dá falso.
 
 </details>
 
@@ -137,10 +136,10 @@ Empacote 18/10/2026 e desempacote de volta.
 
 <details><summary>Resposta</summary>
 
-`(46 << 9) | (10 << 5) | 18` = 23552 + 320 + 18 = **23890** (`0x5D52`). Para
-voltar: dia = `d & 0x1F`, mês = `(d >> 5) & 0xF`, ano = `(d >> 9) + 1980`.
-Cinco bits para o dia porque 2⁵ = 32 > 31; quatro para o mês, porque 2⁴ = 16 >
-12; sete para o ano, o que vai até 1980 + 127 = 2107.
+`(46 << 9) | (10 << 5) | 18` = 23552 + 320 + 18 = **23890** (`0x5D52`). Para voltar: dia =
+`d & 0x1F`, mês = `(d >> 5) & 0xF`, ano = `(d >> 9) + 1980`. O dia usa cinco bits porque
+2⁵ = 32 > 31. O mês usa quatro, porque 2⁴ = 16 > 12. O ano usa sete, o que vai até
+1980 + 127 = 2107.
 
 </details>
 
@@ -150,10 +149,10 @@ Teste com {1, 3, 5, 7} e {3, 4, 5}.
 
 <details><summary>Resposta</summary>
 
-Inserir `x`: `s |= (uint64_t)1 << x` (o 1 precisa ser de 64 bits, senão o
-deslocamento estoura). Contém: `(s >> x) & 1`. União é `|`, interseção é `&`,
-tamanho é contar bits. União {1, 3, 4, 5, 7} (5 elementos), interseção {3, 5}
-(2 elementos). Cada operação de conjunto custa uma instrução.
+Inserir `x`: `s |= (uint64_t)1 << x`. O 1 precisa ser de 64 bits, senão o deslocamento passa do
+tamanho do tipo. Contém: `(s >> x) & 1`. União é `|`, interseção é `&`, e o tamanho é a
+quantidade de bits 1. A união é {1, 3, 4, 5, 7} (5 elementos) e a interseção é {3, 5} (2
+elementos). Cada operação de conjunto custa uma instrução.
 
 </details>
 
@@ -166,9 +165,9 @@ total em minutos e segundos.
 
 A struct precisa de nome para apontar para si mesma: `typedef struct Musica {
 ...; struct Musica *proxima; } Musica;`. O laço é `for (const Musica *m =
-&primeira; m != NULL; m = m->proxima)`. Total em segundos `t`: `t / 60` minutos
-e `t % 60` segundos. Isso já é uma **lista encadeada**; no módulo 11 os nós
-passam a vir do `malloc`.
+&primeira; m != NULL; m = m->proxima)`. Com o total em segundos `t`, são `t / 60` minutos e
+`t % 60` segundos. Isso já é uma **lista encadeada**. No módulo 11 os nós passam a vir do
+`malloc`.
 
 </details>
 
@@ -207,11 +206,11 @@ struct b { int y; char x; char z; };
 
 <details><summary>Gabarito</summary>
 
-**(B)**. Em `a`: `x` no byte 0, 3 bytes de preenchimento, `y` nos bytes 4 a
-7, `z` no 8 e mais 3 de preenchimento no fim para o tamanho ser múltiplo de 4
-(um vetor de `struct a` precisa manter cada `y` alinhado): 12. Em `b`: `y`
-de 0 a 3, `x` no 4, `z` no 5, 2 bytes no fim: 8. Mesmos campos, ordem
-diferente, tamanho diferente. Veja 0059.
+**(B)**. Em `a`: `x` fica no byte 0, depois vêm 3 bytes de preenchimento, `y` fica nos bytes 4 a
+7 e `z` no 8. No fim entram mais 3 bytes de preenchimento, para o tamanho ser múltiplo de 4 (num
+vetor de `struct a`, cada `y` precisa continuar alinhado). Total: 12. Em `b`: `y` fica de 0 a 3,
+`x` no 4, `z` no 5, e sobram 2 bytes no fim. Total: 8. Os campos são os mesmos, mas a ordem
+diferente muda o tamanho. Veja 0059.
 
 </details>
 
@@ -230,7 +229,7 @@ diferente, tamanho diferente. Veja 0059.
 
 <details><summary>Gabarito</summary>
 
-**(D).** I é verdadeira: os campos dividem o mesmo endereço. II é falsa: o compilador insere preenchimento (padding) para alinhar os campos, e a ordem deles muda o tamanho. III e IV são verdadeiras. Veja 0059, 0063 e 0064.
+**(D).** I é verdadeira: os campos dividem o mesmo endereço. II é falsa: o compilador põe bytes de preenchimento (padding) para alinhar os campos, e a ordem deles muda o tamanho. III e IV são verdadeiras. Veja 0059, 0063 e 0064.
 
 </details>
 
@@ -249,9 +248,9 @@ printf("%d %d %d %d %d\n", AZUL, VERDE, AMARELO, ROXO, CINZA);
 
 <details><summary>Gabarito</summary>
 
-**(A)**. O primeiro vale 0; cada nome sem valor vale o anterior mais 1.
-`AMARELO` continua do 5 (6), e `CINZA` continua do 2 (3). Valores fora de
-ordem e até repetidos são permitidos. Veja 0063.
+**(A)**. O primeiro nome vale 0, e cada nome sem valor vale o anterior mais 1. `AMARELO`
+continua do 5 e vale 6. `CINZA` continua do 2 e vale 3. O C aceita valores fora de ordem e até
+repetidos. Veja 0063.
 
 </details>
 
@@ -276,10 +275,9 @@ printf("%d %.1f %d %.1f\n", a.qtd, a.preco, b.qtd, b.preco);
 
 <details><summary>Gabarito</summary>
 
-**(E)**. `b = a` copia o registro inteiro: `b` é independente, e mudar
-`b.qtd` não mexe em `a`. Já `p` guarda o endereço de `a`, então
-`p->preco` (o mesmo que `(*p).preco`) muda `a.preco`. `b.preco` continua com
-a cópia antiga, 9.5. Veja 0059 e 0062.
+**(E)**. `b = a` copia a struct inteira. `b` é independente, e mudar `b.qtd` não mexe em `a`. Já
+`p` guarda o endereço de `a`. Por isso `p->preco` (o mesmo que `(*p).preco`) muda `a.preco`.
+`b.preco` continua com o valor copiado antes, 9.5. Veja 0059 e 0062.
 
 </details>
 
@@ -294,9 +292,9 @@ a cópia antiga, 9.5. Veja 0059 e 0062.
 
 <details><summary>Gabarito</summary>
 
-**(C)**. `& 0x0F` guarda só os 4 bits de baixo (`0100` = 0x04). `| 0x01`
-liga o bit 0 (`1011 0101` = 0xB5). `>> 2` empurra tudo duas casas para a
-direita (`0010 1101` = 0x2D); a resposta 0x5A seria `>> 1`. Veja 0065.
+**(C)**. `& 0x0F` deixa só os 4 bits de baixo (`0100` = 0x04). `| 0x01` liga o bit 0
+(`1011 0101` = 0xB5). `>> 2` move tudo duas casas para a direita (`0010 1101` = 0x2D). A
+resposta 0x5A seria `>> 1`. Veja 0065.
 
 </details>
 
@@ -317,10 +315,9 @@ printf("%u\n", (flags >> 2) & 1u);
 
 <details><summary>Gabarito</summary>
 
-**(B)**. `|= 1u << 3` liga o bit 3: `1101` (0x0D). `&= ~(1u << 0)` desliga o
-bit 0: `1100` (0x0C). `(flags >> 2) & 1u` testa o bit 2, que está ligado: 1.
-São as três operações clássicas: ligar com `|`, desligar com `& ~`, testar
-com `>>` e `&`. Veja 0065.
+**(B)**. `|= 1u << 3` liga o bit 3: `1101` (0x0D). `&= ~(1u << 0)` desliga o bit 0: `1100`
+(0x0C). `(flags >> 2) & 1u` testa o bit 2, que está ligado: 1. São as três operações mais
+usadas: ligar com `|`, desligar com `& ~`, testar com `>>` e `&`. Veja 0065.
 
 </details>
 
@@ -343,11 +340,11 @@ printf("%d %d\n", c, x < u);
 
 <details><summary>Gabarito</summary>
 
-**(E)**. `unsigned char` vai de 0 a 255 e a conta "dá a volta" módulo 256:
-260 − 256 = 4 (para tipos sem sinal, isso é garantido pelo padrão). Na
-comparação, o `int` −1 é convertido para `unsigned`, virando 4294967295, que
-não é menor que 1: dá 0. O gcc avisa com `-Wsign-compare`. Veja 0065 (e
-0171, que aprofunda com e sem sinal).
+**(E)**. `unsigned char` vai de 0 a 255. Quando a conta passa de 255, ela recomeça do 0 (é a
+conta módulo 256): 260 − 256 = 4. Para tipos sem sinal, o padrão garante esse resultado. Na
+comparação, o `int` −1 é convertido para `unsigned` e vira 4294967295, que não é menor que 1. O
+resultado é 0. O gcc avisa com `-Wsign-compare`. Veja 0065 (e 0171, que trata de tipos com e sem
+sinal).
 
 </details>
 
@@ -371,10 +368,10 @@ printf("%zu %zu %zu %zu\n", sizeof a, sizeof b, sizeof c, sizeof d);
 
 <details><summary>Gabarito</summary>
 
-**(A)**. O `#define` só troca texto: a linha vira `int * a = &n, b = 0;`, e o
-`*` vale só para `a`; `b` é um `int` (4 bytes). O `typedef` cria um nome de
-tipo de verdade: `c` e `d` são os dois `int *` (8 bytes). E o C diferencia
-maiúsculas de minúsculas, então os nomes não colidem. Veja 0060.
+**(A)**. O `#define` só troca texto: a linha vira `int * a = &n, b = 0;`. O `*` vale só para
+`a`, e `b` é um `int` (4 bytes). Já o `typedef` cria um nome de tipo: `c` e `d` são os dois
+`int *` (8 bytes). O C diferencia maiúsculas de minúsculas, então os dois nomes não entram em
+conflito. Veja 0060.
 
 </details>
 
@@ -393,7 +390,7 @@ maiúsculas de minúsculas, então os nomes não colidem. Veja 0060.
 
 <details><summary>Gabarito</summary>
 
-**(A).** I e III são verdadeiras (`1011 0100 & 0000 1111` deixa `0100`). II é falsa: o `-1` é convertido para `unsigned`, vira 4294967295 e a comparação dá 0. IV é falsa: em `unsigned`, o `>>` entra com zeros. Veja 0065 e 0171.
+**(A).** I e III são verdadeiras (`1011 0100 & 0000 1111` deixa `0100`). II é falsa: o `-1` é convertido para `unsigned`, vira 4294967295, e a comparação dá 0. IV é falsa: em `unsigned`, o `>>` põe zeros pela esquerda. Veja 0065 e 0171.
 
 </details>
 
@@ -414,9 +411,9 @@ printf("%d %d\n", DOBRO(3 + 1), DOBRO_OK(3 + 1));
 
 <details><summary>Gabarito</summary>
 
-**(C)**. O pré-processador cola o texto antes de compilar: `DOBRO(3 + 1)`
-vira `3 + 1 * 2`, e a multiplicação vem primeiro: 5. Com parênteses em volta
-do parâmetro e da expressão inteira, `((3 + 1) * 2)` dá 8. Veja 0004 e 0060.
+**(C)**. O pré-processador troca o texto antes de compilar: `DOBRO(3 + 1)` vira `3 + 1 * 2`. A
+multiplicação é feita primeiro, e o resultado é 5. Com parênteses em volta do parâmetro e da
+expressão inteira, `((3 + 1) * 2)` dá 8. Veja 0004 e 0060.
 
 </details>
 

@@ -1,57 +1,48 @@
 ## 0070 · Juntando tudo: a caderneta de gastos
 
-Fim de mês, e a pergunta de sempre: para onde foi o dinheiro? Com o que o
-módulo mostrou, você monta um controle de gastos de terminal. Cada comando é
-uma execução separada do programa, e os dados ficam guardados num arquivo
-entre uma execução e outra. São quatro comandos: `gastos novo` anota um gasto,
-`gastos lista` mostra tudo e o total, `gastos exporta` gera uma planilha e
+Fim de mês, e você quer saber para onde foi o dinheiro. Com os assuntos deste módulo, você monta
+um controle de gastos de terminal. Cada comando é uma execução separada do programa, e os dados
+ficam guardados num arquivo entre uma execução e outra. São quatro comandos: `gastos novo` anota
+um gasto, `gastos lista` mostra tudo e o total, `gastos exporta` gera uma planilha e
 `gastos limpa` começa do zero.
 
-Pense numa caderneta de papel que mora na gaveta. Cada vez que você gasta,
-abre, anota no fim e guarda. No fim do mês, abre e soma. O programa faz o
-mesmo, e cada peça do módulo cuida de uma parte do trabalho.
+Pense numa caderneta de papel que fica na gaveta. Cada vez que você gasta, abre a caderneta,
+anota no fim e guarda. No fim do mês, abre e soma. O programa faz o mesmo, e cada assunto do
+módulo resolve uma parte do trabalho.
 
-A primeira peça são os argumentos do assunto 0069. O `argv[1]` diz **o que**
-fazer (`novo`, `lista`, `exporta`, `limpa`), e os argumentos seguintes trazem
-os dados daquele comando. É o mesmo arranjo do `git`, um programa só com
-vários **subcomandos** (`git commit`, `git log`). O `main` confere o `argc`,
-compara o `argv[1]` com cada nome e chama a função certa; se nada bater, ou
-se faltar argumento, mostra a mensagem de uso (FEOFILOFF, 2009, ap. H).
+A primeira parte usa os argumentos do assunto 0069. O `argv[1]` diz **o que** fazer (`novo`,
+`lista`, `exporta`, `limpa`), e os argumentos seguintes trazem os dados daquele comando. É a
+mesma organização do `git`, um programa só com vários **subcomandos** (`git commit`, `git log`).
+O `main` confere o `argc`, compara o `argv[1]` com cada nome e chama a função certa. Se nenhum
+nome for igual, ou se faltar argumento, ele mostra a mensagem de uso (FEOFILOFF, 2009, ap. H).
 
-A segunda peça é o arquivo binário do assunto 0068, que serve de caderneta.
-Cada gasto é um registro `Gasto`, de tamanho fixo, gravado com `fwrite`. O
-modo `"ab"` abre para acrescentar no fim, sem ler nem apagar o que já existe.
-Como todos os registros têm o mesmo tamanho, `ftell(arq) / sizeof(Gasto)`
-diz quantos já estão gravados: logo depois de gravar o terceiro, a posição é
-96 e a conta dá 3 (DEITEL; DEITEL, 2011, cap. 11).
+A segunda parte usa o arquivo binário do assunto 0068, que serve de caderneta. Cada gasto é um
+registro `Gasto`, de tamanho fixo, gravado com `fwrite`. O modo `"ab"` abre para acrescentar no
+fim, sem ler nem apagar o que já existe. Como todos os registros têm o mesmo tamanho,
+`ftell(arq) / sizeof(Gasto)` diz quantos já estão gravados. Logo depois de gravar o terceiro, a
+posição é 96 e a conta dá 3 (DEITEL; DEITEL, 2011, cap. 11).
 
-A terceira peça é o arquivo texto do assunto 0067, para a exportação.
-Ninguém abre um `.dat` numa planilha. O comando `exporta` lê os registros
-binários com `fread` e escreve cada um com `fprintf` numa linha de **CSV**
-(*comma-separated values*, valores separados por vírgula), um formato de
-texto em que cada linha é uma linha da planilha e um separador divide as
-colunas. Aqui o separador é o `;`, que as planilhas em português abrem direto
-(BACKES, 2013, cap. 12).
+A terceira parte usa o arquivo texto do assunto 0067, para a exportação, porque uma planilha não
+abre um `.dat`. O comando `exporta` lê os registros binários com `fread` e escreve cada um com
+`fprintf` numa linha de **CSV** (*comma-separated values*, valores separados por vírgula). O CSV
+é um formato de texto em que cada linha é uma linha da planilha e um separador divide as colunas.
+Aqui o separador é o `;`, que as planilhas em português abrem direto (BACKES, 2013, cap. 12).
 
-Quem guarda dados precisa de três cuidados. O primeiro é **validar antes de
-gravar**: `strtod` com o teste `*fim != '\0'` impede que um "abc" digitado
-por engano entre na caderneta como R$ 0,00 (LINUX MAN-PAGES PROJECT, s.d.).
-Depois de gravado, o erro fica lá para sempre.
+Um programa que guarda dados precisa de três cuidados. O primeiro é **validar antes de gravar**.
+O `strtod` com o teste `*fim != '\0'` impede que um "abc" digitado por engano entre na caderneta
+como R$ 0,00 (LINUX MAN-PAGES PROJECT, s.d.). Depois de gravado, o erro fica no arquivo.
 
-O segundo cuidado é **não gravar lixo**. O campo `categoria` tem 20 bytes, e
-"luz" ocupa só 4 com o `'\0'`. Os outros 16 guardariam o que estivesse antes
-naquela parte da memória. O `memset` zera o campo inteiro antes do
-`strncpy`, e os bytes que sobram vão para o arquivo como zeros.
+O segundo cuidado é **não gravar lixo**. O campo `categoria` tem 20 bytes, e "luz" ocupa só 4
+com o `'\0'`. Os outros 16 guardariam o que estivesse antes naquela parte da memória. O `memset`
+zera o campo inteiro antes do `strncpy`, e os bytes que sobram vão para o arquivo como zeros.
 
-O terceiro é lembrar que **arquivo inexistente nem sempre é erro**. Se o
-`fopen` em `"rb"` devolve `NULL` no comando `lista`, quase sempre quer dizer
-que ninguém anotou nada ainda. O programa responde "Nenhum gasto ainda." e
-termina com sucesso, em vez de mostrar uma mensagem de falha.
+O terceiro é lembrar que **arquivo inexistente nem sempre é erro**. Se o `fopen` em `"rb"`
+devolve `NULL` no comando `lista`, quase sempre é porque ninguém anotou nada ainda. O programa
+responde "Nenhum gasto ainda." e termina com sucesso, em vez de mostrar uma mensagem de falha.
 
-Um detalhe do modo `"ab"` protege a caderneta: nele, **toda** escrita vai
-para o fim do arquivo, mesmo que alguém tenha chamado `fseek` antes. O
-sistema garante isso, e por isso dois programas anotando gastos ao mesmo
-tempo não escrevem um por cima do outro (LINUX MAN-PAGES PROJECT, s.d.).
+O modo `"ab"` também protege a caderneta. Nele, **toda** escrita vai para o fim do arquivo, mesmo
+que alguém tenha chamado `fseek` antes. O sistema garante isso. Por isso dois programas anotando
+gastos ao mesmo tempo não escrevem um por cima do outro (LINUX MAN-PAGES PROJECT, s.d.).
 
 > [!WARNING]
 > Trocar `"ab"` por `"wb"` no `novo` apaga os gastos anteriores a cada
@@ -70,13 +61,13 @@ gastos exporta /tmp/gastos.csv # gera uma planilha
 gastos limpa                   # começa do zero
 ```
 
-O `novo` acrescenta um registro de 32 bytes em `gastos.dat`, o `lista` o lê de
-volta com `fread` e o `exporta` transforma o binário em texto:
+O `novo` acrescenta um registro de 32 bytes em `gastos.dat`. O `lista` lê os registros de volta
+com `fread`. O `exporta` transforma o binário em texto:
 
 {{ideia}}
 
-Cada função repete os exemplos dos três assuntos anteriores, e o `main` só
-despacha. Salve como `gastos.c`.
+Cada função repete o que os exemplos dos três assuntos anteriores fazem. O `main` só escolhe
+qual função chamar. Salve como `gastos.c`.
 
 ```c
 #include <stdio.h>
@@ -207,8 +198,8 @@ int main(int argc, char *argv[]) {
 // 3 gastos exportados para /tmp/gastos.csv
 ```
 
-O fluxograma segue o comando `lista`. O `main` testa o comando até achar um
-conhecido; comando desconhecido, ou com argumentos faltando, cai na mensagem de
-uso:
+O fluxograma mostra o comando `lista`. O `main` compara o comando com cada nome conhecido até
+achar um igual. Se o comando é desconhecido, ou se faltam argumentos, o programa mostra a
+mensagem de uso:
 
 {{fluxograma}}

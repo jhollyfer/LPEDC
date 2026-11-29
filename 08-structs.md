@@ -16,26 +16,26 @@
 > - [ ] Enfrentar os desafios do módulo
 > - [ ] Chefão: resolver as questões de prova do módulo sem consultar
 
-Como guardar dados que vêm em pacote: struct, typedef, vetor de structs,
-ponteiro para struct, enum, union e, no nível do bit, máscaras e flags. Depende
-de ponteiros (módulo 06) e de `malloc`/`realloc` (módulo 07); struct com
-ponteiro é a peça das estruturas de dados que começam no módulo 11.
+Este módulo mostra como guardar dados que andam juntos: struct, typedef, vetor de structs,
+ponteiro para struct, enum e union. Mostra também como mexer em cada bit de um inteiro, com
+máscaras e flags. Ele depende de ponteiros (módulo 06) e de `malloc`/`realloc` (módulo 07). A
+struct com ponteiro é a base das estruturas de dados que começam no módulo 11.
 
 ## O que você vai aprender
 
 - **struct**: campos, ponto, cópia por atribuição e alinhamento
-- **typedef**, e por que não cria um tipo novo
-- **vetores de structs**: montar, percorrer e ordenar
-- **ponteiro para struct**: seta `->`, struct no heap e custo de passar por valor
+- **typedef**, e por que ele não cria um tipo novo
+- **vetores de structs**: como montar, passar por todos os itens e ordenar
+- **ponteiro para struct**: seta `->`, struct no heap e o custo de passar por valor
 - **enum** para estados e opções
 - **union** e **endianness**
 - **bits** com `& | ^ ~ << >>`, máscaras e flags (as permissões `rwx` do Linux)
 
 ## Antes de começar
 
-Revise o módulo 07 se `int *p = malloc(n * sizeof *p);` não parece natural. Os
-valores de `sizeof` e de ordem de bytes valem para um PC de 64 bits com Linux;
-em outra máquina podem mudar.
+Revise o módulo 07 se você ainda tem dúvida em `int *p = malloc(n * sizeof *p);`. Os valores de
+`sizeof` e de ordem de bytes deste módulo valem para um PC de 64 bits com Linux. Em outra
+máquina eles podem mudar.
 
 ```bash
 gcc ~/LPEDC/material/A117.c -o ~/LPEDC/material/A117 && ~/LPEDC/material/A117
@@ -55,30 +55,29 @@ gcc ~/LPEDC/material/A117.c -o ~/LPEDC/material/A117 && ~/LPEDC/material/A117
 ---
 
 > [!NOTE]
-> Cada assunto é um capítulo: **Conceito** (a explicação), **Exemplos de uso** (programas que compilam sozinhos: rode com o comando abaixo de cada um e compare com a saída no fim do código) e **Exercícios** (cada um é um arquivo em `material/` com o esqueleto, as dicas e o espaço para a resposta; resoluções em `_respostas/08-structs/`).
+> Cada assunto tem três partes: **Conceito** (a explicação), **Exemplo** (um programa que compila sozinho: rode e compare com a saída no fim do código) e **Exercícios** (cada um é um arquivo em `material/` com o esqueleto e o espaço para a resposta; resoluções em `_respostas/08-structs/`).
 
 ## 0059 · Struct
 
 ### Conceito
 
-Você pede açaí pelo app: copo M, 2 unidades, R$ 18,50 cada. Para o sistema,
-esse pedido junta três informações de tipos diferentes (um caractere, um
-inteiro e um preço) que andam sempre juntas. Com variáveis soltas, dez
-pedidos virariam trinta variáveis (`tamanho3`, `quantidade3`, `preco3`...), e
-nada no código diria que as três do final 3 pertencem ao mesmo pedido.
+Você pede açaí pelo app: copo M, 2 unidades, R$ 18,50 cada. Para o sistema, esse pedido junta
+três informações de tipos diferentes: um caractere, um inteiro e um preço. As três andam sempre
+juntas. Com variáveis soltas, dez pedidos virariam trinta variáveis (`tamanho3`, `quantidade3`,
+`preco3`...). E nada no código diria que as três com final 3 são do mesmo pedido.
 
-Pense na ficha de cadastro de um consultório: uma folha só, com espaço para
-nome, idade e telefone. Quem pega a ficha leva tudo de uma vez. A **struct** é
-essa ficha: ela **agrupa variáveis de tipos diferentes sob um nome só**, e
-cada variável de dentro se chama **campo** (ou membro). Livros e provas
-também chamam a struct de **registro** ou estrutura (BACKES, 2013, cap. 8).
+Pense na ficha de cadastro de um consultório: uma folha só, com espaço para nome, idade e
+telefone. Quem pega a ficha leva tudo de uma vez. A **struct** é essa ficha: ela **agrupa
+variáveis de tipos diferentes sob um nome só**. Cada variável de dentro se chama **campo** (ou
+membro). Em provas e em outros materiais, a struct também aparece como **registro** ou estrutura
+(BACKES, 2013, cap. 8).
 
-Até aqui você usou dois tipos de dado. Os **simples**, como `int`, `char` e
-`double`, guardam um valor só. Os **compostos** guardam vários: o vetor junta
-valores do mesmo tipo, por isso se diz **homogêneo**; a struct junta valores
-de tipos diferentes, e é **heterogênea** (CELES; CERQUEIRA; RANGEL, 2016).
+Até aqui você usou dois tipos de dado. Os **simples**, como `int`, `char` e `double`, guardam um
+valor só. Os **compostos** guardam vários. O vetor junta valores do mesmo tipo, por isso é
+chamado de **homogêneo**. A struct junta valores de tipos diferentes, por isso é **heterogênea**
+(CELES; CERQUEIRA; RANGEL, 2016).
 
-O primeiro passo é descrever o molde, dizendo quais campos a ficha tem:
+O primeiro passo é escrever o molde, que diz quais campos a ficha tem:
 
 ```c
 struct pedido {
@@ -88,49 +87,45 @@ struct pedido {
 };   // <- esse ; é obrigatório
 ```
 
-Essa declaração cria um **tipo novo**, chamado `struct pedido` (as duas
-palavras juntas formam o nome). O molde não ocupa memória nenhuma: ele é a
-planta da casa, não a casa. A memória só aparece quando você declara uma
-variável desse tipo, como `struct pedido p1;`, e aí `p1` ganha espaço para os
-três campos (DEITEL; DEITEL, 2011, cap. 10).
+Essa declaração cria um **tipo novo**, chamado `struct pedido` (as duas palavras juntas formam o
+nome). O molde não ocupa memória nenhuma: ele é a planta da casa, não a casa. A memória só é
+reservada quando você declara uma variável desse tipo, como `struct pedido p1;`. Nessa hora `p1`
+ganha espaço para os três campos (DEITEL; DEITEL, 2011, cap. 10).
 
-Para dar valores na declaração, use chaves com os valores **na ordem dos
-campos**: `struct pedido p1 = {'M', 2, 18.50};`. Desde o C99 você também pode
-nomear cada campo, `{.tamanho = 'M', .quantidade = 2, .preco = 18.50}`, o que
-protege contra trocar a ordem sem perceber. Campo que você não citar começa
-com zero (BACKES, 2013, cap. 8). Se precisar de uma struct só por um
-instante, por exemplo para passar a uma função, o **literal composto** cria
-uma sem variável: `(struct pedido){'G', 1, 22.00}` (BACKES, 2013).
+Para dar valores na declaração, use chaves com os valores **na ordem dos campos**:
+`struct pedido p1 = {'M', 2, 18.50};`. Desde o C99 você também pode escrever o nome de cada
+campo: `{.tamanho = 'M', .quantidade = 2, .preco = 18.50}`. Assim você não troca a ordem sem
+perceber. O campo que você não citar começa com zero (BACKES, 2013, cap. 8). Às vezes você
+precisa de uma struct só por um instante, por exemplo para passar a uma função. Para isso existe
+o **literal composto**, que cria uma struct sem variável: `(struct pedido){'G', 1, 22.00}`
+(BACKES, 2013).
 
-Para ler ou mudar um campo, use o **ponto**: `p1.quantidade` vale 2, e
-`p1.preco = 20.0;` troca o preço. Cada campo se comporta como uma variável
-comum do seu tipo. `p1.tamanho` é um `char`, e `&p1.quantidade` é o endereço
-de um `int`, do tipo `int *`, que você pode passar ao `scanf` (FEOFILOFF,
-2009, ap. E).
+Para ler ou mudar um campo, use o **ponto**: `p1.quantidade` vale 2, e `p1.preco = 20.0;` troca
+o preço. Cada campo funciona como uma variável comum do seu tipo. `p1.tamanho` é um `char`. E
+`&p1.quantidade` é o endereço de um `int`, do tipo `int *`, que você pode passar ao `scanf`
+(FEOFILOFF, 2009, ap. E).
 
-A struct pode ter vetores e outras structs dentro. Se o cliente tem um campo
-`end` que é uma struct de endereço, você chega à cidade com dois pontos:
-`cliente.end.cidade`. E a atribuição `b = a` funciona entre structs do
-**mesmo tipo**: ela copia todos os bytes de uma vez, inclusive os vetores que
-estão dentro. Isso chama a atenção porque vetor sozinho não se copia com `=`;
-dentro de uma struct, copia (BACKES, 2013, cap. 8).
+A struct pode ter vetores e outras structs dentro. Se o cliente tem um campo `end` que é uma
+struct de endereço, você chega à cidade com dois pontos: `cliente.end.cidade`. A atribuição
+`b = a` funciona entre structs do **mesmo tipo**. Ela copia todos os bytes de uma vez, inclusive
+os vetores que estão dentro. Repare nisso: um vetor sozinho não se copia com `=`, mas um vetor
+dentro de uma struct é copiado junto com ela (BACKES, 2013, cap. 8).
 
-Falta entender o tamanho. Os campos ficam na memória na ordem em que você os
-declarou, mas não necessariamente colados. O processador lê mais rápido um
-`int` que começa num endereço múltiplo de 4 e um `double` que começa num
-múltiplo de 8, então o compilador **alinha** os campos e pula bytes quando
-precisa. Esses bytes vazios se chamam **preenchimento** (*padding*). No
-`struct pedido`, `char` (1) + `int` (4) + `double` (8) somam 13 bytes, mas o
-`sizeof` dá 16: o compilador deixa 3 bytes livres depois de `tamanho`, e o
-`preco` começa no byte 8 (DEITEL; DEITEL, 2011, cap. 10). A macro
-`offsetof(struct pedido, preco)`, de `<stddef.h>`, confirma: devolve 8. A
-ordem dos campos muda a conta. Com `char`, `double` e `int`, nessa ordem, o
-`sizeof` sobe para 24.
+O tamanho da struct nem sempre é a soma dos campos. Os campos ficam na memória na ordem em que
+você os declarou, mas pode haver espaço vazio entre eles. O processador lê mais rápido um `int`
+que começa num endereço múltiplo de 4 e um `double` que começa num múltiplo de 8. Por isso o
+compilador **alinha** os campos, quer dizer, pula bytes quando precisa para cada campo começar
+no endereço certo. Esses bytes vazios se chamam **preenchimento** (*padding*). No
+`struct pedido`, `char` (1) + `int` (4) + `double` (8) somam 13 bytes, mas o `sizeof` dá 16. O
+compilador deixa 3 bytes livres depois de `tamanho`, e o `preco` começa no byte 8 (DEITEL;
+DEITEL, 2011, cap. 10). A macro `offsetof(struct pedido, preco)`, de `<stddef.h>`, confirma: ela
+devolve 8. A ordem dos campos muda a conta. Com `char`, `double` e `int`, nessa ordem, o `sizeof`
+sobe para 24.
 
-Esse preenchimento explica uma proibição do C: você não pode comparar duas
-structs com `==`. Os bytes de preenchimento guardam lixo, e duas structs com os
-mesmos campos poderiam diferir nesses bytes. Para saber se dois pedidos são
-iguais, compare campo a campo (DEITEL; DEITEL, 2011, cap. 10).
+O preenchimento explica uma proibição do C: você não pode comparar duas structs com `==`. Os
+bytes de preenchimento guardam lixo. Duas structs com os mesmos valores nos campos poderiam ter
+lixo diferente nesses bytes. Para saber se dois pedidos são iguais, compare campo a campo
+(DEITEL; DEITEL, 2011, cap. 10).
 
 > [!WARNING]
 > `struct pedido p2 = p1;` cria uma **cópia independente**: mudar
@@ -139,11 +134,11 @@ iguais, compare campo a campo (DEITEL; DEITEL, 2011, cap. 10).
 > `strcpy(cliente.nome, "Ana")`). E o `;` depois da `}` do molde é
 > obrigatório: sem ele, o erro aparece numa linha seguinte.
 
-### Exemplos de uso
+### Exemplo
 
-O pedido de açaí: copo M, 2 unidades, R$ 18,50 cada. O programa multiplica dois
-campos, chega a R$ 37,00 e decide o frete. O buraco cinza entre `tamanho` e
-`quantidade` é o preenchimento:
+O pedido de açaí: copo M, 2 unidades, R$ 18,50 cada. O programa multiplica dois campos, chega a
+R$ 37,00 e decide o frete. No desenho, o espaço cinza entre `tamanho` e `quantidade` é o
+preenchimento:
 
 <p align="center"><img src="material/0059-ideia.svg" alt="Diagrama da ideia: Struct" width="916"></p>
 
@@ -179,108 +174,14 @@ int main(void) {
 // O pedido ocupa 16 bytes
 ```
 
-A struct não muda os passos do programa; só leva os dados num pacote:
+A struct não muda os passos do programa. Ela só leva os dados juntos, num pacote:
 
 <p align="center"><img src="material/0059-fluxograma.svg" alt="Fluxograma: Struct" width="462"></p>
 
-**Exemplo A117 · A matrícula na academia**
+Mais exemplos para rodar:
 
-```c
-#include <stddef.h>
-#include <stdio.h>
-
-struct aluno {
-    char plano;       // 'M' mensal, 'T' trimestral, 'A' anual
-    int faltas;       // faltas no mês
-    double mensalidade;
-    int armario;      // 0 = sem armário
-};
-
-int main(void) {
-    // com nome de campo, a ordem é livre; quem não aparece começa com zero
-    struct aluno caio = {.mensalidade = 99.90, .plano = 'M'};
-    printf("Caio: plano %c, R$ %.2f, %d faltas, armário %d\n",
-           caio.plano, caio.mensalidade, caio.faltas, caio.armario);
-
-    // literal composto: troca a struct inteira de uma vez
-    caio = (struct aluno){'A', 0, 79.90, 12};
-    printf("Caio: plano %c, R$ %.2f, %d faltas, armário %d\n",
-           caio.plano, caio.mensalidade, caio.faltas, caio.armario);
-
-    // comparar structs: campo a campo (== entre structs não compila)
-    struct aluno duda = caio;
-    duda.armario = 13;
-    if (duda.plano == caio.plano && duda.mensalidade == caio.mensalidade) {
-        printf("Duda e Caio têm o mesmo plano\n");
-    }
-    if (duda.armario != caio.armario) {
-        printf("mas armários diferentes: %d e %d\n", duda.armario, caio.armario);
-    }
-
-    // onde cada campo começa dentro da struct
-    printf("plano em %zu, faltas em %zu, mensalidade em %zu, armario em %zu\n",
-           offsetof(struct aluno, plano), offsetof(struct aluno, faltas),
-           offsetof(struct aluno, mensalidade), offsetof(struct aluno, armario));
-    // 16 + 4 = 20, mas o total arredonda para múltiplo de 8 (o double): 24
-    printf("sizeof: %zu bytes\n", sizeof(struct aluno));
-    return 0;
-}
-// Saída:
-// Caio: plano M, R$ 99.90, 0 faltas, armário 0
-// Caio: plano A, R$ 79.90, 0 faltas, armário 12
-// Duda e Caio têm o mesmo plano
-// mas armários diferentes: 13 e 12
-// plano em 0, faltas em 4, mensalidade em 8, armario em 16
-// sizeof: 24 bytes
-```
-
-```bash
-gcc ~/LPEDC/material/A117.c -o ~/LPEDC/material/A117 && ~/LPEDC/material/A117
-```
-
-**Exemplo A118 · A ficha copiada**
-
-```c
-#include <stdio.h>
-#include <string.h>
-
-struct endereco {
-    char cidade[20];
-    char uf[3];
-};
-
-// uma struct pode ter outra struct dentro (struct aninhada)
-struct cliente {
-    char nome[20];
-    int pontos;
-    struct endereco end;
-};
-
-int main(void) {
-    // inicialização com nomes de campo (C99): a ordem não importa
-    struct cliente ana = {
-        .nome = "Ana",
-        .pontos = 120,
-        .end = {.cidade = "Recife", .uf = "PE"},
-    };
-
-    struct cliente copia = ana; // copia TODOS os bytes, inclusive os vetores
-    strcpy(copia.nome, "Bia");  // campo vetor: strcpy, não =
-    copia.pontos = 0;
-    strcpy(copia.end.cidade, "Natal"); // ponto encadeado: copia.end.cidade
-
-    printf("%s, %d pontos, %s-%s\n", ana.nome, ana.pontos, ana.end.cidade, ana.end.uf);
-    printf("%s, %d pontos, %s-%s\n", copia.nome, copia.pontos, copia.end.cidade, copia.end.uf);
-    return 0;
-}
-// Saída:
-// Ana, 120 pontos, Recife-PE
-// Bia, 0 pontos, Natal-PE
-```
-
-```bash
-gcc ~/LPEDC/material/A118.c -o ~/LPEDC/material/A118 && ~/LPEDC/material/A118
-```
+- [`A117.c`](material/A117.c): A matrícula na academia
+- [`A118.c`](material/A118.c): A ficha copiada
 
 ### Exercícios
 
@@ -356,19 +257,18 @@ Saída esperada:
 
 ### Conceito
 
-No assunto 0059, todo pedido era declarado como `struct pedido p1;`. As
-duas palavras sempre juntas cansam num programa grande, e o nome do tipo fica
-mais comprido que a ideia que ele representa. O C oferece um jeito de dar um
-nome mais curto, ou mais expressivo, a um tipo que já existe.
+No assunto 0059, todo pedido era declarado como `struct pedido p1;`. Escrever as duas palavras
+toda vez cansa num programa grande, e o nome do tipo fica mais comprido que a ideia que ele
+representa. O C tem um jeito de dar um nome mais curto, ou mais claro, a um tipo que já existe.
 
-No grupo da família, ninguém chama o seu tio de "José Carlos da Silva". É
-"Zé". O apelido não cria outra pessoa: é o mesmo tio, com um nome mais
-prático. O **typedef** faz isso com tipos: ele dá um **apelido** a um tipo
-existente e cria um sinônimo, sem criar um tipo novo (BACKES, 2013, cap. 8).
+No grupo da família, ninguém chama o seu tio de "José Carlos da Silva". É "Zé". O apelido não
+cria outra pessoa: é o mesmo tio, com um nome mais prático. O **typedef** faz isso com tipos.
+Ele dá um **apelido** a um tipo que já existe. O apelido é um sinônimo, quer dizer, outro nome
+para o mesmo tipo, e não um tipo novo (BACKES, 2013, cap. 8).
 
-A forma de escrever segue uma regra simples. Escreva a declaração de uma
-variável do jeito de sempre e ponha a palavra `typedef` na frente. O nome que
-seria a variável passa a ser o nome do tipo (FEOFILOFF, 2009, ap. J):
+Para escrever um typedef, faça assim. Escreva a declaração de uma variável do jeito de sempre.
+Depois ponha a palavra `typedef` na frente. O nome que seria da variável passa a ser o nome do
+tipo (FEOFILOFF, 2009, ap. J):
 
 ```c
 double Reais;          // uma variável chamada Reais
@@ -376,13 +276,12 @@ typedef double Reais;  // um apelido: Reais agora é o mesmo que double
 ```
 
 Depois da segunda linha, `Reais saldo;` e `double saldo;` declaram
-a mesma coisa. O ganho é de leitura: quem vê `Reais` entende que
-ali mora dinheiro, e o compilador continua vendo um `double`.
+a mesma coisa. O que melhora é a leitura: quem vê `Reais` entende que ali fica um valor em
+dinheiro. Para o compilador, continua sendo um `double`.
 
-O uso mais comum é com struct, e há duas maneiras. Você pode batizar uma
-struct que já tem nome, com `typedef struct pix Pix;`, ou fazer tudo de uma
-vez, declarando a struct sem nome e dando o apelido logo depois da chave
-(DEITEL; DEITEL, 2011, cap. 10):
+O uso mais comum é com struct, e há duas maneiras. Na primeira, você dá o apelido a uma struct
+que já tem nome, com `typedef struct pix Pix;`. Na segunda, você faz tudo de uma vez: declara a
+struct sem nome e escreve o apelido logo depois da chave (DEITEL; DEITEL, 2011, cap. 10):
 
 ```c
 typedef struct {
@@ -392,27 +291,25 @@ typedef struct {
 } Pix;
 ```
 
-A partir daí, `Pix p;` basta, sem a palavra `struct`. Repare que o campo
-`valor` usa o apelido `Reais` definido antes: um typedef pode usar outro.
-Escrever nome de tipo com a inicial maiúscula é uma convenção, e ela ajuda a
-separar tipo de variável no meio do código: `Pix` é o tipo, `p` é a variável
-(DEITEL; DEITEL, 2011, cap. 10).
+A partir daí você escreve só `Pix p;`, sem a palavra `struct`. O campo `valor` usa o apelido
+`Reais`, definido antes: um typedef pode usar outro. Escrever nome de tipo com a inicial
+maiúscula é uma convenção. Ela ajuda a separar tipo de variável no meio do código: `Pix` é o
+tipo, `p` é a variável (DEITEL; DEITEL, 2011, cap. 10).
 
-Struct, union e enum, com ou sem `typedef`, formam o que os livros e o edital
-chamam de **tipos definidos pelo programador**: tipos que não vêm prontos com
-a linguagem, e que você monta para descrever o seu problema (CELES; CERQUEIRA;
-RANGEL, 2016). O enum e a union vêm nos assuntos 0063 e 0064.
+Struct, union e enum, com ou sem `typedef`, formam o que o edital e a bibliografia chamam de
+**tipos definidos pelo programador**. São tipos que não vêm prontos com a linguagem: você monta
+cada um para descrever o seu problema (CELES; CERQUEIRA; RANGEL, 2016). O enum e a union estão
+nos assuntos 0063 e 0064.
 
-Você já usou vários typedefs sem saber. `size_t`, o tipo que o `sizeof`
-devolve, `uint8_t`, `int32_t` e o `FILE` do módulo 09 são apelidos definidos
-nos cabeçalhos da biblioteca (KERNIGHAN; RITCHIE, 1988, cap. 6). O `uint8_t`
-mostra a vantagem: ele quer dizer "exatamente 8 bits sem sinal" em qualquer
-máquina, e cada compilador o liga ao tipo certo por baixo. Você escreve o
-mesmo código e o apelido cuida da diferença entre máquinas.
+Você já usou vários typedefs. `size_t` (o tipo que o `sizeof` devolve), `uint8_t`, `int32_t` e o
+`FILE` do módulo 09 são apelidos definidos nos cabeçalhos da biblioteca (KERNIGHAN; RITCHIE,
+1988, cap. 6). O `uint8_t` mostra a vantagem. Ele quer dizer "exatamente 8 bits sem sinal" em
+qualquer máquina, e cada compilador liga esse apelido ao tipo certo. Você escreve o mesmo código,
+e o apelido resolve a diferença entre as máquinas.
 
-Como o typedef só dá outro nome, o compilador não distingue o apelido do
-original. Isso tem um lado bom (o apelido funciona em qualquer lugar que
-aceita o tipo) e um lado perigoso, que o alerta abaixo mostra.
+Como o typedef só dá outro nome, o compilador não distingue o apelido do tipo original. Isso tem
+um lado bom: o apelido funciona em qualquer lugar que aceita o tipo. E tem um lado perigoso: o
+compilador deixa você misturar dois apelidos do mesmo tipo, como o alerta abaixo mostra.
 
 > [!WARNING]
 > `typedef` cria um **sinônimo**, não um tipo novo. Com `typedef double Reais;`
@@ -421,10 +318,10 @@ aceita o tipo) e um lado perigoso, que o alerta abaixo mostra.
 > `typedef struct { double v; } Reais;`. E `typedef int *PInt;` esconde que
 > `PInt a, b;` são ponteiros.
 
-### Exemplos de uso
+### Exemplo
 
-Um Pix de R$ 1.500,00 às 22h esbarra no limite noturno de R$ 1.000,00 (entre
-20h e 6h). `Pix` e `Reais` são só etiquetas coladas em tipos que já existiam:
+Um Pix de R$ 1.500,00 às 22h passa do limite noturno de R$ 1.000,00, que vale entre 20h e 6h.
+`Pix` e `Reais` são só apelidos para tipos que já existiam:
 
 <p align="center"><img src="material/0060-ideia.svg" alt="Diagrama da ideia: Typedef" width="858"></p>
 
@@ -463,102 +360,14 @@ int main(void) {
 // Bloqueado: o limite noturno é R$ 1000.00
 ```
 
-O Pix só é bloqueado se for horário noturno **e** o valor passar do limite:
+O programa só bloqueia o Pix se for horário noturno **e** o valor passar do limite:
 
 <p align="center"><img src="material/0060-fluxograma.svg" alt="Fluxograma: Typedef" width="403"></p>
 
-**Exemplo A119 · A frota de ônibus**
+Mais exemplos para rodar:
 
-```c
-#include <stdio.h>
-#include <string.h>
-
-typedef char Placa[8];      // apelido para um vetor: Placa é "char[8]"
-typedef unsigned Minutos;   // apelido para um tipo simples
-
-typedef struct onibus Onibus; // apelido antes da struct existir
-
-struct onibus {             // a struct com nome: dá para usar os dois nomes
-    Placa placa;
-    int linha;
-    Minutos atraso;
-};
-
-void mostrar(Onibus o) {
-    printf("Linha %d (%s): %u min de atraso\n", o.linha, o.placa, o.atraso);
-}
-
-int main(void) {
-    Onibus a = {"QWE1R23", 512, 0};
-    struct onibus b = {"RTY4U56", 307, 15}; // o nome completo também vale
-    Minutos tolerancia = 10;
-
-    mostrar(a);
-    mostrar(b);
-    if (b.atraso > tolerancia) {
-        printf("Linha %d passou da tolerância de %u min\n", b.linha, tolerancia);
-    }
-
-    Placa nova;              // é um vetor de 8 char, como qualquer outro
-    strcpy(nova, "ZXC7V89"); // vetor: strcpy, não =
-    printf("Placa nova: %s, %zu bytes\n", nova, sizeof nova);
-    printf("Onibus ocupa %zu bytes, igual a struct onibus: %zu\n",
-           sizeof(Onibus), sizeof(struct onibus));
-    return 0;
-}
-// Saída:
-// Linha 512 (QWE1R23): 0 min de atraso
-// Linha 307 (RTY4U56): 15 min de atraso
-// Linha 307 passou da tolerância de 10 min
-// Placa nova: ZXC7V89, 8 bytes
-// Onibus ocupa 16 bytes, igual a struct onibus: 16
-```
-
-```bash
-gcc ~/LPEDC/material/A119.c -o ~/LPEDC/material/A119 && ~/LPEDC/material/A119
-```
-
-**Exemplo A120 · A cor do site**
-
-```c
-#include <stdint.h>
-#include <stdio.h>
-
-typedef uint8_t Byte; // uint8_t já é um typedef (de unsigned char)
-
-typedef struct {
-    Byte r, g, b;     // cada canal de 0 a 255
-} Cor;
-
-Cor misturar(Cor a, Cor b) {
-    Cor m = {(a.r + b.r) / 2, (a.g + b.g) / 2, (a.b + b.b) / 2};
-    return m;
-}
-
-void mostrar(const char *nome, Cor c) {
-    printf("%-8s #%02X%02X%02X  (%3d, %3d, %3d)\n", nome, c.r, c.g, c.b, c.r, c.g, c.b);
-}
-
-int main(void) {
-    Cor laranja = {255, 136, 0};
-    Cor branco = {255, 255, 255};
-
-    mostrar("laranja", laranja);
-    mostrar("branco", branco);
-    mostrar("mistura", misturar(laranja, branco));
-    printf("Uma Cor ocupa %zu bytes\n", sizeof(Cor));
-    return 0;
-}
-// Saída:
-// laranja  #FF8800  (255, 136,   0)
-// branco   #FFFFFF  (255, 255, 255)
-// mistura  #FFC37F  (255, 195, 127)
-// Uma Cor ocupa 3 bytes
-```
-
-```bash
-gcc ~/LPEDC/material/A120.c -o ~/LPEDC/material/A120 && ~/LPEDC/material/A120
-```
+- [`A119.c`](material/A119.c): A frota de ônibus
+- [`A120.c`](material/A120.c): A cor do site
 
 ### Exercícios
 
@@ -635,27 +444,24 @@ Saída esperada:
 ### Conceito
 
 Uma struct guarda um time. Um campeonato tem vinte. Declarar `Time t1, t2,
-t3...` traz de volta o problema das variáveis soltas: não dá para percorrer
-os times com um laço, nem achar o líder sem escrever vinte comparações. A
-saída é juntar as duas ferramentas que você já conhece, o vetor e a struct.
+t3...` traz de volta o problema das variáveis soltas. Você não consegue passar pelos times com
+um laço, nem achar o líder sem escrever vinte comparações. A solução é juntar o vetor e a struct,
+que você já conhece.
 
-Olhe a tabela do campeonato no jornal. Cada linha é um time, e todas as
-linhas têm as mesmas colunas: nome, vitórias, empates, derrotas. Uma linha é
-uma struct; a tabela inteira é um **vetor de structs**, um vetor em que cada
-posição guarda uma struct completa. `Time tabela[4];` declara quatro `Time`
-seguidos na memória, com os bytes de cada struct guardados dentro do próprio
-vetor, um time colado no outro (BACKES, 2013, cap. 8).
+Olhe a tabela do campeonato no jornal. Cada linha é um time, e todas as linhas têm as mesmas
+colunas: nome, vitórias, empates, derrotas. Uma linha é uma struct. A tabela inteira é um
+**vetor de structs**, quer dizer, um vetor em que cada posição guarda uma struct completa.
+`Time tabela[4];` declara quatro `Time` seguidos na memória. Os bytes de cada struct ficam dentro
+do próprio vetor, um time logo depois do outro (BACKES, 2013, cap. 8).
 
-Para chegar a um dado, você escolhe primeiro a linha e depois a coluna:
-`tabela[2].nome`. O índice vem **antes** do ponto, e o motivo está nos
-tipos. `tabela` é um vetor; `tabela[2]` é um `Time`; e um `Time` tem o campo
-`nome`. Já `tabela.nome[2]` não faz sentido, porque o vetor em si não tem
-campos, só posições (BACKES, 2013, cap. 8). Lendo da esquerda para a direita,
-cada operador entrega o tipo que o próximo espera.
+Para chegar a um dado, você escolhe primeiro a linha e depois a coluna: `tabela[2].nome`. O
+índice vem **antes** do ponto, e o motivo está nos tipos. `tabela` é um vetor. `tabela[2]` é um
+`Time`. E um `Time` tem o campo `nome`. Já `tabela.nome[2]` não faz sentido, porque o vetor não
+tem campos, só posições (BACKES, 2013, cap. 8). Leia da esquerda para a direita: cada operador
+entrega o tipo que o próximo espera.
 
-A inicialização junta as duas sintaxes que você já viu: as chaves do vetor
-por fora e as chaves de cada struct por dentro (DEITEL; DEITEL, 2011,
-cap. 10):
+A inicialização junta as duas formas que você já viu: as chaves do vetor por fora e as chaves de
+cada struct por dentro (DEITEL; DEITEL, 2011, cap. 10):
 
 ```c
 Time tabela[] = {
@@ -664,31 +470,27 @@ Time tabela[] = {
 };
 ```
 
-Repare que os colchetes ficaram vazios. Quando você não diz o tamanho, o
-compilador conta os elementos da lista. Para o programa saber quantos são, use
-a conta de sempre: `sizeof tabela / sizeof tabela[0]`, o tamanho total do
-vetor dividido pelo tamanho de um time. Com dois times de 32 bytes, dá 64 / 32
-= 2 (DEITEL; DEITEL, 2011, cap. 10). Essa conta só funciona no mesmo bloco
-em que o vetor foi declarado; dentro de uma função que o recebeu, ele já virou
-ponteiro e o `sizeof` mede o ponteiro.
+Os colchetes ficaram vazios. Quando você não diz o tamanho, o compilador conta os elementos da
+lista. Para o programa saber quantos são, use a conta `sizeof tabela / sizeof tabela[0]`, que é
+o tamanho total do vetor dividido pelo tamanho de um time. Com dois times de 32 bytes, dá 64 / 32
+= 2 (DEITEL; DEITEL, 2011, cap. 10). Essa conta só funciona no mesmo bloco em que o vetor foi
+declarado. Dentro de uma função que recebeu o vetor, ele já virou ponteiro, e o `sizeof` mede o
+ponteiro.
 
-Uma posição do vetor é uma struct inteira, então `tabela[i] = tabela[j]`
-copia o time todo de uma vez: nome, vitórias, empates e derrotas. Isso é o
-que você quer na hora de ordenar a tabela. Para trocar dois times de lugar,
-troque as structs com uma variável auxiliar do tipo `Time`, e não campo a
-campo (BACKES, 2013, cap. 8). Se trocar só o nome, o Bahia fica com os
+Uma posição do vetor é uma struct inteira. Por isso `tabela[i] = tabela[j]` copia o time todo de
+uma vez: nome, vitórias, empates e derrotas. É disso que você precisa na hora de ordenar a
+tabela. Para trocar dois times de lugar, troque as structs com uma variável auxiliar do tipo
+`Time`, e não campo a campo (BACKES, 2013, cap. 8). Se trocar só o nome, o Bahia fica com os
 pontos do Flamengo.
 
-Quando você procura um elemento, como o time com mais pontos, guarde o
-**índice** dele, não uma cópia. O índice diz em que posição o líder está, e
-com ele você pode mexer no time verdadeiro: `tabela[lider].vitorias++` muda a
-tabela. Uma cópia (`Time melhor = tabela[i];`) seria um time solto,
-desligado do vetor; aumentar `melhor.vitorias` não altera nada na tabela.
+Quando você procura um elemento, como o time com mais pontos, guarde o **índice** dele, não uma
+cópia. O índice diz em que posição o líder está. Com ele você mexe no time que está no vetor:
+`tabela[lider].vitorias++` muda a tabela. Uma cópia (`Time melhor = tabela[i];`) é outro time,
+separado do vetor. Aumentar `melhor.vitorias` não muda nada na tabela.
 
-Percorrer o vetor segue o mesmo padrão de qualquer vetor: um `for` de 0 até
-`n - 1`, e em cada volta você lê os campos de `tabela[i]`. A diferença é que
-agora cada elemento traz vários dados juntos, e o laço pode calcular algo com
-eles, como os pontos (3 por vitória, 1 por empate).
+Para passar por todos os times, use o mesmo laço de qualquer vetor: um `for` de 0 até `n - 1`. Em
+cada volta você lê os campos de `tabela[i]`. A diferença é que cada elemento traz vários dados
+juntos, e o laço pode calcular algo com eles, como os pontos (3 por vitória, 1 por empate).
 
 > [!WARNING]
 > O C não confere limites: `tabela[4]` num vetor de 4 times (índices 0 a 3)
@@ -696,11 +498,11 @@ eles, como os pontos (3 por vitória, 1 por empate).
 > troque o time **inteiro** (`tabela[i] = tabela[j]`): trocar só o nome
 > embaralha nomes e pontos.
 
-### Exemplos de uso
+### Exemplo
 
-Quatro times na tabela do campeonato. O programa calcula os pontos de cada um
-(3 por vitória, 1 por empate) e guarda o **índice** do melhor até agora.
-Palmeiras, no índice 2, termina na frente:
+A tabela do campeonato tem quatro times. O programa calcula os pontos de cada um (3 por vitória,
+1 por empate) e guarda o **índice** do melhor até agora. O Palmeiras, no índice 2, termina na
+frente:
 
 <p align="center"><img src="material/0061-ideia.svg" alt="Diagrama da ideia: Vetor de structs" width="858"></p>
 
@@ -747,137 +549,15 @@ int main(void) {
 // A tabela ocupa 128 bytes (4 x 32)
 ```
 
-É o padrão "maior até agora" do módulo 03, comparando um valor calculado
-de cada struct:
+É o padrão "maior até agora" do módulo 03. A diferença é que o valor comparado é calculado a
+partir dos campos de cada struct:
 
 <p align="center"><img src="material/0061-fluxograma.svg" alt="Fluxograma: Vetor de structs" width="575"></p>
 
-**Exemplo A121 · O estoque da farmácia**
+Mais exemplos para rodar:
 
-```c
-#include <stdio.h>
-#include <string.h>
-
-typedef struct {
-    char nome[20];
-    int estoque;
-    int minimo; // abaixo disso, precisa repor
-} Remedio;
-
-// devolve o índice do remédio com esse nome, ou -1 se não achar
-int buscar(const Remedio v[], int n, const char *nome) {
-    for (int i = 0; i < n; i++) {
-        if (strcmp(v[i].nome, nome) == 0) {
-            return i;
-        }
-    }
-    return -1;
-}
-
-void vender(Remedio v[], int n, const char *nome, int qtd) {
-    int i = buscar(v, n, nome);
-    if (i == -1) {
-        printf("%s: não temos\n", nome);
-    } else if (v[i].estoque < qtd) {
-        printf("%s: só restam %d\n", nome, v[i].estoque);
-    } else {
-        v[i].estoque -= qtd; // mexe direto no elemento do vetor
-        printf("%s: vendidas %d, restam %d\n", nome, qtd, v[i].estoque);
-    }
-}
-
-int main(void) {
-    Remedio farmacia[] = {
-        {"Dipirona", 40, 10},
-        {"Paracetamol", 12, 10},
-        {"Ibuprofeno", 5, 8},
-    };
-    int n = sizeof farmacia / sizeof farmacia[0];
-
-    vender(farmacia, n, "Paracetamol", 3);
-    vender(farmacia, n, "Ibuprofeno", 6);
-    vender(farmacia, n, "Amoxicilina", 1);
-    vender(farmacia, n, "Dipirona", 30);
-
-    printf("Repor:\n");
-    for (int i = 0; i < n; i++) {
-        if (farmacia[i].estoque < farmacia[i].minimo) { // 10 de 10 ainda não
-            printf("  %s (%d de %d)\n", farmacia[i].nome, farmacia[i].estoque,
-                   farmacia[i].minimo);
-        }
-    }
-    return 0;
-}
-// Saída:
-// Paracetamol: vendidas 3, restam 9
-// Ibuprofeno: só restam 5
-// Amoxicilina: não temos
-// Dipirona: vendidas 30, restam 10
-// Repor:
-//   Paracetamol (9 de 10)
-//   Ibuprofeno (5 de 8)
-```
-
-```bash
-gcc ~/LPEDC/material/A121.c -o ~/LPEDC/material/A121 && ~/LPEDC/material/A121
-```
-
-**Exemplo A122 · A classificação ordenada**
-
-```c
-#include <stdio.h>
-#include <stdlib.h>
-
-typedef struct {
-    char nome[20];
-    int vitorias;
-    int empates;
-} Time;
-
-int pontos(Time t) {
-    return 3 * t.vitorias + t.empates;
-}
-
-// qsort entrega ponteiros genéricos para dois elementos do vetor
-int comparar(const void *a, const void *b) {
-    Time x = *(const Time *)a; // copia o time apontado
-    Time y = *(const Time *)b;
-    if (pontos(x) != pontos(y)) {
-        return pontos(y) - pontos(x); // mais pontos primeiro
-    }
-    return y.vitorias - x.vitorias; // desempate: mais vitórias
-}
-
-int main(void) {
-    Time tabela[] = {
-        {"Bahia", 8, 5},
-        {"Flamengo", 9, 6},
-        {"Palmeiras", 10, 4},
-        {"Fortaleza", 10, 3},
-        {"Vasco", 7, 7},
-    };
-    int n = sizeof tabela / sizeof tabela[0];
-
-    // qsort troca structs inteiras de lugar (28 bytes por vez)
-    qsort(tabela, n, sizeof tabela[0], comparar);
-
-    for (int i = 0; i < n; i++) {
-        printf("%dº %-10s %2d pts, %2d vitórias\n", i + 1, tabela[i].nome,
-               pontos(tabela[i]), tabela[i].vitorias);
-    }
-    return 0;
-}
-// Saída:
-// 1º Palmeiras  34 pts, 10 vitórias
-// 2º Fortaleza  33 pts, 10 vitórias
-// 3º Flamengo   33 pts,  9 vitórias
-// 4º Bahia      29 pts,  8 vitórias
-// 5º Vasco      28 pts,  7 vitórias
-```
-
-```bash
-gcc ~/LPEDC/material/A122.c -o ~/LPEDC/material/A122 && ~/LPEDC/material/A122
-```
+- [`A121.c`](material/A121.c): O estoque da farmácia
+- [`A122.c`](material/A122.c): A classificação ordenada
 
 ### Exercícios
 
@@ -984,52 +664,43 @@ gcc ~/LPEDC/material/E366.c -o ~/LPEDC/material/E366 -lm && ~/LPEDC/material/E36
 
 ### Conceito
 
-Você passa o cartão do ônibus na catraca e o validador desconta R$ 4,40. Ele
-mexe no saldo do cartão **de verdade**. Se descontasse numa cópia do cartão,
-o seu saldo nunca baixaria e você andaria de graça para sempre. Quando uma
-função precisa mudar uma struct, ela enfrenta esse mesmo problema.
+Você passa o cartão do ônibus na catraca e o validador desconta R$ 4,40. Ele mexe no saldo do
+cartão **de verdade**. Se descontasse numa cópia do cartão, o seu saldo nunca baixaria e você
+andaria de graça para sempre. Uma função que precisa mudar uma struct tem esse mesmo problema.
 
-Em C, todo parâmetro vai **por valor**, e com struct não é diferente: a
-função recebe uma cópia de todos os bytes da struct, e o que ela muda fica na
-cópia. A struct de quem chamou continua igual. Para a função alterar o
-original, passe o **endereço** da struct, um ponteiro do tipo `Cartao *`
-(DEITEL; DEITEL, 2011, cap. 10). A cópia agora é do endereço, e um endereço
-copiado ainda aponta para o mesmo cartão.
+Em C, todo parâmetro vai **por valor**, e com struct é igual. A função recebe uma cópia de todos
+os bytes da struct, e o que ela muda fica na cópia. A struct de quem chamou continua igual. Para
+a função mudar o original, passe o **endereço** da struct, um ponteiro do tipo `Cartao *`
+(DEITEL; DEITEL, 2011, cap. 10). Agora o que é copiado é o endereço. E um endereço copiado ainda
+aponta para o mesmo cartão.
 
-Com o ponteiro `c` em mãos, você chega a um campo em dois passos. `*c` segue
-o endereço e entrega a struct; `.saldo` escolhe o campo. Juntos, ficam
-`(*c).saldo`. Os parênteses são obrigatórios porque o ponto tem prioridade
-maior que o `*`. Sem eles, `*c.saldo` seria lido como `*(c.saldo)`, e `c` é
-um ponteiro, que não tem campo nenhum: o compilador recusa (FEOFILOFF, 2009,
-ap. E).
+Com o ponteiro `c`, você chega a um campo em dois passos. Primeiro, `*c` segue o endereço e
+entrega a struct. Depois, `.saldo` escolhe o campo. Juntos, ficam `(*c).saldo`. Os parênteses são
+obrigatórios porque o ponto tem prioridade maior que o `*`. Sem eles, `*c.saldo` seria lido como
+`*(c.saldo)`. Mas `c` é um ponteiro, e ponteiro não tem campo nenhum. Por isso o compilador
+recusa (FEOFILOFF, 2009, ap. E).
 
-Como esse caso aparece o tempo todo, o C tem um atalho, a **seta** `->`.
-`c->saldo` quer dizer o mesmo que `(*c).saldo`. A regra de uso
-cabe numa frase: variável struct usa ponto (`cartao.saldo`); ponteiro para
-struct usa seta (`c->saldo`) (BACKES, 2013, cap. 8). Se você errar, o
-compilador avisa que o operando da seta não é ponteiro, ou que o do ponto
-é.
+Como esse caso aparece o tempo todo, o C tem um atalho, a **seta** `->`. `c->saldo` quer dizer o
+mesmo que `(*c).saldo`. A regra é: variável struct usa ponto (`cartao.saldo`), e ponteiro para
+struct usa seta (`c->saldo`) (BACKES, 2013, cap. 8). Se você trocar os dois, o compilador avisa
+que o operando da seta não é ponteiro, ou que o operando do ponto é.
 
-O ponteiro também abre a porta do **heap**, a área de memória que você pede
-com `malloc` e devolve com `free`, vista no módulo 07. `Cartao *c =
-malloc(sizeof *c);` reserva um `Cartao` inteiro e guarda o endereço em `c`.
-O `sizeof *c` mede o tipo para o qual `c` aponta; se um dia o tipo mudar, a
-conta acompanha sozinha. Como em todo `malloc`, confira se voltou `NULL`
-antes de usar e chame `free(c)` quando terminar (CELES; RANGEL, 2002).
+Com o ponteiro você também usa o **heap**, a área de memória que você pede com `malloc` e devolve
+com `free`, do módulo 07. `Cartao *c =
+malloc(sizeof *c);` reserva um `Cartao` inteiro e guarda o endereço em `c`. O `sizeof *c` mede o
+tipo para o qual `c` aponta. Se um dia o tipo mudar, a conta muda junto. Como em todo `malloc`,
+confira se voltou `NULL` antes de usar e chame `free(c)` quando terminar (CELES; RANGEL, 2002).
 
-A struct no heap resolve outro problema: o tempo de vida. Uma struct
-declarada dentro de uma função é **local** e deixa de existir no `return`.
-Devolver o endereço dela (`return &cartao;`) entrega um endereço de memória
-que já foi liberada. Quem precisa sobreviver à função vai para o heap, ou é
-devolvido por valor, como cópia.
+A struct no heap resolve outro problema: o tempo de vida. Uma struct declarada dentro de uma
+função é **local** e deixa de existir no `return`. Devolver o endereço dela (`return &cartao;`)
+entrega o endereço de uma memória que já foi liberada. A struct que precisa continuar existindo
+depois da função vai para o heap, ou é devolvida por valor, como cópia.
 
-Há ainda a questão do custo. Passar por valor copia a struct **a cada
-chamada**. Um `Cartao` de 48 bytes pouco pesa, mas uma struct com
-`double leituras[1000]` copia 8016 bytes toda vez, contra os 8 bytes de um
-ponteiro. Por isso struct grande anda por ponteiro mesmo quando a função só
-precisa ler. Nesse caso, escreva `const Cartao *c`: o `const` avisa a quem lê
-que a função não altera nada, e faz o compilador barrar uma alteração por
-engano (CELES; RANGEL, 2002).
+Há também o custo. Passar por valor copia a struct **a cada chamada**. Um `Cartao` de 48 bytes
+pesa pouco. Mas uma struct com `double leituras[1000]` copia 8016 bytes toda vez, contra os 8
+bytes de um ponteiro. Por isso struct grande é passada por ponteiro mesmo quando a função só
+precisa ler. Nesse caso, escreva `const Cartao *c`. O `const` avisa a quem lê que a função não
+muda nada, e faz o compilador barrar uma mudança por engano (CELES; RANGEL, 2002).
 
 > [!WARNING]
 > `void recarregar(Cartao c, double v) { c.saldo += v; }` compila, roda e não
@@ -1038,11 +709,11 @@ engano (CELES; RANGEL, 2002).
 > `return &cartao;` de uma struct local devolve um endereço que morre no
 > `return`.
 
-### Exemplos de uso
+### Exemplo
 
-O cartão de ônibus da Luana mora no heap com R$ 10,00, e cada passagem custa
-R$ 4,40. `cobrar_passagem` recebe uma cópia do **endereço**, não do cartão: as
-duas setas apontam para o mesmo lugar:
+O cartão de ônibus da Luana mora no heap com R$ 10,00, e cada passagem custa R$ 4,40. A função
+`cobrar_passagem` recebe uma cópia do **endereço**, não do cartão. Por isso as duas setas do
+desenho apontam para o mesmo lugar:
 
 <p align="center"><img src="material/0062-ideia.svg" alt="Diagrama da ideia: Ponteiro para struct" width="858"></p>
 
@@ -1100,7 +771,7 @@ int main(void) {
 
 #### Passo a passo
 
-O teste de mesa das três chamadas, olhando o cartão no heap:
+Este é o teste de mesa das três chamadas, olhando o cartão no heap:
 
 | Chamada | saldo antes | saldo < 4.40? | saldo depois | viagens |
 | --- | --- | --- | --- | --- |
@@ -1108,140 +779,15 @@ O teste de mesa das três chamadas, olhando o cartão no heap:
 | 2ª | 5.60 | não | 1.20 | 2 |
 | 3ª | 1.20 | sim: devolve false | 1.20 | 2 |
 
-A pergunta do saldo fica na função, mas o laço das três chamadas é do `main`.
-Cada volta enxerga o saldo da anterior:
+A pergunta do saldo fica dentro da função, e o laço das três chamadas fica no `main`. Cada volta
+encontra o saldo que a volta anterior deixou:
 
 <p align="center"><img src="material/0062-fluxograma.svg" alt="Fluxograma: Ponteiro para struct" width="820"></p>
 
-**Exemplo A123 · As comandas do bar**
+Mais exemplos para rodar:
 
-```c
-#include <stdio.h>
-#include <stdlib.h>
-
-typedef struct {
-    int mesa;
-    double total;
-    int itens;
-} Comanda;
-
-// cria um vetor de comandas no heap e devolve o endereço (NULL se falhar)
-Comanda *abrir_comandas(int n) {
-    Comanda *v = malloc(n * sizeof *v);
-    if (v == NULL) {
-        return NULL;
-    }
-    for (int i = 0; i < n; i++) {
-        v[i] = (Comanda){i + 1, 0.0, 0}; // mesas 1, 2, 3...
-    }
-    return v;
-}
-
-void lancar(Comanda *c, double preco) {
-    c->total += preco;
-    c->itens++;
-}
-
-// devolve um ponteiro para a comanda mais cara: sem copiar nenhuma
-const Comanda *mais_cara(const Comanda *v, int n) {
-    const Comanda *m = &v[0];
-    for (int i = 1; i < n; i++) {
-        if (v[i].total > m->total) {
-            m = &v[i];
-        }
-    }
-    return m;
-}
-
-int main(void) {
-    int n = 3;
-    Comanda *bar = abrir_comandas(n);
-    if (bar == NULL) {
-        return 1;
-    }
-
-    lancar(&bar[0], 12.00); // chope na mesa 1
-    lancar(&bar[2], 35.90); // porção na mesa 3
-    lancar(&bar[0], 12.00);
-    lancar(bar + 1, 8.50);  // bar + 1 é o mesmo que &bar[1]
-
-    // o ponteiro anda de comanda em comanda: p++ pula sizeof(Comanda) bytes
-    for (Comanda *p = bar; p < bar + n; p++) {
-        printf("Mesa %d: %d itens, R$ %.2f\n", p->mesa, p->itens, p->total);
-    }
-
-    const Comanda *top = mais_cara(bar, n);
-    printf("Maior conta: mesa %d\n", top->mesa);
-
-    free(bar); // depois disso, top também fica solto: não use mais
-    return 0;
-}
-// Saída:
-// Mesa 1: 2 itens, R$ 24.00
-// Mesa 2: 1 itens, R$ 8.50
-// Mesa 3: 1 itens, R$ 35.90
-// Maior conta: mesa 3
-```
-
-```bash
-gcc ~/LPEDC/material/A123.c -o ~/LPEDC/material/A123 && ~/LPEDC/material/A123
-```
-
-**Exemplo A124 · O preço da cópia**
-
-```c
-#include <stdio.h>
-
-typedef struct {
-    char placa[8];
-    double leituras[1000]; // velocidades registradas pelo radar
-    int n;
-} Radar;
-
-// por valor: a função recebe uma CÓPIA dos 8016 bytes
-void zerar_copia(Radar r) {
-    r.n = 0; // zera a cópia; o original não muda
-    printf("  dentro de zerar_copia: sizeof r = %zu\n", sizeof r);
-}
-
-// por ponteiro: a função recebe só um endereço (8 bytes)
-void zerar(Radar *r) {
-    r->n = 0;
-    printf("  dentro de zerar: sizeof r = %zu\n", sizeof r);
-}
-
-// const: só lê; o compilador barra qualquer tentativa de alterar
-double maior(const Radar *r) {
-    double m = r->leituras[0];
-    for (int i = 1; i < r->n; i++) {
-        if (r->leituras[i] > m) {
-            m = r->leituras[i];
-        }
-    }
-    return m;
-}
-
-int main(void) {
-    Radar r = {"ABC1D23", {62.5, 71.0, 58.3}, 3}; // o resto das leituras vira 0
-
-    printf("Maior velocidade: %.1f km/h\n", maior(&r));
-    zerar_copia(r);
-    printf("Depois de zerar_copia: n = %d\n", r.n);
-    zerar(&r);
-    printf("Depois de zerar: n = %d\n", r.n);
-    return 0;
-}
-// Saída:
-// Maior velocidade: 71.0 km/h
-//   dentro de zerar_copia: sizeof r = 8016
-// Depois de zerar_copia: n = 3
-//   dentro de zerar: sizeof r = 8
-// Depois de zerar: n = 0
-```
-
-```bash
-gcc ~/LPEDC/material/A124.c -o ~/LPEDC/material/A124 && ~/LPEDC/material/A124
-```
+- [`A123.c`](material/A123.c): As comandas do bar
+- [`A124.c`](material/A124.c): O preço da cópia
 
 ### Exercícios
 
@@ -1336,68 +882,63 @@ Total: R$ 67.87
 
 ### Conceito
 
-O app de delivery mostra o pedido em quatro etapas, sempre nesta ordem:
-recebido, em preparo, saiu para entrega, entregue. O programa precisa guardar
-em que etapa cada pedido está. Com números soltos (0, 1, 2, 3), daqui a um mês
-ninguém lembra o que quer dizer `if (status == 2)`. Com strings, cada
-comparação pede um `strcmp`, que é lento, e um erro de digitação como
+O app de delivery mostra o pedido em quatro etapas, sempre nesta ordem: recebido, em preparo,
+saiu para entrega, entregue. O programa precisa guardar em que etapa cada pedido está. Com
+números soltos (0, 1, 2, 3), daqui a um mês ninguém lembra o que quer dizer `if (status == 2)`.
+Com strings, cada comparação precisa de um `strcmp`, que é lento. E um erro de digitação como
 `"entrege"` passa sem nenhum aviso.
 
-Pense nas etapas de um processo num painel de senhas: cada etapa tem um nome
-para quem lê e um número para a máquina. O **enum** (enumeração) faz isso: é
-uma lista de **constantes inteiras com nome**, em que você escreve o nome e o
-compilador usa o número (BACKES, 2013, cap. 8):
+Pense nas etapas de um processo num painel de senhas: cada etapa tem um nome para quem lê e um
+número para a máquina. O **enum** (enumeração) faz isso. Ele é uma lista de **constantes inteiras
+com nome**: você escreve o nome e o compilador usa o número (BACKES, 2013, cap. 8):
 
 ```c
 typedef enum { RECEBIDO, PREPARANDO, A_CAMINHO, ENTREGUE } Status;
 ```
 
-A linha cria o tipo `Status` (com o `typedef` do assunto 0060) e quatro
-constantes. Agora o código diz `if (s == A_CAMINHO)`, e quem lê entende na
-hora. Uma variável `Status s = RECEBIDO;` guarda a etapa de um pedido.
+A linha cria o tipo `Status` (com o `typedef` do assunto 0060) e quatro constantes. Agora o
+código diz `if (s == A_CAMINHO)`, e quem lê entende na hora. Uma variável `Status s = RECEBIDO;`
+guarda a etapa de um pedido.
 
-Os valores seguem uma regra fixa. O primeiro nome vale 0, e cada um vale o
-anterior mais 1: `RECEBIDO` é 0, `PREPARANDO` é 1, `A_CAMINHO` é 2 e
-`ENTREGUE` é 3. Se precisar de outros números, escolha: em
-`enum { DEZ = 10, ONZE, VINTE = 20 }`, `ONZE` vale 11, porque o nome sem
-valor continua a contagem do anterior (DEITEL; DEITEL, 2011, cap. 10). Por
+Os valores seguem uma regra fixa. O primeiro nome vale 0, e cada nome seguinte vale o anterior
+mais 1: `RECEBIDO` é 0, `PREPARANDO` é 1, `A_CAMINHO` é 2 e `ENTREGUE` é 3. Se você precisar de
+outros números, escreva o valor. Em `enum { DEZ = 10, ONZE, VINTE = 20 }`, `ONZE` vale 11,
+porque o nome sem valor continua a contagem do anterior (DEITEL; DEITEL, 2011, cap. 10). Por
 convenção, os nomes ficam em MAIÚSCULAS, como as constantes do `#define`.
 
-Por baixo, o enum é **só um inteiro com apelido**. Na compilação, `A_CAMINHO`
-vira o número 2, e uma variável `Status` ocupa o mesmo espaço que um `int`
-(BACKES, 2013, cap. 8). Por isso o compilador deixa fazer contas com ela:
-somar, comparar com `<`, avançar com `s++`. É prático para andar pelas
-etapas em ordem, e é também a origem do perigo do alerta abaixo.
+Para o compilador, o enum é **só um inteiro com apelido**. Na compilação, `A_CAMINHO` vira o
+número 2, e uma variável `Status` ocupa o mesmo espaço que um `int` (BACKES, 2013, cap. 8). Por
+isso o compilador deixa você fazer contas com ela: somar, comparar com `<`, avançar com `s++`.
+Isso é prático para passar pelas etapas em ordem. Mas também é a causa do erro descrito no alerta
+abaixo.
 
-Se o enum vira número, um `#define RECEBIDO 0` parece dar no mesmo. Não dá: o
-`#define` é só troca de texto antes da compilação, e o enum o compilador
-conhece como tipo. Isso aparece no `switch`: quando cada `case` usa um nome
-do enum e você esquece um deles, o `-Wall` avisa `enumeration value
-'ENTREGUE' not handled in switch`. O aviso só aparece se o `switch` não tiver
-`default`, porque o `default` cobre os casos que faltam (DEITEL; DEITEL,
-2011, cap. 10).
+Se o enum vira número, um `#define RECEBIDO 0` parece fazer o mesmo. Não faz. O `#define` é só
+uma troca de texto antes da compilação. Já o enum é um tipo que o compilador conhece. A diferença
+aparece no `switch`. Quando cada `case` usa um nome do enum e você esquece um deles, o `-Wall`
+avisa `enumeration value
+'ENTREGUE' not handled in switch`. O aviso só aparece se o `switch` não tiver `default`, porque
+o `default` atende os casos que faltam (DEITEL; DEITEL, 2011, cap. 10).
 
-Um truque útil é pôr no fim um nome que só conta os outros:
-`{ RECEBIDO, PREPARANDO, A_CAMINHO, ENTREGUE, QTD_STATUS }`. Como a contagem
-começa em 0, `QTD_STATUS` vale 4, exatamente o número de etapas. Ele serve de
-tamanho para um vetor de textos, `const char *nomes[QTD_STATUS]`, e o vetor
-cresce sozinho se você acrescentar uma etapa antes dele.
+Um recurso útil é pôr no fim um nome que só conta os outros:
+`{ RECEBIDO, PREPARANDO, A_CAMINHO, ENTREGUE, QTD_STATUS }`. Como a contagem começa em 0,
+`QTD_STATUS` vale 4, que é o número de etapas. Ele serve de tamanho para um vetor de textos,
+`const char *nomes[QTD_STATUS]`. Se você acrescentar uma etapa antes dele, `QTD_STATUS` passa a
+valer 5 e o vetor cresce junto.
 
-Os nomes de um enum valem em todo o escopo em que ele foi declarado (o
-arquivo, se a declaração fica fora das funções), não só dentro do enum. Dois
-enums do mesmo escopo não podem ter um nome igual, e por isso projetos maiores
-usam prefixo: `STATUS_ENTREGUE`, `PAG_PIX`.
+Os nomes de um enum valem em todo o escopo em que ele foi declarado, não só dentro do enum. Se a
+declaração fica fora das funções, o escopo é o arquivo. Dois enums do mesmo escopo não podem ter
+um nome igual. Por isso projetos maiores usam prefixo: `STATUS_ENTREGUE`, `PAG_PIX`.
 
 > [!WARNING]
 > O C **não confere** se o valor de um enum é válido. `Status s = 42;`
-> compila, e `s++` depois de `ENTREGUE` dá 4, que não é etapa nenhuma. Quem
-> traduz o enum para texto precisa de uma saída para valor inválido depois do
+> compila, e `s++` depois de `ENTREGUE` dá 4, que não é etapa nenhuma. A função que
+> traduz o enum para texto precisa tratar o valor inválido depois do
 > `switch`. E dois enums com `ENTREGUE` não compilam: use prefixo.
 
-### Exemplos de uso
+### Exemplo
 
-O pedido no app de delivery passa por quatro etapas. A variável `s` começa em
-`RECEBIDO` e anda uma etapa por vez, com `s++`:
+O pedido no app de delivery passa por quatro etapas. A variável `s` começa em `RECEBIDO` e
+avança uma etapa por vez, com `s++`:
 
 <p align="center"><img src="material/0063-ideia.svg" alt="Diagrama da ideia: Enum" width="870"></p>
 
@@ -1442,116 +983,15 @@ int main(void) {
 // [3] Pedido entregue. Bom apetite!
 ```
 
-O laço é comum, controlado por uma pergunta sobre o enum, e o `s++` faz o
-pedido andar:
+É um laço comum. A condição do laço é uma pergunta sobre o enum, e o `s++` leva o pedido para a
+etapa seguinte:
 
 <p align="center"><img src="material/0063-fluxograma.svg" alt="Fluxograma: Enum" width="503"></p>
 
-**Exemplo A125 · As formas de pagamento**
+Mais exemplos para rodar:
 
-```c
-#include <stdio.h>
-
-// prefixo PAG_ evita choque de nomes; QTD_PAG conta quantas formas existem
-typedef enum { PAG_PIX, PAG_DEBITO, PAG_CREDITO, PAG_DINHEIRO, QTD_PAG } Pagamento;
-
-typedef struct {
-    double valor;
-    Pagamento forma; // um enum dentro de uma struct
-} Venda;
-
-int main(void) {
-    // vetores do tamanho do enum, indexados pelo próprio enum
-    const char *nomes[QTD_PAG] = {"Pix", "débito", "crédito", "dinheiro"};
-    const double taxa[QTD_PAG] = {0.0, 1.5, 3.2, 0.0}; // % que a maquininha cobra
-
-    Venda vendas[] = {
-        {50.00, PAG_PIX},
-        {120.00, PAG_CREDITO},
-        {35.00, PAG_DEBITO},
-        {80.00, PAG_PIX},
-        {20.00, 7}, // compila! o C não confere se 7 é uma forma válida
-    };
-    int n = sizeof vendas / sizeof vendas[0];
-
-    int contagem[QTD_PAG] = {0};
-    double taxas = 0;
-    for (int i = 0; i < n; i++) {
-        Pagamento f = vendas[i].forma;
-        if (f < 0 || f >= QTD_PAG) { // quem confere é você
-            printf("venda %d: forma inválida (%d)\n", i, f);
-            continue;
-        }
-        contagem[f]++;
-        taxas += vendas[i].valor * taxa[f] / 100;
-    }
-
-    for (Pagamento f = PAG_PIX; f < QTD_PAG; f++) {
-        printf("%s: %d venda(s)\n", nomes[f], contagem[f]);
-    }
-    printf("Taxas pagas: R$ %.2f\n", taxas);
-    return 0;
-}
-// Saída:
-// venda 4: forma inválida (7)
-// Pix: 2 venda(s)
-// débito: 1 venda(s)
-// crédito: 1 venda(s)
-// dinheiro: 0 venda(s)
-// Taxas pagas: R$ 4.37
-```
-
-```bash
-gcc ~/LPEDC/material/A125.c -o ~/LPEDC/material/A125 && ~/LPEDC/material/A125
-```
-
-**Exemplo A126 · O troco em notas**
-
-```c
-#include <stdio.h>
-
-// cada nome vale o que está escrito na nota: os valores não precisam ser seguidos
-typedef enum {
-    DOIS = 2,
-    CINCO = 5,
-    DEZ = 10,
-    VINTE = 20,
-    CINQUENTA = 50,
-    CEM = 100,
-} Nota;
-
-int main(void) {
-    const Nota notas[] = {CEM, CINQUENTA, VINTE, DEZ, CINCO, DOIS};
-    int n = sizeof notas / sizeof notas[0];
-    int troco = 137;
-
-    printf("Troco de R$ %d:\n", troco);
-    for (int i = 0; i < n; i++) {
-        int qtd = troco / notas[i];
-        if (qtd > 0) {
-            printf("  %d nota(s) de R$ %d\n", qtd, notas[i]);
-            troco %= notas[i];
-        }
-    }
-    if (troco > 0) {
-        printf("  sobrou R$ %d sem nota\n", troco);
-    }
-    printf("sizeof(Nota) = %zu bytes\n", sizeof(Nota));
-    return 0;
-}
-// Saída:
-// Troco de R$ 137:
-//   1 nota(s) de R$ 100
-//   1 nota(s) de R$ 20
-//   1 nota(s) de R$ 10
-//   1 nota(s) de R$ 5
-//   1 nota(s) de R$ 2
-// sizeof(Nota) = 4 bytes
-```
-
-```bash
-gcc ~/LPEDC/material/A126.c -o ~/LPEDC/material/A126 && ~/LPEDC/material/A126
-```
+- [`A125.c`](material/A125.c): As formas de pagamento
+- [`A126.c`](material/A126.c): O troco em notas
 
 ### Exercícios
 
@@ -1658,19 +1098,17 @@ Passaram: 2 | Barrados: 2 | Bilhetes desperdiçados: 1
 
 ### Conceito
 
-Um pagamento numa loja é feito por Pix, **ou** por cartão, **ou** por boleto.
-Nunca pelos três ao mesmo tempo. Se você guardar isso numa struct com os
-dados dos três meios, cada pagamento carrega dois terços de espaço que nunca
-vai usar. Às vezes o problema é o contrário: você quer pegar os mesmos bytes
-da memória e lê-los de dois jeitos, como um número inteiro e como uma
-sequência de bytes soltos.
+Um pagamento numa loja é feito por Pix, **ou** por cartão, **ou** por boleto. Nunca pelos três
+ao mesmo tempo. Se você guardar isso numa struct com os dados dos três meios, cada pagamento
+ocupa dois terços de espaço que nunca vai usar. Há também outro problema, diferente: você quer
+pegar os mesmos bytes da memória e ler de dois jeitos, como um número inteiro e como uma
+sequência de bytes separados.
 
-Pense numa mesa de coworking. De manhã ela serve a uma designer; à tarde, a um
-programador. O espaço é um só, e quando um chega, o que o outro deixou em cima
-sai do lugar. A **union** (união) faz isso com a memória. Ela se declara
-igual à struct, mas **todos os campos começam no mesmo endereço** e dividem
-os mesmos bytes, então só um campo guarda um valor com sentido por vez
-(BACKES, 2013, cap. 8).
+Pense numa mesa de coworking. De manhã ela é usada por uma designer. À tarde, por um programador.
+O espaço é um só, e quando um chega, o que o outro deixou em cima sai do lugar. A **union**
+(união) faz isso com a memória. Você declara a union igual à struct, mas **todos os campos
+começam no mesmo endereço** e dividem os mesmos bytes. Por isso só um campo guarda um valor com
+sentido por vez (BACKES, 2013, cap. 8).
 
 ```c
 typedef union {
@@ -1679,41 +1117,36 @@ typedef union {
 } Endereco;
 ```
 
-Compare com a struct. Na struct, cada campo tem o seu pedaço, um depois do
-outro, e o tamanho é a soma (mais o preenchimento). Na union, os campos se
-sobrepõem, e o tamanho é o do **maior campo**, arredondado ao alinhamento
-(DEITEL; DEITEL, 2011, cap. 10). Em `Endereco`, os dois campos têm 4 bytes, e
-`sizeof(Endereco)` dá 4, não 8.
+Compare com a struct. Na struct, cada campo tem o seu pedaço, um depois do outro, e o tamanho é
+a soma dos campos (mais o preenchimento). Na union, os campos ficam uns sobre os outros, e o
+tamanho é o do **maior campo**, arredondado ao alinhamento (DEITEL; DEITEL, 2011, cap. 10). Em
+`Endereco`, os dois campos têm 4 bytes, e `sizeof(Endereco)` dá 4, não 8.
 
-Daí saem os dois usos da union (KERNIGHAN; RITCHIE, 1988, cap. 6). O
-primeiro é **economizar espaço** quando o dado é uma coisa ou outra, como o
-pagamento. O segundo é **olhar os mesmos bytes de dois jeitos**: você grava
-`numero` e lê `bytes[0]`, `bytes[1]`... sem fazer conta de divisão e resto. A
-union não gera código para isso. `ip.numero` e `ip.bytes[0]` estão no mesmo
-endereço; o que muda é só o tipo com que o programa lê aqueles bytes.
+A union tem dois usos (KERNIGHAN; RITCHIE, 1988, cap. 6). O primeiro é **economizar espaço**
+quando o dado é uma coisa ou outra, como o pagamento. O segundo é **olhar os mesmos bytes de dois
+jeitos**: você grava `numero` e lê `bytes[0]`, `bytes[1]`... sem fazer conta de divisão e resto.
+A union não gera código para isso. `ip.numero` e `ip.bytes[0]` estão no mesmo endereço. O que
+muda é só o tipo com que o programa lê aqueles bytes.
 
-No primeiro uso aparece uma dificuldade: a union sozinha não guarda qual
-campo foi gravado por último, e olhando para ela não dá para saber.
-A solução é a **union etiquetada**: uma struct com um **enum** que diz qual
-campo vale (a etiqueta) e, ao lado, a union com os dados. Antes de ler, o
-programa olha a etiqueta. Quem confere é você; o compilador não verifica
-nada (KERNIGHAN; RITCHIE, 1988, cap. 6).
+O primeiro uso tem uma dificuldade: a union não guarda qual campo foi gravado por último. Olhando
+só para ela, você não tem como saber. A solução é a **union etiquetada**. Ela é uma struct com
+duas partes: um **enum** que diz qual campo vale (a etiqueta) e, ao lado, a union com os dados.
+Antes de ler, o programa olha a etiqueta. Quem confere é você: o compilador não verifica nada
+(KERNIGHAN; RITCHIE, 1988, cap. 6).
 
-O segundo uso revela um detalhe da máquina. O IP 192.168.0.10 é, por baixo,
-um número de 32 bits: `0xC0A8000A` (C0 = 192, A8 = 168, 00 = 0, 0A = 10).
-Grave esse número em `ip.numero` e leia `ip.bytes` num PC comum: os bytes
-saem `0A 00 A8 C0`, de trás para frente. A ordem em que os bytes de um número
-ficam na memória se chama **endianness**. No **little-endian** (Intel, AMD e
-quase todo ARM), o byte **menos** significativo fica no endereço menor, por
-isso o `0A` do final vem primeiro. No **big-endian**, a ordem é a mesma da
-leitura humana, `C0 A8 00 0A` (LINUX MAN-PAGES PROJECT, s.d.). Nenhuma das duas é a
-certa: é uma escolha de quem projetou o processador.
+O segundo uso mostra como a máquina guarda um número. O IP 192.168.0.10 é, para o computador, um
+número de 32 bits: `0xC0A8000A` (C0 = 192, A8 = 168, 00 = 0, 0A = 10). Grave esse número em
+`ip.numero` e leia `ip.bytes` num PC comum. Os bytes saem `0A 00 A8 C0`, de trás para frente. A
+ordem em que os bytes de um número ficam na memória se chama **endianness**. No **little-endian**
+(Intel, AMD e quase todo ARM), o byte **menos** significativo fica no endereço menor. Por isso o
+`0A` do final vem primeiro. No **big-endian**, a ordem é a mesma em que você lê o número,
+`C0 A8 00 0A` (LINUX MAN-PAGES PROJECT, s.d.). Nenhuma das duas é a certa: é uma escolha de quem
+projetou o processador.
 
-A diferença importa quando dois computadores trocam números. A rede usa
-big-endian, e as funções `htonl` e `ntohl`, de `<arpa/inet.h>`, convertem um
-número de 32 bits da ordem da máquina para a da rede e de volta (LINUX
-MAN-PAGES PROJECT, s.d.). Numa máquina big-endian elas não fazem nada; numa
-little-endian, invertem os bytes.
+A diferença importa quando dois computadores trocam números. A rede usa big-endian. As funções
+`htonl` e `ntohl`, de `<arpa/inet.h>`, convertem um número de 32 bits: a primeira passa da ordem
+da máquina para a ordem da rede, e a segunda faz o caminho de volta (LINUX MAN-PAGES PROJECT,
+s.d.). Numa máquina big-endian elas não fazem nada. Numa little-endian, invertem os bytes.
 
 > [!WARNING]
 > Numa union, escrever num campo **estraga** os outros. Numa union para
@@ -1721,10 +1154,10 @@ little-endian, invertem os bytes.
 > não avisa: guarde um enum com a etiqueta e confira antes de ler. E ler os
 > bytes de um número depende da endianness: a saída muda entre máquinas.
 
-### Exemplos de uso
+### Exemplo
 
-O IP 192.168.0.10 é um número de 32 bits, `0xC0A8000A`. O programa grava em
-`ip.numero` e lê por `ip.bytes`; repare na ordem dos bytes na memória:
+O IP 192.168.0.10 é um número de 32 bits, `0xC0A8000A`. O programa grava esse número em
+`ip.numero` e lê por `ip.bytes`. Veja a ordem dos bytes na memória:
 
 <p align="center"><img src="material/0064-ideia.svg" alt="Diagrama da ideia: Union" width="882"></p>
 
@@ -1768,119 +1201,15 @@ int main(void) {
 // depois de bytes[3] = 10: 0x0AA8000A
 ```
 
-A pergunta sobre o primeiro byte detecta a endianness. Numa máquina big-endian,
-o mesmo programa seguiria pelo outro lado:
+A pergunta sobre o primeiro byte descobre a endianness da máquina. Numa máquina big-endian, o
+mesmo programa seguiria pelo outro caminho:
 
 <p align="center"><img src="material/0064-fluxograma.svg" alt="Fluxograma: Union" width="426"></p>
 
-**Exemplo A127 · A balança da feira**
+Mais exemplos para rodar:
 
-```c
-#include <stdio.h>
-
-// um produto da feira é vendido por unidade OU por quilo, nunca pelos dois
-typedef union {
-    int unidades;
-    double quilos;
-} Quantidade;
-
-// a mesma informação numa struct: os dois campos ocupam espaço sempre
-typedef struct {
-    int unidades;
-    double quilos;
-} QuantidadeStruct;
-
-int main(void) {
-    Quantidade q;
-
-    q.unidades = 12; // uma dúzia de ovos
-    printf("unidades: %d\n", q.unidades);
-
-    q.quilos = 2.5;  // agora 2,5 kg de tomate: os mesmos bytes, reescritos
-    printf("quilos: %.1f\n", q.quilos);
-    // 2.5 em double é 0x4004000000000000; num PC little-endian, os 4 bytes
-    // que o int lê são os de baixo, todos zero
-    printf("unidades agora: %d (lixo: a dúzia sumiu)\n", q.unidades);
-
-    printf("union: %zu bytes, struct: %zu bytes\n", sizeof(Quantidade),
-           sizeof(QuantidadeStruct));
-    printf("1000 produtos: %zu contra %zu bytes\n", 1000 * sizeof(Quantidade),
-           1000 * sizeof(QuantidadeStruct));
-    printf("mesmo endereço? %s\n", (void *)&q.unidades == (void *)&q.quilos ? "sim" : "não");
-    return 0;
-}
-// Saída (num PC Intel/AMD ou ARM):
-// unidades: 12
-// quilos: 2.5
-// unidades agora: 0 (lixo: a dúzia sumiu)
-// union: 8 bytes, struct: 16 bytes
-// 1000 produtos: 8000 contra 16000 bytes
-// mesmo endereço? sim
-```
-
-```bash
-gcc ~/LPEDC/material/A127.c -o ~/LPEDC/material/A127 && ~/LPEDC/material/A127
-```
-
-**Exemplo A128 · Um pagamento, três formas**
-
-```c
-#include <stdio.h>
-
-typedef enum { PIX, CARTAO, BOLETO } TipoPagamento;
-
-// union "etiquetada": o enum diz qual campo da union vale agora
-typedef struct {
-    TipoPagamento tipo;
-    double valor;
-    union {
-        char chave[40];        // PIX
-        struct {               // CARTAO
-            char final[5];
-            int parcelas;
-        } cartao;
-        char codigo[48];       // BOLETO
-    } dados;
-} Pagamento;
-
-void mostrar(const Pagamento *p) {
-    printf("R$ %7.2f via ", p->valor);
-    switch (p->tipo) {
-    case PIX:
-        printf("Pix para %s\n", p->dados.chave);
-        break;
-    case CARTAO:
-        printf("cartão final %s em %dx\n", p->dados.cartao.final, p->dados.cartao.parcelas);
-        break;
-    case BOLETO:
-        printf("boleto %.10s...\n", p->dados.codigo);
-        break;
-    }
-}
-
-int main(void) {
-    Pagamento lista[] = {
-        {PIX, 89.90, .dados.chave = "loja@exemplo.com"},
-        {CARTAO, 1250.00, .dados.cartao = {"4321", 10}},
-        {BOLETO, 342.17, .dados.codigo = "23790123456789012345678901234567890123456789"},
-    };
-
-    for (int i = 0; i < 3; i++) {
-        mostrar(&lista[i]);
-    }
-    printf("sizeof(Pagamento) = %zu (a union ocupa só o maior campo: 48)\n", sizeof(Pagamento));
-    return 0;
-}
-// Saída:
-// R$   89.90 via Pix para loja@exemplo.com
-// R$ 1250.00 via cartão final 4321 em 10x
-// R$  342.17 via boleto 2379012345...
-// sizeof(Pagamento) = 64 (a union ocupa só o maior campo: 48)
-```
-
-```bash
-gcc ~/LPEDC/material/A128.c -o ~/LPEDC/material/A128 && ~/LPEDC/material/A128
-```
+- [`A127.c`](material/A127.c): A balança da feira
+- [`A128.c`](material/A128.c): Um pagamento, três formas
 
 ### Exercícios
 
@@ -1984,38 +1313,32 @@ em ordem de rede, memória: 11 22 33 44
 
 ### Conceito
 
-O `ls -l` mostra `-rwxr-xr-x` ao lado de cada arquivo, e o comando
-`chmod 755` muda isso. O 755 tem explicação: cada permissão (ler, escrever,
-executar) é **um bit**, um sim ou não guardado numa casa de um número. Para
-entender esse número e mexer nele, você precisa ver o inteiro como o
-processador vê: uma fileira de zeros e uns.
+O `ls -l` mostra `-rwxr-xr-x` ao lado de cada arquivo, e o comando `chmod 755` muda isso. O 755
+tem explicação: cada permissão (ler, escrever, executar) é **um bit**, um sim ou não guardado
+numa casa de um número. Para entender esse número e mexer nele, você precisa ver o inteiro como
+o processador vê: uma fileira de zeros e uns.
 
-Um **bit** é 0 ou 1, e oito bits formam um **byte**. Um inteiro na memória é
-uma fileira de bits em **base 2**: cada casa vale o dobro da casa à direita,
-1, 2, 4, 8, 16 e assim por diante. Para ler um binário, some as casas que têm
-1: `0110` é 4 + 2 = 6. Para escrever 13 em binário, tire a maior casa que
-cabe e repita com o resto: 13 = 8 + 4 + 1 = `1101`. Os bits se numeram da
-direita para a esquerda, a partir do **bit 0**, o que vale 1 (FEOFILOFF,
-2009, ap. C). O assunto 0003 tem a revisão completa.
+Um **bit** é 0 ou 1, e oito bits formam um **byte**. Um inteiro na memória é uma fileira de bits
+em **base 2**: cada casa vale o dobro da casa à direita, 1, 2, 4, 8, 16 e assim por diante. Para
+ler um binário, some as casas que têm 1: `0110` é 4 + 2 = 6. Para escrever 13 em binário, tire a
+maior casa que cabe e repita com o resto: 13 = 8 + 4 + 1 = `1101`. Os bits são numerados da
+direita para a esquerda, a partir do **bit 0**, que é o que vale 1 (FEOFILOFF, 2009, ap. C). O
+assunto 0003 tem a revisão completa.
 
-Binário fica comprido rápido, e há dois atalhos. Na **base 16**
-(hexadecimal), os dígitos vão de 0 a 9 e de A a F (10 a 15), e cada dígito
-vale **exatamente 4 bits**: `1110 1101` = `0xED` = 237. Na **base 8**
-(octal), cada dígito vale **3 bits**, e por isso ele aparece nas permissões,
-que vêm em grupos de três. No C, `0x` começa um hexadecimal e um **zero à
-esquerda** começa um octal: `0755` é octal e vale 493, não 755 (BACKES,
-2013).
+Um número em binário fica comprido rápido, e há dois atalhos. Na **base 16** (hexadecimal), os
+dígitos vão de 0 a 9 e de A a F (10 a 15), e cada dígito vale **exatamente 4 bits**:
+`1110 1101` = `0xED` = 237. Na **base 8** (octal), cada dígito vale **3 bits**. Por isso o octal
+aparece nas permissões, que vêm em grupos de três. No C, `0x` começa um hexadecimal e um **zero à
+esquerda** começa um octal: `0755` é octal e vale 493, não 755 (BACKES, 2013).
 
-Para mexer nesses bits, o C tem os **operadores bit a bit**, que agem casa
-por casa, comparando o bit 0 de um número com o bit 0 do outro, o bit 1 com o
-bit 1, e assim por diante (BACKES, 2013). O `&` (E) dá 1 só se os dois bits
-são 1; o `|` (OU) dá 1 se algum deles é 1; o `^` (OU exclusivo) dá 1 se os
-bits são diferentes; o `~` (NÃO) inverte cada bit de um número só. Os
-deslocamentos empurram a fileira: `a << 1` anda uma casa para a esquerda e
-multiplica por 2; `a >> 1` anda para a direita e divide por 2, com divisão
-inteira. Daí sai uma expressão que você vai usar sempre: `1u << n` é o
-número com só o bit `n` ligado. A tabela resume, com `a = 0110` (6) e
-`b = 0011` (3):
+Para mexer nesses bits, o C tem os **operadores bit a bit**. Eles trabalham casa por casa:
+comparam o bit 0 de um número com o bit 0 do outro, o bit 1 com o bit 1, e assim por diante
+(BACKES, 2013). O `&` (E) dá 1 só se os dois bits são 1. O `|` (OU) dá 1 se algum deles é 1. O
+`^` (OU exclusivo) dá 1 se os bits são diferentes. O `~` (NÃO) inverte cada bit de um número só.
+Os deslocamentos movem a fileira inteira. `a << 1` anda uma casa para a esquerda e multiplica
+por 2. `a >> 1` anda uma casa para a direita e divide por 2, com divisão inteira. Com o
+deslocamento você escreve uma expressão muito usada: `1u << n` é o número com só o bit `n`
+ligado. A tabela resume os operadores, com `a = 0110` (6) e `b = 0011` (3):
 
 | Operador | Nome | Regra para cada bit | `a op b` |
 | --- | --- | --- | --- |
@@ -2026,15 +1349,14 @@ número com só o bit `n` ligado. A tabela resume, com `a = 0110` (6) e
 | `a << 1` | desloca à esquerda | empurra, entra 0 à direita | `1100` (12) |
 | `a >> 1` | desloca à direita | empurra, sai o bit 0 | `0011` (3) |
 
-Agora as permissões. Uma **flag** é um bit que responde sim ou não, e várias
-cabem num inteiro, cada uma na sua casa: `LER` vale 4 (`100`), `ESCREVER`
-vale 2 (`010`) e `EXECUTAR` vale 1 (`001`). Num `unsigned` de 4 bytes cabem
-32 flags; com um `bool` para cada uma, de 1 byte, seriam 32 bytes
-(DEITEL; DEITEL, 2011, cap. 10). É por isso que bibliotecas recebem opções
-juntas com `|`, como em `O_WRONLY | O_CREAT | O_APPEND`.
+Agora as permissões. Uma **flag** é um bit que responde sim ou não. Várias flags cabem num
+inteiro, cada uma na sua casa: `LER` vale 4 (`100`), `ESCREVER` vale 2 (`010`) e `EXECUTAR` vale
+1 (`001`). Num `unsigned` de 4 bytes cabem 32 flags. Com um `bool` para cada uma, de 1 byte,
+seriam 32 bytes (DEITEL; DEITEL, 2011, cap. 10). É por isso que as bibliotecas recebem várias
+opções juntas com `|`, como em `O_WRONLY | O_CREAT | O_APPEND`.
 
-Um valor que escolhe certos bits se chama **máscara**. Com ela, quatro
-receitas resolvem tudo (DEITEL; DEITEL, 2011, cap. 10):
+Um valor que escolhe certos bits se chama **máscara**. Com ela, quatro receitas fazem tudo o que
+você precisa: ligar, desligar, inverter e testar um bit (DEITEL; DEITEL, 2011, cap. 10):
 
 ```c
 p |= ESCREVER;          // liga: o OU acende o bit e não mexe nos outros
@@ -2043,15 +1365,14 @@ if (p & ESCREVER) { }   // testa: sobra 0 se o bit estava desligado
 p ^= ESCREVER;          // inverte: o OU exclusivo troca 0 por 1 e 1 por 0
 ```
 
-Cada receita funciona pelo mesmo motivo: nas casas em que a máscara tem 0, o
-operador deixa o bit de `p` como estava. Para ler um bit qualquer como 0 ou
-1, empurre-o para a casa 0 e apague o resto: `(p >> 2) & 1u` é o bit 2.
+As quatro receitas funcionam pelo mesmo motivo: nas casas em que a máscara tem 0, o operador
+deixa o bit de `p` como estava. Para ler um bit qualquer como 0 ou 1, faça dois passos: leve o
+bit para a casa 0 e apague o resto. `(p >> 2) & 1u` é o bit 2.
 
-A struct também sabe guardar campos de poucos bits, os **campos de bits**:
-`unsigned ler : 1;` reserva um bit só para `ler`. A ordem desses bits dentro
-do inteiro, porém, fica a critério do compilador. Para formatos de arquivo e
-protocolos de rede, em que a posição de cada bit é combinada, prefira
-máscaras explícitas (BACKES, 2013, cap. 13).
+A struct também guarda campos de poucos bits, os **campos de bits**: `unsigned ler : 1;` reserva
+um bit só para `ler`. Mas quem decide a ordem desses bits dentro do inteiro é o compilador. Em
+formatos de arquivo e protocolos de rede, a posição de cada bit é combinada entre os programas.
+Nesses casos, prefira máscaras explícitas (BACKES, 2013, cap. 13).
 
 > [!WARNING]
 > `&`, `^` e `|` ficam **abaixo** do `==`: `if (p & W == 0)` vira `p & 0`,
@@ -2059,11 +1380,10 @@ máscaras explícitas (BACKES, 2013, cap. 13).
 > se os dois são diferentes de zero. E use **unsigned**: deslocar negativo, ou
 > por casas demais (`1u << 32`), é comportamento indefinido.
 
-### Exemplos de uso
+### Exemplo
 
-As permissões de `ls -l` (`rwx`) são três bits: `LER` = 4, `ESCREVER` = 2,
-`EXECUTAR` = 1. Um arquivo começa com `rw-` (110); o OU com a máscara `001`
-acende só o último bit:
+As permissões de `ls -l` (`rwx`) são três bits: `LER` = 4, `ESCREVER` = 2, `EXECUTAR` = 1. Um
+arquivo começa com `rw-` (110). O OU com a máscara `001` liga só o último bit:
 
 <p align="center"><img src="material/0065-ideia.svg" alt="Diagrama da ideia: Bits, máscaras e flags" width="858"></p>
 
@@ -2111,117 +1431,15 @@ int main(void) {
 // inverte x    100 = 4  r--
 ```
 
-`(p >> 2) & 1u` lê o bit 2: empurra-o para a casa 0 e apaga o resto. A pergunta
-"pode escrever?" é um `&` com a máscara; se sobrou algum bit, a resposta é Sim:
+`(p >> 2) & 1u` lê o bit 2: leva o bit para a casa 0 e apaga o resto. A pergunta "pode
+escrever?" é um `&` com a máscara. Se sobrou algum bit ligado, a resposta é Sim:
 
 <p align="center"><img src="material/0065-fluxograma.svg" alt="Fluxograma: Bits, máscaras e flags" width="488"></p>
 
-**Exemplo A129 · Os ingredientes da pizza**
+Mais exemplos para rodar:
 
-```c
-#include <stdio.h>
-
-// cada ingrediente é um bit: 1u << n liga só o bit n
-#define QUEIJO    (1u << 0)
-#define TOMATE    (1u << 1)
-#define CEBOLA    (1u << 2)
-#define CALABRESA (1u << 3)
-#define AZEITONA  (1u << 4)
-
-void mostrar(const char *nome, unsigned p) {
-    const char *ingredientes[] = {"queijo", "tomate", "cebola", "calabresa", "azeitona"};
-    printf("%-12s", nome);
-    for (int b = 0; b < 5; b++) {
-        if (p & (1u << b)) {
-            printf(" %s", ingredientes[b]);
-        }
-    }
-    printf("\n");
-}
-
-int main(void) {
-    unsigned calabresa = QUEIJO | CALABRESA | CEBOLA | AZEITONA;
-    unsigned marguerita = QUEIJO | TOMATE;
-    mostrar("calabresa", calabresa);
-    mostrar("marguerita", marguerita);
-
-    unsigned meu = calabresa & ~(CEBOLA | AZEITONA); // tira dois de uma vez
-    mostrar("a minha", meu);
-
-    mostrar("em comum", calabresa & marguerita);   // E: o que as duas têm
-    mostrar("meio a meio", calabresa | marguerita); // OU: tudo junto
-
-    unsigned alergia = CEBOLA | TOMATE;
-    // "tem ALGUM" e "tem TODOS" são testes diferentes
-    printf("marguerita tem algum de cebola/tomate? %s\n",
-           (marguerita & alergia) != 0 ? "sim" : "não");
-    printf("marguerita tem todos? %s\n",
-           (marguerita & alergia) == alergia ? "sim" : "não");
-    return 0;
-}
-// Saída:
-// calabresa    queijo cebola calabresa azeitona
-// marguerita   queijo tomate
-// a minha      queijo calabresa
-// em comum     queijo
-// meio a meio  queijo tomate cebola calabresa azeitona
-// marguerita tem algum de cebola/tomate? sim
-// marguerita tem todos? não
-```
-
-```bash
-gcc ~/LPEDC/material/A129.c -o ~/LPEDC/material/A129 && ~/LPEDC/material/A129
-```
-
-**Exemplo A130 · O chmod 755**
-
-```c
-#include <stdio.h>
-
-// três grupos de 3 bits: dono (bits 8-6), grupo (5-3) e outros (2-0)
-#define DONO   6
-#define GRUPO  3
-#define OUTROS 0
-
-unsigned montar(unsigned dono, unsigned grupo, unsigned outros) {
-    return (dono << DONO) | (grupo << GRUPO) | (outros << OUTROS);
-}
-
-void mostrar(unsigned modo) {
-    const char letras[] = "rwx";
-    printf("octal %03o, hexa 0x%03X, decimal %u\n", modo, modo, modo);
-    printf("bits  ");
-    for (int b = 8; b >= 0; b--) {
-        printf("%u", (modo >> b) & 1u);
-    }
-    printf("\nls    ");
-    for (int b = 8; b >= 0; b--) {
-        // bit 8 é r, 7 é w, 6 é x, e o padrão se repete a cada 3
-        printf("%c", ((modo >> b) & 1u) ? letras[(8 - b) % 3] : '-');
-    }
-    printf("\n");
-}
-
-int main(void) {
-    unsigned modo = montar(7, 5, 5); // rwx r-x r-x
-    mostrar(modo);
-
-    unsigned outros = (modo >> OUTROS) & 7u; // máscara 111 pega 3 bits
-    printf("outros podem escrever? %s\n", (outros & 2u) ? "sim" : "não");
-    printf("é igual ao literal octal 0755? %s\n", modo == 0755 ? "sim" : "não");
-    return 0;
-}
-// Saída:
-// octal 755, hexa 0x1ED, decimal 493
-// bits  111101101
-// ls    rwxr-xr-x
-// outros podem escrever? não
-// é igual ao literal octal 0755? sim
-```
-
-```bash
-gcc ~/LPEDC/material/A130.c -o ~/LPEDC/material/A130 && ~/LPEDC/material/A130
-```
+- [`A129.c`](material/A129.c): Os ingredientes da pizza
+- [`A130.c`](material/A130.c): O chmod 755
 
 ### Exercícios
 
@@ -2310,54 +1528,46 @@ rgb(255, 136, 0) = #FF8800
 
 ### Conceito
 
-A lanchonete quer um cardápio no app. Cada item tem nome, preço, categoria
-(lanche, bebida ou sobremesa) e marcações: vegano, sem glúten, picante. O
-cliente quer filtrar "só o que é vegano **e** sem glúten", e o dono quer
-cadastrar itens novos sem mudar o código. Nenhuma peça do módulo resolve isso
-sozinha; juntas, resolvem com pouco código.
+A lanchonete quer um cardápio no app. Cada item tem nome, preço, categoria (lanche, bebida ou
+sobremesa) e marcações: vegano, sem glúten, picante. O cliente quer filtrar "só o que é vegano
+**e** sem glúten". O dono quer cadastrar itens novos sem mudar o código. Nenhum assunto do módulo
+resolve isso sozinho. Juntos, eles resolvem com pouco código.
 
-Pense numa ficha de cardápio impressa: cada prato tem as suas informações
-numa linha, e símbolos pequenos ao lado do nome marcam as restrições. O
-programa monta essa ficha com uma struct. `Item` junta nome, categoria, preço
-e marcações, e o `typedef` dá a ela um nome curto, como nos assuntos 0059 e
-0060 (BACKES, 2013, cap. 8).
+Pense numa ficha de cardápio impressa: cada prato tem as suas informações numa linha, e símbolos
+pequenos ao lado do nome marcam as restrições. O programa monta essa ficha com uma struct. `Item`
+junta nome, categoria, preço e marcações, e o `typedef` dá a ela um nome curto, como nos assuntos
+0059 e 0060 (BACKES, 2013, cap. 8).
 
-A categoria é uma escolha entre três valores fixos, o caso exato do enum do
-assunto 0063. `Categoria` dá nome a `LANCHE`, `BEBIDA` e `SOBREMESA`, e um
-último nome, `QTD_CATEGORIAS`, vale 3 e dimensiona o vetor de textos que
-traduz cada categoria para a tela (DEITEL; DEITEL, 2011, cap. 10). Se a
-lanchonete criar a categoria "porção", o vetor acompanha.
+A categoria é uma escolha entre três valores fixos, que é o uso do enum do assunto 0063.
+`Categoria` dá nome a `LANCHE`, `BEBIDA` e `SOBREMESA`. Um último nome, `QTD_CATEGORIAS`, vale 3
+e serve de tamanho para o vetor de textos que traduz cada categoria para a tela (DEITEL; DEITEL,
+2011, cap. 10). Se a lanchonete criar a categoria "porção", o tamanho do vetor muda junto.
 
-As marcações são sim ou não, e um item pode ter várias ao mesmo tempo. Isso
-pede as flags do assunto 0065: vegano é o bit 0, sem glúten o bit 1, picante
-o bit 2, todos num `unsigned tags` (DEITEL; DEITEL, 2011, cap. 10). O suco
-de caju, vegano e sem glúten, tem `tags = VEGANO | SEM_GLUTEN`, o binário
-`011`.
+As marcações são sim ou não, e um item pode ter várias ao mesmo tempo. Para isso servem as flags
+do assunto 0065: vegano é o bit 0, sem glúten é o bit 1 e picante é o bit 2, todos num
+`unsigned tags` (DEITEL; DEITEL, 2011, cap. 10). O suco de caju, vegano e sem glúten, tem
+`tags = VEGANO | SEM_GLUTEN`, o binário `011`.
 
-O filtro "tem todas estas marcações" cabe numa linha:
-`(tags & mascara) == mascara`. A máscara traz ligados os bits que o cliente
-exige. O `&` apaga as tags do item que estão fora da máscara; se o que sobra
-é a própria máscara, nenhuma exigência faltou. O suco (`011`) contra a máscara
-`011` dá `011`, e passa. O burger de grão-de-bico (`001`) dá `001`: falta o
-sem glúten, e ele fica de fora. Com máscara 0, a conta sempre dá 0, que é
-igual à máscara, e todo item passa; a mesma função lista o cardápio inteiro.
+O filtro "tem todas estas marcações" é uma linha só: `(tags & mascara) == mascara`. A máscara
+traz ligados os bits que o cliente exige. O `&` apaga as tags do item que estão fora da máscara.
+Se o que sobra é igual à máscara, o item tem tudo o que o cliente exigiu. O suco (`011`) com a
+máscara `011` dá `011`, e passa. O burger de grão-de-bico (`001`) dá `001`: falta o sem glúten,
+e ele fica de fora. Com máscara 0, a conta sempre dá 0, que é igual à máscara, e todo item passa.
+Por isso a mesma função também lista o cardápio inteiro.
 
-Os itens moram num vetor de structs, como a tabela do assunto 0061, mas no
-heap, porque o dono não sabe quantos vão ser. Uma struct `Cardapio`
-administra esse vetor com três dados: o ponteiro para os itens, quantos
-existem (`n`) e quantos cabem (`cap`). Quando `n` chega a `cap`, o
-`realloc` dobra a capacidade: de 0 vai a 2, depois 4, depois 8. Com 6 itens,
-sobram 2 vagas. Esse trio de ponteiro, tamanho e capacidade é a semente do
-**vetor dinâmico** que o módulo 11 transforma em tipo abstrato (CELES; RANGEL,
-2002).
+Os itens moram num vetor de structs, como a tabela do assunto 0061. Mas esse vetor fica no heap,
+porque o dono não sabe quantos itens vão ser. Uma struct `Cardapio` controla o vetor com três
+dados: o ponteiro para os itens, quantos existem (`n`) e quantos cabem (`cap`). Quando `n` chega
+a `cap`, o `realloc` dobra a capacidade: de 0 vai a 2, depois 4, depois 8. Com 6 itens, sobram 2
+vagas. Esse trio de ponteiro, tamanho e capacidade é a base do **vetor dinâmico**, que o módulo
+11 transforma em tipo abstrato (CELES; RANGEL, 2002).
 
-As funções recebem ponteiros, como no assunto 0062. `cardapio_adicionar`
-recebe `Cardapio *c`, porque precisa mudar `n`, `cap` e o próprio ponteiro
-dos itens. `mostrar_item` recebe `const Item *it`, porque só lê: o ponteiro
-evita copiar os 56 bytes de cada item, e o `const` garante que nada muda
-(FEOFILOFF, 2009, ap. E). Esses 56 bytes são 32 do nome, 4 da categoria, 4 de
-preenchimento para alinhar o `double`, 8 do preço, 4 das tags e mais 4 de
-preenchimento no fim, para o próximo item do vetor também começar alinhado.
+As funções recebem ponteiros, como no assunto 0062. `cardapio_adicionar` recebe `Cardapio *c`,
+porque precisa mudar `n`, `cap` e o próprio ponteiro dos itens. `mostrar_item` recebe
+`const Item *it`, porque só lê. O ponteiro evita copiar os 56 bytes de cada item, e o `const`
+garante que nada muda (FEOFILOFF, 2009, ap. E). Esses 56 bytes são: 32 do nome, 4 da categoria,
+4 de preenchimento para alinhar o `double`, 8 do preço, 4 das tags e mais 4 de preenchimento no
+fim. O preenchimento do fim existe para o próximo item do vetor também começar alinhado.
 
 > [!WARNING]
 > `c->itens[c->n++] = it` copia o item para **dentro** do vetor: mexer depois
@@ -2365,11 +1575,11 @@ preenchimento no fim, para o próximo item do vetor também começar alinhado.
 > próximo `realloc`, porque o vetor pode ter mudado de endereço. Em vetor que
 > cresce, guarde índices, não ponteiros.
 
-### Exemplos de uso
+### Exemplo
 
-O cardápio da lanchonete tem 6 itens. O suco de caju tem as tags `011` (vegano
-e sem glúten) e passa na máscara `011`; o burger de grão-de-bico tem `001`,
-falta o sem glúten, e fica de fora:
+O cardápio da lanchonete tem 6 itens. O suco de caju tem as tags `011` (vegano e sem glúten) e
+passa na máscara `011`. O burger de grão-de-bico tem `001`: falta o sem glúten, e ele fica de
+fora:
 
 <p align="center"><img src="material/0066-ideia.svg" alt="Diagrama da ideia: Juntando tudo: o cardápio" width="957"></p>
 
@@ -2467,208 +1677,15 @@ int main(void) {
 //   R$  9.00  Suco de caju (bebida) [V] [SG]
 ```
 
-O fluxograma é o do `filtrar`: um laço sobre o vetor e uma pergunta de bits por
-item, para qualquer máscara:
+O fluxograma é o da função `filtrar`: um laço que passa pelo vetor e faz uma pergunta de bits
+por item. Ele serve para qualquer máscara:
 
 <p align="center"><img src="material/0066-fluxograma.svg" alt="Fluxograma: Juntando tudo: o cardápio" width="504"></p>
 
-**Exemplo A131 · Os alunos da academia**
+Mais exemplos para rodar:
 
-```c
-#include <stdbool.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-
-typedef enum { MENSAL, TRIMESTRAL, ANUAL, QTD_PLANOS } Plano;
-
-// modalidades: cada uma é um bit
-#define MUSCULACAO (1u << 0)
-#define NATACAO    (1u << 1)
-#define YOGA       (1u << 2)
-
-typedef struct {
-    char nome[16];
-    Plano plano;
-    unsigned modalidades;
-} Aluno;
-
-typedef struct {
-    Aluno *v;
-    int n, cap;
-} Academia;
-
-bool matricular(Academia *a, const char *nome, Plano plano, unsigned mods) {
-    if (a->n == a->cap) {
-        int nova = a->cap == 0 ? 2 : 2 * a->cap;
-        Aluno *novo = realloc(a->v, nova * sizeof *novo);
-        if (novo == NULL) {
-            return false;
-        }
-        a->v = novo;
-        a->cap = nova;
-    }
-    Aluno *al = &a->v[a->n]; // ponteiro usado logo, antes de outro realloc
-    strcpy(al->nome, nome);
-    al->plano = plano;
-    al->modalidades = mods;
-    a->n++;
-    return true;
-}
-
-// devolve o índice (e não um ponteiro: o vetor pode mudar de lugar)
-int procurar(const Academia *a, const char *nome) {
-    for (int i = 0; i < a->n; i++) {
-        if (strcmp(a->v[i].nome, nome) == 0) {
-            return i;
-        }
-    }
-    return -1;
-}
-
-// "alguma" das modalidades da máscara, não "todas"
-void listar_alguma(const Academia *a, unsigned mascara) {
-    for (int i = 0; i < a->n; i++) {
-        if ((a->v[i].modalidades & mascara) != 0) {
-            printf("  %s\n", a->v[i].nome);
-        }
-    }
-}
-
-int main(void) {
-    const char *planos[QTD_PLANOS] = {"mensal", "trimestral", "anual"};
-    Academia a = {NULL, 0, 0};
-
-    bool ok = matricular(&a, "Bruna", ANUAL, MUSCULACAO | YOGA) &&
-              matricular(&a, "Davi", MENSAL, NATACAO) &&
-              matricular(&a, "Elis", MENSAL, MUSCULACAO) &&
-              matricular(&a, "Fabio", TRIMESTRAL, MUSCULACAO | NATACAO | YOGA) &&
-              matricular(&a, "Gil", ANUAL, 0);
-    if (!ok) {
-        free(a.v);
-        return 1;
-    }
-
-    int i = procurar(&a, "Davi");
-    if (i != -1) {
-        a.v[i].modalidades |= YOGA; // Davi entrou na yoga
-        a.v[i].plano = ANUAL;       // e trocou de plano
-    }
-
-    int por_plano[QTD_PLANOS] = {0};
-    for (int k = 0; k < a.n; k++) {
-        por_plano[a.v[k].plano]++;
-    }
-    for (Plano p = MENSAL; p < QTD_PLANOS; p++) {
-        printf("%s: %d aluno(s)\n", planos[p], por_plano[p]);
-    }
-
-    printf("Fazem natação ou yoga:\n");
-    listar_alguma(&a, NATACAO | YOGA);
-    printf("%d alunos, capacidade %d\n", a.n, a.cap);
-
-    free(a.v);
-    return 0;
-}
-// Saída:
-// mensal: 1 aluno(s)
-// trimestral: 1 aluno(s)
-// anual: 3 aluno(s)
-// Fazem natação ou yoga:
-//   Bruna
-//   Davi
-//   Fabio
-// 5 alunos, capacidade 8
-```
-
-```bash
-gcc ~/LPEDC/material/A131.c -o ~/LPEDC/material/A131 && ~/LPEDC/material/A131
-```
-
-**Exemplo A132 · A comanda e o pagamento**
-
-```c
-#include <stdio.h>
-
-typedef struct {
-    char nome[24];
-    double preco;
-} Item;
-
-typedef struct {
-    const Item *item; // aponta para o cardápio: não copia o item
-    int qtd;
-} Linha;
-
-typedef enum { PIX, CARTAO, DINHEIRO } FormaPagamento;
-
-typedef struct {
-    FormaPagamento forma;
-    union {
-        char chave[40];   // PIX
-        int parcelas;     // CARTAO
-        double entregue;  // DINHEIRO: quanto o cliente deu
-    } dados;
-} Pagamento;
-
-double total_comanda(const Linha linhas[], int n) {
-    double total = 0;
-    for (int i = 0; i < n; i++) {
-        total += linhas[i].item->preco * linhas[i].qtd; // ponteiro dentro de struct
-    }
-    return total;
-}
-
-void pagar(const Pagamento *p, double total) {
-    switch (p->forma) {
-    case PIX:
-        printf("Pix de R$ %.2f para %s\n", total, p->dados.chave);
-        break;
-    case CARTAO:
-        printf("Cartão: %dx de R$ %.2f\n", p->dados.parcelas, total / p->dados.parcelas);
-        break;
-    case DINHEIRO:
-        printf("Dinheiro: recebeu R$ %.2f, troco R$ %.2f\n", p->dados.entregue,
-               p->dados.entregue - total);
-        break;
-    }
-}
-
-int main(void) {
-    const Item cardapio[] = {{"X-Burger", 28.90}, {"Suco de caju", 9.00}, {"Pudim", 12.00}};
-
-    Linha mesa7[] = {{&cardapio[0], 2}, {&cardapio[1], 2}, {&cardapio[2], 1}};
-    int n = sizeof mesa7 / sizeof mesa7[0];
-
-    double total = total_comanda(mesa7, n);
-    for (int i = 0; i < n; i++) {
-        printf("%d x %s\n", mesa7[i].qtd, mesa7[i].item->nome);
-    }
-    printf("Total: R$ %.2f\n", total);
-
-    Pagamento formas[] = {
-        {PIX, .dados.chave = "lanchonete@exemplo.com"},
-        {CARTAO, .dados.parcelas = 3},
-        {DINHEIRO, .dados.entregue = 100.00},
-    };
-    for (int i = 0; i < 3; i++) {
-        pagar(&formas[i], total);
-    }
-    return 0;
-}
-// Saída:
-// 2 x X-Burger
-// 2 x Suco de caju
-// 1 x Pudim
-// Total: R$ 87.80
-// Pix de R$ 87.80 para lanchonete@exemplo.com
-// Cartão: 3x de R$ 29.27
-// Dinheiro: recebeu R$ 100.00, troco R$ 12.20
-```
-
-```bash
-gcc ~/LPEDC/material/A132.c -o ~/LPEDC/material/A132 && ~/LPEDC/material/A132
-```
+- [`A131.c`](material/A131.c): Os alunos da academia
+- [`A132.c`](material/A132.c): A comanda e o pagamento
 
 ### Exercícios
 
@@ -3697,8 +2714,7 @@ Atende Téo
 
 ## Desafios do módulo
 
-Resolva num arquivo seu, misturando os assuntos do módulo, do médio ao
-difícil.
+Resolva num arquivo seu. Os desafios misturam os assuntos do módulo e vão do médio ao difícil.
 
 **1. Agenda com busca.** Monte uma agenda com 5 contatos (nome, telefone,
 aniversário como struct `Data`). Leia um nome com `fgets` e mostre o contato,
@@ -3706,11 +2722,10 @@ ou "não encontrado". Depois mostre quem faz aniversário no mês 10.
 
 <details><summary>Resposta</summary>
 
-Um vetor de `Contato`, cada um com um campo `Data` aninhado
+Use um vetor de `Contato`, cada um com um campo `Data` dentro
 (`agenda[i].aniversario.mes`). A busca é um laço com
-`strcmp(agenda[i].nome, nome) == 0`; tire o `'\n'` do `fgets` antes de
-comparar, senão nada bate. Devolva o **índice** encontrado (ou -1), não uma
-cópia.
+`strcmp(agenda[i].nome, nome) == 0`. Tire o `'\n'` que o `fgets` deixa no fim antes de comparar,
+senão nenhum nome é encontrado. Devolva o **índice** do contato (ou -1), não uma cópia.
 
 </details>
 
@@ -3719,10 +2734,11 @@ empate, por saldo de gols; no empate, por gols marcados; e, por fim, pelo nome.
 
 <details><summary>Resposta</summary>
 
-Uma comparadora para o `qsort` com uma cascata de `if`: compare pontos; se
-diferentes, devolva a diferença invertida (maior primeiro); senão passe para o
-saldo, depois gols, e termine com `strcmp` nos nomes. O último critério garante
-uma ordem única, porque o `qsort` não é estável.
+Escreva uma função de comparação para o `qsort` com vários `if` em sequência. Primeiro compare
+os pontos. Se forem diferentes, devolva a diferença invertida (maior primeiro). Se forem iguais,
+passe para o saldo, depois para os gols, e termine com `strcmp` nos nomes. O último critério
+garante uma ordem única. Ele é necessário porque o `qsort` não é estável, quer dizer, não garante
+a ordem original entre itens que empatam.
 
 </details>
 
@@ -3735,8 +2751,8 @@ Retangulo b)`. Teste com (0,0)-(4,3) e (3,2)-(6,5), e com (0,0)-(2,2) e
 
 Dois retângulos **não** se sobrepõem quando um está todo à esquerda, à
 direita, acima ou abaixo do outro: `a.sup.x < b.inf.x || b.sup.x < a.inf.x ||
-a.sup.y < b.inf.y || b.sup.y < a.inf.y`. Negue isso. O primeiro par se
-sobrepõe (no quadrado de (3,2) a (4,3)); o segundo, não.
+a.sup.y < b.inf.y || b.sup.y < a.inf.y`. A função devolve a negação disso. O primeiro par se
+sobrepõe (no quadrado de (3,2) a (4,3)). O segundo par não se sobrepõe.
 
 </details>
 
@@ -3748,9 +2764,9 @@ sensores.
 
 <details><summary>Resposta</summary>
 
-`id` no byte 0, 7 de sobra, `leitura` no 8, `status` no 16, 3 de sobra,
-`contador` no 20: **24 bytes**. Na ordem `double`, `int`, `char`, `char`: 8 + 4
-+ 1 + 1 = 14, arredondado para **16**. São 8 bytes por sensor, 8 MB a menos no
+`id` fica no byte 0, sobram 7 bytes, `leitura` fica no 8, `status` no 16, sobram 3 bytes e
+`contador` fica no 20: **24 bytes**. Na ordem `double`, `int`, `char`, `char`, a soma é 8 + 4
++ 1 + 1 = 14, arredondada para **16**. São 8 bytes a menos por sensor, ou 8 MB a menos no
 vetor. Confira com `sizeof` e `offsetof`.
 
 </details>
@@ -3762,7 +2778,7 @@ mantissa (bits 22 a 0).
 <details><summary>Resposta</summary>
 
 Os bits são `0xC0C80000`. Sinal: `bits >> 31` = **1** (negativo). Expoente:
-`(bits >> 23) & 0xFF` = **129**, que, menos o desvio de 127, dá 2. Mantissa:
+`(bits >> 23) & 0xFF` = **129**. Tirando o desvio de 127, o expoente é 2. Mantissa:
 `bits & 0x7FFFFF` = `0x480000`, que representa a parte fracionária de
 1,5625. E 1,5625 × 2² = 6,25.
 
@@ -3774,9 +2790,9 @@ Hamming). Quanto dá para 11 e 6?
 
 <details><summary>Resposta</summary>
 
-O `^` liga exatamente as casas diferentes; depois é só contar os bits 1:
-`11 ^ 6` = `1011 ^ 0110` = `1101`, **3 bits**. É assim que códigos de correção
-de erro medem quantos bits uma transmissão estragou.
+O `^` liga exatamente as casas em que os bits são diferentes. Depois você conta os bits 1:
+`11 ^ 6` = `1011 ^ 0110` = `1101`, **3 bits**. Os códigos de correção de erro medem assim
+quantos bits uma transmissão estragou.
 
 </details>
 
@@ -3786,10 +2802,10 @@ bits de `n` e de `n - 1`, um embaixo do outro, para ver por que funciona.
 
 <details><summary>Resposta</summary>
 
-Uma potência de 2 tem **um** bit ligado (`64` = `1000000`). Subtrair 1 apaga
-esse bit e liga todos à direita (`63` = `0111111`), então o `&` dá zero. Se
-houver mais de um bit ligado (`96` = `1100000`, `95` = `1011111`), o bit mais
-alto sobrevive ao `&`. 64 e 1 dão verdadeiro; 96, falso.
+Uma potência de 2 tem **um** bit ligado (`64` = `1000000`). Subtrair 1 apaga esse bit e liga
+todos os que ficam à direita (`63` = `0111111`). Por isso o `&` dá zero. Se houver mais de um
+bit ligado (`96` = `1100000`, `95` = `1011111`), o bit mais alto continua ligado depois do `&`.
+64 e 1 dão verdadeiro, e 96 dá falso.
 
 </details>
 
@@ -3799,10 +2815,10 @@ Empacote 18/10/2026 e desempacote de volta.
 
 <details><summary>Resposta</summary>
 
-`(46 << 9) | (10 << 5) | 18` = 23552 + 320 + 18 = **23890** (`0x5D52`). Para
-voltar: dia = `d & 0x1F`, mês = `(d >> 5) & 0xF`, ano = `(d >> 9) + 1980`.
-Cinco bits para o dia porque 2⁵ = 32 > 31; quatro para o mês, porque 2⁴ = 16 >
-12; sete para o ano, o que vai até 1980 + 127 = 2107.
+`(46 << 9) | (10 << 5) | 18` = 23552 + 320 + 18 = **23890** (`0x5D52`). Para voltar: dia =
+`d & 0x1F`, mês = `(d >> 5) & 0xF`, ano = `(d >> 9) + 1980`. O dia usa cinco bits porque
+2⁵ = 32 > 31. O mês usa quatro, porque 2⁴ = 16 > 12. O ano usa sete, o que vai até
+1980 + 127 = 2107.
 
 </details>
 
@@ -3812,10 +2828,10 @@ Teste com {1, 3, 5, 7} e {3, 4, 5}.
 
 <details><summary>Resposta</summary>
 
-Inserir `x`: `s |= (uint64_t)1 << x` (o 1 precisa ser de 64 bits, senão o
-deslocamento estoura). Contém: `(s >> x) & 1`. União é `|`, interseção é `&`,
-tamanho é contar bits. União {1, 3, 4, 5, 7} (5 elementos), interseção {3, 5}
-(2 elementos). Cada operação de conjunto custa uma instrução.
+Inserir `x`: `s |= (uint64_t)1 << x`. O 1 precisa ser de 64 bits, senão o deslocamento passa do
+tamanho do tipo. Contém: `(s >> x) & 1`. União é `|`, interseção é `&`, e o tamanho é a
+quantidade de bits 1. A união é {1, 3, 4, 5, 7} (5 elementos) e a interseção é {3, 5} (2
+elementos). Cada operação de conjunto custa uma instrução.
 
 </details>
 
@@ -3828,9 +2844,9 @@ total em minutos e segundos.
 
 A struct precisa de nome para apontar para si mesma: `typedef struct Musica {
 ...; struct Musica *proxima; } Musica;`. O laço é `for (const Musica *m =
-&primeira; m != NULL; m = m->proxima)`. Total em segundos `t`: `t / 60` minutos
-e `t % 60` segundos. Isso já é uma **lista encadeada**; no módulo 11 os nós
-passam a vir do `malloc`.
+&primeira; m != NULL; m = m->proxima)`. Com o total em segundos `t`, são `t / 60` minutos e
+`t % 60` segundos. Isso já é uma **lista encadeada**. No módulo 11 os nós passam a vir do
+`malloc`.
 
 </details>
 
@@ -3868,11 +2884,11 @@ struct b { int y; char x; char z; };
 
 <details><summary>Gabarito</summary>
 
-**(B)**. Em `a`: `x` no byte 0, 3 bytes de preenchimento, `y` nos bytes 4 a
-7, `z` no 8 e mais 3 de preenchimento no fim para o tamanho ser múltiplo de 4
-(um vetor de `struct a` precisa manter cada `y` alinhado): 12. Em `b`: `y`
-de 0 a 3, `x` no 4, `z` no 5, 2 bytes no fim: 8. Mesmos campos, ordem
-diferente, tamanho diferente. Veja 0059.
+**(B)**. Em `a`: `x` fica no byte 0, depois vêm 3 bytes de preenchimento, `y` fica nos bytes 4 a
+7 e `z` no 8. No fim entram mais 3 bytes de preenchimento, para o tamanho ser múltiplo de 4 (num
+vetor de `struct a`, cada `y` precisa continuar alinhado). Total: 12. Em `b`: `y` fica de 0 a 3,
+`x` no 4, `z` no 5, e sobram 2 bytes no fim. Total: 8. Os campos são os mesmos, mas a ordem
+diferente muda o tamanho. Veja 0059.
 
 </details>
 
@@ -3891,7 +2907,7 @@ diferente, tamanho diferente. Veja 0059.
 
 <details><summary>Gabarito</summary>
 
-**(D).** I é verdadeira: os campos dividem o mesmo endereço. II é falsa: o compilador insere preenchimento (padding) para alinhar os campos, e a ordem deles muda o tamanho. III e IV são verdadeiras. Veja 0059, 0063 e 0064.
+**(D).** I é verdadeira: os campos dividem o mesmo endereço. II é falsa: o compilador põe bytes de preenchimento (padding) para alinhar os campos, e a ordem deles muda o tamanho. III e IV são verdadeiras. Veja 0059, 0063 e 0064.
 
 </details>
 
@@ -3910,9 +2926,9 @@ printf("%d %d %d %d %d\n", AZUL, VERDE, AMARELO, ROXO, CINZA);
 
 <details><summary>Gabarito</summary>
 
-**(A)**. O primeiro vale 0; cada nome sem valor vale o anterior mais 1.
-`AMARELO` continua do 5 (6), e `CINZA` continua do 2 (3). Valores fora de
-ordem e até repetidos são permitidos. Veja 0063.
+**(A)**. O primeiro nome vale 0, e cada nome sem valor vale o anterior mais 1. `AMARELO`
+continua do 5 e vale 6. `CINZA` continua do 2 e vale 3. O C aceita valores fora de ordem e até
+repetidos. Veja 0063.
 
 </details>
 
@@ -3937,10 +2953,9 @@ printf("%d %.1f %d %.1f\n", a.qtd, a.preco, b.qtd, b.preco);
 
 <details><summary>Gabarito</summary>
 
-**(E)**. `b = a` copia o registro inteiro: `b` é independente, e mudar
-`b.qtd` não mexe em `a`. Já `p` guarda o endereço de `a`, então
-`p->preco` (o mesmo que `(*p).preco`) muda `a.preco`. `b.preco` continua com
-a cópia antiga, 9.5. Veja 0059 e 0062.
+**(E)**. `b = a` copia a struct inteira. `b` é independente, e mudar `b.qtd` não mexe em `a`. Já
+`p` guarda o endereço de `a`. Por isso `p->preco` (o mesmo que `(*p).preco`) muda `a.preco`.
+`b.preco` continua com o valor copiado antes, 9.5. Veja 0059 e 0062.
 
 </details>
 
@@ -3955,9 +2970,9 @@ a cópia antiga, 9.5. Veja 0059 e 0062.
 
 <details><summary>Gabarito</summary>
 
-**(C)**. `& 0x0F` guarda só os 4 bits de baixo (`0100` = 0x04). `| 0x01`
-liga o bit 0 (`1011 0101` = 0xB5). `>> 2` empurra tudo duas casas para a
-direita (`0010 1101` = 0x2D); a resposta 0x5A seria `>> 1`. Veja 0065.
+**(C)**. `& 0x0F` deixa só os 4 bits de baixo (`0100` = 0x04). `| 0x01` liga o bit 0
+(`1011 0101` = 0xB5). `>> 2` move tudo duas casas para a direita (`0010 1101` = 0x2D). A
+resposta 0x5A seria `>> 1`. Veja 0065.
 
 </details>
 
@@ -3978,10 +2993,9 @@ printf("%u\n", (flags >> 2) & 1u);
 
 <details><summary>Gabarito</summary>
 
-**(B)**. `|= 1u << 3` liga o bit 3: `1101` (0x0D). `&= ~(1u << 0)` desliga o
-bit 0: `1100` (0x0C). `(flags >> 2) & 1u` testa o bit 2, que está ligado: 1.
-São as três operações clássicas: ligar com `|`, desligar com `& ~`, testar
-com `>>` e `&`. Veja 0065.
+**(B)**. `|= 1u << 3` liga o bit 3: `1101` (0x0D). `&= ~(1u << 0)` desliga o bit 0: `1100`
+(0x0C). `(flags >> 2) & 1u` testa o bit 2, que está ligado: 1. São as três operações mais
+usadas: ligar com `|`, desligar com `& ~`, testar com `>>` e `&`. Veja 0065.
 
 </details>
 
@@ -4004,11 +3018,11 @@ printf("%d %d\n", c, x < u);
 
 <details><summary>Gabarito</summary>
 
-**(E)**. `unsigned char` vai de 0 a 255 e a conta "dá a volta" módulo 256:
-260 − 256 = 4 (para tipos sem sinal, isso é garantido pelo padrão). Na
-comparação, o `int` −1 é convertido para `unsigned`, virando 4294967295, que
-não é menor que 1: dá 0. O gcc avisa com `-Wsign-compare`. Veja 0065 (e
-0171, que aprofunda com e sem sinal).
+**(E)**. `unsigned char` vai de 0 a 255. Quando a conta passa de 255, ela recomeça do 0 (é a
+conta módulo 256): 260 − 256 = 4. Para tipos sem sinal, o padrão garante esse resultado. Na
+comparação, o `int` −1 é convertido para `unsigned` e vira 4294967295, que não é menor que 1. O
+resultado é 0. O gcc avisa com `-Wsign-compare`. Veja 0065 (e 0171, que trata de tipos com e sem
+sinal).
 
 </details>
 
@@ -4032,10 +3046,10 @@ printf("%zu %zu %zu %zu\n", sizeof a, sizeof b, sizeof c, sizeof d);
 
 <details><summary>Gabarito</summary>
 
-**(A)**. O `#define` só troca texto: a linha vira `int * a = &n, b = 0;`, e o
-`*` vale só para `a`; `b` é um `int` (4 bytes). O `typedef` cria um nome de
-tipo de verdade: `c` e `d` são os dois `int *` (8 bytes). E o C diferencia
-maiúsculas de minúsculas, então os nomes não colidem. Veja 0060.
+**(A)**. O `#define` só troca texto: a linha vira `int * a = &n, b = 0;`. O `*` vale só para
+`a`, e `b` é um `int` (4 bytes). Já o `typedef` cria um nome de tipo: `c` e `d` são os dois
+`int *` (8 bytes). O C diferencia maiúsculas de minúsculas, então os dois nomes não entram em
+conflito. Veja 0060.
 
 </details>
 
@@ -4054,7 +3068,7 @@ maiúsculas de minúsculas, então os nomes não colidem. Veja 0060.
 
 <details><summary>Gabarito</summary>
 
-**(A).** I e III são verdadeiras (`1011 0100 & 0000 1111` deixa `0100`). II é falsa: o `-1` é convertido para `unsigned`, vira 4294967295 e a comparação dá 0. IV é falsa: em `unsigned`, o `>>` entra com zeros. Veja 0065 e 0171.
+**(A).** I e III são verdadeiras (`1011 0100 & 0000 1111` deixa `0100`). II é falsa: o `-1` é convertido para `unsigned`, vira 4294967295, e a comparação dá 0. IV é falsa: em `unsigned`, o `>>` põe zeros pela esquerda. Veja 0065 e 0171.
 
 </details>
 
@@ -4075,9 +3089,9 @@ printf("%d %d\n", DOBRO(3 + 1), DOBRO_OK(3 + 1));
 
 <details><summary>Gabarito</summary>
 
-**(C)**. O pré-processador cola o texto antes de compilar: `DOBRO(3 + 1)`
-vira `3 + 1 * 2`, e a multiplicação vem primeiro: 5. Com parênteses em volta
-do parâmetro e da expressão inteira, `((3 + 1) * 2)` dá 8. Veja 0004 e 0060.
+**(C)**. O pré-processador troca o texto antes de compilar: `DOBRO(3 + 1)` vira `3 + 1 * 2`. A
+multiplicação é feita primeiro, e o resultado é 5. Com parênteses em volta do parâmetro e da
+expressão inteira, `((3 + 1) * 2)` dá 8. Veja 0004 e 0060.
 
 </details>
 

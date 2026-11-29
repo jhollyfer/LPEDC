@@ -1,53 +1,45 @@
 ## 0066 · Juntando tudo: o cardápio
 
-A lanchonete quer um cardápio no app. Cada item tem nome, preço, categoria
-(lanche, bebida ou sobremesa) e marcações: vegano, sem glúten, picante. O
-cliente quer filtrar "só o que é vegano **e** sem glúten", e o dono quer
-cadastrar itens novos sem mudar o código. Nenhuma peça do módulo resolve isso
-sozinha; juntas, resolvem com pouco código.
+A lanchonete quer um cardápio no app. Cada item tem nome, preço, categoria (lanche, bebida ou
+sobremesa) e marcações: vegano, sem glúten, picante. O cliente quer filtrar "só o que é vegano
+**e** sem glúten". O dono quer cadastrar itens novos sem mudar o código. Nenhum assunto do módulo
+resolve isso sozinho. Juntos, eles resolvem com pouco código.
 
-Pense numa ficha de cardápio impressa: cada prato tem as suas informações
-numa linha, e símbolos pequenos ao lado do nome marcam as restrições. O
-programa monta essa ficha com uma struct. `Item` junta nome, categoria, preço
-e marcações, e o `typedef` dá a ela um nome curto, como nos assuntos 0059 e
-0060 (BACKES, 2013, cap. 8).
+Pense numa ficha de cardápio impressa: cada prato tem as suas informações numa linha, e símbolos
+pequenos ao lado do nome marcam as restrições. O programa monta essa ficha com uma struct. `Item`
+junta nome, categoria, preço e marcações, e o `typedef` dá a ela um nome curto, como nos assuntos
+0059 e 0060 (BACKES, 2013, cap. 8).
 
-A categoria é uma escolha entre três valores fixos, o caso exato do enum do
-assunto 0063. `Categoria` dá nome a `LANCHE`, `BEBIDA` e `SOBREMESA`, e um
-último nome, `QTD_CATEGORIAS`, vale 3 e dimensiona o vetor de textos que
-traduz cada categoria para a tela (DEITEL; DEITEL, 2011, cap. 10). Se a
-lanchonete criar a categoria "porção", o vetor acompanha.
+A categoria é uma escolha entre três valores fixos, que é o uso do enum do assunto 0063.
+`Categoria` dá nome a `LANCHE`, `BEBIDA` e `SOBREMESA`. Um último nome, `QTD_CATEGORIAS`, vale 3
+e serve de tamanho para o vetor de textos que traduz cada categoria para a tela (DEITEL; DEITEL,
+2011, cap. 10). Se a lanchonete criar a categoria "porção", o tamanho do vetor muda junto.
 
-As marcações são sim ou não, e um item pode ter várias ao mesmo tempo. Isso
-pede as flags do assunto 0065: vegano é o bit 0, sem glúten o bit 1, picante
-o bit 2, todos num `unsigned tags` (DEITEL; DEITEL, 2011, cap. 10). O suco
-de caju, vegano e sem glúten, tem `tags = VEGANO | SEM_GLUTEN`, o binário
-`011`.
+As marcações são sim ou não, e um item pode ter várias ao mesmo tempo. Para isso servem as flags
+do assunto 0065: vegano é o bit 0, sem glúten é o bit 1 e picante é o bit 2, todos num
+`unsigned tags` (DEITEL; DEITEL, 2011, cap. 10). O suco de caju, vegano e sem glúten, tem
+`tags = VEGANO | SEM_GLUTEN`, o binário `011`.
 
-O filtro "tem todas estas marcações" cabe numa linha:
-`(tags & mascara) == mascara`. A máscara traz ligados os bits que o cliente
-exige. O `&` apaga as tags do item que estão fora da máscara; se o que sobra
-é a própria máscara, nenhuma exigência faltou. O suco (`011`) contra a máscara
-`011` dá `011`, e passa. O burger de grão-de-bico (`001`) dá `001`: falta o
-sem glúten, e ele fica de fora. Com máscara 0, a conta sempre dá 0, que é
-igual à máscara, e todo item passa; a mesma função lista o cardápio inteiro.
+O filtro "tem todas estas marcações" é uma linha só: `(tags & mascara) == mascara`. A máscara
+traz ligados os bits que o cliente exige. O `&` apaga as tags do item que estão fora da máscara.
+Se o que sobra é igual à máscara, o item tem tudo o que o cliente exigiu. O suco (`011`) com a
+máscara `011` dá `011`, e passa. O burger de grão-de-bico (`001`) dá `001`: falta o sem glúten,
+e ele fica de fora. Com máscara 0, a conta sempre dá 0, que é igual à máscara, e todo item passa.
+Por isso a mesma função também lista o cardápio inteiro.
 
-Os itens moram num vetor de structs, como a tabela do assunto 0061, mas no
-heap, porque o dono não sabe quantos vão ser. Uma struct `Cardapio`
-administra esse vetor com três dados: o ponteiro para os itens, quantos
-existem (`n`) e quantos cabem (`cap`). Quando `n` chega a `cap`, o
-`realloc` dobra a capacidade: de 0 vai a 2, depois 4, depois 8. Com 6 itens,
-sobram 2 vagas. Esse trio de ponteiro, tamanho e capacidade é a semente do
-**vetor dinâmico** que o módulo 11 transforma em tipo abstrato (CELES; RANGEL,
-2002).
+Os itens moram num vetor de structs, como a tabela do assunto 0061. Mas esse vetor fica no heap,
+porque o dono não sabe quantos itens vão ser. Uma struct `Cardapio` controla o vetor com três
+dados: o ponteiro para os itens, quantos existem (`n`) e quantos cabem (`cap`). Quando `n` chega
+a `cap`, o `realloc` dobra a capacidade: de 0 vai a 2, depois 4, depois 8. Com 6 itens, sobram 2
+vagas. Esse trio de ponteiro, tamanho e capacidade é a base do **vetor dinâmico**, que o módulo
+11 transforma em tipo abstrato (CELES; RANGEL, 2002).
 
-As funções recebem ponteiros, como no assunto 0062. `cardapio_adicionar`
-recebe `Cardapio *c`, porque precisa mudar `n`, `cap` e o próprio ponteiro
-dos itens. `mostrar_item` recebe `const Item *it`, porque só lê: o ponteiro
-evita copiar os 56 bytes de cada item, e o `const` garante que nada muda
-(FEOFILOFF, 2009, ap. E). Esses 56 bytes são 32 do nome, 4 da categoria, 4 de
-preenchimento para alinhar o `double`, 8 do preço, 4 das tags e mais 4 de
-preenchimento no fim, para o próximo item do vetor também começar alinhado.
+As funções recebem ponteiros, como no assunto 0062. `cardapio_adicionar` recebe `Cardapio *c`,
+porque precisa mudar `n`, `cap` e o próprio ponteiro dos itens. `mostrar_item` recebe
+`const Item *it`, porque só lê. O ponteiro evita copiar os 56 bytes de cada item, e o `const`
+garante que nada muda (FEOFILOFF, 2009, ap. E). Esses 56 bytes são: 32 do nome, 4 da categoria,
+4 de preenchimento para alinhar o `double`, 8 do preço, 4 das tags e mais 4 de preenchimento no
+fim. O preenchimento do fim existe para o próximo item do vetor também começar alinhado.
 
 > [!WARNING]
 > `c->itens[c->n++] = it` copia o item para **dentro** do vetor: mexer depois
@@ -57,9 +49,9 @@ preenchimento no fim, para o próximo item do vetor também começar alinhado.
 
 {{exemplo}}
 
-O cardápio da lanchonete tem 6 itens. O suco de caju tem as tags `011` (vegano
-e sem glúten) e passa na máscara `011`; o burger de grão-de-bico tem `001`,
-falta o sem glúten, e fica de fora:
+O cardápio da lanchonete tem 6 itens. O suco de caju tem as tags `011` (vegano e sem glúten) e
+passa na máscara `011`. O burger de grão-de-bico tem `001`: falta o sem glúten, e ele fica de
+fora:
 
 {{ideia}}
 
@@ -157,7 +149,7 @@ int main(void) {
 //   R$  9.00  Suco de caju (bebida) [V] [SG]
 ```
 
-O fluxograma é o do `filtrar`: um laço sobre o vetor e uma pergunta de bits por
-item, para qualquer máscara:
+O fluxograma é o da função `filtrar`: um laço que passa pelo vetor e faz uma pergunta de bits
+por item. Ele serve para qualquer máscara:
 
 {{fluxograma}}

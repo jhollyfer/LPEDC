@@ -1,42 +1,42 @@
 # Módulo 07 · Memória dinâmica
 
-Como pedir memória **enquanto o programa roda**, do tamanho exato, e
-devolvê-la ao acabar: heap, `malloc`, `free`, `calloc`, `realloc`, matrizes
-dinâmicas e os erros de memória. Depende dos ponteiros do módulo 06 e prepara
+Este módulo mostra como pedir memória **enquanto o programa roda**, do tamanho exato, e como
+devolvê-la quando acabar de usar. Os assuntos são heap, `malloc`, `free`, `calloc`, `realloc`,
+matrizes dinâmicas e os erros de memória. Ele depende dos ponteiros do módulo 06. Ele prepara
 listas, pilhas, filas, árvores e o módulo 08 (structs).
 
 ## O que você vai aprender
 
-- as quatro regiões da memória: **código, dados, heap e pilha**, e quanto tempo vive cada coisa
+- as quatro regiões da memória (**código, dados, heap e pilha**) e quanto tempo dura o que mora em cada uma
 - **`malloc`** e **`free`**, sempre conferindo o `NULL`
 - **`calloc`** (memória zerada) e **`realloc`**, para o vetor crescer conforme os dados chegam
 - **matrizes dinâmicas**: bloco único com `i * colunas + j` ou vetor de ponteiros com `m[i][j]`
-- **vazamento, ponteiro solto, free duplo e estouro**, caçados com o **AddressSanitizer** e o **valgrind**
-- um programa com vetores que crescem e strings de tamanho exato, sem deixar nada para trás
+- **vazamento, ponteiro solto, free duplo e estouro**, e como achá-los com o **AddressSanitizer** e o **valgrind**
+- um programa com vetores que crescem e strings de tamanho exato, que libera tudo o que alocou
 
 ## Antes de começar
 
-Domine ponteiros (módulo 06): `&`, `*`, `NULL`, `a[i] == *(a + i)`, `char *` e
-`**`. Se `int **m` assusta, releia 0047 e 0049. Nos diagramas, o verde é o bloco
-do heap. Escreva cada exercício do zero, compile com as flags de estudo e leia
-o relatório do AddressSanitizer se algo estourar.
+Você precisa saber ponteiros (módulo 06): `&`, `*`, `NULL`, `a[i] == *(a + i)`, `char *` e
+`**`. Se `int **m` ainda confunde, releia 0047 e 0049. Nos diagramas, o verde é o bloco do heap.
+Escreva cada exercício do zero e compile com as flags de estudo. Se o programa quebrar, leia o
+relatório do AddressSanitizer.
 
-O gcc com as flags de estudo já compila com o **AddressSanitizer**, que avisa
-de vazamentos no fim. Para o assunto 0057, instale também o **valgrind**:
+O gcc com as flags de estudo já compila com o **AddressSanitizer**, que avisa dos vazamentos no
+fim da execução. Para o assunto 0057, instale também o **valgrind**:
 
 ```bash
 sudo pacman -S valgrind        # Arch Linux
 sudo apt install valgrind      # Debian / Ubuntu
 ```
 
-Rode qualquer arquivo com ele assim (sem AddressSanitizer):
+Para rodar um arquivo com o valgrind, compile sem o AddressSanitizer:
 
 ```bash
 gcc -g ~/LPEDC/material/A114.c -o ~/LPEDC/material/A114 && valgrind ~/LPEDC/material/A114
 ```
 
-A regra do módulo: **todo `malloc` tem um `free`, e nenhum ponteiro é usado
-depois dele**.
+A regra do módulo: **todo `malloc` tem um `free`, e você não usa nenhum ponteiro depois do
+`free`**.
 
 {{indice}}
 
@@ -48,8 +48,8 @@ depois dele**.
 
 ## Desafios do módulo
 
-Resolva num arquivo seu, com as flags de estudo (e `valgrind ./programa` como
-segunda opinião). A versão final não pode gerar relatório de erro.
+Resolva num arquivo seu, com as flags de estudo. Rode também `valgrind ./programa`, para conferir
+com uma segunda ferramenta. A versão final não pode gerar relatório de erro.
 
 **1. Apagar do caderno.** No caderninho de fiado do texto do assunto 0058,
 escreva `int remover(char **nomes, int *centavos, int *qtd, const char *nome)`,
@@ -58,11 +58,15 @@ que apaga a linha do cliente e puxa as de baixo para cima. Teste removendo
 
 <details><summary>Resposta</summary>
 
-Ficam Dona Cida (17.20), Bia (20.00), Tonho (3.15) e Rosa (5.60), total
-R$ 45.95. O caminho: ache o índice `i`, faça `free(nomes[i])` (o nome é um
-bloco), depois copie `nomes[k] = nomes[k + 1]` e `centavos[k] = centavos[k + 1]`
-para `k` de `i` até `qtd - 2` e faça `(*qtd)--`. Um `free` só: os ponteiros
-puxados continuam apontando para os mesmos blocos.
+Ficam Dona Cida (17.20), Bia (20.00), Tonho (3.15) e Rosa (5.60), total R$ 45.95. Faça assim:
+
+1. Ache o índice `i` do cliente.
+2. Faça `free(nomes[i])`, porque o nome é um bloco.
+3. Copie `nomes[k] = nomes[k + 1]` e `centavos[k] = centavos[k + 1]` para `k` de `i` até
+   `qtd - 2`.
+4. Faça `(*qtd)--`.
+
+É um `free` só: os ponteiros que subiram continuam apontando para os mesmos blocos.
 
 </details>
 
@@ -73,10 +77,10 @@ uma matriz 3 x 4 preenchida com `i * 4 + j` e mostre `m[2][3]`.
 
 <details><summary>Resposta</summary>
 
-`m[2][3]` vale **11**. Para liberar: `free(m[0])` (é o endereço do bloco de
-dados) e `free(m)`. Dois `malloc`, dois `free`, dados contíguos e a notação
-`m[i][j]` preservada. Cuidado: `free(m[1])` seria um erro, porque `m[1]` não
-veio de um `malloc`.
+`m[2][3]` vale **11**. Para liberar: `free(m[0])` (é o endereço do bloco de dados) e `free(m)`.
+São dois `malloc` e dois `free`. Os dados ficam contíguos, quer dizer, juntos num bloco só, e
+você continua escrevendo `m[i][j]`. Cuidado: `free(m[1])` seria um erro, porque `m[1]` não veio
+de um `malloc`.
 
 </details>
 
@@ -101,10 +105,10 @@ posicoes: 10 (matriz cheia: 16)
   25  40  22   0
 ```
 
-Dica: preencha com dois laços, `j` indo só até `i`, gravando
-`d[indice(i, j)] = dist[i][j]`. Na hora de imprimir, os dois laços vão até
-`n` e o `indice` cuida da metade de cima: `(1, 3)` vira `(3, 1)`, índice
-3 * 4 / 2 + 1 = 7. Com n = 1000, a economia passa de 499 mil posições.
+Dica: preencha com dois laços, com `j` indo só até `i`, gravando
+`d[indice(i, j)] = dist[i][j]`. Na hora de imprimir, os dois laços vão até `n` e o `indice`
+resolve a metade de cima: `(1, 3)` vira `(3, 1)`, índice 3 * 4 / 2 + 1 = 7. Com n = 1000, a
+economia passa de 499 mil posições.
 
 </details>
 
@@ -129,11 +133,10 @@ best fit:
   55: falhou (livres 40 e 30)
 ```
 
-Dica: para cada pedido, percorra os dois blocos guardando o índice escolhido
-(começando em -1); no first fit pare no primeiro que serve, no best fit troque
-a escolha quando achar um bloco que serve e é menor. Escolher "o mais justo"
-nem sempre é o melhor: deixa sobras pequenas demais. Os `malloc` reais usam
-variações de first fit com listas por tamanho.
+Dica: para cada pedido, passe pelos dois blocos guardando o índice escolhido (comece em -1). No
+first fit, pare no primeiro bloco que serve. No best fit, troque a escolha quando achar um bloco
+que serve e é menor. Escolher o bloco mais justo nem sempre é o melhor, porque deixa sobras
+pequenas demais. Os `malloc` reais usam variações de first fit com listas por tamanho.
 
 </details>
 
@@ -158,11 +161,11 @@ livres: 700, maior pedaco contiguo: 700
 D (250) em 300
 ```
 
-Dica: no `aloca`, conte uma "corrida" de livres (zere ao achar uma posição
-ocupada); quando ela chegar a `tam`, o bloco começa em `i - tam + 1`. Há 300
-bytes livres, mas em dois pedaços (200 onde era B e 100 no fim), e um bloco
-precisa ser contíguo: é a **fragmentação externa**. Liberando C, os pedaços
-se juntam num de 700.
+Dica: no `aloca`, conte quantas posições livres seguidas você já viu (zere a conta ao achar uma
+posição ocupada). Quando a conta chegar a `tam`, o bloco começa em `i - tam + 1`. Há 300 bytes
+livres, mas em dois pedaços (200 em que estava B e 100 no fim), e um bloco precisa ser contíguo,
+quer dizer, um pedaço só. Isso é a **fragmentação externa**. Quando você libera C, os pedaços se
+juntam num de 700.
 
 </details>
 
@@ -172,10 +175,9 @@ devolve uma string nova com `s` repetida `n` vezes. Quantos bytes
 
 <details><summary>Resposta</summary>
 
-`"ababab"` precisa de 2 * 3 + 1 = **7** bytes. Com n = 0, 1 byte só com o
-`'\0'`: uma string vazia válida, que quem chama também precisa liberar.
-Monte com `strcpy` no primeiro e `strcat` nos seguintes, ou copiando com um
-índice.
+`"ababab"` precisa de 2 * 3 + 1 = **7** bytes. Com n = 0, a função pede 1 byte, só para o
+`'\0'`. É uma string vazia válida, e quem chama também precisa liberá-la. Monte o texto com
+`strcpy` na primeira cópia e `strcat` nas seguintes, ou copie letra por letra com um índice.
 
 </details>
 
@@ -206,11 +208,11 @@ remove: qtd 4 cap 16
 remove: qtd 3 cap 8
 ```
 
-Dica: a função recebe `int **v` porque o `realloc` pode mudar o endereço do
-bloco; use um ponteiro temporário e só troque `*v` se ele não for `NULL`. No
-`remove_fim`, depois de `(*qtd)--`, teste `*cap > 1 && *qtd < *cap / 4`. O
-"um quarto" (e não "metade") evita o vai e vem: com metade, um insere e um
-remove alternados na fronteira fariam um `realloc` a cada operação.
+Dica: a função recebe `int **v` porque o `realloc` pode mudar o endereço do bloco. Use um
+ponteiro temporário e só troque `*v` se ele não for `NULL`. No `remove_fim`, depois de
+`(*qtd)--`, teste `*cap > 1 && *qtd < *cap / 4`. O teste usa "um quarto" (e não "metade") para
+evitar o vai e vem. Com metade, um insere e um remove alternados bem no limite fariam um
+`realloc` a cada operação.
 
 </details>
 
@@ -233,18 +235,18 @@ Anote o que aparece. Depois conserte: guarde o valor de `b[0]` numa variável
 
 <details><summary>Resposta</summary>
 
-A primeira versão mostra `0` e cai no `b[0]`: o compilador já avisa
-`pointer 'b' used after 'free'` e o ASan acusa
-`ERROR: AddressSanitizer: heap-use-after-free`. A consertada mostra:
+A primeira versão mostra `0` e para no `b[0]`. O compilador já avisa
+`pointer 'b' used after 'free'`, e o ASan acusa
+`ERROR: AddressSanitizer: heap-use-after-free`. A versão consertada mostra:
 
 ```
 guardado = 5
 a == NULL: 1, b == NULL: 1
 ```
 
-Dica: `a = NULL` muda só a variável `a`; `b` continua com o endereço do bloco
-liberado (um ponteiro solto). Zerar o ponteiro ajuda, mas não substitui saber
-**quem é o dono** do bloco.
+Dica: `a = NULL` muda só a variável `a`. A variável `b` continua com o endereço do bloco liberado
+(é um ponteiro solto). Zerar o ponteiro ajuda, mas você ainda precisa saber **quem é o dono** do
+bloco.
 
 </details>
 
@@ -266,10 +268,10 @@ Direct leak of 12000 byte(s) in 500 object(s) allocated from:
     #1 ... in tarefa ...
 ```
 
-O seu contador e o LeakSanitizer batem: 500 chamadas ímpares × 24 = 12000
-bytes em 500 blocos, com a linha do `malloc` apontada. Consertado (`free`
-sempre), sai só `bytes sem free: 0`, sem relatório. Dica: num servidor que
-roda essa função 1 milhão de vezes por dia, são 12 MB por dia.
+O seu contador e o LeakSanitizer mostram o mesmo número: 500 chamadas ímpares × 24 = 12000 bytes
+em 500 blocos, com a linha do `malloc` indicada. Na versão consertada (`free` sempre), sai só
+`bytes sem free: 0`, sem relatório. Dica: num servidor que roda essa função 1 milhão de vezes por
+dia, são 12 MB por dia.
 
 </details>
 
@@ -280,10 +282,9 @@ exato.
 
 <details><summary>Resposta</summary>
 
-`dividir` com `' '` dá 5 pedaços. O tamanho final é a soma dos `strlen` (15)
-mais 4 espaços mais o `'\0'`: **20 bytes**, o mesmo tamanho da frase original.
-Monte percorrendo os pedaços do último para o primeiro. No fim, libere os 5
-pedaços, o vetor deles e a frase nova.
+`dividir` com `' '` dá 5 pedaços. O tamanho final é a soma dos `strlen` (15) mais 4 espaços mais
+o `'\0'`: **20 bytes**, o mesmo tamanho da frase original. Monte a frase passando pelos pedaços
+do último para o primeiro. No fim, libere os 5 pedaços, o vetor deles e a frase nova.
 
 </details>
 
@@ -316,10 +317,10 @@ void registra(int n) {
 
 <details><summary>Gabarito</summary>
 
-**(C)**. Global e `static` moram nos **dados** (alocação estática) e duram o
-programa todo. Parâmetro e local moram na **pilha** (alocação automática).
-O bloco do `malloc` mora no **heap** (alocação dinâmica). A variável
-`v` está na pilha; o bloco para onde ela aponta, no heap. Veja 0053.
+**(C)**. Variável global e variável `static` moram nos **dados** (alocação estática) e duram o
+programa todo. Parâmetro e variável local moram na **pilha** (alocação automática). O bloco do
+`malloc` mora no **heap** (alocação dinâmica). Atenção: a variável `v` está na pilha, e o bloco
+para onde ela aponta está no heap. Veja 0053.
 
 </details>
 
@@ -338,7 +339,7 @@ O bloco do `malloc` mora no **heap** (alocação dinâmica). A variável
 
 <details><summary>Gabarito</summary>
 
-**(B).** I é verdadeira: só o `calloc` inicializa com zeros. II é falsa: o `free` não altera `p`, que passa a apontar para memória devolvida (ponteiro solto). III e IV são verdadeiras. Por isso o `realloc` usa um ponteiro auxiliar: `v = realloc(v, ...)` perde o bloco antigo se falhar. Veja 0055.
+**(B).** I é verdadeira: só o `calloc` entrega o bloco com zeros. II é falsa: o `free` não muda `p`, que passa a apontar para memória devolvida (ponteiro solto). III e IV são verdadeiras. Por causa da III, use um ponteiro auxiliar com o `realloc`: `v = realloc(v, ...)` perde o bloco antigo se falhar. Veja 0055.
 
 </details>
 
@@ -353,10 +354,10 @@ O bloco do `malloc` mora no **heap** (alocação dinâmica). A variável
 
 <details><summary>Gabarito</summary>
 
-**(E)**. Se o `realloc` falha, devolve `NULL` e **o bloco antigo continua
-vivo**. Em (B), `v = NULL` apaga o único endereço dele: vazamento. (A)
-esquece o `sizeof`. (C) usa o ponteiro depois do `free`. (D) ignora que o
-bloco pode ter mudado de endereço. Veja 0055.
+**(E)**. Se o `realloc` falha, ele devolve `NULL` e **o bloco antigo continua vivo**. Em (B),
+a atribuição faz `v = NULL` e você perde o único endereço do bloco: é um vazamento. (A)
+esquece o `sizeof`. (C) usa o ponteiro depois do `free`. (D) ignora que o bloco pode ter mudado
+de endereço. Veja 0055.
 
 </details>
 
@@ -380,9 +381,9 @@ free(p);
 
 <details><summary>Gabarito</summary>
 
-**(D)**. Cada volta sobrescreve `p` com um endereço novo, e os dois blocos
-anteriores ficam sem ninguém que os aponte. O `free` final libera só o
-terceiro. O ASan mostra `20 byte(s) leaked in 2 allocation(s)`. Veja 0057.
+**(D)**. Cada volta grava um endereço novo em `p`. Os dois blocos anteriores ficam sem nenhum
+ponteiro que guarde o endereço deles. O `free` final libera só o terceiro. O ASan mostra
+`20 byte(s) leaked in 2 allocation(s)`. Veja 0057.
 
 </details>
 
@@ -398,10 +399,11 @@ elementos, quantos `realloc` foram feitos e qual é a capacidade final?
 
 <details><summary>Gabarito</summary>
 
-**(A)**. A capacidade passa por 1, 2, 4, 8, 16, 32, 64, 128: sete
-dobras. As cópias somam 1 + 2 + ... + 64 = 127 < 2 · 100, então o custo total
-das inserções é O(n) e o custo **amortizado** de cada uma é O(1). Crescer
-de 1 em 1 faria 99 `realloc` e custo total O(n²). Veja 0055.
+**(A)**. A capacidade passa por 1, 2, 4, 8, 16, 32, 64, 128: sete dobras. As cópias somam
+1 + 2 + ... + 64 = 127 < 2 · 100. Por isso o custo total das inserções é O(n), e o custo
+**amortizado** de cada uma, quer dizer, o custo médio por inserção, é O(1). Crescer de 1 em 1
+faria 99 `realloc` e custo total O(n²), porque cada `realloc` pode copiar o vetor inteiro. Veja
+0055.
 
 </details>
 
@@ -417,8 +419,8 @@ elemento da linha 2, coluna 3 (contando de 0)?
 
 <details><summary>Gabarito</summary>
 
-**(C)**. Linha após linha (*row-major*): `i * colunas + j` = 2 · 4 + 3 = 11.
-O 12 já está fora do bloco, que vai de 0 a 11. Veja 0056.
+**(C)**. O bloco guarda linha após linha (*row-major*). A conta é `i * colunas + j` = 2 · 4 + 3
+= 11. O 12 já está fora do bloco, que vai de 0 a 11. Veja 0056.
 
 </details>
 
@@ -437,7 +439,7 @@ O 12 já está fora do bloco, que vai de 0 a 11. Veja 0056.
 
 <details><summary>Gabarito</summary>
 
-**(E).** I é verdadeira: uma chamada para o vetor de ponteiros e uma por linha. II é verdadeira: se `m` for liberado antes, os endereços das linhas se perdem e elas vazam. III é falsa: cada `malloc` pode cair num lugar diferente do heap. IV é verdadeira: é a variante de bloco único, indexada por `i * C + j`. Veja 0056.
+**(E).** I é verdadeira: uma chamada para o vetor de ponteiros e uma por linha. II é verdadeira: se você liberar `m` antes, perde os endereços das linhas e elas vazam. III é falsa: cada `malloc` pode cair num lugar diferente do heap. IV é verdadeira: é o bloco único, em que o elemento `(i, j)` fica em `i * C + j`. Veja 0056.
 
 </details>
 
@@ -453,10 +455,10 @@ ponteiro de 8), o que há de errado em
 
 <details><summary>Gabarito</summary>
 
-**(A)**. O vetor guarda `int *`, de 8 bytes. Com `sizeof(int)` o bloco tem
+**(A)**. O vetor guarda `int *`, e cada um tem 8 bytes. Com `sizeof(int)` o bloco fica com
 metade do tamanho certo, e gravar `m[1]` já passa do fim. Escrever
-`malloc(3 * sizeof *m)` evita o erro. (D) é falsa: `void *` converte sozinho
-para qualquer ponteiro de dado. Veja 0056.
+`malloc(3 * sizeof *m)` evita o erro. (D) é falsa: `void *` vira sozinho qualquer ponteiro de
+dado. Veja 0056.
 
 </details>
 
@@ -483,10 +485,11 @@ int main(void) {
 
 <details><summary>Gabarito</summary>
 
-**(D)**. `v` mora no frame de `cria`, na pilha, e o frame some no `return`.
-O gcc avisa (`function returns address of local variable`) e, na prática,
-devolve `NULL` de propósito. O conserto é alocar com `malloc` (e o `main`
-dar `free`) ou receber o vetor como parâmetro. Veja 0053.
+**(D)**. `v` mora no quadro (*frame*) de `cria`, na pilha, e o quadro some no `return`. Por isso
+`p` recebe o endereço de um lugar que já não existe. O gcc avisa
+(`function returns address of local variable`) e, na prática, devolve `NULL` de propósito. Para
+consertar, aloque com `malloc` (e o `main` dá o `free`) ou receba o vetor como parâmetro. Veja
+0053.
 
 </details>
 

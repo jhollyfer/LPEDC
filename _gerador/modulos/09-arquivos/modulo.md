@@ -1,9 +1,9 @@
 # Módulo 09 · Arquivos e linha de comando
 
-Como fazer o programa **lembrar** depois de terminar: arquivos texto, arquivos
-binários com acesso direto a um registro e argumentos da linha de comando.
-Depende de structs (módulo 08), `fgets` (0042) e ponteiros; prepara o módulo
-10 e a busca binária em disco (0090).
+Este módulo mostra como o programa **guarda dados** para depois que ele termina: arquivos texto,
+arquivos binários com acesso direto a um registro e argumentos da linha de comando. Ele depende
+de structs (módulo 08), `fgets` (0042) e ponteiros. Ele prepara o módulo 10 e a busca binária em
+disco (0090).
 
 ## O que você vai aprender
 
@@ -16,17 +16,16 @@ Depende de structs (módulo 08), `fgets` (0042) e ponteiros; prepara o módulo
 
 ## Antes de começar
 
-Os exemplos gravam em `/tmp` e quase todos apagam o arquivo no fim com
-`remove`; quando um o deixa lá, o comentário avisa. Nenhum depende de arquivo
-pré-existente. Para passar argumentos, escreva-os depois do executável:
+Os exemplos gravam em `/tmp`, e quase todos apagam o arquivo no fim com `remove`. Quando um
+exemplo deixa o arquivo lá, o comentário avisa. Nenhum exemplo precisa de um arquivo que já
+exista. Para passar argumentos, escreva-os depois do executável:
 
 ```bash
 gcc ~/LPEDC/material/A137.c -o ~/LPEDC/material/A137 && ~/LPEDC/material/A137 -r 7 -a 4
 ```
 
-Duas ferramentas mostram o que os programas gravam: `od -A d -t x1 arquivo`
-(bytes em hexadecimal, já vem no sistema) e o `strace` (chamadas ao sistema,
-como cada `write`):
+Duas ferramentas mostram o que os programas gravam. O `od -A d -t x1 arquivo` mostra os bytes em
+hexadecimal e já vem no sistema. O `strace` mostra as chamadas ao sistema, como cada `write`:
 
 ```bash
 sudo pacman -S strace       # Arch Linux
@@ -43,7 +42,7 @@ sudo apt install strace     # Debian / Ubuntu
 
 ## Desafios do módulo
 
-Problemas do médio ao difícil. Crie os arquivos de teste com
+Os problemas vão do médio ao difícil. Crie os arquivos de teste com
 `printf '...' > /tmp/teste.txt`.
 
 **1. O seu `cp`.** Escreva `copia <origem> <destino>`, que copia qualquer
@@ -55,9 +54,9 @@ quantos bytes copiou. Teste copiando o próprio executável e comparando com
 
 Abra a origem com `"rb"` e o destino com `"wb"`. Se o segundo `fopen` falhar,
 feche o primeiro. O laço é `while ((c = fgetc(ent)) != EOF) { fputc(c, sai);
-n++; }` com `int c`. Com `char c`, um byte 0xFF no meio do arquivo vira -1, o
-laço para antes da hora e a cópia de um executável sai cortada. Use o modo
-`b` para funcionar no Windows também.
+n++; }` com `int c`. Com `char c`, um byte 0xFF no meio do arquivo vira -1, que é igual ao `EOF`.
+O laço para antes da hora e a cópia de um executável sai cortada. Use o modo `b` para o programa
+funcionar no Windows também.
 
 </details>
 
@@ -67,11 +66,10 @@ Para `printf 'um\ndois\ntres\n'`, a saída é `tres`, `dois`, `um`.
 
 <details><summary>Resposta</summary>
 
-Leia com `fgets` e guarde cada linha num vetor de `char *` que cresce com
-`realloc` (dobrando a capacidade), com uma cópia de cada linha feita com
-`malloc` + `strcpy`. Depois imprima do último para o primeiro e libere cada
-linha e o vetor. Outro caminho, sem guardar tudo: anote com `ftell` onde cada
-linha começa e depois volte com `fseek`.
+Leia com `fgets` e guarde cada linha num vetor de `char *` que cresce com `realloc` (dobrando a
+capacidade). Cada linha guardada é uma cópia feita com `malloc` + `strcpy`. Depois imprima da
+última linha para a primeira e libere cada linha e o vetor. Há outro jeito, sem guardar tudo:
+anote com `ftell` em que byte cada linha começa e depois volte a cada uma com `fseek`.
 
 </details>
 
@@ -81,9 +79,9 @@ que aparecem. Para um arquivo com `Banana`, a saída é `a: 3`, `b: 1`, `n: 2`.
 
 <details><summary>Resposta</summary>
 
-Um `int freq[26] = {0}`, um laço com `fgetc` e, para cada `c` com
-`isalpha(c)`, `freq[tolower(c) - 'a']++`. Letras acentuadas em UTF-8 ocupam 2
-bytes que não são letras ASCII, então ficam de fora: isso é esperado.
+Use um `int freq[26] = {0}` e um laço com `fgetc`. Para cada `c` com `isalpha(c)`, faça
+`freq[tolower(c) - 'a']++`. Letras acentuadas em UTF-8 ocupam 2 bytes que não são letras ASCII.
+Por isso elas ficam de fora, e esse é o resultado esperado.
 
 </details>
 
@@ -95,8 +93,8 @@ continuam.
 <details><summary>Resposta</summary>
 
 Para cada `argv[i]`, de 1 a `argc - 1`: `fopen` com `"rb"`, `fseek(f, 0,
-SEEK_END)`, `ftell(f)`, `fclose`. Se o `fopen` falhar, `perror(argv[i])` e
-`continue`. O código de saída pode ser 1 se algum falhou, como faz o `ls`.
+SEEK_END)`, `ftell(f)`, `fclose`. Se o `fopen` falhar, chame `perror(argv[i])` e `continue`. O
+código de saída pode ser 1 se algum arquivo falhou, como faz o `ls`.
 
 </details>
 
@@ -106,11 +104,11 @@ código 4321 lendo o mínimo possível de registros. No máximo, quantos `fread`
 
 <details><summary>Resposta</summary>
 
-Busca binária com `fseek`: `ini = 0`, `fim = 999`; leia o registro do `meio`
-com `fseek(f, meio * (long) sizeof(Registro), SEEK_SET)` e um `fread`; compare
-e corte metade. São no máximo **10 leituras**, porque 2¹⁰ = 1024 ≥ 1000. Isso
-depende de os registros terem tamanho fixo: num arquivo texto, você não sabe
-onde fica o "meio".
+Use a busca binária com `fseek`. Comece com `ini = 0` e `fim = 999`. Leia o registro do `meio`
+com `fseek(f, meio * (long) sizeof(Registro), SEEK_SET)` e um `fread`. Compare o código e
+descarte a metade que não serve. São no máximo **10 leituras**, porque 2¹⁰ = 1024 ≥ 1000. Isso
+só funciona porque os registros têm tamanho fixo. Num arquivo texto, você não sabe em que byte
+fica o "meio".
 
 </details>
 
@@ -121,9 +119,9 @@ memória.
 
 <details><summary>Resposta</summary>
 
-Abra com `"rb+"`. Para cada registro: `fread`, `p.preco *= 1.10`,
-`fseek(f, -(long) sizeof p, SEEK_CUR)` para voltar, `fwrite`, e um
-`fseek(f, 0, SEEK_CUR)` antes do próximo `fread`: o C exige um
+Abra com `"rb+"`. Para cada registro, faça nesta ordem: `fread`, `p.preco *= 1.10`,
+`fseek(f, -(long) sizeof p, SEEK_CUR)` para voltar ao começo do registro, `fwrite`, e um
+`fseek(f, 0, SEEK_CUR)` antes do próximo `fread`. Esse último `fseek` existe porque o C exige um
 posicionamento entre escrever e ler no mesmo `FILE`. Sem a volta, o `fwrite`
 gravaria por cima do registro **seguinte**.
 
@@ -136,10 +134,14 @@ ordem, lendo cada arquivo uma vez só. Com `1 4 9` e `2 3 10`, sai
 
 <details><summary>Resposta</summary>
 
-Leia o primeiro número de cada arquivo. Enquanto os dois tiverem número,
-grave o menor e leia o próximo **daquele** arquivo. Quando um acabar, copie o
-resto do outro. É a etapa de intercalação do merge sort (assunto 0094), e é
-assim que se ordena um arquivo maior que a RAM.
+Faça assim:
+
+1. Leia o primeiro número de cada arquivo.
+2. Enquanto os dois tiverem número, grave o menor e leia o próximo **daquele** arquivo.
+3. Quando um arquivo acabar, copie o resto do outro.
+
+É a etapa de intercalação do merge sort (assunto 0094). É também o jeito de ordenar um arquivo
+maior que a RAM.
 
 </details>
 
@@ -163,10 +165,10 @@ binario:
 ```
 
 Dica: tire o `'\n'` do `fgets` antes de imprimir, e use `fseek(f, 0,
-SEEK_SET)` entre escrever e ler. No texto, a linha nova tem 11 bytes, ocupa os
-7 da linha da Ana e os 4 primeiros da Bia (`Bia `) e sobra o `31` solto:
-arquivo não "abre espaço" no meio, escrever é sempre sobrescrever. Com
-registros de tamanho fixo, o novo valor ocupa exatamente os bytes do antigo.
+SEEK_SET)` entre escrever e ler. No texto, a linha nova tem 11 bytes. Ela ocupa os 7 bytes da
+linha da Ana e os 4 primeiros da linha da Bia (`Bia `), e sobra o `31` sozinho. Um arquivo não
+abre espaço no meio: escrever é sempre gravar por cima. Com registros de tamanho fixo, o valor
+novo ocupa exatamente os bytes do antigo.
 
 </details>
 
@@ -177,10 +179,9 @@ saída 0 se iguais, 1 se diferentes.
 
 <details><summary>Resposta</summary>
 
-Leia os dois com `fgetc` no mesmo laço, contando a posição. Pare quando os
-bytes forem diferentes ou quando um dos dois for `EOF`. Se só um acabou, os
-arquivos diferem no tamanho: um é o começo do outro. Se os dois acabaram
-juntos, são iguais.
+Leia os dois arquivos com `fgetc` no mesmo laço, contando a posição. Pare quando os bytes forem
+diferentes ou quando um dos dois for `EOF`. Se só um arquivo acabou, os dois diferem no tamanho:
+um é o começo do outro. Se os dois acabaram juntos, são iguais.
 
 </details>
 
@@ -198,20 +199,20 @@ binario: 4000000 bytes
 o texto ocupa 72.2% a mais
 ```
 
-Dica: escreva uma `long tamanho(const char *nome)` que abre com `"rb"`, vai
-ao fim com `fseek(f, 0, SEEK_END)` e devolve o `ftell`. A conta bate com o
-papel: binário é 1.000.000 × 4; texto é 10 × 1 + 90 × 2 + 900 × 3 + 9.000 × 4
-+ 90.000 × 5 + 900.000 × 6 dígitos, mais 1.000.000 de `\n`. Para números
-pequenos o texto até ganha (`7\n` tem 2 bytes); para grandes, o binário ganha.
+Dica: escreva uma `long tamanho(const char *nome)` que abre com `"rb"`, vai ao fim com
+`fseek(f, 0, SEEK_END)` e devolve o `ftell`. O resultado é o mesmo da conta no papel. O binário
+tem 1.000.000 × 4 bytes. O texto tem 10 × 1 + 90 × 2 + 900 × 3 + 9.000 × 4
++ 90.000 × 5 + 900.000 × 6 dígitos, mais 1.000.000 de `\n`. Para números pequenos o texto ocupa
+menos (`7\n` tem 2 bytes). Para números grandes, o binário ocupa menos.
 
 </details>
 
 ## Questões no estilo da prova
 
-Formato da prova do mestrado do PPGI/UFAM. Resolva no papel, marque uma letra
-e só depois abra o gabarito. Os trechos foram compilados com
-`gcc -std=c17 -Wall -Wextra` e rodados no Linux. Neles, a conferência de `NULL`
-depois do `fopen` foi omitida para encurtar; no seu código, é obrigatória.
+Formato da prova do mestrado do PPGI/UFAM. Resolva no papel, marque uma letra e só depois abra o
+gabarito. Os trechos foram compilados com `gcc -std=c17 -Wall -Wextra` e rodados no Linux. Para
+encurtar, eles não conferem o `NULL` depois do `fopen`. No seu código, essa conferência é
+obrigatória.
 
 **Questão 1.** Sobre arquivos em C, considere as afirmações e marque a alternativa CORRETA.
 
@@ -249,8 +250,8 @@ f = fopen("g.txt", "a");       fprintf(f, "z");   fclose(f);
 
 <details><summary>Gabarito</summary>
 
-**(B)**. O segundo `"w"` zera o arquivo e joga fora o `abcde`. Depois dele
-ficam `xy` e o `z` acrescentado no fim. Veja 0067.
+**(B)**. O segundo `"w"` apaga o conteúdo do arquivo, e o `abcde` se perde. Depois dele ficam o
+`xy` e o `z`, acrescentado no fim. Veja 0067.
 
 </details>
 
@@ -272,9 +273,9 @@ size_t n = fwrite(v, sizeof(int), 3, b);
 
 <details><summary>Gabarito</summary>
 
-**(A)**. O `fwrite` devolve **quantos itens** gravou (3), não quantos
-bytes. No texto, cada número vira seus dígitos mais o `\n`: 2 + 3 + 5 = 10
-bytes. No binário, cada `int` ocupa sempre 4 bytes: 12. Veja 0068.
+**(A)**. O `fwrite` devolve **quantos itens** gravou (3), não quantos bytes. No texto, cada
+número vira os seus dígitos mais o `\n`: 2 + 3 + 5 = 10 bytes. No binário, cada `int` ocupa
+sempre 4 bytes: 12. Veja 0068.
 
 </details>
 
@@ -296,9 +297,8 @@ qual registro está em `p` (contando de 0) e quanto vale `ftell(f)`?
 
 <details><summary>Gabarito</summary>
 
-**(E)**. O registro `i` começa no byte `i * 32`: o 3 começa no 96. O `fread`
-lê 32 bytes e deixa a posição no fim do que leu, 128, que é o começo do
-registro 4. Veja 0068.
+**(E)**. O registro `i` começa no byte `i * 32`, então o registro 3 começa no byte 96. O `fread`
+lê 32 bytes e deixa a posição no fim do que leu, 128, que é o começo do registro 4. Veja 0068.
 
 </details>
 
@@ -317,7 +317,7 @@ registro 4. Veja 0068.
 
 <details><summary>Gabarito</summary>
 
-**(D).** I é verdadeira. II é falsa: as linhas não têm tamanho fixo, então não há conta para chegar à linha `k`. III é verdadeira, e é por isso que a busca binária direto no arquivo funciona. IV é verdadeira: testar `feof` antes de ler leva à volta extra clássica. Veja 0067 e 0068.
+**(D).** I é verdadeira. II é falsa: as linhas não têm tamanho fixo, então não existe conta para chegar à linha `k`. III é verdadeira, e é por isso que a busca binária direto no arquivo funciona. IV é verdadeira: quem testa `feof` antes de ler faz uma volta a mais no laço. Veja 0067 e 0068.
 
 </details>
 
@@ -346,10 +346,10 @@ while (fscanf(f, "%19s %lf", nome, &preco) == 2) lidos++;
 
 <details><summary>Gabarito</summary>
 
-**(B)**. O `fscanf` devolve quantos campos converteu. Nas duas primeiras
-linhas, 2. Na terceira, `x` não é número: devolve 1, o laço para e `leite`
-nem é lido. Com `!= EOF` no lugar de `== 2`, o laço daria 5 voltas e
-"leria" `cafe` e `x` com o preço velho (8.90) ainda em `preco`. Veja 0067.
+**(B)**. O `fscanf` devolve quantos campos converteu. Nas duas primeiras linhas, devolve 2. Na
+terceira, `x` não é número: ele devolve 1, o laço para e `leite` nem é lido. Com `!= EOF` no
+lugar de `== 2`, o laço daria 5 voltas e "leria" `cafe` e `x` com o preço antigo (8.90) ainda em
+`preco`. Veja 0067.
 
 </details>
 
@@ -371,9 +371,8 @@ int main(int argc, char *argv[]) {
 
 <details><summary>Gabarito</summary>
 
-**(D)**. `argv[0]` é o nome do programa, então são 4 argumentos. `argv[2]`
-é `"25.90"` (texto, não número) e `argv[3][1]` é o segundo caractere de
-`"maria"`. Veja 0069.
+**(D)**. `argv[0]` é o nome do programa, então `argc` vale 4. `argv[2]` é `"25.90"` (texto, não
+número). `argv[3][1]` é o segundo caractere de `"maria"`. Veja 0069.
 
 </details>
 
@@ -390,11 +389,10 @@ cerca de quantas leituras?
 
 <details><summary>Gabarito</summary>
 
-**(A)**. Cada leitura descarta metade dos registros que sobram, e
-2²⁰ = 1.048.576 ≥ 1.000.000: no máximo ⌊log₂ n⌋ + 1 = 20 leituras. Isso só
-funciona porque o registro `i` está no byte `i * sizeof(registro)`. Num
-arquivo texto, com linhas de tamanhos diferentes, não dá para pular para o
-meio. Veja 0068 e 0090.
+**(A)**. Cada leitura descarta metade dos registros que sobram, e 2²⁰ = 1.048.576 ≥ 1.000.000.
+Por isso são no máximo ⌊log₂ n⌋ + 1 = 20 leituras. Isso só funciona porque o registro `i` está
+no byte `i * sizeof(registro)`. Num arquivo texto, com linhas de tamanhos diferentes, não dá
+para pular para o meio. Veja 0068 e 0090.
 
 </details>
 
@@ -414,10 +412,9 @@ typedef struct { char *nome; int idade; } Cliente;
 
 <details><summary>Gabarito</summary>
 
-**(E)**. O `fwrite` copia os bytes da struct, e o campo `nome` é um
-endereço (8 bytes num sistema de 64 bits). O texto apontado nunca vai para o
-arquivo. Para gravar em binário, use `char nome[40]` dentro da struct.
-Veja 0068.
+**(E)**. O `fwrite` copia os bytes da struct, e o campo `nome` é um endereço (8 bytes num
+sistema de 64 bits). O texto para onde ele aponta nunca vai para o arquivo. Para gravar em
+binário, use `char nome[40]` dentro da struct. Veja 0068.
 
 </details>
 
@@ -433,11 +430,10 @@ abertura serve?
 
 <details><summary>Gabarito</summary>
 
-**(C)**. `"rb+"` abre para leitura **e** escrita sem apagar nada: dá para
-`fseek` até o registro, `fread`, alterar e `fwrite` por cima (com um `fseek`
-entre a leitura e a escrita). `"wb"` e `"wb+"` apagam o arquivo. `"ab"`
-escreve sempre no fim, mesmo depois de um `fseek`. `"rb"` não deixa
-escrever. Veja 0068 e 0070.
+**(C)**. `"rb+"` abre para leitura **e** escrita sem apagar nada. Com ele você faz `fseek` até o
+registro, `fread`, muda o preço e grava por cima com `fwrite` (com um `fseek` entre a leitura e
+a escrita). `"wb"` e `"wb+"` apagam o arquivo. `"ab"` escreve sempre no fim, mesmo depois de um
+`fseek`. `"rb"` não deixa escrever. Veja 0068 e 0070.
 
 </details>
 

@@ -1,37 +1,31 @@
 ## 0065 · Bits, máscaras e flags
 
-O `ls -l` mostra `-rwxr-xr-x` ao lado de cada arquivo, e o comando
-`chmod 755` muda isso. O 755 tem explicação: cada permissão (ler, escrever,
-executar) é **um bit**, um sim ou não guardado numa casa de um número. Para
-entender esse número e mexer nele, você precisa ver o inteiro como o
-processador vê: uma fileira de zeros e uns.
+O `ls -l` mostra `-rwxr-xr-x` ao lado de cada arquivo, e o comando `chmod 755` muda isso. O 755
+tem explicação: cada permissão (ler, escrever, executar) é **um bit**, um sim ou não guardado
+numa casa de um número. Para entender esse número e mexer nele, você precisa ver o inteiro como
+o processador vê: uma fileira de zeros e uns.
 
-Um **bit** é 0 ou 1, e oito bits formam um **byte**. Um inteiro na memória é
-uma fileira de bits em **base 2**: cada casa vale o dobro da casa à direita,
-1, 2, 4, 8, 16 e assim por diante. Para ler um binário, some as casas que têm
-1: `0110` é 4 + 2 = 6. Para escrever 13 em binário, tire a maior casa que
-cabe e repita com o resto: 13 = 8 + 4 + 1 = `1101`. Os bits se numeram da
-direita para a esquerda, a partir do **bit 0**, o que vale 1 (FEOFILOFF,
-2009, ap. C). O assunto 0003 tem a revisão completa.
+Um **bit** é 0 ou 1, e oito bits formam um **byte**. Um inteiro na memória é uma fileira de bits
+em **base 2**: cada casa vale o dobro da casa à direita, 1, 2, 4, 8, 16 e assim por diante. Para
+ler um binário, some as casas que têm 1: `0110` é 4 + 2 = 6. Para escrever 13 em binário, tire a
+maior casa que cabe e repita com o resto: 13 = 8 + 4 + 1 = `1101`. Os bits são numerados da
+direita para a esquerda, a partir do **bit 0**, que é o que vale 1 (FEOFILOFF, 2009, ap. C). O
+assunto 0003 tem a revisão completa.
 
-Binário fica comprido rápido, e há dois atalhos. Na **base 16**
-(hexadecimal), os dígitos vão de 0 a 9 e de A a F (10 a 15), e cada dígito
-vale **exatamente 4 bits**: `1110 1101` = `0xED` = 237. Na **base 8**
-(octal), cada dígito vale **3 bits**, e por isso ele aparece nas permissões,
-que vêm em grupos de três. No C, `0x` começa um hexadecimal e um **zero à
-esquerda** começa um octal: `0755` é octal e vale 493, não 755 (BACKES,
-2013).
+Um número em binário fica comprido rápido, e há dois atalhos. Na **base 16** (hexadecimal), os
+dígitos vão de 0 a 9 e de A a F (10 a 15), e cada dígito vale **exatamente 4 bits**:
+`1110 1101` = `0xED` = 237. Na **base 8** (octal), cada dígito vale **3 bits**. Por isso o octal
+aparece nas permissões, que vêm em grupos de três. No C, `0x` começa um hexadecimal e um **zero à
+esquerda** começa um octal: `0755` é octal e vale 493, não 755 (BACKES, 2013).
 
-Para mexer nesses bits, o C tem os **operadores bit a bit**, que agem casa
-por casa, comparando o bit 0 de um número com o bit 0 do outro, o bit 1 com o
-bit 1, e assim por diante (BACKES, 2013). O `&` (E) dá 1 só se os dois bits
-são 1; o `|` (OU) dá 1 se algum deles é 1; o `^` (OU exclusivo) dá 1 se os
-bits são diferentes; o `~` (NÃO) inverte cada bit de um número só. Os
-deslocamentos empurram a fileira: `a << 1` anda uma casa para a esquerda e
-multiplica por 2; `a >> 1` anda para a direita e divide por 2, com divisão
-inteira. Daí sai uma expressão que você vai usar sempre: `1u << n` é o
-número com só o bit `n` ligado. A tabela resume, com `a = 0110` (6) e
-`b = 0011` (3):
+Para mexer nesses bits, o C tem os **operadores bit a bit**. Eles trabalham casa por casa:
+comparam o bit 0 de um número com o bit 0 do outro, o bit 1 com o bit 1, e assim por diante
+(BACKES, 2013). O `&` (E) dá 1 só se os dois bits são 1. O `|` (OU) dá 1 se algum deles é 1. O
+`^` (OU exclusivo) dá 1 se os bits são diferentes. O `~` (NÃO) inverte cada bit de um número só.
+Os deslocamentos movem a fileira inteira. `a << 1` anda uma casa para a esquerda e multiplica
+por 2. `a >> 1` anda uma casa para a direita e divide por 2, com divisão inteira. Com o
+deslocamento você escreve uma expressão muito usada: `1u << n` é o número com só o bit `n`
+ligado. A tabela resume os operadores, com `a = 0110` (6) e `b = 0011` (3):
 
 | Operador | Nome | Regra para cada bit | `a op b` |
 | --- | --- | --- | --- |
@@ -42,15 +36,14 @@ número com só o bit `n` ligado. A tabela resume, com `a = 0110` (6) e
 | `a << 1` | desloca à esquerda | empurra, entra 0 à direita | `1100` (12) |
 | `a >> 1` | desloca à direita | empurra, sai o bit 0 | `0011` (3) |
 
-Agora as permissões. Uma **flag** é um bit que responde sim ou não, e várias
-cabem num inteiro, cada uma na sua casa: `LER` vale 4 (`100`), `ESCREVER`
-vale 2 (`010`) e `EXECUTAR` vale 1 (`001`). Num `unsigned` de 4 bytes cabem
-32 flags; com um `bool` para cada uma, de 1 byte, seriam 32 bytes
-(DEITEL; DEITEL, 2011, cap. 10). É por isso que bibliotecas recebem opções
-juntas com `|`, como em `O_WRONLY | O_CREAT | O_APPEND`.
+Agora as permissões. Uma **flag** é um bit que responde sim ou não. Várias flags cabem num
+inteiro, cada uma na sua casa: `LER` vale 4 (`100`), `ESCREVER` vale 2 (`010`) e `EXECUTAR` vale
+1 (`001`). Num `unsigned` de 4 bytes cabem 32 flags. Com um `bool` para cada uma, de 1 byte,
+seriam 32 bytes (DEITEL; DEITEL, 2011, cap. 10). É por isso que as bibliotecas recebem várias
+opções juntas com `|`, como em `O_WRONLY | O_CREAT | O_APPEND`.
 
-Um valor que escolhe certos bits se chama **máscara**. Com ela, quatro
-receitas resolvem tudo (DEITEL; DEITEL, 2011, cap. 10):
+Um valor que escolhe certos bits se chama **máscara**. Com ela, quatro receitas fazem tudo o que
+você precisa: ligar, desligar, inverter e testar um bit (DEITEL; DEITEL, 2011, cap. 10):
 
 ```c
 p |= ESCREVER;          // liga: o OU acende o bit e não mexe nos outros
@@ -59,15 +52,14 @@ if (p & ESCREVER) { }   // testa: sobra 0 se o bit estava desligado
 p ^= ESCREVER;          // inverte: o OU exclusivo troca 0 por 1 e 1 por 0
 ```
 
-Cada receita funciona pelo mesmo motivo: nas casas em que a máscara tem 0, o
-operador deixa o bit de `p` como estava. Para ler um bit qualquer como 0 ou
-1, empurre-o para a casa 0 e apague o resto: `(p >> 2) & 1u` é o bit 2.
+As quatro receitas funcionam pelo mesmo motivo: nas casas em que a máscara tem 0, o operador
+deixa o bit de `p` como estava. Para ler um bit qualquer como 0 ou 1, faça dois passos: leve o
+bit para a casa 0 e apague o resto. `(p >> 2) & 1u` é o bit 2.
 
-A struct também sabe guardar campos de poucos bits, os **campos de bits**:
-`unsigned ler : 1;` reserva um bit só para `ler`. A ordem desses bits dentro
-do inteiro, porém, fica a critério do compilador. Para formatos de arquivo e
-protocolos de rede, em que a posição de cada bit é combinada, prefira
-máscaras explícitas (BACKES, 2013, cap. 13).
+A struct também guarda campos de poucos bits, os **campos de bits**: `unsigned ler : 1;` reserva
+um bit só para `ler`. Mas quem decide a ordem desses bits dentro do inteiro é o compilador. Em
+formatos de arquivo e protocolos de rede, a posição de cada bit é combinada entre os programas.
+Nesses casos, prefira máscaras explícitas (BACKES, 2013, cap. 13).
 
 > [!WARNING]
 > `&`, `^` e `|` ficam **abaixo** do `==`: `if (p & W == 0)` vira `p & 0`,
@@ -77,9 +69,8 @@ máscaras explícitas (BACKES, 2013, cap. 13).
 
 {{exemplo}}
 
-As permissões de `ls -l` (`rwx`) são três bits: `LER` = 4, `ESCREVER` = 2,
-`EXECUTAR` = 1. Um arquivo começa com `rw-` (110); o OU com a máscara `001`
-acende só o último bit:
+As permissões de `ls -l` (`rwx`) são três bits: `LER` = 4, `ESCREVER` = 2, `EXECUTAR` = 1. Um
+arquivo começa com `rw-` (110). O OU com a máscara `001` liga só o último bit:
 
 {{ideia}}
 
@@ -127,7 +118,7 @@ int main(void) {
 // inverte x    100 = 4  r--
 ```
 
-`(p >> 2) & 1u` lê o bit 2: empurra-o para a casa 0 e apaga o resto. A pergunta
-"pode escrever?" é um `&` com a máscara; se sobrou algum bit, a resposta é Sim:
+`(p >> 2) & 1u` lê o bit 2: leva o bit para a casa 0 e apaga o resto. A pergunta "pode
+escrever?" é um `&` com a máscara. Se sobrou algum bit ligado, a resposta é Sim:
 
 {{fluxograma}}

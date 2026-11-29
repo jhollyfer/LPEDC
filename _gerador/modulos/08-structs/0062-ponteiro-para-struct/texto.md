@@ -1,51 +1,42 @@
 ## 0062 · Ponteiro para struct
 
-Você passa o cartão do ônibus na catraca e o validador desconta R$ 4,40. Ele
-mexe no saldo do cartão **de verdade**. Se descontasse numa cópia do cartão,
-o seu saldo nunca baixaria e você andaria de graça para sempre. Quando uma
-função precisa mudar uma struct, ela enfrenta esse mesmo problema.
+Você passa o cartão do ônibus na catraca e o validador desconta R$ 4,40. Ele mexe no saldo do
+cartão **de verdade**. Se descontasse numa cópia do cartão, o seu saldo nunca baixaria e você
+andaria de graça para sempre. Uma função que precisa mudar uma struct tem esse mesmo problema.
 
-Em C, todo parâmetro vai **por valor**, e com struct não é diferente: a
-função recebe uma cópia de todos os bytes da struct, e o que ela muda fica na
-cópia. A struct de quem chamou continua igual. Para a função alterar o
-original, passe o **endereço** da struct, um ponteiro do tipo `Cartao *`
-(DEITEL; DEITEL, 2011, cap. 10). A cópia agora é do endereço, e um endereço
-copiado ainda aponta para o mesmo cartão.
+Em C, todo parâmetro vai **por valor**, e com struct é igual. A função recebe uma cópia de todos
+os bytes da struct, e o que ela muda fica na cópia. A struct de quem chamou continua igual. Para
+a função mudar o original, passe o **endereço** da struct, um ponteiro do tipo `Cartao *`
+(DEITEL; DEITEL, 2011, cap. 10). Agora o que é copiado é o endereço. E um endereço copiado ainda
+aponta para o mesmo cartão.
 
-Com o ponteiro `c` em mãos, você chega a um campo em dois passos. `*c` segue
-o endereço e entrega a struct; `.saldo` escolhe o campo. Juntos, ficam
-`(*c).saldo`. Os parênteses são obrigatórios porque o ponto tem prioridade
-maior que o `*`. Sem eles, `*c.saldo` seria lido como `*(c.saldo)`, e `c` é
-um ponteiro, que não tem campo nenhum: o compilador recusa (FEOFILOFF, 2009,
-ap. E).
+Com o ponteiro `c`, você chega a um campo em dois passos. Primeiro, `*c` segue o endereço e
+entrega a struct. Depois, `.saldo` escolhe o campo. Juntos, ficam `(*c).saldo`. Os parênteses são
+obrigatórios porque o ponto tem prioridade maior que o `*`. Sem eles, `*c.saldo` seria lido como
+`*(c.saldo)`. Mas `c` é um ponteiro, e ponteiro não tem campo nenhum. Por isso o compilador
+recusa (FEOFILOFF, 2009, ap. E).
 
-Como esse caso aparece o tempo todo, o C tem um atalho, a **seta** `->`.
-`c->saldo` quer dizer o mesmo que `(*c).saldo`. A regra de uso
-cabe numa frase: variável struct usa ponto (`cartao.saldo`); ponteiro para
-struct usa seta (`c->saldo`) (BACKES, 2013, cap. 8). Se você errar, o
-compilador avisa que o operando da seta não é ponteiro, ou que o do ponto
-é.
+Como esse caso aparece o tempo todo, o C tem um atalho, a **seta** `->`. `c->saldo` quer dizer o
+mesmo que `(*c).saldo`. A regra é: variável struct usa ponto (`cartao.saldo`), e ponteiro para
+struct usa seta (`c->saldo`) (BACKES, 2013, cap. 8). Se você trocar os dois, o compilador avisa
+que o operando da seta não é ponteiro, ou que o operando do ponto é.
 
-O ponteiro também abre a porta do **heap**, a área de memória que você pede
-com `malloc` e devolve com `free`, vista no módulo 07. `Cartao *c =
-malloc(sizeof *c);` reserva um `Cartao` inteiro e guarda o endereço em `c`.
-O `sizeof *c` mede o tipo para o qual `c` aponta; se um dia o tipo mudar, a
-conta acompanha sozinha. Como em todo `malloc`, confira se voltou `NULL`
-antes de usar e chame `free(c)` quando terminar (CELES; RANGEL, 2002).
+Com o ponteiro você também usa o **heap**, a área de memória que você pede com `malloc` e devolve
+com `free`, do módulo 07. `Cartao *c =
+malloc(sizeof *c);` reserva um `Cartao` inteiro e guarda o endereço em `c`. O `sizeof *c` mede o
+tipo para o qual `c` aponta. Se um dia o tipo mudar, a conta muda junto. Como em todo `malloc`,
+confira se voltou `NULL` antes de usar e chame `free(c)` quando terminar (CELES; RANGEL, 2002).
 
-A struct no heap resolve outro problema: o tempo de vida. Uma struct
-declarada dentro de uma função é **local** e deixa de existir no `return`.
-Devolver o endereço dela (`return &cartao;`) entrega um endereço de memória
-que já foi liberada. Quem precisa sobreviver à função vai para o heap, ou é
-devolvido por valor, como cópia.
+A struct no heap resolve outro problema: o tempo de vida. Uma struct declarada dentro de uma
+função é **local** e deixa de existir no `return`. Devolver o endereço dela (`return &cartao;`)
+entrega o endereço de uma memória que já foi liberada. A struct que precisa continuar existindo
+depois da função vai para o heap, ou é devolvida por valor, como cópia.
 
-Há ainda a questão do custo. Passar por valor copia a struct **a cada
-chamada**. Um `Cartao` de 48 bytes pouco pesa, mas uma struct com
-`double leituras[1000]` copia 8016 bytes toda vez, contra os 8 bytes de um
-ponteiro. Por isso struct grande anda por ponteiro mesmo quando a função só
-precisa ler. Nesse caso, escreva `const Cartao *c`: o `const` avisa a quem lê
-que a função não altera nada, e faz o compilador barrar uma alteração por
-engano (CELES; RANGEL, 2002).
+Há também o custo. Passar por valor copia a struct **a cada chamada**. Um `Cartao` de 48 bytes
+pesa pouco. Mas uma struct com `double leituras[1000]` copia 8016 bytes toda vez, contra os 8
+bytes de um ponteiro. Por isso struct grande é passada por ponteiro mesmo quando a função só
+precisa ler. Nesse caso, escreva `const Cartao *c`. O `const` avisa a quem lê que a função não
+muda nada, e faz o compilador barrar uma mudança por engano (CELES; RANGEL, 2002).
 
 > [!WARNING]
 > `void recarregar(Cartao c, double v) { c.saldo += v; }` compila, roda e não
@@ -56,9 +47,9 @@ engano (CELES; RANGEL, 2002).
 
 {{exemplo}}
 
-O cartão de ônibus da Luana mora no heap com R$ 10,00, e cada passagem custa
-R$ 4,40. `cobrar_passagem` recebe uma cópia do **endereço**, não do cartão: as
-duas setas apontam para o mesmo lugar:
+O cartão de ônibus da Luana mora no heap com R$ 10,00, e cada passagem custa R$ 4,40. A função
+`cobrar_passagem` recebe uma cópia do **endereço**, não do cartão. Por isso as duas setas do
+desenho apontam para o mesmo lugar:
 
 {{ideia}}
 
@@ -116,7 +107,7 @@ int main(void) {
 
 ### Passo a passo
 
-O teste de mesa das três chamadas, olhando o cartão no heap:
+Este é o teste de mesa das três chamadas, olhando o cartão no heap:
 
 | Chamada | saldo antes | saldo < 4.40? | saldo depois | viagens |
 | --- | --- | --- | --- | --- |
@@ -124,7 +115,7 @@ O teste de mesa das três chamadas, olhando o cartão no heap:
 | 2ª | 5.60 | não | 1.20 | 2 |
 | 3ª | 1.20 | sim: devolve false | 1.20 | 2 |
 
-A pergunta do saldo fica na função, mas o laço das três chamadas é do `main`.
-Cada volta enxerga o saldo da anterior:
+A pergunta do saldo fica dentro da função, e o laço das três chamadas fica no `main`. Cada volta
+encontra o saldo que a volta anterior deixou:
 
 {{fluxograma}}
