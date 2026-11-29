@@ -1,65 +1,58 @@
 ## 0176 · AVL: remoção
 
-A AVL do assunto 0101 sabe receber chaves sem perder o equilíbrio. Só que dado também
-sai: o pedido entregue deixa a fila da cozinha, o cliente cancela a conta. Se
-a remoção for a da BST comum, um lado da árvore pode encolher até o fator de
-algum nó chegar a 2 ou -2, e a garantia de altura O(log n) se perde. Este
-assunto mostra como tirar um nó e consertar a árvore no caminho de volta.
+A AVL do assunto 0101 recebe chaves sem perder o equilíbrio. Mas dado também sai: o pedido
+entregue deixa a fila da cozinha, o cliente cancela a conta. Se você remover como na BST comum,
+um lado da árvore pode encolher até o fator de algum nó chegar a 2 ou -2. Aí a garantia de
+altura O(log n) se perde. A remoção da AVL tira o nó e conserta a árvore no caminho de volta.
 
-A primeira parte é igual à remoção da BST do assunto 0100, com três casos. Se o nó é
-folha, ele some. Se tem um filho só, esse filho ocupa o lugar dele, e a
-subárvore do filho já é AVL. Se tem dois filhos, o nó não pode sumir sem
-deixar dois órfãos; então você copia para ele a chave do **sucessor** (o
-mínimo da subárvore direita, visto no assunto 0175) e remove o sucessor lá embaixo,
-onde ele tem no máximo um filho (SZWARCFITER; MARKENZON, 2010).
+A primeira parte é igual à remoção da BST do assunto 0100, com três casos. Se o nó é folha, ele
+é apagado e pronto. Se tem um filho só, esse filho ocupa o lugar dele, e a subárvore do filho já
+é AVL. Se tem dois filhos, você não pode apagar o nó, porque os dois filhos ficariam soltos.
+Então você copia para ele a chave do **sucessor** (o mínimo da subárvore direita, visto no
+assunto 0175). Depois remove o sucessor lá embaixo, onde ele tem no máximo um filho
+(SZWARCFITER; MARKENZON, 2010).
 
-Tirar um nó **encurta** um caminho da árvore. Os ancestrais do nó removido
-podem ter perdido um nível de um lado, e o fator deles muda. O conserto segue
-a ideia da inserção: na **volta da recursão**, cada ancestral recalcula a
-própria altura, confere o fator e, se ele passou de 1 ou de -1, faz uma das
-rotações do assunto 0101 (ADELSON-VELSKY; LANDIS, 1962). Como a remoção é recursiva,
-a volta passa por todos os ancestrais, um por um, até a raiz.
+Tirar um nó **encurta** um caminho da árvore. Os ancestrais do nó removido podem ter perdido um
+nível de um lado, e aí o fator deles muda. O conserto é como o da inserção e acontece na **volta
+da recursão**. Cada ancestral faz três coisas: recalcula a própria altura, confere o fator e, se
+o fator passou de 1 ou de -1, faz uma das rotações do assunto 0101 (ADELSON-VELSKY; LANDIS,
+1962). Como a remoção é recursiva, a volta passa por todos os ancestrais, um por um, até a raiz.
 
-Duas coisas mudam em relação à inserção, e a prova cobra as duas. A primeira é
-o fator do filho do lado pesado. Na inserção, o nó novo acabou de entrar por
-um lado, e esse filho sempre pende para algum lado: fator 1 ou -1. Na
-remoção, o lado pesado não recebeu nada; ele só ficou mais alto que o outro,
-e o filho dele pode estar equilibrado, com **fator 0** (SZWARCFITER;
-MARKENZON, 2010).
+Duas coisas mudam em relação à inserção, e a prova cobra as duas. A primeira é o fator do filho
+do lado pesado. Na inserção, o nó novo acabou de entrar por um lado, então esse filho sempre
+pende para algum lado: tem fator 1 ou -1. Na remoção, o lado pesado não recebeu nada. Ele só
+ficou mais alto que o outro, que encolheu. Por isso o filho dele pode estar equilibrado, com
+**fator 0** (SZWARCFITER; MARKENZON, 2010).
 
-A regra para escolher a rotação fica assim. Se o filho do lado pesado tem
-fator 0 ou o mesmo sinal do pai, basta uma **rotação simples**. Se tem sinal
-contrário, o peso está "no meio", e só a **rotação dupla** resolve. Exemplo:
-um nó com fator 2 (esquerda pesada) e filho esquerdo com fator 0 pede uma
-rotação simples à direita; com filho esquerdo de fator -1, pede a dupla
-(esquerda no filho, depois direita no nó). No caso do fator 0, a subárvore
-mantém a altura de antes depois da rotação, e o conserto para ali.
+A regra para escolher a rotação fica assim. Se o filho do lado pesado tem fator 0 ou o mesmo
+sinal do pai, basta uma **rotação simples**. Se tem sinal contrário, o peso está "no meio", e só
+a **rotação dupla** resolve. Exemplo: um nó com fator 2 (esquerda pesada) e filho esquerdo com
+fator 0 pede uma rotação simples à direita. Se o filho esquerdo tem fator -1, pede a dupla:
+rotação à esquerda no filho, depois à direita no nó. No caso do fator 0, a subárvore fica com a
+mesma altura de antes depois da rotação, e o conserto para ali.
 
-A segunda diferença é o que acontece depois da rotação. Na inserção, uma
-rotação devolve a subárvore à altura que ela tinha antes, e o resto da árvore
-nem percebe. Na remoção, a rotação pode deixar a subárvore **um nível mais
-baixa** que antes. Para o avô, é como se outra remoção tivesse acontecido, e
-o desequilíbrio sobe. Por isso uma remoção pode fazer **várias rotações**, uma
-em cada nível, até a raiz: O(log n) rotações no pior caso (ZIVIANI, 2010). O
-custo total continua O(log n), porque cada rotação mexe em poucos ponteiros.
+A segunda diferença é o que acontece depois da rotação. Na inserção, uma rotação devolve a
+subárvore à altura que ela tinha antes, e o resto da árvore não muda. Na remoção, a rotação pode
+deixar a subárvore **um nível mais baixa** que antes. Para o avô, é como se outra remoção
+tivesse acontecido, e o desequilíbrio sobe. Por isso uma remoção pode fazer **várias rotações**,
+uma em cada nível, até a raiz. São O(log n) rotações no pior caso (ZIVIANI, 2010). O custo total
+continua O(log n), porque cada rotação mexe em poucos ponteiros.
 
-Um último detalhe vem do caso de dois filhos. O código não move o nó do
-sucessor para cima: ele copia a chave e libera o nó do sucessor lá embaixo.
-Se outra parte do programa guardava um ponteiro para o nó do sucessor, esse
-ponteiro passa a apontar para memória liberada, e usá-lo é comportamento
-indefinido.
+Um cuidado com o caso de dois filhos. O código não move o nó do sucessor para cima. Ele copia a
+chave e libera o nó do sucessor lá embaixo. Se outra parte do programa guardava um ponteiro para
+o nó do sucessor, esse ponteiro passa a apontar para memória liberada. Usar esse ponteiro é
+comportamento indefinido.
 
 > [!WARNING]
-> Copiar da inserção o teste `avr_fator(r->esq) <= 0` faz a dupla com fator 0
-> e deixa a árvore torta. Só o sinal **contrário** pede a dupla. E não existe
-> "fiz uma rotação, acabou": todo ancestral passa pelo `rebalanceia`.
+> Se você copiar da inserção o teste `avr_fator(r->esq) <= 0`, o código faz a dupla com fator 0
+> e deixa a árvore torta. Só o sinal **contrário** pede a dupla. E uma rotação não encerra o
+> conserto: todo ancestral passa pelo `rebalanceia`.
 
 {{exemplo}}
 
-Uma lanchonete guarda 16 pedidos numa AVL de altura 4, e o 30 sai. O 28 fica
-pesado à esquerda com o filho 25 pendendo para a direita: rotação dupla. A
-subárvore cai de altura e a raiz 20 desequilibra: rotação simples, e o 12 vira
-a raiz:
+Uma lanchonete guarda 16 pedidos numa AVL de altura 4, e o 30 sai. O 28 fica pesado à esquerda,
+com o filho 25 pendendo para a direita. Isso pede rotação dupla. A subárvore fica mais baixa e a
+raiz 20 desequilibra. Isso pede rotação simples, e o 12 vira a raiz:
 
 {{ideia}}
 
@@ -141,9 +134,9 @@ int main(void) {
 // Rotações nesta remoção: 3 | fator da raiz: 0
 ```
 
-São 3 rotações simples: a dupla no 28 conta 2, a simples no 20 conta 1. O
-fluxograma mostra o `rebalanceia` no 28 (fator 2, filho com fator -1) e, no 20,
-o outro ramo (filho com fator 1, só a rotação à direita):
+São 3 rotações simples: a dupla no 28 conta 2, a simples no 20 conta 1. O fluxograma mostra o
+`rebalanceia` no 28 (fator 2, filho com fator -1). No 20 ele segue o outro ramo (filho com fator
+1, só a rotação à direita):
 
 {{fluxograma}}
 

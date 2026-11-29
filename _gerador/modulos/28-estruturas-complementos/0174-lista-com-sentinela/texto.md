@@ -1,25 +1,23 @@
 ## 0174 · Lista com sentinela
 
-A lista duplamente encadeada do assunto 0079 funciona, mas a remoção dela é cheia de
-`if`. Antes de mexer nos ponteiros, o código pergunta: o nó é o primeiro? É o
-último? É o único? Cada pergunta existe por um motivo só: o primeiro nó tem
-`NULL` à esquerda e o último tem `NULL` à direita. Quem segue `x->ant->prox`
-num nó sem vizinho à esquerda tenta ler um campo de `NULL`, e o programa cai.
-Esses casos especiais são o lugar preferido dos bugs em listas (TENENBAUM;
+A lista duplamente encadeada do assunto 0079 funciona, mas a remoção dela é cheia de `if`. Antes
+de mexer nos ponteiros, o código precisa saber três coisas: se o nó é o primeiro, se é o último
+e se é o único. O motivo é um só: o primeiro nó tem `NULL` à esquerda e o último tem `NULL` à
+direita. Se você escreve `x->ant->prox` num nó sem vizinho à esquerda, o programa tenta ler um
+campo de `NULL` e cai. É nesses casos especiais que mais aparecem bugs em listas (TENENBAUM;
 LANGSAM; AUGENSTEIN, 1995).
 
-Pense numa mesa redonda com uma cadeira vazia reservada. Ninguém senta nela,
-mas ela está ali, entre o último e o primeiro convidado. Todo convidado tem
-vizinho dos dois lados, nem que seja a cadeira vazia. Na lista, essa cadeira é
-o **nó sentinela**: um nó falso, sem dado, colocado entre o último e o
-primeiro, que transforma a lista em **duplamente encadeada e circular**. O
-Cormen o chama de `L.nil` (CORMEN et al., 2024, cap. 10).
+Pense numa mesa redonda com uma cadeira vazia reservada. Ninguém senta nela, mas ela fica entre
+o último e o primeiro convidado. Assim todo convidado tem vizinho dos dois lados, nem que seja a
+cadeira vazia. Na lista, essa cadeira é o **nó sentinela**: um nó falso, sem dado, que fica
+entre o último e o primeiro. Com ele a lista vira **duplamente encadeada e circular**, quer
+dizer, depois do último nó você volta ao começo. O Cormen chama a sentinela de `L.nil` (CORMEN
+et al., 2024, cap. 10).
 
-Com a sentinela no lugar, os dois extremos da lista ficam guardados nela
-mesma: `nil.prox` é o primeiro nó real e `nil.ant` é o último. A lista vazia
-é a sentinela sozinha, apontando para si dos dois lados (`nil.prox == &nil` e
-`nil.ant == &nil`). Nenhum ponteiro dentro da lista vale `NULL`, e é isso que
-elimina os casos especiais (CORMEN et al., 2024, cap. 10).
+A sentinela guarda os dois extremos da lista: `nil.prox` é o primeiro nó real e `nil.ant` é o
+último. A lista vazia é a sentinela sozinha, apontando para si mesma dos dois lados
+(`nil.prox == &nil` e `nil.ant == &nil`). Nenhum ponteiro dentro da lista vale `NULL`. Por isso
+os casos especiais somem (CORMEN et al., 2024, cap. 10).
 
 ```c
 typedef struct NoS {
@@ -33,44 +31,42 @@ typedef struct {
 } ListaS;
 ```
 
-Veja a inserção de um nó `x` logo depois de um nó `y`. São sempre os mesmos
-quatro ponteiros: `x` aponta para `y` e para o antigo vizinho de `y`, e esses
-dois passam a apontar para `x`. Se `y` for a sentinela, o novo nó entra no
-começo; se `y` for o último, entra no fim. O código é o mesmo nos dois casos,
-porque `y` sempre tem vizinho à direita.
+Para inserir um nó `x` logo depois de um nó `y`, você mexe sempre nos mesmos quatro ponteiros.
+Primeiro, `x` aponta para `y` e para o antigo vizinho da direita de `y`. Depois, esses dois
+passam a apontar para `x`. Se `y` for a sentinela, o nó novo entra no começo. Se `y` for o
+último, entra no fim. O código é o mesmo nos dois casos, porque `y` sempre tem vizinho à
+direita.
 
-A remoção de `x` fica em duas linhas, sem nenhum `if`: o vizinho da esquerda
-passa a apontar para o da direita (`x->ant->prox = x->prox`), e o da direita
-passa a apontar para o da esquerda (`x->prox->ant = x->ant`). Funciona para o
-primeiro, para o último e para o único, porque os dois vizinhos sempre
-existem (CELES; CERQUEIRA; RANGEL, 2016).
+Para remover `x` bastam duas linhas, sem nenhum `if`. Primeiro, o vizinho da esquerda passa a
+apontar para o da direita (`x->ant->prox = x->prox`). Depois, o da direita passa a apontar para
+o da esquerda (`x->prox->ant = x->ant`). Isso funciona para o primeiro nó, para o último e para
+o único, porque os dois vizinhos sempre existem (CELES; CERQUEIRA; RANGEL, 2016).
 
-A busca anda de `nil.prox` em diante até achar a chave. Numa lista comum o
-laço testa duas coisas a cada volta: se a lista acabou e se achou a chave. O
-Cormen usa um truque: antes do laço, ele **guarda a chave procurada dentro da
-sentinela**. Assim o laço sempre para, no pior caso ao voltar à sentinela, e
-basta um teste por volta, `x->chave != chave`. Quando o laço termina, você
-olha onde parou: se foi em `&L->nil`, a chave não estava na lista (CORMEN et
-al., 2024, cap. 10).
+A busca começa em `nil.prox` e anda de nó em nó até achar a chave. Numa lista comum, o laço faz
+dois testes a cada volta: se a lista acabou e se achou a chave. O Cormen tira um desses testes
+assim: antes do laço, ele **guarda a chave procurada dentro da sentinela**. Com isso o laço
+sempre para, porque no pior caso ele dá a volta e acha a chave na própria sentinela. Então basta
+um teste por volta, `x->chave != chave`. Quando o laço termina, você olha onde ele parou: se foi
+em `&L->nil`, a chave não estava na lista (CORMEN et al., 2024, cap. 10).
 
-O preço é um nó a mais por lista, 24 bytes numa máquina de 64 bits (um `int`,
-o alinhamento e dois ponteiros). Como a sentinela fica dentro da struct
-`ListaS`, o endereço `&L->nil` não muda nunca, e todo laço sabe onde parar:
-começa em `L->nil.prox` e segue enquanto `x != &L->nil`.
+O custo é um nó a mais por lista. Numa máquina de 64 bits são 24 bytes: um `int`, o alinhamento
+e dois ponteiros. A sentinela fica dentro da struct `ListaS`, então o endereço `&L->nil` nunca
+muda. Por isso todo laço sabe onde parar: começa em `L->nil.prox` e segue enquanto
+`x != &L->nil`.
 
 > [!WARNING]
-> A sentinela **não é um dado**: o laço para quando volta a ela e começa em
-> `L->nil.prox`. Nunca passe `&L->nil` para `sent_remove`: ela não veio do
-> `malloc`, e o `free` derruba o programa.
+> A sentinela **não é um dado**. O laço começa em `L->nil.prox` e para quando volta a ela. Nunca
+> passe `&L->nil` para `sent_remove`: a sentinela não veio do `malloc`, e o `free` derruba o
+> programa.
 
 {{exemplo}}
 
-Uma barbearia guarda as fichas de espera. Chegam 12, 25 e 7; a 25 desiste e
-sai. A busca pela 40, que não existe, para na sentinela (o nó cinza):
+Uma barbearia guarda as fichas de espera. Chegam 12, 25 e 7. Depois a 25 desiste e sai. A busca
+pela 40, que não existe, para na sentinela (o nó cinza):
 
 {{ideia}}
 
-As três funções centrais do `sentinela.c`; o `n` conta só os nós reais:
+As três funções principais do `sentinela.c`. O `n` conta só os nós reais:
 
 ```c
 NoS *sent_insere_apos(ListaS *L, NoS *y, int chave) {
@@ -145,7 +141,7 @@ int main(void) {
 // Na fila: 2
 ```
 
-A busca da ficha 40 passa pelo 12 e pelo 7 e para na sentinela, que guarda
-40. "Parou na sentinela?" separa "achou" de "não está":
+A busca da ficha 40 passa pelo 12 e pelo 7 e para na sentinela, que guarda 40. Se o laço parou
+na sentinela, a ficha não está na fila. Se parou antes, achou:
 
 {{fluxograma}}

@@ -1,71 +1,63 @@
 ## 0188 · Aproximação
 
-O assunto 0186 deixou uma notícia ruim: para os problemas NP-difíceis, ninguém
-conhece algoritmo que ache a resposta ótima em tempo polinomial. Só que o
-problema continua lá, todo dia. O dono do barco de Manaus a Parintins precisa
-decidir hoje como distribuir as cargas pelas viagens, e não pode esperar a
-força bruta testar todas as combinações. Ele aceita uma resposta um pouco
-pior que a melhor, desde que saia rápido e venha com uma **garantia** de
-quanto pior ela pode ser.
+O assunto 0186 mostrou que, para os problemas NP-difíceis, ninguém conhece algoritmo que ache a
+resposta ótima em tempo polinomial. Mas esses problemas precisam ser resolvidos todo dia. O dono
+do barco de Manaus a Parintins precisa decidir hoje como distribuir as cargas pelas viagens. Ele
+não pode esperar a força bruta testar todas as combinações. Ele aceita uma resposta um pouco
+pior que a melhor, desde que ela saia rápido e venha com uma **garantia** de quanto pior pode
+ser.
 
-Essa é a ideia do **algoritmo de aproximação**: um algoritmo de tempo
-polinomial que, num problema de minimização, devolve uma solução de custo no
-máximo **ρ vezes o ótimo**, em **qualquer** entrada. O número ρ é o **fator
-de aproximação**. Um algoritmo 2-aproximado nunca gasta mais que o dobro do
-ótimo, por pior que seja a entrada (CORMEN et al., 2024, cap. 35). A prova usa
-um truque: o algoritmo não conhece o ótimo, então a análise compara a
-solução dele com um **limite inferior** do ótimo, um valor abaixo do qual
-nenhuma solução consegue ficar.
+Essa é a ideia do **algoritmo de aproximação**. É um algoritmo de tempo polinomial que, num
+problema de minimização, devolve uma solução de custo no máximo **ρ vezes o ótimo**, em
+**qualquer** entrada. O número ρ é o **fator de aproximação**. Um algoritmo 2-aproximado nunca
+gasta mais que o dobro do ótimo, por pior que seja a entrada (CORMEN et al., 2024, cap. 35). O
+algoritmo não conhece o ótimo. Por isso a prova da garantia compara a solução dele com um
+**limite inferior** do ótimo, quer dizer, um valor abaixo do qual nenhuma solução consegue
+ficar.
 
-O problema do barco é o **bin packing** (empacotamento em caixas): guardar
-itens de tamanhos dados no menor número de caixas de capacidade C. É
-NP-difícil. O limite inferior sai de uma conta simples: a soma dos tamanhos
-dividida por C, arredondada para cima. Se as cargas somam 45 toneladas e o
-barco leva 10, nenhuma solução faz menos que 5 viagens (CORMEN et al., 2024,
-cap. 35).
+O problema do barco é o **bin packing** (empacotamento em caixas): guardar itens de tamanhos
+dados no menor número de caixas de capacidade C. Ele é NP-difícil. O limite inferior sai de uma
+conta simples: a soma dos tamanhos dividida por C, arredondada para cima. Se as cargas somam 45
+toneladas e o barco leva 10, nenhuma solução faz menos que 5 viagens (CORMEN et al., 2024, cap.
+35).
 
-O guloso mais simples é o **first fit** (FF, primeira que cabe): cada item,
-na ordem em que chega, vai para a primeira caixa aberta em que ele cabe; se
-não cabe em nenhuma, abre uma caixa nova. A garantia vem de uma observação:
-no fim, nunca sobram duas caixas ocupadas até a metade ou menos, porque o
-conteúdo da segunda teria cabido na primeira. Então quase todas as caixas
-estão mais que meio cheias, e o FF usa no máximo o dobro do ótimo (CORMEN et
+O guloso mais simples é o **first fit** (FF, primeira que cabe). Cada item, na ordem em que
+chega, vai para a primeira caixa aberta em que ele cabe. Se não cabe em nenhuma, o algoritmo
+abre uma caixa nova. A garantia vem de uma observação: no fim, nunca sobram duas caixas ocupadas
+até a metade ou menos. Se sobrassem, o conteúdo da segunda teria cabido na primeira. Então quase
+todas as caixas estão mais que meio cheias, e o FF usa no máximo o dobro do ótimo (CORMEN et
 al., 2024, cap. 35).
 
-O **first fit decrescente** (FFD) ordena os itens do maior para o menor antes
-de aplicar o mesmo guloso. Os itens grandes, que são os difíceis de encaixar,
-entram primeiro, e os pequenos preenchem as sobras. No exemplo abaixo, é ele que
-bate o limite inferior.
+O **first fit decrescente** (FFD) ordena os itens do maior para o menor e depois aplica o mesmo
+guloso. Os itens grandes, que são os difíceis de encaixar, entram primeiro. Os pequenos
+preenchem as sobras. No exemplo abaixo, é ele que chega ao limite inferior.
 
-A **cobertura de vértices** do assunto 0187 tem um 2-aproximado curto: enquanto houver
-uma aresta `u-v` sem nenhuma ponta na cobertura, ponha **as duas pontas**
-nela. O porquê do fator 2: as arestas que o algoritmo escolhe não têm ponta em
-comum, já que, depois de escolher `u-v`, toda aresta que toca `u` ou `v` fica
-coberta. Qualquer cobertura, inclusive a ótima, precisa de pelo menos uma
-ponta de cada uma dessas arestas. O algoritmo pega duas por aresta, então
-usa no máximo o dobro (CORMEN et al., 2024, cap. 35).
+A **cobertura de vértices** do assunto 0187 tem um 2-aproximado curto: enquanto houver uma
+aresta `u-v` sem nenhuma ponta na cobertura, ponha **as duas pontas** nela. O fator 2 sai assim.
+As arestas que o algoritmo escolhe não têm ponta em comum. Isso porque, depois de escolher
+`u-v`, toda aresta que toca `u` ou `v` fica coberta. Qualquer cobertura, inclusive a ótima,
+precisa de pelo menos uma ponta de cada uma dessas arestas. O algoritmo pega duas pontas por
+aresta, então usa no máximo o dobro (CORMEN et al., 2024, cap. 35).
 
-O **caixeiro viajante** pede o ciclo mais curto que passa por todas as
-cidades. Na versão **métrica**, as distâncias obedecem à **desigualdade
-triangular**: ir direto de A a C nunca é mais longo que passar por B. Com
-essa hipótese existe um 2-aproximado: monte a árvore geradora mínima (Prim,
-assunto 0153), percorra-a em pré-ordem e volte ao começo. A árvore custa menos que o
-ciclo ótimo, porque tirar uma aresta do ciclo deixa uma árvore. Contornar a
-árvore passa duas vezes por cada aresta, o dobro do custo dela, e pular as
-cidades repetidas só encurta, pela desigualdade triangular. Sem essa
-desigualdade, nenhum fator constante é possível, a menos que P = NP (CORMEN
-et al., 2024, cap. 35).
+O **caixeiro viajante** pede o ciclo mais curto que passa por todas as cidades. Na versão
+**métrica**, as distâncias obedecem à **desigualdade triangular**: ir direto de A a C nunca é
+mais longo que passar por B. Nesse caso existe um 2-aproximado: monte a árvore geradora mínima
+(Prim, assunto 0153), passe por ela em pré-ordem e volte ao começo. A garantia tem três partes.
+A árvore custa menos que o ciclo ótimo, porque tirar uma aresta do ciclo deixa uma árvore.
+Contornar a árvore passa duas vezes por cada aresta, o que dá o dobro do custo dela. E pular as
+cidades repetidas só encurta o caminho, pela desigualdade triangular. Sem essa desigualdade,
+nenhum fator constante é possível, a menos que P = NP (CORMEN et al., 2024, cap. 35).
 
 > [!WARNING]
-> "Aproximado" não é "chute": o fator vale para **toda** entrada e vem com
-> prova. E o guloso "pega o vértice de maior grau" para cobertura **não** tem
-> fator constante; o 2-aproximado é o "pega as duas pontas".
+> "Aproximado" não é "chute": o fator vale para **toda** entrada e vem com prova. E o guloso
+> "pega o vértice de maior grau" para cobertura **não** tem fator constante. O 2-aproximado é o
+> "pega as duas pontas".
 
 {{exemplo}}
 
-Um barco de Manaus a Parintins leva 10 toneladas por viagem e recebe oito
-cargas: 4, 4, 6, 9, 2, 6, 7 e 7. Em cima, o first fit na ordem de chegada;
-embaixo, o decrescente, que bate o limite inferior de 5 viagens:
+Um barco de Manaus a Parintins leva 10 toneladas por viagem e recebe oito cargas: 4, 4, 6, 9, 2,
+6, 7 e 7. No desenho, em cima está o first fit na ordem de chegada. Embaixo está o decrescente,
+que chega ao limite inferior de 5 viagens:
 
 {{ideia}}
 
@@ -136,7 +128,7 @@ int main(void) {
 //   viagem 5: 6 4  (10 t)
 ```
 
-O first fit para uma carga procura a primeira viagem com espaço ou abre uma
-nova. Custa O(n²) no pior caso:
+Para cada carga, o first fit procura a primeira viagem com espaço ou abre uma nova. Custa O(n²)
+no pior caso:
 
 {{fluxograma}}

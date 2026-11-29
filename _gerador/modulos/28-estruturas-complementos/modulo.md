@@ -1,9 +1,9 @@
 # Módulo 28 · Estruturas: o que faltava
 
-Completa listas, árvores e hash dos módulos 11, 14 e 15 com as versões do
-Cormen: lista com sentinela, sucessor com ponteiro para o pai, remoção na AVL,
-rubro-negra clássica, hash por multiplicação, sondagem quadrática e dupla e
-ordenação estável por chave composta. Termina com uma agenda que junta tudo.
+Este módulo completa as listas, as árvores e o hash dos módulos 11, 14 e 15 com as versões do
+Cormen: lista com sentinela, sucessor com ponteiro para o pai, remoção na AVL, rubro-negra
+clássica, hash por multiplicação, sondagem quadrática e dupla e ordenação estável por chave
+composta. No fim, uma agenda junta tudo.
 
 ## O que você vai aprender
 
@@ -22,24 +22,23 @@ ordenação estável por chave composta. Termina com uma agenda que junta tudo.
 
 ## Antes de começar
 
-Supõe lista dupla e circular (0079, 0080), BST (0099, 0100), AVL (0101),
-hash (0105 a 0107), estabilidade (0096, 0120), ponteiro para struct (0062) e
-TAD (0074).
+Você precisa já ter visto lista dupla e circular (0079, 0080), BST (0099, 0100), AVL (0101),
+hash (0105 a 0107), estabilidade (0096, 0120), ponteiro para struct (0062) e TAD (0074).
 
-Cada assunto tem um TAD na pasta (`sentinela.h`, `arvpai.h`, `avlrem.h`,
-`vermelhopreto.h`, `espalha.h`, `sondagem.h`, `pombal.h`, `agenda.h`), e o
-texto mostra só o pedaço do `.c` que importa. Compile junto os `.c` de apoio:
+Cada assunto tem um TAD na pasta (`sentinela.h`, `arvpai.h`, `avlrem.h`, `vermelhopreto.h`,
+`espalha.h`, `sondagem.h`, `pombal.h`, `agenda.h`). O texto mostra só o trecho do `.c` que
+importa. Na hora de compilar, inclua os `.c` de apoio:
 
 ```bash
 gcc ~/LPEDC/material/A353.c ~/LPEDC/material/0177-vermelhopreto.c -o ~/LPEDC/material/A353 -lm && ~/LPEDC/material/A353
 ```
 
-Convenções do Cormen: altura conta arestas (folha 0, árvore vazia -1), a raiz
-está no nível 0 e o fator é `altura(esq) - altura(dir)`. Confira a definição
-do enunciado, porque alguns livros mudam isso.
+O módulo segue as convenções do Cormen: a altura conta arestas (folha 0, árvore vazia -1), a
+raiz está no nível 0 e o fator é `altura(esq) - altura(dir)`. Confira sempre a definição do
+enunciado, porque alguns livros contam de outro jeito.
 
-Nos desenhos, a sentinela e o nó preto são cinza; nas tabelas hash, amarelo
-marca as posições olhadas e verde, onde achou a chave.
+Nos desenhos, a sentinela e o nó preto aparecem em cinza. Nas tabelas hash, amarelo marca as
+posições olhadas e verde marca onde a chave foi achada.
 
 {{indice}}
 
@@ -63,11 +62,10 @@ Quantas vezes você precisou de um `if` para tratar uma ponta?
 
 <details><summary>Resposta</summary>
 
-**[ 5 10 40 ]** e, de trás, **[ 40 10 5 ]**. Nenhum `if`: a inserção no
-começo é "depois da sentinela", a remoção do último é `sent_remove(L,
-L->nil.ant)` e a inserção no fim é "depois do último". Caminho: faça as
-operações uma a uma desenhando os quatro ponteiros de cada inserção e os dois
-de cada remoção.
+**[ 5 10 40 ]** e, de trás, **[ 40 10 5 ]**. Nenhum `if`. Inserir no começo é inserir "depois da
+sentinela". Remover o último é `sent_remove(L, L->nil.ant)`. Inserir no fim é inserir "depois do
+último". Para chegar à resposta, faça as operações uma a uma e desenhe os quatro ponteiros de
+cada inserção e os dois de cada remoção.
 
 </details>
 
@@ -78,12 +76,12 @@ profundidade do 33, a altura da árvore e o fator de balanceamento do 20?
 
 <details><summary>Resposta</summary>
 
-Sucessor de 35: **40** (caso 2: sobe por 30 e 20, que foram alcançados pela
-direita, até o 40, alcançado pela esquerda). Antecessor de 40: **35** (o
-máximo da esquerda). Sucessor de 30: **33** (o mínimo da subárvore do 35).
-Antecessor de 25: **20** (sobe: 25 é filho esquerdo do 30, que é filho
-direito do 20). Grau do 30: **2**; profundidade do 33: **4**; altura: **4**;
-fator do 20: altura(10) - altura(30) = 0 - 2 = **-2**. Confira com `arvpai.h`.
+Sucessor de 35: **40**. É o caso 2: a subida passa por 30 e 20, aos quais você chega vindo da
+direita, e para no 40, ao qual você chega vindo da esquerda. Antecessor de 40: **35** (o máximo
+da subárvore esquerda). Sucessor de 30: **33** (o mínimo da subárvore do 35). Antecessor de 25:
+**20**. Aqui você sobe: 25 é filho esquerdo do 30, que é filho direito do 20. Grau do 30: **2**.
+Profundidade do 33: **4**. Altura: **4**. Fator do 20: altura(10) - altura(30) = 0 - 2 = **-2**.
+Confira com `arvpai.h`.
 
 </details>
 
@@ -93,11 +91,10 @@ qual é a pré-ordem no fim?
 
 <details><summary>Resposta</summary>
 
-Tirar 1: **0** rotações; tirar 2: **0**; tirar 3: **1** (o 4 fica sem
-filhos à esquerda e com a subárvore do 6, de altura 1, à direita: fator -2,
-filho 6 com fator 0, rotação simples à esquerda). Pré-ordem final:
-**6 4 5 7**. Repare no fator 0 do filho: só a remoção produz esse caso, e ele
-pede a rotação simples.
+Tirar o 1: **0** rotações. Tirar o 2: **0**. Tirar o 3: **1**. Nessa hora o 4 fica sem filho à
+esquerda e com a subárvore do 6, de altura 1, à direita. O fator dele é -2 e o filho 6 tem fator
+0, o que pede rotação simples à esquerda. Pré-ordem final: **6 4 5 7**. Repare no fator 0 do
+filho: só a remoção produz esse caso, e ele pede a rotação simples.
 
 </details>
 
@@ -106,10 +103,10 @@ altura 5? Quantas rotações a remoção da maior chave faz nessa árvore?
 
 <details><summary>Resposta</summary>
 
-N(h) = N(h - 1) + N(h - 2) + 1, com N(0) = 1 e N(1) = 2: 1, 2, 4, 7, 12,
-**20**. É a árvore de Fibonacci do E1056. Tirar a maior chave dela faz **2**
-rotações: em geral, ⌊h/2⌋, uma a cada dois níveis, porque cada conserto
-encurta a subárvore e passa o desequilíbrio para o avô.
+A conta é N(h) = N(h - 1) + N(h - 2) + 1, com N(0) = 1 e N(1) = 2. Isso dá 1, 2, 4, 7, 12,
+**20**. É a árvore de Fibonacci do E1056. Tirar a maior chave dela faz **2** rotações. Em geral
+são ⌊h/2⌋, uma a cada dois níveis, porque cada conserto encurta a subárvore e passa o
+desequilíbrio para o avô.
 
 </details>
 
@@ -119,11 +116,10 @@ caso do conserto, quantas rotações houve, qual é a altura e a altura negra?
 
 <details><summary>Resposta</summary>
 
-Pré-ordem **4 2\* 1 3 6\* 5 7 8\***. Caso 1: **3** vezes; caso 2: **0**; caso
-3: **4** vezes, portanto **4** rotações. Altura **3**, altura negra **2**.
-Com chaves crescentes, o novo nó sempre fica "em linha" com o pai e o avô
-(filho direito de filho direito): nunca há triângulo, então o caso 2 não
-aparece. Confira com `T->casos` do `vermelhopreto.h`.
+Pré-ordem **4 2\* 1 3 6\* 5 7 8\***. Caso 1: **3** vezes. Caso 2: **0**. Caso 3: **4** vezes, e
+por isso **4** rotações. Altura **3**, altura negra **2**. Com chaves crescentes, o nó novo
+sempre fica "em linha" com o pai e o avô (filho direito de filho direito). Nunca há triângulo,
+então o caso 2 não aparece. Confira com `T->casos` do `vermelhopreto.h`.
 
 </details>
 
@@ -133,10 +129,10 @@ nós?
 
 <details><summary>Resposta</summary>
 
-Maior: h ≤ 2 log₂(1001) ≈ 19,9, então no máximo **19**. Menor: a de qualquer
-árvore binária com 1000 nós, ⌈log₂(1001)⌉ - 1 = **9**. Com altura negra 4 a
-árvore tem pelo menos 2⁴ - 1 = **15** nós, então **não** pode ter 12. O A353
-mede: 1000 chaves crescentes dão altura 16.
+Maior: h ≤ 2 log₂(1001) ≈ 19,9, então a altura é no máximo **19**. Menor: é a de qualquer árvore
+binária com 1000 nós, ⌈log₂(1001)⌉ - 1 = **9**. Com altura negra 4, a árvore tem pelo menos 2⁴ -
+1 = **15** nós, então **não** pode ter 12. O A353 mede um caso real: 1000 chaves crescentes dão
+altura 16.
 
 </details>
 
@@ -146,10 +142,10 @@ para k = 1001?
 
 <details><summary>Resposta</summary>
 
-Divisão: 1000 % 16 = **8**; 1001 % 16 = **9** (chaves vizinhas, baldes
-vizinhos). Multiplicação: os 4 bits altos de (1000 · s) mod 2³² dão **0**; para
-1001, **10**. A multiplicação espalha chaves vizinhas para longe uma da outra,
-mas não promete evitar o balde 0. Confira com `esp_mult_desloca`.
+Divisão: 1000 % 16 = **8** e 1001 % 16 = **9**. Chaves vizinhas caem em baldes vizinhos.
+Multiplicação: os 4 bits altos de (1000 · s) mod 2³² dão **0**. Para 1001, dão **10**. A
+multiplicação joga chaves vizinhas para longe uma da outra, mas nada impede que uma chave caia
+no balde 0. Confira com `esp_mult_desloca`.
 
 </details>
 
@@ -159,11 +155,10 @@ mas não promete evitar o balde 0. Confira com `esp_mult_desloca`.
 
 <details><summary>Resposta</summary>
 
-Linear: 4, 5, 6, 7, 8; a 48 faz **5** sondagens. Quadrática: 4, 5, 8, 2
-(4 + 9 = 13, mod 11) e 9 (4 + 16 = 20, mod 11); a 48 também faz **5**. As
-posições mudam, mas como todas começam no 4, a quadrática repete a mesma
-trilha para todas: agrupamento secundário. Só a dispersão dupla separaria as
-trilhas.
+Linear: 4, 5, 6, 7, 8. A 48 faz **5** sondagens. Quadrática: 4, 5, 8, 2 (4 + 9 = 13, mod 11) e 9
+(4 + 16 = 20, mod 11). A 48 também faz **5**. As posições mudam. Mas, como todas começam no 4, a
+quadrática repete a mesma trilha para todas: é o agrupamento secundário. Só a dispersão dupla
+separaria as trilhas.
 
 </details>
 
@@ -173,10 +168,9 @@ diga por que h₂(k) = k mod 10 (sem o 1) seria um erro.
 
 <details><summary>Resposta</summary>
 
-Posições **0, 4, 5, 6 e 7**, com 1, 2, 2, 2 e 2 sondagens (passos 3, 4, 5, 6
-e 7 a partir do 0). Sem o `+ 1`, as chaves terminadas em 0 (como 110) teriam
-passo **0**: a sequência ficaria parada na mesma posição e a inserção
-falharia com a tabela quase vazia.
+Posições **0, 4, 5, 6 e 7**, com 1, 2, 2, 2 e 2 sondagens (passos 3, 4, 5, 6 e 7 a partir do 0).
+Sem o `+ 1`, as chaves terminadas em 0 (como 110) teriam passo **0**. A sequência ficaria parada
+na mesma posição, e a inserção falharia com a tabela quase vazia.
 
 </details>
 
@@ -187,12 +181,11 @@ por vez, quais passadas você faz e em que ordem? E com `qsort`?
 
 <details><summary>Resposta</summary>
 
-Da chave menos importante para a mais importante: **nota (decrescente),
-depois curso, depois cidade**, todas com método estável (inserção, merge,
-counting ou pigeonhole, se o intervalo for pequeno). Com `qsort`, **uma
-passada** com um comparador composto: compara cidade; se empatar, curso; se
-empatar, a nota ao contrário. Como o `qsort` não é estável, um último
-desempate (nome ou matrícula) deixa a ordem determinada.
+Você vai da chave menos importante para a mais importante: **nota (decrescente), depois curso,
+depois cidade**. Todas as passadas usam método estável (inserção, merge, counting ou pigeonhole,
+se o intervalo for pequeno). Com `qsort` basta **uma passada** com um comparador composto: ele
+compara a cidade; se empatar, o curso; se empatar, a nota ao contrário. Como o `qsort` não é
+estável, acrescente um último desempate (nome ou matrícula) para a ordem ficar sempre a mesma.
 
 </details>
 
@@ -203,21 +196,20 @@ listar k consultas de um intervalo?
 
 <details><summary>Resposta</summary>
 
-Cadastrar: **O(1)** em média (a carga fica abaixo de 1/2). Marcar: **O(log
-c)** na rubro-negra, mais O(1) na hash; se o paciente estava na fila,
-`ag_marca` ainda o procura nela, **O(f)**. Próxima consulta: **O(log c)** se
-não houver horários vagos no caminho (teto + sucessor). Cancelar: O(log c) +
-O(1) + a marcação do primeiro da fila. Intervalo: **O(log c + k)**.
+Cadastrar: **O(1)** em média, porque a carga fica abaixo de 1/2. Marcar: **O(log c)** na
+rubro-negra, mais O(1) na hash. Se o paciente estava na fila, `ag_marca` ainda o procura nela, o
+que custa **O(f)**. Próxima consulta: **O(log c)** se não houver horários vagos no caminho
+(teto + sucessor). Cancelar: O(log c) + O(1) + a marcação do primeiro da fila. Intervalo:
+**O(log c + k)**.
 
 </details>
 
 ## Questões no estilo da prova
 
-Questões objetivas no formato da Prova de Conhecimentos do PPGI: uma
-alternativa certa. Quando o enunciado não disser outra coisa, a raiz fica no
-nível 1 e a folha tem altura 1. É o contrário da convenção do módulo (raiz no
-nível 0 e folha com altura 0, assunto 0175), de propósito: treina conferir a
-convenção do enunciado antes de contar.
+Questões objetivas no formato da Prova de Conhecimentos do PPGI, com uma alternativa certa.
+Quando o enunciado não disser outra coisa, a raiz fica no nível 1 e a folha tem altura 1. É o
+contrário da convenção do módulo (raiz no nível 0 e folha com altura 0, assunto 0175). Isso é de
+propósito: você treina conferir a convenção do enunciado antes de contar.
 
 **1.** A lista duplamente encadeada abaixo é circular, com nó sentinela
 (`nil`). A função remove o nó `x`, que é um nó real da lista:
@@ -245,11 +237,11 @@ Qual é o defeito?
 
 <details><summary>Gabarito</summary>
 
-**D.** O `free` devolve o bloco, e as duas linhas seguintes leem e usam o
-conteúdo dele: é uso depois de liberar, comportamento indefinido (o valgrind
-acusa "Invalid read", e o gcc avisa com `-Wall`). A ordem certa é religar os
-vizinhos e só então liberar. Com a sentinela, o único nó não pede caso
-especial (A), e a ordem das duas religações tanto faz (C). Veja 0174.
+**D.** O `free` devolve o bloco, e as duas linhas seguintes leem o conteúdo dele. Isso é uso de
+memória depois de liberar, que é comportamento indefinido (o valgrind acusa "Invalid read", e o
+gcc avisa com `-Wall`). A ordem certa é religar os vizinhos e só depois liberar. Com a
+sentinela, o único nó não pede caso especial (A), e a ordem das duas religações não faz
+diferença (C). Veja 0174.
 
 </details>
 
@@ -266,11 +258,10 @@ Cormen (com ponteiro para o pai), quais são o sucessor do 45 e o sucessor do
 
 <details><summary>Gabarito</summary>
 
-**A.** Se o nó tem filho direito, o sucessor é o mínimo dessa subárvore. O 45
-tem o 55 à direita, e o mínimo a partir dele, descendo pela esquerda, é o 50
-(o 55 é só o filho direito, não o mínimo). O 60 tem o 85 à direita, e o 85
-tem o 75 à esquerda. Sem filho direito, sobe-se até o primeiro ancestral
-de quem o nó descende pela esquerda. Veja 0175.
+**A.** Se o nó tem filho direito, o sucessor é o mínimo dessa subárvore. O 45 tem o 55 à
+direita. Descendo pela esquerda a partir do 55, o mínimo é o 50 (o 55 é só o filho direito, não
+o mínimo). O 60 tem o 85 à direita, e o 85 tem o 75 à esquerda. Quando o nó não tem filho
+direito, você sobe até o primeiro ancestral ao qual chega vindo da esquerda. Veja 0175.
 
 </details>
 
@@ -285,11 +276,10 @@ Qual é a altura dela e quantas folhas ela tem?
 
 <details><summary>Gabarito</summary>
 
-**C.** O nível `k` tem 2^(k-1) nós: 1 + 2 + 4 + 8 + 16 + 32 = 63, seis níveis,
-logo a altura é 6 (folha com altura 1). As folhas são o último nível: 32,
-que é (n + 1)/2. A (A) usaria altura em arestas (5) e erraria as folhas. Se a
-prova trocasse para a altura em arestas, a resposta mudaria para 5: leia a
-convenção do enunciado. Veja 0175.
+**C.** O nível `k` tem 2^(k-1) nós: 1 + 2 + 4 + 8 + 16 + 32 = 63. São seis níveis, então a
+altura é 6 (folha com altura 1). As folhas são o último nível: 32, que é (n + 1)/2. A (A) usa
+altura em arestas (5) e erra as folhas. Se a prova contasse a altura em arestas, a resposta
+seria 5. Por isso leia a convenção do enunciado. Veja 0175.
 
 </details>
 
@@ -305,12 +295,11 @@ pré-ordem depois da remoção e do rebalanceamento?
 
 <details><summary>Gabarito</summary>
 
-**B.** O 90 é folha e sai. O 80 fica com o 70 (e o 65 embaixo) à esquerda e
-nada à direita: fator 2. O filho esquerdo, 70, tem fator 1 (o 65 à esquerda
-dele): caso esquerda-esquerda, uma rotação simples à direita no 80 faz o 70
-subir, com o 65 e o 80 de filhos. A (A) deixa a árvore desequilibrada. A (C)
-e a (D) seriam o caso zigue-zague, que exigiria o 65 à direita do 70. A raiz
-continua com fator 1, sem rotação (E). Veja 0176.
+**B.** O 90 é folha e sai. O 80 fica com o 70 (e o 65 embaixo) à esquerda e nada à direita:
+fator 2. O filho esquerdo, 70, tem fator 1, porque o 65 está à esquerda dele. É o caso
+esquerda-esquerda: uma rotação simples à direita no 80 faz o 70 subir, com o 65 e o 80 de
+filhos. A (A) deixa a árvore desequilibrada. A (C) e a (D) seriam o caso zigue-zague, que só
+acontece com o 65 à direita do 70. A raiz continua com fator 1, sem rotação (E). Veja 0176.
 
 </details>
 
@@ -330,11 +319,11 @@ Está(ão) correta(s):
 
 <details><summary>Gabarito</summary>
 
-**E.** São os limites do Cormen: `RB-INSERT-FIXUP` rotaciona no máximo duas
-vezes (o recolorir é que pode subir pela árvore) e `RB-DELETE-FIXUP`, no
-máximo três. Na III, "com certeza" derruba: numa AVL, depois de rotacionar, a
-subárvore pode encolher e o desequilíbrio subir, até uma rotação por nível. É
-a diferença entre as duas árvores na remoção. Veja 0176 e 0177.
+**E.** São os limites do Cormen. O `RB-INSERT-FIXUP` faz no máximo duas rotações (o que pode
+subir pela árvore é a troca de cores). O `RB-DELETE-FIXUP` faz no máximo três. A III erra no
+"com certeza": numa AVL, depois de uma rotação, a subárvore pode ficar mais baixa e o
+desequilíbrio subir. No pior caso há uma rotação por nível. Essa é a diferença entre as duas
+árvores na remoção. Veja 0176 e 0177.
 
 </details>
 
@@ -350,10 +339,9 @@ chave `k = 350`, o valor de `h(k)` é:
 
 <details><summary>Gabarito</summary>
 
-**A.** 350 · 0,6180339887 = 216,3119...; o `mod 1` fica só com a parte
-fracionária, 0,3119...; multiplicando por 1000 dá 311,9..., e o piso é 311.
-A (B) é a parte inteira, que o `mod 1` descarta; a (D), o complemento
-1 - 0,3119; a (C), o próprio `A · 1000`. Veja 0178.
+**A.** 350 · 0,6180339887 = 216,3119... O `mod 1` fica só com a parte fracionária, 0,3119...
+Multiplicando por 1000 dá 311,9..., e o piso é 311. A (B) é a parte inteira, que o `mod 1` joga
+fora. A (D) é o complemento, 1 - 0,3119. A (C) é o próprio `A · 1000`. Veja 0178.
 
 </details>
 
@@ -371,12 +359,11 @@ colisões houve ao todo?
 
 <details><summary>Gabarito</summary>
 
-**D.** O 14 vai para a posição 3. O 25 (também 3): tenta 3 e 4, 1 colisão. O
-36: 3, 4 e 3 + 4 = 7, 2 colisões. O 47: 3, 4, 7 e 3 + 9 = 12 mod 11 = 1, 3
-colisões. O 5 cai livre na 5. O 16 (também 5): 5 e 6, 1 colisão. O 27
-(também 5): 5, 6 e 5 + 4 = 9, 2 colisões. Total 0 + 1 + 2 + 3 + 0 + 1 + 2 = 9.
-Com sondagem linear, o total seria 15: a quadrática desfaz os blocos. Veja
-o assunto 0179.
+**D.** O 14 vai para a posição 3. O 25 (também 3) tenta 3 e 4: 1 colisão. O 36 tenta 3, 4 e 3 +
+4 = 7: 2 colisões. O 47 tenta 3, 4, 7 e 3 + 9 = 12 mod 11 = 1: 3 colisões. O 5 cai na 5, que
+está livre. O 16 (também 5) tenta 5 e 6: 1 colisão. O 27 (também 5) tenta 5, 6 e 5 + 4 = 9: 2
+colisões. Total: 0 + 1 + 2 + 3 + 0 + 1 + 2 = 9. Com sondagem linear o total seria 15, porque a
+linear forma blocos e a quadrática os desfaz. Veja 0179.
 
 </details>
 
@@ -400,12 +387,11 @@ Estão corretas:
 
 <details><summary>Gabarito</summary>
 
-**B.** A I descreve o bloco da linear: quem cai em qualquer ponto dele vai
-para o fim. A II cai no "necessariamente": o passo `h₂(k)` depende da chave,
-então chaves com o mesmo `h₁` costumam andar com passos diferentes (na
-quadrática, sim, a trilha é a mesma: colisão secundária). Na III, os
-quadrados módulo um primo `m` assumem só (m + 1)/2 valores. Na IV, uma posição
-livre cortaria o caminho de quem passou por ali. Veja 0179.
+**B.** A I descreve o bloco da linear: quem cai em qualquer ponto dele vai para o fim. A II erra
+no "necessariamente": o passo `h₂(k)` depende da chave, então chaves com o mesmo `h₁` costumam
+andar com passos diferentes. É na quadrática que a trilha é a mesma (agrupamento secundário). Na
+III, os quadrados módulo um primo `m` assumem só (m + 1)/2 valores. Na IV, uma posição livre
+faria a busca parar antes de chegar às chaves que passaram por ali. Veja 0179.
 
 </details>
 
@@ -424,13 +410,12 @@ a ordem final?
 
 <details><summary>Gabarito</summary>
 
-**E.** Depois da passada pela nota: Caio Edu Ana Duda Hana Ivo Bia Fabi Gil
-(a Ana antes do Ivo, empatados). A passada estável pela turma separa nas
-turmas 1 (Edu, Hana, Bia), 2 (Caio, Ana, Ivo, Gil) e 3 (Duda, Fabi), mantendo
-dentro de cada uma a ordem anterior. A (A) é só a passada pela turma, sem
-ordenar a nota; a (B) inverte as passadas (a turma vira o critério
-secundário); a (C) troca Ana e Ivo, o que um método não estável pode fazer; a
-(D) usa nota decrescente. Veja 0180.
+**E.** Depois da passada pela nota: Caio Edu Ana Duda Hana Ivo Bia Fabi Gil (a Ana antes do Ivo,
+empatados). A passada estável pela turma separa nas turmas 1 (Edu, Hana, Bia), 2 (Caio, Ana,
+Ivo, Gil) e 3 (Duda, Fabi). Dentro de cada turma fica a ordem anterior. A (A) é só a passada
+pela turma, sem ordenar a nota. A (B) inverte as passadas, e a turma vira o critério secundário.
+A (C) troca Ana e Ivo, o que um método não estável pode fazer. A (D) usa nota decrescente. Veja
+0180.
 
 </details>
 
@@ -454,12 +439,11 @@ Estão corretas:
 
 <details><summary>Gabarito</summary>
 
-**C.** A I vale: a fila devolve quem entrou primeiro. A II cai no "sempre":
-se `r` for muito maior que `n` (chaves de 0 a 10^9 para mil registros), o
-n + r é pior que n log n. A III é a regra do radix LSD: a última passada manda
-e as anteriores só desempatam. Na IV, a troca é à distância e pula por cima de
-iguais: em `2a 2b 1`, o 1 troca com o `2a` e o `2a` termina depois do `2b`.
-Veja 0180 e 0096.
+**C.** A I vale: a fila devolve primeiro quem entrou primeiro. A II erra no "sempre": se `r` for
+muito maior que `n` (chaves de 0 a 10^9 para mil registros), n + r é pior que n log n. A III é a
+regra do radix LSD: a última passada decide a ordem, e as anteriores só desempatam. Na IV, a
+troca é entre elementos distantes e pode pular por cima de chaves iguais: em `2a 2b 1`, o 1
+troca com o `2a`, e o `2a` termina depois do `2b`. Veja 0180 e 0096.
 
 </details>
 

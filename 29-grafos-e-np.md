@@ -16,10 +16,10 @@
 > - [ ] Enfrentar os desafios do módulo
 > - [ ] Chefão: resolver as questões de prova do módulo sem consultar
 
-Fecha os grafos dos módulos 16 e 23. A primeira metade (assuntos 0182 a 0185) é
-algoritmo: Euler, ciclo hamiltoniano, pontes e articulações, cadeia de
-matrizes. A segunda (0186 a 0189) é a teoria de P e NP, reduções e
-aproximação, e o que fazer quando o problema é difícil.
+Este módulo completa os grafos dos módulos 16 e 23. A primeira metade (assuntos 0182 a 0185) é
+de algoritmos: Euler, ciclo hamiltoniano, pontes e articulações, cadeia de matrizes. A segunda
+(0186 a 0189) é a teoria de P e NP, as reduções, a aproximação e o que fazer quando o problema é
+difícil.
 
 ## O que você vai aprender
 
@@ -42,12 +42,12 @@ aproximação, e o que fazer quando o problema é difícil.
 
 ## Antes de começar
 
-Usa matriz de adjacência e DFS (0109, 0111), componentes conexos (0150), Prim
-(0153), backtracking (0032, 0126, 0127), programação dinâmica (0138 a 0140),
-`qsort` (0096) e máscaras de bits (0065).
+Você vai usar matriz de adjacência e DFS (0109, 0111), componentes conexos (0150), Prim (0153),
+backtracking (0032, 0126, 0127), programação dinâmica (0138 a 0140), `qsort` (0096) e máscaras
+de bits (0065).
 
-Cada arquivo traz o algoritmo completo, sem TAD. Nos grafos, a origem é roxa,
-as arestas verdes são as escolhidas e o amarelo marca os vértices de corte.
+Cada arquivo traz o algoritmo completo, sem TAD. Nos desenhos de grafo, a origem é roxa, as
+arestas verdes são as escolhidas e o amarelo marca os vértices de corte.
 
 Convenções do módulo:
 
@@ -74,48 +74,42 @@ Convenções do módulo:
 ---
 
 > [!NOTE]
-> Cada assunto é um capítulo: **Conceito** (a explicação), **Exemplos de uso** (programas que compilam sozinhos: rode com o comando abaixo de cada um e compare com a saída no fim do código) e **Exercícios** (cada um é um arquivo em `material/` com o esqueleto, as dicas e o espaço para a resposta; resoluções em `_respostas/29-grafos-e-np/`).
+> Cada assunto tem três partes: **Conceito** (a explicação), **Exemplo** (um programa que compila sozinho: rode e compare com a saída no fim do código) e **Exercícios** (cada um é um arquivo em `material/` com o esqueleto e o espaço para a resposta; resoluções em `_respostas/29-grafos-e-np/`).
 
 ## 0182 · Caminhos e ciclos
 
 ### Conceito
 
-O caminhão da coleta de lixo precisa passar por todas as ruas do bairro e
-voltar à garagem. Passar duas vezes pela mesma rua é gasolina jogada fora.
-Existe um roteiro que usa cada rua exatamente uma vez? Euler respondeu a essa
-pergunta em 1736, a propósito das pontes de Königsberg, e a resposta é uma
-conta simples com os graus dos vértices. Antes dela, você precisa do
-vocabulário que a prova usa para falar de percursos num grafo.
+O caminhão da coleta de lixo precisa passar por todas as ruas do bairro e voltar à garagem.
+Passar duas vezes pela mesma rua gasta combustível à toa. O problema é saber se existe um
+roteiro que usa cada rua exatamente uma vez. Euler resolveu esse problema em 1736, ao estudar as
+pontes de Königsberg. A resposta é uma conta simples com os graus dos vértices. Antes dela, você
+precisa do vocabulário que a prova usa para falar de percursos num grafo.
 
-O **grau** de um vértice é o número de arestas que tocam nele. Um laço, a
-aresta que sai e volta ao mesmo vértice, conta 2, porque toca o vértice nas
-duas pontas. Num grafo dirigido (assunto 0109) há dois graus: o **grau de entrada**,
-quantas arestas chegam, e o **grau de saída**, quantas partem (CORMEN et al.,
-2024, apêndice B).
+O **grau** de um vértice é o número de arestas que tocam nele. Um laço é a aresta que sai de um
+vértice e volta a ele mesmo. O laço conta 2 no grau, porque toca o vértice com as duas pontas.
+Num grafo dirigido (assunto 0109) há dois graus. O **grau de entrada** é quantas arestas chegam
+ao vértice. O **grau de saída** é quantas saem dele (CORMEN et al., 2024, apêndice B).
 
-Somando os graus de todos os vértices, cada aresta entra na conta duas vezes,
-uma em cada ponta. Por isso a soma dos graus é sempre **2 × E**, com E o
-número de arestas. Esse fato tem nome, **lema do aperto de mãos**: numa
-festa, se você soma quantas mãos cada pessoa apertou, cada aperto aparece
-duas vezes. Uma consequência cai muito em prova: como a soma é par, o número
-de vértices de grau ímpar também é par. Num dirigido, a soma dos graus de
+Quando você soma os graus de todos os vértices, cada aresta entra na conta duas vezes, uma em
+cada ponta. Por isso a soma dos graus é sempre **2 × E**, em que E é o número de arestas. Esse
+fato se chama **lema do aperto de mãos**. Pense numa festa: se você soma quantas mãos cada
+pessoa apertou, cada aperto aparece duas vezes. Uma consequência cai muito em prova: como a soma
+é par, o número de vértices de grau ímpar também é par. Num grafo dirigido, a soma dos graus de
 entrada é E, e a dos graus de saída também (CORMEN et al., 2024, apêndice B).
 
-Agora o vocabulário dos percursos. Andar pelo grafo é seguir uma sequência de
-vértices em que cada um está ligado ao seguinte por uma aresta. O
-**comprimento** do percurso é o número de arestas usadas. O nome do percurso
-muda conforme o que pode se repetir. Se vértices e arestas podem repetir, é
-um **passeio**. Se vértices podem repetir mas nenhuma aresta se repete, é um
-**trajeto**. Se nada se repete, é um **caminho**. Os fechados, que terminam
-onde começaram, seguem a mesma lógica: sem aresta repetida é um **circuito**;
-sem vértice repetido (fora o primeiro, que é também o último) é um **ciclo**
-(SZWARCFITER, 2018).
+Agora os nomes dos percursos. Andar pelo grafo é seguir uma sequência de vértices em que cada um
+está ligado ao seguinte por uma aresta. O **comprimento** do percurso é o número de arestas
+usadas. O nome do percurso depende do que pode se repetir. Se vértices e arestas podem se
+repetir, é um **passeio**. Se vértices podem se repetir, mas nenhuma aresta se repete, é um
+**trajeto**. Se nada se repete, é um **caminho**. Para os percursos fechados, que terminam onde
+começaram, a regra é a mesma. Sem aresta repetida, é um **circuito**. Sem vértice repetido (fora
+o primeiro, que é também o último), é um **ciclo** (SZWARCFITER, 2018).
 
-O Cormen usa outros nomes: para ele, "caminho" é qualquer passeio, e o que
-não repete vértice é um "caminho simples"; "ciclo" é qualquer passeio fechado
-com pelo menos uma aresta, e "ciclo simples" proíbe repetir vértice. Neste
-módulo vale a coluna do edital, que é a da teoria dos grafos. A tabela põe os
-nomes lado a lado:
+O Cormen usa outros nomes. Para ele, "caminho" é qualquer passeio, e o que não repete vértice é
+um "caminho simples". "Ciclo" é qualquer passeio fechado com pelo menos uma aresta, e "ciclo
+simples" não deixa repetir vértice. Neste módulo vale a coluna do edital, que é a da teoria dos
+grafos. A tabela põe os nomes lado a lado:
 
 | O que pode repetir | Cormen | Edital e teoria dos grafos | Também chamado |
 | --- | --- | --- | --- |
@@ -125,44 +119,46 @@ nomes lado a lado:
 | fechado, nenhuma aresta repetida | (sem nome) | **circuito** | trilha fechada |
 | fechado, nenhum vértice repetido | ciclo simples | **ciclo** | |
 
-Com isso dá para formular a pergunta do caminhão. Um **circuito euleriano** é
-um circuito que usa toda aresta do grafo exatamente uma vez. O teorema de
-Euler diz que, num grafo conexo (ignorando vértices isolados), existe
-circuito euleriano se e só se todos os vértices têm grau par. E existe um
-**trajeto euleriano** aberto se e só se há exatamente dois vértices de grau
-ímpar; nesse caso ele começa num deles e termina no outro (LINTZMAYER; MOTA,
-2023).
+Agora dá para dizer o problema do caminhão com esses nomes. Um **circuito euleriano** é um
+circuito que usa toda aresta do grafo exatamente uma vez. O teorema de Euler vale para grafo
+conexo (sem contar vértices isolados) e tem duas partes. Existe circuito euleriano se e só se
+todos os vértices têm grau par. E existe um **trajeto euleriano** aberto se e só se há
+exatamente dois vértices de grau ímpar. Nesse caso ele começa num deles e termina no outro
+(LINTZMAYER; MOTA, 2023).
 
-O porquê cabe numa frase. Cada vez que o caminhão chega a uma esquina, sai
-dela por outra rua, então as ruas de cada esquina se gastam aos pares. Só a
-esquina de partida e a de chegada escapam dessa regra, e num circuito as duas
-são a mesma. Num grafo dirigido a condição muda para "grau de entrada igual
-ao grau de saída em todo vértice" (CORMEN et al., 2024, cap. 20).
+O motivo é simples. Cada vez que o caminhão chega a uma esquina, ele sai dela por outra rua.
+Então as ruas de cada esquina são usadas aos pares. Só a esquina de partida e a de chegada fogem
+dessa regra, e num circuito as duas são a mesma. Num grafo dirigido, a condição passa a ser
+"grau de entrada igual ao grau de saída em todo vértice" (CORMEN et al., 2024, cap. 20).
 
-Saber que o circuito existe não diz qual é. O **algoritmo de Hierholzer** o
-monta. Ele parte de um vértice e anda por arestas ainda não usadas, apagando
-cada uma ao passar, até travar; com todos os graus pares, ele só trava de
-volta ao ponto de partida. Se sobraram arestas, ele volta pela pilha de
-vértices visitados até um que ainda tenha aresta livre, faz dali um novo
-passeio fechado e o **encaixa** no circuito naquele ponto. Com lista de
-adjacência, o custo é O(V + E); com matriz, procurar o próximo vizinho custa
-O(V) por vez e o total vai a O(V²) (HIERHOLZER; WIENER, 1873).
+Saber que o circuito existe não diz qual ele é. Quem monta o circuito é o **algoritmo de
+Hierholzer**:
+
+1. Ele parte de um vértice e anda por arestas ainda não usadas, apagando cada uma ao passar, até
+   não ter para onde ir. Com todos os graus pares, isso só acontece de volta ao ponto de
+   partida.
+2. Se sobraram arestas, ele volta pela pilha de vértices visitados até achar um que ainda tenha
+   aresta livre.
+3. Dali ele faz um novo passeio fechado e o **encaixa** no circuito naquele ponto.
+
+Com lista de adjacência, o custo é O(V + E). Com matriz, procurar o próximo vizinho custa O(V)
+por vez, e o total vai a O(V²) (HIERHOLZER; WIENER, 1873).
 
 > [!WARNING]
-> "Todos os graus pares" só garante o circuito se o grafo for **conexo**: dois
-> triângulos separados têm todos os graus 2 e nenhum circuito. E euleriano
-> passa por toda **aresta**; hamiltoniano (assunto 0183), por todo **vértice**.
+> "Todos os graus pares" só garante o circuito se o grafo for **conexo**. Dois triângulos
+> separados têm todos os graus 2 e nenhum circuito euleriano. Não confunda: o euleriano passa
+> por toda **aresta**; o hamiltoniano (assunto 0183), por todo **vértice**.
 
-### Exemplos de uso
+### Exemplo
 
-O caminhão da coleta de lixo precisa passar por todas as 8 ruas de um bairro
-de 6 esquinas e voltar à garagem. Em roxo, os graus; nas ruas, a ordem da
-passagem:
+O caminhão da coleta de lixo precisa passar por todas as 8 ruas de um bairro de 6 esquinas e
+voltar à garagem. No desenho, os graus estão em roxo, e o número em cada rua é a ordem em que o
+caminhão passa:
 
 <p align="center"><img src="material/0182-ideia.svg" alt="Diagrama da ideia: Caminhos e ciclos" width="870"></p>
 
-O código guarda as ruas numa matriz de contagem, confere Euler e roda o
-Hierholzer com pilha explícita:
+O código guarda as ruas numa matriz de contagem, confere a condição de Euler e roda o Hierholzer
+com uma pilha explícita:
 
 ```c
 #include <stdbool.h>
@@ -239,15 +235,15 @@ int main(void) {
 // (8 ruas, cada uma uma vez)
 ```
 
-Cada volta olha o topo da pilha: com rua livre, avança e a apaga; sem, a
-esquina vai para o circuito:
+Cada volta do laço olha o topo da pilha. Se há rua livre, o caminhão avança por ela e a apaga.
+Se não há, a esquina vai para o circuito:
 
 <p align="center"><img src="material/0182-fluxograma.svg" alt="Fluxograma: Caminhos e ciclos" width="1045"></p>
 
 #### Passo a passo
 
-A pilha depois de cada passo (topo à direita). O primeiro passeio fecha cedo
-e deixa 5 ruas para trás; o desvio sai da Feira e é encaixado ali:
+A pilha depois de cada passo (topo à direita). O primeiro passeio fecha cedo e deixa 5 ruas sem
+usar. O desvio sai da Feira e é encaixado ali:
 
 | Passo | Pilha | Circuito (ao contrário) |
 | --- | --- | --- |
@@ -256,133 +252,14 @@ e deixa 5 ruas para trás; o desvio sai da Feira e é encaixado ali:
 | F → I → E → P → S → F | G P F I E P S F | G |
 | todos travam, um a um | | G F S P E I F P G |
 
-Invertido: Garagem Praça Feira Igreja Escola Praça Posto Feira Garagem. Praça
-e Feira repetem: é um **circuito**, não um **ciclo**. O A363 faz as contas de
-grau num dirigido; o A364 desenha a casinha "sem tirar o lápis", um trajeto
-aberto.
+Invertido: Garagem Praça Feira Igreja Escola Praça Posto Feira Garagem. Praça e Feira se
+repetem, então é um **circuito**, não um **ciclo**. O A363 faz as contas de grau num grafo
+dirigido. O A364 desenha a casinha "sem tirar o lápis", que é um trajeto aberto.
 
-**Exemplo A363 · Seguidores: grau de entrada e de saída**
+Mais exemplos para rodar:
 
-```c
-#include <stdio.h>
-
-#define V 5
-
-// grafo DIRIGIDO: segue[a][b] = 1 quer dizer "a segue b"
-const char *perfis[V] = {"Ana", "Beto", "Caio", "Duda", "Elis"};
-int segue[V][V];
-
-int main(void) {
-    int setas[][2] = {{0, 1}, {0, 3}, {1, 3}, {2, 3}, {4, 3}, {3, 0}, {2, 0}, {4, 2}};
-    int e = 8;
-    for (int k = 0; k < e; k++) segue[setas[k][0]][setas[k][1]] = 1;
-
-    int soma_entrada = 0, soma_saida = 0, famoso = 0, maior = -1;
-    printf("perfil  segue (saída)  seguidores (entrada)\n");
-    for (int u = 0; u < V; u++) {
-        int saida = 0, entrada = 0;
-        for (int v = 0; v < V; v++) {
-            saida += segue[u][v];   // linha u: setas que saem de u
-            entrada += segue[v][u]; // coluna u: setas que chegam em u
-        }
-        printf("%-6s  %13d  %20d\n", perfis[u], saida, entrada);
-        soma_saida += saida;
-        soma_entrada += entrada;
-        if (entrada > maior) maior = entrada, famoso = u;
-    }
-    printf("Soma das saídas: %d; soma das entradas: %d; setas: %d\n", soma_saida, soma_entrada, e);
-    printf("Mais seguido: %s, com %d seguidores\n", perfis[famoso], maior);
-    return 0;
-}
-// Saída:
-// perfil  segue (saída)  seguidores (entrada)
-// Ana                 2                     2
-// Beto                1                     1
-// Caio                2                     1
-// Duda                1                     4
-// Elis                2                     0
-// Soma das saídas: 8; soma das entradas: 8; setas: 8
-// Mais seguido: Duda, com 4 seguidores
-//
-// No dirigido, cada seta conta uma vez na saída de quem segue e uma vez na
-// entrada de quem é seguido. As duas somas dão E, e juntas dão 2E: é o
-// mesmo aperto de mãos, dividido em dois. Grau de entrada é a coluna da
-// matriz; grau de saída é a linha.
-```
-
-```bash
-gcc ~/LPEDC/material/A363.c -o ~/LPEDC/material/A363 && ~/LPEDC/material/A363
-```
-
-**Exemplo A364 · A casinha sem tirar o lápis do papel**
-
-```c
-#include <stdio.h>
-
-#define V 5
-#define MAX_TRACOS 8
-
-// os cantos da casinha: A e B no chão, C e D no alto das paredes, E no telhado
-const char nome[V] = {'A', 'B', 'C', 'D', 'E'};
-int traco[V][V];
-
-int grau(int u) {
-    int g = 0;
-    for (int v = 0; v < V; v++) g += traco[u][v];
-    return g;
-}
-
-int main(void) {
-    // chão, paredes, teto, o X dentro e as duas águas do telhado
-    int tracos[][2] = {{0, 1}, {0, 2}, {1, 3}, {2, 3}, {0, 3}, {1, 2}, {2, 4}, {3, 4}};
-    for (int k = 0; k < MAX_TRACOS; k++) {
-        traco[tracos[k][0]][tracos[k][1]] = 1;
-        traco[tracos[k][1]][tracos[k][0]] = 1;
-    }
-
-    int impares[V], n_impares = 0;
-    for (int u = 0; u < V; u++)
-        if (grau(u) % 2 != 0) impares[n_impares++] = u;
-    printf("Cantos de grau ímpar: %d\n", n_impares);
-    if (n_impares != 0 && n_impares != 2) {
-        printf("Impossível sem tirar o lápis\n");
-        return 0;
-    }
-    int inicio = n_impares == 2 ? impares[0] : 0; // trajeto aberto: começa num ímpar
-
-    // Hierholzer: o mesmo do texto, agora a partir de um vértice ímpar
-    int pilha[MAX_TRACOS + 1], topo = 0, ordem[MAX_TRACOS + 1], n = 0;
-    pilha[topo++] = inicio;
-    while (topo > 0) {
-        int u = pilha[topo - 1], v = 0;
-        while (v < V && traco[u][v] == 0) v++;
-        if (v < V) {
-            traco[u][v] = traco[v][u] = 0;
-            pilha[topo++] = v;
-        } else {
-            ordem[n++] = u;
-            topo--;
-        }
-    }
-    printf("Desenho: ");
-    for (int i = n - 1; i >= 0; i--) printf("%c%s", nome[ordem[i]], i > 0 ? "-" : "\n");
-    printf("Começa em %c e termina em %c\n", nome[ordem[n - 1]], nome[ordem[0]]);
-    return 0;
-}
-// Saída:
-// Cantos de grau ímpar: 2
-// Desenho: A-B-C-A-D-C-E-D-B
-// Começa em A e termina em B
-//
-// Os dois cantos do chão têm grau 3; os outros, grau par. Por isso o
-// desenho é um TRAJETO aberto (nenhum traço repete) que tem de começar num
-// canto do chão e terminar no outro. Comece em C e você trava com um traço
-// sobrando, por mais que tente.
-```
-
-```bash
-gcc ~/LPEDC/material/A364.c -o ~/LPEDC/material/A364 && ~/LPEDC/material/A364
-```
+- [`A363.c`](material/A363.c): Seguidores: grau de entrada e de saída
+- [`A364.c`](material/A364.c): A casinha sem tirar o lápis do papel
 
 ### Exercícios
 
@@ -490,35 +367,29 @@ Traço 2: D B
 
 ### Conceito
 
-O carro-forte abastece cinco agências e volta à base. Repetir rua não importa;
-parar duas vezes na mesma agência, sim, porque cada parada custa tempo e
-escolta. Existe uma rota que passa por cada agência exatamente uma vez e
-volta? A pergunta parece a do caminhão de lixo do assunto 0182, só que com "vértice"
-no lugar de "aresta". A troca de uma palavra muda tudo: para arestas existe
-um teste rápido, e para vértices ninguém conhece um.
+O carro-forte abastece cinco agências e volta à base. Repetir rua não importa. Parar duas vezes
+na mesma agência importa, porque cada parada custa tempo e escolta. O problema é saber se existe
+uma rota que passa por cada agência exatamente uma vez e volta. Parece o problema do caminhão de
+lixo do assunto 0182, com "vértice" no lugar de "aresta". Mas essa troca muda muito: para
+arestas existe um teste rápido, e para vértices ninguém conhece um.
 
-Um **ciclo hamiltoniano** é um ciclo que passa por todos os vértices do
-grafo, cada um uma única vez, e volta ao primeiro. No vocabulário do Cormen,
-é um ciclo simples que contém todos os vértices. Um **caminho hamiltoniano**
-é a mesma coisa sem a volta ao começo: visita todos os vértices uma vez e
-termina em outro lugar (CORMEN et al., 2024, cap. 34).
+Um **ciclo hamiltoniano** é um ciclo que passa por todos os vértices do grafo, cada um uma única
+vez, e volta ao primeiro. Nos nomes do Cormen, é um ciclo simples que contém todos os vértices.
+Um **caminho hamiltoniano** é a mesma coisa sem a volta ao começo: passa por todos os vértices
+uma vez e termina em outro lugar (CORMEN et al., 2024, cap. 34).
 
-Para Euler bastava olhar os graus. Para Hamilton, não se conhece nenhuma
-condição simples que seja ao mesmo tempo necessária e suficiente, e também
-não se conhece algoritmo polinomial, isto é, com custo limitado por uma
-potência de V. O problema de decidir se um grafo tem ciclo hamiltoniano está
-na lista clássica de problemas NP-completos (KARP, 1972), uma classe que o
-assunto 0186 apresenta com calma.
+Para Euler bastava olhar os graus. Para Hamilton não se conhece nenhuma condição simples que
+seja ao mesmo tempo necessária e suficiente. Também não se conhece algoritmo polinomial, quer
+dizer, com custo limitado por uma potência de V. Decidir se um grafo tem ciclo hamiltoniano está
+na lista clássica de problemas NP-completos (KARP, 1972). O assunto 0186 explica essa classe.
 
-O que existe são condições **suficientes**: se valem, o ciclo existe; se não
-valem, nada se conclui. A mais conhecida é a de **Dirac**: se o grafo tem V ≥
-3 vértices e todo vértice tem grau ≥ V/2, então ele tem ciclo hamiltoniano
-(SZWARCFITER, 2018). A intuição é que, com tantos vizinhos, sempre sobra uma
-saída. A recíproca é falsa: um ciclo puro de 100 vértices tem grau 2 em todos,
-muito abaixo de 50, e é hamiltoniano, porque ele mesmo é o ciclo.
+O que existe são condições **suficientes**: se valem, o ciclo existe; se não valem, você não
+pode concluir nada. A mais conhecida é a de **Dirac**: se o grafo tem V ≥ 3 vértices e todo
+vértice tem grau ≥ V/2, então ele tem ciclo hamiltoniano (SZWARCFITER, 2018). A intuição: com
+tantos vizinhos, sempre sobra uma saída. O contrário não vale. Um ciclo puro de 100 vértices tem
+grau 2 em todos, muito abaixo de 50, e é hamiltoniano, porque ele mesmo é o ciclo.
 
-A tabela compara os dois problemas, para que você não troque um pelo outro na
-prova:
+A tabela compara os dois problemas, para você não trocar um pelo outro na prova:
 
 | | Euler (0182) | Hamilton |
 | --- | --- | --- |
@@ -527,32 +398,34 @@ prova:
 | custo para achar | O(V + E) | exponencial no pior caso |
 | classe (0186) | P | NP-completo |
 
-Sem teste rápido, sobra testar as possibilidades, e o jeito organizado de
-fazer isso é o **backtracking** do módulo 19. A rota é montada por posição,
-num vetor `rota[]`. Na posição `pos`, o algoritmo escolhe um vizinho do
-vértice da posição `pos - 1` que ainda não esteja na rota, põe nessa posição
-e desce para `pos + 1`. Se lá embaixo nenhuma escolha der certo, ele volta,
-**desfaz** a escolha feita em `pos` e tenta o próximo vizinho. Quando as V
-posições estão preenchidas, só falta conferir se o último vértice liga ao
+Sem teste rápido, o jeito é testar as possibilidades. A forma organizada de fazer isso é o
+**backtracking** do módulo 19. A rota é montada posição por posição, num vetor `rota[]`:
+
+1. Na posição `pos`, o algoritmo escolhe um vizinho do vértice da posição `pos - 1` que ainda
+   não esteja na rota.
+2. Ele põe esse vizinho na posição `pos` e desce para `pos + 1`.
+3. Se lá embaixo nenhuma escolha der certo, ele volta, **desfaz** a escolha feita em `pos` e
+   tenta o próximo vizinho.
+
+Quando as V posições estão preenchidas, só falta conferir se o último vértice se liga ao
 primeiro (ZIVIANI, 2010).
 
-Duas economias saem de graça. A primeira: todo ciclo pode começar em
-qualquer um dos seus vértices, então fixar `rota[0] = 0` não perde nenhuma
-resposta e divide o trabalho por V. A segunda: um vetor `usada[]` de
-booleanos marca quem já está na rota, e a pergunta "esse vértice já entrou?"
-custa O(1) em vez de uma varredura. Mesmo assim, no pior caso sobram (V - 1)!
-ordens a testar. Com 15 vértices, são 14! ≈ 87 bilhões.
+Duas economias são fáceis de fazer. A primeira: todo ciclo pode começar em qualquer um dos seus
+vértices. Então fixar `rota[0] = 0` não perde nenhuma resposta e divide o trabalho por V. A
+segunda: um vetor `usada[]` de booleanos marca quem já está na rota. Com ele, saber se um
+vértice já entrou custa O(1), em vez de olhar a rota inteira. Mesmo assim, no pior caso sobram
+(V - 1)! ordens a testar. Com 15 vértices, são 14! ≈ 87 bilhões.
 
 > [!WARNING]
-> Esquecer o `usada[v] = false` depois da chamada recursiva deixa "queimado"
-> todo vértice de uma tentativa que falhou, e o programa diz "não existe" para
+> Se você esquecer o `usada[v] = false` depois da chamada recursiva, todo vértice de uma
+> tentativa que falhou fica marcado como usado para sempre. Aí o programa diz "não existe" para
 > grafos que têm ciclo.
 
-### Exemplos de uso
+### Exemplo
 
-Um carro-forte abastece cinco agências e volta à base, parando uma vez em
-cada. A primeira tentativa trava no Shopping, sem via para a Base; o
-backtracking volta ao Mercado, troca Porto por Shopping e fecha pelo Porto:
+Um carro-forte abastece cinco agências e volta à base, parando uma vez em cada. A primeira
+tentativa para no Shopping, que não tem via para a Base. O backtracking volta ao Mercado, troca
+Porto por Shopping e fecha o ciclo pelo Porto:
 
 <p align="center"><img src="material/0183-ideia.svg" alt="Diagrama da ideia: Hamiltoniano" width="864"></p>
 
@@ -605,149 +478,16 @@ int main(void) {
 // Chamadas da recursão: 8
 ```
 
-Este grafo não tem circuito euleriano (quatro agências de grau ímpar) e tem
-ciclo hamiltoniano. O fluxograma mostra uma chamada de `hamilton(pos)`: o
-trabalho está no laço que escolhe o vizinho e na linha que desfaz a escolha:
+Este grafo não tem circuito euleriano (quatro agências têm grau ímpar) e tem ciclo hamiltoniano.
+O fluxograma mostra uma chamada de `hamilton(pos)`. O trabalho está no laço que escolhe o
+vizinho e na linha que desfaz a escolha:
 
 <p align="center"><img src="material/0183-fluxograma.svg" alt="Fluxograma: Hamiltoniano" width="805"></p>
 
-**Exemplo A365 · Euleriano sim, hamiltoniano não**
+Mais exemplos para rodar:
 
-```c
-#include <stdbool.h>
-#include <stdio.h>
-
-#define V 5
-
-// duas trilhas em triângulo que se cruzam no Mirante (formato de gravata)
-const char *pontos[V] = {"Mirante", "Cachoeira", "Gruta", "Lagoa", "Pedra"};
-int trilha[V][V];
-int rota[V];
-bool usado[V];
-long chamadas = 0;
-
-bool hamilton(int pos) {
-    chamadas++;
-    if (pos == V) return trilha[rota[V - 1]][rota[0]];
-    for (int v = 1; v < V; v++) {
-        if (!trilha[rota[pos - 1]][v] || usado[v]) continue;
-        rota[pos] = v;
-        usado[v] = true;
-        if (hamilton(pos + 1)) return true;
-        usado[v] = false;
-    }
-    return false;
-}
-
-int main(void) {
-    int trechos[][2] = {{0, 1}, {1, 2}, {2, 0}, {0, 3}, {3, 4}, {4, 0}};
-    for (int k = 0; k < 6; k++) trilha[trechos[k][0]][trechos[k][1]] = trilha[trechos[k][1]][trechos[k][0]] = 1;
-
-    int impares = 0;
-    for (int u = 0; u < V; u++) {
-        int g = 0;
-        for (int v = 0; v < V; v++) g += trilha[u][v];
-        printf("grau(%s) = %d\n", pontos[u], g);
-        if (g % 2) impares++;
-    }
-    printf("Circuito euleriano: %s\n", impares == 0 ? "sim (todos os graus pares)" : "não");
-
-    rota[0] = 0;
-    usado[0] = true;
-    printf("Ciclo hamiltoniano: %s\n", hamilton(1) ? "sim" : "não");
-    printf("Chamadas até desistir: %ld\n", chamadas);
-    return 0;
-}
-// Saída:
-// grau(Mirante) = 4
-// grau(Cachoeira) = 2
-// grau(Gruta) = 2
-// grau(Lagoa) = 2
-// grau(Pedra) = 2
-// Circuito euleriano: sim (todos os graus pares)
-// Ciclo hamiltoniano: não
-// Chamadas até desistir: 9
-//
-// O guia percorre as seis trilhas sem repetir nenhuma (Mirante, Cachoeira,
-// Gruta, Mirante, Lagoa, Pedra, Mirante), mas passa duas vezes pelo
-// Mirante. Um ciclo hamiltoniano teria de cruzar o Mirante uma vez só, e
-// ele é a única ligação entre os dois triângulos: impossível. O Euler
-// respondeu com uma conta de graus; o backtracking só respondeu "não"
-// depois de esgotar todas as rotas.
-```
-
-```bash
-gcc ~/LPEDC/material/A365.c -o ~/LPEDC/material/A365 && ~/LPEDC/material/A365
-```
-
-**Exemplo A366 · Quando a resposta é não: o custo explode**
-
-```c
-#include <stdbool.h>
-#include <stdio.h>
-
-#define MAXV 12
-
-int n; // vértices em uso: n - 1 formam um grafo completo, o último é uma "folha"
-int adj[MAXV][MAXV];
-int rota[MAXV];
-bool usado[MAXV];
-long chamadas;
-
-bool hamilton(int pos) {
-    chamadas++;
-    if (pos == n) return adj[rota[n - 1]][rota[0]];
-    for (int v = 1; v < n; v++) {
-        if (!adj[rota[pos - 1]][v] || usado[v]) continue;
-        rota[pos] = v;
-        usado[v] = true;
-        if (hamilton(pos + 1)) return true;
-        usado[v] = false;
-    }
-    return false;
-}
-
-int main(void) {
-    printf("vértices  chamadas  fatorial (V-2)!\n");
-    long fat = 1;
-    for (n = 4; n <= 11; n++) {
-        for (int a = 0; a < n; a++)
-            for (int b = 0; b < n; b++) adj[a][b] = 0;
-        for (int a = 0; a < n - 1; a++) // os n - 1 primeiros: todos ligados a todos
-            for (int b = 0; b < n - 1; b++) adj[a][b] = a != b;
-        adj[1][n - 1] = adj[n - 1][1] = 1; // a folha só se liga ao vértice 1
-
-        for (int v = 0; v < n; v++) usado[v] = false;
-        chamadas = 0;
-        rota[0] = 0;
-        usado[0] = true;
-        bool achou = hamilton(1);
-        fat *= n - 2 > 1 ? n - 2 : 1;
-        printf("%8d  %8ld  %15ld  %s\n", n, chamadas, fat, achou ? "achou" : "não existe");
-    }
-    return 0;
-}
-// Saída:
-// vértices  chamadas  fatorial (V-2)!
-//        4         7                2  não existe
-//        5        21                6  não existe
-//        6        81               24  não existe
-//        7       391              120  não existe
-//        8      2283              720  não existe
-//        9     15657             5040  não existe
-//       10    123301            40320  não existe
-//       11   1096011           362880  não existe
-//
-// A folha tem grau 1: nenhum ciclo pode entrar e sair dela, e a resposta é
-// "não" para qualquer tamanho. Um teste de grau resolveria na hora, mas o
-// backtracking puro não sabe disso e tenta as rotas dos n - 1 vértices do
-// grafo completo. Cada vértice a mais multiplica as chamadas por quase n:
-// é o crescimento fatorial. Com 20 vértices seriam mais de 10^16 chamadas.
-```
-
-```bash
-gcc ~/LPEDC/material/A366.c -o ~/LPEDC/material/A366 && ~/LPEDC/material/A366
-```
+- [`A365.c`](material/A365.c): Euleriano sim, hamiltoniano não
+- [`A366.c`](material/A366.c): Quando a resposta é não: o custo explode
 
 ### Exercícios
 
@@ -843,70 +583,64 @@ Chamadas: 8840
 
 ### Conceito
 
-Uma operadora liga sete bairros com cabos de fibra. Duas perguntas tiram o
-sono do engenheiro: se um cabo for cortado, algum bairro fica sem sinal? E se
-a central de um bairro pegar fogo, os outros continuam se falando? Essas são
-as duas perguntas de **conectividade** do edital, e as duas têm resposta com
-uma única busca em profundidade.
+Uma operadora liga sete bairros com cabos de fibra. O engenheiro precisa responder a duas
+perguntas. Se um cabo for cortado, algum bairro fica sem sinal? E se a central de um bairro
+pegar fogo, os outros continuam se falando? Essas são as duas perguntas de **conectividade** do
+edital. Uma única busca em profundidade responde às duas.
 
-Um grafo não dirigido se divide em **componentes conexos**, os pedaços
-dentro dos quais todo vértice alcança todo outro (assunto 0150). Uma **ponte**,
-também chamada aresta de corte, é uma aresta cuja remoção aumenta o número de
-componentes: sem ela, o grafo se parte. Um **vértice de articulação**, também
-chamado ponto de corte, é um vértice cuja remoção, junto com as arestas que
-tocam nele, aumenta o número de componentes (SZWARCFITER, 2018). Na rede da
-operadora, a ponte é o cabo que, cortado, isola um bairro; a articulação é a
-central que, fora do ar, separa a rede em dois.
+Um grafo não dirigido se divide em **componentes conexos**: são os pedaços em que todo vértice
+alcança todos os outros (assunto 0150). Uma **ponte**, também chamada aresta de corte, é uma
+aresta que, se removida, aumenta o número de componentes. Sem ela, o grafo se parte. Um
+**vértice de articulação**, também chamado ponto de corte, é um vértice que, se removido junto
+com as arestas que tocam nele, aumenta o número de componentes (SZWARCFITER, 2018). Na rede da
+operadora, a ponte é o cabo que, cortado, isola um bairro. A articulação é a central que, fora
+do ar, separa a rede em duas partes.
 
-O jeito ingênuo de achar as pontes é tirar uma aresta de cada vez e rodar uma
-DFS para ver se o grafo continua conexo. São E buscas de custo O(V + E) cada,
-O(E · (V + E)) no total. Tarjan mostrou que basta **uma DFS só**, O(V + E),
-desde que ela anote dois números em cada vértice (TARJAN, 1972).
+O jeito mais simples de achar as pontes é tirar uma aresta de cada vez e rodar uma DFS para ver
+se o grafo continua conexo. São E buscas, cada uma com custo O(V + E). O total é O(E · (V + E)).
+Tarjan mostrou que basta **uma DFS só**, com custo O(V + E), desde que ela anote dois números em
+cada vértice (TARJAN, 1972).
 
-O primeiro número é **tin[u]**, o tempo de descoberta: a DFS mantém um
-relógio que avança cada vez que ela entra num vértice novo, e `tin[u]` é o
-valor do relógio na entrada de `u`. Quanto menor o `tin`, mais perto da raiz
-da DFS o vértice está no caminho atual. O segundo é **low[u]**: o menor `tin`
-que dá para alcançar a partir de `u` descendo pela árvore da DFS e usando, no
-fim, **uma** aresta de volta para um ancestral (FEOFILOFF, s.d., *Algoritmos
-para grafos*). Ele mede até onde a subárvore de `u` consegue escapar para cima
-sem passar pela aresta que liga `u` ao pai.
+O primeiro número é **tin[u]**, o tempo de descoberta. A DFS mantém um relógio que avança cada
+vez que ela entra num vértice novo. O `tin[u]` é o valor do relógio na entrada de `u`. Quanto
+menor o `tin`, mais perto da raiz da DFS o vértice está no caminho atual. O segundo número é
+**low[u]**. Ele é o menor `tin` que dá para alcançar a partir de `u` descendo pela árvore da DFS
+e usando, no fim, **uma** aresta de volta para um ancestral (FEOFILOFF, s.d., *Algoritmos para
+grafos*). O `low` diz até onde a subárvore de `u` consegue subir sem passar pela aresta que liga
+`u` ao pai.
 
-O `low` funciona por causa de uma propriedade da DFS em grafo não dirigido:
-toda aresta é ou da **árvore**, quando leva a um vértice ainda não visitado,
-ou de **volta**, quando leva a um ancestral. Não existe aresta que cruze para
-um galho vizinho da árvore, porque a DFS teria seguido por ela antes de
-terminar o primeiro galho (CORMEN et al., 2024, cap. 20). Assim, a única
-forma de uma subárvore se ligar ao resto é pela aresta do pai ou por arestas
-de volta, e o `low` mede exatamente as arestas de volta.
+O `low` funciona por causa de uma propriedade da DFS em grafo não dirigido. Toda aresta é de um
+de dois tipos. É da **árvore**, quando leva a um vértice ainda não visitado. Ou é de **volta**,
+quando leva a um ancestral. Não existe aresta que cruze para um galho vizinho da árvore, porque
+a DFS teria seguido por ela antes de terminar o primeiro galho (CORMEN et al., 2024, cap. 20).
+Então uma subárvore só se liga ao resto do grafo de duas formas: pela aresta do pai ou por
+arestas de volta. O `low` mede exatamente as arestas de volta.
 
-As regras saem disso, olhando uma aresta da árvore `u - v`, com `v` filho de
-`u`, na volta da recursão, quando `low[v]` já está completo (TARJAN, 1972). A
-aresta é **ponte** se `low[v] > tin[u]`: nada abaixo de `v` alcança `u` ou
-algum vértice acima dele, então cortar `u - v` isola a subárvore de `v`. O
-vértice `u` é **articulação** se `low[v] >= tin[u]` e `u` não é a raiz: a
-subárvore de `v` volta no máximo até o próprio `u`, e sem `u` ela fica
-sozinha. A diferença entre `>` e `>=` é a diferença entre cortar um cabo e
-derrubar uma central: se `low[v]` é igual a `tin[u]`, a subárvore tem outro
-cabo até `u`, mas nenhum caminho que desvie de `u`.
+Daí saem as duas regras. Você olha uma aresta da árvore `u - v`, em que `v` é filho de `u`. O
+teste é feito na volta da recursão, quando `low[v]` já está completo (TARJAN, 1972). A aresta é
+**ponte** se `low[v] > tin[u]`. Nesse caso nada abaixo de `v` alcança `u` nem algum vértice
+acima dele, então cortar `u - v` isola a subárvore de `v`. O vértice `u` é **articulação** se
+`low[v] >= tin[u]` e `u` não é a raiz. Nesse caso a subárvore de `v` sobe no máximo até o
+próprio `u`, e sem `u` ela fica isolada. A diferença entre `>` e `>=` é a diferença entre cortar
+um cabo e derrubar uma central. Se `low[v]` é igual a `tin[u]`, a subárvore tem outro cabo até
+`u`, mas não tem nenhum caminho que desvie de `u`.
 
-A raiz da DFS precisa de uma regra própria. Ela tem o menor `tin` de todos,
-então `low[v] >= tin[u]` vale sempre para os filhos dela, e a regra acima
-marcaria toda raiz como articulação. O critério certo é outro: a raiz é
-articulação **só se tiver dois ou mais filhos** na árvore da DFS. Se tem dois
-filhos, não há aresta entre as subárvores deles (seria de cruzamento), e
-tirar a raiz as separa.
+A raiz da DFS precisa de uma regra própria. Ela tem o menor `tin` de todos. Então
+`low[v] >= tin[u]` vale sempre para os filhos dela, e a regra acima marcaria toda raiz como
+articulação. A regra certa para a raiz é outra: ela é articulação **só se tiver dois ou mais
+filhos** na árvore da DFS. Se tem dois filhos, não há aresta entre as subárvores deles (seria
+uma aresta de cruzamento, que não existe). Por isso tirar a raiz separa as duas.
 
 > [!WARNING]
-> Usar `low[v] >= tin[u]` também na raiz sempre dá verdadeiro e a marca como
-> articulação sem ser. E trocar `>` por `>=` na ponte cria pontes falsas em
-> toda aresta que entra num ciclo.
+> Se você usar `low[v] >= tin[u]` também na raiz, o teste sempre dá verdadeiro e marca a raiz
+> como articulação mesmo quando ela não é. E se trocar `>` por `>=` na ponte, o código acusa uma
+> ponte falsa em toda aresta que entra num ciclo.
 
-### Exemplos de uso
+### Exemplo
 
-Uma operadora liga sete bairros de Manaus com fibra: que cabo cortado deixa
-bairro sem sinal? Do Centro, a DFS desce em ordem de índice. Ao lado de cada
-bairro, `tin/low`; verdes são as pontes, amarelos as articulações:
+Uma operadora liga sete bairros de Manaus com fibra e quer saber que cabo, se cortado, deixa
+algum bairro sem sinal. A DFS parte do Centro e desce em ordem de índice. Ao lado de cada bairro
+está `tin/low`. As pontes estão em verde e as articulações, em amarelo:
 
 <p align="center"><img src="material/0184-ideia.svg" alt="Diagrama da ideia: Pontes e articulações" width="875"></p>
 
@@ -968,7 +702,7 @@ int main(void) {
 // Ponta Negra: tin 7, low 7
 ```
 
-As duas perguntas vêm **na volta** da recursão, com `low[v]` completo:
+As duas perguntas são feitas **na volta** da recursão, quando `low[v]` já está completo:
 
 <p align="center"><img src="material/0184-fluxograma.svg" alt="Fluxograma: Pontes e articulações" width="809"></p>
 
@@ -987,147 +721,13 @@ As duas perguntas vêm **na volta** da recursão, com `low[v]` completo:
 | volta a Aleixo | low[Flores] = 4 | 4 > 2: **ponte** Aleixo - Flores; Aleixo é **articulação** |
 | volta ao Centro (raiz) | | um filho só: **não** é articulação |
 
-Flores é articulação, mas Flores - Cidade Nova não é ponte (o triângulo tem
-dois caminhos): a diferença é o `>` contra o `>=`.
+Flores é articulação, mas Flores - Cidade Nova não é ponte, porque o triângulo dá dois caminhos.
+A diferença está entre o `>` e o `>=`.
 
-**Exemplo A367 · A raiz da DFS é um caso à parte**
+Mais exemplos para rodar:
 
-```c
-#include <stdbool.h>
-#include <stdio.h>
-
-#define V 5
-
-// linhas de ônibus: Terminal, Bosque e Campus em triângulo; Terminal segue
-// sozinho até a Vila, e a Vila até o Sítio
-const char *pontos[V] = {"Terminal", "Bosque", "Campus", "Vila", "Sítio"};
-int linha[V][V];
-int tin[V], low[V], relogio;
-bool certo[V], ingenuo[V]; // com e sem o caso especial da raiz
-
-void dfs(int u, int pai) {
-    tin[u] = low[u] = ++relogio;
-    int filhos = 0;
-    for (int v = 0; v < V; v++) {
-        if (!linha[u][v] || v == pai) continue;
-        if (tin[v] != 0) {
-            if (tin[v] < low[u]) low[u] = tin[v];
-            continue;
-        }
-        filhos++;
-        dfs(v, u);
-        if (low[v] < low[u]) low[u] = low[v];
-        if (low[v] >= tin[u]) {
-            ingenuo[u] = true;               // aplica a regra a todo mundo
-            if (pai != -1) certo[u] = true;  // fora a raiz
-        }
-    }
-    if (pai == -1 && filhos >= 2) certo[u] = true;
-}
-
-void roda(int raiz) {
-    relogio = 0;
-    for (int u = 0; u < V; u++) tin[u] = 0, certo[u] = ingenuo[u] = false;
-    dfs(raiz, -1);
-    printf("Raiz %s\n  regra certa:", pontos[raiz]);
-    for (int u = 0; u < V; u++)
-        if (certo[u]) printf(" %s", pontos[u]);
-    printf("\n  sem caso da raiz:");
-    for (int u = 0; u < V; u++)
-        if (ingenuo[u]) printf(" %s", pontos[u]);
-    printf("\n");
-}
-
-int main(void) {
-    int trechos[][2] = {{0, 1}, {1, 2}, {2, 0}, {0, 3}, {3, 4}};
-    for (int k = 0; k < 5; k++) linha[trechos[k][0]][trechos[k][1]] = linha[trechos[k][1]][trechos[k][0]] = 1;
-    roda(0);
-    roda(1);
-    return 0;
-}
-// Saída:
-// Raiz Terminal
-//   regra certa: Terminal Vila
-//   sem caso da raiz: Terminal Vila
-// Raiz Bosque
-//   regra certa: Terminal Vila
-//   sem caso da raiz: Terminal Bosque Vila
-//
-// Com raiz no Terminal, ele tem dois filhos na árvore (Bosque e Vila) e é
-// articulação de verdade: as duas regras concordam. Com raiz no Bosque, a
-// DFS desce Bosque -> Terminal -> Campus e volta ao Bosque pelo Campus: um
-// filho só. Sem o caso especial, o Bosque aparece como articulação, mas
-// tire o Bosque e o resto continua ligado. A resposta certa não pode
-// depender de onde a DFS começa, e com o caso especial não depende.
-```
-
-```bash
-gcc ~/LPEDC/material/A367.c -o ~/LPEDC/material/A367 && ~/LPEDC/material/A367
-```
-
-**Exemplo A368 · Conferindo na força bruta: corta e conta**
-
-```c
-#include <stdbool.h>
-#include <stdio.h>
-
-#define V 7
-
-const char *bairros[V] = {"Centro", "Aleixo", "Adrianópolis", "Flores", "Cidade Nova", "Tarumã", "Ponta Negra"};
-int fibra[V][V];
-bool visto[V];
-long passos = 0; // quantas casas da matriz foram olhadas
-
-void dfs(int u, int fora) { // fora = vértice desligado (-1 se nenhum)
-    visto[u] = true;
-    for (int v = 0; v < V; v++) {
-        passos++;
-        if (fibra[u][v] && !visto[v] && v != fora) dfs(v, fora);
-    }
-}
-
-int componentes(int fora) {
-    for (int u = 0; u < V; u++) visto[u] = false;
-    int c = 0;
-    for (int u = 0; u < V; u++)
-        if (u != fora && !visto[u]) c++, dfs(u, fora);
-    return c;
-}
-
-int main(void) {
-    int cabos[][2] = {{0, 1}, {1, 2}, {2, 0}, {1, 3}, {3, 4}, {4, 5}, {5, 3}, {5, 6}};
-    for (int k = 0; k < 8; k++) fibra[cabos[k][0]][cabos[k][1]] = fibra[cabos[k][1]][cabos[k][0]] = 1;
-
-    int base = componentes(-1);
-    printf("Componentes da rede inteira: %d\n", base);
-    for (int k = 0; k < 8; k++) { // corta um cabo, conta, religa
-        int a = cabos[k][0], b = cabos[k][1];
-        fibra[a][b] = fibra[b][a] = 0;
-        if (componentes(-1) > base) printf("Ponte: %s - %s\n", bairros[a], bairros[b]);
-        fibra[a][b] = fibra[b][a] = 1;
-    }
-    printf("Articulações:");
-    for (int u = 0; u < V; u++) // desliga um bairro, conta os que sobram
-        if (componentes(u) > base) printf(" %s", bairros[u]);
-    printf("\nCasas da matriz olhadas: %ld\n", passos);
-    return 0;
-}
-// Saída:
-// Componentes da rede inteira: 1
-// Ponte: Aleixo - Flores
-// Ponte: Tarumã - Ponta Negra
-// Articulações: Aleixo Flores Tarumã
-// Casas da matriz olhadas: 735
-//
-// O mesmo resultado do texto, com um custo bem diferente: uma DFS completa
-// para cada cabo e outra para cada bairro, E + V + 1 = 16 buscas de até V²
-// casas cada. O algoritmo do texto faz UMA busca (49 casas). Com mil
-// bairros e cinco mil cabos, seriam 6 mil buscas contra uma.
-```
-
-```bash
-gcc ~/LPEDC/material/A368.c -o ~/LPEDC/material/A368 && ~/LPEDC/material/A368
-```
+- [`A367.c`](material/A367.c): A raiz da DFS é um caso à parte
+- [`A368.c`](material/A368.c): Conferindo na força bruta: corta e conta
 
 ### Exercícios
 
@@ -1223,79 +823,69 @@ Linha crítica: Sul - Porto
 
 ### Conceito
 
-Uma rede de farmácias multiplica quatro tabelas de dados em sequência: uma 10
-× 30, uma 30 × 5, uma 5 × 60 e uma 60 × 10. O resultado final é uma matriz 10
-× 10 em qualquer ordem de cálculo, mas numa ordem o servidor faz 5 mil
-multiplicações e noutra, 33 mil. O problema da **multiplicação de cadeia de
-matrizes** é achar a ordem mais barata, e ele é o exemplo clássico de
+Uma rede de farmácias multiplica quatro tabelas de dados em sequência: uma 10 × 30, uma 30 × 5,
+uma 5 × 60 e uma 60 × 10. O resultado final é uma matriz 10 × 10, seja qual for a ordem das
+contas. Mas numa ordem o servidor faz 5 mil multiplicações e em outra faz 33 mil. O problema da
+**multiplicação de cadeia de matrizes** é achar a ordem mais barata. Ele é o exemplo clássico de
 programação dinâmica do Cormen (CORMEN et al., 2024, cap. 14).
 
-Primeiro, o preço de um produto. Uma matriz `p × q` (p linhas, q colunas)
-vezes uma `q × r` dá uma matriz `p × r`. Cada uma das `p · r` casas do
-resultado é a soma de `q` produtos, uma linha da primeira vezes uma coluna da
-segunda. O total é **p · q · r** multiplicações escalares (CORMEN et al., 2024,
-cap. 14). Na rede de farmácias, a 10 × 30 vezes a 30 × 5 custa 10 · 30 · 5 =
-1500.
+Primeiro, o custo de um produto. Uma matriz `p × q` (p linhas, q colunas) vezes uma `q × r` dá
+uma matriz `p × r`. O resultado tem `p · r` casas. Cada casa é a soma de `q` produtos: uma linha
+da primeira vezes uma coluna da segunda. O total é **p · q · r** multiplicações escalares
+(CORMEN et al., 2024, cap. 14). Na rede de farmácias, a 10 × 30 vezes a 30 × 5 custa 10 · 30 · 5
+= 1500.
 
-A multiplicação de matrizes é **associativa**: `(A B) C` dá o mesmo resultado
-que `A (B C)`. Os parênteses não mudam a resposta, só o trabalho. Cada jeito
-de pôr os parênteses numa cadeia se chama uma **parentização**, e o número
-delas cresce depressa: 4 matrizes têm 5 parentizações; 10 têm 4862; 20 têm
-mais de 1,7 bilhão. Esses números são os **números de Catalan**, que crescem
-exponencialmente (CORMEN et al., 2024, cap. 14). Testar todas é inviável
-já para cadeias médias.
+A multiplicação de matrizes é **associativa**: `(A B) C` dá o mesmo resultado que `A (B C)`. Os
+parênteses não mudam a resposta, só a quantidade de contas. Cada jeito de pôr os parênteses numa
+cadeia se chama **parentização**. O número de parentizações cresce depressa: 4 matrizes têm 5,
+10 matrizes têm 4862 e 20 têm mais de 1,7 bilhão. Esses números são os **números de Catalan**,
+que crescem exponencialmente (CORMEN et al., 2024, cap. 14). Por isso não dá para testar todas,
+mesmo em cadeias de tamanho médio.
 
-A saída é olhar para a última multiplicação feita. Em qualquer parentização,
-o último passo junta duas metades: `(A1 ... Ak)` vezes `(Ak+1 ... An)`, para
-algum ponto de corte `k`. Se a parentização inteira é a melhor, cada metade
-também tem de estar na melhor ordem; senão, trocar a ordem dessa metade
-baratearia o todo. Essa propriedade se chama **subestrutura ótima**: a
-solução ótima é feita de soluções ótimas de pedaços menores. Escrevendo
-`m[i][j]` para o menor custo de multiplicar `Ai` até `Aj`, e lembrando que
-`Ai` tem tamanho `p[i-1] × p[i]`, sai a recorrência (FEOFILOFF, s.d.,
-*Análise de algoritmos*):
+A solução é olhar para a última multiplicação feita. Em qualquer parentização, o último passo
+junta duas metades: `(A1 ... Ak)` vezes `(Ak+1 ... An)`, para algum ponto de corte `k`. Se a
+parentização inteira é a melhor, cada metade também tem de estar na melhor ordem. Se não
+estivesse, bastaria trocar a ordem dessa metade para o total ficar mais barato. Essa propriedade
+se chama **subestrutura ótima**: a solução ótima é feita de soluções ótimas de pedaços menores.
+Chame de `m[i][j]` o menor custo de multiplicar `Ai` até `Aj`, e lembre que `Ai` tem tamanho
+`p[i-1] × p[i]`. Com isso sai a recorrência (FEOFILOFF, s.d., *Análise de algoritmos*):
 
 ```text
 m[i][i] = 0
 m[i][j] = min sobre k de i até j-1:  m[i][k] + m[k+1][j] + p[i-1] · p[k] · p[j]
 ```
 
-Leia o termo da direita com calma. `m[i][k]` é o custo de montar a metade da
-esquerda, que vira uma `p[i-1] × p[k]`. `m[k+1][j]` é o da direita, que vira
-uma `p[k] × p[j]`. E `p[i-1] · p[k] · p[j]` é o preço de multiplicar as duas.
-Uma matriz sozinha não custa nada, por isso `m[i][i] = 0`. A cadeia de n
-matrizes precisa de n + 1 números em `p`, porque matrizes vizinhas
-compartilham uma dimensão.
+Veja o termo da direita, parte por parte. `m[i][k]` é o custo de montar a metade da esquerda,
+que vira uma matriz `p[i-1] × p[k]`. `m[k+1][j]` é o custo da metade da direita, que vira uma
+`p[k] × p[j]`. E `p[i-1] · p[k] · p[j]` é o custo de multiplicar as duas. Uma matriz sozinha não
+custa nada, por isso `m[i][i] = 0`. A cadeia de n matrizes precisa de n + 1 números em `p`,
+porque matrizes vizinhas têm uma dimensão em comum.
 
-O valor mínimo não basta: você quer saber onde pôr os parênteses. Uma segunda
-tabela, `s[i][j]`, guarda o `k` que venceu o mínimo. Para remontar a
-resposta, você olha `s[1][n]`, divide a cadeia ali e repete em cada metade
-(CORMEN et al., 2024, cap. 14).
+Só o valor mínimo não basta: você quer saber onde pôr os parênteses. Para isso uma segunda
+tabela, `s[i][j]`, guarda o `k` que deu o mínimo. Para remontar a resposta, você olha `s[1][n]`,
+divide a cadeia ali e repete em cada metade (CORMEN et al., 2024, cap. 14).
 
-A ordem de preencher a tabela importa. `m[i][j]` usa `m[i][k]` e `m[k+1][j]`,
-que são cadeias **menores**. Então o laço de fora percorre o **tamanho** da
-cadeia (2, 3, ..., n), e os de dentro percorrem o início `i` e o corte `k`. A
-tabela enche diagonal por diagonal: primeiro os pares, depois os trios, até
-a casa do canto, `m[1][n]`, que é a resposta. São O(n²) casas, cada uma com
-até n cortes testados: **O(n³)** de tempo e O(n²) de espaço, contra o
-exponencial de testar todas as parentizações (CORMEN et al., 2024, cap. 14).
+A ordem de preencher a tabela importa. `m[i][j]` usa `m[i][k]` e `m[k+1][j]`, que são cadeias
+**menores**. Então o laço de fora passa pelo **tamanho** da cadeia (2, 3, ..., n), e os de
+dentro passam pelo início `i` e pelo corte `k`. A tabela é preenchida diagonal por diagonal:
+primeiro os pares, depois os trios, até a casa do canto, `m[1][n]`, que é a resposta. São O(n²)
+casas, e cada uma testa até n cortes. Isso dá **O(n³)** de tempo e O(n²) de espaço. Testar todas
+as parentizações teria custo exponencial (CORMEN et al., 2024, cap. 14).
 
-Um detalhe de C: as dimensões cabem num `int`, mas o produto de três delas
-pode não caber. Por isso o código converte para `long` antes de multiplicar,
-`(long)p[i - 1] * p[k] * p[j]`; converter só o resultado chega tarde, depois
-do estouro.
+Um cuidado de C: as dimensões cabem num `int`, mas o produto de três delas pode não caber. Por
+isso o código converte para `long` antes de multiplicar: `(long)p[i - 1] * p[k] * p[j]`.
+Converter só o resultado não adianta, porque o estouro já aconteceu.
 
 > [!WARNING]
-> Preencher linha por linha calcula `m[1][3]` antes de `m[2][3]` existir e usa
-> zero no lugar de 9000. Preencha por tamanho de cadeia. E `Ai` é
-> `p[i-1] × p[i]`: `p` tem n + 1 números.
+> Se você preencher linha por linha, o código calcula `m[1][3]` antes de `m[2][3]` existir e usa
+> zero no lugar de 9000. Preencha por tamanho de cadeia. E lembre que `Ai` é `p[i-1] × p[i]`:
+> `p` tem n + 1 números.
 
-### Exemplos de uso
+### Exemplo
 
-Uma rede de farmácias multiplica quatro tabelas: 10 × 30, 30 × 5, 5 × 60 e
-60 × 10. Numa ordem são 5 mil multiplicações; noutra, 33 mil. A diagonal
-principal é zero, cada diagonal acima usa as de baixo, e `m[1][4]` é a
-resposta:
+Uma rede de farmácias multiplica quatro tabelas: 10 × 30, 30 × 5, 5 × 60 e 60 × 10. Numa ordem
+são 5 mil multiplicações. Em outra, 33 mil. Na tabela, a diagonal principal é zero, cada
+diagonal acima usa as de baixo, e `m[1][4]` é a resposta:
 
 <p align="center"><img src="material/0185-ideia.svg" alt="Diagrama da ideia: Cadeia de matrizes" width="864"></p>
 
@@ -1359,15 +949,15 @@ int main(void) {
 // Custo: 5000 multiplicações
 ```
 
-São três laços: tamanho da cadeia, início `i` e corte `k`, que guarda o
-menor:
+São três laços: o do tamanho da cadeia, o do início `i` e o do corte `k`, que guarda o menor
+custo:
 
 <p align="center"><img src="material/0185-fluxograma.svg" alt="Fluxograma: Cadeia de matrizes" width="654"></p>
 
 #### Passo a passo
 
-Com `p = {10, 30, 5, 60, 10}`. Cada linha é uma casa, na ordem em que o
-programa preenche; o vencedor está em negrito:
+Com `p = {10, 30, 5, 60, 10}`. Cada linha é uma casa, na ordem em que o programa preenche. O
+corte que venceu está em negrito:
 
 | Casa | Cortes testados (k) | m | s |
 | --- | --- | --- | --- |
@@ -1378,150 +968,14 @@ programa preenche; o vencedor está em negrito:
 | m[2][4] | **k=2: 0 + 3000 + 30·5·10 = 4500**; k=3: 9000 + 0 + 30·60·10 = 27000 | 4500 | 2 |
 | m[1][4] | k=1: 0 + 4500 + 3000 = 7500; **k=2: 1500 + 3000 + 500 = 5000**; k=3: 4500 + 0 + 6000 = 10500 | 5000 | 2 |
 
-`s[1][4] = 2` corta em `(A1 A2)(A3 A4)`. Da esquerda para a direita, `((A1 A2)
-A3) A4` custaria 10500; a pior ordem, `(A1 (A2 A3)) A4`, 33000. O A370
-multiplica matrizes reais na ordem ótima.
+`s[1][4] = 2` corta em `(A1 A2)(A3 A4)`. Da esquerda para a direita, `((A1 A2) A3) A4` custaria
+10500. A pior ordem, `(A1 (A2 A3)) A4`, custaria 33000. O A370 multiplica matrizes reais na
+ordem ótima.
 
-**Exemplo A369 · Quantas ordens existem e quanto custa testar todas**
+Mais exemplos para rodar:
 
-```c
-#include <limits.h>
-#include <stdio.h>
-
-#define MAXN 16
-
-int p[MAXN + 1];
-long chamadas;
-
-// força bruta recursiva: tenta todos os cortes, sem lembrar de nada
-long melhor(int i, int j) {
-    chamadas++;
-    if (i == j) return 0;
-    long menor = LONG_MAX;
-    for (int k = i; k < j; k++) {
-        long c = melhor(i, k) + melhor(k + 1, j) + (long)p[i - 1] * p[k] * p[j];
-        if (c < menor) menor = c;
-    }
-    return menor;
-}
-
-// quantas parentizações diferentes uma cadeia de n matrizes tem
-long ordens(int n) {
-    long t[MAXN + 1] = {0};
-    t[1] = 1;
-    for (int m = 2; m <= n; m++)
-        for (int k = 1; k < m; k++) t[m] += t[k] * t[m - k]; // corte depois da k-ésima
-    return t[n];
-}
-
-int main(void) {
-    for (int i = 0; i <= MAXN; i++) p[i] = 5 + (i * 7) % 11; // dimensões quaisquer
-    printf(" n      ordens  chamadas (força bruta)  casas da PD\n");
-    for (int n = 2; n <= MAXN; n += 2) {
-        chamadas = 0;
-        melhor(1, n);
-        printf("%2d  %10ld  %22ld  %11d\n", n, ordens(n), chamadas, n * (n + 1) / 2);
-    }
-    return 0;
-}
-// Saída:
-//  n      ordens  chamadas (força bruta)  casas da PD
-//  2           1                       3            3
-//  4           5                      27           10
-//  6          42                     243           21
-//  8         429                    2187           36
-// 10        4862                   19683           55
-// 12       58786                  177147           78
-// 14      742900                 1594323          105
-// 16     9694845                14348907          136
-//
-// A recursão sem memória recalcula as mesmas cadeias sem parar: as
-// chamadas são exatamente 3^(n-1). A PD calcula cada casa m[i][j] uma vez
-// só: n(n+1)/2 casas, com no máximo n cortes cada. Para n = 16, 14 milhões
-// de chamadas contra 136 casas.
-```
-
-```bash
-gcc ~/LPEDC/material/A369.c -o ~/LPEDC/material/A369 && ~/LPEDC/material/A369
-```
-
-**Exemplo A370 · Multiplicando de verdade e contando**
-
-```c
-#include <stdio.h>
-#include <stdlib.h>
-
-#define N 4
-
-const int p[N + 1] = {10, 30, 5, 60, 10};
-long contas = 0; // multiplicações de números feitas de verdade
-
-typedef struct {
-    int lin, col;
-    long *v; // lin * col números, linha após linha
-} Matriz;
-
-Matriz nova(int lin, int col) {
-    Matriz m = {lin, col, calloc((size_t)lin * col, sizeof(long))};
-    if (m.v == NULL) {
-        fprintf(stderr, "sem memória\n");
-        exit(1);
-    }
-    return m;
-}
-
-Matriz multiplica(Matriz a, Matriz b) { // a.col == b.lin
-    Matriz c = nova(a.lin, b.col);
-    for (int i = 0; i < a.lin; i++)
-        for (int j = 0; j < b.col; j++)
-            for (int k = 0; k < a.col; k++) {
-                c.v[i * c.col + j] += a.v[i * a.col + k] * b.v[k * b.col + j];
-                contas++;
-            }
-    return c;
-}
-
-long soma(Matriz m) {
-    long s = 0;
-    for (int i = 0; i < m.lin * m.col; i++) s += m.v[i];
-    return s;
-}
-
-int main(void) {
-    Matriz a[N + 1];
-    for (int t = 1; t <= N; t++) { // Ai: p[t-1] x p[t], valores pequenos
-        a[t] = nova(p[t - 1], p[t]);
-        for (int i = 0; i < a[t].lin * a[t].col; i++) a[t].v[i] = (i + t) % 3;
-    }
-
-    // ordem ótima da PD: (A1 A2)(A3 A4)
-    contas = 0;
-    Matriz x = multiplica(a[1], a[2]), y = multiplica(a[3], a[4]), r1 = multiplica(x, y);
-    printf("(A1 A2)(A3 A4): %ld multiplicações, soma do resultado %ld\n", contas, soma(r1));
-
-    // da esquerda para a direita: ((A1 A2) A3) A4
-    contas = 0;
-    Matriz z = multiplica(a[1], a[2]), w = multiplica(z, a[3]), r2 = multiplica(w, a[4]);
-    printf("((A1 A2) A3) A4: %ld multiplicações, soma do resultado %ld\n", contas, soma(r2));
-
-    Matriz todas[] = {x, y, r1, z, w, r2};
-    for (int i = 0; i < 6; i++) free(todas[i].v);
-    for (int t = 1; t <= N; t++) free(a[t].v);
-    return 0;
-}
-// Saída:
-// (A1 A2)(A3 A4): 5000 multiplicações, soma do resultado 986000
-// ((A1 A2) A3) A4: 10500 multiplicações, soma do resultado 986000
-//
-// O resultado é o mesmo (a associatividade garante), e as contas batem com
-// a tabela m: 5000 na ordem ótima, 10500 na ordem "natural". Repare também
-// na memória: a ordem ruim cria uma intermediária de 10 x 60 (600 números);
-// a ótima, uma de 10 x 5 e outra de 5 x 10 (100 números).
-```
-
-```bash
-gcc ~/LPEDC/material/A370.c -o ~/LPEDC/material/A370 && ~/LPEDC/material/A370
-```
+- [`A369.c`](material/A369.c): Quantas ordens existem e quanto custa testar todas
+- [`A370.c`](material/A370.c): Multiplicando de verdade e contando
 
 ### Exercícios
 
@@ -1599,50 +1053,44 @@ PD: 3400
 
 ### Conceito
 
-Você organiza o churrasco da firma com cinco condições: alguém precisa levar a
-churrasqueira, dois colegas brigados não vão juntos, e assim por diante. Um
-amigo sugere "chama a Ana e o Davi", e conferir se a sugestão atende às cinco
-condições leva dez segundos. Achar um grupo bom sem palpite nenhum, porém,
-pode exigir testar todas as combinações de convidados. A pergunta mais famosa
-da computação gira em torno dessa diferença entre **achar** uma resposta e
-**conferir** uma resposta pronta.
+Você organiza o churrasco da firma e tem cinco condições a cumprir: alguém precisa levar a
+churrasqueira, dois colegas brigados não vão juntos, e assim por diante. Um amigo sugere "chama
+a Ana e o Davi". Conferir se a sugestão cumpre as cinco condições leva dez segundos. Já achar um
+grupo bom sem nenhum palpite pode exigir testar todas as combinações de convidados. A pergunta
+mais famosa da computação é sobre essa diferença entre **achar** uma resposta e **conferir** uma
+resposta pronta.
 
-Para comparar problemas, a teoria olha só para **problemas de decisão**,
-aqueles cuja resposta é sim ou não: "este grafo tem ciclo hamiltoniano?",
-"existe rota de no máximo 300 km?". Isso não perde generalidade, porque um
-problema de otimização ("qual a menor rota?") vira um de decisão quando você
-fixa um limite e pergunta se dá para ficar abaixo dele. Se a decisão for
-difícil, a otimização também é (CORMEN et al., 2024, cap. 34).
+Para comparar problemas, a teoria olha só para **problemas de decisão**, que são os de resposta
+sim ou não: "este grafo tem ciclo hamiltoniano?", "existe rota de no máximo 300 km?". Isso não
+limita a teoria. Um problema de otimização ("qual a menor rota?") vira um de decisão quando você
+fixa um limite e pergunta se dá para ficar abaixo dele. Se a decisão for difícil, a otimização
+também é (CORMEN et al., 2024, cap. 34).
 
-A classe **P** reúne os problemas de decisão que se **resolvem** em tempo
-polinomial, isto é, com custo O(n^k) para algum k fixo, sendo n o tamanho da
-entrada. Quase tudo o que você viu no curso está aqui: achar caminho mínimo,
-testar circuito euleriano (assunto 0182), achar pontes (assunto 0184). Polinomial é a
-fronteira que a teoria usa para "rápido": n³ cresce devagar perto de 2ⁿ
-(CORMEN et al., 2024, cap. 34).
+A classe **P** reúne os problemas de decisão que você consegue **resolver** em tempo polinomial.
+Tempo polinomial quer dizer custo O(n^k) para algum k fixo, em que n é o tamanho da entrada.
+Quase tudo o que você viu no curso está em P: achar caminho mínimo, testar circuito euleriano
+(assunto 0182), achar pontes (assunto 0184). A teoria usa "polinomial" como sinônimo de
+"rápido", porque n³ cresce devagar perto de 2ⁿ (CORMEN et al., 2024, cap. 34).
 
-A classe **NP** exige menos: não pede para resolver, pede para **conferir**.
-Um problema está em NP quando toda resposta "sim" tem um **certificado**, uma
-prova curta, e existe um **verificador**, um algoritmo polinomial que recebe a
-entrada e o certificado e confirma o "sim" (LINTZMAYER; MOTA, 2023). No
-churrasco, o certificado é a lista de convidados; no ciclo hamiltoniano, é a
-própria rota, que se confere numa passada. Se você resolve um problema rápido,
-também confere rápido: basta ignorar o certificado e resolver. Por isso **P ⊆
+A classe **NP** exige menos: não pede para resolver, pede para **conferir**. Um problema está em
+NP quando toda resposta "sim" tem um **certificado**, que é uma prova curta. Além disso precisa
+existir um **verificador**: um algoritmo polinomial que recebe a entrada e o certificado e
+confirma o "sim" (LINTZMAYER; MOTA, 2023). No churrasco, o certificado é a lista de convidados.
+No ciclo hamiltoniano, é a própria rota, que você confere numa passada. Se você resolve um
+problema rápido, também confere rápido: basta ignorar o certificado e resolver. Por isso **P ⊆
 NP**.
 
-O nome engana. NP vem de *polinomial não determinístico*, porque a classe foi
-definida com uma máquina que "chuta" o certificado certo e depois o confere.
-Não quer dizer "não polinomial": todo problema de P também está em NP.
+O nome engana. NP vem de *polinomial não determinístico*. A classe foi definida com uma máquina
+que "chuta" o certificado certo e depois o confere. NP não quer dizer "não polinomial": todo
+problema de P também está em NP.
 
-Dentro de NP há os problemas mais difíceis da classe. Um problema é
-**NP-difícil** quando todo problema de NP se reduz a ele em tempo polinomial;
-a redução fica para o assunto 0187, e por ora basta a ideia de que resolver o
-NP-difícil rápido resolveria todos os de NP rápido. Um problema é
-**NP-completo** quando está em NP **e** é NP-difícil. A consequência é forte:
-se um único NP-completo tiver algoritmo polinomial, então P = NP. Ninguém
-sabe se isso acontece; a maioria dos pesquisadores aposta que P ≠ NP, e a
-questão segue em aberto (KLEINBERG; TARDOS, 2006, cap. 8). A tabela resume as
-quatro classes:
+Dentro de NP há os problemas mais difíceis da classe. Um problema é **NP-difícil** quando todo
+problema de NP se reduz a ele em tempo polinomial. A redução é o tema do assunto 0187. Por
+enquanto basta esta ideia: se você resolvesse rápido um NP-difícil, resolveria rápido todos os
+de NP. Um problema é **NP-completo** quando está em NP **e** é NP-difícil. A consequência é
+forte: se um único NP-completo tiver algoritmo polinomial, então P = NP. Ninguém sabe se isso
+acontece. A maioria dos pesquisadores acredita que P ≠ NP, e a questão continua em aberto
+(KLEINBERG; TARDOS, 2006, cap. 8). A tabela resume as quatro classes:
 
 | Classe | O que se exige | Exemplos |
 | --- | --- | --- |
@@ -1651,20 +1099,17 @@ quatro classes:
 | NP-completo | estar em NP e ser NP-difícil | SAT, 3-SAT, clique, cobertura de vértices, ciclo hamiltoniano |
 | NP-difícil | todo NP se reduz a ele (pode nem estar em NP) | os NP-completos, caixeiro viajante (otimização) |
 
-O primeiro problema provado NP-completo foi o **SAT**, a satisfatibilidade de
-fórmulas lógicas (COOK, 1971). A fórmula vem em **forma normal conjuntiva**
-(FNC): um E de **cláusulas**, e cada cláusula é um OU de **literais**, sendo
-literal uma variável `x` ou a negação dela, `não x`. A pergunta é se existe
-uma atribuição de verdadeiro e falso às variáveis que deixe todas as
-cláusulas verdadeiras. No churrasco, cada colega é uma variável (vai ou não
-vai) e cada condição é uma cláusula. O **3-SAT** limita cada cláusula a no
-máximo três literais (no Cormen, exatamente três) e continua NP-completo
-(KARP, 1972).
+O primeiro problema provado NP-completo foi o **SAT**, a satisfatibilidade de fórmulas lógicas
+(COOK, 1971). A fórmula vem em **forma normal conjuntiva** (FNC). Ela é um E de **cláusulas**, e
+cada cláusula é um OU de **literais**. Um literal é uma variável `x` ou a negação dela, `não x`.
+A pergunta é se existe uma atribuição, quer dizer, uma escolha de verdadeiro ou falso para cada
+variável, que deixe todas as cláusulas verdadeiras. No churrasco, cada colega é uma variável
+(vai ou não vai) e cada condição é uma cláusula. O **3-SAT** limita cada cláusula a no máximo
+três literais (no Cormen, exatamente três) e continua NP-completo (KARP, 1972).
 
-Sem algoritmo esperto, resta a força bruta: testar as 2ⁿ atribuições de n
-variáveis. Em C, a atribuição cabe num inteiro, a **máscara**: o bit `v - 1`
-diz se a variável `v` é verdadeira. Contar a máscara de 0 até 2ⁿ - 1 passa
-por todas as atribuições, e cada uma é conferida pelo verificador:
+Sem um algoritmo melhor, o jeito é a força bruta: testar as 2ⁿ atribuições de n variáveis. Em C,
+a atribuição cabe num inteiro, a **máscara**: o bit `v - 1` diz se a variável `v` é verdadeira.
+Contar a máscara de 0 até 2ⁿ - 1 passa por todas as atribuições. O verificador confere cada uma:
 
 ```c
 unsigned mascara = 10; // binário 1010
@@ -1678,21 +1123,20 @@ for (int v = 1; v <= 4; v++) {
 ```
 
 > [!WARNING]
-> **NP não quer dizer "não polinomial"**. NP-completo é "sem algoritmo
-> polinomial conhecido", não "impossível". E reduzir A a B mostra que B é
-> **pelo menos tão difícil** quanto A, não o contrário (assunto 0187).
+> **NP não quer dizer "não polinomial"**. NP-completo quer dizer "sem algoritmo polinomial
+> conhecido", não "impossível". E reduzir A a B mostra que B é **pelo menos tão difícil** quanto
+> A, não o contrário (assunto 0187).
 
-### Exemplos de uso
+### Exemplo
 
-Um churrasco da firma com cinco condições sobre Ana, Beto, Caio e Davi.
-Conferir um palpite é rápido; achar um grupo pode exigir todas as
-combinações. O palpite falha na quinta cláusula, e a força bruta acha uma
-atribuição na décima primeira de 16:
+Um churrasco da firma tem cinco condições sobre Ana, Beto, Caio e Davi. Conferir um palpite é
+rápido. Achar um grupo pode exigir testar todas as combinações. O palpite falha na quinta
+cláusula. A força bruta acha uma atribuição que serve na décima primeira das 16:
 
 <p align="center"><img src="material/0186-ideia.svg" alt="Diagrama da ideia: P e NP" width="870"></p>
 
-A fórmula é uma matriz de literais `+v` / `-v` (como no DIMACS), com zero ao
-fim de cada cláusula:
+A fórmula é uma matriz de literais `+v` / `-v` (como no DIMACS), com um zero no fim de cada
+cláusula:
 
 ```c
 #include <stdbool.h>
@@ -1757,148 +1201,15 @@ int main(void) {
 // Achei depois de 11 de 16 tentativas: Ana=não Beto=sim Caio=não Davi=sim
 ```
 
-O fluxograma é o verificador, O(tamanho da fórmula). A força bruta o chama
-até 2ⁿ vezes:
+O fluxograma mostra o verificador, que custa O(tamanho da fórmula). A força bruta chama o
+verificador até 2ⁿ vezes:
 
 <p align="center"><img src="material/0186-fluxograma.svg" alt="Fluxograma: P e NP" width="467"></p>
 
-**Exemplo A371 · Quanto 2^n cresce**
+Mais exemplos para rodar:
 
-```c
-#include <stdbool.h>
-#include <stdio.h>
-
-#define MAXN 20
-
-int n;            // variáveis em uso
-long olhados = 0; // literais examinados pelo verificador
-
-// fórmula insatisfatível de propósito: (x1) e (não x1), mais
-// (x1 ou x2 ou ... ou xn); a força bruta precisa testar tudo
-bool satisfaz(const bool x[]) {
-    olhados++;
-    if (!x[1]) return false; // cláusula (x1)
-    olhados++;
-    if (x[1]) return false;  // cláusula (não x1)
-    for (int v = 1; v <= n; v++) {
-        olhados++;
-        if (x[v]) return true;
-    }
-    return false;
-}
-
-int main(void) {
-    printf(" n    atribuições   literais olhados\n");
-    for (n = 4; n <= MAXN; n += 4) {
-        olhados = 0;
-        bool achou = false;
-        for (long m = 0; m < (1L << n) && !achou; m++) {
-            bool x[MAXN + 1];
-            for (int v = 1; v <= n; v++) x[v] = (m >> (v - 1)) & 1;
-            achou = satisfaz(x);
-        }
-        printf("%2d  %13ld  %17ld\n", n, 1L << n, olhados);
-    }
-    printf("\nA um bilhão de atribuições por segundo:\n");
-    double segundos = 1.0;
-    for (int k = 1; k <= 30; k++) segundos *= 2;  // 2^30
-    printf("  n = 30: %.1f segundo(s)\n", segundos / 1e9);
-    for (int k = 31; k <= 50; k++) segundos *= 2; // 2^50
-    printf("  n = 50: %.1f dias\n", segundos / 1e9 / 86400);
-    for (int k = 51; k <= 70; k++) segundos *= 2; // 2^70
-    printf("  n = 70: %.0f anos\n", segundos / 1e9 / 86400 / 365);
-    return 0;
-}
-// Saída:
-//  n    atribuições   literais olhados
-//  4             16                 24
-//  8            256                384
-// 12           4096               6144
-// 16          65536              98304
-// 20        1048576            1572864
-//
-// A um bilhão de atribuições por segundo:
-//   n = 30: 1.1 segundo(s)
-//   n = 50: 13.0 dias
-//   n = 70: 37436 anos
-//
-// O verificador é barato (aqui, 1 ou 2 literais por chamada, em média 1,5),
-// mas a força bruta o chama 2^n vezes. Somar 4 variáveis multiplica o
-// trabalho por 16. Com 70 variáveis (uma escala de plantão pequena), nem
-// todos os computadores do mundo juntos dariam conta. É por isso que os
-// programas de SAT de verdade cortam caminho com backtracking e
-// propagação, e ainda assim existem fórmulas que os derrubam.
-```
-
-```bash
-gcc ~/LPEDC/material/A371.c -o ~/LPEDC/material/A371 && ~/LPEDC/material/A371
-```
-
-**Exemplo A372 · Boletos que fecham o Pix: soma de subconjuntos**
-
-```c
-#include <stdbool.h>
-#include <stdio.h>
-
-#define N 7
-
-const char *boletos[N] = {"luz", "água", "internet", "gás", "condomínio", "celular", "academia"};
-const int valor[N] = {186, 66, 99, 115, 420, 49, 89}; // em reais
-
-// verificador: confere um certificado (quais boletos) em O(n)
-bool confere(const bool usa[], int alvo) {
-    int soma = 0;
-    for (int i = 0; i < N; i++)
-        if (usa[i]) soma += valor[i];
-    return soma == alvo;
-}
-
-void mostra(const bool usa[]) {
-    for (int i = 0; i < N; i++)
-        if (usa[i]) printf(" %s(%d)", boletos[i], valor[i]);
-    printf("\n");
-}
-
-int main(void) {
-    int pix = 400; // a mãe mandou R$ 400 para pagar contas: quais fecham certinho?
-
-    bool palpite[N] = {true, true, true, false, false, true, false}; // luz, água, internet, celular
-    printf("Palpite:");
-    mostra(palpite);
-    printf("Soma bate com R$ %d? %s\n", pix, confere(palpite, pix) ? "sim" : "não");
-
-    int tentativas = 0;
-    for (int m = 0; m < (1 << N); m++) { // todos os 2^7 = 128 subconjuntos
-        bool usa[N];
-        for (int i = 0; i < N; i++) usa[i] = (m >> i) & 1;
-        tentativas++;
-        if (confere(usa, pix)) {
-            printf("Achei na tentativa %d:", tentativas);
-            mostra(usa);
-            return 0;
-        }
-    }
-    printf("Nenhum grupo fecha R$ %d\n", pix);
-    return 0;
-}
-// Saída:
-// Palpite: luz(186) água(66) internet(99) celular(49)
-// Soma bate com R$ 400? sim
-// Achei na tentativa 14: luz(186) internet(99) gás(115)
-//
-// Dois certificados diferentes para o mesmo "sim". Conferir qualquer um
-// custa uma soma; achar um sem palpite custou 14 das 128 tentativas aqui,
-// mas no pior caso (quando a resposta é "não") são todas as 2^n. A soma de
-// subconjuntos é NP-completa. Quando os valores são pequenos (em reais,
-// até alguns milhares), uma PD parecida com a mochila do 0140 resolve em
-// O(n · alvo), e isso não contradiz nada: o alvo é um número, e o tamanho
-// da entrada é o número de DÍGITOS dele. Um dígito a mais no alvo
-// multiplica o trabalho da PD por 10.
-```
-
-```bash
-gcc ~/LPEDC/material/A372.c -o ~/LPEDC/material/A372 && ~/LPEDC/material/A372
-```
+- [`A371.c`](material/A371.c): Quanto 2^n cresce
+- [`A372.c`](material/A372.c): Boletos que fecham o Pix: soma de subconjuntos
 
 ### Exercícios
 
@@ -2016,80 +1327,74 @@ Equivalentes em 32 de 32 atribuições dos x
 
 ### Conceito
 
-A síndica quer montar a maior comissão possível no condomínio sem nenhum par
-de moradores que já brigou. O sobrinho dela tem um programa que acha o maior
-grupo de amigos numa rede social, um grupo em que todo mundo conhece todo
-mundo. Os dois problemas parecem diferentes, mas o programa do sobrinho serve
-para a síndica, desde que ela **traduza** a pergunta dela para a linguagem
-dele. Essa tradução se chama **redução**, e ela é a ferramenta que separa os
+A síndica quer montar a maior comissão possível no condomínio, sem nenhum par de moradores que
+já brigou. O sobrinho dela tem um programa que acha o maior grupo de amigos numa rede social,
+quer dizer, um grupo em que todo mundo conhece todo mundo. Os dois problemas parecem diferentes.
+Mas o programa do sobrinho serve para a síndica, desde que ela **traduza** a pergunta dela para
+a forma que o programa entende. Essa tradução se chama **redução**. É com ela que se separam os
 problemas fáceis dos difíceis.
 
-Uma **redução polinomial** de um problema A para um problema B, escrita
-**A ≤p B**, é um algoritmo de tempo polinomial que transforma qualquer
-instância de A numa instância de B com **a mesma resposta**: se a de A é
-"sim", a de B também é, e vice-versa. Com ela, quem sabe resolver B resolve A:
-traduz a entrada, roda o programa de B e devolve a resposta. Por isso A ≤p B
+Uma **redução polinomial** de um problema A para um problema B, escrita **A ≤p B**, é um
+algoritmo de tempo polinomial que transforma qualquer instância de A numa instância de B com **a
+mesma resposta**. Instância é uma entrada concreta do problema. Se a resposta da instância de A
+é "sim", a da instância de B também é, e vice-versa. Com a redução, quem sabe resolver B resolve
+A em três passos: traduz a entrada, roda o programa de B e devolve a resposta. Por isso A ≤p B
 quer dizer que A **não é mais difícil** que B (CORMEN et al., 2024, cap. 34).
 
-A redução tem dois usos, em sentidos opostos. O primeiro é prático:
-**resolver** A quando você já tem um programa para B, como a síndica com o
-programa do sobrinho. O segundo é teórico: **provar dificuldade**. Se A é
-NP-difícil e A ≤p B, então B também é NP-difícil, porque um algoritmo rápido
-para B daria, pela tradução, um algoritmo rápido para A (LINTZMAYER; MOTA,
-2023). É assim que a lista de problemas NP-completos cresceu desde o SAT: cada
-novo membro entra por uma redução a partir de um já conhecido.
+A redução tem dois usos, em sentidos opostos. O primeiro é prático: **resolver** A quando você
+já tem um programa para B, como a síndica com o programa do sobrinho. O segundo é teórico:
+**provar dificuldade**. Se A é NP-difícil e A ≤p B, então B também é NP-difícil. O motivo: um
+algoritmo rápido para B daria, pela tradução, um algoritmo rápido para A (LINTZMAYER; MOTA,
+2023). Foi assim que a lista de problemas NP-completos cresceu desde o SAT: cada problema novo
+entra por uma redução a partir de um já conhecido.
 
-Três problemas de grafo aparecem juntos o tempo todo. Um **conjunto
-independente** é um conjunto de vértices sem nenhuma aresta entre eles: a
-comissão sem brigas, se cada briga for uma aresta. Uma **clique** é o oposto,
-um conjunto de vértices com todas as arestas possíveis entre eles: o grupo de
-amigos. Uma **cobertura de vértices** é um conjunto de vértices que toca toda
-aresta: toda aresta tem pelo menos uma ponta no conjunto. Na versão de
-decisão ("existe um de tamanho k?"), os três são NP-completos (KARP, 1972).
+Três problemas de grafo aparecem sempre juntos. Um **conjunto independente** é um conjunto de
+vértices sem nenhuma aresta entre eles. É a comissão sem brigas, se cada briga for uma aresta.
+Uma **clique** é o contrário: um conjunto de vértices com todas as arestas possíveis entre eles.
+É o grupo de amigos. Uma **cobertura de vértices** é um conjunto de vértices que toca toda
+aresta, quer dizer, toda aresta tem pelo menos uma ponta no conjunto. Na versão de decisão
+("existe um de tamanho k?"), os três são NP-completos (KARP, 1972).
 
-A ponte entre eles é o **complemento** de um grafo G: um grafo com os mesmos
-vértices e com aresta exatamente entre os pares que G **não** liga. No
-condomínio, G é o grafo das brigas, e o complemento é o grafo da paz. Um
-conjunto S sem nenhuma briga dentro dele é um conjunto em que todo par está
-em paz. Logo, S é independente em G se e só se S é uma clique no
-complemento. Montar o complemento é percorrer os V² pares da matriz de
-adjacência: custo O(V²), polinomial (CORMEN et al., 2024, cap. 34). Em C,
-com a matriz `briga`, a linha que monta o complemento é `paz[a][b] = a != b
-&& !briga[a][b]`.
+O que liga os três é o **complemento** de um grafo G: um grafo com os mesmos vértices e com
+aresta exatamente entre os pares que G **não** liga. No condomínio, G é o grafo das brigas, e o
+complemento é o grafo da paz. Um conjunto S sem nenhuma briga dentro dele é um conjunto em que
+todo par está em paz. Então S é independente em G se e só se S é uma clique no complemento. Para
+montar o complemento, você passa pelos V² pares da matriz de adjacência. O custo é O(V²), que é
+polinomial (CORMEN et al., 2024, cap. 34). Em C, com a matriz `briga`, a linha que monta o
+complemento é `paz[a][b] = a != b && !briga[a][b]`.
 
-A cobertura entra pelo mesmo raciocínio. Se S é independente em G, nenhuma
-aresta tem as duas pontas em S, então toda aresta tem pelo menos uma ponta
-fora de S, em **V − S**. Logo V − S é uma cobertura de G, e a volta também
-vale. Juntando: existe independente de tamanho k em G se e só se existe clique
-de tamanho k no complemento, se e só se existe cobertura de tamanho V − k em
-G. Com conjuntos guardados como máscaras de bits, o complemento de um conjunto
-é `todos & ~comissao`, com `todos = (1 << V) - 1`.
+A cobertura entra pelo mesmo raciocínio. Se S é independente em G, nenhuma aresta tem as duas
+pontas em S. Então toda aresta tem pelo menos uma ponta fora de S, em **V − S**. Por isso V − S
+é uma cobertura de G, e o caminho inverso também vale. Juntando tudo: existe conjunto
+independente de tamanho k em G se e só se existe clique de tamanho k no complemento, se e só se
+existe cobertura de tamanho V − k em G. Com conjuntos guardados como máscaras de bits, o
+complemento de um conjunto é `todos & ~comissao`, com `todos = (1 << V) - 1`.
 
-Uma redução mais engenhosa leva do 3-SAT (assunto 0186) à clique. Cada cláusula da
-fórmula vira um grupo de vértices, um vértice por literal. Ligue dois
-vértices quando estão em cláusulas **diferentes** e não se contradizem, isto
-é, um não é `x` enquanto o outro é `não x`. Uma clique com um vértice de cada
-cláusula escolhe, em cada cláusula, um literal que pode ser verdadeiro sem
-conflito com os outros escolhidos. Tornar verdadeiros esses literais satisfaz
-a fórmula; e uma atribuição que satisfaz a fórmula dá essa clique. Como o
-3-SAT é NP-completo, a clique também é (CORMEN et al., 2024, cap. 34).
+Uma redução mais trabalhosa leva do 3-SAT (assunto 0186) à clique. Ela monta um grafo a partir
+da fórmula. Cada cláusula vira um grupo de vértices, um vértice por literal. Depois você liga
+dois vértices quando eles estão em cláusulas **diferentes** e não se contradizem. Dois literais
+se contradizem quando um é `x` e o outro é `não x`. Uma clique com um vértice de cada cláusula
+escolhe, em cada cláusula, um literal que pode ser verdadeiro sem conflito com os outros
+escolhidos. Tornar verdadeiros esses literais satisfaz a fórmula. No outro sentido, uma
+atribuição que satisfaz a fórmula dá essa clique. Como o 3-SAT é NP-completo, a clique também é
+(CORMEN et al., 2024, cap. 34).
 
 > [!WARNING]
-> A pegadinha é o sentido. Para provar que X é difícil, reduza um difícil
-> conhecido **a X**. Reduzir X a SAT só mostra que X não é mais difícil que
-> SAT. E a redução precisa ser polinomial.
+> O erro mais comum é o sentido da redução. Para provar que X é difícil, reduza um problema
+> difícil conhecido **a X**. Reduzir X a SAT só mostra que X não é mais difícil que SAT. E a
+> redução precisa ser polinomial.
 
-### Exemplos de uso
+### Exemplo
 
-Uma síndica quer a maior comissão sem nenhum par que já brigou, e o sobrinho
-tem um programa que acha o maior grupo de amigos. À esquerda, G e a maior
-comissão; no meio, o complemento, em que ela vira clique; à direita, os
-outros três são a cobertura:
+Uma síndica quer a maior comissão sem nenhum par que já brigou, e o sobrinho tem um programa que
+acha o maior grupo de amigos. No desenho, à esquerda estão G e a maior comissão. No meio está o
+complemento, em que a comissão vira clique. À direita, os outros três moradores formam a
+cobertura:
 
 <p align="center"><img src="material/0187-ideia.svg" alt="Diagrama da ideia: Reduções" width="914"></p>
 
-A força bruta de clique é a **caixa-preta**; a redução é a montagem de
-`paz`:
+A força bruta de clique é a **caixa-preta**, quer dizer, o programa pronto que você usa sem
+olhar por dentro. A redução é a montagem de `paz`:
 
 ```c
 #include <stdbool.h>
@@ -2145,156 +1450,15 @@ int main(void) {
 // Mediadores (cobertura): Jorge Léo Nina (3)
 ```
 
-Os três passos de toda redução: transformar a entrada, chamar o resolvedor do
-outro problema e traduzir a resposta:
+Toda redução tem três passos: transformar a entrada, chamar o programa que resolve o outro
+problema e traduzir a resposta:
 
 <p align="center"><img src="material/0187-fluxograma.svg" alt="Fluxograma: Reduções" width="484"></p>
 
-**Exemplo A373 · De 3-SAT para clique: a construção em C**
+Mais exemplos para rodar:
 
-```c
-#include <stdbool.h>
-#include <stdio.h>
-
-#define M 3      // cláusulas
-#define NV 3     // variáveis
-#define V (3 * M) // um vértice por literal
-
-// (x1 ou não x2 ou x3) e (não x1 ou x2 ou x3) e (x1 ou x2 ou não x3)
-const int formula[M][3] = {{1, -2, 3}, {-1, 2, 3}, {1, 2, -3}};
-int lit[V];   // o literal de cada vértice
-int adj[V][V];
-
-void mostra_lit(int l) {
-    printf("%sx%d", l < 0 ? "não " : "", l < 0 ? -l : l);
-}
-
-int main(void) {
-    // a redução: O(m²) vértices e arestas, polinomial
-    for (int c = 0; c < M; c++)
-        for (int i = 0; i < 3; i++) lit[3 * c + i] = formula[c][i];
-    int arestas = 0;
-    for (int a = 0; a < V; a++)
-        for (int b = a + 1; b < V; b++) {
-            bool outra_clausula = a / 3 != b / 3;
-            bool compativel = lit[a] != -lit[b]; // x e não x nunca se ligam
-            if (outra_clausula && compativel) adj[a][b] = adj[b][a] = 1, arestas++;
-        }
-    printf("Grafo: %d vértices, %d arestas\n", V, arestas);
-
-    // clique de tamanho M: no máximo um vértice por cláusula, então basta
-    // escolher um literal de cada uma (3^M escolhas)
-    for (int esc = 0; esc < 27; esc++) {
-        int v[M], r = esc;
-        for (int c = 0; c < M; c++) v[c] = 3 * c + r % 3, r /= 3;
-        bool clique = true;
-        for (int i = 0; i < M; i++)
-            for (int j = i + 1; j < M; j++)
-                if (!adj[v[i]][v[j]]) clique = false;
-        if (!clique) continue;
-
-        printf("Clique:");
-        for (int c = 0; c < M; c++) printf(" v%d(", v[c]), mostra_lit(lit[v[c]]), printf(")");
-        bool valor[NV + 1] = {false}; // variável não citada fica falsa
-        for (int c = 0; c < M; c++)
-            if (lit[v[c]] > 0) valor[lit[v[c]]] = true;
-        printf("\nAtribuição:");
-        for (int x = 1; x <= NV; x++) printf(" x%d=%s", x, valor[x] ? "V" : "F");
-        printf("\n");
-        return 0;
-    }
-    printf("Sem clique de tamanho %d: fórmula insatisfatível\n", M);
-    return 0;
-}
-// Saída:
-// Grafo: 9 vértices, 21 arestas
-// Clique: v0(x1) v4(x2) v6(x1)
-// Atribuição: x1=V x2=V x3=F
-//
-// Dos 27 pares entre cláusulas diferentes, só 6 são contraditórios (x e
-// não x) e ficam de fora: sobram 21 arestas. A clique escolhe um literal
-// por cláusula sem contradição; tornar esses literais verdadeiros satisfaz
-// as três cláusulas. A volta também vale: de uma atribuição que satisfaz,
-// pegue um literal verdadeiro por cláusula e eles formam uma clique. Por
-// isso "a fórmula é satisfatível" e "o grafo tem clique de tamanho m" têm
-// sempre a mesma resposta.
-```
-
-```bash
-gcc ~/LPEDC/material/A373.c -o ~/LPEDC/material/A373 && ~/LPEDC/material/A373
-```
-
-**Exemplo A374 · Caminho hamiltoniano usando quem só sabe achar ciclo**
-
-```c
-#include <stdbool.h>
-#include <stdio.h>
-
-#define MAXV 8
-
-int n;
-int adj[MAXV][MAXV];
-int rota[MAXV];
-bool usado[MAXV];
-
-// a caixa-preta: acha ciclo hamiltoniano (backtracking do 0183)
-bool ciclo(int pos) {
-    if (pos == n) return adj[rota[n - 1]][rota[0]];
-    for (int v = 1; v < n; v++) {
-        if (!adj[rota[pos - 1]][v] || usado[v]) continue;
-        rota[pos] = v;
-        usado[v] = true;
-        if (ciclo(pos + 1)) return true;
-        usado[v] = false;
-    }
-    return false;
-}
-
-bool tem_ciclo(void) {
-    for (int v = 0; v < n; v++) usado[v] = false;
-    rota[0] = 0;
-    usado[0] = true;
-    return ciclo(1);
-}
-
-int main(void) {
-    const char *pontos[MAXV] = {"Mirante", "Cachoeira", "Gruta", "Lagoa", "Pedra", "X"};
-    n = 5; // a gravata do A365
-    int trechos[][2] = {{0, 1}, {1, 2}, {2, 0}, {0, 3}, {3, 4}, {4, 0}};
-    for (int k = 0; k < 6; k++) adj[trechos[k][0]][trechos[k][1]] = adj[trechos[k][1]][trechos[k][0]] = 1;
-    printf("Ciclo hamiltoniano na gravata: %s\n", tem_ciclo() ? "sim" : "não");
-
-    // a redução: um vértice novo X ligado a todos
-    int x = n++;
-    for (int v = 0; v < x; v++) adj[x][v] = adj[v][x] = 1;
-    if (!tem_ciclo()) {
-        printf("Sem caminho hamiltoniano\n");
-        return 0;
-    }
-    int ix = 0; // onde o X caiu no ciclo
-    while (rota[ix] != x) ix++;
-    printf("Ciclo com o X:");
-    for (int i = 0; i < n; i++) printf(" %s", pontos[rota[i]]);
-    printf("\nCaminho (corta o X):");
-    for (int i = 1; i < n; i++) printf(" %s", pontos[rota[(ix + i) % n]]);
-    printf("\n");
-    return 0;
-}
-// Saída:
-// Ciclo hamiltoniano na gravata: não
-// Ciclo com o X: Mirante Cachoeira Gruta X Lagoa Pedra
-// Caminho (corta o X): Lagoa Pedra Mirante Cachoeira Gruta
-//
-// O grafo novo tem ciclo hamiltoniano exatamente quando o original tem
-// caminho hamiltoniano: o X entra pela ponta final do caminho e sai pela
-// inicial, porque está ligado a todos. A redução custa O(V): um vértice e
-// V arestas. Ela mostra que CAMINHO <=p CICLO; como caminho hamiltoniano é
-// NP-completo, ciclo hamiltoniano também é NP-difícil.
-```
-
-```bash
-gcc ~/LPEDC/material/A374.c -o ~/LPEDC/material/A374 && ~/LPEDC/material/A374
-```
+- [`A373.c`](material/A373.c): De 3-SAT para clique: a construção em C
+- [`A374.c`](material/A374.c): Caminho hamiltoniano usando quem só sabe achar ciclo
 
 ### Exercícios
 
@@ -2396,72 +1560,64 @@ Completo K4: 12 variáveis, 34 cláusulas
 
 ### Conceito
 
-O assunto 0186 deixou uma notícia ruim: para os problemas NP-difíceis, ninguém
-conhece algoritmo que ache a resposta ótima em tempo polinomial. Só que o
-problema continua lá, todo dia. O dono do barco de Manaus a Parintins precisa
-decidir hoje como distribuir as cargas pelas viagens, e não pode esperar a
-força bruta testar todas as combinações. Ele aceita uma resposta um pouco
-pior que a melhor, desde que saia rápido e venha com uma **garantia** de
-quanto pior ela pode ser.
+O assunto 0186 mostrou que, para os problemas NP-difíceis, ninguém conhece algoritmo que ache a
+resposta ótima em tempo polinomial. Mas esses problemas precisam ser resolvidos todo dia. O dono
+do barco de Manaus a Parintins precisa decidir hoje como distribuir as cargas pelas viagens. Ele
+não pode esperar a força bruta testar todas as combinações. Ele aceita uma resposta um pouco
+pior que a melhor, desde que ela saia rápido e venha com uma **garantia** de quanto pior pode
+ser.
 
-Essa é a ideia do **algoritmo de aproximação**: um algoritmo de tempo
-polinomial que, num problema de minimização, devolve uma solução de custo no
-máximo **ρ vezes o ótimo**, em **qualquer** entrada. O número ρ é o **fator
-de aproximação**. Um algoritmo 2-aproximado nunca gasta mais que o dobro do
-ótimo, por pior que seja a entrada (CORMEN et al., 2024, cap. 35). A prova usa
-um truque: o algoritmo não conhece o ótimo, então a análise compara a
-solução dele com um **limite inferior** do ótimo, um valor abaixo do qual
-nenhuma solução consegue ficar.
+Essa é a ideia do **algoritmo de aproximação**. É um algoritmo de tempo polinomial que, num
+problema de minimização, devolve uma solução de custo no máximo **ρ vezes o ótimo**, em
+**qualquer** entrada. O número ρ é o **fator de aproximação**. Um algoritmo 2-aproximado nunca
+gasta mais que o dobro do ótimo, por pior que seja a entrada (CORMEN et al., 2024, cap. 35). O
+algoritmo não conhece o ótimo. Por isso a prova da garantia compara a solução dele com um
+**limite inferior** do ótimo, quer dizer, um valor abaixo do qual nenhuma solução consegue
+ficar.
 
-O problema do barco é o **bin packing** (empacotamento em caixas): guardar
-itens de tamanhos dados no menor número de caixas de capacidade C. É
-NP-difícil. O limite inferior sai de uma conta simples: a soma dos tamanhos
-dividida por C, arredondada para cima. Se as cargas somam 45 toneladas e o
-barco leva 10, nenhuma solução faz menos que 5 viagens (CORMEN et al., 2024,
-cap. 35).
+O problema do barco é o **bin packing** (empacotamento em caixas): guardar itens de tamanhos
+dados no menor número de caixas de capacidade C. Ele é NP-difícil. O limite inferior sai de uma
+conta simples: a soma dos tamanhos dividida por C, arredondada para cima. Se as cargas somam 45
+toneladas e o barco leva 10, nenhuma solução faz menos que 5 viagens (CORMEN et al., 2024, cap.
+35).
 
-O guloso mais simples é o **first fit** (FF, primeira que cabe): cada item,
-na ordem em que chega, vai para a primeira caixa aberta em que ele cabe; se
-não cabe em nenhuma, abre uma caixa nova. A garantia vem de uma observação:
-no fim, nunca sobram duas caixas ocupadas até a metade ou menos, porque o
-conteúdo da segunda teria cabido na primeira. Então quase todas as caixas
-estão mais que meio cheias, e o FF usa no máximo o dobro do ótimo (CORMEN et
+O guloso mais simples é o **first fit** (FF, primeira que cabe). Cada item, na ordem em que
+chega, vai para a primeira caixa aberta em que ele cabe. Se não cabe em nenhuma, o algoritmo
+abre uma caixa nova. A garantia vem de uma observação: no fim, nunca sobram duas caixas ocupadas
+até a metade ou menos. Se sobrassem, o conteúdo da segunda teria cabido na primeira. Então quase
+todas as caixas estão mais que meio cheias, e o FF usa no máximo o dobro do ótimo (CORMEN et
 al., 2024, cap. 35).
 
-O **first fit decrescente** (FFD) ordena os itens do maior para o menor antes
-de aplicar o mesmo guloso. Os itens grandes, que são os difíceis de encaixar,
-entram primeiro, e os pequenos preenchem as sobras. No exemplo abaixo, é ele que
-bate o limite inferior.
+O **first fit decrescente** (FFD) ordena os itens do maior para o menor e depois aplica o mesmo
+guloso. Os itens grandes, que são os difíceis de encaixar, entram primeiro. Os pequenos
+preenchem as sobras. No exemplo abaixo, é ele que chega ao limite inferior.
 
-A **cobertura de vértices** do assunto 0187 tem um 2-aproximado curto: enquanto houver
-uma aresta `u-v` sem nenhuma ponta na cobertura, ponha **as duas pontas**
-nela. O porquê do fator 2: as arestas que o algoritmo escolhe não têm ponta em
-comum, já que, depois de escolher `u-v`, toda aresta que toca `u` ou `v` fica
-coberta. Qualquer cobertura, inclusive a ótima, precisa de pelo menos uma
-ponta de cada uma dessas arestas. O algoritmo pega duas por aresta, então
-usa no máximo o dobro (CORMEN et al., 2024, cap. 35).
+A **cobertura de vértices** do assunto 0187 tem um 2-aproximado curto: enquanto houver uma
+aresta `u-v` sem nenhuma ponta na cobertura, ponha **as duas pontas** nela. O fator 2 sai assim.
+As arestas que o algoritmo escolhe não têm ponta em comum. Isso porque, depois de escolher
+`u-v`, toda aresta que toca `u` ou `v` fica coberta. Qualquer cobertura, inclusive a ótima,
+precisa de pelo menos uma ponta de cada uma dessas arestas. O algoritmo pega duas pontas por
+aresta, então usa no máximo o dobro (CORMEN et al., 2024, cap. 35).
 
-O **caixeiro viajante** pede o ciclo mais curto que passa por todas as
-cidades. Na versão **métrica**, as distâncias obedecem à **desigualdade
-triangular**: ir direto de A a C nunca é mais longo que passar por B. Com
-essa hipótese existe um 2-aproximado: monte a árvore geradora mínima (Prim,
-assunto 0153), percorra-a em pré-ordem e volte ao começo. A árvore custa menos que o
-ciclo ótimo, porque tirar uma aresta do ciclo deixa uma árvore. Contornar a
-árvore passa duas vezes por cada aresta, o dobro do custo dela, e pular as
-cidades repetidas só encurta, pela desigualdade triangular. Sem essa
-desigualdade, nenhum fator constante é possível, a menos que P = NP (CORMEN
-et al., 2024, cap. 35).
+O **caixeiro viajante** pede o ciclo mais curto que passa por todas as cidades. Na versão
+**métrica**, as distâncias obedecem à **desigualdade triangular**: ir direto de A a C nunca é
+mais longo que passar por B. Nesse caso existe um 2-aproximado: monte a árvore geradora mínima
+(Prim, assunto 0153), passe por ela em pré-ordem e volte ao começo. A garantia tem três partes.
+A árvore custa menos que o ciclo ótimo, porque tirar uma aresta do ciclo deixa uma árvore.
+Contornar a árvore passa duas vezes por cada aresta, o que dá o dobro do custo dela. E pular as
+cidades repetidas só encurta o caminho, pela desigualdade triangular. Sem essa desigualdade,
+nenhum fator constante é possível, a menos que P = NP (CORMEN et al., 2024, cap. 35).
 
 > [!WARNING]
-> "Aproximado" não é "chute": o fator vale para **toda** entrada e vem com
-> prova. E o guloso "pega o vértice de maior grau" para cobertura **não** tem
-> fator constante; o 2-aproximado é o "pega as duas pontas".
+> "Aproximado" não é "chute": o fator vale para **toda** entrada e vem com prova. E o guloso
+> "pega o vértice de maior grau" para cobertura **não** tem fator constante. O 2-aproximado é o
+> "pega as duas pontas".
 
-### Exemplos de uso
+### Exemplo
 
-Um barco de Manaus a Parintins leva 10 toneladas por viagem e recebe oito
-cargas: 4, 4, 6, 9, 2, 6, 7 e 7. Em cima, o first fit na ordem de chegada;
-embaixo, o decrescente, que bate o limite inferior de 5 viagens:
+Um barco de Manaus a Parintins leva 10 toneladas por viagem e recebe oito cargas: 4, 4, 6, 9, 2,
+6, 7 e 7. No desenho, em cima está o first fit na ordem de chegada. Embaixo está o decrescente,
+que chega ao limite inferior de 5 viagens:
 
 <p align="center"><img src="material/0188-ideia.svg" alt="Diagrama da ideia: Aproximação" width="864"></p>
 
@@ -2532,170 +1688,15 @@ int main(void) {
 //   viagem 5: 6 4  (10 t)
 ```
 
-O first fit para uma carga procura a primeira viagem com espaço ou abre uma
-nova. Custa O(n²) no pior caso:
+Para cada carga, o first fit procura a primeira viagem com espaço ou abre uma nova. Custa O(n²)
+no pior caso:
 
 <p align="center"><img src="material/0188-fluxograma.svg" alt="Fluxograma: Aproximação" width="611"></p>
 
-**Exemplo A375 · Cobertura de vértices: as duas pontas contra o ótimo**
+Mais exemplos para rodar:
 
-```c
-#include <stdbool.h>
-#include <stdio.h>
-
-#define V 8
-#define E 9
-
-// corredores de um galpão (arestas) entre os pontos 0 a 7; um segurança num
-// ponto vigia todos os corredores que chegam nele
-const int corredor[E][2] = {{0, 1}, {1, 2}, {2, 3}, {3, 4}, {4, 5}, {5, 6}, {6, 7}, {1, 6}, {2, 5}};
-
-int main(void) {
-    // 2-aproximado: pega uma aresta descoberta e põe as DUAS pontas
-    bool aprox[V] = {false};
-    int tam_aprox = 0;
-    printf("Arestas escolhidas:");
-    for (int k = 0; k < E; k++) {
-        int a = corredor[k][0], b = corredor[k][1];
-        if (aprox[a] || aprox[b]) continue; // já coberta
-        printf(" %d-%d", a, b);
-        aprox[a] = aprox[b] = true;
-        tam_aprox += 2;
-    }
-    printf("\nAproximado: %d seguranças em", tam_aprox);
-    for (int v = 0; v < V; v++)
-        if (aprox[v]) printf(" %d", v);
-
-    // ótimo por força bruta: 2^8 subconjuntos
-    int melhor = V + 1, mascara_otima = 0;
-    for (int m = 0; m < (1 << V); m++) {
-        bool cobre = true;
-        for (int k = 0; k < E && cobre; k++)
-            if (!(m >> corredor[k][0] & 1) && !(m >> corredor[k][1] & 1)) cobre = false;
-        int tam = 0;
-        for (int v = 0; v < V; v++) tam += m >> v & 1;
-        if (cobre && tam < melhor) melhor = tam, mascara_otima = m;
-    }
-    printf("\nÓtimo: %d seguranças em", melhor);
-    for (int v = 0; v < V; v++)
-        if (mascara_otima >> v & 1) printf(" %d", v);
-    printf("\nRazão: %.2f (a garantia é 2)\n", (double)tam_aprox / melhor);
-    return 0;
-}
-// Saída:
-// Arestas escolhidas: 0-1 2-3 4-5 6-7
-// Aproximado: 8 seguranças em 0 1 2 3 4 5 6 7
-// Ótimo: 4 seguranças em 0 2 4 6
-// Razão: 2.00 (a garantia é 2)
-//
-// Aqui o aproximado bate exatamente no pior caso: as quatro arestas
-// escolhidas não têm ponta em comum (formam um emparelhamento), e o ótimo
-// precisa de pelo menos uma ponta de cada uma, ou seja, pelo menos 4. O
-// aproximado põe as duas pontas: 8 = 2 x 4. Ele nunca passa disso, mas
-// também não faz melhor quando o emparelhamento é "perfeito" assim.
-// Custo: O(E) contra O(2^V · E) da força bruta.
-```
-
-```bash
-gcc ~/LPEDC/material/A375.c -o ~/LPEDC/material/A375 && ~/LPEDC/material/A375
-```
-
-**Exemplo A376 · Caixeiro viajante métrico: a árvore mínima vira rota**
-
-```c
-#include <stdbool.h>
-#include <stdio.h>
-#include <stdlib.h>
-
-#define N 6
-
-// pontos de uma cidade em quarteirões (x, y); distância = quarteirões andados
-const char *pontos[N] = {"Loja", "Ana", "Bia", "Caio", "Davi", "Elis"};
-const int px[N] = {0, 5, 2, 1, 7, 4};
-const int py[N] = {0, 4, 4, 4, 2, 0};
-int d[N][N];
-int pai[N];           // pai na árvore geradora mínima
-int rota[N], tam_rota = 0;
-
-void preordem(int u) { // visita u e depois os filhos, em ordem de índice
-    rota[tam_rota++] = u;
-    for (int v = 0; v < N; v++)
-        if (v != u && pai[v] == u) preordem(v);
-}
-
-int custo(const int r[]) {
-    int c = 0;
-    for (int i = 0; i < N; i++) c += d[r[i]][r[(i + 1) % N]];
-    return c;
-}
-
-int melhor = 1 << 30, atual[N];
-bool usado[N];
-
-void forca_bruta(int pos, int acum) { // todas as rotas que começam na Loja
-    if (acum >= melhor) return;
-    if (pos == N) {
-        if (acum + d[atual[N - 1]][0] < melhor) melhor = acum + d[atual[N - 1]][0];
-        return;
-    }
-    for (int v = 1; v < N; v++) {
-        if (usado[v]) continue;
-        usado[v] = true;
-        atual[pos] = v;
-        forca_bruta(pos + 1, acum + d[atual[pos - 1]][v]);
-        usado[v] = false;
-    }
-}
-
-int main(void) {
-    for (int a = 0; a < N; a++)
-        for (int b = 0; b < N; b++) d[a][b] = abs(px[a] - px[b]) + abs(py[a] - py[b]);
-
-    // Prim O(N²) a partir da Loja
-    int chave[N];
-    bool na_arvore[N] = {false};
-    for (int v = 0; v < N; v++) chave[v] = 1 << 30, pai[v] = -1;
-    chave[0] = 0;
-    int peso_arvore = 0;
-    for (int k = 0; k < N; k++) {
-        int u = -1;
-        for (int v = 0; v < N; v++)
-            if (!na_arvore[v] && (u == -1 || chave[v] < chave[u])) u = v;
-        na_arvore[u] = true;
-        peso_arvore += chave[u];
-        for (int v = 0; v < N; v++)
-            if (!na_arvore[v] && d[u][v] < chave[v]) chave[v] = d[u][v], pai[v] = u;
-    }
-
-    preordem(0);
-    printf("Árvore mínima: %d quarteirões\nRota aproximada:", peso_arvore);
-    for (int i = 0; i < N; i++) printf(" %s", pontos[rota[i]]);
-    printf(" %s = %d quarteirões\n", pontos[0], custo(rota));
-
-    atual[0] = 0;
-    usado[0] = true;
-    forca_bruta(1, 0);
-    printf("Ótimo (força bruta): %d quarteirões\n", melhor);
-    printf("Garantia: rota <= 2 x árvore = %d\n", 2 * peso_arvore);
-    return 0;
-}
-// Saída:
-// Árvore mínima: 17 quarteirões
-// Rota aproximada: Loja Elis Ana Bia Caio Davi Loja = 30 quarteirões
-// Ótimo (força bruta): 22 quarteirões
-// Garantia: rota <= 2 x árvore = 34
-//
-// A distância em quarteirões (|dx| + |dy|) respeita a desigualdade
-// triangular, então a garantia vale: 30 <= 2 x 17 = 34 <= 2 x 22. A rota
-// saiu 36% acima do ótimo, longe do dobro. Repare na volta Davi -> Loja:
-// a pré-ordem termina longe de casa, e é aí que mora a perda. A árvore
-// (17) é sempre menor que o ótimo (22), porque apagar uma aresta da rota
-// ótima deixa uma árvore geradora.
-```
-
-```bash
-gcc ~/LPEDC/material/A376.c -o ~/LPEDC/material/A376 && ~/LPEDC/material/A376
-```
+- [`A375.c`](material/A375.c): Cobertura de vértices: as duas pontas contra o ótimo
+- [`A376.c`](material/A376.c): Caixeiro viajante métrico: a árvore mínima vira rota
 
 ### Exercícios
 
@@ -2785,44 +1786,38 @@ Garantia: rota <= 2 x árvore = 42
 
 ### Conceito
 
-O entregador da farmácia recebe sete endereços e quer a volta mais curta,
-saindo da farmácia e voltando a ela. No pico da tarde, os endereços passam de
-quarenta. Esse é o **problema do caixeiro viajante** (TSP, da sigla em
-inglês), e ele reúne quase tudo o que o módulo apresentou: é um problema de
-ciclo, é NP-difícil, tem solução aproximada com garantia e tem solução exata
-por programação dinâmica.
+O entregador da farmácia recebe sete endereços e quer a volta mais curta, saindo da farmácia e
+voltando a ela. No pico da tarde, os endereços passam de quarenta. Esse é o **problema do
+caixeiro viajante** (TSP, da sigla em inglês). Ele junta quase tudo o que o módulo mostrou: é um
+problema de ciclo, é NP-difícil, tem solução aproximada com garantia e tem solução exata por
+programação dinâmica.
 
-Em termos de grafo, as cidades são vértices, toda dupla de cidades tem uma
-aresta com um custo, e o TSP pede o **ciclo hamiltoniano** (assunto 0183) de custo
-total mínimo. A versão de decisão pergunta se existe uma volta de custo no
-máximo L, e ela é NP-completa (CORMEN et al., 2024, cap. 34). A prova é uma
-redução (assunto 0187) a partir do próprio ciclo hamiltoniano. Dado um grafo G com V
-vértices, monte um TSP nas mesmas cidades: as arestas que existem em G custam
-1, e as que faltam custam 2. Uma volta de custo V só usa arestas de custo 1,
-que são as arestas de G, e por isso é um ciclo hamiltoniano de G.
-Assim, G tem ciclo hamiltoniano se e só se o TSP tem volta de custo no máximo
-V.
+Em termos de grafo, as cidades são vértices, e toda dupla de cidades tem uma aresta com um
+custo. O TSP pede o **ciclo hamiltoniano** (assunto 0183) de custo total mínimo. A versão de
+decisão pergunta se existe uma volta de custo no máximo L, e ela é NP-completa (CORMEN et al.,
+2024, cap. 34). A prova é uma redução (assunto 0187) a partir do próprio ciclo hamiltoniano.
+Dado um grafo G com V vértices, monte um TSP nas mesmas cidades: as arestas que existem em G
+custam 1, e as que faltam custam 2. Uma volta de custo V só usa arestas de custo 1, que são as
+arestas de G. Por isso ela é um ciclo hamiltoniano de G. Então G tem ciclo hamiltoniano se e só
+se o TSP tem volta de custo no máximo V.
 
-Quando as distâncias são **métricas**, isto é, obedecem à desigualdade
-triangular (ir direto nunca é mais longo que dar a volta), vale o
-2-aproximado do assunto 0188: árvore geradora mínima, percurso em pré-ordem e volta
-ao começo, com custo no máximo o dobro do ótimo (CORMEN et al., 2024, cap.
-35). Distância em quarteirões, |dx| + |dy|, é métrica.
+Quando as distâncias são **métricas**, quer dizer, obedecem à desigualdade triangular (ir direto
+nunca é mais longo que dar a volta), vale o 2-aproximado do assunto 0188. Ele monta a árvore
+geradora mínima, passa por ela em pré-ordem e volta ao começo. O custo é no máximo o dobro do
+ótimo (CORMEN et al., 2024, cap. 35). Distância em quarteirões, |dx| + |dy|, é métrica.
 
-Para a resposta exata, o primeiro jeito é a força bruta. Como a volta é um
-ciclo, fixe a farmácia como ponto de partida e teste as (n − 1)! ordens dos
-outros pontos. Com 7 clientes são 5040 rotas, o que passa num piscar; com 15
-pontos são 87 bilhões, e a força bruta já não serve.
+Para a resposta exata, o primeiro jeito é a força bruta. Como a volta é um ciclo, fixe a
+farmácia como ponto de partida e teste as (n − 1)! ordens dos outros pontos. Com 7 clientes são
+5040 rotas, e o programa testa todas num instante. Com 15 pontos são 87 bilhões, e a força bruta
+já não serve.
 
-O **algoritmo de Held-Karp** faz programação dinâmica sobre subconjuntos,
-como a cadeia de matrizes (assunto 0185) fazia sobre intervalos. A observação central
-é que, para continuar uma rota parcial da melhor forma, só importam duas
-coisas: **quais** pontos já foram visitados e **em qual** deles a rota está
-agora. A ordem em que os visitados foram percorridos não muda o que vem
-depois. Então `dp[S][j]` guarda o menor custo de um caminho que sai da
-farmácia (o ponto 0), passa exatamente pelos pontos do conjunto S e termina
-em `j`, que pertence a S (HELD; KARP, 1962). A recorrência estende o caminho
-um ponto por vez:
+O **algoritmo de Held-Karp** faz programação dinâmica sobre subconjuntos, como a cadeia de
+matrizes (assunto 0185) fazia sobre intervalos. A ideia principal: para continuar uma rota
+parcial da melhor forma, só importam duas coisas. Uma é **quais** pontos já foram visitados. A
+outra é **em qual** deles a rota está agora. A ordem em que os pontos foram visitados não muda o
+que vem depois. Então `dp[S][j]` guarda o menor custo de um caminho que sai da farmácia (o ponto
+0), passa exatamente pelos pontos do conjunto S e termina em `j`, que pertence a S (HELD; KARP,
+1962). A recorrência aumenta o caminho um ponto por vez:
 
 ```text
 dp[{0}][0] = 0
@@ -2830,12 +1825,11 @@ dp[S ∪ {k}][k] = min sobre j em S:  dp[S][j] + d[j][k]
 resposta = min sobre j:  dp[todos][j] + d[j][0]
 ```
 
-A segunda linha diz: para chegar a `k` tendo visitado S e mais `k`, o melhor
-é vir de algum `j` de S, pelo melhor caminho até `j`, mais a distância de `j`
-a `k`. A terceira fecha o ciclo voltando à farmácia. Há 2ⁿ conjuntos, n
-pontos finais para cada um e n extensões possíveis: **O(n² · 2ⁿ)** de tempo e
-**O(n · 2ⁿ)** de memória (HELD; KARP, 1962). Continua exponencial, mas bem
-menos que n!. A tabela compara o número de passos:
+A segunda linha diz: para chegar a `k` tendo visitado S e mais `k`, o melhor é vir de algum `j`
+de S. O custo é o do melhor caminho até `j` mais a distância de `j` a `k`. A terceira linha
+fecha o ciclo, voltando à farmácia. Há 2ⁿ conjuntos, n pontos finais para cada um e n extensões
+possíveis. Isso dá **O(n² · 2ⁿ)** de tempo e **O(n · 2ⁿ)** de memória (HELD; KARP, 1962).
+Continua exponencial, mas cresce bem menos que n!. A tabela compara o número de passos:
 
 | n | (n − 1)! rotas | n² · 2ⁿ (Held-Karp) | n² (aproximado) |
 | --- | --- | --- | --- |
@@ -2844,32 +1838,31 @@ menos que n!. A tabela compara o número de passos:
 | 20 | 1,2 · 10¹⁷ | 4,2 · 10⁸ | 400 |
 | 30 | 8,8 · 10³⁰ | 9,7 · 10¹¹ | 900 |
 
-Na prática, até uns 20 pontos o Held-Karp resolve em segundos, e o limite é a
-memória da tabela. Acima disso, o caminho é o aproximado, de preferência
-seguido de uma melhoria local como o **2-opt**, que troca duas arestas da rota
-quando a troca a encurta e repete enquanto houver ganho.
+Na prática, até uns 20 pontos o Held-Karp resolve em segundos, e o limite é a memória da tabela.
+Acima disso, use o aproximado. De preferência, aplique depois uma melhoria local como o
+**2-opt**: ele troca duas arestas da rota quando a troca encurta a rota, e repete enquanto
+houver ganho.
 
-Em C, o conjunto S é uma máscara de bits, como no assunto 0186: o bit `j` ligado quer
-dizer que o ponto `j` está em S. As expressões `s >> j & 1` (o ponto `j` está
-em S?) e `s | 1 << k` (S com `k` acrescentado) funcionam sem parênteses porque
-os deslocamentos `>>` e `<<` têm precedência maior que `&` e `|` (assunto 0170).
+Em C, o conjunto S é uma máscara de bits, como no assunto 0186: o bit `j` ligado quer dizer que
+o ponto `j` está em S. A expressão `s >> j & 1` testa se o ponto `j` está em S. A expressão
+`s | 1 << k` dá S com `k` acrescentado. As duas funcionam sem parênteses porque os deslocamentos
+`>>` e `<<` têm precedência maior que `&` e `|` (assunto 0170).
 
 > [!WARNING]
-> A garantia de 2 × ótimo só vale com a **desigualdade triangular**; com
-> distâncias quaisquer, nenhum algoritmo polinomial tem fator constante, a
-> menos que P = NP. Held-Karp é **exato** e exponencial; a árvore é
-> **aproximada** e polinomial.
+> A garantia de 2 × ótimo só vale com a **desigualdade triangular**. Com distâncias quaisquer,
+> nenhum algoritmo polinomial tem fator constante, a menos que P = NP. O Held-Karp é **exato** e
+> exponencial. A árvore é **aproximada** e polinomial.
 
-### Exemplos de uso
+### Exemplo
 
-O entregador de uma farmácia tem sete endereços e quer a volta mais curta,
-com distâncias em quarteirões (|dx| + |dy|). À esquerda, a rota exata; à
-direita, a da árvore mínima, com voltas desnecessárias no fim:
+O entregador de uma farmácia tem sete endereços e quer a volta mais curta, com distâncias em
+quarteirões (|dx| + |dy|). No desenho, à esquerda está a rota exata. À direita está a rota da
+árvore mínima, com voltas desnecessárias no fim:
 
 <p align="center"><img src="material/0189-ideia.svg" alt="Diagrama da ideia: Juntando tudo" width="875"></p>
 
-S é uma máscara de bits (assunto 0186); o bit 0, a farmácia, está sempre ligado, por
-isso o laço anda de 2 em 2:
+S é uma máscara de bits (assunto 0186). O bit 0, que é a farmácia, está sempre ligado. Por isso
+o laço anda de 2 em 2:
 
 ```c
 #include <stdbool.h>
@@ -2972,160 +1965,16 @@ int main(void) {
 // O aproximado gasta 29% a mais
 ```
 
-O aproximado errou por 29%, longe do dobro permitido, e fez 64 passos contra
-1351. O fluxograma é a decisão de um programa real: poucos pontos, exato;
-muitos, aproximado e melhorado:
+O aproximado errou por 29%, longe do dobro permitido, e fez 64 passos contra 1351. O fluxograma
+mostra a decisão de um programa real: com poucos pontos, usa o exato; com muitos, usa o
+aproximado e melhora o resultado:
 
 <p align="center"><img src="material/0189-fluxograma.svg" alt="Fluxograma: Juntando tudo" width="502"></p>
 
-**Exemplo A377 · Até onde o exato aguenta**
+Mais exemplos para rodar:
 
-```c
-#include <stdio.h>
-#include <stdlib.h>
-
-#define MAXN 16
-#define INF 1000000000
-
-int n, d[MAXN][MAXN];
-int dp[1 << MAXN][MAXN]; // 4 MB: global, fora da pilha
-
-long held_karp(int *custo) {
-    long passos = 0;
-    for (int s = 0; s < (1 << n); s++)
-        for (int j = 0; j < n; j++) dp[s][j] = INF;
-    dp[1][0] = 0;
-    for (int s = 1; s < (1 << n); s += 2)
-        for (int j = 0; j < n; j++) {
-            if (!(s >> j & 1) || dp[s][j] == INF) continue;
-            for (int k = 1; k < n; k++) {
-                if (s >> k & 1) continue;
-                passos++;
-                int t = s | 1 << k, c = dp[s][j] + d[j][k];
-                if (c < dp[t][k]) dp[t][k] = c;
-            }
-        }
-    *custo = INF;
-    for (int j = 1; j < n; j++)
-        if (dp[(1 << n) - 1][j] + d[j][0] < *custo) *custo = dp[(1 << n) - 1][j] + d[j][0];
-    return passos;
-}
-
-int main(void) {
-    unsigned semente = 2024; // gerador simples: os mesmos pontos em toda execução
-    int px[MAXN], py[MAXN];
-    for (int i = 0; i < MAXN; i++) {
-        semente = semente * 1103515245u + 12345u;
-        px[i] = (int)(semente >> 16) % 20;
-        semente = semente * 1103515245u + 12345u;
-        py[i] = (int)(semente >> 16) % 20;
-    }
-    printf(" n  rota ótima  passos Held-Karp  memória da tabela  (n-1)! rotas\n");
-    for (n = 4; n <= MAXN; n += 4) {
-        for (int a = 0; a < n; a++)
-            for (int b = 0; b < n; b++) d[a][b] = abs(px[a] - px[b]) + abs(py[a] - py[b]);
-        int custo;
-        long passos = held_karp(&custo);
-        double fat = 1;
-        for (int k = 2; k < n; k++) fat *= k;
-        printf("%2d  %10d  %16ld  %14.1f KB  %12.0f\n", n, custo, passos,
-               (double)(1 << n) * n * sizeof(int) / 1024, fat);
-    }
-    printf("Para n = 25: tabela de %.1f GB\n", (double)(1 << 25) * 25 * sizeof(int) / (1024.0 * 1024 * 1024));
-    return 0;
-}
-// Saída:
-//  n  rota ótima  passos Held-Karp  memória da tabela  (n-1)! rotas
-//  4          52                15             0.2 KB             6
-//  8          66              1351             8.0 KB          5040
-// 12          74             56331           192.0 KB      39916800
-// 16          78           1720335          4096.0 KB  1307674368000
-// Para n = 25: tabela de 3.1 GB
-//
-// Os pontos vêm de um gerador linear congruente com semente fixa: a saída
-// é sempre a mesma. Cada 4 pontos a mais multiplicam os passos do
-// Held-Karp por 30 a 90 e a memória por 16 x (n+4)/n; a força bruta
-// multiplica por milhares. Em 16 pontos, 1,7 milhão de passos contra 1,3
-// trilhão de rotas. Mas a tabela cresce junto: com 25 pontos ela já não
-// cabe na memória de um notebook comum, e o exato para de ser opção.
-```
-
-```bash
-gcc ~/LPEDC/material/A377.c -o ~/LPEDC/material/A377 && ~/LPEDC/material/A377
-```
-
-**Exemplo A378 · 2-opt: desfazendo os cruzamentos da rota aproximada**
-
-```c
-#include <stdio.h>
-#include <stdlib.h>
-
-#define N 8
-
-const char *pontos[N] = {"Farmácia", "Ana", "Bruno", "Clara", "Dênis", "Edna", "Fábio", "Gil"};
-const int px[N] = {0, 1, 4, 6, 7, 5, 2, 3};
-const int py[N] = {0, 3, 4, 3, 0, 1, 6, 1};
-int d[N][N];
-
-int custo(const int r[]) {
-    int c = 0;
-    for (int i = 0; i < N; i++) c += d[r[i]][r[(i + 1) % N]];
-    return c;
-}
-
-void inverte(int r[], int i, int j) { // inverte o trecho r[i..j]
-    while (i < j) {
-        int t = r[i];
-        r[i++] = r[j];
-        r[j--] = t;
-    }
-}
-
-int main(void) {
-    for (int a = 0; a < N; a++)
-        for (int b = 0; b < N; b++) d[a][b] = abs(px[a] - px[b]) + abs(py[a] - py[b]);
-
-    int rota[N] = {0, 1, 2, 3, 5, 4, 7, 6}; // a rota da árvore mínima do texto
-    printf("Início: %d quarteirões\n", custo(rota));
-
-    // 2-opt: troca as arestas (a, b) e (c, e) por (a, c) e (b, e) se encurtar
-    int melhorou = 1;
-    while (melhorou) {
-        melhorou = 0;
-        for (int i = 1; i < N - 1 && !melhorou; i++)
-            for (int j = i + 1; j < N && !melhorou; j++) {
-                int a = rota[i - 1], b = rota[i], c = rota[j], e = rota[(j + 1) % N];
-                int ganho = d[a][b] + d[c][e] - d[a][c] - d[b][e];
-                if (ganho > 0) {
-                    inverte(rota, i, j);
-                    printf("  inverte %s..%s: -%d -> %d\n", pontos[b], pontos[c], ganho, custo(rota));
-                    melhorou = 1;
-                }
-            }
-    }
-    printf("Final:");
-    for (int i = 0; i < N; i++) printf(" %s", pontos[rota[i]]);
-    printf(" %s = %d quarteirões\n", pontos[0], custo(rota));
-    return 0;
-}
-// Saída:
-// Início: 36 quarteirões
-//   inverte Ana..Gil: -2 -> 34
-//   inverte Dênis..Edna: -2 -> 32
-//   inverte Ana..Fábio: -4 -> 28
-// Final: Farmácia Gil Edna Dênis Clara Bruno Fábio Ana Farmácia = 28 quarteirões
-//
-// Inverter um trecho da rota troca duas arestas por outras duas; quando a
-// soma das novas é menor, a rota encurta. Aqui, três inversões levaram a
-// rota da árvore (36) até o ótimo do Held-Karp (28), com algumas
-// centenas de contas. Nem sempre o 2-opt chega ao ótimo: ele para num
-// ótimo LOCAL, onde nenhuma troca de duas arestas ajuda. Mas cada volta é
-// O(n²), e na prática ele costuma ficar a poucos por cento do ótimo.
-```
-
-```bash
-gcc ~/LPEDC/material/A378.c -o ~/LPEDC/material/A378 && ~/LPEDC/material/A378
-```
+- [`A377.c`](material/A377.c): Até onde o exato aguenta
+- [`A378.c`](material/A378.c): 2-opt: desfazendo os cruzamentos da rota aproximada
 
 ### Exercícios
 
@@ -3988,11 +2837,11 @@ de grau 3? E com seis vértices de graus 5, 5, 4, 3, 2, 1?
 
 <details><summary>Resposta</summary>
 
-O primeiro **não**: a soma dos graus seria 15, ímpar, e ela precisa ser 2E.
-O segundo tem soma 20 (par), mas também **não** existe: os dois vértices de
-grau 5 são ligados a todos os outros cinco, então o vértice de grau 1 já
-estaria ligado a dois. A soma par é necessária, não suficiente. Caminho:
-lema do aperto de mãos e um argumento de contagem.
+O primeiro **não** existe: a soma dos graus seria 15, que é ímpar, e ela precisa ser 2E. O
+segundo tem soma 20 (par), mas também **não** existe. Os dois vértices de grau 5 são ligados a
+todos os outros cinco. Então o vértice de grau 1 já estaria ligado a dois. A soma par é
+necessária, mas não é suficiente. Para resolver, use o lema do aperto de mãos e um argumento de
+contagem.
 
 </details>
 
@@ -4002,9 +2851,9 @@ circuito euleriano? E um trajeto aberto?
 
 <details><summary>Resposta</summary>
 
-São **4** vértices ímpares. Cada ponte nova muda a paridade de duas pontas.
-Para o circuito, **2** pontes (pareando os ímpares). Para o trajeto aberto,
-basta sobrarem 2 ímpares: **1** ponte. É o raciocínio do E1092 ao contrário.
+São **4** vértices de grau ímpar. Cada ponte nova muda a paridade das suas duas pontas. Para o
+circuito são **2** pontes, que juntam os ímpares em pares. Para o trajeto aberto basta sobrarem
+2 ímpares: **1** ponte. É o raciocínio do E1092 ao contrário.
 
 </details>
 
@@ -4013,10 +2862,9 @@ vértices de grau 3. Ele tem circuito euleriano? E ciclo hamiltoniano?
 
 <details><summary>Resposta</summary>
 
-Circuito euleriano, **não** (grau 3 é ímpar). Ciclo hamiltoniano, **sim**:
-numere os vértices de 000 a 111 e percorra 000, 001, 011, 010, 110, 111,
-101, 100 e volte. Cada passo troca um bit só (é o código de Gray). Um dos
-dois pode existir sem o outro.
+Circuito euleriano, **não**, porque grau 3 é ímpar. Ciclo hamiltoniano, **sim**: numere os
+vértices de 000 a 111 e passe por 000, 001, 011, 010, 110, 111, 101, 100, voltando ao começo.
+Cada passo troca um bit só (é o código de Gray). Então um dos dois pode existir sem o outro.
 
 </details>
 
@@ -4025,10 +2873,10 @@ existem? Quem são as articulações?
 
 <details><summary>Resposta</summary>
 
-**Todas as n - 1 arestas** são pontes: árvore não tem ciclo, então nenhuma
-aresta tem caminho alternativo. As articulações são **os vértices de grau
-pelo menos 2** (os que não são folhas), desde que n ≥ 3. Confira com o
-programa do texto (assunto 0184): em árvore, `low[v] = tin[v]` para todo v.
+**Todas as n - 1 arestas** são pontes. Uma árvore não tem ciclo, então nenhuma aresta tem
+caminho alternativo. As articulações são **os vértices de grau pelo menos 2** (os que não são
+folhas), desde que n ≥ 3. Confira com o programa do texto (assunto 0184): em árvore,
+`low[v] = tin[v]` para todo v.
 
 </details>
 
@@ -4037,11 +2885,10 @@ E o contrário: toda articulação toca uma ponte?
 
 <details><summary>Resposta</summary>
 
-Ponte u - v implica que u é articulação **se u tiver grau pelo menos 2**
-(se u for folha, tirá-lo não separa nada). O contrário é **falso**: no
-texto (assunto 0184), Flores é articulação e as duas arestas dela que ficam no triângulo
-não são pontes; numa gravata (A365), o Mirante é articulação e não toca
-ponte nenhuma.
+Se u - v é ponte, u é articulação **se u tiver grau pelo menos 2**. Se u for folha, tirá-lo não
+separa nada. O contrário é **falso**. No texto (assunto 0184), Flores é articulação, e as duas
+arestas dela que ficam no triângulo não são pontes. Numa gravata (A365), o Mirante é articulação
+e não toca ponte nenhuma.
 
 </details>
 
@@ -4050,9 +2897,9 @@ ordem e quantas multiplicações ela custa? E a pior?
 
 <details><summary>Resposta</summary>
 
-`(A1 A2) A3`: 2 · 50 · 2 + 2 · 2 · 50 = 200 + 200 = **400**. A outra,
-`A1 (A2 A3)`: 50 · 2 · 50 + 2 · 50 · 50 = 5000 + 5000 = **10000**, 25 vezes
-mais. Regra de bolso: elimine logo a dimensão grande que está "no meio".
+`(A1 A2) A3`: 2 · 50 · 2 + 2 · 2 · 50 = 200 + 200 = **400**. A outra ordem, `A1 (A2 A3)`: 50 · 2
+· 50 + 2 · 50 · 50 = 5000 + 5000 = **10000**, 25 vezes mais. Regra prática: elimine logo a
+dimensão grande que está "no meio".
 
 </details>
 
@@ -4062,10 +2909,10 @@ tem"?
 
 <details><summary>Resposta</summary>
 
-**Não se conhece nenhum.** "Não ter ciclo hamiltoniano" é um problema de
-**co-NP**, e ninguém sabe se NP = co-NP. Em casos especiais existe prova
-curta (um vértice de grau 1, uma articulação), mas não em geral. É por isso
-que o backtracking do A365 só diz "não" depois de esgotar tudo.
+**Não se conhece nenhum.** "Não ter ciclo hamiltoniano" é um problema de **co-NP** (a classe dos
+problemas em que é o "não" que tem certificado curto), e ninguém sabe se NP = co-NP. Em casos
+especiais existe prova curta (um vértice de grau 1, uma articulação), mas não em geral. Por isso
+o backtracking do A365 só diz "não" depois de testar tudo.
 
 </details>
 
@@ -4075,10 +2922,10 @@ cobertura devolve?
 
 <details><summary>Resposta</summary>
 
-Maior clique: **2** (qualquer aresta). Maior independente: **5** (as
-pontas). Menor cobertura: **1** (o centro), e 5 + 1 = 6 = n, como manda o
-teorema do assunto 0187. A 2-aproximação pega uma aresta e põe as duas pontas:
-**2**, exatamente o dobro do ótimo.
+Maior clique: **2** (qualquer aresta). Maior conjunto independente: **5** (as pontas). Menor
+cobertura: **1** (o centro). E 5 + 1 = 6 = n, como diz o teorema do assunto 0187. A
+2-aproximação pega uma aresta e põe as duas pontas na cobertura: **2**, exatamente o dobro do
+ótimo.
 
 </details>
 
@@ -4087,9 +2934,9 @@ teorema do assunto 0187. A 2-aproximação pega uma aresta e põe as duas pontas
 
 <details><summary>Resposta</summary>
 
-First fit: os quatro 2 enchem 8 da primeira caixa, e cada 8 vai sozinho:
-**5** caixas. Decrescente: cada 8 abre uma caixa e cada 2 completa uma: **4**,
-que é o limite inferior (40 / 10). A ordem dos itens decide o resultado.
+First fit: os quatro 2 ocupam 8 da primeira caixa, e cada 8 vai sozinho numa caixa. São **5**
+caixas. Decrescente: cada 8 abre uma caixa e cada 2 completa uma. São **4**, que é o limite
+inferior (40 / 10). A ordem dos itens decide o resultado.
 
 </details>
 
@@ -4098,9 +2945,9 @@ mínima pesa 50. Entre quais valores está o ótimo? E a rota da pré-ordem?
 
 <details><summary>Resposta</summary>
 
-O ótimo é **maior que 50** (tirando uma aresta do ciclo ótimo sobra uma
-árvore geradora, que pesa pelo menos 50) e a rota da pré-ordem é **no máximo
-100** (duas vezes a árvore). Logo 50 < ótimo ≤ rota ≤ 100.
+O ótimo é **maior que 50**: tirando uma aresta do ciclo ótimo sobra uma árvore geradora, que
+pesa pelo menos 50. A rota da pré-ordem é **no máximo 100**, duas vezes a árvore. Então 50 <
+ótimo ≤ rota ≤ 100.
 
 </details>
 
@@ -4109,10 +2956,9 @@ O ótimo é **maior que 50** (tirando uma aresta do ciclo ótimo sobra uma
 
 <details><summary>Resposta</summary>
 
-n = 20: 2²⁰ × 20 × 4 bytes = **80 MB**. n = 30: 2³⁰ × 30 × 4 bytes =
-**120 GB** (mais 120 GB para os anteriores, se guardados). O tempo,
-O(n² 2ⁿ), também pesa, mas é a memória que costuma parar o exato primeiro.
-O E1132 reconstrói a rota sem a segunda tabela.
+n = 20: 2²⁰ × 20 × 4 bytes = **80 MB**. n = 30: 2³⁰ × 30 × 4 bytes = **120 GB** (mais 120 GB
+para os anteriores, se forem guardados). O tempo, O(n² 2ⁿ), também pesa. Mas é a memória que
+costuma impedir o exato primeiro. O E1132 reconstrói a rota sem a segunda tabela.
 
 </details>
 
@@ -4156,9 +3002,9 @@ cinco somam 14, então o sexto tem grau 4. Veja 0182.
 
 <details><summary>Gabarito</summary>
 
-**(E)**. No K5 todo vértice tem grau 4 (par) e o grafo é conexo. K4, K3,3 e
-o cubo têm todos os graus iguais a 3; a casinha tem dois vértices de grau 3
-(tem trajeto aberto, não circuito). Veja 0182.
+**(E)**. No K5 todo vértice tem grau 4 (par) e o grafo é conexo. K4, K3,3 e o cubo têm todos os
+graus iguais a 3. A casinha tem dois vértices de grau 3, então tem trajeto aberto, não circuito.
+Veja 0182.
 
 </details>
 
@@ -4218,10 +3064,9 @@ Marque a alternativa **CORRETA**.
 
 <details><summary>Gabarito</summary>
 
-**(C)**. I e II são verdadeiras. III é falsa: a gravata do A365 tem todos os
-graus pares (circuito euleriano) e nenhum ciclo hamiltoniano. Para o
-hamiltoniano não se conhece teste rápido, só o verificador polinomial. Veja
-os assuntos 0183 e 0186.
+**(C)**. I e II são verdadeiras. III é falsa: a gravata do A365 tem todos os graus pares (tem
+circuito euleriano) e nenhum ciclo hamiltoniano. Para o hamiltoniano não se conhece teste
+rápido, só o verificador polinomial. Veja 0183 e 0186.
 
 </details>
 
@@ -4260,9 +3105,9 @@ int main(void) {
 
 <details><summary>Gabarito</summary>
 
-**(B)**. São dois triângulos (0-1-2 e 3-4-5) ligados pela aresta 2-3, a única
-ponte. Dentro de cada triângulo há caminho alternativo, então `low[v]` volta
-ao ancestral e o teste `low[v] > tin[u]` falha. Veja 0184.
+**(B)**. São dois triângulos (0-1-2 e 3-4-5) ligados pela aresta 2-3, que é a única ponte.
+Dentro de cada triângulo há caminho alternativo. Por isso `low[v]` chega a um ancestral, e o
+teste `low[v] > tin[u]` dá falso. Veja 0184.
 
 </details>
 
@@ -4277,10 +3122,9 @@ Qual o menor número de multiplicações escalares para calcular A1 A2 A3 A4?
 
 <details><summary>Gabarito</summary>
 
-**(A)**. A ordem ótima é `(A1 A2)(A3 A4)`: 150 + 180 + 5 · 3 · 5 = 405. Da
-esquerda para a direita custaria 150 + 180 + 300 = 630; `A1 (A2 (A3 A4))`,
-580. O 330 é `m[1][3]` (e também `m[2][4]`), não a cadeia inteira. Veja
-o assunto 0185.
+**(A)**. A ordem ótima é `(A1 A2)(A3 A4)`: 150 + 180 + 5 · 3 · 5 = 405. Da esquerda para a
+direita custaria 150 + 180 + 300 = 630. A ordem `A1 (A2 (A3 A4))` custaria 580. O 330 é
+`m[1][3]` (e também `m[2][4]`), não a cadeia inteira. Veja 0185.
 
 </details>
 
@@ -4302,10 +3146,10 @@ Marque a alternativa **CORRETA**.
 
 <details><summary>Gabarito</summary>
 
-**(D)**. NP é "verificável em tempo polinomial", não "não polinomial" (II é
-falsa), e todo problema de P é verificável rápido (I). III é a razão de se
-procurar um algoritmo rápido para qualquer NP-completo. IV é falsa: P versus
-NP está em aberto. Veja 0186.
+**(D)**. NP quer dizer "verificável em tempo polinomial", não "não polinomial", então II é
+falsa. Todo problema de P é verificável rápido, então I é verdadeira. III é o motivo de se
+procurar um algoritmo rápido para qualquer NP-completo. IV é falsa: P versus NP está em aberto.
+Veja 0186.
 
 </details>
 
@@ -4319,10 +3163,9 @@ NP está em aberto. Veja 0186.
 
 <details><summary>Gabarito</summary>
 
-**(C)**. Se um NP-completo Y satisfaz Y ≤p X, um algoritmo rápido para X
-resolveria Y. A alternativa (A) é o sentido errado: mostra só que X não é
-mais difícil que SAT. (D) mostra que X está em NP, não que é difícil.
-Veja 0187.
+**(C)**. Se um NP-completo Y satisfaz Y ≤p X, um algoritmo rápido para X resolveria Y. A
+alternativa (A) é o sentido errado: mostra só que X não é mais difícil que SAT. A (D) mostra que
+X está em NP, não que é difícil. Veja 0187.
 
 </details>
 
@@ -4338,10 +3181,9 @@ Veja 0187.
 
 <details><summary>Gabarito</summary>
 
-**(B)**. S é independente em G ⇔ S é clique no complemento ⇔ V − S é
-cobertura de G. Maior independente com 4 dá maior clique do complemento com
-4 e menor cobertura com 10 − 4 = 6. Sobre a clique do próprio G nada se
-conclui (A). Veja 0187.
+**(B)**. S é independente em G ⇔ S é clique no complemento ⇔ V − S é cobertura de G. Se o maior
+independente tem 4, a maior clique do complemento tem 4 e a menor cobertura tem 10 − 4 = 6.
+Sobre a clique do próprio G não dá para concluir nada (A). Veja 0187.
 
 </details>
 
@@ -4372,9 +3214,9 @@ int main(void) {
 
 <details><summary>Gabarito</summary>
 
-**(E)**. As caixas ficam (5 5), (7 2 1), (4 2), (5) e (6). O limite inferior
-é 37 / 10 → 4, e 4 caixas são possíveis, por exemplo (5 5), (7 2 1),
-(6 4) e (5 2): o first fit não é ótimo, mas tem garantia. Veja 0188.
+**(E)**. As caixas ficam (5 5), (7 2 1), (4 2), (5) e (6). O limite inferior é 37 / 10 → 4, e 4
+caixas são possíveis, por exemplo (5 5), (7 2 1), (6 4) e (5 2). O first fit não achou o ótimo,
+mas tem garantia. Veja 0188.
 
 </details>
 

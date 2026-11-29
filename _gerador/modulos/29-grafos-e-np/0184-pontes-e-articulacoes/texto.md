@@ -1,69 +1,63 @@
 ## 0184 · Pontes e articulações
 
-Uma operadora liga sete bairros com cabos de fibra. Duas perguntas tiram o
-sono do engenheiro: se um cabo for cortado, algum bairro fica sem sinal? E se
-a central de um bairro pegar fogo, os outros continuam se falando? Essas são
-as duas perguntas de **conectividade** do edital, e as duas têm resposta com
-uma única busca em profundidade.
+Uma operadora liga sete bairros com cabos de fibra. O engenheiro precisa responder a duas
+perguntas. Se um cabo for cortado, algum bairro fica sem sinal? E se a central de um bairro
+pegar fogo, os outros continuam se falando? Essas são as duas perguntas de **conectividade** do
+edital. Uma única busca em profundidade responde às duas.
 
-Um grafo não dirigido se divide em **componentes conexos**, os pedaços
-dentro dos quais todo vértice alcança todo outro (assunto 0150). Uma **ponte**,
-também chamada aresta de corte, é uma aresta cuja remoção aumenta o número de
-componentes: sem ela, o grafo se parte. Um **vértice de articulação**, também
-chamado ponto de corte, é um vértice cuja remoção, junto com as arestas que
-tocam nele, aumenta o número de componentes (SZWARCFITER, 2018). Na rede da
-operadora, a ponte é o cabo que, cortado, isola um bairro; a articulação é a
-central que, fora do ar, separa a rede em dois.
+Um grafo não dirigido se divide em **componentes conexos**: são os pedaços em que todo vértice
+alcança todos os outros (assunto 0150). Uma **ponte**, também chamada aresta de corte, é uma
+aresta que, se removida, aumenta o número de componentes. Sem ela, o grafo se parte. Um
+**vértice de articulação**, também chamado ponto de corte, é um vértice que, se removido junto
+com as arestas que tocam nele, aumenta o número de componentes (SZWARCFITER, 2018). Na rede da
+operadora, a ponte é o cabo que, cortado, isola um bairro. A articulação é a central que, fora
+do ar, separa a rede em duas partes.
 
-O jeito ingênuo de achar as pontes é tirar uma aresta de cada vez e rodar uma
-DFS para ver se o grafo continua conexo. São E buscas de custo O(V + E) cada,
-O(E · (V + E)) no total. Tarjan mostrou que basta **uma DFS só**, O(V + E),
-desde que ela anote dois números em cada vértice (TARJAN, 1972).
+O jeito mais simples de achar as pontes é tirar uma aresta de cada vez e rodar uma DFS para ver
+se o grafo continua conexo. São E buscas, cada uma com custo O(V + E). O total é O(E · (V + E)).
+Tarjan mostrou que basta **uma DFS só**, com custo O(V + E), desde que ela anote dois números em
+cada vértice (TARJAN, 1972).
 
-O primeiro número é **tin[u]**, o tempo de descoberta: a DFS mantém um
-relógio que avança cada vez que ela entra num vértice novo, e `tin[u]` é o
-valor do relógio na entrada de `u`. Quanto menor o `tin`, mais perto da raiz
-da DFS o vértice está no caminho atual. O segundo é **low[u]**: o menor `tin`
-que dá para alcançar a partir de `u` descendo pela árvore da DFS e usando, no
-fim, **uma** aresta de volta para um ancestral (FEOFILOFF, s.d., *Algoritmos
-para grafos*). Ele mede até onde a subárvore de `u` consegue escapar para cima
-sem passar pela aresta que liga `u` ao pai.
+O primeiro número é **tin[u]**, o tempo de descoberta. A DFS mantém um relógio que avança cada
+vez que ela entra num vértice novo. O `tin[u]` é o valor do relógio na entrada de `u`. Quanto
+menor o `tin`, mais perto da raiz da DFS o vértice está no caminho atual. O segundo número é
+**low[u]**. Ele é o menor `tin` que dá para alcançar a partir de `u` descendo pela árvore da DFS
+e usando, no fim, **uma** aresta de volta para um ancestral (FEOFILOFF, s.d., *Algoritmos para
+grafos*). O `low` diz até onde a subárvore de `u` consegue subir sem passar pela aresta que liga
+`u` ao pai.
 
-O `low` funciona por causa de uma propriedade da DFS em grafo não dirigido:
-toda aresta é ou da **árvore**, quando leva a um vértice ainda não visitado,
-ou de **volta**, quando leva a um ancestral. Não existe aresta que cruze para
-um galho vizinho da árvore, porque a DFS teria seguido por ela antes de
-terminar o primeiro galho (CORMEN et al., 2024, cap. 20). Assim, a única
-forma de uma subárvore se ligar ao resto é pela aresta do pai ou por arestas
-de volta, e o `low` mede exatamente as arestas de volta.
+O `low` funciona por causa de uma propriedade da DFS em grafo não dirigido. Toda aresta é de um
+de dois tipos. É da **árvore**, quando leva a um vértice ainda não visitado. Ou é de **volta**,
+quando leva a um ancestral. Não existe aresta que cruze para um galho vizinho da árvore, porque
+a DFS teria seguido por ela antes de terminar o primeiro galho (CORMEN et al., 2024, cap. 20).
+Então uma subárvore só se liga ao resto do grafo de duas formas: pela aresta do pai ou por
+arestas de volta. O `low` mede exatamente as arestas de volta.
 
-As regras saem disso, olhando uma aresta da árvore `u - v`, com `v` filho de
-`u`, na volta da recursão, quando `low[v]` já está completo (TARJAN, 1972). A
-aresta é **ponte** se `low[v] > tin[u]`: nada abaixo de `v` alcança `u` ou
-algum vértice acima dele, então cortar `u - v` isola a subárvore de `v`. O
-vértice `u` é **articulação** se `low[v] >= tin[u]` e `u` não é a raiz: a
-subárvore de `v` volta no máximo até o próprio `u`, e sem `u` ela fica
-sozinha. A diferença entre `>` e `>=` é a diferença entre cortar um cabo e
-derrubar uma central: se `low[v]` é igual a `tin[u]`, a subárvore tem outro
-cabo até `u`, mas nenhum caminho que desvie de `u`.
+Daí saem as duas regras. Você olha uma aresta da árvore `u - v`, em que `v` é filho de `u`. O
+teste é feito na volta da recursão, quando `low[v]` já está completo (TARJAN, 1972). A aresta é
+**ponte** se `low[v] > tin[u]`. Nesse caso nada abaixo de `v` alcança `u` nem algum vértice
+acima dele, então cortar `u - v` isola a subárvore de `v`. O vértice `u` é **articulação** se
+`low[v] >= tin[u]` e `u` não é a raiz. Nesse caso a subárvore de `v` sobe no máximo até o
+próprio `u`, e sem `u` ela fica isolada. A diferença entre `>` e `>=` é a diferença entre cortar
+um cabo e derrubar uma central. Se `low[v]` é igual a `tin[u]`, a subárvore tem outro cabo até
+`u`, mas não tem nenhum caminho que desvie de `u`.
 
-A raiz da DFS precisa de uma regra própria. Ela tem o menor `tin` de todos,
-então `low[v] >= tin[u]` vale sempre para os filhos dela, e a regra acima
-marcaria toda raiz como articulação. O critério certo é outro: a raiz é
-articulação **só se tiver dois ou mais filhos** na árvore da DFS. Se tem dois
-filhos, não há aresta entre as subárvores deles (seria de cruzamento), e
-tirar a raiz as separa.
+A raiz da DFS precisa de uma regra própria. Ela tem o menor `tin` de todos. Então
+`low[v] >= tin[u]` vale sempre para os filhos dela, e a regra acima marcaria toda raiz como
+articulação. A regra certa para a raiz é outra: ela é articulação **só se tiver dois ou mais
+filhos** na árvore da DFS. Se tem dois filhos, não há aresta entre as subárvores deles (seria
+uma aresta de cruzamento, que não existe). Por isso tirar a raiz separa as duas.
 
 > [!WARNING]
-> Usar `low[v] >= tin[u]` também na raiz sempre dá verdadeiro e a marca como
-> articulação sem ser. E trocar `>` por `>=` na ponte cria pontes falsas em
-> toda aresta que entra num ciclo.
+> Se você usar `low[v] >= tin[u]` também na raiz, o teste sempre dá verdadeiro e marca a raiz
+> como articulação mesmo quando ela não é. E se trocar `>` por `>=` na ponte, o código acusa uma
+> ponte falsa em toda aresta que entra num ciclo.
 
 {{exemplo}}
 
-Uma operadora liga sete bairros de Manaus com fibra: que cabo cortado deixa
-bairro sem sinal? Do Centro, a DFS desce em ordem de índice. Ao lado de cada
-bairro, `tin/low`; verdes são as pontes, amarelos as articulações:
+Uma operadora liga sete bairros de Manaus com fibra e quer saber que cabo, se cortado, deixa
+algum bairro sem sinal. A DFS parte do Centro e desce em ordem de índice. Ao lado de cada bairro
+está `tin/low`. As pontes estão em verde e as articulações, em amarelo:
 
 {{ideia}}
 
@@ -125,7 +119,7 @@ int main(void) {
 // Ponta Negra: tin 7, low 7
 ```
 
-As duas perguntas vêm **na volta** da recursão, com `low[v]` completo:
+As duas perguntas são feitas **na volta** da recursão, quando `low[v]` já está completo:
 
 {{fluxograma}}
 
@@ -144,5 +138,5 @@ As duas perguntas vêm **na volta** da recursão, com `low[v]` completo:
 | volta a Aleixo | low[Flores] = 4 | 4 > 2: **ponte** Aleixo - Flores; Aleixo é **articulação** |
 | volta ao Centro (raiz) | | um filho só: **não** é articulação |
 
-Flores é articulação, mas Flores - Cidade Nova não é ponte (o triângulo tem
-dois caminhos): a diferença é o `>` contra o `>=`.
+Flores é articulação, mas Flores - Cidade Nova não é ponte, porque o triângulo dá dois caminhos.
+A diferença está entre o `>` e o `>=`.

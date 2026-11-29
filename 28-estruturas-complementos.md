@@ -16,10 +16,10 @@
 > - [ ] Enfrentar os desafios do módulo
 > - [ ] Chefão: resolver as questões de prova do módulo sem consultar
 
-Completa listas, árvores e hash dos módulos 11, 14 e 15 com as versões do
-Cormen: lista com sentinela, sucessor com ponteiro para o pai, remoção na AVL,
-rubro-negra clássica, hash por multiplicação, sondagem quadrática e dupla e
-ordenação estável por chave composta. Termina com uma agenda que junta tudo.
+Este módulo completa as listas, as árvores e o hash dos módulos 11, 14 e 15 com as versões do
+Cormen: lista com sentinela, sucessor com ponteiro para o pai, remoção na AVL, rubro-negra
+clássica, hash por multiplicação, sondagem quadrática e dupla e ordenação estável por chave
+composta. No fim, uma agenda junta tudo.
 
 ## O que você vai aprender
 
@@ -38,24 +38,23 @@ ordenação estável por chave composta. Termina com uma agenda que junta tudo.
 
 ## Antes de começar
 
-Supõe lista dupla e circular (0079, 0080), BST (0099, 0100), AVL (0101),
-hash (0105 a 0107), estabilidade (0096, 0120), ponteiro para struct (0062) e
-TAD (0074).
+Você precisa já ter visto lista dupla e circular (0079, 0080), BST (0099, 0100), AVL (0101),
+hash (0105 a 0107), estabilidade (0096, 0120), ponteiro para struct (0062) e TAD (0074).
 
-Cada assunto tem um TAD na pasta (`sentinela.h`, `arvpai.h`, `avlrem.h`,
-`vermelhopreto.h`, `espalha.h`, `sondagem.h`, `pombal.h`, `agenda.h`), e o
-texto mostra só o pedaço do `.c` que importa. Compile junto os `.c` de apoio:
+Cada assunto tem um TAD na pasta (`sentinela.h`, `arvpai.h`, `avlrem.h`, `vermelhopreto.h`,
+`espalha.h`, `sondagem.h`, `pombal.h`, `agenda.h`). O texto mostra só o trecho do `.c` que
+importa. Na hora de compilar, inclua os `.c` de apoio:
 
 ```bash
 gcc ~/LPEDC/material/A353.c ~/LPEDC/material/0177-vermelhopreto.c -o ~/LPEDC/material/A353 -lm && ~/LPEDC/material/A353
 ```
 
-Convenções do Cormen: altura conta arestas (folha 0, árvore vazia -1), a raiz
-está no nível 0 e o fator é `altura(esq) - altura(dir)`. Confira a definição
-do enunciado, porque alguns livros mudam isso.
+O módulo segue as convenções do Cormen: a altura conta arestas (folha 0, árvore vazia -1), a
+raiz está no nível 0 e o fator é `altura(esq) - altura(dir)`. Confira sempre a definição do
+enunciado, porque alguns livros contam de outro jeito.
 
-Nos desenhos, a sentinela e o nó preto são cinza; nas tabelas hash, amarelo
-marca as posições olhadas e verde, onde achou a chave.
+Nos desenhos, a sentinela e o nó preto aparecem em cinza. Nas tabelas hash, amarelo marca as
+posições olhadas e verde marca onde a chave foi achada.
 
 | # | Assunto |
 | --- | --- |
@@ -71,32 +70,30 @@ marca as posições olhadas e verde, onde achou a chave.
 ---
 
 > [!NOTE]
-> Cada assunto é um capítulo: **Conceito** (a explicação), **Exemplos de uso** (programas que compilam sozinhos: rode com o comando abaixo de cada um e compare com a saída no fim do código) e **Exercícios** (cada um é um arquivo em `material/` com o esqueleto, as dicas e o espaço para a resposta; resoluções em `_respostas/28-estruturas-complementos/`).
+> Cada assunto tem três partes: **Conceito** (a explicação), **Exemplo** (um programa que compila sozinho: rode e compare com a saída no fim do código) e **Exercícios** (cada um é um arquivo em `material/` com o esqueleto e o espaço para a resposta; resoluções em `_respostas/28-estruturas-complementos/`).
 
 ## 0174 · Lista com sentinela
 
 ### Conceito
 
-A lista duplamente encadeada do assunto 0079 funciona, mas a remoção dela é cheia de
-`if`. Antes de mexer nos ponteiros, o código pergunta: o nó é o primeiro? É o
-último? É o único? Cada pergunta existe por um motivo só: o primeiro nó tem
-`NULL` à esquerda e o último tem `NULL` à direita. Quem segue `x->ant->prox`
-num nó sem vizinho à esquerda tenta ler um campo de `NULL`, e o programa cai.
-Esses casos especiais são o lugar preferido dos bugs em listas (TENENBAUM;
+A lista duplamente encadeada do assunto 0079 funciona, mas a remoção dela é cheia de `if`. Antes
+de mexer nos ponteiros, o código precisa saber três coisas: se o nó é o primeiro, se é o último
+e se é o único. O motivo é um só: o primeiro nó tem `NULL` à esquerda e o último tem `NULL` à
+direita. Se você escreve `x->ant->prox` num nó sem vizinho à esquerda, o programa tenta ler um
+campo de `NULL` e cai. É nesses casos especiais que mais aparecem bugs em listas (TENENBAUM;
 LANGSAM; AUGENSTEIN, 1995).
 
-Pense numa mesa redonda com uma cadeira vazia reservada. Ninguém senta nela,
-mas ela está ali, entre o último e o primeiro convidado. Todo convidado tem
-vizinho dos dois lados, nem que seja a cadeira vazia. Na lista, essa cadeira é
-o **nó sentinela**: um nó falso, sem dado, colocado entre o último e o
-primeiro, que transforma a lista em **duplamente encadeada e circular**. O
-Cormen o chama de `L.nil` (CORMEN et al., 2024, cap. 10).
+Pense numa mesa redonda com uma cadeira vazia reservada. Ninguém senta nela, mas ela fica entre
+o último e o primeiro convidado. Assim todo convidado tem vizinho dos dois lados, nem que seja a
+cadeira vazia. Na lista, essa cadeira é o **nó sentinela**: um nó falso, sem dado, que fica
+entre o último e o primeiro. Com ele a lista vira **duplamente encadeada e circular**, quer
+dizer, depois do último nó você volta ao começo. O Cormen chama a sentinela de `L.nil` (CORMEN
+et al., 2024, cap. 10).
 
-Com a sentinela no lugar, os dois extremos da lista ficam guardados nela
-mesma: `nil.prox` é o primeiro nó real e `nil.ant` é o último. A lista vazia
-é a sentinela sozinha, apontando para si dos dois lados (`nil.prox == &nil` e
-`nil.ant == &nil`). Nenhum ponteiro dentro da lista vale `NULL`, e é isso que
-elimina os casos especiais (CORMEN et al., 2024, cap. 10).
+A sentinela guarda os dois extremos da lista: `nil.prox` é o primeiro nó real e `nil.ant` é o
+último. A lista vazia é a sentinela sozinha, apontando para si mesma dos dois lados
+(`nil.prox == &nil` e `nil.ant == &nil`). Nenhum ponteiro dentro da lista vale `NULL`. Por isso
+os casos especiais somem (CORMEN et al., 2024, cap. 10).
 
 ```c
 typedef struct NoS {
@@ -110,44 +107,42 @@ typedef struct {
 } ListaS;
 ```
 
-Veja a inserção de um nó `x` logo depois de um nó `y`. São sempre os mesmos
-quatro ponteiros: `x` aponta para `y` e para o antigo vizinho de `y`, e esses
-dois passam a apontar para `x`. Se `y` for a sentinela, o novo nó entra no
-começo; se `y` for o último, entra no fim. O código é o mesmo nos dois casos,
-porque `y` sempre tem vizinho à direita.
+Para inserir um nó `x` logo depois de um nó `y`, você mexe sempre nos mesmos quatro ponteiros.
+Primeiro, `x` aponta para `y` e para o antigo vizinho da direita de `y`. Depois, esses dois
+passam a apontar para `x`. Se `y` for a sentinela, o nó novo entra no começo. Se `y` for o
+último, entra no fim. O código é o mesmo nos dois casos, porque `y` sempre tem vizinho à
+direita.
 
-A remoção de `x` fica em duas linhas, sem nenhum `if`: o vizinho da esquerda
-passa a apontar para o da direita (`x->ant->prox = x->prox`), e o da direita
-passa a apontar para o da esquerda (`x->prox->ant = x->ant`). Funciona para o
-primeiro, para o último e para o único, porque os dois vizinhos sempre
-existem (CELES; CERQUEIRA; RANGEL, 2016).
+Para remover `x` bastam duas linhas, sem nenhum `if`. Primeiro, o vizinho da esquerda passa a
+apontar para o da direita (`x->ant->prox = x->prox`). Depois, o da direita passa a apontar para
+o da esquerda (`x->prox->ant = x->ant`). Isso funciona para o primeiro nó, para o último e para
+o único, porque os dois vizinhos sempre existem (CELES; CERQUEIRA; RANGEL, 2016).
 
-A busca anda de `nil.prox` em diante até achar a chave. Numa lista comum o
-laço testa duas coisas a cada volta: se a lista acabou e se achou a chave. O
-Cormen usa um truque: antes do laço, ele **guarda a chave procurada dentro da
-sentinela**. Assim o laço sempre para, no pior caso ao voltar à sentinela, e
-basta um teste por volta, `x->chave != chave`. Quando o laço termina, você
-olha onde parou: se foi em `&L->nil`, a chave não estava na lista (CORMEN et
-al., 2024, cap. 10).
+A busca começa em `nil.prox` e anda de nó em nó até achar a chave. Numa lista comum, o laço faz
+dois testes a cada volta: se a lista acabou e se achou a chave. O Cormen tira um desses testes
+assim: antes do laço, ele **guarda a chave procurada dentro da sentinela**. Com isso o laço
+sempre para, porque no pior caso ele dá a volta e acha a chave na própria sentinela. Então basta
+um teste por volta, `x->chave != chave`. Quando o laço termina, você olha onde ele parou: se foi
+em `&L->nil`, a chave não estava na lista (CORMEN et al., 2024, cap. 10).
 
-O preço é um nó a mais por lista, 24 bytes numa máquina de 64 bits (um `int`,
-o alinhamento e dois ponteiros). Como a sentinela fica dentro da struct
-`ListaS`, o endereço `&L->nil` não muda nunca, e todo laço sabe onde parar:
-começa em `L->nil.prox` e segue enquanto `x != &L->nil`.
+O custo é um nó a mais por lista. Numa máquina de 64 bits são 24 bytes: um `int`, o alinhamento
+e dois ponteiros. A sentinela fica dentro da struct `ListaS`, então o endereço `&L->nil` nunca
+muda. Por isso todo laço sabe onde parar: começa em `L->nil.prox` e segue enquanto
+`x != &L->nil`.
 
 > [!WARNING]
-> A sentinela **não é um dado**: o laço para quando volta a ela e começa em
-> `L->nil.prox`. Nunca passe `&L->nil` para `sent_remove`: ela não veio do
-> `malloc`, e o `free` derruba o programa.
+> A sentinela **não é um dado**. O laço começa em `L->nil.prox` e para quando volta a ela. Nunca
+> passe `&L->nil` para `sent_remove`: a sentinela não veio do `malloc`, e o `free` derruba o
+> programa.
 
-### Exemplos de uso
+### Exemplo
 
-Uma barbearia guarda as fichas de espera. Chegam 12, 25 e 7; a 25 desiste e
-sai. A busca pela 40, que não existe, para na sentinela (o nó cinza):
+Uma barbearia guarda as fichas de espera. Chegam 12, 25 e 7. Depois a 25 desiste e sai. A busca
+pela 40, que não existe, para na sentinela (o nó cinza):
 
 <p align="center"><img src="material/0174-ideia.svg" alt="Diagrama da ideia: Lista com sentinela" width="858"></p>
 
-As três funções centrais do `sentinela.c`; o `n` conta só os nós reais:
+As três funções principais do `sentinela.c`. O `n` conta só os nós reais:
 
 ```c
 NoS *sent_insere_apos(ListaS *L, NoS *y, int chave) {
@@ -222,142 +217,15 @@ int main(void) {
 // Na fila: 2
 ```
 
-A busca da ficha 40 passa pelo 12 e pelo 7 e para na sentinela, que guarda
-40. "Parou na sentinela?" separa "achou" de "não está":
+A busca da ficha 40 passa pelo 12 e pelo 7 e para na sentinela, que guarda 40. Se o laço parou
+na sentinela, a ficha não está na fila. Se parou antes, achou:
 
 <p align="center"><img src="material/0174-fluxograma.svg" alt="Fluxograma: Lista com sentinela" width="543"></p>
 
-**Exemplo A347 · Vazia, um nó, vários: o mesmo código**
+Mais exemplos para rodar:
 
-```c
-#include <stdio.h>
-#include "0174-sentinela.h"
-
-// mostra a lista e para onde a sentinela aponta
-void raio_x(const char *passo, const ListaS *L) {
-    printf("%s ", passo);
-    sent_mostra(L);
-    printf("    nil.prox é %s | nil.ant é %s | n = %d\n",
-           L->nil.prox == &L->nil ? "a própria nil" : "um nó",
-           L->nil.ant == &L->nil ? "a própria nil" : "um nó", L->n);
-}
-
-int main(void) {
-    ListaS *L = sent_cria();
-    if (L == NULL) {
-        return 1;
-    }
-    raio_x("criada:", L);
-
-    NoS *a = sent_insere_fim(L, 50); // lista vazia: nenhum if especial
-    raio_x("insere 50 no fim:", L);
-
-    sent_remove(L, a); // remove o único nó: o mesmo código de sempre
-    raio_x("remove o 50:", L);
-
-    sent_insere_fim(L, 10);
-    sent_insere_fim(L, 20);
-    sent_insere_fim(L, 30);
-    raio_x("insere 10, 20, 30:", L);
-
-    sent_remove(L, L->nil.prox); // o primeiro
-    sent_remove(L, L->nil.ant);  // o último
-    raio_x("tira o primeiro e o último:", L);
-
-    sent_libera(L);
-    return 0;
-}
-// Saída:
-// criada: [ ]
-//     nil.prox é a própria nil | nil.ant é a própria nil | n = 0
-// insere 50 no fim: [ 50 ]
-//     nil.prox é um nó | nil.ant é um nó | n = 1
-// remove o 50: [ ]
-//     nil.prox é a própria nil | nil.ant é a própria nil | n = 0
-// insere 10, 20, 30: [ 10 20 30 ]
-//     nil.prox é um nó | nil.ant é um nó | n = 3
-// tira o primeiro e o último: [ 20 ]
-//     nil.prox é um nó | nil.ant é um nó | n = 1
-```
-
-```bash
-gcc ~/LPEDC/material/A347.c ~/LPEDC/material/0174-sentinela.c -o ~/LPEDC/material/A347 && ~/LPEDC/material/A347
-```
-
-**Exemplo A348 · Juntar duas filas em O(1)**
-
-```c
-#include <stdio.h>
-#include "0174-sentinela.h"
-
-// o caixa b fecha: a fila dele vai inteira para o fim da fila a.
-// Quatro ponteiros, não importa o tamanho das filas.
-void concatena(ListaS *a, ListaS *b) {
-    if (b->n == 0) {
-        return; // b vazia: a sentinela de b não pode entrar em a
-    }
-    NoS *ultimo_a = a->nil.ant;
-    NoS *primeiro_b = b->nil.prox;
-    NoS *ultimo_b = b->nil.ant;
-
-    ultimo_a->prox = primeiro_b; // costura o fim de a no começo de b
-    primeiro_b->ant = ultimo_a;
-    ultimo_b->prox = &a->nil;    // o fim de b passa a fechar o anel de a
-    a->nil.ant = ultimo_b;
-    a->n += b->n;
-
-    b->nil.prox = &b->nil; // b fica vazia, pronta para outro uso
-    b->nil.ant = &b->nil;
-    b->n = 0;
-}
-
-int main(void) {
-    ListaS *caixa1 = sent_cria();
-    ListaS *caixa2 = sent_cria();
-    if (caixa1 == NULL || caixa2 == NULL) {
-        sent_libera(caixa1 != NULL ? caixa1 : caixa2);
-        return 1;
-    }
-    int f1[] = {101, 102, 103};
-    int f2[] = {201, 202, 203, 204};
-    for (int i = 0; i < 3; i++) {
-        sent_insere_fim(caixa1, f1[i]);
-    }
-    for (int i = 0; i < 4; i++) {
-        sent_insere_fim(caixa2, f2[i]);
-    }
-    printf("Caixa 1: ");
-    sent_mostra(caixa1);
-    printf("Caixa 2: ");
-    sent_mostra(caixa2);
-
-    concatena(caixa1, caixa2);
-    printf("O caixa 2 fechou.\n");
-    printf("Caixa 1: ");
-    sent_mostra(caixa1);
-    printf("Ao contrário: ");
-    sent_mostra_inverso(caixa1);
-    printf("Caixa 2: ");
-    sent_mostra(caixa2);
-    printf("Tamanhos: %d e %d\n", caixa1->n, caixa2->n);
-
-    sent_libera(caixa1);
-    sent_libera(caixa2);
-    return 0;
-}
-// Saída:
-// Caixa 1: [ 101 102 103 ]
-// Caixa 2: [ 201 202 203 204 ]
-// O caixa 2 fechou.
-// Caixa 1: [ 101 102 103 201 202 203 204 ]
-// Ao contrário: [ 204 203 202 201 103 102 101 ]
-// Caixa 2: [ ]
-// Tamanhos: 7 e 0
-```
-
-```bash
-gcc ~/LPEDC/material/A348.c ~/LPEDC/material/0174-sentinela.c -o ~/LPEDC/material/A348 && ~/LPEDC/material/A348
-```
+- [`A347.c`](material/A347.c): Vazia, um nó, vários: o mesmo código
+- [`A348.c`](material/A348.c): Juntar duas filas em O(1)
 
 ### Exercícios
 
@@ -444,76 +312,67 @@ gcc ~/LPEDC/material/E1044.c ~/LPEDC/material/0174-sentinela.c -o ~/LPEDC/materi
 
 ### Conceito
 
-Questão de prova sobre árvore quase sempre começa com vocabulário: "qual a
-altura do nó 7?", "quantas folhas há no nível 2?". Se você conta altura por
-nós e o enunciado conta por arestas, erra a questão sabendo o assunto. Por
-isso este assunto fixa os termos antes de chegar à pergunta que dá o nome a
-ele: numa árvore binária de busca, qual chave vem logo depois de uma chave
-dada?
+Questão de prova sobre árvore quase sempre começa pelo vocabulário: "qual a altura do nó 7?",
+"quantas folhas há no nível 2?". Se você conta altura por nós e o enunciado conta por arestas,
+você erra a questão mesmo sabendo a matéria. Por isso aqui vêm primeiro os termos. Depois vem o
+sucessor: numa árvore binária de busca, é a chave que vem logo depois de uma chave dada.
 
-Comece pelo **grau** de um nó, que é quantos filhos ele tem. Numa árvore
-binária o grau vai de 0 a 2. Nó de grau 0 é uma **folha**: não tem ninguém
-abaixo. O **grau da árvore** é o maior grau entre todos os nós (SZWARCFITER;
-MARKENZON, 2010). Uma árvore binária com pelo menos um nó de dois filhos tem
-grau 2.
+O **grau** de um nó é quantos filhos ele tem. Numa árvore binária o grau vai de 0 a 2. Um nó de
+grau 0 é uma **folha**, quer dizer, não tem ninguém abaixo. O **grau da árvore** é o maior grau
+entre todos os nós (SZWARCFITER; MARKENZON, 2010). Então uma árvore binária com pelo menos um nó
+de dois filhos tem grau 2.
 
-Depois vêm as medidas de posição. A **profundidade** de um nó é o número de
-arestas no caminho dele até a raiz; a raiz tem profundidade 0, os filhos dela
-têm 1, os netos, 2. O **nível** agrupa os nós de mesma profundidade, e a raiz
-fica no nível 0 (CORMEN et al., 2024, cap. 12). Aqui mora a primeira
-armadilha: alguns livros contam o nível a partir de 1, com a raiz no nível 1.
-Antes de responder, confira qual convenção o enunciado usa.
+Duas medidas dizem onde o nó está. A **profundidade** de um nó é o número de arestas no caminho
+dele até a raiz. A raiz tem profundidade 0, os filhos dela têm 1 e os netos têm 2. O **nível**
+junta os nós de mesma profundidade, e a raiz fica no nível 0 (CORMEN et al., 2024, cap. 12).
+Cuidado: alguns livros contam o nível a partir de 1, com a raiz no nível 1. Antes de responder,
+confira qual contagem o enunciado usa.
 
-A **altura** olha para baixo: é o maior número de arestas do nó até uma folha
-abaixo dele. Folha tem altura 0, porque não desce nada. A altura da árvore é
-a altura da raiz, e a árvore vazia tem altura -1 por convenção, o que faz a
-conta `1 + max(altura(esq), altura(dir))` funcionar até no nó sem filhos
-(CORMEN et al., 2024, cap. 12). Profundidade conta para cima, altura conta
-para baixo; o curso segue o Cormen e conta as duas em arestas, como no módulo
+A **altura** olha para baixo: é o maior número de arestas do nó até uma folha abaixo dele. Uma
+folha tem altura 0, porque não tem para onde descer. A altura da árvore é a altura da raiz. A
+árvore vazia tem altura -1 por convenção. Com isso a conta `1 + max(altura(esq), altura(dir))`
+dá certo até no nó sem filhos (CORMEN et al., 2024, cap. 12). Resumindo: profundidade conta para
+cima, altura conta para baixo. O curso segue o Cormen e conta as duas em arestas, como no módulo
 14.
 
-Com a altura em mãos sai o **fator de balanceamento** de um nó:
-`altura(esq) - altura(dir)`. Fator positivo quer dizer que a esquerda pesa
-mais; negativo, a direita. A AVL do assunto 0101 mantém o fator de todo nó em -1, 0
-ou 1, e essa regra garante altura O(log n) (ADELSON-VELSKY; LANDIS, 1962).
+Com a altura você calcula o **fator de balanceamento** de um nó: `altura(esq) - altura(dir)`.
+Fator positivo quer dizer que a esquerda pesa mais. Fator negativo, que a direita pesa mais. A
+AVL do assunto 0101 mantém o fator de todo nó em -1, 0 ou 1. Essa regra garante altura O(log n)
+(ADELSON-VELSKY; LANDIS, 1962).
 
-Agora a pergunta do sucessor. Pense no painel de uma rodoviária com os
-horários guardados numa BST: qual ônibus sai logo depois do seu? Em ordem
-crescente, o **sucessor** de um nó `x` é o nó com a menor chave maior que a
-de `x`. O **antecessor** é o espelho, a maior chave menor que a de `x`
-(CORMEN et al., 2024, cap. 12). Há dois casos.
+Agora o sucessor. Pense no painel de uma rodoviária com os horários guardados numa BST. Você
+quer saber qual ônibus sai logo depois do seu. Com as chaves em ordem crescente, o **sucessor**
+de um nó `x` é o nó com a menor chave maior que a de `x`. O **antecessor** é o contrário: o nó
+com a maior chave menor que a de `x` (CORMEN et al., 2024, cap. 12). Para achar o sucessor há
+dois casos.
 
-No caso 1, `x` tem subárvore direita. Tudo o que é maior que `x` e está
-abaixo dele mora ali, e o menor desses é o **mínimo** da subárvore direita:
-você desce uma vez à direita e depois vai sempre à esquerda até não poder
-mais. Numa árvore com 8 na raiz, 10 à direita e 9 à esquerda do 10, o
-sucessor do 8 é o 9.
+No caso 1, `x` tem subárvore direita. Tudo o que é maior que `x` e está abaixo dele fica ali. O
+menor desses é o **mínimo** da subárvore direita. Para chegar nele, você desce uma vez à direita
+e depois vai sempre à esquerda, até não ter mais filho esquerdo. Exemplo: numa árvore com 8 na
+raiz, 10 à direita e 9 à esquerda do 10, o sucessor do 8 é o 9.
 
-No caso 2, `x` não tem subárvore direita, e o sucessor é um ancestral. Para
-achá-lo, você sobe. Enquanto sobe vindo de um filho direito, o ancestral é
-menor que `x` e não serve. O primeiro ancestral alcançado vindo de um filho
-**esquerdo** é a resposta, porque `x` está à esquerda dele e, portanto, ele
-é maior. Se a subida passar da raiz sem achar esse ancestral, `x` é a maior
-chave da árvore e não tem sucessor (CORMEN et al., 2024, cap. 12).
+No caso 2, `x` não tem subárvore direita, e o sucessor é um ancestral. Para achar esse
+ancestral, você sobe. Se você chega a um ancestral vindo de um filho direito, ele é menor que
+`x` e não serve. O primeiro ancestral a que você chega vindo de um filho **esquerdo** é a
+resposta: `x` está à esquerda dele, então ele é maior. Se a subida passar da raiz sem achar esse
+ancestral, `x` é a maior chave da árvore e não tem sucessor (CORMEN et al., 2024, cap. 12).
 
-O caso 2 precisa subir, e o nó de uma BST comum só aponta para baixo. Por isso
-cada nó ganha um ponteiro **`pai`** (o `x.p` do Cormen), que vale `NULL` na
-raiz. Com ele, a subida dispensa pilha e recursão. O custo é de 8 bytes a mais
-por nó numa máquina de 64 bits. Sucessor e antecessor percorrem no máximo um
-caminho da raiz até uma folha, então custam O(h), com h a altura da árvore
-(CORMEN et al., 2024, cap. 12).
+O caso 2 precisa subir, mas o nó de uma BST comum só aponta para baixo. Por isso cada nó ganha
+um ponteiro **`pai`** (o `x.p` do Cormen), que vale `NULL` na raiz. Com ele você sobe sem pilha
+e sem recursão. O custo é de 8 bytes a mais por nó numa máquina de 64 bits. Sucessor e
+antecessor andam no máximo por um caminho da raiz até uma folha. Por isso custam O(h), em que h
+é a altura da árvore (CORMEN et al., 2024, cap. 12).
 
 > [!WARNING]
-> Trocar o lado na subida (`x == y->esq` no lugar de `x == y->dir`) dá um
-> "sucessor" **menor** que `x`. Toda inserção, remoção ou rotação também tem
-> que acertar o `pai` (o da raiz fica `NULL`).
+> Se você trocar o lado na subida (`x == y->esq` no lugar de `x == y->dir`), o resultado é um
+> "sucessor" **menor** que `x`. E toda inserção, remoção ou rotação precisa acertar também o
+> `pai` (o da raiz fica `NULL`).
 
-### Exemplos de uso
+### Exemplo
 
-Os horários de ônibus de uma rodoviária entram numa BST na ordem 8h00, 6h15,
-10h30, 7h00, 6h50, 9h20, 12h00, 7h30. O sucessor das 8h00 é caso 1 (10h30 e
-depois à esquerda, 9h20); o das 7h30 é caso 2 e sobe até o 8h00. Ao lado de
-cada nó, a profundidade e a altura:
+Os horários de ônibus de uma rodoviária entram numa BST na ordem 8h00, 6h15, 10h30, 7h00, 6h50,
+9h20, 12h00, 7h30. O sucessor das 8h00 é caso 1: desce para 10h30 e depois à esquerda, até 9h20.
+O das 7h30 é caso 2: sobe até o 8h00. Ao lado de cada nó estão a profundidade e a altura:
 
 <p align="center"><img src="material/0175-ideia.svg" alt="Diagrama da ideia: Conceitos e sucessor" width="858"></p>
 
@@ -533,7 +392,7 @@ NoP *ap_sucessor(NoP *x) {
 }
 ```
 
-O painel mostra os conceitos de três nós e as perguntas de horário:
+O painel mostra os conceitos de três nós e responde às perguntas de horário:
 
 ```c
 #include <stdio.h>
@@ -584,149 +443,15 @@ int main(void) {
 // Depois das 8h00 sai o das 9h20; antes, o das 7h30
 ```
 
-O fluxograma segue o sucessor das 7h30: sobe duas vezes vindo da direita; na
-terceira, o 6h15 é filho esquerdo do 8h00 e o laço para:
+O fluxograma segue o sucessor das 7h30. O laço sobe duas vezes vindo da direita. Na terceira, o
+6h15 é filho esquerdo do 8h00, e o laço para:
 
 <p align="center"><img src="material/0175-fluxograma.svg" alt="Fluxograma: Conceitos e sucessor" width="746"></p>
 
-**Exemplo A349 · Em ordem sem recursão e sem pilha**
+Mais exemplos para rodar:
 
-```c
-#include <stdio.h>
-#include "0175-arvpai.h"
-
-static int passos = 0; // quantos ponteiros (esq, dir ou pai) foram seguidos
-
-static NoP *minimo_contando(NoP *x) {
-    while (x->esq != NULL) {
-        x = x->esq;
-        passos++;
-    }
-    return x;
-}
-
-// o mesmo TREE-SUCCESSOR do arvpai.c, contando cada ponteiro seguido
-static NoP *sucessor_contando(NoP *x) {
-    if (x->dir != NULL) {
-        passos++;
-        return minimo_contando(x->dir);
-    }
-    NoP *y = x->pai;
-    passos++;
-    while (y != NULL && x == y->dir) {
-        x = y;
-        y = y->pai;
-        passos++;
-    }
-    return y;
-}
-
-int main(void) {
-    int codigos[] = {50, 30, 70, 20, 40, 60, 80, 35, 45, 65};
-    int n = 10;
-    NoP *raiz = NULL;
-    for (int i = 0; i < n; i++) {
-        raiz = ap_insere(raiz, codigos[i]);
-    }
-    printf("Em ordem:");
-    for (NoP *x = minimo_contando(raiz); x != NULL; x = sucessor_contando(x)) {
-        printf(" %d", x->chave);
-    }
-    printf("\n%d nós, %d ponteiros seguidos: cada aresta 2 vezes (%d) + o pai NULL da raiz\n",
-           n, passos, 2 * (n - 1));
-    printf("Média por sucessor: %.1f, embora um só possa custar a altura (%d)\n",
-           (double)passos / n, ap_altura(raiz));
-
-    raiz = ap_libera(raiz);
-    return 0;
-}
-// Saída:
-// Em ordem: 20 30 35 40 45 50 60 65 70 80
-// 10 nós, 19 ponteiros seguidos: cada aresta 2 vezes (18) + o pai NULL da raiz
-// Média por sucessor: 1.9, embora um só possa custar a altura (3)
-```
-
-```bash
-gcc ~/LPEDC/material/A349.c ~/LPEDC/material/0175-arvpai.c -o ~/LPEDC/material/A349 && ~/LPEDC/material/A349
-```
-
-**Exemplo A350 · O próximo ônibus a partir de agora**
-
-```c
-#include <stdio.h>
-#include "0175-arvpai.h"
-
-// teto: a menor chave >= k (NULL se não existe). Desce da raiz guardando o
-// último nó em que virou à esquerda: ele é o candidato.
-NoP *teto(NoP *r, int k) {
-    NoP *candidato = NULL;
-    while (r != NULL) {
-        if (r->chave == k) {
-            return r;
-        }
-        if (k < r->chave) {
-            candidato = r; // r serve, mas pode haver um menor à esquerda
-            r = r->esq;
-        } else {
-            r = r->dir;
-        }
-    }
-    return candidato;
-}
-
-// piso: a maior chave <= k (o espelho)
-NoP *piso(NoP *r, int k) {
-    NoP *candidato = NULL;
-    while (r != NULL) {
-        if (r->chave == k) {
-            return r;
-        }
-        if (k > r->chave) {
-            candidato = r;
-            r = r->dir;
-        } else {
-            r = r->esq;
-        }
-    }
-    return candidato;
-}
-
-void hora(const NoP *x) {
-    if (x == NULL) {
-        printf("   --");
-    } else {
-        printf("%2dh%02d", x->chave / 100, x->chave % 100);
-    }
-}
-
-int main(void) {
-    int saidas[] = {800, 615, 1030, 700, 650, 920, 1200, 730};
-    NoP *raiz = NULL;
-    for (int i = 0; i < 8; i++) {
-        raiz = ap_insere(raiz, saidas[i]);
-    }
-    int agora[] = {600, 731, 920, 1100, 1300};
-    for (int i = 0; i < 5; i++) {
-        printf("Cheguei às %2dh%02d | último que saiu: ", agora[i] / 100, agora[i] % 100);
-        hora(piso(raiz, agora[i]));
-        printf(" | próximo: ");
-        hora(teto(raiz, agora[i]));
-        printf("\n");
-    }
-    raiz = ap_libera(raiz);
-    return 0;
-}
-// Saída:
-// Cheguei às  6h00 | último que saiu:    -- | próximo:  6h15
-// Cheguei às  7h31 | último que saiu:  7h30 | próximo:  8h00
-// Cheguei às  9h20 | último que saiu:  9h20 | próximo:  9h20
-// Cheguei às 11h00 | último que saiu: 10h30 | próximo: 12h00
-// Cheguei às 13h00 | último que saiu: 12h00 | próximo:    --
-```
-
-```bash
-gcc ~/LPEDC/material/A350.c ~/LPEDC/material/0175-arvpai.c -o ~/LPEDC/material/A350 && ~/LPEDC/material/A350
-```
+- [`A349.c`](material/A349.c): Em ordem sem recursão e sem pilha
+- [`A350.c`](material/A350.c): O próximo ônibus a partir de agora
 
 ### Exercícios
 
@@ -824,66 +549,59 @@ gcc ~/LPEDC/material/E1050.c ~/LPEDC/material/0175-arvpai.c -o ~/LPEDC/material/
 
 ### Conceito
 
-A AVL do assunto 0101 sabe receber chaves sem perder o equilíbrio. Só que dado também
-sai: o pedido entregue deixa a fila da cozinha, o cliente cancela a conta. Se
-a remoção for a da BST comum, um lado da árvore pode encolher até o fator de
-algum nó chegar a 2 ou -2, e a garantia de altura O(log n) se perde. Este
-assunto mostra como tirar um nó e consertar a árvore no caminho de volta.
+A AVL do assunto 0101 recebe chaves sem perder o equilíbrio. Mas dado também sai: o pedido
+entregue deixa a fila da cozinha, o cliente cancela a conta. Se você remover como na BST comum,
+um lado da árvore pode encolher até o fator de algum nó chegar a 2 ou -2. Aí a garantia de
+altura O(log n) se perde. A remoção da AVL tira o nó e conserta a árvore no caminho de volta.
 
-A primeira parte é igual à remoção da BST do assunto 0100, com três casos. Se o nó é
-folha, ele some. Se tem um filho só, esse filho ocupa o lugar dele, e a
-subárvore do filho já é AVL. Se tem dois filhos, o nó não pode sumir sem
-deixar dois órfãos; então você copia para ele a chave do **sucessor** (o
-mínimo da subárvore direita, visto no assunto 0175) e remove o sucessor lá embaixo,
-onde ele tem no máximo um filho (SZWARCFITER; MARKENZON, 2010).
+A primeira parte é igual à remoção da BST do assunto 0100, com três casos. Se o nó é folha, ele
+é apagado e pronto. Se tem um filho só, esse filho ocupa o lugar dele, e a subárvore do filho já
+é AVL. Se tem dois filhos, você não pode apagar o nó, porque os dois filhos ficariam soltos.
+Então você copia para ele a chave do **sucessor** (o mínimo da subárvore direita, visto no
+assunto 0175). Depois remove o sucessor lá embaixo, onde ele tem no máximo um filho
+(SZWARCFITER; MARKENZON, 2010).
 
-Tirar um nó **encurta** um caminho da árvore. Os ancestrais do nó removido
-podem ter perdido um nível de um lado, e o fator deles muda. O conserto segue
-a ideia da inserção: na **volta da recursão**, cada ancestral recalcula a
-própria altura, confere o fator e, se ele passou de 1 ou de -1, faz uma das
-rotações do assunto 0101 (ADELSON-VELSKY; LANDIS, 1962). Como a remoção é recursiva,
-a volta passa por todos os ancestrais, um por um, até a raiz.
+Tirar um nó **encurta** um caminho da árvore. Os ancestrais do nó removido podem ter perdido um
+nível de um lado, e aí o fator deles muda. O conserto é como o da inserção e acontece na **volta
+da recursão**. Cada ancestral faz três coisas: recalcula a própria altura, confere o fator e, se
+o fator passou de 1 ou de -1, faz uma das rotações do assunto 0101 (ADELSON-VELSKY; LANDIS,
+1962). Como a remoção é recursiva, a volta passa por todos os ancestrais, um por um, até a raiz.
 
-Duas coisas mudam em relação à inserção, e a prova cobra as duas. A primeira é
-o fator do filho do lado pesado. Na inserção, o nó novo acabou de entrar por
-um lado, e esse filho sempre pende para algum lado: fator 1 ou -1. Na
-remoção, o lado pesado não recebeu nada; ele só ficou mais alto que o outro,
-e o filho dele pode estar equilibrado, com **fator 0** (SZWARCFITER;
-MARKENZON, 2010).
+Duas coisas mudam em relação à inserção, e a prova cobra as duas. A primeira é o fator do filho
+do lado pesado. Na inserção, o nó novo acabou de entrar por um lado, então esse filho sempre
+pende para algum lado: tem fator 1 ou -1. Na remoção, o lado pesado não recebeu nada. Ele só
+ficou mais alto que o outro, que encolheu. Por isso o filho dele pode estar equilibrado, com
+**fator 0** (SZWARCFITER; MARKENZON, 2010).
 
-A regra para escolher a rotação fica assim. Se o filho do lado pesado tem
-fator 0 ou o mesmo sinal do pai, basta uma **rotação simples**. Se tem sinal
-contrário, o peso está "no meio", e só a **rotação dupla** resolve. Exemplo:
-um nó com fator 2 (esquerda pesada) e filho esquerdo com fator 0 pede uma
-rotação simples à direita; com filho esquerdo de fator -1, pede a dupla
-(esquerda no filho, depois direita no nó). No caso do fator 0, a subárvore
-mantém a altura de antes depois da rotação, e o conserto para ali.
+A regra para escolher a rotação fica assim. Se o filho do lado pesado tem fator 0 ou o mesmo
+sinal do pai, basta uma **rotação simples**. Se tem sinal contrário, o peso está "no meio", e só
+a **rotação dupla** resolve. Exemplo: um nó com fator 2 (esquerda pesada) e filho esquerdo com
+fator 0 pede uma rotação simples à direita. Se o filho esquerdo tem fator -1, pede a dupla:
+rotação à esquerda no filho, depois à direita no nó. No caso do fator 0, a subárvore fica com a
+mesma altura de antes depois da rotação, e o conserto para ali.
 
-A segunda diferença é o que acontece depois da rotação. Na inserção, uma
-rotação devolve a subárvore à altura que ela tinha antes, e o resto da árvore
-nem percebe. Na remoção, a rotação pode deixar a subárvore **um nível mais
-baixa** que antes. Para o avô, é como se outra remoção tivesse acontecido, e
-o desequilíbrio sobe. Por isso uma remoção pode fazer **várias rotações**, uma
-em cada nível, até a raiz: O(log n) rotações no pior caso (ZIVIANI, 2010). O
-custo total continua O(log n), porque cada rotação mexe em poucos ponteiros.
+A segunda diferença é o que acontece depois da rotação. Na inserção, uma rotação devolve a
+subárvore à altura que ela tinha antes, e o resto da árvore não muda. Na remoção, a rotação pode
+deixar a subárvore **um nível mais baixa** que antes. Para o avô, é como se outra remoção
+tivesse acontecido, e o desequilíbrio sobe. Por isso uma remoção pode fazer **várias rotações**,
+uma em cada nível, até a raiz. São O(log n) rotações no pior caso (ZIVIANI, 2010). O custo total
+continua O(log n), porque cada rotação mexe em poucos ponteiros.
 
-Um último detalhe vem do caso de dois filhos. O código não move o nó do
-sucessor para cima: ele copia a chave e libera o nó do sucessor lá embaixo.
-Se outra parte do programa guardava um ponteiro para o nó do sucessor, esse
-ponteiro passa a apontar para memória liberada, e usá-lo é comportamento
-indefinido.
+Um cuidado com o caso de dois filhos. O código não move o nó do sucessor para cima. Ele copia a
+chave e libera o nó do sucessor lá embaixo. Se outra parte do programa guardava um ponteiro para
+o nó do sucessor, esse ponteiro passa a apontar para memória liberada. Usar esse ponteiro é
+comportamento indefinido.
 
 > [!WARNING]
-> Copiar da inserção o teste `avr_fator(r->esq) <= 0` faz a dupla com fator 0
-> e deixa a árvore torta. Só o sinal **contrário** pede a dupla. E não existe
-> "fiz uma rotação, acabou": todo ancestral passa pelo `rebalanceia`.
+> Se você copiar da inserção o teste `avr_fator(r->esq) <= 0`, o código faz a dupla com fator 0
+> e deixa a árvore torta. Só o sinal **contrário** pede a dupla. E uma rotação não encerra o
+> conserto: todo ancestral passa pelo `rebalanceia`.
 
-### Exemplos de uso
+### Exemplo
 
-Uma lanchonete guarda 16 pedidos numa AVL de altura 4, e o 30 sai. O 28 fica
-pesado à esquerda com o filho 25 pendendo para a direita: rotação dupla. A
-subárvore cai de altura e a raiz 20 desequilibra: rotação simples, e o 12 vira
-a raiz:
+Uma lanchonete guarda 16 pedidos numa AVL de altura 4, e o 30 sai. O 28 fica pesado à esquerda,
+com o filho 25 pendendo para a direita. Isso pede rotação dupla. A subárvore fica mais baixa e a
+raiz 20 desequilibra. Isso pede rotação simples, e o 12 vira a raiz:
 
 <p align="center"><img src="material/0176-ideia.svg" alt="Diagrama da ideia: AVL: remoção" width="887"></p>
 
@@ -965,9 +683,9 @@ int main(void) {
 // Rotações nesta remoção: 3 | fator da raiz: 0
 ```
 
-São 3 rotações simples: a dupla no 28 conta 2, a simples no 20 conta 1. O
-fluxograma mostra o `rebalanceia` no 28 (fator 2, filho com fator -1) e, no 20,
-o outro ramo (filho com fator 1, só a rotação à direita):
+São 3 rotações simples: a dupla no 28 conta 2, a simples no 20 conta 1. O fluxograma mostra o
+`rebalanceia` no 28 (fator 2, filho com fator -1). No 20 ele segue o outro ramo (filho com fator
+1, só a rotação à direita):
 
 <p align="center"><img src="material/0176-fluxograma.svg" alt="Fluxograma: AVL: remoção" width="659"></p>
 
@@ -984,95 +702,10 @@ mesmo:
 O conserto no 28 **encurtou** a subárvore e levou o desequilíbrio ao 20. Se o
 28 tivesse voltado à altura 2, a remoção pararia ali.
 
-**Exemplo A351 · Esvaziando pela esquerda**
+Mais exemplos para rodar:
 
-```c
-#include <stdio.h>
-#include "0176-avlrem.h"
-
-int main(void) {
-    NoA *raiz = NULL;
-    for (int k = 1; k <= 15; k++) { // 15 chaves: árvore perfeita de altura 3
-        raiz = avr_insere(raiz, k);
-    }
-    printf("Cheia: pré");
-    avr_pre_ordem(raiz);
-    printf("\n");
-    for (int k = 1; k <= 10; k++) { // tira sempre o menor
-        int antes = avr_rotacoes();
-        raiz = avr_remove(raiz, k);
-        printf("tira %2d: rotações %d | altura %d | raiz %2d\n", k,
-               avr_rotacoes() - antes, avr_altura(raiz), raiz->chave);
-    }
-    printf("Sobrou: pré");
-    avr_pre_ordem(raiz);
-    printf("\n");
-    raiz = avr_libera(raiz);
-    return 0;
-}
-// Saída:
-// Cheia: pré 8 4 2 1 3 6 5 7 12 10 9 11 14 13 15
-// tira  1: rotações 0 | altura 3 | raiz  8
-// tira  2: rotações 0 | altura 3 | raiz  8
-// tira  3: rotações 1 | altura 3 | raiz  8
-// tira  4: rotações 0 | altura 3 | raiz  8
-// tira  5: rotações 0 | altura 3 | raiz  8
-// tira  6: rotações 1 | altura 3 | raiz 12
-// tira  7: rotações 1 | altura 3 | raiz 12
-// tira  8: rotações 0 | altura 2 | raiz 12
-// tira  9: rotações 0 | altura 2 | raiz 12
-// tira 10: rotações 0 | altura 2 | raiz 12
-// Sobrou: pré 12 11 14 13 15
-```
-
-```bash
-gcc ~/LPEDC/material/A351.c ~/LPEDC/material/0176-avlrem.c -o ~/LPEDC/material/A351 && ~/LPEDC/material/A351
-```
-
-**Exemplo A352 · Fator 0 no filho: o caso que só a remoção tem**
-
-```c
-#include <stdio.h>
-#include "0176-avlrem.h"
-
-NoA *monta(const int *v, int n) {
-    NoA *r = NULL;
-    for (int i = 0; i < n; i++) {
-        r = avr_insere(r, v[i]);
-    }
-    return r;
-}
-
-void relata(const char *nome, NoA *r, int sai) {
-    printf("%s\n  antes:  pré", nome);
-    avr_pre_ordem(r);
-    printf(" | altura %d | fator do filho esquerdo %d\n", avr_altura(r), avr_fator(r->esq));
-    r = avr_remove(r, sai);
-    printf("  tira %d: pré", sai);
-    avr_pre_ordem(r);
-    printf(" | altura %d\n", avr_altura(r));
-    avr_libera(r);
-}
-
-int main(void) {
-    int a[] = {20, 10, 30, 5, 15}; // o 10 tem os dois filhos: fator 0
-    int b[] = {20, 10, 30, 5};     // o 10 só tem o 5: fator 1
-    relata("Filho com fator 0:", monta(a, 5), 30);
-    relata("Filho com fator 1:", monta(b, 4), 30);
-    return 0;
-}
-// Saída:
-// Filho com fator 0:
-//   antes:  pré 20 10 5 15 30 | altura 2 | fator do filho esquerdo 0
-//   tira 30: pré 10 5 20 15 | altura 2
-// Filho com fator 1:
-//   antes:  pré 20 10 5 30 | altura 2 | fator do filho esquerdo 1
-//   tira 30: pré 10 5 20 | altura 1
-```
-
-```bash
-gcc ~/LPEDC/material/A352.c ~/LPEDC/material/0176-avlrem.c -o ~/LPEDC/material/A352 && ~/LPEDC/material/A352
-```
+- [`A351.c`](material/A351.c): Esvaziando pela esquerda
+- [`A352.c`](material/A352.c): Fator 0 no filho: o caso que só a remoção tem
 
 ### Exercícios
 
@@ -1170,19 +803,19 @@ gcc ~/LPEDC/material/E1056.c ~/LPEDC/material/0176-avlrem.c -o ~/LPEDC/material/
 
 ### Conceito
 
-Uma BST que recebe chaves quase em ordem vira uma corrente: cada nó novo vai
-para a direita do anterior, a altura chega a n e a busca volta a custar O(n).
-No assunto 0145 você viu uma saída para isso, a rubro-negra **esquerdista** (LLRB). A
-prova cobra a versão **clássica**, a do Cormen: as mesmas duas cores, outras
-regras de conserto e um ponteiro para o pai em cada nó.
+Uma BST que recebe chaves quase em ordem vira uma corrente. Cada nó novo vai para a direita do
+anterior, a altura chega a n e a busca volta a custar O(n). No assunto 0145 você viu uma
+solução, a rubro-negra **esquerdista** (LLRB). A prova cobra a versão **clássica**, a do Cormen.
+Ela usa as mesmas duas cores, mas tem outras regras de conserto e um ponteiro para o pai em cada
+nó.
 
-A ideia de pintar os nós de duas cores para manter uma árvore balanceada é
-de Guibas e Sedgewick, e a LLRB é uma variante dela (GUIBAS; SEDGEWICK,
-1978). A cor não guarda dado nenhum. Ela serve de etiqueta para impor regras
-que impedem um caminho de ficar muito mais comprido que outro.
+A ideia de pintar os nós de duas cores para manter a árvore balanceada é de Guibas e Sedgewick,
+e a LLRB é uma variante dela (GUIBAS; SEDGEWICK, 1978). A cor não guarda dado nenhum. Ela é só
+uma etiqueta. As regras sobre as cores impedem que um caminho fique muito mais comprido que
+outro.
 
-Uma **árvore rubro-negra** é uma BST em que cada nó tem uma cor, vermelho ou
-preto, e valem cinco propriedades (CORMEN et al., 2024, cap. 13):
+Uma **árvore rubro-negra** é uma BST em que cada nó tem uma cor, vermelho ou preto. Nela valem
+cinco propriedades (CORMEN et al., 2024, cap. 13):
 
 1. todo nó é vermelho ou preto;
 2. a raiz é preta;
@@ -1191,41 +824,35 @@ preto, e valem cinco propriedades (CORMEN et al., 2024, cap. 13):
 5. para cada nó, todos os caminhos dele até as folhas abaixo passam pelo
    mesmo número de nós pretos.
 
-A propriedade 3 fala de "folhas" num sentido próprio. As folhas do Cormen não
-guardam chave: elas ocupam os lugares onde a BST comum teria `NULL`. E não são
-várias: todas são **um nó só**, a sentinela `T.nil`, preta, como a da lista
-do assunto 0174. O pai da raiz também é `T.nil` (CORMEN et al., 2024, cap. 13). A
-vantagem é a mesma da lista: o código lê a cor de qualquer vizinho sem
-testar `NULL` antes, porque o vizinho "vazio" é um nó de verdade.
+Na propriedade 3, "folha" tem um sentido próprio. As folhas do Cormen não guardam chave: elas
+ficam nos lugares em que a BST comum teria `NULL`. E não são várias. Todas são **um nó só**, a
+sentinela `T.nil`, que é preta, como a da lista do assunto 0174. O pai da raiz também é `T.nil`
+(CORMEN et al., 2024, cap. 13). A vantagem é a mesma da lista: o código lê a cor de qualquer
+vizinho sem testar `NULL` antes, porque o vizinho "vazio" é um nó de verdade.
 
-As propriedades 4 e 5 são as que seguram a altura. A **altura negra**
-`bh(x)` é o número de nós pretos no caminho de `x` até uma folha, sem contar
-o próprio `x` e contando a folha `T.nil`. Pela propriedade 5, esse número é o
-mesmo em qualquer caminho, então `bh(x)` está bem definido. Pela propriedade
-4, não existem dois vermelhos seguidos, então pelo menos metade dos nós de
-qualquer caminho da raiz até uma folha é preta: `bh(raiz) >= h/2`. Juntando
-isso com o fato de que a subárvore de `x` tem pelo menos `2^bh(x) - 1` nós,
-sai **h ≤ 2 log₂(n + 1)**. Busca, mínimo e sucessor custam O(log n) (CORMEN
-et al., 2024, cap. 13).
+As propriedades 4 e 5 são as que limitam a altura. A **altura negra** `bh(x)` é o número de nós
+pretos no caminho de `x` até uma folha. A conta não inclui o próprio `x` e inclui a folha
+`T.nil`. Pela propriedade 5, esse número é o mesmo em qualquer caminho, então `bh(x)` tem um
+valor só. Pela propriedade 4, não existem dois vermelhos seguidos. Então, em qualquer caminho da
+raiz até uma folha, pelo menos metade dos nós é preta: `bh(raiz) >= h/2`. Além disso, a
+subárvore de `x` tem pelo menos `2^bh(x) - 1` nós. Juntando as duas coisas, sai **h ≤ 2 log₂(n +
+1)**. Por isso busca, mínimo e sucessor custam O(log n) (CORMEN et al., 2024, cap. 13).
 
-A **inserção** começa como a da BST: desce até um lugar vazio e pendura o nó
-novo `z` ali. Depois pinta `z` de **vermelho**. A escolha tem motivo: um nó
-vermelho não muda a contagem de pretos de caminho nenhum, então a propriedade
-5 continua valendo. A única que pode quebrar é a 4, quando o pai de `z` também
-é vermelho. O conserto (`RB-INSERT-FIXUP`) olha o **tio** de `z`, o irmão do
-pai dele (CORMEN et al., 2024, cap. 13).
+A **inserção** começa como a da BST: você desce até um lugar vazio e coloca o nó novo `z` ali.
+Depois pinta `z` de **vermelho**. O motivo: um nó vermelho não muda a contagem de pretos de
+nenhum caminho, então a propriedade 5 continua valendo. A única que pode quebrar é a 4, quando o
+pai de `z` também é vermelho. O conserto (`RB-INSERT-FIXUP`) olha o **tio** de `z`, que é o
+irmão do pai dele (CORMEN et al., 2024, cap. 13).
 
-Se o tio é vermelho (caso 1), não há rotação. Pai e tio viram pretos, o avô
-vira vermelho, e a contagem de pretos fica igual em todos os caminhos. Só que
-o avô agora é vermelho e pode ter pai vermelho, então o problema **sobe**: `z`
-passa a ser o avô e o laço continua.
+Se o tio é vermelho (caso 1), não há rotação. O pai e o tio viram pretos e o avô vira vermelho.
+A contagem de pretos fica igual em todos os caminhos. Mas o avô agora é vermelho e pode ter pai
+vermelho. Então o problema **sobe**: `z` passa a ser o avô e o laço continua.
 
-Se o tio é preto, o conserto usa rotação, e o formato importa. No caso 2, `z`
-forma um **triângulo** com o pai e o avô: é filho direito de um filho
-esquerdo, ou o espelho. Uma rotação no pai endireita o triângulo e cai no
-caso 3. No caso 3, `z` forma uma **linha**: filho esquerdo de um filho
-esquerdo, ou o espelho. Pinte o pai de preto, o avô de vermelho, gire no avô,
-e o conserto acaba. A tabela resume os três:
+Se o tio é preto, o conserto usa rotação, e o que decide o caso é a posição de `z`. No caso 2,
+`z` forma um **triângulo** com o pai e o avô: é filho direito de um filho esquerdo, ou o espelho
+disso. Uma rotação no pai desfaz o triângulo e leva ao caso 3. No caso 3, `z` forma uma
+**linha**: é filho esquerdo de um filho esquerdo, ou o espelho. Aí você pinta o pai de preto,
+pinta o avô de vermelho e gira no avô. Com isso o conserto acaba. A tabela resume os três casos:
 
 | Caso | Situação | O que fazer |
 | --- | --- | --- |
@@ -1233,29 +860,28 @@ e o conserto acaba. A tabela resume os três:
 | 2 | tio **preto**, `z` em **triângulo** (filho direito de um filho esquerdo, ou o espelho) | gira no pai e cai no caso 3 |
 | 3 | tio **preto**, `z` em **linha** (filho esquerdo de um filho esquerdo, ou o espelho) | pinta o pai de preto e o avô de vermelho, gira no avô. Acabou |
 
-O caso 1 só troca cores e pode subir até a raiz. Os casos 2 e 3 fazem no
-máximo duas rotações e encerram. No fim, a raiz é pintada de preto, para
-garantir a propriedade 2.
+O caso 1 só troca cores e pode subir até a raiz. Os casos 2 e 3 fazem no máximo duas rotações e
+encerram o conserto. No fim, a raiz é pintada de preto, para garantir a propriedade 2.
 
-A **remoção** é mais longa: são quatro casos, e o conserto olha o **irmão**
-do nó que ficou com um preto a menos no caminho. Para a prova, guarde o custo:
-O(log n), com no máximo **três rotações** (SZWARCFITER; MARKENZON, 2010).
+A **remoção** é mais longa. São quatro casos, e o conserto olha o **irmão** do nó que ficou com
+um preto a menos no caminho. Para a prova, guarde o custo: O(log n), com no máximo **três
+rotações** (SZWARCFITER; MARKENZON, 2010).
 
 > [!WARNING]
-> Erros comuns: esquecer de **subir** no caso 1 (`z = avo`) e trocar a ordem
-> de cores e rotação no caso 3. Na prova, `bh(x)` **não conta o próprio x** e
-> **conta a folha `T.nil`**.
+> Dois erros comuns: esquecer de **subir** no caso 1 (`z = avo`) e trocar a ordem de cores e
+> rotação no caso 3. Na prova, lembre que `bh(x)` **não conta o próprio x** e **conta a folha
+> `T.nil`**.
 
-### Exemplos de uso
+### Exemplo
 
-Uma central de entregas recebe os pacotes 50, 30, 70, 20, 25, 40 e 45, quase
-em ordem. O 20 tem tio vermelho (caso 1); o 25 forma triângulo (casos 2 e 3);
-o 45 fica em linha (caso 3, espelho). O antes e o depois de cada caso:
+Uma central de entregas recebe os pacotes 50, 30, 70, 20, 25, 40 e 45, quase em ordem. O 20 tem
+tio vermelho (caso 1). O 25 forma triângulo (casos 2 e 3). O 45 fica em linha (caso 3, espelho).
+O desenho mostra o antes e o depois de cada caso:
 
 <p align="center"><img src="material/0177-ideia.svg" alt="Diagrama da ideia: Rubro-negra clássica" width="858"></p>
 
-O conserto no `vermelhopreto.c` (pai filho esquerdo; o outro lado é o
-espelho). O `T->casos` conta cada caso:
+O conserto no `vermelhopreto.c`, para o pai que é filho esquerdo (o outro lado é o espelho). O
+`T->casos` conta quantas vezes cada caso aconteceu:
 
 ```c
 static void conserta(ArvVP *T, NoVP *z) {
@@ -1288,8 +914,8 @@ static void conserta(ArvVP *T, NoVP *z) {
 }
 ```
 
-O laço nunca testa `NULL`: o tio pode ser a sentinela, preta, e cai nos casos
-2 e 3. O cliente:
+O laço nunca testa `NULL`. O tio pode ser a sentinela, que é preta, e aí o código cai nos casos
+2 e 3. O programa que usa a árvore:
 
 ```c
 #include <stdio.h>
@@ -1324,8 +950,8 @@ int main(void) {
 // Altura 3, altura negra 2, propriedades: ok
 ```
 
-O fluxograma é o conserto do pacote 25: tio preto (a sentinela), `z` em
-triângulo. Caso 2 e caso 3 na mesma volta, e o laço termina:
+O fluxograma mostra o conserto do pacote 25: tio preto (a sentinela) e `z` em triângulo. O caso
+2 e o caso 3 acontecem na mesma volta, e o laço termina:
 
 <p align="center"><img src="material/0177-fluxograma.svg" alt="Fluxograma: Rubro-negra clássica" width="762"></p>
 
@@ -1341,96 +967,13 @@ O conserto de três inserções. "Pai" e "avô" são os de `z` no início da lin
 | 40 | 40 | 30 vermelho | 20 vermelho | 1 | 30 e 20 pretos, 25 vermelho; `z = 25` | o pai do 25 é o 50, preto: fim |
 | 45 | 45 | 40 vermelho | nil (preto) | 3 (espelho) | 40 preto, 30 vermelho, gira à esquerda no 30 | 40 com 30\* e 45\* |
 
-Duas rotações no 25, uma no 45, nenhuma no 20 e no 40. A altura negra só
-cresce quando o caso 1 chega à raiz: a árvore cresce **por cima**.
+São duas rotações no 25, uma no 45 e nenhuma no 20 e no 40. A altura negra só cresce quando o
+caso 1 chega à raiz: a árvore cresce **por cima**.
 
-**Exemplo A353 · A altura que a rubro-negra garante**
+Mais exemplos para rodar:
 
-```c
-#include <math.h>
-#include <stdio.h>
-#include "0177-vermelhopreto.h"
-
-void testa(const char *nome, int n, int passo) {
-    ArvVP *T = vp_cria();
-    if (T == NULL) {
-        return;
-    }
-    for (int i = 0; i < n; i++) {
-        vp_insere(T, (int)((long)i * passo % n)); // passo 1: crescente
-    }
-    int bh = vp_altura_negra(T);
-    printf("%-12s n = %d | altura %2d | altura negra %2d | 2^bh - 1 = %4d <= n? %s | regras: %s\n",
-           nome, n, vp_altura(T), bh, (1 << bh) - 1, (1 << bh) - 1 <= n ? "sim" : "não",
-           vp_confere(T) ? "ok" : "quebradas");
-    vp_libera(T);
-}
-
-int main(void) {
-    testa("crescente:", 1000, 1);
-    testa("embaralhada:", 1000, 7919);
-    testa("crescente:", 4095, 1);
-    printf("Limite 2 log2(n + 1): %.1f para n = 1000 e %.1f para n = 4095\n",
-           2 * log2(1001.0), 2 * log2(4096.0));
-    return 0;
-}
-// Saída:
-// crescente:   n = 1000 | altura 16 | altura negra  9 | 2^bh - 1 =  511 <= n? sim | regras: ok
-// embaralhada: n = 1000 | altura 11 | altura negra  6 | 2^bh - 1 =   63 <= n? sim | regras: ok
-// crescente:   n = 4095 | altura 21 | altura negra 11 | 2^bh - 1 = 2047 <= n? sim | regras: ok
-// Limite 2 log2(n + 1): 19.9 para n = 1000 e 24.0 para n = 4095
-```
-
-```bash
-gcc ~/LPEDC/material/A353.c ~/LPEDC/material/0177-vermelhopreto.c -o ~/LPEDC/material/A353 -lm && ~/LPEDC/material/A353
-```
-
-**Exemplo A354 · Quantas vezes cada caso aparece**
-
-```c
-#include <stdio.h>
-#include "0177-vermelhopreto.h"
-
-int main(void) {
-    int n = 10000;
-    ArvVP *T = vp_cria();
-    if (T == NULL) {
-        return 1;
-    }
-    int max_rot = 0, max_caso1 = 0;
-    for (int i = 0; i < n; i++) {
-        int rot = T->rotacoes, c1 = T->casos[1];
-        vp_insere(T, (int)((long)i * 7919 % n));
-        if (T->rotacoes - rot > max_rot) {
-            max_rot = T->rotacoes - rot;
-        }
-        if (T->casos[1] - c1 > max_caso1) {
-            max_caso1 = T->casos[1] - c1;
-        }
-    }
-    printf("%d inserções embaralhadas\n", n);
-    printf("caso 1 (tio vermelho, recolore): %d vezes\n", T->casos[1]);
-    printf("caso 2 (tio preto, triângulo):   %d vezes\n", T->casos[2]);
-    printf("caso 3 (tio preto, linha):       %d vezes\n", T->casos[3]);
-    printf("rotações: %d no total, no máximo %d numa inserção\n", T->rotacoes, max_rot);
-    printf("recolorações (caso 1) seguidas numa inserção: no máximo %d\n", max_caso1);
-    printf("altura %d, altura negra %d\n", vp_altura(T), vp_altura_negra(T));
-    vp_libera(T);
-    return 0;
-}
-// Saída:
-// 10000 inserções embaralhadas
-// caso 1 (tio vermelho, recolore): 4401 vezes
-// caso 2 (tio preto, triângulo):   8 vezes
-// caso 3 (tio preto, linha):       3347 vezes
-// rotações: 3355 no total, no máximo 2 numa inserção
-// recolorações (caso 1) seguidas numa inserção: no máximo 7
-// altura 15, altura negra 8
-```
-
-```bash
-gcc ~/LPEDC/material/A354.c ~/LPEDC/material/0177-vermelhopreto.c -o ~/LPEDC/material/A354 && ~/LPEDC/material/A354
-```
+- [`A353.c`](material/A353.c): A altura que a rubro-negra garante
+- [`A354.c`](material/A354.c): Quantas vezes cada caso aparece
 
 ### Exercícios
 
@@ -1535,53 +1078,53 @@ gcc ~/LPEDC/material/E1061.c ~/LPEDC/material/0177-vermelhopreto.c -o ~/LPEDC/ma
 
 ### Conceito
 
-A tabela de dispersão do assunto 0105 só é rápida se a função hash espalhar as chaves
-pelos baldes. Imagine um atacadão que registra fardos de 16 unidades pelo
-número do último item: 16, 32, 48, até 160. Com 16 baldes e `k % 16`, os dez
-fardos caem todos no balde 0, a lista desse balde tem dez nós e a busca volta
-a custar O(n). A conta está certa; o que falhou foi a escolha do tamanho da
-tabela. Este assunto mostra como escolher bem e apresenta um método que
-depende menos dessa escolha.
+A tabela de dispersão do assunto 0105 só é rápida se a função hash espalhar as chaves pelos
+baldes. Imagine um atacadão que registra fardos de 16 unidades pelo número do último item: 16,
+32, 48, até 160. Com 16 baldes e `k % 16`, os dez fardos caem todos no balde 0. A lista desse
+balde fica com dez nós e a busca volta a custar O(n). A conta está certa. O erro foi a escolha
+do tamanho da tabela. Aqui você aprende a escolher esse tamanho e conhece um método que depende
+menos dele.
 
-O **método da divisão** é o que você já usou: **h(k) = k mod m**, com `m` o
-número de baldes. É uma conta só e roda rápido, mas o resultado depende muito
-do valor de `m` (CORMEN et al., 2024, cap. 11). Alguns valores são ruins por
-um motivo que dá para ver em binário.
+O **método da divisão** é o que você já usou: **h(k) = k mod m**, em que `m` é o número de
+baldes. É uma conta só e roda rápido. Mas o resultado depende muito do valor de `m` (CORMEN et
+al., 2024, cap. 11). Alguns valores são ruins, e o motivo aparece quando você olha a chave em
+binário.
 
-Se `m = 2^p`, o resto da divisão por `m` é formado só pelos **p bits de
-baixo** de `k`; em C, `k % 16` dá o mesmo que `k & 15`. O resto dos bits é
-ignorado. Os fardos de 16 em 16 têm os 4 bits de baixo sempre zero, e por
-isso colidem todos. Com `m = 10^d` acontece o mesmo em decimal: só os d
-últimos dígitos contam, e com m = 100 todo preço terminado em 00 cai no balde
-0. E `m = 2^p - 1` é ruim para textos tratados como números: trocar duas
-letras de lugar não muda o balde (CORMEN et al., 2024, cap. 11).
+Se `m = 2^p`, o resto da divisão por `m` é formado só pelos **p bits de baixo** de `k`. Em C,
+`k % 16` dá o mesmo que `k & 15`. Os outros bits são ignorados. Os fardos de 16 em 16 têm os 4
+bits de baixo sempre zero, e por isso colidem todos. Com `m = 10^d` acontece o mesmo em decimal:
+só os d últimos dígitos contam. Com m = 100, todo preço terminado em 00 cai no balde 0. Já
+`m = 2^p - 1` é ruim para textos tratados como números: trocar duas letras de lugar não muda o
+balde (CORMEN et al., 2024, cap. 11).
 
-A regra do Cormen para o método da divisão é escolher um **primo longe de uma
-potência de 2**. Se você espera umas 2000 chaves e aceita uns 3 por balde,
-precisa de uns 667 baldes; 673 é primo e fica longe de 512 e de 1024, então
-serve (CORMEN et al., 2024, cap. 11).
+A regra do Cormen para o método da divisão é escolher um **primo longe de uma potência de 2**.
+Exemplo: você espera umas 2000 chaves e aceita uns 3 por balde. Então precisa de uns 667 baldes.
+O 673 é primo e fica longe de 512 e de 1024, então serve (CORMEN et al., 2024, cap. 11).
 
-O **método da multiplicação** tira o peso da escolha de `m`. Você multiplica a
-chave por uma constante `A`, com `0 < A < 1`, fica só com a **parte
-fracionária** do produto (o que vem depois da vírgula, escrito `k·A mod 1`) e
-multiplica isso por `m`, descartando as casas decimais:
-**h(k) = ⌊m · (k·A mod 1)⌋**. A parte fracionária de `k·A` depende de todos os
-dígitos de `k`, não só dos últimos, então `m` pode ser qualquer valor, até
-uma potência de 2 (CORMEN et al., 2024, cap. 11).
+O **método da multiplicação** depende menos da escolha de `m`. Ele usa uma constante `A`, com
+`0 < A < 1`, e tem três passos:
 
-Qualquer `A` entre 0 e 1 funciona, mas alguns espalham melhor. Knuth sugere
-**A ≈ (√5 − 1) / 2 = 0,6180339887...**, o inverso da razão áurea: com ele,
-chaves seguidas caem longe umas das outras e cobrem a tabela inteira (KNUTH,
-1998). Veja a chave 10 com m = 16: 10 · A = 6,180339..., a parte fracionária é
-0,180339..., vezes 16 dá 2,88..., e o balde é 2.
+1. Multiplique a chave por `A`.
+2. Fique só com a **parte fracionária** do produto, quer dizer, o que vem depois da vírgula
+   (escreve-se `k·A mod 1`).
+3. Multiplique isso por `m` e jogue fora as casas decimais.
 
-Em `double`, essa conta é lenta e sujeita a arredondamento. A versão usada na
-prática trabalha só com inteiros. Com palavras de 32 bits e `m = 2^p`, troque
-`A` pela constante inteira **s = ⌊A · 2^32⌋ = 2654435769**. O produto `k · s`
-tem até 64 bits; os 32 de baixo representam, em binário, a parte fracionária
-de `k·A`. Os **p bits mais altos** desses 32 são o balde. Em C, um `uint32_t`
-já guarda só os 32 bits de baixo do produto, e um deslocamento à direita de
-`32 - p` posições deixa os p de cima (KNUTH, 1998):
+A fórmula é **h(k) = ⌊m · (k·A mod 1)⌋**. A parte fracionária de `k·A` depende de todos os
+dígitos de `k`, não só dos últimos. Por isso `m` pode ser qualquer valor, até uma potência de 2
+(CORMEN et al., 2024, cap. 11).
+
+Qualquer `A` entre 0 e 1 funciona, mas alguns espalham melhor. Knuth sugere **A ≈ (√5 − 1) / 2 =
+0,6180339887...**, o inverso da razão áurea. Com ele, chaves seguidas caem longe umas das outras
+e cobrem a tabela inteira (KNUTH, 1998). Veja a chave 10 com m = 16. Primeiro, 10 · A =
+6,180339... Depois, a parte fracionária é 0,180339... Por fim, vezes 16 dá 2,88..., e o balde é
+2.
+
+Em `double`, essa conta é lenta e pode sofrer arredondamento. Na prática se usa uma versão só
+com inteiros. Com palavras de 32 bits e `m = 2^p`, troque `A` pela constante inteira **s = ⌊A ·
+2^32⌋ = 2654435769**. O produto `k · s` tem até 64 bits. Os 32 bits de baixo representam, em
+binário, a parte fracionária de `k·A`. Os **p bits mais altos** desses 32 são o balde. Em C isso
+sai em dois passos. Primeiro, um `uint32_t` já guarda só os 32 bits de baixo do produto. Depois,
+um deslocamento à direita de `32 - p` posições deixa só os p bits de cima (KNUTH, 1998):
 
 ```c
 uint32_t k = 10, s = 2654435769u;
@@ -1590,24 +1133,21 @@ printf("%u\n", produto >> (32 - 4)); // m = 16 = 2^4: os 4 bits de cima
 // 2
 ```
 
-O resultado bate com a conta em `double`: balde 2. Não há divisão nenhuma na
-conta: só uma multiplicação e um deslocamento, que o processador faz bem
-mais depressa que uma divisão.
+O resultado é o mesmo da conta em `double`: balde 2. Não há nenhuma divisão: só uma
+multiplicação e um deslocamento. O processador faz as duas bem mais depressa que uma divisão.
 
 > [!WARNING]
-> O produto **tem que ser `uint32_t`**. A constante 2654435769 não cabe em
-> `int`. Sem o `u`, ela é `long`: `k * 2654435769` sai com 64 bits e, com
-> `k = 10`, o `>> (32 - 4)` devolve 98, não 2. Guardada num `int`, ela vira
-> -1640531527 (o gcc avisa) e o produto estoura já com `k = 48`, o que é
-> comportamento indefinido. E pegue os bits **de cima** (`>> (32 - p)`), não
-> os de baixo (`& (m - 1)`), que repetem o problema da divisão por 2^p.
+> O produto **tem que ser `uint32_t`**. A constante 2654435769 não cabe em `int`. Sem o `u`, ela
+> é `long`: `k * 2654435769` sai com 64 bits e, com `k = 10`, o `>> (32 - 4)` devolve 98, não 2.
+> Guardada num `int`, ela vira -1640531527 (o gcc avisa). Aí o produto estoura já com `k = 48`,
+> e isso é comportamento indefinido. Outra coisa: pegue os bits **de cima** (`>> (32 - p)`), não
+> os de baixo (`& (m - 1)`). Os de baixo repetem o problema da divisão por 2^p.
 
-### Exemplos de uso
+### Exemplo
 
-Um atacadão registra fardos de 16 unidades pelo número do último item: 16,
-32, 48 até 160. Com `k % 16`, os dez caem no balde 0. Os fardos passam por
-divisão por 16, divisão por 13 e multiplicação com m = 16; no desenho, a conta
-do fardo 48:
+Um atacadão registra fardos de 16 unidades pelo número do último item: 16, 32, 48 até 160. Com
+`k % 16`, os dez caem no balde 0. O programa passa os fardos por três contas: divisão por 16,
+divisão por 13 e multiplicação com m = 16. O desenho mostra a conta do fardo 48:
 
 <p align="center"><img src="material/0178-ideia.svg" alt="Diagrama da ideia: Hash: divisão e multiplicação" width="858"></p>
 
@@ -1661,122 +1201,16 @@ int main(void) {
 // Balde mais cheio: 10 | 1 | 2
 ```
 
-Com 16, os dez num balde só; com 13, nenhuma colisão; com a multiplicação,
-uma (16 e 160). O fluxograma confere o `p` (deslocar 32 bits ou mais é
-indefinido), multiplica, deixa o `uint32_t` cortar e desloca:
+Com 16, os dez fardos caem num balde só. Com 13, não há colisão. Com a multiplicação, há uma (16
+e 160). O fluxograma segue a função em ordem: confere o `p` (deslocar 32 bits ou mais é
+indefinido), multiplica, deixa o `uint32_t` cortar o produto e desloca:
 
 <p align="center"><img src="material/0178-fluxograma.svg" alt="Fluxograma: Hash: divisão e multiplicação" width="560"></p>
 
-**Exemplo A355 · Potência de 2 só enxerga os bits de baixo**
+Mais exemplos para rodar:
 
-```c
-#include <stdio.h>
-#include "0178-espalha.h"
-
-int main(void) {
-    // etiquetas do estoque: o lote fica no byte de cima, o item embaixo é 0
-    uint32_t etiquetas[] = {0x1A00, 0x2B00, 0x3C00, 0x4D00, 0x5E00};
-    printf("etiqueta | k %% 256 | k & 255 | k %% 251\n");
-    for (int i = 0; i < 5; i++) {
-        uint32_t k = etiquetas[i];
-        printf("  0x%04X | %7d | %7u | %d\n", (unsigned)k, esp_divisao(k, 256), k & 255u,
-               esp_divisao(k, 251));
-    }
-
-    // o mesmo vale em base 10: m = 100 só olha os dois últimos dígitos
-    uint32_t precos[] = {1500, 2300, 4700, 990, 12000}; // em centavos
-    printf("preço | k %% 100 | k %% 97\n");
-    for (int i = 0; i < 5; i++) {
-        printf("%5u | %7d | %d\n", precos[i], esp_divisao(precos[i], 100),
-               esp_divisao(precos[i], 97));
-    }
-    return 0;
-}
-// Saída:
-// etiqueta | k % 256 | k & 255 | k % 251
-//   0x1A00 |       0 |       0 | 130
-//   0x2B00 |       0 |       0 | 215
-//   0x3C00 |       0 |       0 | 49
-//   0x4D00 |       0 |       0 | 134
-//   0x5E00 |       0 |       0 | 219
-// preço | k % 100 | k % 97
-//  1500 |       0 | 45
-//  2300 |       0 | 69
-//  4700 |       0 | 44
-//   990 |      90 | 20
-// 12000 |       0 | 69
-```
-
-```bash
-gcc ~/LPEDC/material/A355.c ~/LPEDC/material/0178-espalha.c -o ~/LPEDC/material/A355 -lm && ~/LPEDC/material/A355
-```
-
-**Exemplo A356 · Multiplicação com double e com deslocamento**
-
-```c
-#include <math.h>
-#include <stdio.h>
-#include "0178-espalha.h"
-
-// a fórmula floor(m * (k*A mod 1)) com qualquer A
-int mult_com_A(uint32_t k, int m, double A) {
-    double produto = k * A;
-    return (int)(m * (produto - floor(produto)));
-}
-
-int main(void) {
-    // 1. as duas versões dão o mesmo balde? m = 1024 = 2^10
-    double a_exato = ESP_S / 4294967296.0; // s / 2^32: o A que os inteiros usam
-    int dif_knuth = 0, dif_exato = 0;
-    for (uint32_t k = 0; k < 100000; k++) {
-        int inteiro = esp_mult_desloca(k, 10);
-        dif_knuth += esp_multiplicacao(k, 1024) != inteiro;
-        dif_exato += mult_com_A(k, 1024, a_exato) != inteiro;
-    }
-    printf("k de 0 a 99999, m = 1024, comparado com o deslocamento:\n");
-    printf("  double com A = 0.6180339887...: %d baldes diferentes\n", dif_knuth);
-    printf("  double com A = s / 2^32:        %d baldes diferentes\n", dif_exato);
-
-    // 2. a versão com double aceita qualquer m; a de inteiros, só 2^p
-    printf("m = 1000 (não é potência de 2): k = 123456 -> %d\n", esp_multiplicacao(123456, 1000));
-
-    // 3. chaves seguidas espalham bem? 1000 chaves em m = 64
-    int div[64] = {0}, mult[64] = {0};
-    for (uint32_t k = 5000; k < 6000; k++) {
-        div[esp_divisao(k, 64)]++;
-        mult[esp_mult_desloca(k, 6)]++;
-    }
-    printf("1000 chaves seguidas, m = 64 (ideal: 15.6 por balde)\n");
-    printf("  divisão: balde mais cheio com %d\n", esp_maior_balde(div, 64));
-    printf("  multiplicação: balde mais cheio com %d\n", esp_maior_balde(mult, 64));
-
-    // 4. mas múltiplos de 64 derrubam a divisão, não a multiplicação
-    int div2[64] = {0}, mult2[64] = {0};
-    for (uint32_t i = 1; i <= 1000; i++) {
-        div2[esp_divisao(64 * i, 64)]++;
-        mult2[esp_mult_desloca(64 * i, 6)]++;
-    }
-    printf("1000 múltiplos de 64, m = 64\n");
-    printf("  divisão: balde mais cheio com %d\n", esp_maior_balde(div2, 64));
-    printf("  multiplicação: balde mais cheio com %d\n", esp_maior_balde(mult2, 64));
-    return 0;
-}
-// Saída:
-// k de 0 a 99999, m = 1024, comparado com o deslocamento:
-//   double com A = 0.6180339887...: 592 baldes diferentes
-//   double com A = s / 2^32:        0 baldes diferentes
-// m = 1000 (não é potência de 2): k = 123456 -> 4
-// 1000 chaves seguidas, m = 64 (ideal: 15.6 por balde)
-//   divisão: balde mais cheio com 16
-//   multiplicação: balde mais cheio com 17
-// 1000 múltiplos de 64, m = 64
-//   divisão: balde mais cheio com 1000
-//   multiplicação: balde mais cheio com 17
-```
-
-```bash
-gcc ~/LPEDC/material/A356.c ~/LPEDC/material/0178-espalha.c -o ~/LPEDC/material/A356 -lm && ~/LPEDC/material/A356
-```
+- [`A355.c`](material/A355.c): Potência de 2 só enxerga os bits de baixo
+- [`A356.c`](material/A356.c): Multiplicação com double e com deslocamento
 
 ### Exercícios
 
@@ -1873,79 +1307,73 @@ gcc ~/LPEDC/material/E1068.c ~/LPEDC/material/0178-espalha.c -o ~/LPEDC/material
 
 ### Conceito
 
-No endereçamento aberto do assunto 0107, a tabela não tem listas: cada posição guarda
-uma chave ou está livre. Quando a posição calculada já está ocupada, a chave
-precisa de outro lugar, e você viu a resposta mais simples: tentar a posição
-seguinte. Ela funciona, mas cria filas de chaves grudadas que deixam a tabela
-lenta. A pergunta deste assunto é qual "outro lugar" tentar.
+No endereçamento aberto do assunto 0107, a tabela não tem listas: cada posição guarda uma chave
+ou está livre. Quando a posição calculada já está ocupada, a chave precisa de outro lugar. Você
+viu a solução mais simples: tentar a posição seguinte. Ela funciona, mas cria filas de chaves
+grudadas que deixam a tabela lenta. Aqui você vê duas outras formas de escolher esse outro
+lugar.
 
-Pense num guarda-volumes com 13 armários. O funcionário escolhe o armário
-pelo resto do número do cartão por 13; se estiver ocupado, segue uma regra
-fixa para escolher o próximo. A lista de armários que ele tenta, em ordem, é
-a **sequência de sondagem** da chave: `h(k, 0)`, `h(k, 1)`, `h(k, 2)` e assim
-por diante, com `i` contando as tentativas. A inserção percorre essa
-sequência e para na primeira posição livre. A busca refaz o mesmo caminho e
-para quando acha a chave ou quando encontra uma posição livre, porque a chave
-teria sido guardada ali (CORMEN et al., 2024, cap. 11).
+Pense num guarda-volumes com 13 armários. O funcionário escolhe o armário pelo resto da divisão
+do número do cartão por 13. Se o armário estiver ocupado, ele segue uma regra fixa para escolher
+o próximo. A lista de armários que ele tenta, em ordem, é a **sequência de sondagem** da chave:
+`h(k, 0)`, `h(k, 1)`, `h(k, 2)` e assim por diante, em que `i` conta as tentativas. A inserção
+segue essa sequência e para na primeira posição livre. A busca refaz o mesmo caminho. Ela para
+quando acha a chave ou quando encontra uma posição livre, porque a chave teria sido guardada ali
+(CORMEN et al., 2024, cap. 11).
 
-A **sondagem linear** é a do assunto 0107: `h(k, i) = (h'(k) + i) mod m`, com `h'(k)`
-a posição inicial e `m` o tamanho da tabela. O defeito dela se chama
-**agrupamento primário**. As posições ocupadas formam blocos contínuos, e
-toda chave que cai em qualquer ponto de um bloco anda até o fim dele e o
-aumenta em uma posição. Quanto maior o bloco, mais chaves ele atrai, e o
-bloco cresce cada vez mais depressa (CORMEN et al., 2024, cap. 11).
+A **sondagem linear** é a do assunto 0107: `h(k, i) = (h'(k) + i) mod m`, em que `h'(k)` é a
+posição inicial e `m` é o tamanho da tabela. O defeito dela se chama **agrupamento primário**.
+As posições ocupadas formam blocos sem buraco. Toda chave que cai em qualquer ponto de um bloco
+anda até o fim dele e aumenta o bloco em uma posição. Quanto maior o bloco, mais chaves caem
+nele, e ele cresce cada vez mais depressa (CORMEN et al., 2024, cap. 11).
 
-A **sondagem quadrática** espalha os saltos: `h(k, i) = (h'(k) + c₁·i +
-c₂·i²) mod m`, com `c₁` e `c₂` constantes. Com c₁ = 0 e c₂ = 1, a chave
-tenta `h'(k)`, depois 1, 4, 9, 16 posições adiante. Uma chave que cai perto
-de um bloco pula para longe dele em poucas tentativas, e os blocos se
-desfazem. Sobra um defeito menor, o **agrupamento secundário**: duas chaves
-com a mesma posição inicial seguem exatamente a mesma trilha. Com m = 13, os
-cartões 31, 44 e 57 começam todos no armário 5 e tentam 5, 6, 9, 1, na mesma
-ordem (TENENBAUM; LANGSAM; AUGENSTEIN, 1995). Com `m` primo, essa trilha
-passa só por metade das posições, então a quadrática só garante achar lugar
-se a tabela estiver com menos da metade ocupada.
+A **sondagem quadrática** espalha os saltos: `h(k, i) = (h'(k) + c₁·i + c₂·i²) mod m`, em que
+`c₁` e `c₂` são constantes. Com c₁ = 0 e c₂ = 1, a chave tenta `h'(k)` e depois 1, 4, 9, 16
+posições adiante. Uma chave que cai perto de um bloco pula para longe dele em poucas tentativas,
+e os blocos se desfazem. Sobra um defeito menor, o **agrupamento secundário**: duas chaves com a
+mesma posição inicial seguem exatamente a mesma trilha, quer dizer, a mesma sequência de
+sondagem. Com m = 13, os cartões 31, 44 e 57 começam todos no armário 5 e tentam 5, 6, 9, 1, na
+mesma ordem (TENENBAUM; LANGSAM; AUGENSTEIN, 1995). Com `m` primo, essa trilha passa só por
+metade das posições. Por isso a quadrática só garante achar lugar se a tabela estiver com menos
+da metade ocupada.
 
-A **dispersão dupla** (*double hashing*) resolve o secundário usando uma
-segunda função hash para o tamanho do passo: `h(k, i) = (h₁(k) + i·h₂(k)) mod
-m`. Duas chaves que começam no mesmo lugar quase sempre têm passos
-diferentes e se separam já na segunda tentativa. De todas, é a que mais se
-aproxima do hash uniforme ideal (CORMEN et al., 2024, cap. 11). No
-guarda-volumes, com `h₂(k) = 1 + (k mod 12)`, o 31 anda de 8 em 8, o 44 de 9
-em 9 e o 57 de 10 em 10.
+A **dispersão dupla** (*double hashing*) resolve o agrupamento secundário. Ela usa uma segunda
+função hash para calcular o tamanho do passo: `h(k, i) = (h₁(k) + i·h₂(k)) mod m`. Duas chaves
+que começam no mesmo lugar quase sempre têm passos diferentes e se separam já na segunda
+tentativa. Das três, é a que mais se aproxima do hash uniforme ideal (CORMEN et al., 2024, cap.
+11). No guarda-volumes, com `h₂(k) = 1 + (k mod 12)`, o 31 anda de 8 em 8, o 44 de 9 em 9 e o 57
+de 10 em 10.
 
-O passo tem duas exigências. Ele nunca pode ser 0, senão a chave tenta a
-mesma posição para sempre. E precisa ser **primo com m** (sem divisor comum
-além de 1), para que a sequência passe por todas as posições antes de
-repetir. Com `m` primo, a receita do Cormen é `h₁(k) = k mod m` e `h₂(k) = 1 +
-(k mod (m - 1))`, que vai de 1 a m - 1. Com `m = 2^p`, basta um `h₂` que
-sempre dê ímpar (CORMEN et al., 2024, cap. 11).
+O passo tem duas exigências. Primeira: ele nunca pode ser 0, senão a chave tenta a mesma posição
+para sempre. Segunda: ele precisa ser **primo com m**, quer dizer, os dois não têm divisor comum
+além de 1. Assim a sequência passa por todas as posições antes de repetir. Com `m` primo, a
+receita do Cormen é `h₁(k) = k mod m` e `h₂(k) = 1 + (k mod (m - 1))`, que vai de 1 a m - 1. Com
+`m = 2^p`, basta um `h₂` que sempre dê ímpar (CORMEN et al., 2024, cap. 11).
 
-O custo de todas depende do **fator de carga** `α = n / m`, a fração da
-tabela que está ocupada. Supondo hash uniforme, uma busca **sem sucesso** faz
-em média no máximo `1 / (1 - α)` sondagens, e uma busca **com sucesso**, no
-máximo `(1/α) · ln(1 / (1 - α))`. Com a tabela pela metade (α = 0,5), isso dá
-2 e 1,4; com 90% ocupada (α = 0,9), dá 10 e 2,6 (CORMEN et al., 2024, cap.
-11). A linear fica bem acima desses números quando a carga sobe, por causa do
-agrupamento primário.
+O custo das três depende do **fator de carga** `α = n / m`, que é a fração da tabela que está
+ocupada. Supondo hash uniforme, uma busca **sem sucesso** faz em média no máximo `1 / (1 - α)`
+sondagens. Uma busca **com sucesso** faz no máximo `(1/α) · ln(1 / (1 - α))`. Com a tabela pela
+metade (α = 0,5), isso dá 2 e 1,4. Com 90% ocupada (α = 0,9), dá 10 e 2,6 (CORMEN et al., 2024,
+cap. 11). A linear fica bem acima desses números quando a carga sobe, por causa do agrupamento
+primário.
 
-Falta a remoção, que vale para as três. Se você apaga uma chave e marca a
-posição como livre, quebra a busca de quem passou por ali: uma chave que
-pulou essa posição para ser guardada mais adiante deixa de ser achada, porque
-a busca para na posição livre. Por isso a remoção deixa uma **lápide**
-(*tombstone*), uma marca de "removido". A busca passa reto pela lápide; a
-inserção pode reaproveitá-la (TENENBAUM; LANGSAM; AUGENSTEIN, 1995).
+Falta a remoção, que vale para as três. Se você apaga uma chave e marca a posição como livre, a
+busca de outras chaves quebra. O motivo: uma chave que encontrou essa posição ocupada foi
+guardada mais adiante. Com a posição livre, a busca dessa chave para ali e não a encontra. Por
+isso a remoção deixa uma **lápide** (*tombstone*), que é uma marca de "removido". A busca passa
+direto pela lápide. A inserção pode reaproveitar a posição (TENENBAUM; LANGSAM; AUGENSTEIN,
+1995).
 
 > [!WARNING]
-> O passo `h₂(k)` **não pode ser 0** nem ter fator comum com `m`: com `m = 12`
-> e passo 4, a chave visita só 3 posições. Na quadrática com carga acima de
-> 1/2, a inserção pode falhar **com posições livres**.
+> O passo `h₂(k)` **não pode ser 0** nem ter fator comum com `m`. Com `m = 12` e passo 4, a
+> chave visita só 3 posições. Na quadrática com carga acima de 1/2, a inserção pode falhar **com
+> posições livres**.
 
-### Exemplos de uso
+### Exemplo
 
-Um guarda-volumes de 13 armários usa `cartão % 13`, e os cartões 18, 31, 44,
-20 e 57 entram nas três tabelas; quatro deles começam no armário 5. No
-desenho, as posições que a busca do 57 olha:
+Um guarda-volumes de 13 armários usa `cartão % 13`. Os cartões 18, 31, 44, 20 e 57 entram nas
+três tabelas, e quatro deles começam no armário 5. O desenho mostra as posições que a busca do
+57 olha:
 
 <p align="center"><img src="material/0179-ideia.svg" alt="Diagrama da ideia: Sondagem quadrática e dupla" width="858"></p>
 
@@ -1968,8 +1396,7 @@ int sd_posicao(const Sondagem *t, int chave, int i) {
 }
 ```
 
-Inserção, busca e remoção chamam `sd_posicao(t, chave, i)`. O
-guarda-volumes:
+Inserção, busca e remoção chamam `sd_posicao(t, chave, i)`. O programa do guarda-volumes:
 
 ```c
 #include <stdio.h>
@@ -2013,140 +1440,16 @@ int main(void) {
 //             sondagens para guardar: 8 | para achar o 57: 2
 ```
 
-Na linear, o 20 cai no meio do bloco e vai para o 8. Na quadrática, 31, 44 e
-57 repetem a trilha 5, 6, 9, 1. Na dupla, cada um sai do 5 com um passo
-diferente. O fluxograma é a inserção do 57 na dupla: `(5 + 10) % 13 = 2` está
-livre:
+Na linear, o 20 cai no meio do bloco e vai para o 8. Na quadrática, 31, 44 e 57 repetem a trilha
+5, 6, 9, 1. Na dupla, cada um sai do 5 com um passo diferente. O fluxograma mostra a inserção do
+57 na dupla: `(5 + 10) % 13 = 2` está livre:
 
 <p align="center"><img src="material/0179-fluxograma.svg" alt="Fluxograma: Sondagem quadrática e dupla" width="422"></p>
 
-**Exemplo A357 · Medindo os agrupamentos**
+Mais exemplos para rodar:
 
-```c
-#include <stdio.h>
-#include "0179-sondagem.h"
-
-static unsigned semente;
-
-int sorteia(void) { // gerador congruente simples: chaves de 0 a 999999
-    semente = semente * 1103515245u + 12345u;
-    return (int)((semente >> 8) % 1000000);
-}
-
-int main(void) {
-    int m = 1009;
-    double cargas[] = {0.5, 0.7, 0.9};
-    printf("busca sem sucesso: média de sondagens (m = %d)\n", m);
-    printf("carga | 1/(1-a) | linear | quadrática | dupla\n");
-    for (int c = 0; c < 3; c++) {
-        double media[3];
-        for (int modo = 0; modo < 3; modo++) {
-            Sondagem *t = sd_cria(m, (ModoSondagem)modo);
-            if (t == NULL) {
-                return 1;
-            }
-            semente = 2024; // as mesmas chaves para os três modos
-            while (sd_carga(t) < cargas[c]) {
-                sd_insere(t, sorteia(), NULL);
-            }
-            long soma = 0;
-            for (int i = 0; i < 1000; i++) { // chaves >= 1000000: nunca inseridas
-                int s;
-                sd_busca(t, 1000000 + i, &s);
-                soma += s;
-            }
-            media[modo] = soma / 1000.0;
-            sd_libera(t);
-        }
-        printf(" %.1f  | %7.1f | %6.1f | %10.1f | %5.1f\n", cargas[c], 1 / (1 - cargas[c]),
-               media[0], media[1], media[2]);
-    }
-    return 0;
-}
-// Saída:
-// busca sem sucesso: média de sondagens (m = 1009)
-// carga | 1/(1-a) | linear | quadrática | dupla
-//  0.5  |     2.0 |    2.7 |        2.1 |   2.0
-//  0.7  |     3.3 |    5.8 |        3.6 |   3.3
-//  0.9  |    10.0 |   44.9 |       10.6 |  10.4
-```
-
-```bash
-gcc ~/LPEDC/material/A357.c ~/LPEDC/material/0179-sondagem.c -o ~/LPEDC/material/A357 && ~/LPEDC/material/A357
-```
-
-**Exemplo A358 · Lápides que se acumulam**
-
-```c
-#include <stdio.h>
-#include "0179-sondagem.h"
-
-// média de sondagens de 500 buscas por chaves que não estão na tabela
-double media_sem_sucesso(const Sondagem *t) {
-    long soma = 0;
-    for (int i = 0; i < 500; i++) {
-        int s;
-        sd_busca(t, 900000 + i, &s);
-        soma += s;
-    }
-    return soma / 500.0;
-}
-
-void relata(const char *quando, const Sondagem *t) {
-    printf("%-23s chaves %3d | lápides %3d | busca sem sucesso: %5.1f sondagens\n", quando,
-           sd_tamanho(t), sd_lapides(t), media_sem_sucesso(t));
-}
-
-int main(void) {
-    int m = 211;
-    Sondagem *t = sd_cria(m, SD_DUPLA);
-    if (t == NULL) {
-        return 1;
-    }
-    int presentes[100]; // as 100 chaves que estão na tabela agora
-    for (int i = 0; i < 100; i++) {
-        presentes[i] = i * 37 + 1;
-        sd_insere(t, presentes[i], NULL);
-    }
-    relata("inicial:", t);
-
-    int proxima = 10000; // troca 400 vezes: sai uma chave antiga, entra uma nova
-    for (int rodada = 1; rodada <= 400; rodada++) {
-        int k = (rodada * 7) % 100;
-        sd_remove(t, presentes[k]);
-        presentes[k] = proxima;
-        proxima += 13;
-        sd_insere(t, presentes[k], NULL);
-        if (rodada == 100 || rodada == 400) {
-            char rotulo[32];
-            snprintf(rotulo, sizeof rotulo, "depois de %d trocas:", rodada);
-            relata(rotulo, t);
-        }
-    }
-
-    Sondagem *nova = sd_cria(m, SD_DUPLA); // reconstruir: reinsere só as chaves vivas
-    if (nova == NULL) {
-        sd_libera(t);
-        return 1;
-    }
-    for (int i = 0; i < 100; i++) {
-        sd_insere(nova, presentes[i], NULL);
-    }
-    sd_libera(t);
-    relata("depois de reconstruir:", nova);
-    sd_libera(nova);
-    return 0;
-}
-// Saída:
-// inicial:                chaves 100 | lápides   0 | busca sem sucesso:   2.4 sondagens
-// depois de 100 trocas:   chaves 100 | lápides  68 | busca sem sucesso:   5.0 sondagens
-// depois de 400 trocas:   chaves 100 | lápides 111 | busca sem sucesso: 211.0 sondagens
-// depois de reconstruir:  chaves 100 | lápides   0 | busca sem sucesso:   2.8 sondagens
-```
-
-```bash
-gcc ~/LPEDC/material/A358.c ~/LPEDC/material/0179-sondagem.c -o ~/LPEDC/material/A358 && ~/LPEDC/material/A358
-```
+- [`A357.c`](material/A357.c): Medindo os agrupamentos
+- [`A358.c`](material/A358.c): Lápides que se acumulam
 
 ### Exercícios
 
@@ -2252,88 +1555,80 @@ gcc ~/LPEDC/material/E1074.c ~/LPEDC/material/0179-sondagem.c -o ~/LPEDC/materia
 
 ### Conceito
 
-Uma ordenação que só compara pares de elementos faz da ordem de n log n
-comparações no pior caso (módulo 17). O módulo 18 mostrou que, quando a chave
-é um inteiro num intervalo curto, como uma nota de 0 a 10, dá para ordenar
-sem comparar ninguém com ninguém. Aqui entra mais um método desse tipo, e com
-ele uma pergunta que aparece em todo sistema real: como ordenar por mais de
-um critério, "pela nota e, quem empatar, pelo nome"?
+Uma ordenação que só compara pares de elementos faz da ordem de n log n comparações no pior caso
+(módulo 17). O módulo 18 mostrou outra saída: quando a chave é um inteiro num intervalo curto,
+como uma nota de 0 a 10, dá para ordenar sem comparar nenhum par. Aqui entra mais um método
+desse tipo. Com ele você aprende também a ordenar por mais de um critério, como "pela nota e,
+quem empatar, pelo nome", que é o que todo sistema real precisa fazer.
 
-Imagine o pombal de um correio antigo: uma parede de escaninhos numerados,
-um para cada rua. O carteiro pega cada carta e a põe no escaninho da rua dela,
-sem comparar uma carta com outra. Depois esvazia os escaninhos da esquerda
-para a direita, e as cartas saem agrupadas por rua. Esse é o **pigeonhole
-sort** (ordenação por casas de pombo): para chaves inteiras num intervalo
-`[min, max]`, ele cria uma **casa** para cada valor possível, `r = max - min +
-1` casas ao todo.
+Imagine o pombal de um correio antigo: uma parede de escaninhos numerados, um para cada rua. O
+carteiro pega cada carta e a põe no escaninho da rua dela, sem comparar uma carta com outra.
+Depois esvazia os escaninhos da esquerda para a direita, e as cartas saem agrupadas por rua.
+Esse é o **pigeonhole sort** (ordenação por casas de pombo). Ele serve para chaves inteiras num
+intervalo `[min, max]`. Ele cria uma **casa** para cada valor possível, o que dá
+`r = max - min + 1` casas ao todo.
 
-O método tem duas passadas. Na primeira, cada registro entra **no fim da
-fila** da casa da sua chave, a casa de índice `chave - min`. Na segunda, você
-percorre as casas em ordem e tira os registros de cada fila, na ordem em que
-entraram. A primeira passada custa O(n) e a segunda passa pelas `r` casas e
-pelos `n` registros, então o total é **O(n + r)**. Se `r` for pequeno perto de
-`n`, o custo é linear. Com notas de 0 a 10, `r` é 11, qualquer que seja o
-tamanho da turma.
+O método tem duas passadas. Na primeira, cada registro entra **no fim da fila** da casa da sua
+chave, que é a casa de índice `chave - min`. Na segunda, você passa pelas casas em ordem e tira
+os registros de cada fila, na ordem em que entraram. A primeira passada custa O(n), porque olha
+cada registro uma vez. A segunda passa pelas `r` casas e pelos `n` registros. Então o total é
+**O(n + r)**. Se `r` for pequeno perto de `n`, o custo é linear. Com notas de 0 a 10, `r` é 11,
+seja qual for o tamanho da turma.
 
-O pigeonhole é primo do **counting sort** do assunto 0120. O counting só **conta**
-quantas chaves há de cada valor e calcula a posição final de cada uma; ele
-nem precisa guardar os registros em casas. O pigeonhole **guarda os
-registros**, e cada casa é uma fila. É essa fila que dá ao pigeonhole a
-propriedade da segunda metade do assunto.
+O pigeonhole é parecido com o **counting sort** do assunto 0120. O counting só **conta** quantas
+chaves há de cada valor e calcula a posição final de cada uma. Ele nem precisa guardar os
+registros em casas. Já o pigeonhole **guarda os registros**, e cada casa é uma fila. É essa fila
+que torna o pigeonhole estável, como você vê a seguir.
 
-Uma ordenação é **estável** quando registros com chaves iguais saem na mesma
-ordem relativa em que entraram (ZIVIANI, 2010). Se Ana e Elisa tiraram 7 e
-Ana vinha antes na lista, numa ordenação estável Ana continua antes. O
-pigeonhole é estável porque cada casa é uma fila: quem entra primeiro sai
-primeiro. A tabela mostra os métodos clássicos:
+Uma ordenação é **estável** quando registros com chaves iguais saem na mesma ordem em que
+entraram, um em relação ao outro (ZIVIANI, 2010). Exemplo: Ana e Elisa tiraram 7, e Ana vinha
+antes na lista. Numa ordenação estável, Ana continua antes de Elisa. O pigeonhole é estável
+porque cada casa é uma fila: quem entra primeiro sai primeiro. A tabela separa os métodos
+clássicos:
 
 | Estáveis | Não estáveis |
 | --- | --- |
 | bubble, inserção, merge sort, counting, radix (LSD), bucket (com filas), pigeonhole | seleção, shell sort, quick sort, heapsort |
 
-Dois da coluna da esquerda dependem de um detalhe de código. O merge sort é
-estável se, no empate, pegar primeiro o elemento da metade esquerda. A
-inserção é estável se deslocar só quem é **estritamente** maior que o
-elemento sendo inserido. Os da coluna da direita perdem a estabilidade porque
-trocam elementos distantes: a seleção, por exemplo, troca o menor com o
-primeiro da parte não ordenada e pode jogar um registro para depois de outro
-de chave igual (ZIVIANI, 2010).
+Dois métodos da coluna da esquerda dependem de um detalhe de código. O merge sort é estável se,
+no empate, pegar primeiro o elemento da metade esquerda. A inserção é estável se deslocar só
+quem é **estritamente** maior que o elemento que está sendo inserido. Os da coluna da direita
+perdem a estabilidade porque trocam elementos distantes. A seleção, por exemplo, troca o menor
+com o primeiro da parte não ordenada. Essa troca pode jogar um registro para depois de outro de
+chave igual (ZIVIANI, 2010).
 
-A **chave composta** junta vários campos em ordem de prioridade, como "nota
-e, no empate, nome". O primeiro jeito de ordenar por ela é um **comparador
-composto**: uma função que compara o campo principal e, só quando ele empata,
-compara o secundário. É o jeito de usar o `qsort` da biblioteca padrão, que
-recebe o comparador por ponteiro para função e não garante estabilidade; o
-desempate tem de estar escrito no comparador (CPPREFERENCE, s.d.).
+A **chave composta** junta vários campos em ordem de prioridade, como "nota e, no empate, nome".
+O primeiro jeito de ordenar por ela é um **comparador composto**: uma função que compara o campo
+principal e, só quando ele empata, compara o secundário. É assim que se usa o `qsort` da
+biblioteca padrão. Ele recebe o comparador por ponteiro para função e não garante estabilidade.
+Por isso o desempate tem de estar escrito no comparador (CPPREFERENCE, s.d.).
 
-O segundo jeito usa várias passadas de um método estável, **da chave menos
-importante para a mais importante**. Para "nota e, no empate, nome", ordene
-primeiro pelo nome e depois, com um método estável, pela nota. A última passada
-decide a ordem principal; como ela é estável, quem empata na nota mantém a
-ordem que a passada anterior deixou, e essa ordem é a do nome. É o mesmo
-raciocínio do radix LSD, que ordena dígito a dígito começando pelo menos
-significativo (CORMEN et al., 2024).
+O segundo jeito usa várias passadas de um método estável, **da chave menos importante para a
+mais importante**. Para "nota e, no empate, nome", ordene primeiro pelo nome. Depois ordene pela
+nota, com um método estável. A última passada decide a ordem principal. Como ela é estável, quem
+empata na nota mantém a ordem que a passada anterior deixou, que é a do nome. O radix LSD usa o
+mesmo raciocínio: ordena dígito a dígito, começando pelo menos significativo (CORMEN et al.,
+2024).
 
-O pigeonhole tem um limite: a memória cresce com `r`, não com `n`. Ordenar
-por CPF, que tem 11 dígitos, pediria 100 bilhões de casas para poucos
-registros. Para chaves grandes, o caminho é o radix do assunto 0121, que quebra a
-chave em dígitos e usa poucas casas por passada.
+O pigeonhole tem um limite: a memória cresce com `r`, não com `n`. Ordenar por CPF, que tem 11
+dígitos, pediria 100 bilhões de casas, mesmo para poucos registros. Para chaves grandes, use o
+radix do assunto 0121, que quebra a chave em dígitos e usa poucas casas por passada.
 
 > [!WARNING]
-> Nas passadas em sequência, a ordem é **da menos importante para a mais
-> importante**: para "por cidade e, dentro dela, por nota", ordene pela nota e
-> por último pela cidade. E a última passada **tem** que ser estável.
+> Nas passadas em sequência, a ordem é **da menos importante para a mais importante**. Para "por
+> cidade e, dentro dela, por nota", ordene pela nota e por último pela cidade. E a última
+> passada **tem** que ser estável.
 
-### Exemplos de uso
+### Exemplo
 
-Uma professora ordena a turma pela nota do simulado (0 a 10), e quem empata
-fica na ordem da chamada. A chamada já está em ordem de nome, então uma
-passada estável pela nota entrega a chave composta (nota, nome):
+Uma professora ordena a turma pela nota do simulado (0 a 10), e quem empata fica na ordem da
+chamada. A chamada já está em ordem de nome. Então uma passada estável pela nota já dá a ordem
+da chave composta (nota, nome):
 
 <p align="center"><img src="material/0180-ideia.svg" alt="Diagrama da ideia: Pigeonhole e chave composta" width="858"></p>
 
-No `pombal.c`, a casa é uma fila de índices em três vetores (`primeiro`,
-`ultimo` e `prox`), sem `malloc` por aluno. As duas passadas:
+No `pombal.c`, a casa é uma fila de índices guardada em três vetores (`primeiro`, `ultimo` e
+`prox`), sem `malloc` por aluno. As duas passadas:
 
 ```c
     for (int i = 0; i < n; i++) { // 1. cada aluno entra no fim da fila da sua casa
@@ -2354,7 +1649,7 @@ No `pombal.c`, a casa é uma fila de índices em três vetores (`primeiro`,
     }
 ```
 
-O programa compara com a seleção:
+O programa compara o pigeonhole com a seleção:
 
 ```c
 #include <stdio.h>
@@ -2386,149 +1681,16 @@ int main(void) {
 // Seleção:    Fabio(3) Bruno(5) Diego(5) Hugo(5) Elisa(7) Ana(7) Gabi(9) Carla(9)
 ```
 
-Na seleção, a Elisa passou na frente da Ana: na primeira volta, o Fabio trocou
-com a Ana, que foi parar depois da Elisa. O fluxograma tem as duas passadas,
-sem comparação entre alunos:
+Na seleção, a Elisa passou na frente da Ana. Na primeira volta, o Fabio trocou de lugar com a
+Ana, que foi parar depois da Elisa. O fluxograma mostra as duas passadas, sem comparação entre
+alunos:
 
 <p align="center"><img src="material/0180-fluxograma.svg" alt="Fluxograma: Pigeonhole e chave composta" width="570"></p>
 
-**Exemplo A359 · A tabela do campeonato com qsort**
+Mais exemplos para rodar:
 
-```c
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-
-typedef struct {
-    char nome[16];
-    int pontos, vitorias, saldo, gols_pro;
-} Time;
-
-// chave composta: pontos, vitórias, saldo e gols pró (do maior para o
-// menor) e, se empatar em tudo, o nome em ordem alfabética
-int compara(const void *a, const void *b) {
-    const Time *x = a;
-    const Time *y = b;
-    if (x->pontos != y->pontos) {
-        return y->pontos - x->pontos; // maior primeiro: y - x
-    }
-    if (x->vitorias != y->vitorias) {
-        return y->vitorias - x->vitorias;
-    }
-    if (x->saldo != y->saldo) {
-        return y->saldo - x->saldo;
-    }
-    if (x->gols_pro != y->gols_pro) {
-        return y->gols_pro - x->gols_pro;
-    }
-    return strcmp(x->nome, y->nome); // o desempate final deixa a ordem total
-}
-
-int main(void) {
-    Time t[] = {
-        {"Ipiranga", 20, 6, 8, 19},  {"Aleixo", 23, 7, 10, 22}, {"Coroado", 20, 6, 8, 21},
-        {"Flores", 20, 5, 12, 25},   {"Japiim", 23, 7, 10, 22}, {"Educandos", 17, 5, 1, 15},
-    };
-    int n = 6;
-    qsort(t, (size_t)n, sizeof(Time), compara);
-    printf("   %-10s %3s %3s %4s %3s\n", "time", "P", "V", "SG", "GP");
-    for (int i = 0; i < n; i++) {
-        printf("%d. %-10s %3d %3d %4d %3d\n", i + 1, t[i].nome, t[i].pontos, t[i].vitorias,
-               t[i].saldo, t[i].gols_pro);
-    }
-    return 0;
-}
-// Saída:
-//    time         P   V   SG  GP
-// 1. Aleixo      23   7   10  22
-// 2. Japiim      23   7   10  22
-// 3. Coroado     20   6    8  21
-// 4. Ipiranga    20   6    8  19
-// 5. Flores      20   5   12  25
-// 6. Educandos   17   5    1  15
-```
-
-```bash
-gcc ~/LPEDC/material/A359.c ~/LPEDC/material/0180-pombal.c -o ~/LPEDC/material/A359 && ~/LPEDC/material/A359
-```
-
-**Exemplo A360 · Duas passadas estáveis viram uma chave composta**
-
-```c
-#include <stdio.h>
-#include "0180-pombal.h"
-
-// inserção pela turma (estável), para a segunda passada
-void insercao_por_turma(Aluno *v, int n) {
-    for (int i = 1; i < n; i++) {
-        Aluno x = v[i];
-        int j = i - 1;
-        while (j >= 0 && v[j].turma > x.turma) {
-            v[j + 1] = v[j];
-            j--;
-        }
-        v[j + 1] = x;
-    }
-}
-
-// seleção pela turma (não estável), para comparar
-void selecao_por_turma(Aluno *v, int n) {
-    for (int i = 0; i < n - 1; i++) {
-        int m = i;
-        for (int j = i + 1; j < n; j++) {
-            if (v[j].turma < v[m].turma) {
-                m = j;
-            }
-        }
-        Aluno t = v[i];
-        v[i] = v[m];
-        v[m] = t;
-    }
-}
-
-void mostra(const Aluno *v, int n) {
-    for (int i = 0; i < n; i++) {
-        printf(" %d:%s(%d)", v[i].turma, v[i].nome, v[i].nota);
-    }
-    printf("\n");
-}
-
-int main(void) {
-    Aluno chamada[] = {
-        {"Ana", 7, 1},   {"Bruno", 5, 2}, {"Carla", 9, 1}, {"Diego", 5, 1},
-        {"Elisa", 7, 2}, {"Fabio", 3, 2}, {"Gabi", 9, 2},  {"Hugo", 5, 1},
-    };
-    int n = 8;
-    Aluno a[8], b[8];
-    for (int i = 0; i < n; i++) {
-        a[i] = chamada[i];
-    }
-    // objetivo: por turma e, dentro da turma, por nota
-    if (pb_pigeonhole(a, n, 0, 10) != 0) { // 1ª passada: a chave secundária
-        return 1;
-    }
-    for (int i = 0; i < n; i++) {
-        b[i] = a[i];
-    }
-    printf("1ª passada (nota): ");
-    mostra(a, n);
-    insercao_por_turma(a, n); // 2ª passada: a principal, com método estável
-    printf("2ª estável (turma):");
-    mostra(a, n);
-    selecao_por_turma(b, n); // a mesma 2ª passada com a seleção
-    printf("2ª com seleção:    ");
-    mostra(b, n);
-    return 0;
-}
-// Saída:
-// 1ª passada (nota):  2:Fabio(3) 2:Bruno(5) 1:Diego(5) 1:Hugo(5) 1:Ana(7) 2:Elisa(7) 1:Carla(9) 2:Gabi(9)
-// 2ª estável (turma): 1:Diego(5) 1:Hugo(5) 1:Ana(7) 1:Carla(9) 2:Fabio(3) 2:Bruno(5) 2:Elisa(7) 2:Gabi(9)
-// 2ª com seleção:     1:Diego(5) 1:Hugo(5) 1:Ana(7) 1:Carla(9) 2:Fabio(3) 2:Elisa(7) 2:Bruno(5) 2:Gabi(9)
-```
-
-```bash
-gcc ~/LPEDC/material/A360.c ~/LPEDC/material/0180-pombal.c -o ~/LPEDC/material/A360 && ~/LPEDC/material/A360
-```
+- [`A359.c`](material/A359.c): A tabela do campeonato com qsort
+- [`A360.c`](material/A360.c): Duas passadas estáveis viram uma chave composta
 
 ### Exercícios
 
@@ -2623,71 +1785,64 @@ gcc ~/LPEDC/material/E1079.c ~/LPEDC/material/0180-pombal.c -o ~/LPEDC/material/
 
 ### Conceito
 
-Um sistema de verdade raramente cabe numa estrutura só. A recepção de um
-posto de saúde responde a três perguntas o dia inteiro: "esse CPF já tem
-cadastro?", "qual a próxima consulta depois das 8h45?" e "a paciente
-desmarcou; quem estava esperando?". Cada pergunta tem uma estrutura do módulo
-que a responde bem, e o trabalho deste assunto é fazer as três funcionarem
-juntas sem que uma desarrume a outra.
+Um sistema de verdade raramente usa uma estrutura só. A recepção de um posto de saúde responde a
+três perguntas o dia inteiro: "esse CPF já tem cadastro?", "qual a próxima consulta depois das
+8h45?" e "a paciente desmarcou; quem estava esperando?". Para cada pergunta há uma estrutura do
+módulo que responde bem. Aqui você faz as três funcionarem juntas, sem que uma atrapalhe a
+outra.
 
-A primeira pergunta é uma busca exata: dado um CPF, ache o paciente. Não
-interessa a ordem dos CPFs, só achar rápido. Isso pede uma **tabela hash**,
-aqui com a **dispersão dupla** do assunto 0179, que dá busca em O(1) em média. O
-tamanho escolhido é `m = 101`, um primo, como a dispersão dupla pede, e a
-tabela fica com menos da metade ocupada, o que mantém as sondagens poucas
-(CORMEN et al., 2024, cap. 11).
+A primeira pergunta é uma busca exata: dado um CPF, ache o paciente. A ordem dos CPFs não
+interessa, só achar rápido. Para isso serve uma **tabela hash**, aqui com a **dispersão dupla**
+do assunto 0179, que busca em O(1) em média. O tamanho escolhido é `m = 101`, um primo, como a
+dispersão dupla pede. A tabela fica com menos da metade ocupada, e por isso as sondagens são
+poucas (CORMEN et al., 2024, cap. 11).
 
-A segunda pergunta é de ordem: "a próxima depois de tal hora". Uma hash não
-responde isso, porque ela espalha as chaves de propósito. Os horários vão
-então para uma **rubro-negra clássica** com sentinela, a do assunto 0177, com a hora
-escrita como número no formato HHMM (8h45 vira 845). Marcar um horário custa
-O(log n). Para achar a próxima consulta, você usa o **teto** da hora pedida,
-o menor horário maior ou igual a ela. Se esse horário estiver vago, você
-segue pelo **sucessor** do assunto 0175 até achar um ocupado (CORMEN et al., 2024,
-cap. 13).
+A segunda pergunta é de ordem: "a próxima depois de tal hora". Uma hash não responde isso,
+porque ela espalha as chaves de propósito. Por isso os horários vão para uma **rubro-negra
+clássica** com sentinela, a do assunto 0177. A hora é escrita como número no formato HHMM (8h45
+vira 845). Marcar um horário custa O(log n). Para achar a próxima consulta, você usa o **teto**
+da hora pedida, quer dizer, o menor horário maior ou igual a ela. Se esse horário estiver vago,
+você segue pelo **sucessor** do assunto 0175 até achar um ocupado (CORMEN et al., 2024, cap.
+13).
 
-A terceira pergunta é de chegada: quem pediu primeiro tem a vez. A **fila de
-espera** é a lista dupla circular com sentinela do assunto 0174. O paciente entra no
-fim; sai do começo quando um horário vaga, ou do meio se desistir. Graças à
-sentinela, nenhuma dessas saídas tem caso especial (CORMEN et al., 2024, cap.
-10).
+A terceira pergunta é de chegada: quem pediu primeiro é atendido primeiro. A **fila de espera**
+é a lista dupla circular com sentinela do assunto 0174. O paciente entra no fim. Ele sai do
+começo quando um horário vaga, ou do meio se desistir. Por causa da sentinela, nenhuma dessas
+saídas tem caso especial (CORMEN et al., 2024, cap. 10).
 
-O ponto delicado é a ligação entre as três. Elas conversam por **chaves**, não
-por ponteiros: o nó da árvore guarda o CPF de quem marcou, o paciente na hash
-guarda o horário dele, e a fila guarda CPFs. Isso importa porque as
-estruturas mexem nos próprios nós. Uma rotação na rubro-negra muda quem é
-filho de quem, e uma sondagem pode pôr o paciente numa posição diferente da
-inicial. Se uma estrutura guardasse um ponteiro para dentro da outra, essas
-mudanças poderiam deixá-lo apontando para o lugar errado. Com chaves, cada
-estrutura faz o que quiser por dentro, e a outra continua achando o dado pela
-chave.
+A parte que pede cuidado é a ligação entre as três. Uma estrutura se refere à outra por
+**chaves**, não por ponteiros: o nó da árvore guarda o CPF de quem marcou, o paciente na hash
+guarda o horário dele, e a fila guarda CPFs. O motivo é que cada estrutura mexe nos próprios
+nós. Uma rotação na rubro-negra muda quem é filho de quem. Uma sondagem pode pôr o paciente numa
+posição diferente da inicial. Se uma estrutura guardasse um ponteiro para dentro da outra, essas
+mudanças poderiam deixar o ponteiro apontando para o lugar errado. Com chaves, cada estrutura
+muda por dentro como precisar, e a outra continua achando o dado pela chave.
 
-Falta decidir o que acontece com um horário desmarcado sem ninguém na espera.
-A rubro-negra do assunto 0177 não implementou a remoção, então o nó continua na
-árvore com `cpf = 0`, marcando o **horário vago**. É a mesma ideia da lápide
-da hash: a posição existe, mas não guarda ninguém.
+Falta decidir o que acontece com um horário desmarcado quando não há ninguém na espera. A
+rubro-negra do assunto 0177 não tem remoção. Então o nó continua na árvore com `cpf = 0`,
+marcando o **horário vago**. É a mesma ideia da lápide da hash: a posição existe, mas não guarda
+ninguém.
 
-Por fim, o cliente não precisa saber de nada disso. O `agenda.h` só declara
-`typedef struct Agenda Agenda`, sem mostrar os campos. Isso é um **tipo
-opaco**: o programa da recepção usa a agenda só pelas funções do `.h`, e você
-pode trocar a rubro-negra por uma AVL sem mudar uma linha dele (CELES;
-CERQUEIRA; RANGEL, 2016).
+Por fim, o programa que usa a agenda não precisa saber de nada disso. O `agenda.h` só declara
+`typedef struct Agenda Agenda`, sem mostrar os campos. Isso é um **tipo opaco**: o programa da
+recepção usa a agenda só pelas funções do `.h`. Assim você pode trocar a rubro-negra por uma AVL
+sem mudar uma linha dele (CELES; CERQUEIRA; RANGEL, 2016).
 
 > [!WARNING]
-> Quando duas estruturas guardam a mesma informação, elas mudam **juntas**.
-> Se o cancelamento zerar só a árvore (`x->cpf`) e esquecer a hash
-> (`p->horario`), a paciente nunca mais consegue marcar.
+> Quando duas estruturas guardam a mesma informação, elas precisam mudar **juntas**. Se o
+> cancelamento zerar só a árvore (`x->cpf`) e esquecer a hash (`p->horario`), a paciente nunca
+> mais consegue marcar.
 
-### Exemplos de uso
+### Exemplo
 
-A recepção de um posto de saúde cadastra cinco pacientes. Carla marca às
-8h00, Ana às 9h00, Bruno às 10h30; Diego e Elisa esperam pelas 9h00. Ana
-desmarca e Diego assume. As estruturas depois disso:
+A recepção de um posto de saúde cadastra cinco pacientes. Carla marca às 8h00, Ana às 9h00 e
+Bruno às 10h30. Diego e Elisa esperam pelas 9h00. Depois Ana desmarca e Diego assume o horário.
+O desenho mostra as estruturas depois disso:
 
 <p align="center"><img src="material/0181-ideia.svg" alt="Diagrama da ideia: Juntando tudo" width="858"></p>
 
-O `agenda.c` reúne as três implementações (com `static`). A operação que as
-junta é o cancelamento:
+O `agenda.c` reúne as três implementações (com `static`). A operação que usa as três é o
+cancelamento:
 
 ```c
 int ag_cancela(Agenda *a, int horario) {
@@ -2762,134 +1917,15 @@ int main(void) {
 // Na fila de espera: 1
 ```
 
-O fluxograma segue o cancelamento das 9h00: a Ana fica sem horário e, como a
-fila não está vazia, o Diego assume e sai dela:
+O fluxograma segue o cancelamento das 9h00. A Ana fica sem horário. Como a fila não está vazia,
+o Diego assume o horário e sai da fila:
 
 <p align="center"><img src="material/0181-fluxograma.svg" alt="Fluxograma: Juntando tudo" width="630"></p>
 
-**Exemplo A361 · Um dia cheio, marcado em ordem**
+Mais exemplos para rodar:
 
-```c
-#include <stdio.h>
-#include "0181-agenda.h"
-
-int main(void) {
-    Agenda *a = ag_cria();
-    if (a == NULL) {
-        return 1;
-    }
-    // 44 consultas de 15 em 15 minutos, das 07:00 às 17:45, marcadas em
-    // ordem de horário: o pior caso para uma BST comum
-    int n = 0;
-    unsigned semente = 2026; // gerador simples: CPFs inventados, sempre os mesmos
-    for (int hora = 7; hora <= 17; hora++) {
-        for (int min = 0; min < 60; min += 15) {
-            semente = semente * 1103515245u + 12345u;
-            int cpf = 100000000 + (int)((semente >> 4) % 800000000u);
-            char nome[24];
-            snprintf(nome, sizeof nome, "Paciente %02d", n + 1);
-            if (ag_cadastra(a, cpf, nome)) {
-                ag_marca(a, hora * 100 + min, cpf);
-            }
-            n++;
-        }
-    }
-    ag_estatisticas(a);
-    printf("(uma BST comum, com os horários em ordem, teria altura %d)\n", n - 1);
-
-    int tarde[50];
-    int k = ag_intervalo(a, 1600, 1759, tarde, 50);
-    printf("Depois das 16h: %d consultas:", k);
-    for (int i = 0; i < k; i++) {
-        printf(" %02d:%02d", tarde[i] / 100, tarde[i] % 100);
-    }
-    printf("\n");
-    ag_libera(a);
-    return 0;
-}
-// Saída:
-// Horários na árvore: 44 (44 com consulta) | altura 7 | altura negra 4
-// Pacientes: 44 em 101 posições | média de sondagens: 1.36
-// Na fila de espera: 0
-// (uma BST comum, com os horários em ordem, teria altura 43)
-// Depois das 16h: 8 consultas: 16:00 16:15 16:30 16:45 17:00 17:15 17:30 17:45
-```
-
-```bash
-gcc ~/LPEDC/material/A361.c ~/LPEDC/material/0181-agenda.c -o ~/LPEDC/material/A361 && ~/LPEDC/material/A361
-```
-
-**Exemplo A362 · Encaixes ao longo do dia**
-
-```c
-#include <stdio.h>
-#include "0181-agenda.h"
-
-void cancela(Agenda *a, int horario) {
-    int quem = ag_cancela(a, horario);
-    printf("Cancela %02d:%02d: ", horario / 100, horario % 100);
-    if (quem > 0) {
-        printf("%s assume o horário\n", ag_nome(a, quem));
-    } else if (quem == 0) {
-        printf("ninguém na espera, o horário fica vago\n");
-    } else {
-        printf("não havia consulta\n");
-    }
-}
-
-int main(void) {
-    Agenda *a = ag_cria();
-    if (a == NULL) {
-        return 1;
-    }
-    int cpfs[] = {210000001, 210000002, 210000003, 210000004, 210000005, 210000006};
-    const char *nomes[] = {"Gil", "Ines", "Joel", "Kátia", "Luan", "Mara"};
-    for (int i = 0; i < 6; i++) {
-        ag_cadastra(a, cpfs[i], nomes[i]);
-    }
-    ag_marca(a, 1400, cpfs[0]);
-    ag_marca(a, 1430, cpfs[1]);
-    ag_marca(a, 1500, cpfs[2]);
-    ag_espera(a, cpfs[3]);
-    ag_espera(a, cpfs[4]);
-    ag_mostra_espera(a);
-
-    cancela(a, 1430); // Kátia, a primeira da fila, assume
-    cancela(a, 1400); // Luan assume
-    cancela(a, 1500); // fila vazia: vago
-    cancela(a, 1600); // nunca houve consulta
-    ag_mostra(a);
-
-    // a Mara liga e pega o horário vago das 15:00; a Kátia não pode marcar outro
-    printf("Mara marca 15:00: %s\n", ag_marca(a, 1500, cpfs[5]) ? "ok" : "recusado");
-    int h = ag_horario_de(a, cpfs[3]);
-    printf("Kátia marca 16:00: %s (já tem as %02d:%02d)\n",
-           ag_marca(a, 1600, cpfs[3]) ? "ok" : "recusado", h / 100, h % 100);
-    ag_mostra(a);
-    ag_mostra_espera(a);
-    ag_libera(a);
-    return 0;
-}
-// Saída:
-// Espera: Kátia Luan
-// Cancela 14:30: Kátia assume o horário
-// Cancela 14:00: Luan assume o horário
-// Cancela 15:00: ninguém na espera, o horário fica vago
-// Cancela 16:00: não havia consulta
-// 14:00  Luan
-// 14:30  Kátia
-// 15:00  (vago)
-// Mara marca 15:00: ok
-// Kátia marca 16:00: recusado (já tem as 14:30)
-// 14:00  Luan
-// 14:30  Kátia
-// 15:00  Mara
-// Espera: (ninguém)
-```
-
-```bash
-gcc ~/LPEDC/material/A362.c ~/LPEDC/material/0181-agenda.c -o ~/LPEDC/material/A362 && ~/LPEDC/material/A362
-```
+- [`A361.c`](material/A361.c): Um dia cheio, marcado em ordem
+- [`A362.c`](material/A362.c): Encaixes ao longo do dia
 
 ### Exercícios
 
@@ -3606,11 +2642,10 @@ Quantas vezes você precisou de um `if` para tratar uma ponta?
 
 <details><summary>Resposta</summary>
 
-**[ 5 10 40 ]** e, de trás, **[ 40 10 5 ]**. Nenhum `if`: a inserção no
-começo é "depois da sentinela", a remoção do último é `sent_remove(L,
-L->nil.ant)` e a inserção no fim é "depois do último". Caminho: faça as
-operações uma a uma desenhando os quatro ponteiros de cada inserção e os dois
-de cada remoção.
+**[ 5 10 40 ]** e, de trás, **[ 40 10 5 ]**. Nenhum `if`. Inserir no começo é inserir "depois da
+sentinela". Remover o último é `sent_remove(L, L->nil.ant)`. Inserir no fim é inserir "depois do
+último". Para chegar à resposta, faça as operações uma a uma e desenhe os quatro ponteiros de
+cada inserção e os dois de cada remoção.
 
 </details>
 
@@ -3621,12 +2656,12 @@ profundidade do 33, a altura da árvore e o fator de balanceamento do 20?
 
 <details><summary>Resposta</summary>
 
-Sucessor de 35: **40** (caso 2: sobe por 30 e 20, que foram alcançados pela
-direita, até o 40, alcançado pela esquerda). Antecessor de 40: **35** (o
-máximo da esquerda). Sucessor de 30: **33** (o mínimo da subárvore do 35).
-Antecessor de 25: **20** (sobe: 25 é filho esquerdo do 30, que é filho
-direito do 20). Grau do 30: **2**; profundidade do 33: **4**; altura: **4**;
-fator do 20: altura(10) - altura(30) = 0 - 2 = **-2**. Confira com `arvpai.h`.
+Sucessor de 35: **40**. É o caso 2: a subida passa por 30 e 20, aos quais você chega vindo da
+direita, e para no 40, ao qual você chega vindo da esquerda. Antecessor de 40: **35** (o máximo
+da subárvore esquerda). Sucessor de 30: **33** (o mínimo da subárvore do 35). Antecessor de 25:
+**20**. Aqui você sobe: 25 é filho esquerdo do 30, que é filho direito do 20. Grau do 30: **2**.
+Profundidade do 33: **4**. Altura: **4**. Fator do 20: altura(10) - altura(30) = 0 - 2 = **-2**.
+Confira com `arvpai.h`.
 
 </details>
 
@@ -3636,11 +2671,10 @@ qual é a pré-ordem no fim?
 
 <details><summary>Resposta</summary>
 
-Tirar 1: **0** rotações; tirar 2: **0**; tirar 3: **1** (o 4 fica sem
-filhos à esquerda e com a subárvore do 6, de altura 1, à direita: fator -2,
-filho 6 com fator 0, rotação simples à esquerda). Pré-ordem final:
-**6 4 5 7**. Repare no fator 0 do filho: só a remoção produz esse caso, e ele
-pede a rotação simples.
+Tirar o 1: **0** rotações. Tirar o 2: **0**. Tirar o 3: **1**. Nessa hora o 4 fica sem filho à
+esquerda e com a subárvore do 6, de altura 1, à direita. O fator dele é -2 e o filho 6 tem fator
+0, o que pede rotação simples à esquerda. Pré-ordem final: **6 4 5 7**. Repare no fator 0 do
+filho: só a remoção produz esse caso, e ele pede a rotação simples.
 
 </details>
 
@@ -3649,10 +2683,10 @@ altura 5? Quantas rotações a remoção da maior chave faz nessa árvore?
 
 <details><summary>Resposta</summary>
 
-N(h) = N(h - 1) + N(h - 2) + 1, com N(0) = 1 e N(1) = 2: 1, 2, 4, 7, 12,
-**20**. É a árvore de Fibonacci do E1056. Tirar a maior chave dela faz **2**
-rotações: em geral, ⌊h/2⌋, uma a cada dois níveis, porque cada conserto
-encurta a subárvore e passa o desequilíbrio para o avô.
+A conta é N(h) = N(h - 1) + N(h - 2) + 1, com N(0) = 1 e N(1) = 2. Isso dá 1, 2, 4, 7, 12,
+**20**. É a árvore de Fibonacci do E1056. Tirar a maior chave dela faz **2** rotações. Em geral
+são ⌊h/2⌋, uma a cada dois níveis, porque cada conserto encurta a subárvore e passa o
+desequilíbrio para o avô.
 
 </details>
 
@@ -3662,11 +2696,10 @@ caso do conserto, quantas rotações houve, qual é a altura e a altura negra?
 
 <details><summary>Resposta</summary>
 
-Pré-ordem **4 2\* 1 3 6\* 5 7 8\***. Caso 1: **3** vezes; caso 2: **0**; caso
-3: **4** vezes, portanto **4** rotações. Altura **3**, altura negra **2**.
-Com chaves crescentes, o novo nó sempre fica "em linha" com o pai e o avô
-(filho direito de filho direito): nunca há triângulo, então o caso 2 não
-aparece. Confira com `T->casos` do `vermelhopreto.h`.
+Pré-ordem **4 2\* 1 3 6\* 5 7 8\***. Caso 1: **3** vezes. Caso 2: **0**. Caso 3: **4** vezes, e
+por isso **4** rotações. Altura **3**, altura negra **2**. Com chaves crescentes, o nó novo
+sempre fica "em linha" com o pai e o avô (filho direito de filho direito). Nunca há triângulo,
+então o caso 2 não aparece. Confira com `T->casos` do `vermelhopreto.h`.
 
 </details>
 
@@ -3676,10 +2709,10 @@ nós?
 
 <details><summary>Resposta</summary>
 
-Maior: h ≤ 2 log₂(1001) ≈ 19,9, então no máximo **19**. Menor: a de qualquer
-árvore binária com 1000 nós, ⌈log₂(1001)⌉ - 1 = **9**. Com altura negra 4 a
-árvore tem pelo menos 2⁴ - 1 = **15** nós, então **não** pode ter 12. O A353
-mede: 1000 chaves crescentes dão altura 16.
+Maior: h ≤ 2 log₂(1001) ≈ 19,9, então a altura é no máximo **19**. Menor: é a de qualquer árvore
+binária com 1000 nós, ⌈log₂(1001)⌉ - 1 = **9**. Com altura negra 4, a árvore tem pelo menos 2⁴ -
+1 = **15** nós, então **não** pode ter 12. O A353 mede um caso real: 1000 chaves crescentes dão
+altura 16.
 
 </details>
 
@@ -3689,10 +2722,10 @@ para k = 1001?
 
 <details><summary>Resposta</summary>
 
-Divisão: 1000 % 16 = **8**; 1001 % 16 = **9** (chaves vizinhas, baldes
-vizinhos). Multiplicação: os 4 bits altos de (1000 · s) mod 2³² dão **0**; para
-1001, **10**. A multiplicação espalha chaves vizinhas para longe uma da outra,
-mas não promete evitar o balde 0. Confira com `esp_mult_desloca`.
+Divisão: 1000 % 16 = **8** e 1001 % 16 = **9**. Chaves vizinhas caem em baldes vizinhos.
+Multiplicação: os 4 bits altos de (1000 · s) mod 2³² dão **0**. Para 1001, dão **10**. A
+multiplicação joga chaves vizinhas para longe uma da outra, mas nada impede que uma chave caia
+no balde 0. Confira com `esp_mult_desloca`.
 
 </details>
 
@@ -3702,11 +2735,10 @@ mas não promete evitar o balde 0. Confira com `esp_mult_desloca`.
 
 <details><summary>Resposta</summary>
 
-Linear: 4, 5, 6, 7, 8; a 48 faz **5** sondagens. Quadrática: 4, 5, 8, 2
-(4 + 9 = 13, mod 11) e 9 (4 + 16 = 20, mod 11); a 48 também faz **5**. As
-posições mudam, mas como todas começam no 4, a quadrática repete a mesma
-trilha para todas: agrupamento secundário. Só a dispersão dupla separaria as
-trilhas.
+Linear: 4, 5, 6, 7, 8. A 48 faz **5** sondagens. Quadrática: 4, 5, 8, 2 (4 + 9 = 13, mod 11) e 9
+(4 + 16 = 20, mod 11). A 48 também faz **5**. As posições mudam. Mas, como todas começam no 4, a
+quadrática repete a mesma trilha para todas: é o agrupamento secundário. Só a dispersão dupla
+separaria as trilhas.
 
 </details>
 
@@ -3716,10 +2748,9 @@ diga por que h₂(k) = k mod 10 (sem o 1) seria um erro.
 
 <details><summary>Resposta</summary>
 
-Posições **0, 4, 5, 6 e 7**, com 1, 2, 2, 2 e 2 sondagens (passos 3, 4, 5, 6
-e 7 a partir do 0). Sem o `+ 1`, as chaves terminadas em 0 (como 110) teriam
-passo **0**: a sequência ficaria parada na mesma posição e a inserção
-falharia com a tabela quase vazia.
+Posições **0, 4, 5, 6 e 7**, com 1, 2, 2, 2 e 2 sondagens (passos 3, 4, 5, 6 e 7 a partir do 0).
+Sem o `+ 1`, as chaves terminadas em 0 (como 110) teriam passo **0**. A sequência ficaria parada
+na mesma posição, e a inserção falharia com a tabela quase vazia.
 
 </details>
 
@@ -3730,12 +2761,11 @@ por vez, quais passadas você faz e em que ordem? E com `qsort`?
 
 <details><summary>Resposta</summary>
 
-Da chave menos importante para a mais importante: **nota (decrescente),
-depois curso, depois cidade**, todas com método estável (inserção, merge,
-counting ou pigeonhole, se o intervalo for pequeno). Com `qsort`, **uma
-passada** com um comparador composto: compara cidade; se empatar, curso; se
-empatar, a nota ao contrário. Como o `qsort` não é estável, um último
-desempate (nome ou matrícula) deixa a ordem determinada.
+Você vai da chave menos importante para a mais importante: **nota (decrescente), depois curso,
+depois cidade**. Todas as passadas usam método estável (inserção, merge, counting ou pigeonhole,
+se o intervalo for pequeno). Com `qsort` basta **uma passada** com um comparador composto: ele
+compara a cidade; se empatar, o curso; se empatar, a nota ao contrário. Como o `qsort` não é
+estável, acrescente um último desempate (nome ou matrícula) para a ordem ficar sempre a mesma.
 
 </details>
 
@@ -3746,21 +2776,20 @@ listar k consultas de um intervalo?
 
 <details><summary>Resposta</summary>
 
-Cadastrar: **O(1)** em média (a carga fica abaixo de 1/2). Marcar: **O(log
-c)** na rubro-negra, mais O(1) na hash; se o paciente estava na fila,
-`ag_marca` ainda o procura nela, **O(f)**. Próxima consulta: **O(log c)** se
-não houver horários vagos no caminho (teto + sucessor). Cancelar: O(log c) +
-O(1) + a marcação do primeiro da fila. Intervalo: **O(log c + k)**.
+Cadastrar: **O(1)** em média, porque a carga fica abaixo de 1/2. Marcar: **O(log c)** na
+rubro-negra, mais O(1) na hash. Se o paciente estava na fila, `ag_marca` ainda o procura nela, o
+que custa **O(f)**. Próxima consulta: **O(log c)** se não houver horários vagos no caminho
+(teto + sucessor). Cancelar: O(log c) + O(1) + a marcação do primeiro da fila. Intervalo:
+**O(log c + k)**.
 
 </details>
 
 ## Questões no estilo da prova
 
-Questões objetivas no formato da Prova de Conhecimentos do PPGI: uma
-alternativa certa. Quando o enunciado não disser outra coisa, a raiz fica no
-nível 1 e a folha tem altura 1. É o contrário da convenção do módulo (raiz no
-nível 0 e folha com altura 0, assunto 0175), de propósito: treina conferir a
-convenção do enunciado antes de contar.
+Questões objetivas no formato da Prova de Conhecimentos do PPGI, com uma alternativa certa.
+Quando o enunciado não disser outra coisa, a raiz fica no nível 1 e a folha tem altura 1. É o
+contrário da convenção do módulo (raiz no nível 0 e folha com altura 0, assunto 0175). Isso é de
+propósito: você treina conferir a convenção do enunciado antes de contar.
 
 **1.** A lista duplamente encadeada abaixo é circular, com nó sentinela
 (`nil`). A função remove o nó `x`, que é um nó real da lista:
@@ -3788,11 +2817,11 @@ Qual é o defeito?
 
 <details><summary>Gabarito</summary>
 
-**D.** O `free` devolve o bloco, e as duas linhas seguintes leem e usam o
-conteúdo dele: é uso depois de liberar, comportamento indefinido (o valgrind
-acusa "Invalid read", e o gcc avisa com `-Wall`). A ordem certa é religar os
-vizinhos e só então liberar. Com a sentinela, o único nó não pede caso
-especial (A), e a ordem das duas religações tanto faz (C). Veja 0174.
+**D.** O `free` devolve o bloco, e as duas linhas seguintes leem o conteúdo dele. Isso é uso de
+memória depois de liberar, que é comportamento indefinido (o valgrind acusa "Invalid read", e o
+gcc avisa com `-Wall`). A ordem certa é religar os vizinhos e só depois liberar. Com a
+sentinela, o único nó não pede caso especial (A), e a ordem das duas religações não faz
+diferença (C). Veja 0174.
 
 </details>
 
@@ -3809,11 +2838,10 @@ Cormen (com ponteiro para o pai), quais são o sucessor do 45 e o sucessor do
 
 <details><summary>Gabarito</summary>
 
-**A.** Se o nó tem filho direito, o sucessor é o mínimo dessa subárvore. O 45
-tem o 55 à direita, e o mínimo a partir dele, descendo pela esquerda, é o 50
-(o 55 é só o filho direito, não o mínimo). O 60 tem o 85 à direita, e o 85
-tem o 75 à esquerda. Sem filho direito, sobe-se até o primeiro ancestral
-de quem o nó descende pela esquerda. Veja 0175.
+**A.** Se o nó tem filho direito, o sucessor é o mínimo dessa subárvore. O 45 tem o 55 à
+direita. Descendo pela esquerda a partir do 55, o mínimo é o 50 (o 55 é só o filho direito, não
+o mínimo). O 60 tem o 85 à direita, e o 85 tem o 75 à esquerda. Quando o nó não tem filho
+direito, você sobe até o primeiro ancestral ao qual chega vindo da esquerda. Veja 0175.
 
 </details>
 
@@ -3828,11 +2856,10 @@ Qual é a altura dela e quantas folhas ela tem?
 
 <details><summary>Gabarito</summary>
 
-**C.** O nível `k` tem 2^(k-1) nós: 1 + 2 + 4 + 8 + 16 + 32 = 63, seis níveis,
-logo a altura é 6 (folha com altura 1). As folhas são o último nível: 32,
-que é (n + 1)/2. A (A) usaria altura em arestas (5) e erraria as folhas. Se a
-prova trocasse para a altura em arestas, a resposta mudaria para 5: leia a
-convenção do enunciado. Veja 0175.
+**C.** O nível `k` tem 2^(k-1) nós: 1 + 2 + 4 + 8 + 16 + 32 = 63. São seis níveis, então a
+altura é 6 (folha com altura 1). As folhas são o último nível: 32, que é (n + 1)/2. A (A) usa
+altura em arestas (5) e erra as folhas. Se a prova contasse a altura em arestas, a resposta
+seria 5. Por isso leia a convenção do enunciado. Veja 0175.
 
 </details>
 
@@ -3848,12 +2875,11 @@ pré-ordem depois da remoção e do rebalanceamento?
 
 <details><summary>Gabarito</summary>
 
-**B.** O 90 é folha e sai. O 80 fica com o 70 (e o 65 embaixo) à esquerda e
-nada à direita: fator 2. O filho esquerdo, 70, tem fator 1 (o 65 à esquerda
-dele): caso esquerda-esquerda, uma rotação simples à direita no 80 faz o 70
-subir, com o 65 e o 80 de filhos. A (A) deixa a árvore desequilibrada. A (C)
-e a (D) seriam o caso zigue-zague, que exigiria o 65 à direita do 70. A raiz
-continua com fator 1, sem rotação (E). Veja 0176.
+**B.** O 90 é folha e sai. O 80 fica com o 70 (e o 65 embaixo) à esquerda e nada à direita:
+fator 2. O filho esquerdo, 70, tem fator 1, porque o 65 está à esquerda dele. É o caso
+esquerda-esquerda: uma rotação simples à direita no 80 faz o 70 subir, com o 65 e o 80 de
+filhos. A (A) deixa a árvore desequilibrada. A (C) e a (D) seriam o caso zigue-zague, que só
+acontece com o 65 à direita do 70. A raiz continua com fator 1, sem rotação (E). Veja 0176.
 
 </details>
 
@@ -3873,11 +2899,11 @@ Está(ão) correta(s):
 
 <details><summary>Gabarito</summary>
 
-**E.** São os limites do Cormen: `RB-INSERT-FIXUP` rotaciona no máximo duas
-vezes (o recolorir é que pode subir pela árvore) e `RB-DELETE-FIXUP`, no
-máximo três. Na III, "com certeza" derruba: numa AVL, depois de rotacionar, a
-subárvore pode encolher e o desequilíbrio subir, até uma rotação por nível. É
-a diferença entre as duas árvores na remoção. Veja 0176 e 0177.
+**E.** São os limites do Cormen. O `RB-INSERT-FIXUP` faz no máximo duas rotações (o que pode
+subir pela árvore é a troca de cores). O `RB-DELETE-FIXUP` faz no máximo três. A III erra no
+"com certeza": numa AVL, depois de uma rotação, a subárvore pode ficar mais baixa e o
+desequilíbrio subir. No pior caso há uma rotação por nível. Essa é a diferença entre as duas
+árvores na remoção. Veja 0176 e 0177.
 
 </details>
 
@@ -3893,10 +2919,9 @@ chave `k = 350`, o valor de `h(k)` é:
 
 <details><summary>Gabarito</summary>
 
-**A.** 350 · 0,6180339887 = 216,3119...; o `mod 1` fica só com a parte
-fracionária, 0,3119...; multiplicando por 1000 dá 311,9..., e o piso é 311.
-A (B) é a parte inteira, que o `mod 1` descarta; a (D), o complemento
-1 - 0,3119; a (C), o próprio `A · 1000`. Veja 0178.
+**A.** 350 · 0,6180339887 = 216,3119... O `mod 1` fica só com a parte fracionária, 0,3119...
+Multiplicando por 1000 dá 311,9..., e o piso é 311. A (B) é a parte inteira, que o `mod 1` joga
+fora. A (D) é o complemento, 1 - 0,3119. A (C) é o próprio `A · 1000`. Veja 0178.
 
 </details>
 
@@ -3914,12 +2939,11 @@ colisões houve ao todo?
 
 <details><summary>Gabarito</summary>
 
-**D.** O 14 vai para a posição 3. O 25 (também 3): tenta 3 e 4, 1 colisão. O
-36: 3, 4 e 3 + 4 = 7, 2 colisões. O 47: 3, 4, 7 e 3 + 9 = 12 mod 11 = 1, 3
-colisões. O 5 cai livre na 5. O 16 (também 5): 5 e 6, 1 colisão. O 27
-(também 5): 5, 6 e 5 + 4 = 9, 2 colisões. Total 0 + 1 + 2 + 3 + 0 + 1 + 2 = 9.
-Com sondagem linear, o total seria 15: a quadrática desfaz os blocos. Veja
-o assunto 0179.
+**D.** O 14 vai para a posição 3. O 25 (também 3) tenta 3 e 4: 1 colisão. O 36 tenta 3, 4 e 3 +
+4 = 7: 2 colisões. O 47 tenta 3, 4, 7 e 3 + 9 = 12 mod 11 = 1: 3 colisões. O 5 cai na 5, que
+está livre. O 16 (também 5) tenta 5 e 6: 1 colisão. O 27 (também 5) tenta 5, 6 e 5 + 4 = 9: 2
+colisões. Total: 0 + 1 + 2 + 3 + 0 + 1 + 2 = 9. Com sondagem linear o total seria 15, porque a
+linear forma blocos e a quadrática os desfaz. Veja 0179.
 
 </details>
 
@@ -3943,12 +2967,11 @@ Estão corretas:
 
 <details><summary>Gabarito</summary>
 
-**B.** A I descreve o bloco da linear: quem cai em qualquer ponto dele vai
-para o fim. A II cai no "necessariamente": o passo `h₂(k)` depende da chave,
-então chaves com o mesmo `h₁` costumam andar com passos diferentes (na
-quadrática, sim, a trilha é a mesma: colisão secundária). Na III, os
-quadrados módulo um primo `m` assumem só (m + 1)/2 valores. Na IV, uma posição
-livre cortaria o caminho de quem passou por ali. Veja 0179.
+**B.** A I descreve o bloco da linear: quem cai em qualquer ponto dele vai para o fim. A II erra
+no "necessariamente": o passo `h₂(k)` depende da chave, então chaves com o mesmo `h₁` costumam
+andar com passos diferentes. É na quadrática que a trilha é a mesma (agrupamento secundário). Na
+III, os quadrados módulo um primo `m` assumem só (m + 1)/2 valores. Na IV, uma posição livre
+faria a busca parar antes de chegar às chaves que passaram por ali. Veja 0179.
 
 </details>
 
@@ -3967,13 +2990,12 @@ a ordem final?
 
 <details><summary>Gabarito</summary>
 
-**E.** Depois da passada pela nota: Caio Edu Ana Duda Hana Ivo Bia Fabi Gil
-(a Ana antes do Ivo, empatados). A passada estável pela turma separa nas
-turmas 1 (Edu, Hana, Bia), 2 (Caio, Ana, Ivo, Gil) e 3 (Duda, Fabi), mantendo
-dentro de cada uma a ordem anterior. A (A) é só a passada pela turma, sem
-ordenar a nota; a (B) inverte as passadas (a turma vira o critério
-secundário); a (C) troca Ana e Ivo, o que um método não estável pode fazer; a
-(D) usa nota decrescente. Veja 0180.
+**E.** Depois da passada pela nota: Caio Edu Ana Duda Hana Ivo Bia Fabi Gil (a Ana antes do Ivo,
+empatados). A passada estável pela turma separa nas turmas 1 (Edu, Hana, Bia), 2 (Caio, Ana,
+Ivo, Gil) e 3 (Duda, Fabi). Dentro de cada turma fica a ordem anterior. A (A) é só a passada
+pela turma, sem ordenar a nota. A (B) inverte as passadas, e a turma vira o critério secundário.
+A (C) troca Ana e Ivo, o que um método não estável pode fazer. A (D) usa nota decrescente. Veja
+0180.
 
 </details>
 
@@ -3997,12 +3019,11 @@ Estão corretas:
 
 <details><summary>Gabarito</summary>
 
-**C.** A I vale: a fila devolve quem entrou primeiro. A II cai no "sempre":
-se `r` for muito maior que `n` (chaves de 0 a 10^9 para mil registros), o
-n + r é pior que n log n. A III é a regra do radix LSD: a última passada manda
-e as anteriores só desempatam. Na IV, a troca é à distância e pula por cima de
-iguais: em `2a 2b 1`, o 1 troca com o `2a` e o `2a` termina depois do `2b`.
-Veja 0180 e 0096.
+**C.** A I vale: a fila devolve primeiro quem entrou primeiro. A II erra no "sempre": se `r` for
+muito maior que `n` (chaves de 0 a 10^9 para mil registros), n + r é pior que n log n. A III é a
+regra do radix LSD: a última passada decide a ordem, e as anteriores só desempatam. Na IV, a
+troca é entre elementos distantes e pode pular por cima de chaves iguais: em `2a 2b 1`, o 1
+troca com o `2a`, e o `2a` termina depois do `2b`. Veja 0180 e 0096.
 
 </details>
 

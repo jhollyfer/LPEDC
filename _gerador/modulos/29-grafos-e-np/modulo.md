@@ -1,9 +1,9 @@
 # Módulo 29 · Grafos: ciclos e cortes; problemas difíceis
 
-Fecha os grafos dos módulos 16 e 23. A primeira metade (assuntos 0182 a 0185) é
-algoritmo: Euler, ciclo hamiltoniano, pontes e articulações, cadeia de
-matrizes. A segunda (0186 a 0189) é a teoria de P e NP, reduções e
-aproximação, e o que fazer quando o problema é difícil.
+Este módulo completa os grafos dos módulos 16 e 23. A primeira metade (assuntos 0182 a 0185) é
+de algoritmos: Euler, ciclo hamiltoniano, pontes e articulações, cadeia de matrizes. A segunda
+(0186 a 0189) é a teoria de P e NP, as reduções, a aproximação e o que fazer quando o problema é
+difícil.
 
 ## O que você vai aprender
 
@@ -26,12 +26,12 @@ aproximação, e o que fazer quando o problema é difícil.
 
 ## Antes de começar
 
-Usa matriz de adjacência e DFS (0109, 0111), componentes conexos (0150), Prim
-(0153), backtracking (0032, 0126, 0127), programação dinâmica (0138 a 0140),
-`qsort` (0096) e máscaras de bits (0065).
+Você vai usar matriz de adjacência e DFS (0109, 0111), componentes conexos (0150), Prim (0153),
+backtracking (0032, 0126, 0127), programação dinâmica (0138 a 0140), `qsort` (0096) e máscaras
+de bits (0065).
 
-Cada arquivo traz o algoritmo completo, sem TAD. Nos grafos, a origem é roxa,
-as arestas verdes são as escolhidas e o amarelo marca os vértices de corte.
+Cada arquivo traz o algoritmo completo, sem TAD. Nos desenhos de grafo, a origem é roxa, as
+arestas verdes são as escolhidas e o amarelo marca os vértices de corte.
 
 Convenções do módulo:
 
@@ -62,11 +62,11 @@ de grau 3? E com seis vértices de graus 5, 5, 4, 3, 2, 1?
 
 <details><summary>Resposta</summary>
 
-O primeiro **não**: a soma dos graus seria 15, ímpar, e ela precisa ser 2E.
-O segundo tem soma 20 (par), mas também **não** existe: os dois vértices de
-grau 5 são ligados a todos os outros cinco, então o vértice de grau 1 já
-estaria ligado a dois. A soma par é necessária, não suficiente. Caminho:
-lema do aperto de mãos e um argumento de contagem.
+O primeiro **não** existe: a soma dos graus seria 15, que é ímpar, e ela precisa ser 2E. O
+segundo tem soma 20 (par), mas também **não** existe. Os dois vértices de grau 5 são ligados a
+todos os outros cinco. Então o vértice de grau 1 já estaria ligado a dois. A soma par é
+necessária, mas não é suficiente. Para resolver, use o lema do aperto de mãos e um argumento de
+contagem.
 
 </details>
 
@@ -76,9 +76,9 @@ circuito euleriano? E um trajeto aberto?
 
 <details><summary>Resposta</summary>
 
-São **4** vértices ímpares. Cada ponte nova muda a paridade de duas pontas.
-Para o circuito, **2** pontes (pareando os ímpares). Para o trajeto aberto,
-basta sobrarem 2 ímpares: **1** ponte. É o raciocínio do E1092 ao contrário.
+São **4** vértices de grau ímpar. Cada ponte nova muda a paridade das suas duas pontas. Para o
+circuito são **2** pontes, que juntam os ímpares em pares. Para o trajeto aberto basta sobrarem
+2 ímpares: **1** ponte. É o raciocínio do E1092 ao contrário.
 
 </details>
 
@@ -87,10 +87,9 @@ vértices de grau 3. Ele tem circuito euleriano? E ciclo hamiltoniano?
 
 <details><summary>Resposta</summary>
 
-Circuito euleriano, **não** (grau 3 é ímpar). Ciclo hamiltoniano, **sim**:
-numere os vértices de 000 a 111 e percorra 000, 001, 011, 010, 110, 111,
-101, 100 e volte. Cada passo troca um bit só (é o código de Gray). Um dos
-dois pode existir sem o outro.
+Circuito euleriano, **não**, porque grau 3 é ímpar. Ciclo hamiltoniano, **sim**: numere os
+vértices de 000 a 111 e passe por 000, 001, 011, 010, 110, 111, 101, 100, voltando ao começo.
+Cada passo troca um bit só (é o código de Gray). Então um dos dois pode existir sem o outro.
 
 </details>
 
@@ -99,10 +98,10 @@ existem? Quem são as articulações?
 
 <details><summary>Resposta</summary>
 
-**Todas as n - 1 arestas** são pontes: árvore não tem ciclo, então nenhuma
-aresta tem caminho alternativo. As articulações são **os vértices de grau
-pelo menos 2** (os que não são folhas), desde que n ≥ 3. Confira com o
-programa do texto (assunto 0184): em árvore, `low[v] = tin[v]` para todo v.
+**Todas as n - 1 arestas** são pontes. Uma árvore não tem ciclo, então nenhuma aresta tem
+caminho alternativo. As articulações são **os vértices de grau pelo menos 2** (os que não são
+folhas), desde que n ≥ 3. Confira com o programa do texto (assunto 0184): em árvore,
+`low[v] = tin[v]` para todo v.
 
 </details>
 
@@ -111,11 +110,10 @@ E o contrário: toda articulação toca uma ponte?
 
 <details><summary>Resposta</summary>
 
-Ponte u - v implica que u é articulação **se u tiver grau pelo menos 2**
-(se u for folha, tirá-lo não separa nada). O contrário é **falso**: no
-texto (assunto 0184), Flores é articulação e as duas arestas dela que ficam no triângulo
-não são pontes; numa gravata (A365), o Mirante é articulação e não toca
-ponte nenhuma.
+Se u - v é ponte, u é articulação **se u tiver grau pelo menos 2**. Se u for folha, tirá-lo não
+separa nada. O contrário é **falso**. No texto (assunto 0184), Flores é articulação, e as duas
+arestas dela que ficam no triângulo não são pontes. Numa gravata (A365), o Mirante é articulação
+e não toca ponte nenhuma.
 
 </details>
 
@@ -124,9 +122,9 @@ ordem e quantas multiplicações ela custa? E a pior?
 
 <details><summary>Resposta</summary>
 
-`(A1 A2) A3`: 2 · 50 · 2 + 2 · 2 · 50 = 200 + 200 = **400**. A outra,
-`A1 (A2 A3)`: 50 · 2 · 50 + 2 · 50 · 50 = 5000 + 5000 = **10000**, 25 vezes
-mais. Regra de bolso: elimine logo a dimensão grande que está "no meio".
+`(A1 A2) A3`: 2 · 50 · 2 + 2 · 2 · 50 = 200 + 200 = **400**. A outra ordem, `A1 (A2 A3)`: 50 · 2
+· 50 + 2 · 50 · 50 = 5000 + 5000 = **10000**, 25 vezes mais. Regra prática: elimine logo a
+dimensão grande que está "no meio".
 
 </details>
 
@@ -136,10 +134,10 @@ tem"?
 
 <details><summary>Resposta</summary>
 
-**Não se conhece nenhum.** "Não ter ciclo hamiltoniano" é um problema de
-**co-NP**, e ninguém sabe se NP = co-NP. Em casos especiais existe prova
-curta (um vértice de grau 1, uma articulação), mas não em geral. É por isso
-que o backtracking do A365 só diz "não" depois de esgotar tudo.
+**Não se conhece nenhum.** "Não ter ciclo hamiltoniano" é um problema de **co-NP** (a classe dos
+problemas em que é o "não" que tem certificado curto), e ninguém sabe se NP = co-NP. Em casos
+especiais existe prova curta (um vértice de grau 1, uma articulação), mas não em geral. Por isso
+o backtracking do A365 só diz "não" depois de testar tudo.
 
 </details>
 
@@ -149,10 +147,10 @@ cobertura devolve?
 
 <details><summary>Resposta</summary>
 
-Maior clique: **2** (qualquer aresta). Maior independente: **5** (as
-pontas). Menor cobertura: **1** (o centro), e 5 + 1 = 6 = n, como manda o
-teorema do assunto 0187. A 2-aproximação pega uma aresta e põe as duas pontas:
-**2**, exatamente o dobro do ótimo.
+Maior clique: **2** (qualquer aresta). Maior conjunto independente: **5** (as pontas). Menor
+cobertura: **1** (o centro). E 5 + 1 = 6 = n, como diz o teorema do assunto 0187. A
+2-aproximação pega uma aresta e põe as duas pontas na cobertura: **2**, exatamente o dobro do
+ótimo.
 
 </details>
 
@@ -161,9 +159,9 @@ teorema do assunto 0187. A 2-aproximação pega uma aresta e põe as duas pontas
 
 <details><summary>Resposta</summary>
 
-First fit: os quatro 2 enchem 8 da primeira caixa, e cada 8 vai sozinho:
-**5** caixas. Decrescente: cada 8 abre uma caixa e cada 2 completa uma: **4**,
-que é o limite inferior (40 / 10). A ordem dos itens decide o resultado.
+First fit: os quatro 2 ocupam 8 da primeira caixa, e cada 8 vai sozinho numa caixa. São **5**
+caixas. Decrescente: cada 8 abre uma caixa e cada 2 completa uma. São **4**, que é o limite
+inferior (40 / 10). A ordem dos itens decide o resultado.
 
 </details>
 
@@ -172,9 +170,9 @@ mínima pesa 50. Entre quais valores está o ótimo? E a rota da pré-ordem?
 
 <details><summary>Resposta</summary>
 
-O ótimo é **maior que 50** (tirando uma aresta do ciclo ótimo sobra uma
-árvore geradora, que pesa pelo menos 50) e a rota da pré-ordem é **no máximo
-100** (duas vezes a árvore). Logo 50 < ótimo ≤ rota ≤ 100.
+O ótimo é **maior que 50**: tirando uma aresta do ciclo ótimo sobra uma árvore geradora, que
+pesa pelo menos 50. A rota da pré-ordem é **no máximo 100**, duas vezes a árvore. Então 50 <
+ótimo ≤ rota ≤ 100.
 
 </details>
 
@@ -183,10 +181,9 @@ O ótimo é **maior que 50** (tirando uma aresta do ciclo ótimo sobra uma
 
 <details><summary>Resposta</summary>
 
-n = 20: 2²⁰ × 20 × 4 bytes = **80 MB**. n = 30: 2³⁰ × 30 × 4 bytes =
-**120 GB** (mais 120 GB para os anteriores, se guardados). O tempo,
-O(n² 2ⁿ), também pesa, mas é a memória que costuma parar o exato primeiro.
-O E1132 reconstrói a rota sem a segunda tabela.
+n = 20: 2²⁰ × 20 × 4 bytes = **80 MB**. n = 30: 2³⁰ × 30 × 4 bytes = **120 GB** (mais 120 GB
+para os anteriores, se forem guardados). O tempo, O(n² 2ⁿ), também pesa. Mas é a memória que
+costuma impedir o exato primeiro. O E1132 reconstrói a rota sem a segunda tabela.
 
 </details>
 
@@ -231,9 +228,9 @@ cinco somam 14, então o sexto tem grau 4. Veja 0182.
 
 <details><summary>Gabarito</summary>
 
-**(E)**. No K5 todo vértice tem grau 4 (par) e o grafo é conexo. K4, K3,3 e
-o cubo têm todos os graus iguais a 3; a casinha tem dois vértices de grau 3
-(tem trajeto aberto, não circuito). Veja 0182.
+**(E)**. No K5 todo vértice tem grau 4 (par) e o grafo é conexo. K4, K3,3 e o cubo têm todos os
+graus iguais a 3. A casinha tem dois vértices de grau 3, então tem trajeto aberto, não circuito.
+Veja 0182.
 
 </details>
 
@@ -293,10 +290,9 @@ Marque a alternativa **CORRETA**.
 
 <details><summary>Gabarito</summary>
 
-**(C)**. I e II são verdadeiras. III é falsa: a gravata do A365 tem todos os
-graus pares (circuito euleriano) e nenhum ciclo hamiltoniano. Para o
-hamiltoniano não se conhece teste rápido, só o verificador polinomial. Veja
-os assuntos 0183 e 0186.
+**(C)**. I e II são verdadeiras. III é falsa: a gravata do A365 tem todos os graus pares (tem
+circuito euleriano) e nenhum ciclo hamiltoniano. Para o hamiltoniano não se conhece teste
+rápido, só o verificador polinomial. Veja 0183 e 0186.
 
 </details>
 
@@ -335,9 +331,9 @@ int main(void) {
 
 <details><summary>Gabarito</summary>
 
-**(B)**. São dois triângulos (0-1-2 e 3-4-5) ligados pela aresta 2-3, a única
-ponte. Dentro de cada triângulo há caminho alternativo, então `low[v]` volta
-ao ancestral e o teste `low[v] > tin[u]` falha. Veja 0184.
+**(B)**. São dois triângulos (0-1-2 e 3-4-5) ligados pela aresta 2-3, que é a única ponte.
+Dentro de cada triângulo há caminho alternativo. Por isso `low[v]` chega a um ancestral, e o
+teste `low[v] > tin[u]` dá falso. Veja 0184.
 
 </details>
 
@@ -352,10 +348,9 @@ Qual o menor número de multiplicações escalares para calcular A1 A2 A3 A4?
 
 <details><summary>Gabarito</summary>
 
-**(A)**. A ordem ótima é `(A1 A2)(A3 A4)`: 150 + 180 + 5 · 3 · 5 = 405. Da
-esquerda para a direita custaria 150 + 180 + 300 = 630; `A1 (A2 (A3 A4))`,
-580. O 330 é `m[1][3]` (e também `m[2][4]`), não a cadeia inteira. Veja
-o assunto 0185.
+**(A)**. A ordem ótima é `(A1 A2)(A3 A4)`: 150 + 180 + 5 · 3 · 5 = 405. Da esquerda para a
+direita custaria 150 + 180 + 300 = 630. A ordem `A1 (A2 (A3 A4))` custaria 580. O 330 é
+`m[1][3]` (e também `m[2][4]`), não a cadeia inteira. Veja 0185.
 
 </details>
 
@@ -377,10 +372,10 @@ Marque a alternativa **CORRETA**.
 
 <details><summary>Gabarito</summary>
 
-**(D)**. NP é "verificável em tempo polinomial", não "não polinomial" (II é
-falsa), e todo problema de P é verificável rápido (I). III é a razão de se
-procurar um algoritmo rápido para qualquer NP-completo. IV é falsa: P versus
-NP está em aberto. Veja 0186.
+**(D)**. NP quer dizer "verificável em tempo polinomial", não "não polinomial", então II é
+falsa. Todo problema de P é verificável rápido, então I é verdadeira. III é o motivo de se
+procurar um algoritmo rápido para qualquer NP-completo. IV é falsa: P versus NP está em aberto.
+Veja 0186.
 
 </details>
 
@@ -394,10 +389,9 @@ NP está em aberto. Veja 0186.
 
 <details><summary>Gabarito</summary>
 
-**(C)**. Se um NP-completo Y satisfaz Y ≤p X, um algoritmo rápido para X
-resolveria Y. A alternativa (A) é o sentido errado: mostra só que X não é
-mais difícil que SAT. (D) mostra que X está em NP, não que é difícil.
-Veja 0187.
+**(C)**. Se um NP-completo Y satisfaz Y ≤p X, um algoritmo rápido para X resolveria Y. A
+alternativa (A) é o sentido errado: mostra só que X não é mais difícil que SAT. A (D) mostra que
+X está em NP, não que é difícil. Veja 0187.
 
 </details>
 
@@ -413,10 +407,9 @@ Veja 0187.
 
 <details><summary>Gabarito</summary>
 
-**(B)**. S é independente em G ⇔ S é clique no complemento ⇔ V − S é
-cobertura de G. Maior independente com 4 dá maior clique do complemento com
-4 e menor cobertura com 10 − 4 = 6. Sobre a clique do próprio G nada se
-conclui (A). Veja 0187.
+**(B)**. S é independente em G ⇔ S é clique no complemento ⇔ V − S é cobertura de G. Se o maior
+independente tem 4, a maior clique do complemento tem 4 e a menor cobertura tem 10 − 4 = 6.
+Sobre a clique do próprio G não dá para concluir nada (A). Veja 0187.
 
 </details>
 
@@ -447,9 +440,9 @@ int main(void) {
 
 <details><summary>Gabarito</summary>
 
-**(E)**. As caixas ficam (5 5), (7 2 1), (4 2), (5) e (6). O limite inferior
-é 37 / 10 → 4, e 4 caixas são possíveis, por exemplo (5 5), (7 2 1),
-(6 4) e (5 2): o first fit não é ótimo, mas tem garantia. Veja 0188.
+**(E)**. As caixas ficam (5 5), (7 2 1), (4 2), (5) e (6). O limite inferior é 37 / 10 → 4, e 4
+caixas são possíveis, por exemplo (5 5), (7 2 1), (6 4) e (5 2). O first fit não achou o ótimo,
+mas tem garantia. Veja 0188.
 
 </details>
 
