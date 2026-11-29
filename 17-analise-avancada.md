@@ -16,10 +16,10 @@
 > - [ ] Enfrentar os desafios do módulo
 > - [ ] Chefão: resolver as questões de prova do módulo sem consultar
 
-Contar laços (módulo 10) não mede função recursiva. O módulo cobre
-recorrências, árvore de recursão, teorema mestre, análise amortizada e o
-limite Ω(n log n) da ordenação, e fecha prevendo o tempo de quatro ordenações.
-Dá prova aos "n log n" dos módulos 13 e 14.
+Contar laços (módulo 10) não mede uma função recursiva. O módulo ensina as ferramentas que
+medem: recorrências, árvore de recursão, teorema mestre, análise amortizada e o limite Ω(n log
+n) da ordenação. No fim, você prevê o tempo de quatro ordenações. É aqui que os "n log n" dos
+módulos 13 e 14 são provados.
 
 ## O que você vai aprender
 
@@ -33,16 +33,16 @@ Dá prova aos "n log n" dos módulos 13 e 14.
 
 ## Antes de começar
 
-Usa recursão (0031 a 0033), Big-O (0071 e 0072), vetor que cresce (0055 e
-0075), pilha (0082), fila (0085), merge e quick sort (módulo 13), heap (0102 e
-0103) e ponteiro para função (0050).
+Você vai usar recursão (0031 a 0033), Big-O (0071 e 0072), vetor que cresce (0055 e 0075), pilha
+(0082), fila (0085), merge e quick sort (módulo 13), heap (0102 e 0103) e ponteiro para função
+(0050).
 
-Matemática: `log₂ n` é quantas vezes n se divide por 2 até chegar em 1
-(`log₂ 1024 = 10`); `log_b a` é o expoente que leva `b` a `a` (`log₃ 9 = 2`).
-`log2` e `log` ficam em `<math.h>`; as flags de estudo já ligam `-lm`.
+Da matemática, você precisa de dois logaritmos. `log₂ n` é quantas vezes você divide n por 2 até
+chegar em 1 (`log₂ 1024 = 10`). `log_b a` é o expoente que leva `b` a `a` (`log₃ 9 = 2`). As
+funções `log2` e `log` ficam em `<math.h>`, e as flags de estudo já ligam `-lm`.
 
-O 0118 traz o TAD `ordena.h` e `ordena.c`, com as quatro ordenações e um
-contador de comparações. Os tempos variam entre execuções; as comparações, não.
+O 0118 traz o TAD `ordena.h` e `ordena.c`, com as quatro ordenações e um contador de
+comparações. Os tempos variam de uma execução para outra. As comparações não variam.
 
 | # | Assunto |
 | --- | --- |
@@ -55,71 +55,68 @@ contador de comparações. Os tempos variam entre execuções; as comparações,
 ---
 
 > [!NOTE]
-> Cada assunto é um capítulo: **Conceito** (a explicação), **Exemplos de uso** (programas que compilam sozinhos: rode com o comando abaixo de cada um e compare com a saída no fim do código) e **Exercícios** (cada um é um arquivo em `material/` com o esqueleto, as dicas e o espaço para a resposta; resoluções em `_respostas/17-analise-avancada/`).
+> Cada assunto tem três partes: **Conceito** (a explicação), **Exemplo** (um programa que compila sozinho: rode e compare com a saída no fim do código) e **Exercícios** (cada um é um arquivo em `material/` com o esqueleto e o espaço para a resposta; resoluções em `_respostas/17-analise-avancada/`).
 
 ## 0114 · Recorrências e árvore de recursão
 
 ### Conceito
 
-No módulo 10, você mediu o custo de um algoritmo contando as voltas dos laços.
-Uma função recursiva quase não tem laço: o trabalho está espalhado pelas
-chamadas que ela faz a si mesma. Pense na contabilidade de uma rede de
-farmácias. A chefe recebe um lote de notas fiscais, confere o lote inteiro,
-divide em dois lotes iguais e entrega cada metade a um auditor, que faz o
-mesmo com a sua metade. Com uma nota só, o auditor confere e para. Quantas
-notas são olhadas no total? Contar laços não responde.
+No módulo 10, você mediu o custo de um algoritmo contando as voltas dos laços. Uma função
+recursiva quase não tem laço. O trabalho dela fica espalhado pelas chamadas que ela faz a si
+mesma. Pense na contabilidade de uma rede de farmácias. A chefe recebe um lote de notas fiscais
+e confere o lote inteiro. Depois divide o lote em dois iguais e entrega cada metade a um
+auditor. Cada auditor faz o mesmo com a sua metade. Quem recebe uma nota só confere e para. Para
+saber quantas notas são olhadas no total, contar laços não serve.
 
-A ferramenta para isso é a **recorrência**: uma equação que dá o custo de uma
-função recursiva para uma entrada de tamanho `n` em termos do custo dela para
-entradas menores, mais um caso base que diz quanto custa a menor entrada
-(CORMEN et al., 2024, cap. 4). Chamando de `T(n)` o custo de conferir um lote
-de `n` notas, a auditoria fica assim:
+A ferramenta para isso é a **recorrência**. É uma equação que dá o custo de uma função recursiva
+para uma entrada de tamanho `n` usando o custo dela para entradas menores. Ela vem com um caso
+base, que diz quanto custa a menor entrada (CORMEN et al., 2024, cap. 4). Chame de `T(n)` o
+custo de conferir um lote de `n` notas. A auditoria fica assim:
 
 ```text
 T(1) = 1                  (caso base: confere a nota e para)
 T(n) = 2 T(n/2) + n       (duas chamadas com metade, mais n de trabalho)
 ```
 
-Para escrever a recorrência a partir do código, faça três perguntas. Quantas
-chamadas recursivas a função faz, e com que tamanho? Aqui são 2, com metade
-cada, e isso vira o termo `2 T(n/2)`. Quanto trabalho ela faz fora das
-chamadas? Aqui, olhar as `n` notas, e isso vira o `+ n`. Qual é o caso base e
-quanto ele custa? Aqui, `T(1) = 1` (ZIVIANI, 2010, cap. 2).
+Para escrever a recorrência a partir do código, responda a três perguntas (ZIVIANI, 2010, cap.
+2):
 
-A recorrência tem `T` dos dois lados, então ainda não diz quanto custa.
-**Resolver** é chegar numa fórmula só em `n`. O jeito mais visual é a **árvore
-de recursão**: cada chamada vira um nó, e dentro do nó fica o trabalho que ela
-faz sozinha, sem contar as filhas. Depois você soma **nível por nível**
-(LINTZMAYER; MOTA, 2023). Na auditoria, o nível 0 é a chefe, com `n` notas. O
-nível 1 tem 2 auditores com `n/2` cada, que somam `n`. O nível `k` tem `2^k`
-chamadas de `n/2^k` notas, e de novo a soma dá `n`. Os lotes caem pela metade
-até chegar em 1, o que leva `log₂ n` divisões, então há `log₂ n + 1` níveis.
-O total é `n log₂ n + n`, ou **Θ(n log n)**.
+1. Quantas chamadas recursivas a função faz, e com que tamanho? Aqui são 2, cada uma com metade.
+   Isso vira o termo `2 T(n/2)`.
+2. Quanto trabalho ela faz fora das chamadas? Aqui ela olha as `n` notas. Isso vira o `+ n`.
+3. Qual é o caso base e quanto ele custa? Aqui é `T(1) = 1`.
 
-O símbolo **Θ** (teta) diz que a função cresce **exatamente** naquele ritmo. O
-`O` do assunto 0072 é um teto: garante que o custo não passa daquilo. O Θ é
-teto e piso ao mesmo tempo: o custo nem passa nem fica abaixo daquele ritmo,
-fora constantes. As definições formais estão no assunto 0166 (CORMEN et al.,
-2024, cap. 3).
+A recorrência tem `T` dos dois lados, então ela ainda não diz quanto custa. **Resolver** a
+recorrência é chegar numa fórmula que só depende de `n`. O jeito mais visual é a **árvore de
+recursão**. Cada chamada vira um nó. Dentro do nó fica o trabalho que a chamada faz sozinha, sem
+contar as filhas. Depois você soma **nível por nível** (LINTZMAYER; MOTA, 2023). Na auditoria, o
+nível 0 é a chefe, com `n` notas. O nível 1 tem 2 auditores com `n/2` notas cada, que somam `n`.
+O nível `k` tem `2^k` chamadas de `n/2^k` notas, e a soma dá `n` de novo. Os lotes caem pela
+metade até chegar em 1. Isso leva `log₂ n` divisões, então há `log₂ n + 1` níveis. O total é
+`n log₂ n + n`, ou **Θ(n log n)**.
 
-A árvore também serve para chutar a resposta de uma recorrência difícil. O
-chute então é confirmado pelo **método da substituição**: você supõe que a
-resposta vale para entradas menores e prova por indução que vale para `n`. O
-cuidado é chegar **exatamente** na expressão chutada no passo da indução; uma
-constante a mais que "não faz diferença" invalida a prova (CORMEN et al.,
-2024, cap. 4). O terceiro método, o teorema mestre, é o assunto 0115.
+O símbolo **Θ** (teta) diz que a função cresce **exatamente** naquele ritmo. O `O` do assunto
+0072 é um teto: ele garante que o custo não passa daquilo. O Θ é teto e piso ao mesmo tempo. O
+custo não passa daquele ritmo nem fica abaixo dele, sem contar as constantes. As definições
+formais estão no assunto 0166 (CORMEN et al., 2024, cap. 3).
 
-A árvore mostra ainda os dois recursos que uma função recursiva gasta, porque
-ela é o filme da pilha de chamadas do assunto 0031. O **tempo** é a soma de
-todos os nós: para 8 notas, são `2n - 1 = 15` chamadas. A **memória** é a
-altura da árvore, porque só os frames de um caminho da raiz até uma folha
-ficam vivos ao mesmo tempo: no máximo `log₂ n + 1 = 4` (FEOFILOFF, 2009).
+A árvore também serve para dar um palpite da resposta de uma recorrência difícil. Depois você
+confirma o palpite com o **método da substituição**. Nele, você supõe que a resposta vale para
+entradas menores e prova por indução que ela vale para `n`. O cuidado é chegar **exatamente** na
+expressão do palpite no passo da indução. Uma constante a mais, mesmo que pareça não fazer
+diferença, invalida a prova (CORMEN et al., 2024, cap. 4). O terceiro método é o teorema mestre,
+no assunto 0115.
 
-A forma da recorrência decide a forma da árvore, e a forma da árvore decide o
-resultado. Uma chamada só, com tamanho caindo de 1 em 1, dá uma linha de `n`
-nós. Uma chamada só, com tamanho caindo pela metade, dá uma linha de `log n`
-nós. Duas chamadas com tamanho caindo de 1 em 1 dão uma árvore que dobra a
-cada nível. A tabela reúne os casos que mais aparecem:
+A árvore também mostra os dois recursos que uma função recursiva gasta. Ela é o registro da
+pilha de chamadas do assunto 0031 ao longo da execução. O **tempo** é a soma de todos os nós.
+Para 8 notas, são `2n - 1 = 15` chamadas. A **memória** é a altura da árvore. Só os quadros de
+um caminho da raiz até uma folha ficam vivos ao mesmo tempo, e são no máximo `log₂ n + 1 = 4`
+(FEOFILOFF, 2009).
+
+A forma da recorrência decide a forma da árvore, e a forma da árvore decide o resultado. Uma
+chamada só, com o tamanho caindo de 1 em 1, dá uma linha de `n` nós. Uma chamada só, com o
+tamanho caindo pela metade, dá uma linha de `log n` nós. Duas chamadas, com o tamanho caindo de
+1 em 1, dão uma árvore que dobra a cada nível. A tabela reúne os casos que mais aparecem:
 
 | recorrência | árvore | resultado | exemplo |
 | --- | --- | --- | --- |
@@ -130,20 +127,20 @@ cada nível. A tabela reúne os casos que mais aparecem:
 | `T(n) = 2 T(n-1) + 1` | binária, n níveis que dobram | Θ(2ⁿ) | Hanói (assunto 0033) |
 
 > [!WARNING]
-> "Duas chamadas recursivas" não diz nada sozinho: decide o **tamanho** de cada
-> chamada. `2 T(n/2) + 1` (máximo dividindo o vetor) dá Θ(n); `2 T(n-1) + 1`
-> (Hanói) dá Θ(2ⁿ): para `n = 30`, mais de um bilhão de chamadas.
+> Saber que há "duas chamadas recursivas" não basta. O que decide o custo é o **tamanho** de
+> cada chamada. `2 T(n/2) + 1` (achar o máximo dividindo o vetor) dá Θ(n). `2 T(n-1) + 1`
+> (Hanói) dá Θ(2ⁿ): para `n = 30`, é mais de um bilhão de chamadas.
 
-### Exemplos de uso
+### Exemplo
 
-A chefe da contabilidade confere um lote de notas, divide em dois e passa
-cada metade a um auditor, que faz o mesmo. Com 8 notas, cada caixa é uma
-chamada; cada linha soma 8, e são 4 linhas:
+A chefe da contabilidade confere um lote de notas, divide em dois e passa cada metade a um
+auditor, que faz o mesmo. O desenho mostra o caso de 8 notas. Cada caixa é uma chamada. Cada
+linha soma 8, e são 4 linhas:
 
 <p align="center"><img src="material/0114-ideia.svg" alt="Diagrama da ideia: Recorrências e árvore de recursão" width="858"></p>
 
-O código soma as notas de cada nível num vetor indexado pela profundidade e
-confere `n log₂ n + n` para lotes maiores:
+O código soma as notas de cada nível num vetor indexado pela profundidade. Depois ele confere
+`n log₂ n + n` para lotes maiores:
 
 ```c
 #include <stdio.h>
@@ -206,8 +203,8 @@ int main(void) {
 // 1048576     22020096     22020096
 ```
 
-O fluxograma é a função `audita` e não tem laço: as duas caixas `audita` são
-o `2 T(n/2)` e a caixa `custo_nivel += n` é o `+ n`:
+O fluxograma é a função `audita`, e ela não tem laço. As duas caixas `audita` são o `2 T(n/2)`.
+A caixa `custo_nivel += n` é o `+ n`:
 
 <p align="center"><img src="material/0114-fluxograma.svg" alt="Fluxograma: Recorrências e árvore de recursão" width="350"></p>
 
@@ -222,160 +219,12 @@ Abrir o `T` até o caso base, com `n = 8`:
 | T(4) | 2 · T(2) + 4 = 8 + 4 | 12 |
 | T(8) | 2 · T(4) + 8 = 24 + 8 | **32** |
 
-Bate com a árvore (4 níveis de 8) e com o programa.
+O valor bate com a árvore (4 níveis de 8) e com o programa.
 
-**Exemplo A227 · Duas chamadas, destinos diferentes**
+Mais exemplos para rodar:
 
-```c
-#include <stdio.h>
-
-long chamadas = 0; // contador global: quantas vezes alguma função foi chamada
-
-// maior valor de v[ini..fim-1] dividindo ao meio: T(n) = 2 T(n/2) + 1
-int maximo(const int v[], int ini, int fim) {
-    chamadas++;
-    if (fim - ini == 1) {
-        return v[ini];
-    }
-    int meio = ini + (fim - ini) / 2;
-    int a = maximo(v, ini, meio);
-    int b = maximo(v, meio, fim);
-    return a > b ? a : b;
-}
-
-// Fibonacci ingênuo: T(n) = T(n-1) + T(n-2) + 1
-long fib(int n) {
-    chamadas++;
-    if (n < 2) {
-        return n;
-    }
-    return fib(n - 1) + fib(n - 2);
-}
-
-// soma de 1 a n, uma chamada por vez: T(n) = T(n-1) + 1
-long soma(int n) {
-    chamadas++;
-    if (n == 0) {
-        return 0;
-    }
-    return n + soma(n - 1);
-}
-
-int main(void) {
-    int vendas[30];
-    for (int i = 0; i < 30; i++) {
-        vendas[i] = (i * 37) % 101; // vendas do dia, valores "embaralhados"
-    }
-
-    printf(" n | maximo: 2 T(n/2) + 1  | fib: T(n-1) + T(n-2) + 1  | soma: T(n-1) + 1\n");
-    for (int n = 10; n <= 30; n += 10) {
-        chamadas = 0;
-        int m = maximo(vendas, 0, n);
-        long c_max = chamadas;
-
-        chamadas = 0;
-        long f = fib(n);
-        long c_fib = chamadas;
-
-        chamadas = 0;
-        long s = soma(n);
-        long c_soma = chamadas;
-
-        printf("%2d | %3d em %2ld chamadas    | %6ld em %7ld chamadas | %3ld em %2ld chamadas\n",
-               n, m, c_max, f, c_fib, s, c_soma);
-    }
-    return 0;
-}
-// Saída:
-//  n | maximo: 2 T(n/2) + 1  | fib: T(n-1) + T(n-2) + 1  | soma: T(n-1) + 1
-// 10 |  94 em 19 chamadas    |     55 em     177 chamadas |  55 em 11 chamadas
-// 20 |  97 em 39 chamadas    |   6765 em   21891 chamadas | 210 em 21 chamadas
-// 30 |  97 em 59 chamadas    | 832040 em 2692537 chamadas | 465 em 31 chamadas
-```
-
-```bash
-gcc ~/LPEDC/material/A227.c -o ~/LPEDC/material/A227 && ~/LPEDC/material/A227
-```
-
-**Exemplo A228 · Hanói: a árvore em que cada nível dobra**
-
-```c
-#include <stdio.h>
-
-#define MAX_DISCOS 25
-
-long movimentos_nivel[MAX_DISCOS]; // movimentos feitos em cada nível da recursão
-
-// move n discos de 'de' para 'para' usando 'aux': T(n) = 2 T(n-1) + 1
-void hanoi(int n, char de, char para, char aux, int nivel, int mostrar) {
-    if (n == 0) {
-        return;
-    }
-    if (mostrar) {
-        printf("%*shanoi(%d, %c -> %c)\n", 2 * nivel, "", n, de, para);
-    }
-    hanoi(n - 1, de, aux, para, nivel + 1, mostrar); // tira os n-1 de cima
-    movimentos_nivel[nivel]++;                       // move o disco maior: o "+ 1"
-    hanoi(n - 1, aux, para, de, nivel + 1, mostrar); // põe os n-1 por cima
-}
-
-long resolve(int n, int mostrar) {
-    for (int k = 0; k < MAX_DISCOS; k++) {
-        movimentos_nivel[k] = 0;
-    }
-    hanoi(n, 'A', 'C', 'B', 0, mostrar);
-    long total = 0;
-    for (int k = 0; k < n; k++) {
-        total += movimentos_nivel[k];
-    }
-    return total;
-}
-
-int main(void) {
-    printf("A árvore de chamadas com 3 discos (o recuo é o nível):\n");
-    resolve(3, 1);
-
-    printf("\nCom 5 discos, nível por nível:\n");
-    long total = resolve(5, 0);
-    for (int k = 0; k < 5; k++) {
-        printf("nível %d: %2ld × hanoi(%d), 1 movimento cada\n", k, movimentos_nivel[k], 5 - k);
-    }
-    printf("total: %ld = 2^5 - 1\n", total);
-
-    printf("\n n   movimentos\n");
-    for (int n = 5; n <= 20; n += 5) {
-        printf("%2d %12ld\n", n, resolve(n, 0));
-    }
-    return 0;
-}
-// Saída:
-// A árvore de chamadas com 3 discos (o recuo é o nível):
-// hanoi(3, A -> C)
-//   hanoi(2, A -> B)
-//     hanoi(1, A -> C)
-//     hanoi(1, C -> B)
-//   hanoi(2, B -> C)
-//     hanoi(1, B -> A)
-//     hanoi(1, A -> C)
-//
-// Com 5 discos, nível por nível:
-// nível 0:  1 × hanoi(5), 1 movimento cada
-// nível 1:  2 × hanoi(4), 1 movimento cada
-// nível 2:  4 × hanoi(3), 1 movimento cada
-// nível 3:  8 × hanoi(2), 1 movimento cada
-// nível 4: 16 × hanoi(1), 1 movimento cada
-// total: 31 = 2^5 - 1
-//
-//  n   movimentos
-//  5           31
-// 10         1023
-// 15        32767
-// 20      1048575
-```
-
-```bash
-gcc ~/LPEDC/material/A228.c -o ~/LPEDC/material/A228 && ~/LPEDC/material/A228
-```
+- [`A227.c`](material/A227.c): Duas chamadas, destinos diferentes
+- [`A228.c`](material/A228.c): Hanói: a árvore em que cada nível dobra
 
 ### Exercícios
 
@@ -477,11 +326,11 @@ C(40) / C(39) = 1.6180
 
 ### Conceito
 
-Montar a árvore de recursão do assunto 0114 para cada algoritmo funciona, mas
-cansa. Na declaração do Imposto de Renda, você não refaz a conta da alíquota:
-acha a sua faixa na tabela e lê o resultado. O **teorema mestre** é essa
-tabela para as recorrências de divisão e conquista: alguém já somou a árvore
-em geral, e o resultado cabe em três linhas (CORMEN et al., 2024, cap. 4).
+Montar a árvore de recursão do assunto 0114 para cada algoritmo funciona, mas dá trabalho. Na
+declaração do Imposto de Renda, você não refaz a conta da alíquota: acha a sua faixa na tabela e
+lê o resultado. O **teorema mestre** é essa tabela para as recorrências de divisão e conquista.
+A soma da árvore já foi feita para o caso geral, e o resultado cabe em três linhas (CORMEN et
+al., 2024, cap. 4).
 
 A forma mais usada, simplificada, é esta:
 
@@ -489,27 +338,27 @@ A forma mais usada, simplificada, é esta:
 T(n) = a T(n/b) + n^k
 ```
 
-Cada letra responde uma das perguntas do 0114. O `a`, que vale pelo menos 1,
-é **quantas chamadas** cada chamada faz. O `b`, maior que 1, é **quanto o
-tamanho encolhe**: cada chamada recebe `n/b`. E `n^k` é o **trabalho fora das
-chamadas**: `k = 0` quer dizer trabalho constante, `k = 1` quer dizer
-trabalho linear (LINTZMAYER; MOTA, 2023). O merge sort, com duas metades e uma
-intercalação linear, tem `a = 2`, `b = 2` e `k = 1`.
+Cada letra responde a uma das perguntas do 0114. O `a`, que vale pelo menos 1, é **quantas
+chamadas** cada chamada faz. O `b`, maior que 1, é **quanto o tamanho encolhe**: cada chamada
+recebe `n/b`. O `n^k` é o **trabalho fora das chamadas**. Com `k = 0` o trabalho é constante, e
+com `k = 1` é linear (LINTZMAYER; MOTA, 2023). O merge sort tem duas metades e uma intercalação
+linear. Então nele `a = 2`, `b = 2` e `k = 1`.
 
-Para ver de onde vêm as três linhas, monte a árvore dessa forma geral. O nível
-`j` tem `a^j` chamadas, cada uma com tamanho `n/b^j`, e cada uma trabalha
-`(n/b^j)^k`. Multiplicando, o nível `j` custa `n^k · (a/b^k)^j`. Isso quer
-dizer que, de um nível para o seguinte, o custo é multiplicado sempre pelo
-mesmo número, a razão `a/b^k` (LINTZMAYER; MOTA, 2023). Toda a análise se
-resume a comparar `a` com `b^k`, e só há três possibilidades.
+Para ver de onde vêm as três linhas, monte a árvore dessa forma geral. O nível `j` tem `a^j`
+chamadas. Cada uma tem tamanho `n/b^j` e trabalha `(n/b^j)^k`. Multiplicando, o nível `j` custa
+`n^k · (a/b^k)^j`. Quer dizer, de um nível para o seguinte o custo é multiplicado sempre pelo
+mesmo número, a razão `a/b^k` (LINTZMAYER; MOTA, 2023). A análise toda é comparar `a` com `b^k`,
+e só há três possibilidades.
 
-Se `a > b^k`, a razão passa de 1 e o custo **cresce** a cada nível. O último
-nível, o das folhas, manda no total: ele tem `a^(log_b n) = n^(log_b a)` folhas,
-e os níveis de cima somam só um múltiplo fixo dele. O resultado é
-Θ(n^(log_b a)). Se `a = b^k`, a razão é 1 e todo nível custa o mesmo `n^k`.
-São `log_b n + 1` níveis, e o total é Θ(n^k log n). Se `a < b^k`, a razão fica
-abaixo de 1 e o custo **cai** a cada nível. A raiz sozinha já é uma fração
-fixa do total, e o resultado é Θ(n^k).
+Se `a > b^k`, a razão passa de 1 e o custo **cresce** a cada nível. O último nível, o das
+folhas, decide o total. Ele tem `a^(log_b n) = n^(log_b a)` folhas, e os níveis de cima somam só
+um múltiplo fixo dele. O resultado é Θ(n^(log_b a)).
+
+Se `a = b^k`, a razão é 1 e todo nível custa o mesmo `n^k`. São `log_b n + 1` níveis, e o total
+é Θ(n^k log n).
+
+Se `a < b^k`, a razão fica abaixo de 1 e o custo **cai** a cada nível. A raiz sozinha já é uma
+fração fixa do total, e o resultado é Θ(n^k).
 
 | caso | comparação | o custo por nível... | quem pesa | resultado |
 | --- | --- | --- | --- | --- |
@@ -517,12 +366,11 @@ fixa do total, e o resultado é Θ(n^k).
 | 2 | `a = b^k` | fica **igual** | todos os níveis | Θ(n^k log n) |
 | 3 | `a < b^k` | **cai** a cada nível | a raiz | Θ(n^k) |
 
-Aplicar é ler `a`, `b` e `k` no código, calcular `b^k` e achar a linha. A
-busca binária faz uma chamada com metade e trabalho constante: `a = 1`,
-`b^k = 2^0 = 1`, caso 2, Θ(log n). O merge sort tem `a = 2` e `b^k = 2`, caso
-2, Θ(n log n). A multiplicação de polinômios de Karatsuba faz 3 produtos de
-metade do tamanho com trabalho linear: `a = 3 > 2`, caso 1, Θ(n^(log₂ 3)), que
-é cerca de Θ(n^1,585).
+Para aplicar, leia `a`, `b` e `k` no código, calcule `b^k` e ache a linha. A busca binária faz
+uma chamada com metade e trabalho constante: `a = 1`, `b^k = 2^0 = 1`, caso 2, Θ(log n). O merge
+sort tem `a = 2` e `b^k = 2`: caso 2, Θ(n log n). A multiplicação de polinômios de Karatsuba faz
+3 produtos de metade do tamanho, com trabalho linear: `a = 3 > 2`, caso 1, Θ(n^(log₂ 3)), que é
+cerca de Θ(n^1,585).
 
 | algoritmo | a | b | k | b^k | resultado |
 | --- | --- | --- | --- | --- | --- |
@@ -532,42 +380,39 @@ metade do tamanho com trabalho linear: `a = 3 > 2`, caso 1, Θ(n^(log₂ 3)), qu
 | multiplicar polinômios com 3 produtos (Karatsuba) | 3 | 2 | 1 | 2 | caso 1: Θ(n^1,585) |
 | algo que lê tudo e segue numa metade | 1 | 2 | 1 | 2 | caso 3: Θ(n) |
 
-O Cormen enuncia o teorema numa forma mais geral, `T(n) = a T(n/b) + f(n)`,
-em que o trabalho `f(n)` pode ser qualquer função e é comparado com
-`n^(log_b a)`, o número de folhas. No caso 1, `f(n)` fica abaixo de
-`n^(log_b a)` por um fator polinomial, e as folhas mandam. No caso 2, `f(n)`
-é Θ(n^(log_b a) · logᵖ n) com p ≥ 0, e o resultado ganha mais um fator de log:
-Θ(n^(log_b a) · log^(p+1) n). Com p = 1, `2 T(n/2) + n log n` dá
-Θ(n log² n), o que o exemplo A230 mede. No caso 3, `f(n)` fica acima por um
-fator polinomial **e** precisa cumprir a condição de regularidade
-`a f(n/b) ≤ c f(n)` para alguma constante c < 1; aí o resultado é Θ(f(n))
-(CORMEN et al., 2024, cap. 4).
+O Cormen enuncia o teorema numa forma mais geral, `T(n) = a T(n/b) + f(n)`. Nela, o trabalho
+`f(n)` pode ser qualquer função. Você compara `f(n)` com `n^(log_b a)`, que é o número de
+folhas. No caso 1, `f(n)` fica abaixo de `n^(log_b a)` por um fator polinomial, e as folhas
+decidem o total. No caso 2, `f(n)` é Θ(n^(log_b a) · logᵖ n) com p ≥ 0, e o resultado ganha mais
+um fator de log: Θ(n^(log_b a) · log^(p+1) n). Com p = 1, `2 T(n/2) + n log n` dá Θ(n log² n),
+que é o que o exemplo A230 mede. No caso 3, `f(n)` fica acima por um fator polinomial **e**
+precisa cumprir a condição de regularidade: `a f(n/b) ≤ c f(n)` para alguma constante c < 1. Aí
+o resultado é Θ(f(n)) (CORMEN et al., 2024, cap. 4).
 
-O teorema não cobre tudo. Em `T(n) = T(n-1) + n`, o tamanho cai subtraindo, e
-não existe `b`. Em `T(n) = T(n/3) + T(2n/3) + n`, os pedaços têm tamanhos
-diferentes. Nesses casos, volte à árvore de recursão, que sempre funciona
-(LINTZMAYER; MOTA, 2023).
+O teorema não cobre tudo. Em `T(n) = T(n-1) + n`, o tamanho cai por subtração, e não existe `b`.
+Em `T(n) = T(n/3) + T(2n/3) + n`, os pedaços têm tamanhos diferentes. Nesses casos, volte à
+árvore de recursão, que sempre funciona (LINTZMAYER; MOTA, 2023).
 
-Um detalhe do C. O `n / 2` no código é divisão inteira, e arredondar para cima
-ou para baixo não muda o Θ (CORMEN et al., 2024, cap. 4). O que muda é o caso
-base: com `if (n == 1)`, uma chamada com `n = 0` passa reto, `0 / 2` dá 0 de
-novo e a pilha estoura. Prefira `if (n <= 1)`.
+Um detalhe do C: o `n / 2` no código é divisão inteira. Arredondar para cima ou para baixo não
+muda o Θ (CORMEN et al., 2024, cap. 4). O que muda é o caso base. Com `if (n == 1)`, uma chamada
+com `n = 0` não para no caso base. Como `0 / 2` dá 0 de novo, ela se chama sem parar e a pilha
+estoura. Prefira `if (n <= 1)`.
 
 > [!WARNING]
-> Quatro estagiários com metade cada um é `4 T(n/2)`, não `4 T(n/4)`. Em
-> `T(n) = 2 T(n-1) + 1` (Hanói) não existe `b`: `n - 1` não é `n` dividido por
-> nada. Use a árvore, que dá Θ(2ⁿ).
+> Quatro estagiários com metade cada um é `4 T(n/2)`, não `4 T(n/4)`. Em `T(n) = 2 T(n-1) + 1`
+> (Hanói) não existe `b`, porque `n - 1` não é `n` dividido por nenhum número. Use a árvore, que
+> dá Θ(2ⁿ).
 
-### Exemplos de uso
+### Exemplo
 
-Um revisor lê as `n` páginas de um contrato e repassa **metade** a `a`
-estagiários, que fazem o mesmo. Com `b = 2` e `k = 1`, `b^k = 2`, e `a = 1`,
-2 ou 4 cai numa linha diferente. O desenho mostra cada árvore para `n = 16`:
+Um revisor lê as `n` páginas de um contrato e repassa **metade** a `a` estagiários, que fazem o
+mesmo. Com `b = 2` e `k = 1`, `b^k = 2`. Então `a = 1`, 2 ou 4 cai cada um numa linha diferente
+da tabela. O desenho mostra cada árvore para `n = 16`:
 
 <p align="center"><img src="material/0115-ideia.svg" alt="Diagrama da ideia: Teorema mestre" width="858"></p>
 
-O código faz as `a` chamadas de verdade e, no fim, dobra o `n` para ver por
-quanto o total é multiplicado:
+O código faz as `a` chamadas de verdade. No fim, ele dobra o `n` para ver por quanto o total é
+multiplicado:
 
 ```c
 #include <stdio.h>
@@ -616,190 +461,16 @@ int main(void) {
 // a = 4: 4.00
 ```
 
-Com `a = 1`, caso 3: Θ(n), total `2n - 1`. Com `a = 2`, caso 2: Θ(n log n),
-exatamente `n log₂ n + n`. Com `a = 4`, caso 1: Θ(n²), total `2n² - n`. O
-fluxograma é o teorema como receita; o caminho marcado é o de `a = 2`:
+Com `a = 1`, é o caso 3: Θ(n), total `2n - 1`. Com `a = 2`, é o caso 2: Θ(n log n), exatamente
+`n log₂ n + n`. Com `a = 4`, é o caso 1: Θ(n²), total `2n² - n`. O fluxograma mostra o teorema
+como uma receita. O caminho marcado é o de `a = 2`:
 
 <p align="center"><img src="material/0115-fluxograma.svg" alt="Fluxograma: Teorema mestre" width="963"></p>
 
-**Exemplo A229 · A tabela do teorema mestre em código**
+Mais exemplos para rodar:
 
-```c
-#include <math.h>
-#include <stdio.h>
-
-typedef struct {
-    const char *nome;
-    int a, b, k; // T(n) = a T(n/b) + n^k
-} Recorrencia;
-
-// b^k com inteiros: comparar a com b^k sem passar por double
-long potencia(int b, int k) {
-    long p = 1;
-    for (int i = 0; i < k; i++) {
-        p *= b;
-    }
-    return p;
-}
-
-// escreve n^k de um jeito legível em s: "1", "n", "n^2"...
-void texto_nk(char s[], int tam, int k) {
-    if (k == 0) {
-        snprintf(s, tam, "1");
-    } else if (k == 1) {
-        snprintf(s, tam, "n");
-    } else {
-        snprintf(s, tam, "n^%d", k);
-    }
-}
-
-void classifica(Recorrencia r) {
-    char nk[8];
-    texto_nk(nk, sizeof nk, r.k);
-    printf("%d T(n/%d) + %-3s -> ", r.a, r.b, nk);
-
-    long bk = potencia(r.b, r.k);
-    if (r.a > bk) {
-        double e = log(r.a) / log(r.b);  // log_b a, em double
-        if (fabs(e - round(e)) < 1e-9) {
-            printf("folhas: Θ(n^%.0f)", e); // expoente inteiro (com tolerância)
-        } else {
-            printf("folhas: Θ(n^%.3f)", e);
-        }
-    } else if (r.a == bk) {
-        if (r.k == 0) {
-            printf("empate: Θ(log n)");     // n^0 log n = log n
-        } else {
-            printf("empate: Θ(%s log n)", nk);
-        }
-    } else {
-        printf("raiz: Θ(%s)", nk);
-    }
-    printf("   [%s]\n", r.nome);
-}
-
-int main(void) {
-    Recorrencia lista[] = {
-        {"busca binária", 1, 2, 0},
-        {"busca em 3 partes", 1, 3, 0},
-        {"máximo pelas metades", 2, 2, 0},
-        {"merge sort", 2, 2, 1},
-        {"Karatsuba", 3, 2, 1},
-        {"matriz por blocos", 8, 2, 2},
-        {"Strassen", 7, 2, 2},
-        {"lê tudo e segue numa metade", 1, 2, 1},
-        {"3 terços e trabalho n²", 3, 3, 2},
-    };
-    int total = sizeof lista / sizeof lista[0];
-    for (int i = 0; i < total; i++) {
-        classifica(lista[i]);
-    }
-    return 0;
-}
-// Saída:
-// 1 T(n/2) + 1   -> empate: Θ(log n)   [busca binária]
-// 1 T(n/3) + 1   -> empate: Θ(log n)   [busca em 3 partes]
-// 2 T(n/2) + 1   -> folhas: Θ(n^1)   [máximo pelas metades]
-// 2 T(n/2) + n   -> empate: Θ(n log n)   [merge sort]
-// 3 T(n/2) + n   -> folhas: Θ(n^1.585)   [Karatsuba]
-// 8 T(n/2) + n^2 -> folhas: Θ(n^3)   [matriz por blocos]
-// 7 T(n/2) + n^2 -> folhas: Θ(n^2.807)   [Strassen]
-// 1 T(n/2) + n   -> raiz: Θ(n)   [lê tudo e segue numa metade]
-// 3 T(n/3) + n^2 -> raiz: Θ(n^2)   [3 terços e trabalho n²]
-```
-
-```bash
-gcc ~/LPEDC/material/A229.c -o ~/LPEDC/material/A229 -lm && ~/LPEDC/material/A229
-```
-
-**Exemplo A230 · Quando a tabela não serve: medindo na mão**
-
-```c
-#include <stdio.h>
-
-// log2 inteiro: quantas vezes dá para dividir n por 2
-int lg(long n) {
-    int k = 0;
-    while (n > 1) {
-        n /= 2;
-        k++;
-    }
-    return k;
-}
-
-// T(n) = 2 T(n/2) + n log n: o trabalho fica entre n e n^(1+algo)
-long t_nlogn(long n) {
-    if (n <= 1) {
-        return 1;
-    }
-    return 2 * t_nlogn(n / 2) + n * lg(n);
-}
-
-// T(n) = T(n/3) + T(2n/3) + n: pedaços de tamanhos diferentes
-long t_desigual(long n) {
-    if (n <= 1) {
-        return 1;
-    }
-    return t_desigual(n / 3) + t_desigual(2 * n / 3) + n;
-}
-
-// T(n) = T(n-1) + n: o tamanho cai subtraindo (calculado com laço)
-long t_subtrai(long n) {
-    long t = 1; // T(1)
-    for (long i = 2; i <= n; i++) {
-        t += i;
-    }
-    return t;
-}
-
-int main(void) {
-    // se T/(n lg n) cresce sem parar, não é n log n; se T/(n lg² n) para
-    // perto de uma constante, é Θ(n log² n)
-    printf("2 T(n/2) + n log n:\n");
-    printf("      n  T/(n lg n)  T/(n lg² n)\n");
-    for (long n = 1024; n <= 1048576; n *= 32) {
-        double t = t_nlogn(n);
-        int l = lg(n);
-        printf("%7ld %10.2f %11.3f\n", n, t / ((double)n * l), t / ((double)n * l * l));
-    }
-
-    // todo nível custa no máximo n, e são uns log n níveis: Θ(n log n)
-    printf("\nT(n/3) + T(2n/3) + n:\n");
-    printf("      n  T/(n lg n)\n");
-    for (long n = 1024; n <= 1048576; n *= 32) {
-        printf("%7ld %10.2f\n", n, t_desigual(n) / ((double)n * lg(n)));
-    }
-
-    // dobrar n quadruplica o total: Θ(n²), nada a ver com o "a = 1"
-    printf("\nT(n-1) + n, dobrando n:\n");
-    for (long n = 1000; n <= 8000; n *= 2) {
-        printf("T(%ld) / T(%ld) = %.2f\n", 2 * n, n, (double)t_subtrai(2 * n) / t_subtrai(n));
-    }
-    return 0;
-}
-// Saída:
-// 2 T(n/2) + n log n:
-//       n  T/(n lg n)  T/(n lg² n)
-//    1024       5.60       0.560
-//   32768       8.07       0.538
-// 1048576      10.55       0.527
-//
-// T(n/3) + T(2n/3) + n:
-//       n  T/(n lg n)
-//    1024       1.05
-//   32768       1.06
-// 1048576       1.07
-//
-// T(n-1) + n, dobrando n:
-// T(2000) / T(1000) = 4.00
-// T(4000) / T(2000) = 4.00
-// T(8000) / T(4000) = 4.00
-// T(16000) / T(8000) = 4.00
-```
-
-```bash
-gcc ~/LPEDC/material/A230.c -o ~/LPEDC/material/A230 && ~/LPEDC/material/A230
-```
+- [`A229.c`](material/A229.c): A tabela do teorema mestre em código
+- [`A230.c`](material/A230.c): Quando a tabela não serve: medindo na mão
 
 ### Exercícios
 
@@ -881,86 +552,78 @@ n = 256:  65536 contra  6561 multiplicações, mesmo resultado
 
 ### Conceito
 
-Mudar de apartamento custa um dia inteiro carregando **todos** os móveis. Mas
-mudança é rara, e ninguém mede o custo de morar num lugar pela pior semana do
-ano. A análise deste assunto faz a mesma conta com operações de uma estrutura
-de dados.
+Mudar de apartamento custa um dia inteiro carregando **todos** os móveis. Mas mudança é rara.
+Ninguém mede o custo de morar num lugar pela pior semana do ano. Com as operações de uma
+estrutura de dados, a conta é a mesma.
 
-O caso clássico é o vetor que cresce, do assunto 0075. Inserir no fim custa
-uma escrita, até o vetor encher. Cheio, é preciso alocar um vetor maior e
-**copiar tudo** para ele. Olhando uma inserção isolada no pior caso, ela custa
-O(n), e a conta pessimista diria que `n` inserções custam O(n²). Essa conta
-erra porque as inserções caras não vêm em sequência: depois de uma cópia
-grande, vêm muitas inserções baratas até o próximo aperto (ROVAI, 2018).
+O caso clássico é o vetor que cresce, do assunto 0075. Inserir no fim custa uma escrita, até o
+vetor encher. Quando ele enche, você precisa alocar um vetor maior e **copiar tudo** para ele.
+Uma inserção sozinha, no pior caso, custa O(n). Uma conta pessimista diria então que `n`
+inserções custam O(n²). Essa conta está errada, porque as inserções caras não vêm em sequência.
+Depois de uma cópia grande, vêm muitas inserções baratas até o vetor encher de novo (ROVAI,
+2018).
 
-A **análise amortizada** mede o custo de uma **sequência** de operações no
-pior caso e divide pelo número de operações.
-O resultado é o **custo amortizado** de cada operação, e ele é uma garantia
-sobre o total: nenhuma sorte entra na conta (CORMEN et al., 2024, cap. 16). O
-Cormen ensina três maneiras de fazer essa conta, e as três chegam ao mesmo
-número para o vetor que dobra.
+A **análise amortizada** mede o custo de uma **sequência** de operações no pior caso e divide
+pelo número de operações. O resultado é o **custo amortizado** de cada operação. Ele é uma
+garantia sobre o total, e não depende de sorte (CORMEN et al., 2024, cap. 16). O Cormen ensina
+três maneiras de fazer essa conta. Para o vetor que dobra, as três chegam ao mesmo número.
 
-O **método agregado** soma tudo de uma vez. Comece com capacidade 1 e dobre
-sempre que encher. As `n` inserções fazem `n` escritas. As cópias acontecem
-quando a capacidade passa de 1 para 2, de 2 para 4, de 4 para 8, e copiam
-`1 + 2 + 4 + ...` elementos. Essa soma de potências de 2 fica abaixo de `2n`,
-porque cada termo é maior que todos os anteriores juntos. O total é menor que
-`3n`, e dividindo por `n` cada inserção custa **O(1) amortizado** (CORMEN et
-al., 2024, cap. 16).
+O **método agregado** soma tudo de uma vez. Comece com capacidade 1 e dobre sempre que o vetor
+encher. As `n` inserções fazem `n` escritas. As cópias acontecem quando a capacidade passa de 1
+para 2, de 2 para 4, de 4 para 8, e copiam `1 + 2 + 4 + ...` elementos. Essa soma de potências
+de 2 fica abaixo de `2n`, porque cada termo é maior que todos os anteriores juntos. Somando
+escritas e cópias, o total é menor que `3n`. Dividindo por `n`, cada inserção custa **O(1)
+amortizado** (CORMEN et al., 2024, cap. 16).
 
-O **método contábil**, também chamado de método do banqueiro, troca a soma
-por um cofrinho. Cada inserção paga **3 moedas**: 1 pela própria escrita e 2 que vão
-para o cofrinho. Quando a capacidade `c` enche e vira `2c`, os `c/2` elementos
-que entraram depois da última cópia guardaram 2 moedas cada, `c` moedas no
-total, e isso paga exatamente as `c` cópias. Se o cofrinho nunca fica
-negativo, nenhuma operação deixou de ser paga, e o custo amortizado é 3
-(SZWARCFITER; MARKENZON, 2010).
+O **método contábil**, também chamado de método do banqueiro, troca a soma por um cofrinho. Cada
+inserção paga **3 moedas**: 1 pela própria escrita e 2 que vão para o cofrinho. Veja o que
+acontece quando a capacidade `c` enche e vira `2c`. Os `c/2` elementos que entraram depois da
+última cópia guardaram 2 moedas cada, `c` moedas no total. Isso paga exatamente as `c` cópias.
+Se o cofrinho nunca fica negativo, nenhuma operação ficou sem pagamento, e o custo amortizado é
+3 (SZWARCFITER; MARKENZON, 2010).
 
-O **método do potencial** formaliza o cofrinho. Em vez de contar moedas, você
-define uma função Φ do estado da estrutura, o **potencial**, que mede a
-"energia guardada". Para o vetor, Φ = 2 · n - capacidade, com `n` os elementos
-guardados. O custo amortizado de uma operação é o custo real mais a variação
-do potencial: real + Φ(depois) - Φ(antes). Uma inserção barata aumenta Φ em 2;
-uma cópia grande gasta o potencial acumulado (CORMEN et al., 2024, cap. 16).
+O **método do potencial** transforma o cofrinho numa fórmula. Em vez de contar moedas, você
+define uma função Φ do estado da estrutura, o **potencial**, que mede a "energia guardada". Para
+o vetor, Φ = 2 · n - capacidade, em que `n` é o número de elementos guardados. O custo
+amortizado de uma operação é o custo real mais a variação do potencial: real + Φ(depois) -
+Φ(antes). Uma inserção barata aumenta Φ em 2. Uma cópia grande gasta o potencial acumulado
+(CORMEN et al., 2024, cap. 16).
 
-Dois mal-entendidos rondam esse assunto. O primeiro é confundir amortizado com
-**caso médio**. O caso médio supõe que as entradas são sorteadas e calcula uma
-média sobre elas. O amortizado não sorteia nada: vale para a **pior**
-sequência possível. O segundo é achar que o amortizado promete que cada
-operação é rápida. Ele promete o total. Um sistema que não pode travar nem
-por um instante, como o controle de um freio, precisa de outra solução
-(SZWARCFITER; MARKENZON, 2010).
+Há duas confusões comuns aqui. A primeira é confundir amortizado com **caso médio**. O caso
+médio supõe que as entradas são sorteadas e calcula uma média sobre elas. O amortizado não
+sorteia nada: ele vale para a **pior** sequência possível. A segunda é achar que o amortizado
+promete que cada operação é rápida. Ele promete o total. Um sistema que não pode travar nem por
+um instante, como o controle de um freio, precisa de outra solução (SZWARCFITER; MARKENZON,
+2010).
 
-A técnica serve para outras estruturas. Num **contador binário** que soma 1 a
-cada passo, uma soma pode trocar muitos bits (de 0111 para 1000 trocam 4), mas
-`n` somas a partir do zero trocam menos de `2n` bits no total: o custo
-amortizado é menos de 2 trocas por soma (exemplo A231). Numa pilha com a
-operação `multipop(k)`, que tira `k` itens de uma vez, um `multipop` pode ser
-caro, mas cada item só sai uma vez depois de ter entrado uma vez (exemplo
-A232) (CORMEN et al., 2024, cap. 16).
+A técnica serve para outras estruturas. A primeira é o **contador binário** que soma 1 a cada
+passo. Uma soma pode trocar muitos bits: de 0111 para 1000 trocam 4. Mas `n` somas a partir do
+zero trocam menos de `2n` bits no total. Então o custo amortizado é menos de 2 trocas por soma
+(exemplo A231). A segunda é a pilha com a operação `multipop(k)`, que tira `k` itens de uma vez.
+Um `multipop` pode ser caro, mas cada item só sai uma vez, depois de ter entrado uma vez
+(exemplo A232) (CORMEN et al., 2024, cap. 16).
 
-No C, o vetor que cresce usa `realloc` (assunto 0055), que às vezes consegue
-esticar o bloco no lugar e nem copia. A análise conta o pior caso, copiar
-tudo. O preço que sobra é memória: logo depois de dobrar, metade do vetor está
-vazia (CORTÉS, 2015). Use o `realloc` seguro, guardando o resultado num
-ponteiro à parte e conferindo `NULL` antes de trocar.
+No C, o vetor que cresce usa `realloc` (assunto 0055). Às vezes o `realloc` consegue esticar o
+bloco no lugar e nem copia. A análise conta o pior caso, que é copiar tudo. O preço que sobra é
+memória: logo depois de dobrar, metade do vetor está vazia (CORTÉS, 2015). Use o `realloc` do
+jeito seguro: guarde o resultado num ponteiro separado e confira `NULL` antes de trocar.
 
 > [!WARNING]
-> Crescer por **tamanho fixo** estraga tudo. Com `nova = cap + 10`, as cópias
-> são 10, 20, 30...: quase **500 milhões** para 100.000 inserções, contra
-> 131.071 dobrando. Qualquer fator maior que 1 (1,5 ou 2) dá O(1) amortizado;
-> somar uma constante, não.
+> Crescer por **tamanho fixo** acaba com o O(1) amortizado. Com `nova = cap + 10`, as cópias são
+> 10, 20, 30... Isso dá quase **500 milhões** de cópias para 100.000 inserções, contra 131.071
+> dobrando. Qualquer fator maior que 1 (1,5 ou 2) dá O(1) amortizado. Somar uma constante não
+> dá.
 
-### Exemplos de uso
+### Exemplo
 
-O app do banco guarda o histórico de Pix num vetor de 1 posição que dobra ao
-encher. Chegam 16 Pix; as inserções 2, 3, 5 e 9 são as mudanças, em vermelho,
-e o cofrinho cai nelas e se recupera:
+O app do banco guarda o histórico de Pix num vetor de 1 posição que dobra ao encher. Chegam 16
+Pix. As inserções 2, 3, 5 e 9 são as mudanças, em vermelho. O cofrinho cai nelas e depois se
+recupera:
 
 <p align="center"><img src="material/0116-ideia.svg" alt="Diagrama da ideia: Análise amortizada" width="870"></p>
 
-O `insere` devolve o custo real. O vetor cresce com `malloc`, cópia e `free`
-à mão, para contar cada cópia:
+O `insere` devolve o custo real. O vetor cresce com `malloc`, cópia e `free` feitos à mão, para
+o programa contar cada cópia:
 
 ```c
 #include <stdio.h>
@@ -1031,192 +694,16 @@ int main(void) {
 // total: 31 para 16 inserções (1.94 por inserção)
 ```
 
-As cópias somam `1 + 2 + 4 + 8 = 15`, mais 16 escritas: 31, menos de `2 · 16`.
-O fluxograma segue a 9ª inserção, a mais cara: 8 de 8 ocupados, e o caminho
-passa pela mudança inteira:
+As cópias somam `1 + 2 + 4 + 8 = 15`. Com as 16 escritas, o total é 31, menos de `2 · 16`. O
+fluxograma segue a 9ª inserção, a mais cara. Nela o vetor tem 8 de 8 posições ocupadas, e o
+caminho passa pela mudança inteira:
 
 <p align="center"><img src="material/0116-fluxograma.svg" alt="Fluxograma: Análise amortizada" width="378"></p>
 
-**Exemplo A231 · O contador binário da catraca**
+Mais exemplos para rodar:
 
-```c
-#include <stdio.h>
-
-#define BITS 24
-
-// soma 1 ao contador (bit 0 em b[0]) e devolve quantos bits mudaram
-int incrementa(int b[]) {
-    int i = 0, trocas = 0;
-    while (i < BITS && b[i] == 1) {
-        b[i] = 0;                 // o vai-um zera os 1 do fim
-        trocas++;
-        i++;
-    }
-    if (i < BITS) {
-        b[i] = 1;                 // e acende o primeiro 0
-        trocas++;
-    }
-    return trocas;
-}
-
-void mostra(const int b[], int bits) {
-    for (int i = bits - 1; i >= 0; i--) {
-        printf("%d", b[i]);
-    }
-}
-
-int main(void) {
-    int b[BITS] = {0};
-    int total = 0;
-    printf("passou  contador  bits trocados\n");
-    for (int k = 1; k <= 16; k++) {
-        int t = incrementa(b);
-        total += t;
-        printf("%6d     ", k);
-        mostra(b, 5);
-        printf("  %d\n", t);
-    }
-    printf("16 passageiros: %d trocas (pior caso de um incremento: 5)\n\n", total);
-
-    // um milhão de passageiros: quanto cada bit trocou
-    int c[BITS] = {0};
-    long por_bit[BITS] = {0}, soma = 0;
-    for (long k = 1; k <= 1000000; k++) {
-        int antes[BITS];
-        for (int i = 0; i < BITS; i++) {
-            antes[i] = c[i];
-        }
-        soma += incrementa(c);
-        for (int i = 0; i < BITS; i++) {
-            if (c[i] != antes[i]) {
-                por_bit[i]++;
-            }
-        }
-    }
-    for (int i = 0; i < 4; i++) {
-        printf("bit %d trocou %ld vezes\n", i, por_bit[i]);
-    }
-    printf("...\n1000000 incrementos: %ld trocas (%.6f por incremento)\n", soma, soma / 1e6);
-    return 0;
-}
-// Saída:
-// passou  contador  bits trocados
-//      1     00001  1
-//      2     00010  2
-//      3     00011  1
-//      4     00100  3
-//      5     00101  1
-//      6     00110  2
-//      7     00111  1
-//      8     01000  4
-//      9     01001  1
-//     10     01010  2
-//     11     01011  1
-//     12     01100  3
-//     13     01101  1
-//     14     01110  2
-//     15     01111  1
-//     16     10000  5
-// 16 passageiros: 31 trocas (pior caso de um incremento: 5)
-//
-// bit 0 trocou 1000000 vezes
-// bit 1 trocou 500000 vezes
-// bit 2 trocou 250000 vezes
-// bit 3 trocou 125000 vezes
-// ...
-// 1000000 incrementos: 1999993 trocas (1.999993 por incremento)
-```
-
-```bash
-gcc ~/LPEDC/material/A231.c -o ~/LPEDC/material/A231 && ~/LPEDC/material/A231
-```
-
-**Exemplo A232 · Pilha de pratos com multipop**
-
-```c
-#include <stdio.h>
-
-#define CAP 1000000
-
-typedef struct {
-    int v[CAP];
-    int topo; // quantos pratos tem
-} Pilha;
-
-int empilha(Pilha *p, int prato) {
-    p->v[p->topo++] = prato;
-    return 1;                              // custo 1
-}
-
-// tira até k pratos de uma vez; custo = quantos saíram de verdade
-int multipop(Pilha *p, int k) {
-    int saiu = 0;
-    while (saiu < k && p->topo > 0) {
-        p->topo--;
-        saiu++;
-    }
-    return saiu;
-}
-
-int main(void) {
-    Pilha p = {.topo = 0};
-    // o que acontece na cozinha: 'E' = chega um prato sujo, 'L' = a
-    // lava-louças leva até k pratos
-    char tipo[] = {'E', 'E', 'E', 'E', 'E', 'L', 'E', 'E', 'L', 'E', 'E', 'E', 'E', 'L', 'L'};
-    int k[] = {0, 0, 0, 0, 0, 3, 0, 0, 10, 0, 0, 0, 0, 2, 5};
-    int ops = sizeof tipo / sizeof tipo[0];
-
-    int total = 0, empilhados = 0, prato = 0, maior_custo = 0;
-    for (int i = 0; i < ops; i++) {
-        int custo;
-        if (tipo[i] == 'E') {
-            custo = empilha(&p, ++prato);
-            empilhados++;
-        } else {
-            custo = multipop(&p, k[i]);
-            printf("lava até %2d: saíram %d, sobraram %d\n", k[i], custo, p.topo);
-        }
-        total += custo;
-        if (custo > maior_custo) {
-            maior_custo = custo;
-        }
-    }
-    printf("%d operações, %d empilhamentos\n", ops, empilhados);
-    printf("operação mais cara: %d; custo total: %d <= 2 × %d\n\n", maior_custo, total, empilhados);
-
-    // um mês de cozinha: 1 milhão de operações; 1 em cada 50 é lavar, e a
-    // lava-louças leva até (i / 50) % 120 pratos (de 0 a 119)
-    p.topo = 0;
-    long total_mes = 0, emp_mes = 0;
-    int pior = 0;
-    for (int i = 1; i <= 1000000; i++) {
-        int custo = (i % 50 == 0) ? multipop(&p, (i / 50) % 120) : empilha(&p, i);
-        if (i % 50 != 0) {
-            emp_mes++;
-        }
-        total_mes += custo;
-        if (custo > pior) {
-            pior = custo;
-        }
-    }
-    printf("mês: %ld empilhamentos, pior operação %d, total %ld <= %ld\n",
-           emp_mes, pior, total_mes, 2 * emp_mes);
-    return 0;
-}
-// Saída:
-// lava até  3: saíram 3, sobraram 2
-// lava até 10: saíram 4, sobraram 0
-// lava até  2: saíram 2, sobraram 2
-// lava até  5: saíram 2, sobraram 0
-// 15 operações, 11 empilhamentos
-// operação mais cara: 4; custo total: 22 <= 2 × 11
-//
-// mês: 980000 empilhamentos, pior operação 98, total 1959271 <= 1960000
-```
-
-```bash
-gcc ~/LPEDC/material/A232.c -o ~/LPEDC/material/A232 && ~/LPEDC/material/A232
-```
+- [`A231.c`](material/A231.c): O contador binário da catraca
+- [`A232.c`](material/A232.c): Pilha de pratos com multipop
 
 ### Exercícios
 
@@ -1295,57 +782,52 @@ atendidos: 1 2 3 4 5 6 7 8
 
 ### Conceito
 
-Até aqui, toda análise media **um algoritmo**: o merge sort faz Θ(n log n), o
-insertion sort faz Θ(n²). Agora a pergunta muda de lado e passa a ser sobre o
-**problema**. Existe algum jeito de ordenar com menos trabalho do que o merge
-sort, ou ele já é o melhor possível? Para responder, você precisa de um
-argumento que valha para todo algoritmo, inclusive os que ninguém inventou
-ainda.
+Até aqui, toda análise mediu **um algoritmo**: o merge sort faz Θ(n log n), o insertion sort faz
+Θ(n²). Agora a pergunta é sobre o **problema**: existe algum jeito de ordenar com menos trabalho
+do que o merge sort, ou ele já é o melhor possível. Para responder, você precisa de um argumento
+que valha para todo algoritmo, até para os que ninguém inventou ainda.
 
-Esse tipo de resposta se chama **limite inferior**: uma afirmação de que
-nenhum método resolve o problema gastando menos do que certa quantidade
-(SZWARCFITER; MARKENZON, 2010). Um limite superior se prova mostrando um
-algoritmo. Um limite inferior exige mostrar que todos os algoritmos possíveis
-gastam pelo menos aquilo.
+Esse tipo de resposta se chama **limite inferior**. É uma afirmação de que nenhum método resolve
+o problema gastando menos do que certa quantidade (SZWARCFITER; MARKENZON, 2010). Para provar um
+limite superior, basta mostrar um algoritmo. Para provar um limite inferior, você precisa
+mostrar que todos os algoritmos possíveis gastam pelo menos aquilo.
 
-O argumento precisa de uma regra do jogo. Imagine três encomendas nos
-Correios e uma balança de dois pratos, que só diz qual lado pesa mais. Você
-não pode ler o peso; só pode comparar duas encomendas por vez. Os algoritmos
-que funcionam assim formam a **ordenação por comparação**: eles só aprendem a
-ordem dos elementos perguntando "x é maior que y?" (CORMEN et al., 2024,
-cap. 8). Todos os do módulo 13 são assim, o heapsort também, e o `qsort` da
-biblioteca idem: ele recebe o vetor como `void *` e só fica sabendo da ordem
-pelas respostas da função `compara`.
+O argumento precisa de uma regra fixa. Imagine três encomendas nos Correios e uma balança de
+dois pratos, que só diz qual lado pesa mais. Você não pode ler o peso. Só pode comparar duas
+encomendas por vez. Os algoritmos que funcionam assim formam a **ordenação por comparação**:
+eles só descobrem a ordem dos elementos perguntando "x é maior que y?" (CORMEN et al., 2024,
+cap. 8). Todos os algoritmos do módulo 13 são assim, e o heapsort também. O `qsort` da
+biblioteca também é: ele recebe o vetor como `void *` e só fica sabendo da ordem pelas respostas
+da função `compara`.
 
-Para enxergar todas as execuções de um algoritmo desses de uma vez, use a
-**árvore de decisão**. Cada nó interno é uma pergunta, como "A pesa mais que
-B?". Cada aresta é uma resposta, sim ou não. Cada folha é uma ordem final dos
-elementos. Rodar o algoritmo numa entrada é descer da raiz até uma folha,
-seguindo as respostas. O número de perguntas no pior caso é o caminho mais
-longo da raiz até uma folha, a **altura** da árvore (CORMEN et al., 2024,
-cap. 8).
+Para ver todas as execuções de um algoritmo desses de uma vez, use a **árvore de decisão**. Cada
+nó interno é uma pergunta, como "A pesa mais que B?". Cada aresta é uma resposta, sim ou não.
+Cada folha é uma ordem final dos elementos. Rodar o algoritmo numa entrada é descer da raiz até
+uma folha, seguindo as respostas. O número de perguntas no pior caso é o caminho mais longo da
+raiz até uma folha, quer dizer, a **altura** da árvore (CORMEN et al., 2024, cap. 8).
 
-Agora o argumento, em três passos. Com `n` elementos distintos, há `n!`
-ordens possíveis, e cada uma precisa de uma folha só dela: se duas ordens
-diferentes caíssem na mesma folha, o algoritmo daria a mesma resposta para as
-duas, e uma delas sairia errada. Cada pergunta tem 2 respostas, então uma
-árvore de altura `h` tem no máximo `2^h` folhas. Juntando, `2^h ≥ n!`, isto é,
-**`h ≥ log₂(n!)`** (LINTZMAYER; MOTA, 2023). Com 3 encomendas há `3! = 6`
-ordens; altura 2 só comporta 4 folhas, então nenhum método garante a ordem com
-menos de 3 pesagens.
+O argumento tem três passos:
 
-Falta ver quanto vale `log₂(n!)`. O fatorial é o produto de `n` números, e
-metade deles é pelo menos `n/2`. Por isso `n!` passa de `(n/2)^(n/2)`, e
-`log₂(n!)` cresce no mesmo ritmo de `n log₂ n`. Toda ordenação por comparação
-faz **Ω(n log n)** comparações no pior caso. O **Ω** (ômega) é o piso, o
-oposto do teto `O`: diz que o custo não fica abaixo daquele ritmo (TENENBAUM;
-LANGSAM; AUGENSTEIN, 1995, cap. 6). Para `n = 1000`, alguma entrada obriga
-qualquer implementação do `qsort` a chamar a `compara` pelo menos 8.530 vezes.
+1. Com `n` elementos distintos, há `n!` ordens possíveis, e cada uma precisa de uma folha só
+   dela. Se duas ordens diferentes caíssem na mesma folha, o algoritmo daria a mesma resposta
+   para as duas, e uma delas sairia errada.
+2. Cada pergunta tem 2 respostas, então uma árvore de altura `h` tem no máximo `2^h` folhas.
+3. Juntando os dois, `2^h ≥ n!`, isto é, **`h ≥ log₂(n!)`** (LINTZMAYER; MOTA, 2023).
 
-O merge sort e o heapsort fazem O(n log n) comparações no pior caso e
-encostam nesse piso. Algoritmos assim se chamam **assintoticamente ótimos**:
-fora constantes, ninguém que só compara faz melhor (CORMEN et al., 2024,
-cap. 8). A tabela compara o limite com o que o merge sort gasta:
+Com 3 encomendas há `3! = 6` ordens. Uma árvore de altura 2 só tem lugar para 4 folhas. Então
+nenhum método garante a ordem com menos de 3 pesagens.
+
+Falta ver quanto vale `log₂(n!)`. O fatorial é o produto de `n` números, e metade deles é pelo
+menos `n/2`. Por isso `n!` passa de `(n/2)^(n/2)`, e `log₂(n!)` cresce no mesmo ritmo de
+`n log₂ n`. Então toda ordenação por comparação faz **Ω(n log n)** comparações no pior caso. O
+**Ω** (ômega) é o piso, o oposto do teto `O`: ele diz que o custo não fica abaixo daquele ritmo
+(TENENBAUM; LANGSAM; AUGENSTEIN, 1995, cap. 6). Para `n = 1000`, alguma entrada obriga qualquer
+implementação do `qsort` a chamar a `compara` pelo menos 8.530 vezes.
+
+O merge sort e o heapsort fazem O(n log n) comparações no pior caso, o mesmo ritmo desse piso.
+Algoritmos assim se chamam **assintoticamente ótimos**: sem contar as constantes, nenhum
+algoritmo que só compara faz melhor (CORMEN et al., 2024, cap. 8). A tabela compara o limite com
+o que o merge sort gasta:
 
 | n | n! | limite ⌈log₂ n!⌉ | merge sort (pior caso) |
 | --- | --- | --- | --- |
@@ -1356,20 +838,20 @@ cap. 8). A tabela compara o limite com o que o merge sort gasta:
 | 1000 | (2.568 dígitos) | 8.530 | 8.977 |
 
 > [!WARNING]
-> O limite vale para o **pior caso** de **qualquer** algoritmo que só compara.
-> O insertion sort ordena um vetor já em ordem com `n - 1` comparações, e o
-> counting sort (módulo 18) usa o valor como **índice** e escapa do limite.
+> O limite vale para o **pior caso** de **qualquer** algoritmo que só compara. Ele não vale para
+> toda entrada: o insertion sort ordena um vetor já em ordem com `n - 1` comparações. E não vale
+> para quem não compara: o counting sort (módulo 18) usa o valor como **índice** e escapa do
+> limite.
 
-### Exemplos de uso
+### Exemplo
 
-Nos Correios, três encomendas e uma balança de dois pratos. Há `3! = 6`
-ordens e altura 2 só dá 4 folhas: você precisa de 3 pesagens. O desenho é o
-insertion sort de 3 elementos; o caminho verde (A = 5, B = 9, C = 2 kg) acaba
-na folha C A B:
+Nos Correios, há três encomendas e uma balança de dois pratos. São `3! = 6` ordens, e altura 2
+só dá 4 folhas. Então você precisa de 3 pesagens. O desenho é o insertion sort de 3 elementos. O
+caminho verde (A = 5, B = 9, C = 2 kg) acaba na folha C A B:
 
 <p align="center"><img src="material/0117-ideia.svg" alt="Diagrama da ideia: Limite inferior da ordenação" width="884"></p>
 
-O programa passa as 6 ordens pela balança; `mais_pesada` anota cada pergunta:
+O programa passa as 6 ordens pela balança. A função `mais_pesada` anota cada pergunta:
 
 ```c
 #include <stdio.h>
@@ -1430,241 +912,16 @@ int main(void) {
 // pior caso: 3 pesagens
 ```
 
-Cada linha é um caminho da raiz a uma folha, e o pior caso, 3, iguala o
-limite: para 3 elementos, o insertion sort é **ótimo**. O fluxograma é o
-argumento inteiro, para qualquer método que só compara:
+Cada linha é um caminho da raiz a uma folha. O pior caso, 3, é igual ao limite. Então, para 3
+elementos, o insertion sort é **ótimo**. O fluxograma mostra o argumento inteiro, para qualquer
+método que só compara:
 
 <p align="center"><img src="material/0117-fluxograma.svg" alt="Fluxograma: Limite inferior da ordenação" width="442"></p>
 
-**Exemplo A233 · Quem encosta no limite**
+Mais exemplos para rodar:
 
-```c
-#include <math.h>
-#include <stdio.h>
-#include <stdlib.h>
-
-long comparacoes = 0;
-
-int menor(int a, int b) {
-    comparacoes++;
-    return a < b;
-}
-
-void insertion(int v[], int n) {
-    for (int i = 1; i < n; i++) {
-        int x = v[i], j = i - 1;
-        while (j >= 0 && menor(x, v[j])) {
-            v[j + 1] = v[j];
-            j--;
-        }
-        v[j + 1] = x;
-    }
-}
-
-void merge_sort(int v[], int w[], int p, int r) {
-    if (r - p < 2) {
-        return;
-    }
-    int q = p + (r - p) / 2;
-    merge_sort(v, w, p, q);
-    merge_sort(v, w, q, r);
-    int i = p, j = q, k = 0;
-    while (i < q && j < r) {
-        w[k++] = menor(v[j], v[i]) ? v[j++] : v[i++];
-    }
-    while (i < q) w[k++] = v[i++];
-    while (j < r) w[k++] = v[j++];
-    for (k = 0; k < r - p; k++) {
-        v[p + k] = w[k];
-    }
-}
-
-// gerador próprio (o mesmo resultado em qualquer computador)
-unsigned semente = 2024;
-int sorteia(void) {
-    semente = semente * 1103515245u + 12345u;
-    return (int)(semente >> 8);
-}
-
-// ⌈log2(n!)⌉ = ⌈log2 1 + log2 2 + ... + log2 n⌉
-long limite(int n) {
-    double soma = 0;
-    for (int k = 2; k <= n; k++) {
-        soma += log2(k);
-    }
-    return (long)ceil(soma);
-}
-
-int main(void) {
-    printf("    n    limite  merge sort    insertion\n");
-    for (int n = 10; n <= 10000; n *= 10) {
-        int *a = malloc(n * sizeof *a), *b = malloc(n * sizeof *b), *w = malloc(n * sizeof *w);
-        if (a == NULL || b == NULL || w == NULL) {
-            return 1;
-        }
-        for (int i = 0; i < n; i++) {
-            a[i] = b[i] = sorteia();       // a mesma entrada para os dois
-        }
-        comparacoes = 0;
-        merge_sort(a, w, 0, n);
-        long cm = comparacoes;
-        comparacoes = 0;
-        insertion(b, n);
-        printf("%5d %9ld %11ld %12ld\n", n, limite(n), cm, comparacoes);
-        free(a);
-        free(b);
-        free(w);
-    }
-    return 0;
-}
-// Saída:
-//     n    limite  merge sort    insertion
-//    10        22          25           32
-//   100       525         545         2646
-//  1000      8530        8701       250918
-// 10000    118459      120518     24780962
-```
-
-```bash
-gcc ~/LPEDC/material/A233.c -o ~/LPEDC/material/A233 -lm && ~/LPEDC/material/A233
-```
-
-**Exemplo A234 · O adversário que esconde a ordem**
-
-```c
-#include <stdbool.h>
-#include <stdio.h>
-
-#define N 4
-#define ORDENS 24 // 4!
-
-int pos[ORDENS][N]; // pos[o][x] = lugar da encomenda x na ordem o (0 = mais leve)
-bool viva[ORDENS];  // a ordem o ainda combina com tudo que a balança disse?
-int perguntas = 0;
-
-// gera as 24 ordens com quatro laços (cada encomenda num lugar diferente)
-void gera_ordens(void) {
-    int o = 0;
-    for (int a = 0; a < N; a++) {
-        for (int b = 0; b < N; b++) {
-            for (int c = 0; c < N; c++) {
-                for (int d = 0; d < N; d++) {
-                    if (a != b && a != c && a != d && b != c && b != d && c != d) {
-                        pos[o][0] = a;
-                        pos[o][1] = b;
-                        pos[o][2] = c;
-                        pos[o][3] = d;
-                        viva[o++] = true;
-                    }
-                }
-            }
-        }
-    }
-}
-
-int vivas(void) {
-    int k = 0;
-    for (int o = 0; o < ORDENS; o++) {
-        k += viva[o];
-    }
-    return k;
-}
-
-// a balança desonesta: "x é mais leve que y?" Ela não tem pesos de verdade:
-// responde o que mantém MAIS ordens possíveis, e descarta as outras
-bool mais_leve(int x, int y) {
-    int sim = 0, nao = 0;
-    for (int o = 0; o < ORDENS; o++) {
-        if (viva[o]) {
-            if (pos[o][x] < pos[o][y]) {
-                sim++;
-            } else {
-                nao++;
-            }
-        }
-    }
-    bool resposta = sim >= nao;
-    for (int o = 0; o < ORDENS; o++) {
-        if (viva[o] && (pos[o][x] < pos[o][y]) != resposta) {
-            viva[o] = false;                 // contradiz a resposta: descarta
-        }
-    }
-    perguntas++;
-    printf("  %c mais leve que %c? %s (ordens possíveis: %d)\n", 'A' + x, 'A' + y, resposta ? "sim" : "não", vivas());
-    return resposta;
-}
-
-void insertion(int e[]) {
-    for (int i = 1; i < N; i++) {
-        int x = e[i], j = i - 1;
-        while (j >= 0 && mais_leve(x, e[j])) {
-            e[j + 1] = e[j];
-            j--;
-        }
-        e[j + 1] = x;
-    }
-}
-
-// merge sort de 4: ordena os pares (A,B) e (C,D) e intercala
-void merge4(int e[]) {
-    int esq[2] = {e[0], e[1]}, dir[2] = {e[2], e[3]};
-    if (mais_leve(esq[1], esq[0])) {
-        int t = esq[0];
-        esq[0] = esq[1];
-        esq[1] = t;
-    }
-    if (mais_leve(dir[1], dir[0])) {
-        int t = dir[0];
-        dir[0] = dir[1];
-        dir[1] = t;
-    }
-    int i = 0, j = 0, k = 0;
-    while (i < 2 && j < 2) {
-        e[k++] = mais_leve(dir[j], esq[i]) ? dir[j++] : esq[i++];
-    }
-    while (i < 2) e[k++] = esq[i++];
-    while (j < 2) e[k++] = dir[j++];
-}
-
-void joga(const char *nome, void (*ordena)(int[])) {
-    int e[N] = {0, 1, 2, 3};
-    gera_ordens();
-    perguntas = 0;
-    printf("%s contra o adversário:\n", nome);
-    ordena(e);
-    printf("  ordem final: %c %c %c %c, depois de %d perguntas\n\n", 'A' + e[0], 'A' + e[1], 'A' + e[2], 'A' + e[3], perguntas);
-}
-
-int main(void) {
-    joga("insertion sort", insertion);
-    joga("merge sort", merge4);
-    printf("cada resposta deixa pelo menos metade: 24, 12, 6, 3, 2, 1 -> 5 perguntas no mínimo\n");
-    return 0;
-}
-// Saída:
-// insertion sort contra o adversário:
-//   B mais leve que A? sim (ordens possíveis: 12)
-//   C mais leve que A? sim (ordens possíveis: 8)
-//   C mais leve que B? sim (ordens possíveis: 4)
-//   D mais leve que A? sim (ordens possíveis: 3)
-//   D mais leve que B? sim (ordens possíveis: 2)
-//   D mais leve que C? sim (ordens possíveis: 1)
-//   ordem final: D C B A, depois de 6 perguntas
-//
-// merge sort contra o adversário:
-//   B mais leve que A? sim (ordens possíveis: 12)
-//   D mais leve que C? sim (ordens possíveis: 6)
-//   D mais leve que B? sim (ordens possíveis: 3)
-//   C mais leve que B? não (ordens possíveis: 2)
-//   C mais leve que A? sim (ordens possíveis: 1)
-//   ordem final: D B C A, depois de 5 perguntas
-//
-// cada resposta deixa pelo menos metade: 24, 12, 6, 3, 2, 1 -> 5 perguntas no mínimo
-```
-
-```bash
-gcc ~/LPEDC/material/A234.c -o ~/LPEDC/material/A234 && ~/LPEDC/material/A234
-```
+- [`A233.c`](material/A233.c): Quem encosta no limite
+- [`A234.c`](material/A234.c): O adversário que esconde a ordem
 
 ### Exercícios
 
@@ -1768,66 +1025,59 @@ pior caso: 5 comparações (limite: 5)
 
 ### Conceito
 
-O relatório de uma loja virtual vai ordenar 1 milhão de pedidos, e o
-programador só testou com 16 mil. Rodar para ver pode levar meia hora, ou
-nunca terminar. A análise do módulo serve para isso: **prever** antes de
-rodar. Conhecida a classe de custo de um algoritmo, uma medida num
+O relatório de uma loja virtual vai ordenar 1 milhão de pedidos, e o programador só testou com
+16 mil. Rodar para ver pode levar meia hora, ou nunca terminar. A análise do módulo serve para
+**prever** antes de rodar. Se você conhece a classe de custo de um algoritmo, uma medida num
 tamanho pequeno estima o tamanho grande (ZIVIANI, 2010, cap. 1).
 
-O primeiro passo é conhecer a classe de cada candidato, com as ferramentas dos
-assuntos anteriores. O insertion sort tem recorrência `T(n) = T(n-1) + n`, que
-a árvore de recursão resolve em Θ(n²). O merge sort tem `2 T(n/2) + n`, caso 2
-do teorema mestre, Θ(n log n). O heapsort faz `n` descidas no heap, cada uma
-de O(log n). O quick sort fica em Θ(n log n) na média (CORMEN et al., 2024,
-cap. 4).
+O primeiro passo é conhecer a classe de cada candidato, com as ferramentas dos assuntos
+anteriores. O insertion sort tem recorrência `T(n) = T(n-1) + n`, que a árvore de recursão
+resolve em Θ(n²). O merge sort tem `2 T(n/2) + n`, que é o caso 2 do teorema mestre: Θ(n log n).
+O heapsort faz `n` descidas no heap, cada uma de O(log n). O quick sort fica em Θ(n log n) na
+média (CORMEN et al., 2024, cap. 4).
 
-O segundo passo é medir em dois tamanhos, um o dobro do outro, e olhar a
-razão entre as medidas. Ela confirma a classe. Na classe n², dobrar `n`
-multiplica o custo por 4, porque `(2n)² = 4n²`. Na classe n log n, multiplica
-por pouco mais de 2: o fator 2 vem do `n`, e o log também sobe um pouco
-(FEOFILOFF, 2009). Se você esperava 2 e mediu 4, a classe não é a que você
-pensava.
+O segundo passo é medir em dois tamanhos, um o dobro do outro, e olhar a razão entre as medidas.
+Essa razão confirma a classe. Na classe n², dobrar `n` multiplica o custo por 4, porque
+`(2n)² = 4n²`. Na classe n log n, dobrar `n` multiplica o custo por pouco mais de 2. O fator 2
+vem do `n`, e o log também sobe um pouco (FEOFILOFF, 2009). Se você esperava 2 e mediu 4, a
+classe não é a que você pensava.
 
-O terceiro passo é extrapolar. Para ir de um tamanho `n` medido a um tamanho
-`N` maior, multiplique a medida por `(N/n)²` na classe n², ou por
-`(N log N)/(n log n)` na classe n log n (ZIVIANI, 2010, cap. 1). De 16 mil
-para 1 milhão, `N/n` é 62,5. Na classe n², isso multiplica o custo por cerca
-de 3.900; na classe n log n, por cerca de 89. É a diferença entre menos de
-um segundo e quase meia hora. O quarto passo, quando dá, é rodar o tamanho
-grande e conferir a previsão.
+O terceiro passo é extrapolar, quer dizer, usar a medida pequena para estimar a grande. Para ir
+de um tamanho `n` medido a um tamanho `N` maior, multiplique a medida por `(N/n)²` na classe n²,
+ou por `(N log N)/(n log n)` na classe n log n (ZIVIANI, 2010, cap. 1). De 16 mil para 1 milhão,
+`N/n` é 62,5. Na classe n², isso multiplica o custo por cerca de 3.900. Na classe n log n, por
+cerca de 89. É a diferença entre menos de um segundo e quase meia hora. O quarto passo, quando
+dá, é rodar o tamanho grande e conferir a previsão.
 
-Há duas réguas para medir. A **contagem de comparações** dá o mesmo número em
-qualquer computador, porque depende só do algoritmo e da entrada. O **tempo**
-varia de máquina para máquina e de execução para execução (TENENBAUM;
-LANGSAM; AUGENSTEIN, 1995, cap. 6). O exemplo usa as duas.
+Há duas formas de medir. A **contagem de comparações** dá o mesmo número em qualquer computador,
+porque depende só do algoritmo e da entrada. O **tempo** varia de máquina para máquina e de
+execução para execução (TENENBAUM; LANGSAM; AUGENSTEIN, 1995, cap. 6). O exemplo usa as duas.
 
-Para o tempo, `<time.h>` oferece `clock()`, que devolve quantos tiques de
-processador o programa já gastou. A constante `CLOCKS_PER_SEC` diz quantos
-tiques cabem num segundo, e no Linux vale 1.000.000. Os dois são inteiros, e
-isso pega muita gente: `(clock() - ini) / CLOCKS_PER_SEC` é divisão inteira e
-dá **0** para qualquer trecho abaixo de um segundo. Por isso o código põe
-`1000.0 *` na frente, que força a conta em `double` e já converte para
-milissegundos (CPPREFERENCE, s.d.). O exemplo compila sem otimização e com
-AddressSanitizer, o verificador de memória do gcc: os tempos saem maiores, mas
-as **razões** entre eles não mudam.
+Para o tempo, `<time.h>` tem a função `clock()`, que devolve quantos tiques de processador o
+programa já gastou. A constante `CLOCKS_PER_SEC` diz quantos tiques cabem num segundo, e no
+Linux vale 1.000.000. Os dois são inteiros, e isso causa um erro comum. A conta
+`(clock() - ini) / CLOCKS_PER_SEC` é divisão inteira e dá **0** para qualquer trecho abaixo de
+um segundo. Por isso o código põe `1000.0 *` na frente. Isso força a conta em `double` e já
+converte para milissegundos (CPPREFERENCE, s.d.). O exemplo compila sem otimização e com
+AddressSanitizer, o verificador de memória do gcc. Os tempos saem maiores, mas as **razões**
+entre eles não mudam.
 
 > [!WARNING]
-> Na classe n log n, dobrar `n` **não** dá ×2 exato: de 8 mil para 16 mil, é
-> 2,15. Com `n` pequeno, constantes e cache distorcem as razões. Meça com
-> tamanhos grandes e com a **mesma entrada**: o `memcpy` do `mede` restaura o
-> vetor antes de cada ordenação.
+> Na classe n log n, dobrar `n` **não** dá ×2 exato: de 8 mil para 16 mil, dá 2,15. Com `n`
+> pequeno, as constantes e o cache distorcem as razões. Meça com tamanhos grandes e com a
+> **mesma entrada**. Para isso, o `memcpy` do `mede` restaura o vetor antes de cada ordenação.
 
-### Exemplos de uso
+### Exemplo
 
-O relatório da loja virtual vai ordenar **1 milhão** de pedidos, e o
-programador só mediu com 16 mil. Cada algoritmo ordena 8 mil e 16 mil; a razão
-confirma a classe e a medida de 16 mil prevê o milhão. Verde acertou;
-vermelho nem dá para rodar:
+O relatório da loja virtual vai ordenar **1 milhão** de pedidos, e o programador só mediu com 16
+mil. Cada algoritmo ordena 8 mil e 16 mil pedidos. A razão entre as duas medidas confirma a
+classe, e a medida de 16 mil prevê o milhão. Em verde, a previsão acertou. Em vermelho, nem dá
+para rodar:
 
 <p align="center"><img src="material/0118-ideia.svg" alt="Diagrama da ideia: Juntando tudo" width="858"></p>
 
-As quatro ordenações ficam no TAD `ordena.h` e `ordena.c`. Toda comparação
-passa por uma função `menor`, escondida no `.c`, que conta:
+As quatro ordenações ficam no TAD `ordena.h` e `ordena.c`. Toda comparação passa por uma função
+`menor`, escondida no `.c`, que faz a contagem:
 
 ```c
 void ord_insertion(int v[], int n); // Θ(n²) no caso médio e no pior
@@ -1840,8 +1090,8 @@ long ord_contagem(void);
 int ord_confere(const int v[], int n);
 ```
 
-O programa mede, prevê e confere; o `insertion` só ganha previsão, pois rodar
-levaria quase meia hora:
+O programa mede, prevê e confere. O `insertion` só ganha a previsão, porque rodar levaria quase
+meia hora:
 
 ```c
 #include <math.h>
@@ -1935,10 +1185,10 @@ int main(void) {
 //   medido para 1 milhão:       25.0 milhões de comparações,    0.26 s
 ```
 
-As **razões** confirmam as classes (×4,00 no insertion, ×2,17 a ×2,29 nos
-outros) e as **previsões** de comparações ficaram a menos de 4% do medido. As
-de tempo oscilam mais: no heap, 0,47 s previstos contra 0,53 s medidos, uns
-11% abaixo. O fluxograma aplica a receita ao merge sort:
+As **razões** confirmam as classes (×4,00 no insertion, ×2,17 a ×2,29 nos outros). As
+**previsões** de comparações ficaram a menos de 4% do medido. As de tempo oscilam mais: no heap,
+0,47 s previstos contra 0,53 s medidos, uns 11% abaixo. O fluxograma aplica a receita ao merge
+sort:
 
 <p align="center"><img src="material/0118-fluxograma.svg" alt="Fluxograma: Juntando tudo" width="527"></p>
 
@@ -1954,145 +1204,10 @@ A previsão do merge sort, de `n = 16.000` para `N = 1.000.000`:
 | fator n² (insertion) | (1.000.000 / 16.000)² | 62,5² = 3.906 |
 | comparações previstas | 64.831.293 · 3.906 | 253 bilhões |
 
-**Exemplo A235 · A entrada também decide: quatro vetores, quatro ordenações**
+Mais exemplos para rodar:
 
-```c
-#include <stdio.h>
-#include <string.h>
-#include "0118-ordena.h"
-
-#define N 2000
-
-unsigned semente = 7;
-int sorteia(void) {
-    semente = semente * 1103515245u + 12345u;
-    return (int)(semente >> 8);
-}
-
-// o Θ diz como o custo cresce com n; a entrada decide em que ponto da faixa
-// cada algoritmo cai. Repare no insertion (1999 em ordem, 2 milhões ao
-// contrário) e no quick com muitos repetidos: todos os iguais ao pivô vão
-// para o mesmo lado da partição, e ele fica 8 vezes mais caro
-int main(void) {
-    const char *entradas[] = {"sorteado", "ordenado", "invertido", "10 valores"};
-    const char *nomes[] = {"insertion", "merge", "heap", "quick"};
-    void (*ordena[])(int[], int) = {ord_insertion, ord_merge, ord_heap, ord_quick};
-    int base[4][N], v[N];
-    for (int i = 0; i < N; i++) {
-        base[0][i] = sorteia() % 100000;
-        base[1][i] = i;                   // já em ordem
-        base[2][i] = N - i;               // ao contrário
-        base[3][i] = sorteia() % 10;      // muitos repetidos
-    }
-
-    printf("%-10s", "n = 2000");
-    for (int a = 0; a < 4; a++) {
-        printf(" %10s", nomes[a]);
-    }
-    printf("\n");
-    for (int e = 0; e < 4; e++) {
-        printf("%-10s", entradas[e]);
-        for (int a = 0; a < 4; a++) {
-            memcpy(v, base[e], sizeof v);
-            ord_zera_contagem();
-            ordena[a](v, N);
-            printf(" %10ld", ord_contagem());
-        }
-        printf("\n");
-    }
-    return 0;
-}
-// Saída:
-// n = 2000    insertion      merge       heap      quick
-// sorteado       971502      19433      37701      24402
-// ordenado         1999      10864      39159      17964
-// invertido     1999000      11088      35964      18799
-// 10 valores     907042      18815      34854     209643
-```
-
-```bash
-gcc ~/LPEDC/material/A235.c ~/LPEDC/material/0118-ordena.c -o ~/LPEDC/material/A235 && ~/LPEDC/material/A235
-```
-
-**Exemplo A236 · Cronômetro honesto: repetir e tirar a mediana**
-
-```c
-#include <stdio.h>
-#include <string.h>
-#include <time.h>
-#include "0118-ordena.h"
-
-#define N 1000
-#define REPETICOES 200
-
-int original[N], v[N];
-
-// tempo de UMA ordenação, em ms
-double uma_vez(void) {
-    memcpy(v, original, sizeof v);
-    clock_t ini = clock();
-    ord_merge(v, N);
-    return 1000.0 * (clock() - ini) / CLOCKS_PER_SEC;
-}
-
-// tempo médio por ordenação num lote de REPETICOES (inclui o memcpy, O(n))
-double lote(void) {
-    clock_t ini = clock();
-    for (int r = 0; r < REPETICOES; r++) {
-        memcpy(v, original, sizeof v);
-        ord_merge(v, N);
-    }
-    return 1000.0 * (clock() - ini) / CLOCKS_PER_SEC / REPETICOES;
-}
-
-// mediana de 5 valores: ordena uma cópia com insertion e pega o do meio
-double mediana5(const double x[]) {
-    double c[5];
-    memcpy(c, x, sizeof c);
-    for (int i = 1; i < 5; i++) {
-        double t = c[i];
-        int j = i - 1;
-        while (j >= 0 && c[j] > t) {
-            c[j + 1] = c[j];
-            j--;
-        }
-        c[j + 1] = t;
-    }
-    return c[2];
-}
-
-int main(void) {
-    unsigned s = 99;
-    for (int i = 0; i < N; i++) {
-        s = s * 1103515245u + 12345u;
-        original[i] = (int)(s >> 8);
-    }
-
-    printf("uma ordenação por vez (ms):");
-    for (int k = 0; k < 5; k++) {
-        printf(" %.3f", uma_vez());
-    }
-    printf("\n");
-
-    double medidas[5];
-    printf("lotes de %d (ms por ordenação):", REPETICOES);
-    for (int k = 0; k < 5; k++) {
-        medidas[k] = lote();
-        printf(" %.4f", medidas[k]);
-    }
-    printf("\nmediana dos lotes: %.4f ms\n", mediana5(medidas));
-    return 0;
-}
-// Saída (de uma execução: os tempos mudam a cada vez e de máquina para
-// máquina; repare que a primeira medida isolada costuma ser a mais lenta):
-// uma ordenação por vez (ms): 0.203 0.150 0.146 0.151 0.163
-// lotes de 200 (ms por ordenação): 0.1512 0.1477 0.1352 0.1362 0.1361
-// mediana dos lotes: 0.1362 ms
-```
-
-```bash
-gcc ~/LPEDC/material/A236.c ~/LPEDC/material/0118-ordena.c -o ~/LPEDC/material/A236 && ~/LPEDC/material/A236
-```
+- [`A235.c`](material/A235.c): A entrada também decide: quatro vetores, quatro ordenações
+- [`A236.c`](material/A236.c): Cronômetro honesto: repetir e tirar a mediana
 
 ### Exercícios
 
@@ -3247,11 +2362,11 @@ Compare com o melhor caso.
 
 <details><summary>Resposta</summary>
 
-`T(n) = T(n-1) + (n - 1)`, com `T(1) = 0`: a árvore vira uma linha, e a soma
-é `(n - 1) + (n - 2) + ... + 1 = n(n - 1)/2`. Para 10.000: **49.995.000
-comparações**. No melhor caso (pivô sempre no meio), `T(n) = 2 T(n/2) + n`,
-uns `n log₂ n ≈ 133 mil`. Quase 400 vezes menos. Para conferir, conte as
-comparações de um quick sort com pivô no fim num vetor `0, 1, ..., 9999`.
+A recorrência é `T(n) = T(n-1) + (n - 1)`, com `T(1) = 0`. A árvore vira uma linha, e a soma é
+`(n - 1) + (n - 2) + ... + 1 = n(n - 1)/2`. Para 10.000, são **49.995.000 comparações**. No
+melhor caso (pivô sempre no meio), a recorrência é `T(n) = 2 T(n/2) + n`, que dá uns
+`n log₂ n ≈ 133 mil`. É quase 400 vezes menos. Para conferir, conte as comparações de um quick
+sort com pivô no fim num vetor `0, 1, ..., 9999`.
 
 </details>
 
@@ -3260,9 +2375,9 @@ teorema mestre e pela árvore. Quanto dá `T(81)`?
 
 <details><summary>Resposta</summary>
 
-`a = 3`, `b = 3`, `k = 1`: `b^k = 3 = a`, caso 2, **Θ(n log n)**. Na árvore,
-cada nível custa `n` e são `log₃ n + 1` níveis: `T(n) = n (log₃ n + 1)`.
-Com `n = 81 = 3⁴`, são 5 níveis de 81: **T(81) = 405**.
+`a = 3`, `b = 3`, `k = 1`. Então `b^k = 3 = a`, que é o caso 2: **Θ(n log n)**. Na árvore, cada
+nível custa `n` e são `log₃ n + 1` níveis. Por isso `T(n) = n (log₃ n + 1)`. Com `n = 81 = 3⁴`,
+são 5 níveis de 81: **T(81) = 405**.
 
 </details>
 
@@ -3271,11 +2386,10 @@ Com `n = 81 = 3⁴`, são 5 níveis de 81: **T(81) = 405**.
 
 <details><summary>Resposta</summary>
 
-O nível 0 custa `n`. O nível 1 tem pedaços de `n/2` e `n/4`: custa `3n/4`. O
-nível 2 custa `9n/16`, e assim por diante: cada nível custa `3/4` do
-anterior. A soma de uma progressão geométrica de razão `3/4` fica abaixo de
-`4n`, e o primeiro nível já é `n`. Logo **Θ(n)**: a raiz domina, como num
-caso 3.
+O nível 0 custa `n`. O nível 1 tem pedaços de `n/2` e `n/4`, então custa `3n/4`. O nível 2 custa
+`9n/16`. Cada nível custa `3/4` do anterior. A soma de uma progressão geométrica de razão `3/4`
+fica abaixo de `4n`, e o primeiro nível já é `n`. Por isso a classe é **Θ(n)**: a raiz decide o
+total, como num caso 3.
 
 </details>
 
@@ -3285,12 +2399,11 @@ O(n log n)? Quantos níveis tem a árvore para `n = 1 milhão`?
 
 <details><summary>Resposta</summary>
 
-Sim. Cada nível da árvore custa no máximo `n` (os pedaços de um nível não se
-sobrepõem). O caminho mais fundo é o que segue sempre os 90%: o tamanho cai
-por `10/9` a cada nível, então são `log_{10/9} n` níveis, uns `6,6 log₂ n`.
-Para 1 milhão, **cerca de 131 níveis**, contra 20 da divisão ao meio. A
-constante piora, mas continua **Θ(n log n)**. Qualquer proporção fixa serve;
-o desastre é dividir em `n - 1` e 0.
+Sim. Cada nível da árvore custa no máximo `n`, porque os pedaços de um nível não se sobrepõem. O
+caminho mais fundo é o que segue sempre os 90%. Nele o tamanho é dividido por `10/9` a cada
+nível, então são `log_{10/9} n` níveis, uns `6,6 log₂ n`. Para 1 milhão, são **cerca de 131
+níveis**, contra 20 da divisão ao meio. A constante piora, mas o custo continua **Θ(n log n)**.
+Qualquer proporção fixa serve. O caso ruim é dividir em `n - 1` e 0.
 
 </details>
 
@@ -3301,10 +2414,9 @@ elementos? Qual o custo amortizado por inserção?
 
 <details><summary>Resposta</summary>
 
-As mudanças acontecem com 1, 2, 4, ..., 512 elementos: `1 + 2 + 4 + ... +
-512` dá **1023 reinserções**, menos que `2 · 1024`. Somando as 1024 inserções
-normais, menos de 3 operações por elemento: **O(1) amortizado**. É a mesma
-conta do vetor que dobra do assunto 0116.
+As mudanças acontecem com 1, 2, 4, ..., 512 elementos. A soma `1 + 2 + 4 + ... + 512` dá **1023
+reinserções**, menos que `2 · 1024`. Somando as 1024 inserções normais, são menos de 3 operações
+por elemento: **O(1) amortizado**. É a mesma conta do vetor que dobra do assunto 0116.
 
 </details>
 
@@ -3313,10 +2425,10 @@ um incremento por vez. Quantas trocas de bit acontecem no total?
 
 <details><summary>Resposta</summary>
 
-O bit 0 troca 1023 vezes, o bit 1, 511, o bit 2, 255... o bit 9, 1 vez. A
-soma é `(1024 - 1) + (512 - 1) + ... + (2 - 1) = 2046 - 10`:
-**2036 trocas**. Em geral, `n` incrementos a partir do zero fazem `2n` menos
-a quantidade de bits 1 de `n`: aqui, `2 · 1023 - 10`. Menos de 2 por incremento, como no A231.
+O bit 0 troca 1023 vezes, o bit 1 troca 511, o bit 2 troca 255, e assim até o bit 9, que troca 1
+vez. A soma é `(1024 - 1) + (512 - 1) + ... + (2 - 1) = 2046 - 10`: **2036 trocas**. Em geral,
+`n` incrementos a partir do zero fazem `2n` menos a quantidade de bits 1 de `n`. Aqui,
+`2 · 1023 - 10`. São menos de 2 trocas por incremento, como no A231.
 
 </details>
 
@@ -3326,11 +2438,11 @@ menos no pior caso?
 
 <details><summary>Resposta</summary>
 
-Não. Conte as folhas da árvore de decisão: o resultado é decidido por
-**quais 4 das 8 posições** ficam com elementos da primeira lista, e isso dá
-`C(8, 4) = 70` respostas possíveis. Com `h` comparações cabem `2^h` folhas:
-`2^6 = 64 < 70 ≤ 128 = 2^7`. Precisa de **7 comparações** no pior caso, e a
-intercalação comum faz exatamente `2 · 4 - 1 = 7`: ela é ótima.
+Não. Conte as folhas da árvore de decisão. O resultado é decidido por **quais 4 das 8 posições**
+ficam com elementos da primeira lista, e isso dá `C(8, 4) = 70` respostas possíveis. Com `h`
+comparações cabem `2^h` folhas, e `2^6 = 64 < 70 ≤ 128 = 2^7`. Então você precisa de **7
+comparações** no pior caso. A intercalação comum faz exatamente `2 · 4 - 1 = 7`, então ela é
+ótima.
 
 </details>
 
@@ -3340,12 +2452,11 @@ comparações. Faça com 18.
 
 <details><summary>Resposta</summary>
 
-Um **torneio**: os 16 jogam em pares, os vencedores jogam em pares, até
-sobrar o campeão. São 15 comparações (todo mundo, menos o campeão, perde uma
-vez). O segundo maior só pode ter perdido **para o campeão**, e o campeão
-jogou `log₂ 16 = 4` vezes. O máximo entre esses 4 adversários sai com 3
-comparações: `15 + 3`, **18 comparações**. Em geral, `n + ⌈log₂ n⌉ - 2`.
-Guarde, para cada vencedor, a lista de quem ele derrotou.
+Use um **torneio**. Os 16 jogam em pares, os vencedores jogam em pares, e assim até sobrar o
+campeão. São 15 comparações, porque todo mundo, menos o campeão, perde uma vez. O segundo maior
+só pode ter perdido **para o campeão**, e o campeão jogou `log₂ 16 = 4` vezes. O máximo entre
+esses 4 adversários sai com 3 comparações. O total é `15 + 3`, **18 comparações**. Em geral,
+`n + ⌈log₂ n⌉ - 2`. Para isso, guarde, para cada vencedor, a lista de quem ele derrotou.
 
 </details>
 
@@ -3357,10 +2468,9 @@ dígitos? E se usasse o método da escola, Θ(n²), com os mesmos 2 segundos em
 
 <details><summary>Resposta</summary>
 
-O tamanho foi multiplicado por 4. Karatsuba: `4^(log₂ 3) = (2²)^(log₂ 3) =
-3² = 9`, então **uns 18 segundos**. Método da escola: `4² = 16`, **uns 32
-segundos**. A diferença cresce com `n`: com 160 mil dígitos seriam 162
-segundos contra 512.
+O tamanho foi multiplicado por 4. No Karatsuba, `4^(log₂ 3) = (2²)^(log₂ 3) = 3² = 9`, então são
+**uns 18 segundos**. No método da escola, `4² = 16`, então são **uns 32 segundos**. A diferença
+cresce com `n`: com 160 mil dígitos seriam 162 segundos contra 512.
 
 </details>
 
@@ -3370,11 +2480,10 @@ expoente provável do custo? Quanto deve levar com 400 mil?
 
 <details><summary>Resposta</summary>
 
-A razão é `3,4 / 1,2 ≈ 2,83`. Se o custo é `n^p`, dobrar `n` multiplica por
-`2^p`: `p = log₂ 2,83`, logo **p ≈ 1,5**. De 100 mil para 400 mil, o tamanho
-multiplica por 4 e o tempo por `4^1,5 = 8`: **uns 27 segundos**. Antes de
-confiar, meça mais um ponto (200 mil deve dar uns 9,6 s): duas medidas
-apenas não distinguem `n^1,5` de, digamos, `n log² n`.
+A razão é `3,4 / 1,2 ≈ 2,83`. Se o custo é `n^p`, dobrar `n` multiplica o tempo por `2^p`. Então
+`p = log₂ 2,83`, e **p ≈ 1,5**. De 100 mil para 400 mil, o tamanho é multiplicado por 4 e o
+tempo por `4^1,5 = 8`: **uns 27 segundos**. Antes de confiar, meça mais um ponto (200 mil deve
+dar uns 9,6 s). Só duas medidas não separam `n^1,5` de, por exemplo, `n log² n`.
 
 </details>
 
@@ -3411,10 +2520,9 @@ Marque a alternativa **CORRETA**.
 
 <details><summary>Gabarito</summary>
 
-**C.** A III é falsa por dois "quaisquer": a notação O descreve o crescimento
-para `n` grande e esconde constantes. Um algoritmo `100n` perde para um `n²` em
-`n < 100`. O limite superior não precisa ser justo, então II e IV são
-verdadeiras. Veja 0114.
+**C.** A III é falsa por causa dos dois "qualquer". A notação O descreve o crescimento para `n`
+grande e esconde as constantes. Um algoritmo `100n` perde para um `n²` quando `n < 100`. O
+limite superior não precisa ser justo, então II e IV são verdadeiras. Veja 0114.
 
 </details>
 
@@ -3436,11 +2544,10 @@ Marque a alternativa **CORRETA**.
 
 <details><summary>Gabarito</summary>
 
-**A.** Em I, `n^(log₂ 2) = n` empata com `f(n) = n` (caso 2): Θ(n log n). Em II, `a = 1`
-e `n^(log₂ 1) = 1`, e `f(n) = n` domina (caso 3): a solução é Θ(n), não Θ(n log n).
-Em IV, `n^(log₂ 4) = n²` domina `f(n) = n` (caso 1): Θ(n²). A III é verdadeira:
-a forma `T(n − 1)` se resolve pela árvore de recursão (soma `n + (n−1) + ...`,
-Θ(n²)). Veja 0114 e 0115.
+**A.** Em I, `n^(log₂ 2) = n` empata com `f(n) = n` (caso 2): Θ(n log n). Em II, `a = 1` e
+`n^(log₂ 1) = 1`, então `f(n) = n` é maior (caso 3). A solução é Θ(n), não Θ(n log n). Em IV,
+`n^(log₂ 4) = n²` é maior que `f(n) = n` (caso 1): Θ(n²). A III é verdadeira. A forma `T(n − 1)`
+se resolve pela árvore de recursão (soma `n + (n−1) + ...`, Θ(n²)). Veja 0114 e 0115.
 
 </details>
 
@@ -3465,11 +2572,10 @@ Marque a alternativa **CORRETA**.
 
 <details><summary>Gabarito</summary>
 
-**E.** A II é falsa: a inserção que enche o vetor copia todos os elementos e custa
-Θ(n); só o custo **amortizado** é O(1). A IV é falsa porque o limite vem da
-árvore de decisão, que só existe para quem decide por comparações; ordenações
-que usam os dígitos ou os valores das chaves como índice escapam dele. Veja
-0116 e 0117.
+**E.** A II é falsa. A inserção que enche o vetor copia todos os elementos e custa Θ(n). Só o
+custo **amortizado** é O(1). A IV é falsa porque o limite vem da árvore de decisão, que só
+existe para quem decide por comparações. Ordenações que usam os dígitos ou os valores das chaves
+como índice escapam dele. Veja 0116 e 0117.
 
 </details>
 
@@ -3496,10 +2602,9 @@ void g(int n) {
 
 <details><summary>Gabarito</summary>
 
-**B.** Seja `c(n)` o valor deixado por `g(n)`. Para `n ≤ 1`, `c = 0`. Então
-`c(2) = c(3) = 1` (só `g(1)` e `g(0)` por dentro), `c(5) = 1 + 2·c(2) + c(1) = 3`,
-`c(10) = 1 + 2·c(5) + c(2) = 8` e `c(20) = 1 + 2·c(10) + c(5) = 1 + 16 + 3 = 20`.
-Veja 0114.
+**B.** Seja `c(n)` o valor deixado por `g(n)`. Para `n ≤ 1`, `c = 0`. Então `c(2) = c(3) = 1`
+(só `g(1)` e `g(0)` por dentro), `c(5) = 1 + 2·c(2) + c(1) = 3`, `c(10) = 1 + 2·c(5) + c(2) = 8`
+e `c(20) = 1 + 2·c(10) + c(5) = 1 + 16 + 3 = 20`. Veja 0114.
 
 </details>
 
@@ -3515,11 +2620,10 @@ o custo total de 20 incrementos seguidos?
 
 <details><summary>Gabarito</summary>
 
-**D.** O bit 0 troca em todos os 20 incrementos; o bit 1, em 10; o bit 2, em 5;
-o bit 3, em 2; o bit 4, em 1. Total: 20 + 10 + 5 + 2 + 1 = 38 (o valor final do
-contador é 10100). Em geral, `n` incrementos custam `2n − (número de bits 1
-de n)`, sempre menos que `2n`: o custo amortizado por incremento é O(1). A (E)
-é o teto grosseiro `2n`. Veja 0116.
+**D.** O bit 0 troca em todos os 20 incrementos. O bit 1 troca em 10, o bit 2 em 5, o bit 3 em 2
+e o bit 4 em 1. Total: 20 + 10 + 5 + 2 + 1 = 38 (o valor final do contador é 10100). Em geral,
+`n` incrementos custam `2n − (número de bits 1 de n)`, sempre menos que `2n`. Por isso o custo
+amortizado por incremento é O(1). A (E) é o teto folgado `2n`. Veja 0116.
 
 </details>
 
@@ -3533,10 +2637,9 @@ de n)`, sempre menos que `2n`: o custo amortizado por incremento é O(1). A (E)
 
 <details><summary>Gabarito</summary>
 
-**C.** Aqui `a = 3`, `b = 3` e `n^(log₃ 3) = n`. Como `f(n) = n²` cresce
-polinomialmente mais que `n`, é o caso 3. A condição de regularidade vale:
-`3 · (n/3)² = n²/3 ≤ c · n²` com `c = 1/3`. Solução Θ(n²). A (A) seria o caso 2,
-se `f(n)` fosse `n`. Veja 0115.
+**C.** Aqui `a = 3`, `b = 3` e `n^(log₃ 3) = n`. Como `f(n) = n²` cresce polinomialmente mais
+que `n`, é o caso 3. A condição de regularidade vale: `3 · (n/3)² = n²/3 ≤ c · n²` com
+`c = 1/3`. A solução é Θ(n²). A (A) seria o caso 2, se `f(n)` fosse `n`. Veja 0115.
 
 </details>
 
@@ -3557,9 +2660,9 @@ for (int i = n; i >= 1; i /= 2)
 
 <details><summary>Gabarito</summary>
 
-**E.** O laço externo roda com `i = 64, 32, 16, 8, 4, 2, 1`: sete vezes (`log₂ 64 + 1`).
-O interno roda `n = 64` vezes a cada volta: 7 · 64 = 448, ordem Θ(n log n). A (A)
-esquece a volta com `i = 1`. Veja 0114.
+**E.** O laço externo roda com `i = 64, 32, 16, 8, 4, 2, 1`, sete vezes (`log₂ 64 + 1`). O laço
+interno roda `n = 64` vezes a cada volta. São 7 · 64 = 448, ordem Θ(n log n). A (A) esquece a
+volta com `i = 1`. Veja 0114.
 
 </details>
 
@@ -3584,11 +2687,11 @@ int bb(int v[], int ini, int fim, int x) {
 
 <details><summary>Gabarito</summary>
 
-**A.** A primeira chamada tem `meio = 2` e `v[2] = 9 > 5`, então vai para
-`bb(v, 0, 1, 5)`. Aí `meio = 0`, `v[0] = 2 < 5` e a chamada é `bb(v, 0, 1, 5)` de novo,
-sem reduzir nada: recursão infinita. Rodando, o programa termina em falha de
-segmentação. O certo é `bb(v, meio + 1, fim, x)`. O estouro de `ini + fim` (E)
-só ocorre com índices próximos de `INT_MAX`. Veja 0114 e 0090.
+**A.** A primeira chamada tem `meio = 2` e `v[2] = 9 > 5`, então ela chama `bb(v, 0, 1, 5)`.
+Nessa chamada, `meio = 0` e `v[0] = 2 < 5`, e a chamada seguinte é `bb(v, 0, 1, 5)` de novo. O
+intervalo não diminui, e a recursão é infinita. Se você roda o programa, ele termina em falha de
+segmentação. O certo é `bb(v, meio + 1, fim, x)`. O estouro de `ini + fim` (E) só acontece com
+índices próximos de `INT_MAX`. Veja 0114 e 0090.
 
 </details>
 
@@ -3603,10 +2706,9 @@ só ocorre com índices próximos de `INT_MAX`. Veja 0114 e 0090.
 
 <details><summary>Gabarito</summary>
 
-**B.** Com `n!` folhas, uma árvore binária tem altura de pelo menos ⌈log₂(n!)⌉, que é
-Θ(n log n), muito maior que ⌈log₂ n⌉. As outras são verdadeiras. Em (E), o
-insertion sort num vetor já ordenado faz `n − 1` comparações: o limite fala do
-pior caso, não de toda entrada. Veja 0117.
+**B.** Com `n!` folhas, uma árvore binária tem altura de pelo menos ⌈log₂(n!)⌉. Esse valor é Θ(n
+log n), muito maior que ⌈log₂ n⌉. As outras são verdadeiras. Em (E), o insertion sort num vetor
+já ordenado faz `n − 1` comparações. O limite fala do pior caso, não de toda entrada. Veja 0117.
 
 </details>
 
@@ -3622,10 +2724,9 @@ no pior caso?
 
 <details><summary>Gabarito</summary>
 
-**D.** Há 6! = 720 ordens possíveis, e uma árvore binária de altura `h` tem no
-máximo `2^h` folhas. Como `2^9 = 512 < 720 ≤ 1024 = 2^10`, a altura mínima é 10:
-⌈log₂ 720⌉ = 10. A (C) é o piso de `log₂ 720 ≈ 9,49`; é preciso arredondar para
-cima. Veja 0117.
+**D.** Há 6! = 720 ordens possíveis, e uma árvore binária de altura `h` tem no máximo `2^h`
+folhas. Como `2^9 = 512 < 720 ≤ 1024 = 2^10`, a altura mínima é 10: ⌈log₂ 720⌉ = 10. A (C) é o
+piso de `log₂ 720 ≈ 9,49`, mas você precisa arredondar para cima. Veja 0117.
 
 </details>
 

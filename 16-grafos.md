@@ -16,10 +16,11 @@
 > - [ ] Enfrentar os desafios do módulo
 > - [ ] Chefão: resolver as questões de prova do módulo sem consultar
 
-Grafo é pontos e ligações, sem regra de forma: ruas, redes sociais,
-dependências. O módulo cobre representação, BFS, DFS e Dijkstra, quase tudo a
-mesma busca com fila, pilha ou "menor primeiro". Usa fila e pilha (módulo 12),
-a lista dos baldes (módulo 15) e o heap (módulo 14).
+Um grafo é um conjunto de pontos e de ligações entre eles, sem regra de forma. Ruas, redes
+sociais e dependências entre tarefas são grafos. O módulo mostra como guardar um grafo no C e
+três algoritmos: BFS, DFS e Dijkstra. Os três são quase a mesma busca, e o que muda é quem sai
+primeiro: fila, pilha ou "menor primeiro". O módulo usa a fila e a pilha (módulo 12), a lista
+dos baldes (módulo 15) e o heap (módulo 14).
 
 ## O que você vai aprender
 
@@ -33,14 +34,13 @@ a lista dos baldes (módulo 15) e o heap (módulo 14).
 
 ## Antes de começar
 
-Usa matrizes (0039), structs (0059 e 0060), `malloc` e `free` (0054), lista
-(0076), pilha (0082), fila (0085), recursão (0032) e heap (0102).
+Você vai usar matrizes (0039), structs (0059 e 0060), `malloc` e `free` (0054), lista (0076),
+pilha (0082), fila (0085), recursão (0032) e heap (0102).
 
-Vértices são números de 0 a V-1, com os nomes num vetor à parte. Os vizinhos
-são examinados em ordem crescente de índice, o que decide empates: outra
-numeração muda a saída sem estar errada. O 0109 traz o TAD `grafo.h` e
-`grafo.c` (lista de adjacência); os demais arquivos usam matriz e são
-completos.
+Os vértices são números de 0 a V-1, e os nomes ficam num vetor separado. Os algoritmos olham os
+vizinhos em ordem crescente de índice. Essa ordem decide os empates: com outra numeração a saída
+muda, e não está errada. O 0109 traz o TAD `grafo.h` e `grafo.c` (lista de adjacência). Os
+outros arquivos usam matriz e são completos.
 
 | # | Assunto |
 | --- | --- |
@@ -53,87 +53,81 @@ completos.
 ---
 
 > [!NOTE]
-> Cada assunto é um capítulo: **Conceito** (a explicação), **Exemplos de uso** (programas que compilam sozinhos: rode com o comando abaixo de cada um e compare com a saída no fim do código) e **Exercícios** (cada um é um arquivo em `material/` com o esqueleto, as dicas e o espaço para a resposta; resoluções em `_respostas/16-grafos/`).
+> Cada assunto tem três partes: **Conceito** (a explicação), **Exemplo** (um programa que compila sozinho: rode e compare com a saída no fim do código) e **Exercícios** (cada um é um arquivo em `material/` com o esqueleto e o espaço para a resposta; resoluções em `_respostas/16-grafos/`).
 
 ## 0109 · Grafos
 
 ### Conceito
 
-Uma lista põe os dados em fila indiana: cada item tem um seguinte. Uma árvore
-dá a cada item um pai só e não deixa voltar. Muita coisa do mundo não cabe
-nisso. Pense nas ciclovias de uma cidade: o Centro liga na Praia **e** na
-Feira, e a Praia liga na Feira, fechando um triângulo. Ninguém é pai de
-ninguém, e dá para sair de um ponto e voltar a ele por outro caminho.
+Uma lista põe os dados em fila: cada item tem um seguinte. Uma árvore dá a cada item um pai só e
+não deixa voltar. Muita coisa não cabe em nenhuma das duas. Pense nas ciclovias de uma cidade. O
+Centro liga na Praia **e** na Feira, e a Praia liga na Feira. As três formam um triângulo.
+Ninguém é pai de ninguém. E dá para sair de um ponto e voltar a ele por outro caminho.
 
-Para isso existe o **grafo**: um conjunto de **vértices**, que são os pontos,
-e um conjunto de **arestas**, que são as ligações entre pares de vértices. O
-Cormen escreve **G = (V, E)**, com V o conjunto de vértices e E o de arestas, e
-usa as mesmas letras para as quantidades. É daí que vêm expressões como Θ(V²)
-e Θ(V + E) que você vai ver no módulo inteiro (CORMEN et al., 2024, cap. 20).
-Toda árvore é um grafo, mas a recíproca não vale: um grafo pode ter voltas e
-pedaços soltos, sem ligação com o resto (TENENBAUM; LANGSAM; AUGENSTEIN, 1995,
-cap. 8).
+Para isso existe o **grafo**. Ele tem duas partes: um conjunto de **vértices**, que são os
+pontos, e um conjunto de **arestas**, que são as ligações entre dois vértices. O Cormen escreve
+**G = (V, E)**: V é o conjunto de vértices e E é o conjunto de arestas. Ele usa as mesmas letras
+para as quantidades, então V também quer dizer "quantos vértices" e E, "quantas arestas". É daí
+que vêm expressões como Θ(V²) e Θ(V + E), que aparecem no módulo inteiro (CORMEN et al., 2024,
+cap. 20). Toda árvore é um grafo, mas nem todo grafo é uma árvore. Um grafo pode ter voltas e
+pode ter pedaços soltos, sem ligação com o resto (TENENBAUM; LANGSAM; AUGENSTEIN, 1995, cap. 8).
 
-O grafo traz um vocabulário próprio, e cada palavra tem um sentido preciso.
-Dois vértices ligados por uma aresta são **vizinhos**, ou **adjacentes**. O
-**grau** de um vértice é quantas arestas tocam nele: se a Feira tem ciclovia
-para Centro, Praia e Parque, o grau dela é 3. Um **caminho** é uma sequência
-de vértices em que cada um é vizinho do seguinte, como Praia, Feira, Parque.
-Um **ciclo** é um caminho que volta ao vértice de onde saiu, como Centro,
-Praia, Feira, Centro. E um grafo é **conexo** quando dá para ir de qualquer
-vértice a qualquer outro (ZIVIANI, 2010, cap. 7).
+O grafo tem palavras próprias, e cada uma tem um sentido exato. Dois vértices ligados por uma
+aresta são **vizinhos**, ou **adjacentes**. O **grau** de um vértice é o número de arestas que
+tocam nele. Se a Feira tem ciclovia para Centro, Praia e Parque, o grau dela é 3. Um **caminho**
+é uma sequência de vértices em que cada um é vizinho do seguinte, como Praia, Feira, Parque. Um
+**ciclo** é um caminho que volta ao vértice de onde saiu, como Centro, Praia, Feira, Centro. Um
+grafo é **conexo** quando dá para ir de qualquer vértice a qualquer outro (ZIVIANI, 2010, cap.
+7).
 
-Os graus guardam uma conta curiosa. Cada aresta toca dois vértices, então ela
-soma 1 no grau de cada um. Somando os graus de todos os vértices, cada aresta
-foi contada duas vezes, e o total é o dobro do número de arestas (ZIVIANI,
-2010, cap. 7). Cinco ciclovias dão soma de graus 10, sem precisar olhar o
-desenho.
+Os graus obedecem a uma conta fixa. Cada aresta toca dois vértices, então ela soma 1 no grau de
+cada um. Quando você soma os graus de todos os vértices, cada aresta entra duas vezes. Por isso
+o total é sempre o dobro do número de arestas (ZIVIANI, 2010, cap. 7). Cinco ciclovias dão soma
+de graus 10, e você nem precisa olhar o desenho.
 
-Às vezes a ligação tem mão única, como uma rua. Aí o grafo é **dirigido**:
-cada aresta vira uma seta de um vértice para outro, e cada vértice passa a ter
-**grau de saída** (setas que partem dele) e **grau de entrada** (setas que
-chegam). Quando a aresta carrega um número, como minutos de viagem ou reais de
-pedágio, o grafo é **ponderado**, e esse número é o **peso** da aresta
-(CORMEN et al., 2024, cap. 20). As ciclovias valem nos dois sentidos e não têm
-peso: o grafo delas é não dirigido e sem pesos.
+Às vezes a ligação tem mão única, como uma rua. Aí o grafo é **dirigido**: cada aresta vira uma
+seta que sai de um vértice e chega a outro. Cada vértice passa a ter dois graus. O **grau de
+saída** conta as setas que partem dele. O **grau de entrada** conta as setas que chegam nele.
+Quando a aresta carrega um número, como minutos de viagem ou reais de pedágio, o grafo é
+**ponderado**. Esse número é o **peso** da aresta (CORMEN et al., 2024, cap. 20). As ciclovias
+valem nos dois sentidos e não têm peso. O grafo delas é não dirigido e sem pesos.
 
-No C, cada vértice vira um número de `0` a `V - 1`, porque número serve de
-índice de vetor. Os nomes ficam num vetor à parte: `nomes[2]` é `"Feira"`
-(FEOFILOFF, 2009). Falta guardar as arestas, e há duas formas clássicas.
+No C, cada vértice vira um número de `0` a `V - 1`, porque número serve de índice de vetor. Os
+nomes ficam num vetor separado: `nomes[2]` é `"Feira"` (FEOFILOFF, 2009). Falta guardar as
+arestas. Há dois jeitos clássicos de fazer isso.
 
-A **matriz de adjacência** é um `int adj[V][V]` em que `adj[i][j] = 1` quando
-existe aresta de `i` para `j`. Perguntar se `i` e `j` são vizinhos custa O(1),
-uma leitura. Listar os vizinhos de `i` custa O(V), porque é preciso varrer a
-linha inteira. Num grafo não dirigido, a matriz sai simétrica. A **lista de
-adjacência** é um vetor de V listas encadeadas, em que a lista de `i` guarda só
-os vizinhos de `i`. Ela ocupa O(V + E) e lista os vizinhos de `i` no tempo do
-grau dele. A tabela compara as duas:
+A **matriz de adjacência** é um `int adj[V][V]`. Nela, `adj[i][j] = 1` quer dizer que existe
+aresta de `i` para `j`. Saber se `i` e `j` são vizinhos custa O(1), porque é uma leitura só.
+Listar os vizinhos de `i` custa O(V), porque você precisa olhar a linha inteira. Num grafo não
+dirigido, a matriz fica simétrica. A **lista de adjacência** é um vetor de V listas encadeadas.
+A lista de `i` guarda só os vizinhos de `i`. Ela ocupa O(V + E) de espaço. Para listar os
+vizinhos de `i`, você passa só por eles, então o tempo é o grau de `i`. A tabela compara as
+duas:
 
 | Representação | Espaço | "i e j são vizinhos?" | Listar vizinhos de `i` |
 | --- | --- | --- | --- |
 | **matriz** `int adj[V][V]` | O(V²) | O(1) | O(V), a linha inteira |
 | **lista de adjacência** | O(V + E) | o grau de `i` | o grau de `i` |
 
-A escolha depende do tamanho. `int adj[5][5]` são 25 `int` seguidos, 100
-bytes. Com 100 mil vértices, a matriz teria 10¹⁰ casas, uns 40 GB, quase todas
-zero. Grafo pequeno ou **denso** (com muitas arestas), matriz; grafo grande e
-**esparso** (com poucas arestas perto do máximo), lista.
+A escolha depende do tamanho do grafo. `int adj[5][5]` são 25 `int` seguidos, 100 bytes. Com 100
+mil vértices, a matriz teria 10¹⁰ casas, uns 40 GB, e quase todas valeriam zero. Use matriz
+quando o grafo é pequeno ou **denso**, quer dizer, com muitas arestas. Use lista quando o grafo
+é grande e **esparso**, quer dizer, com poucas arestas em comparação com o máximo possível.
 
 > [!WARNING]
-> Em grafo não dirigido, a aresta entra **nos dois sentidos**: `adj[a][b] = 1`
-> e `adj[b][a] = 1`. Esquecer um cria um grafo dirigido sem querer, e o erro
-> só aparece quando a busca não acha um caminho que existe.
+> Em grafo não dirigido, a aresta entra **nos dois sentidos**: `adj[a][b] = 1` e
+> `adj[b][a] = 1`. Se você esquece um deles, cria um grafo dirigido sem querer. O erro só
+> aparece quando a busca não acha um caminho que existe.
 
-### Exemplos de uso
+### Exemplo
 
-Cinco ciclovias ligam Centro, Praia, Feira, Parque e Estádio, nos dois
-sentidos e sem peso. A matriz sai simétrica; a Feira tem três vizinhos, e a
-linha 2 tem três 1:
+Cinco ciclovias ligam Centro, Praia, Feira, Parque e Estádio. Elas valem nos dois sentidos e não
+têm peso. A matriz fica simétrica. A Feira tem três vizinhos, então a linha 2 tem três 1:
 
 <p align="center"><img src="material/0109-ideia.svg" alt="Diagrama da ideia: Grafos" width="858"></p>
 
-As arestas entram como pares, e o grau sai da soma de cada linha. Soma ímpar
-indicaria um sentido esquecido:
+As arestas entram como pares de vértices. O grau de cada vértice é a soma da linha dele. Uma
+soma dos graus ímpar indicaria um sentido esquecido:
 
 ```c
 #include <stdio.h>
@@ -180,124 +174,15 @@ int main(void) {
 // Soma dos graus: 10 = 2 x 5 ciclovias
 ```
 
-Primeiro monta-se a estrutura, depois respondem-se as perguntas; todo
-algoritmo do módulo segue essa ordem. O A217 guarda pesos na matriz e o A218
-usa a lista de adjacência como TAD:
+O programa primeiro monta a estrutura e depois responde às perguntas. Todo algoritmo do módulo
+segue essa ordem. O A217 guarda pesos na matriz e o A218 usa a lista de adjacência como TAD:
 
 <p align="center"><img src="material/0109-fluxograma.svg" alt="Fluxograma: Grafos" width="441"></p>
 
-**Exemplo A217 · Quilômetros na matriz e a vila isolada**
+Mais exemplos para rodar:
 
-```c
-#include <stdio.h>
-
-#define V 5
-
-int main(void) {
-    const char *nomes[V] = {"Sede", "Vila", "Sitio", "Porto", "Ilha"};
-    int km[V][V] = {0}; // grafo ponderado: km[i][j] é o tamanho da estrada; 0 = sem estrada
-
-    int estradas[][3] = {{0, 1, 12}, {0, 3, 30}, {1, 2, 8}, {2, 3, 15}}; // {a, b, km}
-    int total = (int)(sizeof estradas / sizeof estradas[0]);
-    for (int k = 0; k < total; k++) {
-        int a = estradas[k][0], b = estradas[k][1];
-        km[a][b] = estradas[k][2];
-        km[b][a] = estradas[k][2]; // mão dupla: o mesmo peso nos dois sentidos
-    }
-
-    // "i e j são vizinhos?" é olhar uma casa só: O(1)
-    int perguntas[][2] = {{0, 1}, {0, 2}, {3, 2}};
-    for (int k = 0; k < 3; k++) {
-        int a = perguntas[k][0], b = perguntas[k][1];
-        if (km[a][b]) printf("%s-%s: estrada de %d km\n", nomes[a], nomes[b], km[a][b]);
-        else printf("%s-%s: sem estrada direta\n", nomes[a], nomes[b]);
-    }
-
-    // listar os vizinhos é varrer a linha inteira: O(V)
-    int isolados = 0;
-    for (int i = 0; i < V; i++) {
-        int grau = 0;
-        printf("%-5s:", nomes[i]);
-        for (int j = 0; j < V; j++) {
-            if (km[i][j]) {
-                printf(" %s(%d)", nomes[j], km[i][j]);
-                grau++;
-            }
-        }
-        if (grau == 0) {
-            printf(" ninguém, grau 0"); // vértice isolado: a linha inteira é zero
-            isolados++;
-        }
-        printf("\n");
-    }
-
-    int soma_km = 0;
-    for (int i = 0; i < V; i++)
-        for (int j = i + 1; j < V; j++) soma_km += km[i][j]; // acima da diagonal: cada estrada uma vez
-    printf("Rede: %d estradas, %d km\n", total, soma_km);
-    if (isolados > 0) printf("Vértices isolados: %d, então o grafo não é conexo\n", isolados);
-    return 0;
-}
-// Saída:
-// Sede-Vila: estrada de 12 km
-// Sede-Sitio: sem estrada direta
-// Porto-Sitio: estrada de 15 km
-// Sede : Vila(12) Porto(30)
-// Vila : Sede(12) Sitio(8)
-// Sitio: Vila(8) Porto(15)
-// Porto: Sede(30) Sitio(15)
-// Ilha : ninguém, grau 0
-// Rede: 4 estradas, 65 km
-// Vértices isolados: 1, então o grafo não é conexo
-```
-
-```bash
-gcc ~/LPEDC/material/A217.c ~/LPEDC/material/0109-grafo.c -o ~/LPEDC/material/A217 && ~/LPEDC/material/A217
-```
-
-**Exemplo A218 · Quem segue quem: lista de adjacência**
-
-```c
-#include <stdio.h>
-
-#include "0109-grafo.h"
-
-int main(void) {
-    const char *nomes[] = {"Ana", "Bia", "Caio", "Duda"};
-    Grafo *g = grafo_criar(4);
-    if (g == NULL) return 1;
-
-    // aresta dirigida: seguir não é recíproco
-    grafo_ligar(g, 0, 1); // Ana segue Bia
-    grafo_ligar(g, 0, 2); // Ana segue Caio
-    grafo_ligar(g, 1, 2); // Bia segue Caio
-    grafo_ligar(g, 2, 0); // Caio segue Ana
-    grafo_ligar(g, 3, 2); // Duda segue Caio
-
-    grafo_mostrar(g, nomes);
-    printf("\n");
-    for (int v = 0; v < 4; v++)
-        printf("%-5s segue %d, tem %d seguidor(es)\n", nomes[v],
-               grafo_grau_saida(g, v), grafo_grau_entrada(g, v));
-
-    grafo_liberar(g);
-    return 0;
-}
-// Saída:
-// Ana   -> Caio Bia
-// Bia   -> Caio
-// Caio  -> Ana
-// Duda  -> Caio
-//
-// Ana   segue 2, tem 1 seguidor(es)
-// Bia   segue 1, tem 1 seguidor(es)
-// Caio  segue 1, tem 3 seguidor(es)
-// Duda  segue 1, tem 0 seguidor(es)
-```
-
-```bash
-gcc ~/LPEDC/material/A218.c ~/LPEDC/material/0109-grafo.c -o ~/LPEDC/material/A218 && ~/LPEDC/material/A218
-```
+- [`A217.c`](material/A217.c): Quilômetros na matriz e a vila isolada
+- [`A218.c`](material/A218.c): Quem segue quem: lista de adjacência
 
 ### Exercícios
 
@@ -398,11 +283,10 @@ gcc ~/LPEDC/material/E653.c ~/LPEDC/material/0109-grafo.c -o ~/LPEDC/material/E6
 
 ### Conceito
 
-Num grafo, uma pergunta aparece o tempo todo: qual é o jeito mais curto de
-sair de um vértice e chegar a outro? Você quer uma indicação para uma vaga e
-não conhece a recrutadora, mas conhece pessoas que conhecem pessoas. A
-corrente mais curta de apresentações é o caminho com menos arestas entre você
-e ela no grafo de amizades.
+Num grafo, uma pergunta aparece o tempo todo: qual é o jeito mais curto de sair de um vértice e
+chegar a outro. Um exemplo: você quer uma indicação para uma vaga e não conhece a recrutadora.
+Mas você conhece pessoas que conhecem outras pessoas. A corrente mais curta de apresentações é o
+caminho com menos arestas entre você e ela no grafo de amizades.
 
 Esse número tem nome. A **distância** de um vértice `s` até um vértice `v` é o
 menor número de arestas de um caminho que sai de `s` e chega a `v`
@@ -410,33 +294,33 @@ menor número de arestas de um caminho que sai de `s` e chega a `v`
 distância 2. Não confunda com o grau do assunto 0109, que conta as arestas que
 tocam um vértice.
 
-Para achar todas as distâncias a partir de `s`, existe a **busca em largura**,
-ou BFS (do inglês *breadth-first search*). Pense numa pedra jogada no lago. A
-onda 0 é o próprio `s`. A onda 1 são os vizinhos dele, a uma aresta. A onda 2
-são os vizinhos desses que ainda não apareceram, a duas arestas. E assim por
-diante, sem pular nenhuma camada (CORMEN et al., 2024, cap. 20). Como a busca
-termina uma onda inteira antes de começar a seguinte, a primeira vez que ela
-encontra um vértice é sempre pelo caminho mais curto.
+Para achar todas as distâncias a partir de `s`, você usa a **busca em largura**, ou BFS (do
+inglês *breadth-first search*). Pense numa pedra jogada no lago. A onda 0 é o próprio `s`. A
+onda 1 são os vizinhos dele, a uma aresta. A onda 2 são os vizinhos desses que ainda não
+apareceram, a duas arestas. A busca segue assim, sem pular nenhuma camada (CORMEN et al., 2024,
+cap. 20). Ela termina uma onda inteira antes de começar a seguinte. Por isso, a primeira vez que
+ela encontra um vértice é sempre pelo caminho mais curto.
 
-A peça que garante a ordem das ondas é a **fila** do assunto 0085: quem foi
-descoberto primeiro sai primeiro. O laço tira um vértice `u` da frente da fila
-e olha cada vizinho `v`. Se `v` ainda não foi descoberto, a busca faz
-`dist[v] = dist[u] + 1`, anota `pai[v] = u` e põe `v` no fim da fila
-(FEOFILOFF, 2009, cap. 5). Os vértices da onda 1 entram todos antes dos da
-onda 2, então também saem antes.
+Quem garante a ordem das ondas é a **fila** do assunto 0085: quem foi descoberto primeiro sai
+primeiro. O laço repete estes passos (FEOFILOFF, 2009, cap. 5):
 
-O vetor `dist[]` faz dois papéis. Ele guarda a distância de cada vértice e,
-com o valor `-1`, marca quem ainda não foi descoberto. A marca impede a busca
-de andar em círculos: num grafo, dá para chegar ao mesmo vértice por caminhos
-diferentes, e sem ela o vértice entraria na fila de novo a cada caminho
-(FEOFILOFF, 2009, cap. 5).
+1. Tira um vértice `u` da frente da fila.
+2. Olha cada vizinho `v` de `u`.
+3. Se `v` ainda não foi descoberto, faz `dist[v] = dist[u] + 1`, anota `pai[v] = u` e põe `v` no
+   fim da fila.
 
-O vetor `pai[]` guarda quem descobriu cada vértice. Os pares (`pai[v]`, `v`)
-formam a **árvore da BFS**, uma árvore com raiz em `s` que contém um caminho
-mais curto até cada vértice alcançado. Para montar o caminho até um destino,
-siga `pai[]` a partir dele até chegar em `-1`, o pai da origem. O caminho sai
-de trás para a frente, e você o inverte na hora de mostrar (CORMEN et al.,
-2024, cap. 20).
+Os vértices da onda 1 entram todos antes dos da onda 2. Então também saem antes.
+
+O vetor `dist[]` tem dois usos. Ele guarda a distância de cada vértice. E, com o valor `-1`, ele
+marca quem ainda não foi descoberto. Essa marca impede a busca de andar em círculos. Num grafo,
+dá para chegar ao mesmo vértice por caminhos diferentes. Sem a marca, o vértice entraria na fila
+de novo a cada caminho (FEOFILOFF, 2009, cap. 5).
+
+O vetor `pai[]` guarda quem descobriu cada vértice. Os pares (`pai[v]`, `v`) formam a **árvore
+da BFS**. É uma árvore com raiz em `s` que contém um caminho mais curto até cada vértice
+alcançado. Para montar o caminho até um destino, comece nele e siga `pai[]` até chegar em `-1`,
+que é o pai da origem. O caminho sai de trás para a frente, então você o inverte na hora de
+mostrar (CORMEN et al., 2024, cap. 20).
 
 O Cormen descreve o mesmo estado com **cores**. **Branco** é o vértice ainda
 não descoberto, o nosso `dist == -1`. **Cinza** é o que já foi descoberto e
@@ -444,28 +328,26 @@ está na fila. **Preto** é o que já saiu da fila e teve todos os vizinhos
 olhados. Na notação dele, `v.d` é o nosso `dist[v]` e `v.π` é o `pai[v]`
 (CORMEN et al., 2024, cap. 20).
 
-O custo tem duas partes. Cada vértice entra na fila no máximo uma vez, então
-um vetor `int fila[V]` basta e tirar da frente é só `fila[inicio++]`, em O(1).
-O resto do custo é olhar vizinhos. Com matriz, cada vértice varre uma linha de V
-casas, e a BFS custa O(V²). Com lista de adjacência, cada aresta é olhada um
-número constante de vezes, e o total cai para O(V + E) (ZIVIANI, 2010, cap. 7).
+O custo tem duas partes. A primeira é a fila. Cada vértice entra na fila no máximo uma vez,
+então um vetor `int fila[V]` basta. Tirar da frente é só `fila[inicio++]`, em O(1). A segunda
+parte é olhar os vizinhos. Com matriz, cada vértice olha uma linha de V casas, e a BFS custa
+O(V²). Com lista de adjacência, cada aresta é olhada um número constante de vezes, e o total cai
+para O(V + E) (ZIVIANI, 2010, cap. 7).
 
-A BFS tem um limite claro: ela acha o caminho com menos **arestas**, e isso só
-é o mais curto quando toda aresta custa o mesmo. Se as arestas têm pesos, como
-minutos de viagem, um caminho com mais arestas pode sair mais barato. Para
-esse caso entra o algoritmo de Dijkstra, no assunto 0112 (CORMEN et al., 2024,
-cap. 22).
+A BFS tem um limite claro. Ela acha o caminho com menos **arestas**, e esse só é o mais curto
+quando toda aresta custa o mesmo. Se as arestas têm pesos, como minutos de viagem, um caminho
+com mais arestas pode sair mais barato. Para esse caso existe o algoritmo de Dijkstra, no
+assunto 0112 (CORMEN et al., 2024, cap. 22).
 
 > [!WARNING]
-> Marque o vértice como descoberto **ao pôr na fila**, não ao tirar. Marcando
-> ao tirar, um vértice com dois vizinhos já vistos entra duas vezes e a fila
-> estoura.
+> Marque o vértice como descoberto **ao pôr na fila**, não ao tirar. Se você marca ao tirar, um
+> vértice com dois vizinhos já vistos entra duas vezes, e a fila estoura.
 
-### Exemplos de uso
+### Exemplo
 
-Lia quer uma indicação para a vaga da recrutadora Rita. A onda 1 é Max e
-Nina; a 2, Otto e Pedro; a 3, Rita. As setas verdes são a árvore da BFS, e o
-número de cada pessoa é a distância:
+Lia quer uma indicação para a vaga da recrutadora Rita. A onda 1 é Max e Nina. A onda 2 é Otto e
+Pedro. A onda 3 é Rita. As setas verdes são a árvore da BFS, e o número de cada pessoa é a
+distância:
 
 <p align="center"><img src="material/0110-ideia.svg" alt="Diagrama da ideia: BFS: busca em largura" width="858"></p>
 
@@ -530,15 +412,14 @@ int main(void) {
 // Caminho até Rita: Lia -> Max -> Otto -> Rita (distância 3)
 ```
 
-A busca termina quando a fila esvazia. O A219 agrupa por onda e o A220 roda a
-BFS numa grade:
+A busca termina quando a fila fica vazia. O A219 agrupa por onda e o A220 roda a BFS numa grade:
 
 <p align="center"><img src="material/0110-fluxograma.svg" alt="Fluxograma: BFS: busca em largura" width="578"></p>
 
 #### Passo a passo
 
-Cada linha é uma volta do `while`. Otto já foi descoberto por Max; quando Nina
-o vê, nada acontece:
+Cada linha é uma volta do `while`. Max descobre Otto primeiro. Quando Nina vê Otto, ele já tem
+distância, e nada acontece:
 
 | Tira | Vizinhos novos | dist anotada | Fila depois |
 | --- | --- | --- | --- |
@@ -550,130 +431,10 @@ o vê, nada acontece:
 | Pedro | nenhum (Rita já tem dist) | | Rita |
 | Rita | nenhum | | (vazia) |
 
-**Exemplo A219 · As ondas da BFS e quem fica de fora**
+Mais exemplos para rodar:
 
-```c
-#include <stdio.h>
-
-#define V 8
-
-int main(void) {
-    const char *nomes[V] = {"Bruna", "Caio", "Davi", "Eva", "Fred", "Gil", "Hugo", "Iara"};
-    int adj[V][V] = {0};
-    // Gil e Hugo só conhecem um ao outro: formam uma parte solta do grafo
-    int conhece[][2] = {{0, 1}, {0, 2}, {1, 3}, {2, 3}, {3, 4}, {4, 7}, {5, 6}};
-    int total = (int)(sizeof conhece / sizeof conhece[0]);
-    for (int k = 0; k < total; k++) {
-        adj[conhece[k][0]][conhece[k][1]] = 1;
-        adj[conhece[k][1]][conhece[k][0]] = 1;
-    }
-
-    int dist[V], fila[V], inicio = 0, fim = 0;
-    for (int v = 0; v < V; v++) dist[v] = -1;
-    dist[0] = 0; // a fofoca começa com a Bruna
-    fila[fim++] = 0;
-    int maior = 0;
-    while (inicio < fim) {
-        int u = fila[inicio++];
-        if (dist[u] > maior) maior = dist[u];
-        for (int v = 0; v < V; v++)
-            if (adj[u][v] && dist[v] == -1) {
-                dist[v] = dist[u] + 1;
-                fila[fim++] = v;
-            }
-    }
-
-    // agrupa por distância: cada linha é uma onda
-    for (int d = 0; d <= maior; d++) {
-        printf("Onda %d:", d);
-        for (int v = 0; v < V; v++)
-            if (dist[v] == d) printf(" %s", nomes[v]);
-        printf("\n");
-    }
-
-    // quem a fila nunca recebeu continua com -1
-    printf("Nunca ficam sabendo:");
-    for (int v = 0; v < V; v++)
-        if (dist[v] == -1) printf(" %s", nomes[v]);
-    printf("\nA fila recebeu %d de %d pessoas\n", fim, V);
-    return 0;
-}
-// Saída:
-// Onda 0: Bruna
-// Onda 1: Caio Davi
-// Onda 2: Eva
-// Onda 3: Fred
-// Onda 4: Iara
-// Nunca ficam sabendo: Gil Hugo
-// A fila recebeu 6 de 8 pessoas
-```
-
-```bash
-gcc ~/LPEDC/material/A219.c -o ~/LPEDC/material/A219 && ~/LPEDC/material/A219
-```
-
-**Exemplo A220 · O robô no galpão: BFS numa grade**
-
-```c
-#include <stdio.h>
-
-#define L 5
-#define C 7
-
-int main(void) {
-    // # é prateleira; o robô sai de S e vai até E (a expedição)
-    char mapa[L][C + 1] = {
-        "S..#...",
-        ".#.#.#.",
-        ".#...#.",
-        ".###.#.",
-        ".....#E",
-    };
-    // cada casa é um vértice; os vizinhos são cima, baixo, esquerda e direita
-    int dl[4] = {-1, 1, 0, 0};
-    int dc[4] = {0, 0, -1, 1};
-
-    int dist[L][C], pai[L * C];
-    for (int l = 0; l < L; l++)
-        for (int c = 0; c < C; c++) dist[l][c] = -1;
-
-    int fila[L * C]; // a casa (l, c) entra na fila como o número l * C + c
-    int inicio = 0, fim = 0;
-    dist[0][0] = 0;
-    pai[0] = -1;
-    fila[fim++] = 0;
-
-    while (inicio < fim) {
-        int u = fila[inicio++];
-        int l = u / C, c = u % C;
-        for (int k = 0; k < 4; k++) {
-            int nl = l + dl[k], nc = c + dc[k];
-            if (nl < 0 || nl >= L || nc < 0 || nc >= C) continue; // fora do galpão
-            if (mapa[nl][nc] == '#' || dist[nl][nc] != -1) continue;
-            dist[nl][nc] = dist[l][c] + 1;
-            pai[nl * C + nc] = u;
-            fila[fim++] = nl * C + nc;
-        }
-    }
-
-    printf("Passos até a expedição: %d\n", dist[L - 1][C - 1]);
-    // marca o caminho com * voltando pelos pais (sem apagar S e E)
-    for (int u = pai[(L - 1) * C + (C - 1)]; u > 0; u = pai[u]) mapa[u / C][u % C] = '*';
-    for (int l = 0; l < L; l++) printf("%s\n", mapa[l]);
-    return 0;
-}
-// Saída:
-// Passos até a expedição: 14
-// S**#***
-// .#*#*#*
-// .#***#*
-// .###.#*
-// .....#E
-```
-
-```bash
-gcc ~/LPEDC/material/A220.c -o ~/LPEDC/material/A220 && ~/LPEDC/material/A220
-```
+- [`A219.c`](material/A219.c): As ondas da BFS e quem fica de fora
+- [`A220.c`](material/A220.c): O robô no galpão: BFS numa grade
 
 ### Exercícios
 
@@ -767,81 +528,73 @@ Pior distância: 6
 
 ### Conceito
 
-A BFS do assunto 0110 explora o grafo em ondas, camada por camada. Há outro
-jeito de visitar todos os vértices alcançáveis, o de quem explora uma trilha a
-pé: escolher um caminho e seguir por ele até não dar mais.
+A BFS do assunto 0110 explora o grafo em ondas, camada por camada. Há outro jeito de visitar
+todos os vértices alcançáveis. É o jeito de quem explora uma trilha a pé: você escolhe um
+caminho e segue por ele até não dar mais.
 
-Imagine um parque com várias trilhas saindo da Sede. Você pega a do Lago,
-segue para a Gruta, sobe ao Topo e desce à Bica. Na Bica a trilha acaba. Você
-volta até a última bifurcação que ainda tem trilha nova e segue por ela. Só
-quando tudo daquele lado está visto você volta à Sede e pega a trilha da
-Ponte. Essa é a **busca em profundidade**, ou DFS (do inglês *depth-first
-search*): ir o mais fundo possível e, quando não há nada novo à frente,
-**voltar** à última escolha pendente. Esse movimento de voltar se chama
-**backtracking**, retrocesso (CORMEN et al., 2024, cap. 20).
+Imagine um parque com várias trilhas que saem da Sede. Você pega a do Lago, segue para a Gruta,
+sobe ao Topo e desce à Bica. Na Bica a trilha acaba. Você volta até a última bifurcação que
+ainda tem trilha nova e segue por ela. Só quando tudo daquele lado já foi visto você volta à
+Sede e pega a trilha da Ponte. Essa é a **busca em profundidade**, ou DFS (do inglês
+*depth-first search*). Ela vai o mais fundo que dá. Quando não há nada novo à frente, ela
+**volta** à última escolha que ficou pendente. Esse movimento de voltar se chama
+**backtracking**, ou retrocesso (CORMEN et al., 2024, cap. 20).
 
-A BFS precisava de uma fila para lembrar a ordem das ondas. A DFS precisa de
-uma **pilha**, porque quem foi visitado por último é o primeiro a ser retomado.
-O C já tem uma pronta: a pilha de chamadas do assunto 0031. A função recursiva
-marca o vértice como visitado e chama a si mesma para cada vizinho ainda não
-visitado. Quando `dfs(Bica)` termina, a execução volta para `dfs(Topo)`, que
-continua o laço de onde parou, porque o frame dela guardou o vizinho da vez
-(TENENBAUM; LANGSAM; AUGENSTEIN, 1995, cap. 8). Cada frame
-guarda o endereço de retorno, o vértice `u` e a variável do laço. O vetor
-`visitado[]` fica fora das chamadas, global ou passado por ponteiro, para que
-todas enxerguem o mesmo vetor; uma cópia local em cada chamada não marcaria
-nada para as outras.
+A BFS precisava de uma fila para lembrar a ordem das ondas. A DFS precisa de uma **pilha**,
+porque o último vértice visitado é o primeiro a ser retomado. O C já tem uma pronta: a pilha de
+chamadas do assunto 0031. A função recursiva marca o vértice como visitado. Depois ela chama a
+si mesma para cada vizinho ainda não visitado. Quando `dfs(Bica)` termina, a execução volta para
+`dfs(Topo)`. Ela continua o laço de onde parou, porque o quadro dela guardou o vizinho da vez
+(TENENBAUM; LANGSAM; AUGENSTEIN, 1995, cap. 8). Cada quadro guarda o endereço de retorno, o
+vértice `u` e a variável do laço. O vetor `visitado[]` fica fora das chamadas, global ou passado
+por ponteiro. Assim todas as chamadas enxergam o mesmo vetor. Uma cópia local em cada chamada
+não marcaria nada para as outras.
 
-Esse vetor é obrigatório, como era o `dist[]` com `-1` na BFS. Se Lago, Gruta e
-Topo formam um **ciclo**, sem a marca `dfs(Topo)` chamaria `dfs(Lago)`, que
-chamaria `dfs(Gruta)`, que chamaria `dfs(Topo)` de novo, e a recursão nunca
-acabaria (ZIVIANI, 2010, cap. 7).
+Esse vetor é obrigatório, como era o `dist[]` com `-1` na BFS. Suponha que Lago, Gruta e Topo
+formam um **ciclo**. Sem a marca, `dfs(Topo)` chamaria `dfs(Lago)`, que chamaria `dfs(Gruta)`,
+que chamaria `dfs(Topo)` de novo. A recursão nunca acabaria (ZIVIANI, 2010, cap. 7).
 
-As arestas por onde a DFS desce formam a **árvore da DFS**. As outras arestas
-também contam uma história. Uma aresta que leva a um vértice que ainda está
-na pilha de chamadas, como Topo–Lago, é uma **aresta de retorno**: ela aponta
-para um ancestral na árvore. Num grafo não dirigido, achar uma aresta de
-retorno é achar um ciclo (CORMEN et al., 2024, cap. 20).
+As arestas por onde a DFS desce formam a **árvore da DFS**. As outras arestas também dão
+informação. Uma **aresta de retorno** é uma aresta que leva a um vértice que ainda está na pilha
+de chamadas, como Topo–Lago. Ela aponta para um ancestral na árvore. Num grafo não dirigido,
+achar uma aresta de retorno é achar um ciclo (CORMEN et al., 2024, cap. 20).
 
-O Cormen acrescenta um **relógio** à busca. Um contador global sobe a cada
-evento, e cada vértice ganha dois carimbos: o tempo de **descoberta** `v.d`,
-quando a busca chega nele, e o tempo de **término** `v.f`, quando todos os
-vizinhos dele foram resolvidos. As cores acompanham: **branco** é o não
-descoberto, **cinza** o que está na pilha e **preto** o terminado. Contando de
-1 a partir da Sede, a Sede fica com 1/12 e a Bica com 5/6. O procedimento
-`DFS(G)` do livro não para numa origem só: ele recomeça de **todo** vértice
-ainda branco, e o resultado é uma floresta, várias árvores (CORMEN et al.,
-2024, cap. 20).
+O Cormen acrescenta um **relógio** à busca. É um contador global que sobe a cada evento. Cada
+vértice ganha dois carimbos. O tempo de **descoberta** `v.d` é quando a busca chega nele. O
+tempo de **término** `v.f` é quando todos os vizinhos dele foram resolvidos. As cores
+acompanham: **branco** é o não descoberto, **cinza** é o que está na pilha e **preto** é o
+terminado. Contando de 1 a partir da Sede, a Sede fica com 1/12 e a Bica com 5/6. O procedimento
+`DFS(G)` do Cormen não para numa origem só. Ele recomeça de **todo** vértice ainda branco. O
+resultado é uma floresta, quer dizer, várias árvores (CORMEN et al., 2024, cap. 20).
 
-Num grafo **dirigido**, as arestas fora da árvore se dividem em três tipos. A
-de **retorno** aponta para um ancestral cinza, e a existência dela prova que há
-ciclo. A de **avanço** aponta para um descendente que já ficou preto. A de
-**cruzamento** aponta para um vértice preto de outro ramo. Os tempos de
-término têm um uso famoso: num grafo dirigido sem ciclos, listar os vértices
-em ordem decrescente de `v.f` dá a **ordenação topológica**, uma ordem em que
-toda seta vai da esquerda para a direita, como as tarefas de uma obra em que
-cada uma só começa depois das que ela depende (CORMEN et al., 2024, cap. 20).
+Num grafo **dirigido**, as arestas fora da árvore se dividem em três tipos. A de **retorno**
+aponta para um ancestral cinza, e se ela existe, o grafo tem ciclo. A de **avanço** aponta para
+um descendente que já ficou preto. A de **cruzamento** aponta para um vértice preto de outro
+ramo. Os tempos de término têm um uso conhecido. Num grafo dirigido sem ciclos, liste os
+vértices em ordem decrescente de `v.f`. O resultado é a **ordenação topológica**: uma ordem em
+que toda seta vai da esquerda para a direita. É como as tarefas de uma obra, em que cada uma só
+começa depois das tarefas de que ela depende (CORMEN et al., 2024, cap. 20).
 
-Com lista de adjacência, a DFS custa O(V + E), como a BFS. Ela diz quem é
-alcançável e encontra ciclos, mas **não** dá o caminho mais curto: a trilha
-que ela segue até um vértice pode ser longa só porque foi a primeira tentada.
-Para distância, use a BFS (FEOFILOFF, 2009, cap. 5).
+Com lista de adjacência, a DFS custa O(V + E), como a BFS. Ela diz quem é alcançável e encontra
+ciclos, mas **não** dá o caminho mais curto. A trilha que ela segue até um vértice pode ser
+longa só porque foi a primeira que ela tentou. Para distância, use a BFS (FEOFILOFF, 2009, cap.
+5).
 
 > [!WARNING]
-> Recursão funda estoura a pilha (8 MB é o comum no Linux): um labirinto de
-> 1000 × 1000 casas pode empilhar um milhão de chamadas. Em grafos grandes,
-> use pilha explícita com `malloc`, como no A222.
+> Recursão funda estoura a pilha (8 MB é o comum no Linux). Um labirinto de 1000 × 1000 casas
+> pode empilhar um milhão de chamadas. Em grafos grandes, use pilha explícita com `malloc`, como
+> no A222.
 
-### Exemplos de uso
+### Exemplo
 
-Da Sede do parque saem trilhas para o Lago e a Ponte. A DFS desce Lago,
-Gruta, Topo e Bica, volta e só no fim pega a Ponte. Os números são a ordem da
-visita, as arestas verdes são a árvore e à direita fica a pilha na Bica:
+Da Sede do parque saem trilhas para o Lago e a Ponte. A DFS desce por Lago, Gruta, Topo e Bica.
+Depois volta e só no fim pega a Ponte. Os números são a ordem da visita. As arestas verdes são a
+árvore. À direita fica a pilha no momento em que a busca está na Bica:
 
 <p align="center"><img src="material/0111-ideia.svg" alt="Diagrama da ideia: DFS: busca em profundidade" width="858"></p>
 
-O código imprime cada vértice com recuo proporcional à profundidade.
-`visitado[]` e `adj[]` são globais, e todas as chamadas veem o mesmo vetor:
+O código imprime cada vértice com um recuo proporcional à profundidade. `visitado[]` e `adj[]`
+são globais, então todas as chamadas veem o mesmo vetor:
 
 ```c
 #include <stdbool.h>
@@ -879,124 +632,15 @@ int main(void) {
 //   Ponte
 ```
 
-Cada chamada só pergunta "tenho vizinho novo?": se tem, desce; se não, volta.
-A BFS daria Sede, Lago, Ponte, Gruta, Topo, Bica. O A221 conta ciclos e o
-A222 usa pilha explícita:
+Cada chamada só verifica se tem vizinho novo. Se tem, desce. Se não tem, volta. A BFS daria
+Sede, Lago, Ponte, Gruta, Topo, Bica. O A221 conta ciclos e o A222 usa pilha explícita:
 
 <p align="center"><img src="material/0111-fluxograma.svg" alt="Fluxograma: DFS: busca em profundidade" width="602"></p>
 
-**Exemplo A221 · Cabos do escritório: arestas de árvore e de retorno**
+Mais exemplos para rodar:
 
-```c
-#include <stdio.h>
-
-#define V 6
-
-const char *nomes[V] = {"Servidor", "Recepcao", "RH", "Financeiro", "Diretoria", "Copa"};
-int adj[V][V];
-int ordem[V]; // em que momento cada sala foi descoberta; 0 = ainda não
-int relogio = 0;
-int de_arvore = 0, de_retorno = 0;
-
-void dfs(int u, int pai) {
-    ordem[u] = ++relogio;
-    for (int v = 0; v < V; v++) {
-        if (!adj[u][v]) continue;
-        if (ordem[v] == 0) { // sala nova: a DFS desce por este cabo
-            printf("desce   %s -> %s\n", nomes[u], nomes[v]);
-            de_arvore++;
-            dfs(v, u);
-        } else if (v != pai && ordem[v] < ordem[u]) {
-            // v já está na pilha, acima de u: este cabo fecha um ciclo
-            printf("retorno %s -> %s (ciclo)\n", nomes[u], nomes[v]);
-            de_retorno++;
-        }
-        // v == pai: é o cabo por onde u chegou; não conta como ciclo
-    }
-}
-
-int main(void) {
-    int cabos[][2] = {{0, 1}, {0, 2}, {1, 2}, {2, 3}, {3, 4}, {0, 4}, {4, 5}};
-    int total = (int)(sizeof cabos / sizeof cabos[0]);
-    for (int k = 0; k < total; k++) {
-        adj[cabos[k][0]][cabos[k][1]] = 1;
-        adj[cabos[k][1]][cabos[k][0]] = 1;
-    }
-
-    dfs(0, -1); // o Servidor não tem pai
-    printf("Cabos: %d = %d de árvore + %d de retorno\n", total, de_arvore, de_retorno);
-    printf("Para não ter ciclo nenhum, bastariam %d cabos (V - 1)\n", V - 1);
-    return 0;
-}
-// Saída:
-// desce   Servidor -> Recepcao
-// desce   Recepcao -> RH
-// retorno RH -> Servidor (ciclo)
-// desce   RH -> Financeiro
-// desce   Financeiro -> Diretoria
-// retorno Diretoria -> Servidor (ciclo)
-// desce   Diretoria -> Copa
-// Cabos: 7 = 5 de árvore + 2 de retorno
-// Para não ter ciclo nenhum, bastariam 5 cabos (V - 1)
-```
-
-```bash
-gcc ~/LPEDC/material/A221.c -o ~/LPEDC/material/A221 && ~/LPEDC/material/A221
-```
-
-**Exemplo A222 · A pilha que a recursão escondia**
-
-```c
-#include <stdbool.h>
-#include <stdio.h>
-
-#define V 6
-#define ARESTAS 6
-
-int main(void) {
-    const char *nomes[V] = {"Sede", "Lago", "Gruta", "Ponte", "Topo", "Bica"};
-    int adj[V][V] = {0};
-    int trilhas[ARESTAS][2] = {{0, 1}, {0, 3}, {1, 2}, {1, 4}, {2, 4}, {4, 5}};
-    for (int k = 0; k < ARESTAS; k++) {
-        adj[trilhas[k][0]][trilhas[k][1]] = 1;
-        adj[trilhas[k][1]][trilhas[k][0]] = 1;
-    }
-
-    bool visitado[V] = {false};
-    int pilha[2 * ARESTAS + 1]; // cada aresta empilha no máximo 2 vezes, + a origem
-    int topo = 0;
-    pilha[topo++] = 0; // Sede
-
-    while (topo > 0) {
-        int u = pilha[--topo]; // tira do topo
-        if (visitado[u]) {
-            printf("tira %-5s (já visitado)\n", nomes[u]);
-            continue;
-        }
-        visitado[u] = true;
-        // empilha de trás para frente: o vizinho de menor índice fica no topo
-        for (int v = V - 1; v >= 0; v--)
-            if (adj[u][v] && !visitado[v]) pilha[topo++] = v;
-
-        printf("tira %-5s pilha:", nomes[u]);
-        for (int i = 0; i < topo; i++) printf(" %s", nomes[pilha[i]]);
-        printf("\n");
-    }
-    return 0;
-}
-// Saída:
-// tira Sede  pilha: Ponte Lago
-// tira Lago  pilha: Ponte Topo Gruta
-// tira Gruta pilha: Ponte Topo Topo
-// tira Topo  pilha: Ponte Topo Bica
-// tira Bica  pilha: Ponte Topo
-// tira Topo  (já visitado)
-// tira Ponte pilha:
-```
-
-```bash
-gcc ~/LPEDC/material/A222.c -o ~/LPEDC/material/A222 && ~/LPEDC/material/A222
-```
+- [`A221.c`](material/A221.c): Cabos do escritório: arestas de árvore e de retorno
+- [`A222.c`](material/A222.c): A pilha que a recursão escondia
 
 ### Exercícios
 
@@ -1078,68 +722,61 @@ Sem log -> auth: sem ciclo
 
 ### Conceito
 
-A BFS acha o caminho com menos arestas. No trânsito, isso não basta. Um
-aplicativo de rotas sabe que ir de Casa até a Padaria pela rua direta leva 4
-minutos, mas que ir de Casa até a Escola leva 1 e da Escola até a Padaria leva
-2. A rua direta parece óbvia, mas passar pela Escola dá 3 minutos.
+A BFS acha o caminho com menos arestas. No trânsito, isso não basta. Um aplicativo de rotas sabe
+que ir de Casa até a Padaria pela rua direta leva 4 minutos. Ele também sabe que ir de Casa até
+a Escola leva 1 minuto, e da Escola até a Padaria leva 2. A rua direta parece a melhor escolha,
+mas passar pela Escola dá 3 minutos.
 
-O grafo agora é **ponderado**: cada aresta carrega um **peso**, que pode ser
-minutos, quilômetros ou reais. O custo de um caminho é a soma dos pesos das
-arestas dele, e o caminho mínimo é o de **menor soma**, não o de menos arestas
-(CORMEN et al., 2024, cap. 22). A BFS erra aqui sem avisar, porque ela para no
-primeiro caminho que chega, e o primeiro a chegar é o de menos ruas.
+O grafo agora é **ponderado**: cada aresta carrega um **peso**, que pode ser minutos,
+quilômetros ou reais. O custo de um caminho é a soma dos pesos das arestas dele. O caminho
+mínimo é o de **menor soma**, não o de menos arestas (CORMEN et al., 2024, cap. 22). A BFS erra
+aqui sem avisar. Ela para no primeiro caminho que chega, e o primeiro a chegar é o de menos
+ruas.
 
-O algoritmo de **Dijkstra** resolve esse problema. A partir de uma origem, ele
-acha o caminho mínimo até todos os outros vértices, desde que **nenhum peso
-seja negativo** (DIJKSTRA, 1959). Ele trabalha com três vetores. `dist[v]`
-guarda o melhor custo **conhecido até agora** da origem até `v`: começa em 0 na
-origem e em INFINITO no resto, que quer dizer "ainda não sei chegar".
-`fixo[v]` diz se esse custo já é definitivo. `anterior[v]` guarda de onde se
-chega em `v` no melhor caminho, com o mesmo papel do `pai[]` da BFS (ZIVIANI,
-2010, cap. 7).
+O algoritmo de **Dijkstra** resolve esse problema. A partir de uma origem, ele acha o caminho
+mínimo até todos os outros vértices, desde que **nenhum peso seja negativo** (DIJKSTRA, 1959).
+Ele trabalha com três vetores. `dist[v]` guarda o melhor custo **conhecido até agora** da origem
+até `v`. Ele começa em 0 na origem e em INFINITO no resto, que quer dizer "ainda não sei
+chegar". `fixo[v]` diz se esse custo já é definitivo. `anterior[v]` guarda de onde você chega em
+`v` no melhor caminho. É o mesmo papel do `pai[]` da BFS (ZIVIANI, 2010, cap. 7).
 
-A operação central se chama **relaxar** uma aresta. Você tem `dist[u]` e uma
-aresta de `u` para `v`. Se `dist[u] + peso[u][v] < dist[v]`, passar por `u`
-melhora o caminho até `v`, e você atualiza `dist[v]` com a soma e anota
-`anterior[v] = u`. Se não melhora, nada muda. No Cormen, esse teste é o
-procedimento `RELAX(u, v, w)`, os vetores são os campos `v.d` e `v.π` e os
-vértices fixos formam o conjunto S (CORMEN et al., 2024, cap. 22). No exemplo
-da padaria, `dist[Padaria]` começa em 4 pela rua direta; quando a Escola é
-fixada com 1, relaxar a aresta Escola–Padaria dá 1 + 2 = 3, que é menor, e o
-4 vira 3.
+A operação principal se chama **relaxar** uma aresta. Você tem `dist[u]` e uma aresta de `u`
+para `v`. Se `dist[u] + peso[u][v] < dist[v]`, passar por `u` melhora o caminho até `v`. Então
+você atualiza `dist[v]` com a soma e anota `anterior[v] = u`. Se não melhora, nada muda. No
+Cormen, esse teste é o procedimento `RELAX(u, v, w)`, os vetores são os campos `v.d` e `v.π` e
+os vértices fixos formam o conjunto S (CORMEN et al., 2024, cap. 22). No exemplo da padaria,
+`dist[Padaria]` começa em 4 pela rua direta. Depois a Escola é fixada com 1. Relaxar a aresta
+Escola–Padaria dá 1 + 2 = 3, que é menor, e o 4 vira 3.
 
-O algoritmo repete um passo só. Entre os vértices não fixos, pega o de menor
-`dist`, marca como fixo e relaxa todas as arestas que saem dele. Ele é
-**guloso**: em cada passo, faz a escolha que parece melhor naquele momento e
-nunca a desfaz. Fixar o menor é seguro por um motivo simples. Qualquer outro
-caminho até esse vértice teria de sair dos fixos por algum vértice não fixo,
-que já tem `dist` maior ou igual. Sem pesos negativos, andar mais só soma, e o
-outro caminho não fica mais barato (CORMEN et al., 2024, cap. 22).
+O algoritmo repete sempre o mesmo passo. Entre os vértices não fixos, ele pega o de menor
+`dist`, marca como fixo e relaxa todas as arestas que saem dele. Ele é **guloso**, quer dizer,
+em cada passo faz a escolha que parece melhor naquele momento e nunca a desfaz. Fixar o menor é
+seguro por um motivo simples. Qualquer outro caminho até esse vértice teria de sair dos fixos
+por algum vértice não fixo, e esse já tem `dist` maior ou igual. Sem pesos negativos, andar mais
+só soma. Então o outro caminho não fica mais barato (CORMEN et al., 2024, cap. 22).
 
-O argumento depende de "andar mais só soma". Com uma aresta de peso negativo,
-um caminho mais longo pode ficar mais barato depois de um vértice já fixado, e
-o Dijkstra devolve uma resposta errada sem dar nenhum sinal. Para esse caso
-existe o algoritmo de Bellman-Ford, no assunto 0154, que relaxa todas as
-arestas V - 1 vezes (CORMEN et al., 2024, cap. 22).
+Esse argumento depende de "andar mais só soma". Com uma aresta de peso negativo, um caminho mais
+longo pode ficar mais barato depois que o vértice já foi fixado. Aí o Dijkstra devolve uma
+resposta errada e não dá nenhum sinal. Para esse caso existe o algoritmo de Bellman-Ford, no
+assunto 0154, que relaxa todas as arestas V - 1 vezes (CORMEN et al., 2024, cap. 22).
 
-O custo depende de como você acha o menor `dist`. Com matriz de adjacência,
-cada um dos V passos varre os V vértices para achar o menor não fixo e mais V
-para relaxar a linha: O(V²). Com lista de adjacência e um **heap** de mínimo
-(assunto 0102), que entrega o menor em O(log V), o total cai para
-O((V + E) log V) (CORMEN et al., 2024, cap. 22).
+O custo depende de como você acha o menor `dist`. Com matriz de adjacência, o algoritmo dá V
+passos. Em cada passo, ele olha os V vértices para achar o menor não fixo e olha mais V casas
+para relaxar a linha. O total é O(V²). A outra opção é usar lista de adjacência e um **heap** de
+mínimo (assunto 0102), que entrega o menor em O(log V). Com ela o total cai para O((V + E) log
+V) (CORMEN et al., 2024, cap. 22).
 
 > [!WARNING]
-> `INT_MAX + 3` **estoura**: comportamento indefinido em `int` com sinal, que
-> na prática vira negativo e "ganha" no `<`. Por isso o código só escolhe `u`
-> com `dist[u] != INFINITO`. Um INFINITO folgado (`1000000000`) também evita o
-> estouro (CPPREFERENCE, s.d.).
+> `INT_MAX + 3` **estoura**. Em `int` com sinal isso é comportamento indefinido. Na prática o
+> valor vira negativo e "ganha" no `<`. Por isso o código só escolhe `u` com
+> `dist[u] != INFINITO`. Um INFINITO folgado (`1000000000`) também evita o estouro
+> (CPPREFERENCE, s.d.).
 
-### Exemplos de uso
+### Exemplo
 
-Rumo à praia, o Waze sabe que Casa até Padaria leva 4 minutos, mas Casa,
-Escola, Padaria leva 3. A BFS acharia Casa, Padaria, Praia (14 minutos). Os
-números das arestas são minutos, o de cada lugar é a `dist` final e as arestas
-verdes formam a rota de 11 minutos:
+A caminho da praia, o Waze sabe que Casa até Padaria leva 4 minutos, mas Casa, Escola, Padaria
+leva 3. A BFS acharia Casa, Padaria, Praia (14 minutos). Os números das arestas são minutos. O
+número de cada lugar é a `dist` final. As arestas verdes formam a rota de 11 minutos:
 
 <p align="center"><img src="material/0112-ideia.svg" alt="Diagrama da ideia: Dijkstra: caminho mínimo" width="858"></p>
 
@@ -1207,15 +844,15 @@ int main(void) {
 // Rota até a Praia: Casa -> Escola -> Padaria -> Mercado -> Praia
 ```
 
-É a estrutura da BFS, com a fila trocada por "menor `dist` não fixo". O laço
-acaba com todos fixos ou quando o menor que sobrou é INFINITO:
+A estrutura é a da BFS, com a fila trocada por "menor `dist` não fixo". O laço acaba quando
+todos estão fixos ou quando o menor que sobrou é INFINITO:
 
 <p align="center"><img src="material/0112-fluxograma.svg" alt="Fluxograma: Dijkstra: caminho mínimo" width="643"></p>
 
 #### Passo a passo
 
-Cada linha fixa um vértice e relaxa os vizinhos: a Padaria cai de 4 para 3 e o
-Mercado de 9 para 8:
+Cada linha fixa um vértice e relaxa os vizinhos dele. A Padaria cai de 4 para 3 e o Mercado cai
+de 9 para 8:
 
 | Fixa | Casa | Escola | Padaria | Mercado | Praia |
 | --- | --- | --- | --- | --- | --- |
@@ -1229,149 +866,10 @@ Mercado de 9 para 8:
 O exemplo A223 para ao fixar o destino. O A224 usa grafo dirigido (ônibus, em
 reais) e trata uma cidade que nenhuma linha alcança.
 
-**Exemplo A223 · O entregador que para quando chega**
+Mais exemplos para rodar:
 
-```c
-#include <limits.h>
-#include <stdbool.h>
-#include <stdio.h>
-
-#define V 7
-#define INFINITO INT_MAX
-
-int main(void) {
-    const char *nomes[V] = {"Loja", "Banco", "Igreja", "Museu", "Teatro", "Estadio", "Aeroporto"};
-    int minutos[V][V] = {0}; // de bicicleta; 0 = sem rua direta
-    int ruas[][3] = {{0, 1, 2}, {0, 2, 5}, {1, 2, 1}, {1, 3, 7}, {2, 3, 3},
-                     {3, 4, 4}, {4, 5, 6}, {2, 6, 20}, {5, 6, 2}};
-    int total = (int)(sizeof ruas / sizeof ruas[0]);
-    for (int k = 0; k < total; k++) {
-        minutos[ruas[k][0]][ruas[k][1]] = ruas[k][2];
-        minutos[ruas[k][1]][ruas[k][0]] = ruas[k][2];
-    }
-
-    int origem = 0, destino = 3; // da Loja até o Museu
-    int dist[V], anterior[V];
-    bool fixo[V] = {false};
-    for (int v = 0; v < V; v++) {
-        dist[v] = INFINITO;
-        anterior[v] = -1;
-    }
-    dist[origem] = 0;
-
-    int fixados = 0;
-    for (int passo = 0; passo < V; passo++) {
-        int u = -1;
-        for (int v = 0; v < V; v++)
-            if (!fixo[v] && dist[v] != INFINITO && (u == -1 || dist[v] < dist[u])) u = v;
-        if (u == -1) break;
-        fixo[u] = true;
-        fixados++;
-        printf("fixa %-6s %2d min\n", nomes[u], dist[u]);
-        // fixado é definitivo: nada que venha depois melhora o Museu
-        if (u == destino) break;
-        for (int v = 0; v < V; v++)
-            if (minutos[u][v] && !fixo[v] && dist[u] + minutos[u][v] < dist[v]) {
-                dist[v] = dist[u] + minutos[u][v];
-                anterior[v] = u;
-            }
-    }
-
-    int rota[V], n = 0;
-    for (int v = destino; v != -1; v = anterior[v]) rota[n++] = v;
-    printf("Rota:");
-    for (int i = n - 1; i >= 0; i--) printf(" %s%s", nomes[rota[i]], i > 0 ? " ->" : "");
-    printf(" (%d min)\n", dist[destino]);
-    // rodando até o fim, o Aeroporto cairia para 18 (Museu, Teatro, Estadio)
-    printf("Fixou %d de %d lugares; o Aeroporto ficou com dist ", fixados, V);
-    if (dist[6] == INFINITO) printf("INFINITO\n");
-    else printf("%d, que não é a resposta final\n", dist[6]);
-    return 0;
-}
-// Saída:
-// fixa Loja    0 min
-// fixa Banco   2 min
-// fixa Igreja  3 min
-// fixa Museu   6 min
-// Rota: Loja -> Banco -> Igreja -> Museu (6 min)
-// Fixou 4 de 7 lugares; o Aeroporto ficou com dist 23, que não é a resposta final
-```
-
-```bash
-gcc ~/LPEDC/material/A223.c -o ~/LPEDC/material/A223 && ~/LPEDC/material/A223
-```
-
-**Exemplo A224 · Passagens de ônibus e a cidade sem rota**
-
-```c
-#include <limits.h>
-#include <stdbool.h>
-#include <stdio.h>
-
-#define V 6
-#define INFINITO INT_MAX
-
-const char *nomes[V] = {"Recife", "Caruaru", "Garanhuns", "Petrolina", "Olinda", "Noronha"};
-int preco[V][V]; // R$ da passagem; 0 = sem linha direta (grafo dirigido)
-
-void dijkstra(int origem, int dist[], int anterior[]) {
-    bool fixo[V] = {false};
-    for (int v = 0; v < V; v++) {
-        dist[v] = INFINITO;
-        anterior[v] = -1;
-    }
-    dist[origem] = 0;
-    for (int passo = 0; passo < V; passo++) {
-        int u = -1;
-        for (int v = 0; v < V; v++)
-            if (!fixo[v] && dist[v] != INFINITO && (u == -1 || dist[v] < dist[u])) u = v;
-        if (u == -1) break; // sem mais ninguém alcançável: para antes de somar com INFINITO
-        fixo[u] = true;
-        for (int v = 0; v < V; v++)
-            if (preco[u][v] && dist[u] + preco[u][v] < dist[v]) {
-                dist[v] = dist[u] + preco[u][v];
-                anterior[v] = u;
-            }
-    }
-}
-
-void imprimir_rota(const int anterior[], int v) {
-    if (anterior[v] != -1) {
-        imprimir_rota(anterior, anterior[v]);
-        printf(" -> ");
-    }
-    printf("%s", nomes[v]);
-}
-
-int main(void) {
-    int linhas[][3] = {{0, 1, 40}, {0, 4, 5}, {4, 1, 38}, {1, 2, 35},
-                       {0, 2, 80}, {2, 3, 120}, {1, 3, 170}};
-    for (int k = 0; k < 7; k++) preco[linhas[k][0]][linhas[k][1]] = linhas[k][2];
-
-    int dist[V], anterior[V];
-    dijkstra(0, dist, anterior);
-    for (int v = 1; v < V; v++) {
-        if (dist[v] == INFINITO) {
-            printf("%-9s sem rota de ônibus\n", nomes[v]);
-            continue;
-        }
-        printf("%-9s R$ %3d  ", nomes[v], dist[v]);
-        imprimir_rota(anterior, v);
-        printf("\n");
-    }
-    return 0;
-}
-// Saída:
-// Caruaru   R$  40  Recife -> Caruaru
-// Garanhuns R$  75  Recife -> Caruaru -> Garanhuns
-// Petrolina R$ 195  Recife -> Caruaru -> Garanhuns -> Petrolina
-// Olinda    R$   5  Recife -> Olinda
-// Noronha   sem rota de ônibus
-```
-
-```bash
-gcc ~/LPEDC/material/A224.c -o ~/LPEDC/material/A224 && ~/LPEDC/material/A224
-```
+- [`A223.c`](material/A223.c): O entregador que para quando chega
+- [`A224.c`](material/A224.c): Passagens de ônibus e a cidade sem rota
 
 ### Exercícios
 
@@ -1457,43 +955,40 @@ Belém: sem voo
 
 ### Conceito
 
-Uma transportadora com um centro de distribuição e vários pontos de entrega
-faz perguntas diferentes sobre o mesmo mapa. Dá para chegar em todos os
-pontos? Qual rota tem menos trechos? Qual roda menos quilômetros? Como ligar
-todos os pontos com o mínimo de estrada? Cada pergunta pede um algoritmo do
-módulo, e a graça deste assunto é ver que eles são parentes.
+Uma transportadora tem um centro de distribuição e vários pontos de entrega. Ela faz perguntas
+diferentes sobre o mesmo mapa. Dá para chegar em todos os pontos? Qual rota tem menos trechos?
+Qual rota roda menos quilômetros? Como ligar todos os pontos com o mínimo de estrada? Cada
+pergunta pede um algoritmo do módulo, e esses algoritmos são parecidos entre si.
 
-Olhe para os três primeiros lado a lado. DFS, BFS e Dijkstra marcam quem já
-foi visto, anotam em `pai[]` de onde cada vértice veio e repetem um laço que
-tira um vértice e descobre os vizinhos dele. O que muda é a **ordem** em que os
-vértices saem: na DFS, sai o mais recente, como numa pilha; na BFS, o mais
-antigo, como numa fila; no Dijkstra, o de menor `dist` (CORMEN et al., 2024,
-caps. 20 e 22). Trocar a estrutura que guarda os pendentes troca o algoritmo.
+Compare os três primeiros. DFS, BFS e Dijkstra fazem as mesmas três coisas. Eles marcam quem já
+foi visto. Eles anotam em `pai[]` de onde cada vértice veio. E eles repetem um laço que tira um
+vértice e descobre os vizinhos dele. O que muda é a **ordem** em que os vértices saem. Na DFS,
+sai o mais recente, como numa pilha. Na BFS, sai o mais antigo, como numa fila. No Dijkstra, sai
+o de menor `dist` (CORMEN et al., 2024, caps. 20 e 22). Se você troca a estrutura que guarda os
+pendentes, troca o algoritmo.
 
-Antes de calcular rota, convém perguntar se o destino é alcançável. A DFS
-responde isso: tudo o que ela visita a partir do centro de distribuição dá
-para alcançar, e o que fica de fora, como uma ilha que só tem balsa, não tem
-rota nenhuma a calcular (TENENBAUM; LANGSAM; AUGENSTEIN, 1995, cap. 8).
+Antes de calcular a rota, verifique se o destino é alcançável. A DFS responde isso. Tudo o que
+ela visita a partir do centro de distribuição dá para alcançar. O que fica de fora, como uma
+ilha que só tem balsa, não tem rota nenhuma para calcular (TENENBAUM; LANGSAM; AUGENSTEIN, 1995,
+cap. 8).
 
-Para a rota em si, a pergunta decisiva é "menor em quê?". Se todo trecho custa
-o mesmo, o caminho mínimo é o de menos trechos, e a BFS resolve em O(V + E).
-Se os trechos têm quilometragens diferentes, a BFS ainda devolve um caminho,
-só que o errado, e não avisa (FEOFILOFF, 2009, cap. 5). Aí é Dijkstra.
+Para a rota, você precisa decidir primeiro o que quer dizer "menor". Se todo trecho custa o
+mesmo, o caminho mínimo é o de menos trechos, e a BFS resolve em O(V + E). Se os trechos têm
+quilometragens diferentes, a BFS ainda devolve um caminho. Só que é o caminho errado, e ela não
+avisa (FEOFILOFF, 2009, cap. 5). Nesse caso, use o Dijkstra.
 
-A última pergunta é de outra natureza. A transportadora não quer ir de um
-ponto a outro; quer escolher estradas que deixem **todos** os pontos ligados
-gastando o mínimo. Esse conjunto de arestas se chama **árvore geradora
-mínima**: geradora porque alcança todos os vértices, árvore porque não tem
-ciclo (um ciclo teria uma estrada sobrando) e mínima porque a soma dos pesos é
-a menor possível (CORMEN et al., 2024, cap. 21).
+A última pergunta é de outro tipo. A transportadora não quer ir de um ponto a outro. Ela quer
+escolher estradas que deixem **todos** os pontos ligados, gastando o mínimo. Esse conjunto de
+arestas se chama **árvore geradora mínima**. É geradora porque alcança todos os vértices. É
+árvore porque não tem ciclo: um ciclo teria uma estrada sobrando. E é mínima porque a soma dos
+pesos é a menor possível (CORMEN et al., 2024, cap. 21).
 
-O algoritmo de **Prim** constrói essa árvore e é quase o Dijkstra. Ele também
-fixa, a cada passo, o vértice não fixo de menor valor e atualiza os vizinhos.
-A diferença está numa linha. O Dijkstra compara o custo do caminho inteiro,
-`dist[u] + custo < dist[v]`. O Prim compara só o custo da aresta que liga `v`
-à árvore, `custo < chave[v]`, porque o que importa é o preço de pendurar `v`
-na árvore, não a distância até a origem (CORMEN et al., 2024, cap. 21). A
-tabela resume quem responde o quê:
+O algoritmo de **Prim** constrói essa árvore e é quase igual ao Dijkstra. A cada passo, ele
+também fixa o vértice não fixo de menor valor e atualiza os vizinhos. A diferença está numa
+linha. O Dijkstra compara o custo do caminho inteiro, `dist[u] + custo < dist[v]`. O Prim
+compara só o custo da aresta que liga `v` à árvore, `custo < chave[v]`. Para o Prim, o que
+importa é o preço de pendurar `v` na árvore, não a distância até a origem (CORMEN et al., 2024,
+cap. 21). A tabela resume quem responde o quê:
 
 | Pergunta | Algoritmo | Estrutura auxiliar |
 | --- | --- | --- |
@@ -1502,32 +997,29 @@ tabela resume quem responde o quê:
 | Menor caminho em soma de pesos (pesos >= 0) | Dijkstra | vetor `dist` (ou heap) |
 | Ligar todos com o menor custo total | Prim | vetor `chave` |
 
-No código, o mapa vira um tipo. A struct `Grafo` junta o número de vértices,
-os nomes e a matriz de quilômetros, e cada algoritmo é uma função que recebe
-`const Grafo *`. O ponteiro passa 8 bytes em vez de copiar os 328 da struct, e
-o `const` promete que nenhuma função altera o mapa (KERNIGHAN; RITCHIE, 1989).
-Com 1000 vértices a matriz teria 4 MB, e a struct teria de ir para o heap com
-`malloc`.
+No código, o mapa vira um tipo. A struct `Grafo` junta o número de vértices, os nomes e a matriz
+de quilômetros. Cada algoritmo é uma função que recebe `const Grafo *`. O ponteiro passa 8
+bytes, em vez de copiar os 328 bytes da struct. O `const` promete que nenhuma função altera o
+mapa (KERNIGHAN; RITCHIE, 1989). Com 1000 vértices a matriz teria 4 MB, e a struct teria de ir
+para o heap com `malloc`.
 
-Para preencher a struct, o exemplo usa um **inicializador designado**, recurso
-do C99: `{.n = 7, .nomes = {...}}` cita pelo nome só os campos que interessam,
-e todo campo não citado, como `km`, começa zerado (ISO/IEC, 2018).
+Para preencher a struct, o exemplo usa um **inicializador designado**, recurso do C99. Em
+`{.n = 7, .nomes = {...}}`, você cita pelo nome só os campos que interessam. Todo campo que você
+não cita, como `km`, começa zerado (ISO/IEC, 2018).
 
 > [!WARNING]
-> Na matriz de pesos, `0` quer dizer "sem aresta", o que só funciona se nenhum
-> peso real for zero. Se um trecho pode custar R$ 0, use outra marca,
-> como `-1`.
+> Na matriz de pesos, `0` quer dizer "sem aresta". Isso só funciona se nenhum peso real for
+> zero. Se um trecho pode custar R$ 0, use outra marca, como `-1`.
 
-### Exemplos de uso
+### Exemplo
 
-Uma transportadora tem um centro de distribuição (CD) e seis lugares a
-atender. A Ilha só tem balsa, e a DFS a deixa de fora. A BFS acha a rota de 2
-trechos pelo Centro (16 km); o Dijkstra, a de 4 trechos, em verde (10 km):
+Uma transportadora tem um centro de distribuição (CD) e seis lugares para atender. A Ilha só tem
+balsa, e a DFS a deixa de fora. A BFS acha a rota de 2 trechos pelo Centro (16 km). O Dijkstra
+acha a rota de 4 trechos, em verde (10 km):
 
 <p align="center"><img src="material/0113-ideia.svg" alt="Diagrama da ideia: Juntando tudo: a central de entregas" width="858"></p>
 
-`bfs` e `dijkstra` preenchem o mesmo `pai[]`, e uma só `mostrar_rota` serve aos
-dois:
+`bfs` e `dijkstra` preenchem o mesmo `pai[]`. Por isso uma só `mostrar_rota` serve para os dois:
 
 ```c
 #include <limits.h>
@@ -1648,204 +1140,16 @@ int main(void) {
 // Menos km:      CD -> Feira -> Morro -> Porto -> Vila (4 trechos, 10 km)
 ```
 
-A DFS vem primeiro, como porteiro: com a Vila fora da rede, não há rota. O
-A225 conta as partes soltas de um mapa e o A226 liga cinco cidades com fibra
-óptica pelo Prim:
+A DFS roda primeiro e decide se o resto faz sentido: se a Vila estivesse fora da rede, não
+haveria rota para calcular. O A225 conta as partes soltas de um mapa e o A226 liga cinco cidades
+com fibra óptica pelo Prim:
 
 <p align="center"><img src="material/0113-fluxograma.svg" alt="Fluxograma: Juntando tudo: a central de entregas" width="569"></p>
 
-**Exemplo A225 · Mudanças: BFS ou Dijkstra, destino por destino**
+Mais exemplos para rodar:
 
-```c
-#include <limits.h>
-#include <stdbool.h>
-#include <stdio.h>
-
-#define MAX 8
-#define INFINITO INT_MAX
-
-typedef struct {
-    int n;
-    const char *nomes[MAX];
-    int km[MAX][MAX]; // 0 = sem estrada
-} Grafo;
-
-void ligar(Grafo *g, int a, int b, int km) {
-    g->km[a][b] = km;
-    g->km[b][a] = km;
-}
-
-// DFS: pinta com o número do grupo tudo que se alcança a partir de u
-void dfs(const Grafo *g, int u, int grupo[], int cor) {
-    grupo[u] = cor;
-    for (int v = 0; v < g->n; v++)
-        if (g->km[u][v] && grupo[v] == 0) dfs(g, v, grupo, cor);
-}
-
-// BFS: pai[] da rota com menos trechos
-void bfs(const Grafo *g, int origem, int pai[]) {
-    int fila[MAX], inicio = 0, fim = 0;
-    bool visto[MAX] = {false};
-    for (int v = 0; v < g->n; v++) pai[v] = -1;
-    visto[origem] = true;
-    fila[fim++] = origem;
-    while (inicio < fim) {
-        int u = fila[inicio++];
-        for (int v = 0; v < g->n; v++)
-            if (g->km[u][v] && !visto[v]) {
-                visto[v] = true;
-                pai[v] = u;
-                fila[fim++] = v;
-            }
-    }
-}
-
-// Dijkstra: pai[] da rota com menos km
-void dijkstra(const Grafo *g, int origem, int pai[]) {
-    int dist[MAX];
-    bool fixo[MAX] = {false};
-    for (int v = 0; v < g->n; v++) {
-        dist[v] = INFINITO;
-        pai[v] = -1;
-    }
-    dist[origem] = 0;
-    for (int passo = 0; passo < g->n; passo++) {
-        int u = -1;
-        for (int v = 0; v < g->n; v++)
-            if (!fixo[v] && dist[v] != INFINITO && (u == -1 || dist[v] < dist[u])) u = v;
-        if (u == -1) break;
-        fixo[u] = true;
-        for (int v = 0; v < g->n; v++)
-            if (g->km[u][v] && !fixo[v] && dist[u] + g->km[u][v] < dist[v]) {
-                dist[v] = dist[u] + g->km[u][v];
-                pai[v] = u;
-            }
-    }
-}
-
-// soma os km da rota guardada em pai[] e conta os trechos
-int km_da_rota(const Grafo *g, const int pai[], int destino, int *trechos) {
-    int total = 0;
-    *trechos = 0;
-    for (int v = destino; pai[v] != -1; v = pai[v]) {
-        total += g->km[pai[v]][v];
-        (*trechos)++;
-    }
-    return total;
-}
-
-int main(void) {
-    Grafo g = {.n = 8, .nomes = {"Base", "Alto", "Baixo", "Rio", "Serra", "Mar", "Lagoa", "Dunas"}};
-    ligar(&g, 0, 1, 5);
-    ligar(&g, 0, 2, 2);
-    ligar(&g, 2, 1, 2);
-    ligar(&g, 1, 4, 9);
-    ligar(&g, 2, 3, 3);
-    ligar(&g, 3, 4, 3);
-    ligar(&g, 4, 5, 2);
-    ligar(&g, 3, 5, 8);
-    ligar(&g, 6, 7, 4); // Lagoa e Dunas: estrada só entre elas
-
-    int grupo[MAX] = {0}, grupos = 0;
-    for (int v = 0; v < g.n; v++)
-        if (grupo[v] == 0) dfs(&g, v, grupo, ++grupos);
-    printf("Grupos ligados por estrada: %d\n\n", grupos);
-
-    int base = 0, pai_bfs[MAX], pai_dij[MAX];
-    bfs(&g, base, pai_bfs);
-    dijkstra(&g, base, pai_dij);
-
-    printf("Destino   %-19s%s\n", "BFS", "Dijkstra");
-    for (int v = 1; v < g.n; v++) {
-        if (grupo[v] != grupo[base]) { // a DFS já respondeu: nem adianta procurar
-            printf("%-8s  sem estrada a partir da Base\n", g.nomes[v]);
-            continue;
-        }
-        int t_bfs, t_dij;
-        int km_bfs = km_da_rota(&g, pai_bfs, v, &t_bfs);
-        int km_dij = km_da_rota(&g, pai_dij, v, &t_dij);
-        printf("%-8s  %d trecho(s) %2d km  %d trecho(s) %2d km%s\n", g.nomes[v], t_bfs, km_bfs, t_dij,
-               km_dij, km_bfs > km_dij ? "  <- a BFS roda mais" : "");
-    }
-    return 0;
-}
-// Saída:
-// Grupos ligados por estrada: 2
-//
-// Destino   BFS                Dijkstra
-// Alto      1 trecho(s)  5 km  2 trecho(s)  4 km  <- a BFS roda mais
-// Baixo     1 trecho(s)  2 km  1 trecho(s)  2 km
-// Rio       2 trecho(s)  5 km  2 trecho(s)  5 km
-// Serra     2 trecho(s) 14 km  3 trecho(s)  8 km  <- a BFS roda mais
-// Mar       3 trecho(s) 16 km  4 trecho(s) 10 km  <- a BFS roda mais
-// Lagoa     sem estrada a partir da Base
-// Dunas     sem estrada a partir da Base
-```
-
-```bash
-gcc ~/LPEDC/material/A225.c -o ~/LPEDC/material/A225 && ~/LPEDC/material/A225
-```
-
-**Exemplo A226 · Fibra óptica pelo menor custo: o algoritmo de Prim**
-
-```c
-#include <limits.h>
-#include <stdbool.h>
-#include <stdio.h>
-
-#define V 5
-#define INFINITO INT_MAX
-
-int main(void) {
-    const char *nomes[V] = {"Natal", "Mossoró", "Caicó", "Currais Novos", "Pau dos Ferros"};
-    int custo[V][V] = {0}; // R$ mil para passar o cabo; 0 = trecho inviável
-    int trechos[][3] = {{0, 1, 28}, {0, 2, 25}, {0, 3, 18}, {1, 2, 20},
-                        {1, 4, 16}, {2, 3, 9},  {2, 4, 22}, {3, 1, 24}};
-    for (int k = 0; k < 8; k++) {
-        custo[trechos[k][0]][trechos[k][1]] = trechos[k][2];
-        custo[trechos[k][1]][trechos[k][0]] = trechos[k][2];
-    }
-
-    // chave[v]: o cabo MAIS BARATO que liga v a alguma cidade já na rede
-    int chave[V], pai[V];
-    bool na_rede[V] = {false};
-    for (int v = 0; v < V; v++) {
-        chave[v] = INFINITO;
-        pai[v] = -1;
-    }
-    chave[0] = 0; // a rede começa em Natal
-
-    int total = 0;
-    for (int passo = 0; passo < V; passo++) {
-        int u = -1;
-        for (int v = 0; v < V; v++)
-            if (!na_rede[v] && chave[v] != INFINITO && (u == -1 || chave[v] < chave[u])) u = v;
-        if (u == -1) break;
-        na_rede[u] = true;
-        total += chave[u];
-        if (pai[u] != -1) printf("%s - %s: R$ %d mil\n", nomes[pai[u]], nomes[u], chave[u]);
-
-        // a diferença para o Dijkstra: compara só o cabo, não a soma desde Natal
-        for (int v = 0; v < V; v++)
-            if (custo[u][v] && !na_rede[v] && custo[u][v] < chave[v]) {
-                chave[v] = custo[u][v];
-                pai[v] = u;
-            }
-    }
-    printf("Custo total: R$ %d mil\n", total);
-    return 0;
-}
-// Saída:
-// Natal - Currais Novos: R$ 18 mil
-// Currais Novos - Caicó: R$ 9 mil
-// Caicó - Mossoró: R$ 20 mil
-// Mossoró - Pau dos Ferros: R$ 16 mil
-// Custo total: R$ 63 mil
-```
-
-```bash
-gcc ~/LPEDC/material/A226.c -o ~/LPEDC/material/A226 && ~/LPEDC/material/A226
-```
+- [`A225.c`](material/A225.c): Mudanças: BFS ou Dijkstra, destino por destino
+- [`A226.c`](material/A226.c): Fibra óptica pelo menor custo: o algoritmo de Prim
 
 ### Exercícios
 
@@ -2863,11 +2167,10 @@ arestas ele tem e se todos os graus deram 3.
 Grafo montado: 15 arestas, todos de grau 3: sim
 ```
 
-Cada aresta soma 1 no grau de cada ponta, então a soma dos graus é o dobro das
-arestas: 30 / 2 = 15. Com 7 vértices de grau 3 a soma seria 21, ímpar: não
-existe. Todo grafo tem um número par de vértices de grau ímpar. Na matriz,
-cada aresta aparece duas vezes (`adj[i][j]` e `adj[j][i]`), por isso a soma dos
-1 também se divide por 2.
+Cada aresta soma 1 no grau de cada ponta. Por isso a soma dos graus é o dobro do número de
+arestas: 30 / 2 = 15. Com 7 vértices de grau 3 a soma seria 21, que é ímpar, então esse grafo
+não existe. Todo grafo tem um número par de vértices de grau ímpar. Na matriz, cada aresta
+aparece duas vezes (`adj[i][j]` e `adj[j][i]`). Por isso a soma dos 1 também é dividida por 2.
 
 </details>
 
@@ -2887,11 +2190,10 @@ Lista: 960000 + 80000 = 1040000 bytes (1.04 MB)
 A matriz gasta 384 vezes mais
 ```
 
-(Num computador de 64 bits; com ponteiros de 4 bytes os números da lista
-mudam.) O nó tem 4 bytes do `int`, 4 de preenchimento para alinhar o
-ponteiro e 8 do ponteiro. A matriz guarda 100 milhões de casas, quase todas
-zero: para grafos esparsos, a lista ganha de longe. `10000 * 10000 * 4` passa
-do `INT_MAX`, por isso o `long`.
+(Os números valem para um computador de 64 bits. Com ponteiros de 4 bytes, os números da lista
+mudam.) O nó tem 4 bytes do `int`, 4 de preenchimento para alinhar o ponteiro e 8 do ponteiro. A
+matriz guarda 100 milhões de casas, e quase todas valem zero. Para grafos esparsos, a lista
+gasta muito menos. A conta `10000 * 10000 * 4` passa do `INT_MAX`, por isso o `long`.
 
 </details>
 
@@ -2920,13 +2222,13 @@ DFS: tamanhos 3 3 1 3 2 1 -> 6 ilhas
 BFS: tamanhos 3 3 1 3 2 1 -> 6 ilhas
 ```
 
-Só a ordem de visita **dentro** de cada ilha muda; a contagem é a mesma. Para
-as outras perguntas do módulo: o menor número de cliques entre duas páginas é
-**BFS** (todo clique custa 1); o voo mais barato é **Dijkstra** (preços são
-pesos positivos); achar import circular e ordenar disciplinas com
-pré-requisito são **DFS** (ou o Kahn, com fila, do desafio 4). Uma assinatura
-`void conta(const char *nome, int (*busca)(int[L][C], int, int))` deixa o
-mesmo laço de varredura servir às duas.
+Só a ordem de visita **dentro** de cada ilha muda. A contagem é a mesma. Para as outras
+perguntas do módulo, a escolha é esta. O menor número de cliques entre duas páginas é **BFS**,
+porque todo clique custa 1. O voo mais barato é **Dijkstra**, porque os preços são pesos
+positivos. Achar import circular e ordenar disciplinas com pré-requisito são **DFS** (ou o Kahn,
+com fila, do desafio 4). Com uma assinatura
+`void conta(const char *nome, int (*busca)(int[L][C], int, int))`, o mesmo laço de varredura
+serve para as duas buscas.
 
 </details>
 
@@ -2940,10 +2242,9 @@ Quantas "rodadas" de tarefas em paralelo são necessárias?
 
 <details><summary>Resposta</summary>
 
-Ordem: **alugar, encaixotar, desmontar, internet, carregar, descarregar,
-montar** (0, 1, 2, 6, 3, 4, 5). Rodadas: {0, 1, 2, 6}, {3}, {4}, {5}: **4
-rodadas**. Se no fim sobrar tarefa que nunca chegou a zero, o grafo tem
-ciclo e não existe ordem possível.
+Ordem: **alugar, encaixotar, desmontar, internet, carregar, descarregar, montar** (0, 1, 2, 6,
+3, 4, 5). Rodadas: {0, 1, 2, 6}, {3}, {4}, {5}: **4 rodadas**. Se no fim sobrar alguma tarefa
+que nunca chegou a zero, o grafo tem ciclo e não existe ordem possível.
 
 </details>
 
@@ -2959,11 +2260,10 @@ Fixados: S(0) A(3) B(5) C(6) T(8)
 Caminho até T: S -> A -> B -> C -> T (custo 8)
 ```
 
-B fica com 5 (via A), melhor que os 7 diretos; C com 6 (via B); T com 8 (via
-C), melhor que os 13 por B direto. O código é o do assunto 0112; a única
-diferença do não dirigido é preencher a matriz numa direção só. Para mostrar o
-caminho na ordem certa, guarde os vértices de `pai[]` num vetor e imprima de
-trás para frente.
+B fica com 5 (via A), melhor que os 7 da aresta direta. C fica com 6 (via B). T fica com 8 (via
+C), melhor que os 13 por B direto. O código é o do assunto 0112. A única diferença para o grafo
+não dirigido é preencher a matriz numa direção só. Para mostrar o caminho na ordem certa, guarde
+os vértices de `pai[]` num vetor e imprima de trás para a frente.
 
 </details>
 
@@ -2984,11 +2284,11 @@ F: dist 3, caminhos 2
 G: dist 4, caminhos 4
 ```
 
-Os 4 caminhos até G: A-B-D-E-G, A-B-D-F-G, A-C-D-E-G e A-C-D-F-G. Comece com
-`cont[A] = 1`. Ao examinar a aresta u-v: se v é novo, `dist[v] = dist[u] + 1`
-e `cont[v] = cont[u]`; se v já foi visto e `dist[v] == dist[u] + 1`, então
-`cont[v] += cont[u]` (mais um jeito de chegar com o mesmo tamanho). Como a BFS
-tira os vértices por camada, `cont[u]` já está completo quando u sai da fila.
+Os 4 caminhos até G são A-B-D-E-G, A-B-D-F-G, A-C-D-E-G e A-C-D-F-G. Comece com `cont[A] = 1`.
+Ao olhar a aresta u-v, há dois casos. Se v é novo, faça `dist[v] = dist[u] + 1` e
+`cont[v] = cont[u]`. Se v já foi visto e `dist[v] == dist[u] + 1`, faça `cont[v] += cont[u]`,
+porque você achou mais um jeito de chegar com o mesmo tamanho. A BFS tira os vértices por
+camada. Por isso `cont[u]` já está completo quando u sai da fila.
 
 </details>
 
@@ -3007,13 +2307,12 @@ Com a ponte Vila-Ilha:
   crítica: Vila-Ilha
 ```
 
-No mapa original, toda estrada está em algum ciclo (CD-Centro-Feira,
-Centro-Porto-Morro-Feira, Centro-Porto-Vila): se uma cai, sempre há outro
-caminho. A ponte nova é o único acesso à Ilha. Compare com o total de antes
-de apagar, não com `g->n`: no mapa original a Ilha já está fora. Percorra só
-`b > a` para testar cada estrada uma vez. Custa O(E · (V + E)); essas
-arestas se chamam **pontes**, e existe um algoritmo com uma DFS só (Tarjan)
-para achar todas.
+No mapa original, toda estrada está em algum ciclo (CD-Centro-Feira, Centro-Porto-Morro-Feira,
+Centro-Porto-Vila). Se uma estrada cai, sempre há outro caminho. A ponte nova é o único acesso à
+Ilha. Compare com o total de antes de apagar, não com `g->n`, porque no mapa original a Ilha já
+está fora. Passe só pelos pares com `b > a`, para testar cada estrada uma vez. O custo é O(E ·
+(V + E)), porque você roda uma DFS para cada estrada. Essas arestas se chamam **pontes**. Existe
+um algoritmo com uma DFS só (Tarjan) que acha todas.
 
 </details>
 
@@ -3023,11 +2322,11 @@ um que não feche ciclo. Em que ordem os trechos entram? O total muda?
 
 <details><summary>Resposta</summary>
 
-Entram Caicó–Currais Novos (9), Mossoró–Pau dos Ferros (16), Natal–Currais
-Novos (18) e Mossoró–Caicó (20); os seguintes fechariam ciclo. Total **R$ 63
-mil**, o mesmo do Prim (a árvore é a mesma, só a ordem muda). Para saber se
-fecha ciclo, guarde em `grupo[v]` o "chefe" de cada vértice e só aceite a
-aresta se os chefes forem diferentes (a ideia do union-find).
+Entram Caicó–Currais Novos (9), Mossoró–Pau dos Ferros (16), Natal–Currais Novos (18) e
+Mossoró–Caicó (20). Os trechos seguintes fechariam ciclo. O total é **R$ 63 mil**, o mesmo do
+Prim: a árvore é a mesma, só a ordem muda. Para saber se um trecho fecha ciclo, guarde em
+`grupo[v]` o "chefe" de cada vértice. Só aceite a aresta se os chefes das duas pontas forem
+diferentes (é a ideia do union-find).
 
 </details>
 
@@ -3052,11 +2351,11 @@ Ilha         -      -      -      -      -      -      0
 Passos do laço de dentro: 343
 ```
 
-São V³ = 7³ = 343 passos: O(V³), igual a V execuções do Dijkstra com matriz,
-com código bem menor. O cuidado é o do assunto 0112: com `INT_MAX`,
-`d[i][k] + d[k][j]` estoura. Use `#define INFINITO 1000000000`, que somado
-duas vezes ainda cabe em `int`, e mostre `-` quando `d[i][j] >= INFINITO`.
-A linha do CD confere com o Dijkstra do assunto 0113: 10 km até a Vila.
+São V³ = 7³ = 343 passos, então o custo é O(V³). É o mesmo de V execuções do Dijkstra com
+matriz, com um código bem menor. O cuidado é o do assunto 0112: com `INT_MAX`, a soma
+`d[i][k] + d[k][j]` estoura. Use `#define INFINITO 1000000000`, que somado duas vezes ainda cabe
+em `int`, e mostre `-` quando `d[i][j] >= INFINITO`. A linha do CD bate com o Dijkstra do
+assunto 0113: 10 km até a Vila.
 
 </details>
 
@@ -3086,11 +2385,11 @@ S.~~~.E
 *******
 ```
 
-A BFS conta casas, não custo: acha o caminho com menos passos, que atravessa
-três casas de lama (1 + 5 + 5 + 5 + 1 + 1 = 18). O Dijkstra dá a volta por
-baixo e chega com 10. Os vizinhos continuam saindo da conta das 4 direções;
-só a fila vira "o menor `dist` primeiro", com `dist[u] + custo(v)` no lugar de
-`dist[u] + 1`. A casa `u` é o número `l * C + c`, como no A220.
+A BFS conta casas, não custo. Ela acha o caminho com menos passos, que atravessa três casas de
+lama (1 + 5 + 5 + 5 + 1 + 1 = 18). O Dijkstra dá a volta por baixo e chega com custo 10. Os
+vizinhos continuam sendo as casas nas 4 direções. Só a fila muda: sai primeiro o de menor
+`dist`, e a conta é `dist[u] + custo(v)` no lugar de `dist[u] + 1`. A casa `u` é o número
+`l * C + c`, como no A220.
 
 </details>
 
@@ -3142,9 +2441,9 @@ Marque a alternativa **CORRETA**.
 
 <details><summary>Gabarito</summary>
 
-**B.** A III é falsa: na lista é preciso percorrer os vizinhos de `u`, o que custa
-O(grau de u) e, no pior caso, O(V). É a matriz que responde em O(1). A IV é o
-lema do aperto de mãos: cada aresta soma 1 ao grau de cada ponta. Veja 0109.
+**B.** A III é falsa. Na lista você precisa passar pelos vizinhos de `u`, o que custa O(grau de
+u) e, no pior caso, O(V). Quem responde em O(1) é a matriz. A IV é o lema do aperto de mãos:
+cada aresta soma 1 ao grau de cada ponta. Veja 0109.
 
 </details>
 
@@ -3167,10 +2466,10 @@ Marque a alternativa **CORRETA**.
 
 <details><summary>Gabarito</summary>
 
-**D.** Trocar a fila por uma pilha transforma a BFS numa variante da DFS: a
-ordem de visita muda, e a garantia de menor distância some (II falsa). Em
-ambas, cada vértice entra uma vez e cada aresta é examinada uma ou duas vezes,
-o que dá Θ(V + E) com lista de adjacência. Veja 0110 e 0111.
+**D.** A II é falsa. Se você troca a fila por uma pilha, a BFS vira uma variante da DFS: a ordem
+de visita muda e a garantia de menor distância some. Nas duas buscas, cada vértice entra uma vez
+e cada aresta é examinada uma ou duas vezes. Isso dá Θ(V + E) com lista de adjacência. Veja 0110
+e 0111.
 
 </details>
 
@@ -3193,10 +2492,9 @@ Marque a alternativa **CORRETA**.
 
 <details><summary>Gabarito</summary>
 
-**A.** A III é falsa: a conectividade não ajuda. Com uma aresta negativa, um
-vértice já extraído pode ganhar um caminho melhor depois, e o argumento de que
-a distância é definitiva deixa de valer. Para pesos negativos use Bellman-Ford.
-Veja 0112.
+**A.** A III é falsa: o grafo ser conexo não ajuda. Com uma aresta negativa, um vértice que já
+saiu da fila pode ganhar um caminho melhor depois. Aí o argumento de que a distância é
+definitiva deixa de valer. Para pesos negativos, use Bellman-Ford. Veja 0112.
 
 </details>
 
@@ -3211,10 +2509,10 @@ E–G, F–G e F–H. Uma BFS começa em S. Em que ordem os vértices saem da fi
 
 <details><summary>Gabarito</summary>
 
-**C.** S descobre A e C (distância 1). A descobre B e D; C só vê D, que já foi
-descoberto (distância 2). B descobre E e D descobre F (distância 3). E
-descobre G, e F vê G e descobre H (distância 4). A fila sai por distância
-crescente: S; A, C; B, D; E, F; G, H. Veja 0110.
+**C.** S descobre A e C (distância 1). A descobre B e D (distância 2). C só vê D, que já foi
+descoberto. B descobre E e D descobre F (distância 3). E descobre G. F vê G e descobre H
+(distância 4). Os vértices saem da fila por distância crescente: S; A, C; B, D; E, F; G, H. Veja
+0110.
 
 </details>
 
@@ -3232,11 +2530,11 @@ término do vértice 3 (`d / f`)?
 
 <details><summary>Gabarito</summary>
 
-**E.** A DFS desce 1 (d=1), 2 (2), 4 (3), 5 (4); em 5 a aresta 5→2 aponta para 2,
-que ainda está aberto: é uma aresta de retorno, e o grafo tem ciclo. 5 termina
-em 5, 4 em 6, 2 em 7. Volta ao 1, que desce para 3 (d=8), cujo vizinho 4 já
-terminou; 3 desce para 6 (d=9), 6 vê 5 (já terminou) e termina em 10; 3 termina
-em 11 e o 1, em 12. A (D) mistura o `d` do 3 com o `f` do 1. Veja 0111.
+**E.** A DFS desce por 1 (d=1), 2 (2), 4 (3) e 5 (4). Em 5, a aresta 5→2 aponta para 2, que
+ainda está aberto. É uma aresta de retorno, então o grafo tem ciclo. O 5 termina em 5, o 4 em 6
+e o 2 em 7. A busca volta ao 1, que desce para 3 (d=8). O vizinho 4 do 3 já terminou, então o 3
+desce para 6 (d=9). O 6 vê o 5, que já terminou, e termina em 10. O 3 termina em 11 e o 1,
+em 12. A (D) mistura o `d` do 3 com o `f` do 1. Veja 0111.
 
 </details>
 
@@ -3252,10 +2550,10 @@ em que os vértices saem da fila de prioridade e o valor final de `t.d`?
 
 <details><summary>Gabarito</summary>
 
-**B.** Distâncias finais: b = 2, a = 5 (por b, não pelo 7 direto), c = 7 (a→c), d = 8
-(c→d, melhor que a→d, que daria 9) e t = 10 (d→t). A ordem de extração é a das
-distâncias crescentes: s(0), b(2), a(5), c(7), d(8), t(10). O caminho de peso
-mínimo é s, b, a, c, d, t. Veja 0112.
+**B.** As distâncias finais são b = 2, a = 5 (por b, não pelo 7 direto), c = 7 (a→c), d = 8
+(c→d, melhor que a→d, que daria 9) e t = 10 (d→t). Os vértices saem na ordem das distâncias
+crescentes: s(0), b(2), a(5), c(7), d(8), t(10). O caminho de peso mínimo é s, b, a, c, d, t.
+Veja 0112.
 
 </details>
 
@@ -3270,9 +2568,8 @@ arestas ele tem?
 
 <details><summary>Gabarito</summary>
 
-**D.** A soma dos graus é 8 · 3 = 24, e cada aresta é contada duas vezes (uma em
-cada ponta): |E| = 24/2 = 12. A (A) é a soma dos graus, esquecendo de dividir
-por 2. Veja 0109.
+**D.** A soma dos graus é 8 · 3 = 24. Cada aresta é contada duas vezes, uma em cada ponta.
+Então |E| = 24/2 = 12. A (A) é a soma dos graus, sem dividir por 2. Veja 0109.
 
 </details>
 
@@ -3301,11 +2598,10 @@ void dfs(int u) {
 
 <details><summary>Gabarito</summary>
 
-**A.** A marcação está no lugar errado. `dfs(0)` chama `dfs(1)` (0 ainda não está
-marcado); `dfs(1)` enxerga o vizinho 0, ainda "não visitado", e chama `dfs(0)`
-de novo, e assim por diante. Rodando, o programa termina em falha de
-segmentação por estouro da pilha. A marca `visitado[u] = 1` tem de vir antes do
-laço. Veja 0111.
+**A.** A marcação está no lugar errado. `dfs(0)` chama `dfs(1)`, e o 0 ainda não está marcado.
+`dfs(1)` vê o vizinho 0 como "não visitado" e chama `dfs(0)` de novo. Isso se repete sem parar.
+Se você roda o programa, ele termina em falha de segmentação por estouro da pilha. A marca
+`visitado[u] = 1` tem de vir antes do laço. Veja 0111.
 
 </details>
 
@@ -3320,12 +2616,12 @@ laço. Veja 0111.
 
 <details><summary>Gabarito</summary>
 
-**E.** O "qualquer que seja ele" derruba a alternativa: num grafo desconexo, ou
-num dirigido sem caminho de `s` até alguns vértices, a BFS só alcança os
-vértices acessíveis a partir de `s`. As demais são verdadeiras: a fila garante
-a ordem por distância (A), o ciclo é a aresta de retorno (B), em grafo não
-dirigido não há avanço nem cruzamento (C) e a ordenação topológica exige DAG
-(D). Veja 0110 e 0111.
+**E.** O trecho "qualquer que seja ele" torna a alternativa falsa. Num grafo desconexo, ou num
+grafo dirigido sem caminho de `s` até alguns vértices, a BFS só alcança os vértices acessíveis a
+partir de `s`. As outras são verdadeiras. A fila garante a ordem por distância (A). Em grafo
+dirigido, existe ciclo exatamente quando a DFS acha aresta de retorno (B). Em grafo não dirigido
+não há aresta de avanço nem de cruzamento (C). E a ordenação topológica exige DAG, quer dizer,
+grafo dirigido sem ciclo (D). Veja 0110 e 0111.
 
 </details>
 
@@ -3339,11 +2635,11 @@ dirigido não há avanço nem cruzamento (C) e a ordenação topológica exige D
 
 <details><summary>Gabarito</summary>
 
-**C.** Conexo exige no mínimo `n − 1` arestas, e com exatamente `n − 1` não
-sobra aresta para fechar ciclo. A (A) falha porque o grafo pode ser desconexo e
-ainda ter um ciclo (um triângulo mais vértices isolados). A (D) é impossível
-pelo lema do aperto de mãos: a soma dos graus é par. O máximo num grafo simples
-é `n(n − 1)/2`, não `n²` (E). Veja 0109 e 0150.
+**C.** Um grafo conexo precisa de no mínimo `n − 1` arestas. Com exatamente `n − 1`, não sobra
+aresta para fechar ciclo. A (A) é falsa porque o grafo pode ser desconexo e ainda ter um ciclo
+(um triângulo mais vértices isolados). A (D) é impossível pelo lema do aperto de mãos: a soma
+dos graus é par. A (E) é falsa porque o máximo num grafo simples é `n(n − 1)/2`, não `n²`. Veja
+0109 e 0150.
 
 </details>
 

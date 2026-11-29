@@ -1,9 +1,10 @@
 # Módulo 16 · Grafos
 
-Grafo é pontos e ligações, sem regra de forma: ruas, redes sociais,
-dependências. O módulo cobre representação, BFS, DFS e Dijkstra, quase tudo a
-mesma busca com fila, pilha ou "menor primeiro". Usa fila e pilha (módulo 12),
-a lista dos baldes (módulo 15) e o heap (módulo 14).
+Um grafo é um conjunto de pontos e de ligações entre eles, sem regra de forma. Ruas, redes
+sociais e dependências entre tarefas são grafos. O módulo mostra como guardar um grafo no C e
+três algoritmos: BFS, DFS e Dijkstra. Os três são quase a mesma busca, e o que muda é quem sai
+primeiro: fila, pilha ou "menor primeiro". O módulo usa a fila e a pilha (módulo 12), a lista
+dos baldes (módulo 15) e o heap (módulo 14).
 
 ## O que você vai aprender
 
@@ -17,14 +18,13 @@ a lista dos baldes (módulo 15) e o heap (módulo 14).
 
 ## Antes de começar
 
-Usa matrizes (0039), structs (0059 e 0060), `malloc` e `free` (0054), lista
-(0076), pilha (0082), fila (0085), recursão (0032) e heap (0102).
+Você vai usar matrizes (0039), structs (0059 e 0060), `malloc` e `free` (0054), lista (0076),
+pilha (0082), fila (0085), recursão (0032) e heap (0102).
 
-Vértices são números de 0 a V-1, com os nomes num vetor à parte. Os vizinhos
-são examinados em ordem crescente de índice, o que decide empates: outra
-numeração muda a saída sem estar errada. O 0109 traz o TAD `grafo.h` e
-`grafo.c` (lista de adjacência); os demais arquivos usam matriz e são
-completos.
+Os vértices são números de 0 a V-1, e os nomes ficam num vetor separado. Os algoritmos olham os
+vizinhos em ordem crescente de índice. Essa ordem decide os empates: com outra numeração a saída
+muda, e não está errada. O 0109 traz o TAD `grafo.h` e `grafo.c` (lista de adjacência). Os
+outros arquivos usam matriz e são completos.
 
 {{indice}}
 
@@ -55,11 +55,10 @@ arestas ele tem e se todos os graus deram 3.
 Grafo montado: 15 arestas, todos de grau 3: sim
 ```
 
-Cada aresta soma 1 no grau de cada ponta, então a soma dos graus é o dobro das
-arestas: 30 / 2 = 15. Com 7 vértices de grau 3 a soma seria 21, ímpar: não
-existe. Todo grafo tem um número par de vértices de grau ímpar. Na matriz,
-cada aresta aparece duas vezes (`adj[i][j]` e `adj[j][i]`), por isso a soma dos
-1 também se divide por 2.
+Cada aresta soma 1 no grau de cada ponta. Por isso a soma dos graus é o dobro do número de
+arestas: 30 / 2 = 15. Com 7 vértices de grau 3 a soma seria 21, que é ímpar, então esse grafo
+não existe. Todo grafo tem um número par de vértices de grau ímpar. Na matriz, cada aresta
+aparece duas vezes (`adj[i][j]` e `adj[j][i]`). Por isso a soma dos 1 também é dividida por 2.
 
 </details>
 
@@ -79,11 +78,10 @@ Lista: 960000 + 80000 = 1040000 bytes (1.04 MB)
 A matriz gasta 384 vezes mais
 ```
 
-(Num computador de 64 bits; com ponteiros de 4 bytes os números da lista
-mudam.) O nó tem 4 bytes do `int`, 4 de preenchimento para alinhar o
-ponteiro e 8 do ponteiro. A matriz guarda 100 milhões de casas, quase todas
-zero: para grafos esparsos, a lista ganha de longe. `10000 * 10000 * 4` passa
-do `INT_MAX`, por isso o `long`.
+(Os números valem para um computador de 64 bits. Com ponteiros de 4 bytes, os números da lista
+mudam.) O nó tem 4 bytes do `int`, 4 de preenchimento para alinhar o ponteiro e 8 do ponteiro. A
+matriz guarda 100 milhões de casas, e quase todas valem zero. Para grafos esparsos, a lista
+gasta muito menos. A conta `10000 * 10000 * 4` passa do `INT_MAX`, por isso o `long`.
 
 </details>
 
@@ -112,13 +110,13 @@ DFS: tamanhos 3 3 1 3 2 1 -> 6 ilhas
 BFS: tamanhos 3 3 1 3 2 1 -> 6 ilhas
 ```
 
-Só a ordem de visita **dentro** de cada ilha muda; a contagem é a mesma. Para
-as outras perguntas do módulo: o menor número de cliques entre duas páginas é
-**BFS** (todo clique custa 1); o voo mais barato é **Dijkstra** (preços são
-pesos positivos); achar import circular e ordenar disciplinas com
-pré-requisito são **DFS** (ou o Kahn, com fila, do desafio 4). Uma assinatura
-`void conta(const char *nome, int (*busca)(int[L][C], int, int))` deixa o
-mesmo laço de varredura servir às duas.
+Só a ordem de visita **dentro** de cada ilha muda. A contagem é a mesma. Para as outras
+perguntas do módulo, a escolha é esta. O menor número de cliques entre duas páginas é **BFS**,
+porque todo clique custa 1. O voo mais barato é **Dijkstra**, porque os preços são pesos
+positivos. Achar import circular e ordenar disciplinas com pré-requisito são **DFS** (ou o Kahn,
+com fila, do desafio 4). Com uma assinatura
+`void conta(const char *nome, int (*busca)(int[L][C], int, int))`, o mesmo laço de varredura
+serve para as duas buscas.
 
 </details>
 
@@ -132,10 +130,9 @@ Quantas "rodadas" de tarefas em paralelo são necessárias?
 
 <details><summary>Resposta</summary>
 
-Ordem: **alugar, encaixotar, desmontar, internet, carregar, descarregar,
-montar** (0, 1, 2, 6, 3, 4, 5). Rodadas: {0, 1, 2, 6}, {3}, {4}, {5}: **4
-rodadas**. Se no fim sobrar tarefa que nunca chegou a zero, o grafo tem
-ciclo e não existe ordem possível.
+Ordem: **alugar, encaixotar, desmontar, internet, carregar, descarregar, montar** (0, 1, 2, 6,
+3, 4, 5). Rodadas: {0, 1, 2, 6}, {3}, {4}, {5}: **4 rodadas**. Se no fim sobrar alguma tarefa
+que nunca chegou a zero, o grafo tem ciclo e não existe ordem possível.
 
 </details>
 
@@ -151,11 +148,10 @@ Fixados: S(0) A(3) B(5) C(6) T(8)
 Caminho até T: S -> A -> B -> C -> T (custo 8)
 ```
 
-B fica com 5 (via A), melhor que os 7 diretos; C com 6 (via B); T com 8 (via
-C), melhor que os 13 por B direto. O código é o do assunto 0112; a única
-diferença do não dirigido é preencher a matriz numa direção só. Para mostrar o
-caminho na ordem certa, guarde os vértices de `pai[]` num vetor e imprima de
-trás para frente.
+B fica com 5 (via A), melhor que os 7 da aresta direta. C fica com 6 (via B). T fica com 8 (via
+C), melhor que os 13 por B direto. O código é o do assunto 0112. A única diferença para o grafo
+não dirigido é preencher a matriz numa direção só. Para mostrar o caminho na ordem certa, guarde
+os vértices de `pai[]` num vetor e imprima de trás para a frente.
 
 </details>
 
@@ -176,11 +172,11 @@ F: dist 3, caminhos 2
 G: dist 4, caminhos 4
 ```
 
-Os 4 caminhos até G: A-B-D-E-G, A-B-D-F-G, A-C-D-E-G e A-C-D-F-G. Comece com
-`cont[A] = 1`. Ao examinar a aresta u-v: se v é novo, `dist[v] = dist[u] + 1`
-e `cont[v] = cont[u]`; se v já foi visto e `dist[v] == dist[u] + 1`, então
-`cont[v] += cont[u]` (mais um jeito de chegar com o mesmo tamanho). Como a BFS
-tira os vértices por camada, `cont[u]` já está completo quando u sai da fila.
+Os 4 caminhos até G são A-B-D-E-G, A-B-D-F-G, A-C-D-E-G e A-C-D-F-G. Comece com `cont[A] = 1`.
+Ao olhar a aresta u-v, há dois casos. Se v é novo, faça `dist[v] = dist[u] + 1` e
+`cont[v] = cont[u]`. Se v já foi visto e `dist[v] == dist[u] + 1`, faça `cont[v] += cont[u]`,
+porque você achou mais um jeito de chegar com o mesmo tamanho. A BFS tira os vértices por
+camada. Por isso `cont[u]` já está completo quando u sai da fila.
 
 </details>
 
@@ -199,13 +195,12 @@ Com a ponte Vila-Ilha:
   crítica: Vila-Ilha
 ```
 
-No mapa original, toda estrada está em algum ciclo (CD-Centro-Feira,
-Centro-Porto-Morro-Feira, Centro-Porto-Vila): se uma cai, sempre há outro
-caminho. A ponte nova é o único acesso à Ilha. Compare com o total de antes
-de apagar, não com `g->n`: no mapa original a Ilha já está fora. Percorra só
-`b > a` para testar cada estrada uma vez. Custa O(E · (V + E)); essas
-arestas se chamam **pontes**, e existe um algoritmo com uma DFS só (Tarjan)
-para achar todas.
+No mapa original, toda estrada está em algum ciclo (CD-Centro-Feira, Centro-Porto-Morro-Feira,
+Centro-Porto-Vila). Se uma estrada cai, sempre há outro caminho. A ponte nova é o único acesso à
+Ilha. Compare com o total de antes de apagar, não com `g->n`, porque no mapa original a Ilha já
+está fora. Passe só pelos pares com `b > a`, para testar cada estrada uma vez. O custo é O(E ·
+(V + E)), porque você roda uma DFS para cada estrada. Essas arestas se chamam **pontes**. Existe
+um algoritmo com uma DFS só (Tarjan) que acha todas.
 
 </details>
 
@@ -215,11 +210,11 @@ um que não feche ciclo. Em que ordem os trechos entram? O total muda?
 
 <details><summary>Resposta</summary>
 
-Entram Caicó–Currais Novos (9), Mossoró–Pau dos Ferros (16), Natal–Currais
-Novos (18) e Mossoró–Caicó (20); os seguintes fechariam ciclo. Total **R$ 63
-mil**, o mesmo do Prim (a árvore é a mesma, só a ordem muda). Para saber se
-fecha ciclo, guarde em `grupo[v]` o "chefe" de cada vértice e só aceite a
-aresta se os chefes forem diferentes (a ideia do union-find).
+Entram Caicó–Currais Novos (9), Mossoró–Pau dos Ferros (16), Natal–Currais Novos (18) e
+Mossoró–Caicó (20). Os trechos seguintes fechariam ciclo. O total é **R$ 63 mil**, o mesmo do
+Prim: a árvore é a mesma, só a ordem muda. Para saber se um trecho fecha ciclo, guarde em
+`grupo[v]` o "chefe" de cada vértice. Só aceite a aresta se os chefes das duas pontas forem
+diferentes (é a ideia do union-find).
 
 </details>
 
@@ -244,11 +239,11 @@ Ilha         -      -      -      -      -      -      0
 Passos do laço de dentro: 343
 ```
 
-São V³ = 7³ = 343 passos: O(V³), igual a V execuções do Dijkstra com matriz,
-com código bem menor. O cuidado é o do assunto 0112: com `INT_MAX`,
-`d[i][k] + d[k][j]` estoura. Use `#define INFINITO 1000000000`, que somado
-duas vezes ainda cabe em `int`, e mostre `-` quando `d[i][j] >= INFINITO`.
-A linha do CD confere com o Dijkstra do assunto 0113: 10 km até a Vila.
+São V³ = 7³ = 343 passos, então o custo é O(V³). É o mesmo de V execuções do Dijkstra com
+matriz, com um código bem menor. O cuidado é o do assunto 0112: com `INT_MAX`, a soma
+`d[i][k] + d[k][j]` estoura. Use `#define INFINITO 1000000000`, que somado duas vezes ainda cabe
+em `int`, e mostre `-` quando `d[i][j] >= INFINITO`. A linha do CD bate com o Dijkstra do
+assunto 0113: 10 km até a Vila.
 
 </details>
 
@@ -278,11 +273,11 @@ S.~~~.E
 *******
 ```
 
-A BFS conta casas, não custo: acha o caminho com menos passos, que atravessa
-três casas de lama (1 + 5 + 5 + 5 + 1 + 1 = 18). O Dijkstra dá a volta por
-baixo e chega com 10. Os vizinhos continuam saindo da conta das 4 direções;
-só a fila vira "o menor `dist` primeiro", com `dist[u] + custo(v)` no lugar de
-`dist[u] + 1`. A casa `u` é o número `l * C + c`, como no A220.
+A BFS conta casas, não custo. Ela acha o caminho com menos passos, que atravessa três casas de
+lama (1 + 5 + 5 + 5 + 1 + 1 = 18). O Dijkstra dá a volta por baixo e chega com custo 10. Os
+vizinhos continuam sendo as casas nas 4 direções. Só a fila muda: sai primeiro o de menor
+`dist`, e a conta é `dist[u] + custo(v)` no lugar de `dist[u] + 1`. A casa `u` é o número
+`l * C + c`, como no A220.
 
 </details>
 
@@ -335,9 +330,9 @@ Marque a alternativa **CORRETA**.
 
 <details><summary>Gabarito</summary>
 
-**B.** A III é falsa: na lista é preciso percorrer os vizinhos de `u`, o que custa
-O(grau de u) e, no pior caso, O(V). É a matriz que responde em O(1). A IV é o
-lema do aperto de mãos: cada aresta soma 1 ao grau de cada ponta. Veja 0109.
+**B.** A III é falsa. Na lista você precisa passar pelos vizinhos de `u`, o que custa O(grau de
+u) e, no pior caso, O(V). Quem responde em O(1) é a matriz. A IV é o lema do aperto de mãos:
+cada aresta soma 1 ao grau de cada ponta. Veja 0109.
 
 </details>
 
@@ -360,10 +355,10 @@ Marque a alternativa **CORRETA**.
 
 <details><summary>Gabarito</summary>
 
-**D.** Trocar a fila por uma pilha transforma a BFS numa variante da DFS: a
-ordem de visita muda, e a garantia de menor distância some (II falsa). Em
-ambas, cada vértice entra uma vez e cada aresta é examinada uma ou duas vezes,
-o que dá Θ(V + E) com lista de adjacência. Veja 0110 e 0111.
+**D.** A II é falsa. Se você troca a fila por uma pilha, a BFS vira uma variante da DFS: a ordem
+de visita muda e a garantia de menor distância some. Nas duas buscas, cada vértice entra uma vez
+e cada aresta é examinada uma ou duas vezes. Isso dá Θ(V + E) com lista de adjacência. Veja 0110
+e 0111.
 
 </details>
 
@@ -386,10 +381,9 @@ Marque a alternativa **CORRETA**.
 
 <details><summary>Gabarito</summary>
 
-**A.** A III é falsa: a conectividade não ajuda. Com uma aresta negativa, um
-vértice já extraído pode ganhar um caminho melhor depois, e o argumento de que
-a distância é definitiva deixa de valer. Para pesos negativos use Bellman-Ford.
-Veja 0112.
+**A.** A III é falsa: o grafo ser conexo não ajuda. Com uma aresta negativa, um vértice que já
+saiu da fila pode ganhar um caminho melhor depois. Aí o argumento de que a distância é
+definitiva deixa de valer. Para pesos negativos, use Bellman-Ford. Veja 0112.
 
 </details>
 
@@ -404,10 +398,10 @@ E–G, F–G e F–H. Uma BFS começa em S. Em que ordem os vértices saem da fi
 
 <details><summary>Gabarito</summary>
 
-**C.** S descobre A e C (distância 1). A descobre B e D; C só vê D, que já foi
-descoberto (distância 2). B descobre E e D descobre F (distância 3). E
-descobre G, e F vê G e descobre H (distância 4). A fila sai por distância
-crescente: S; A, C; B, D; E, F; G, H. Veja 0110.
+**C.** S descobre A e C (distância 1). A descobre B e D (distância 2). C só vê D, que já foi
+descoberto. B descobre E e D descobre F (distância 3). E descobre G. F vê G e descobre H
+(distância 4). Os vértices saem da fila por distância crescente: S; A, C; B, D; E, F; G, H. Veja
+0110.
 
 </details>
 
@@ -425,11 +419,11 @@ término do vértice 3 (`d / f`)?
 
 <details><summary>Gabarito</summary>
 
-**E.** A DFS desce 1 (d=1), 2 (2), 4 (3), 5 (4); em 5 a aresta 5→2 aponta para 2,
-que ainda está aberto: é uma aresta de retorno, e o grafo tem ciclo. 5 termina
-em 5, 4 em 6, 2 em 7. Volta ao 1, que desce para 3 (d=8), cujo vizinho 4 já
-terminou; 3 desce para 6 (d=9), 6 vê 5 (já terminou) e termina em 10; 3 termina
-em 11 e o 1, em 12. A (D) mistura o `d` do 3 com o `f` do 1. Veja 0111.
+**E.** A DFS desce por 1 (d=1), 2 (2), 4 (3) e 5 (4). Em 5, a aresta 5→2 aponta para 2, que
+ainda está aberto. É uma aresta de retorno, então o grafo tem ciclo. O 5 termina em 5, o 4 em 6
+e o 2 em 7. A busca volta ao 1, que desce para 3 (d=8). O vizinho 4 do 3 já terminou, então o 3
+desce para 6 (d=9). O 6 vê o 5, que já terminou, e termina em 10. O 3 termina em 11 e o 1,
+em 12. A (D) mistura o `d` do 3 com o `f` do 1. Veja 0111.
 
 </details>
 
@@ -445,10 +439,10 @@ em que os vértices saem da fila de prioridade e o valor final de `t.d`?
 
 <details><summary>Gabarito</summary>
 
-**B.** Distâncias finais: b = 2, a = 5 (por b, não pelo 7 direto), c = 7 (a→c), d = 8
-(c→d, melhor que a→d, que daria 9) e t = 10 (d→t). A ordem de extração é a das
-distâncias crescentes: s(0), b(2), a(5), c(7), d(8), t(10). O caminho de peso
-mínimo é s, b, a, c, d, t. Veja 0112.
+**B.** As distâncias finais são b = 2, a = 5 (por b, não pelo 7 direto), c = 7 (a→c), d = 8
+(c→d, melhor que a→d, que daria 9) e t = 10 (d→t). Os vértices saem na ordem das distâncias
+crescentes: s(0), b(2), a(5), c(7), d(8), t(10). O caminho de peso mínimo é s, b, a, c, d, t.
+Veja 0112.
 
 </details>
 
@@ -463,9 +457,8 @@ arestas ele tem?
 
 <details><summary>Gabarito</summary>
 
-**D.** A soma dos graus é 8 · 3 = 24, e cada aresta é contada duas vezes (uma em
-cada ponta): |E| = 24/2 = 12. A (A) é a soma dos graus, esquecendo de dividir
-por 2. Veja 0109.
+**D.** A soma dos graus é 8 · 3 = 24. Cada aresta é contada duas vezes, uma em cada ponta.
+Então |E| = 24/2 = 12. A (A) é a soma dos graus, sem dividir por 2. Veja 0109.
 
 </details>
 
@@ -494,11 +487,10 @@ void dfs(int u) {
 
 <details><summary>Gabarito</summary>
 
-**A.** A marcação está no lugar errado. `dfs(0)` chama `dfs(1)` (0 ainda não está
-marcado); `dfs(1)` enxerga o vizinho 0, ainda "não visitado", e chama `dfs(0)`
-de novo, e assim por diante. Rodando, o programa termina em falha de
-segmentação por estouro da pilha. A marca `visitado[u] = 1` tem de vir antes do
-laço. Veja 0111.
+**A.** A marcação está no lugar errado. `dfs(0)` chama `dfs(1)`, e o 0 ainda não está marcado.
+`dfs(1)` vê o vizinho 0 como "não visitado" e chama `dfs(0)` de novo. Isso se repete sem parar.
+Se você roda o programa, ele termina em falha de segmentação por estouro da pilha. A marca
+`visitado[u] = 1` tem de vir antes do laço. Veja 0111.
 
 </details>
 
@@ -513,12 +505,12 @@ laço. Veja 0111.
 
 <details><summary>Gabarito</summary>
 
-**E.** O "qualquer que seja ele" derruba a alternativa: num grafo desconexo, ou
-num dirigido sem caminho de `s` até alguns vértices, a BFS só alcança os
-vértices acessíveis a partir de `s`. As demais são verdadeiras: a fila garante
-a ordem por distância (A), o ciclo é a aresta de retorno (B), em grafo não
-dirigido não há avanço nem cruzamento (C) e a ordenação topológica exige DAG
-(D). Veja 0110 e 0111.
+**E.** O trecho "qualquer que seja ele" torna a alternativa falsa. Num grafo desconexo, ou num
+grafo dirigido sem caminho de `s` até alguns vértices, a BFS só alcança os vértices acessíveis a
+partir de `s`. As outras são verdadeiras. A fila garante a ordem por distância (A). Em grafo
+dirigido, existe ciclo exatamente quando a DFS acha aresta de retorno (B). Em grafo não dirigido
+não há aresta de avanço nem de cruzamento (C). E a ordenação topológica exige DAG, quer dizer,
+grafo dirigido sem ciclo (D). Veja 0110 e 0111.
 
 </details>
 
@@ -532,11 +524,11 @@ dirigido não há avanço nem cruzamento (C) e a ordenação topológica exige D
 
 <details><summary>Gabarito</summary>
 
-**C.** Conexo exige no mínimo `n − 1` arestas, e com exatamente `n − 1` não
-sobra aresta para fechar ciclo. A (A) falha porque o grafo pode ser desconexo e
-ainda ter um ciclo (um triângulo mais vértices isolados). A (D) é impossível
-pelo lema do aperto de mãos: a soma dos graus é par. O máximo num grafo simples
-é `n(n − 1)/2`, não `n²` (E). Veja 0109 e 0150.
+**C.** Um grafo conexo precisa de no mínimo `n − 1` arestas. Com exatamente `n − 1`, não sobra
+aresta para fechar ciclo. A (A) é falsa porque o grafo pode ser desconexo e ainda ter um ciclo
+(um triângulo mais vértices isolados). A (D) é impossível pelo lema do aperto de mãos: a soma
+dos graus é par. A (E) é falsa porque o máximo num grafo simples é `n(n − 1)/2`, não `n²`. Veja
+0109 e 0150.
 
 </details>
 

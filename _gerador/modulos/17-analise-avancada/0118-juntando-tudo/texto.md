@@ -1,65 +1,58 @@
 ## 0118 · Juntando tudo
 
-O relatório de uma loja virtual vai ordenar 1 milhão de pedidos, e o
-programador só testou com 16 mil. Rodar para ver pode levar meia hora, ou
-nunca terminar. A análise do módulo serve para isso: **prever** antes de
-rodar. Conhecida a classe de custo de um algoritmo, uma medida num
+O relatório de uma loja virtual vai ordenar 1 milhão de pedidos, e o programador só testou com
+16 mil. Rodar para ver pode levar meia hora, ou nunca terminar. A análise do módulo serve para
+**prever** antes de rodar. Se você conhece a classe de custo de um algoritmo, uma medida num
 tamanho pequeno estima o tamanho grande (ZIVIANI, 2010, cap. 1).
 
-O primeiro passo é conhecer a classe de cada candidato, com as ferramentas dos
-assuntos anteriores. O insertion sort tem recorrência `T(n) = T(n-1) + n`, que
-a árvore de recursão resolve em Θ(n²). O merge sort tem `2 T(n/2) + n`, caso 2
-do teorema mestre, Θ(n log n). O heapsort faz `n` descidas no heap, cada uma
-de O(log n). O quick sort fica em Θ(n log n) na média (CORMEN et al., 2024,
-cap. 4).
+O primeiro passo é conhecer a classe de cada candidato, com as ferramentas dos assuntos
+anteriores. O insertion sort tem recorrência `T(n) = T(n-1) + n`, que a árvore de recursão
+resolve em Θ(n²). O merge sort tem `2 T(n/2) + n`, que é o caso 2 do teorema mestre: Θ(n log n).
+O heapsort faz `n` descidas no heap, cada uma de O(log n). O quick sort fica em Θ(n log n) na
+média (CORMEN et al., 2024, cap. 4).
 
-O segundo passo é medir em dois tamanhos, um o dobro do outro, e olhar a
-razão entre as medidas. Ela confirma a classe. Na classe n², dobrar `n`
-multiplica o custo por 4, porque `(2n)² = 4n²`. Na classe n log n, multiplica
-por pouco mais de 2: o fator 2 vem do `n`, e o log também sobe um pouco
-(FEOFILOFF, 2009). Se você esperava 2 e mediu 4, a classe não é a que você
-pensava.
+O segundo passo é medir em dois tamanhos, um o dobro do outro, e olhar a razão entre as medidas.
+Essa razão confirma a classe. Na classe n², dobrar `n` multiplica o custo por 4, porque
+`(2n)² = 4n²`. Na classe n log n, dobrar `n` multiplica o custo por pouco mais de 2. O fator 2
+vem do `n`, e o log também sobe um pouco (FEOFILOFF, 2009). Se você esperava 2 e mediu 4, a
+classe não é a que você pensava.
 
-O terceiro passo é extrapolar. Para ir de um tamanho `n` medido a um tamanho
-`N` maior, multiplique a medida por `(N/n)²` na classe n², ou por
-`(N log N)/(n log n)` na classe n log n (ZIVIANI, 2010, cap. 1). De 16 mil
-para 1 milhão, `N/n` é 62,5. Na classe n², isso multiplica o custo por cerca
-de 3.900; na classe n log n, por cerca de 89. É a diferença entre menos de
-um segundo e quase meia hora. O quarto passo, quando dá, é rodar o tamanho
-grande e conferir a previsão.
+O terceiro passo é extrapolar, quer dizer, usar a medida pequena para estimar a grande. Para ir
+de um tamanho `n` medido a um tamanho `N` maior, multiplique a medida por `(N/n)²` na classe n²,
+ou por `(N log N)/(n log n)` na classe n log n (ZIVIANI, 2010, cap. 1). De 16 mil para 1 milhão,
+`N/n` é 62,5. Na classe n², isso multiplica o custo por cerca de 3.900. Na classe n log n, por
+cerca de 89. É a diferença entre menos de um segundo e quase meia hora. O quarto passo, quando
+dá, é rodar o tamanho grande e conferir a previsão.
 
-Há duas réguas para medir. A **contagem de comparações** dá o mesmo número em
-qualquer computador, porque depende só do algoritmo e da entrada. O **tempo**
-varia de máquina para máquina e de execução para execução (TENENBAUM;
-LANGSAM; AUGENSTEIN, 1995, cap. 6). O exemplo usa as duas.
+Há duas formas de medir. A **contagem de comparações** dá o mesmo número em qualquer computador,
+porque depende só do algoritmo e da entrada. O **tempo** varia de máquina para máquina e de
+execução para execução (TENENBAUM; LANGSAM; AUGENSTEIN, 1995, cap. 6). O exemplo usa as duas.
 
-Para o tempo, `<time.h>` oferece `clock()`, que devolve quantos tiques de
-processador o programa já gastou. A constante `CLOCKS_PER_SEC` diz quantos
-tiques cabem num segundo, e no Linux vale 1.000.000. Os dois são inteiros, e
-isso pega muita gente: `(clock() - ini) / CLOCKS_PER_SEC` é divisão inteira e
-dá **0** para qualquer trecho abaixo de um segundo. Por isso o código põe
-`1000.0 *` na frente, que força a conta em `double` e já converte para
-milissegundos (CPPREFERENCE, s.d.). O exemplo compila sem otimização e com
-AddressSanitizer, o verificador de memória do gcc: os tempos saem maiores, mas
-as **razões** entre eles não mudam.
+Para o tempo, `<time.h>` tem a função `clock()`, que devolve quantos tiques de processador o
+programa já gastou. A constante `CLOCKS_PER_SEC` diz quantos tiques cabem num segundo, e no
+Linux vale 1.000.000. Os dois são inteiros, e isso causa um erro comum. A conta
+`(clock() - ini) / CLOCKS_PER_SEC` é divisão inteira e dá **0** para qualquer trecho abaixo de
+um segundo. Por isso o código põe `1000.0 *` na frente. Isso força a conta em `double` e já
+converte para milissegundos (CPPREFERENCE, s.d.). O exemplo compila sem otimização e com
+AddressSanitizer, o verificador de memória do gcc. Os tempos saem maiores, mas as **razões**
+entre eles não mudam.
 
 > [!WARNING]
-> Na classe n log n, dobrar `n` **não** dá ×2 exato: de 8 mil para 16 mil, é
-> 2,15. Com `n` pequeno, constantes e cache distorcem as razões. Meça com
-> tamanhos grandes e com a **mesma entrada**: o `memcpy` do `mede` restaura o
-> vetor antes de cada ordenação.
+> Na classe n log n, dobrar `n` **não** dá ×2 exato: de 8 mil para 16 mil, dá 2,15. Com `n`
+> pequeno, as constantes e o cache distorcem as razões. Meça com tamanhos grandes e com a
+> **mesma entrada**. Para isso, o `memcpy` do `mede` restaura o vetor antes de cada ordenação.
 
 {{exemplo}}
 
-O relatório da loja virtual vai ordenar **1 milhão** de pedidos, e o
-programador só mediu com 16 mil. Cada algoritmo ordena 8 mil e 16 mil; a razão
-confirma a classe e a medida de 16 mil prevê o milhão. Verde acertou;
-vermelho nem dá para rodar:
+O relatório da loja virtual vai ordenar **1 milhão** de pedidos, e o programador só mediu com 16
+mil. Cada algoritmo ordena 8 mil e 16 mil pedidos. A razão entre as duas medidas confirma a
+classe, e a medida de 16 mil prevê o milhão. Em verde, a previsão acertou. Em vermelho, nem dá
+para rodar:
 
 {{ideia}}
 
-As quatro ordenações ficam no TAD `ordena.h` e `ordena.c`. Toda comparação
-passa por uma função `menor`, escondida no `.c`, que conta:
+As quatro ordenações ficam no TAD `ordena.h` e `ordena.c`. Toda comparação passa por uma função
+`menor`, escondida no `.c`, que faz a contagem:
 
 ```c
 void ord_insertion(int v[], int n); // Θ(n²) no caso médio e no pior
@@ -72,8 +65,8 @@ long ord_contagem(void);
 int ord_confere(const int v[], int n);
 ```
 
-O programa mede, prevê e confere; o `insertion` só ganha previsão, pois rodar
-levaria quase meia hora:
+O programa mede, prevê e confere. O `insertion` só ganha a previsão, porque rodar levaria quase
+meia hora:
 
 ```c
 #include <math.h>
@@ -167,10 +160,10 @@ int main(void) {
 //   medido para 1 milhão:       25.0 milhões de comparações,    0.26 s
 ```
 
-As **razões** confirmam as classes (×4,00 no insertion, ×2,17 a ×2,29 nos
-outros) e as **previsões** de comparações ficaram a menos de 4% do medido. As
-de tempo oscilam mais: no heap, 0,47 s previstos contra 0,53 s medidos, uns
-11% abaixo. O fluxograma aplica a receita ao merge sort:
+As **razões** confirmam as classes (×4,00 no insertion, ×2,17 a ×2,29 nos outros). As
+**previsões** de comparações ficaram a menos de 4% do medido. As de tempo oscilam mais: no heap,
+0,47 s previstos contra 0,53 s medidos, uns 11% abaixo. O fluxograma aplica a receita ao merge
+sort:
 
 {{fluxograma}}
 

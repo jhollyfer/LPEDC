@@ -1,67 +1,60 @@
 ## 0112 · Dijkstra: caminho mínimo
 
-A BFS acha o caminho com menos arestas. No trânsito, isso não basta. Um
-aplicativo de rotas sabe que ir de Casa até a Padaria pela rua direta leva 4
-minutos, mas que ir de Casa até a Escola leva 1 e da Escola até a Padaria leva
-2. A rua direta parece óbvia, mas passar pela Escola dá 3 minutos.
+A BFS acha o caminho com menos arestas. No trânsito, isso não basta. Um aplicativo de rotas sabe
+que ir de Casa até a Padaria pela rua direta leva 4 minutos. Ele também sabe que ir de Casa até
+a Escola leva 1 minuto, e da Escola até a Padaria leva 2. A rua direta parece a melhor escolha,
+mas passar pela Escola dá 3 minutos.
 
-O grafo agora é **ponderado**: cada aresta carrega um **peso**, que pode ser
-minutos, quilômetros ou reais. O custo de um caminho é a soma dos pesos das
-arestas dele, e o caminho mínimo é o de **menor soma**, não o de menos arestas
-(CORMEN et al., 2024, cap. 22). A BFS erra aqui sem avisar, porque ela para no
-primeiro caminho que chega, e o primeiro a chegar é o de menos ruas.
+O grafo agora é **ponderado**: cada aresta carrega um **peso**, que pode ser minutos,
+quilômetros ou reais. O custo de um caminho é a soma dos pesos das arestas dele. O caminho
+mínimo é o de **menor soma**, não o de menos arestas (CORMEN et al., 2024, cap. 22). A BFS erra
+aqui sem avisar. Ela para no primeiro caminho que chega, e o primeiro a chegar é o de menos
+ruas.
 
-O algoritmo de **Dijkstra** resolve esse problema. A partir de uma origem, ele
-acha o caminho mínimo até todos os outros vértices, desde que **nenhum peso
-seja negativo** (DIJKSTRA, 1959). Ele trabalha com três vetores. `dist[v]`
-guarda o melhor custo **conhecido até agora** da origem até `v`: começa em 0 na
-origem e em INFINITO no resto, que quer dizer "ainda não sei chegar".
-`fixo[v]` diz se esse custo já é definitivo. `anterior[v]` guarda de onde se
-chega em `v` no melhor caminho, com o mesmo papel do `pai[]` da BFS (ZIVIANI,
-2010, cap. 7).
+O algoritmo de **Dijkstra** resolve esse problema. A partir de uma origem, ele acha o caminho
+mínimo até todos os outros vértices, desde que **nenhum peso seja negativo** (DIJKSTRA, 1959).
+Ele trabalha com três vetores. `dist[v]` guarda o melhor custo **conhecido até agora** da origem
+até `v`. Ele começa em 0 na origem e em INFINITO no resto, que quer dizer "ainda não sei
+chegar". `fixo[v]` diz se esse custo já é definitivo. `anterior[v]` guarda de onde você chega em
+`v` no melhor caminho. É o mesmo papel do `pai[]` da BFS (ZIVIANI, 2010, cap. 7).
 
-A operação central se chama **relaxar** uma aresta. Você tem `dist[u]` e uma
-aresta de `u` para `v`. Se `dist[u] + peso[u][v] < dist[v]`, passar por `u`
-melhora o caminho até `v`, e você atualiza `dist[v]` com a soma e anota
-`anterior[v] = u`. Se não melhora, nada muda. No Cormen, esse teste é o
-procedimento `RELAX(u, v, w)`, os vetores são os campos `v.d` e `v.π` e os
-vértices fixos formam o conjunto S (CORMEN et al., 2024, cap. 22). No exemplo
-da padaria, `dist[Padaria]` começa em 4 pela rua direta; quando a Escola é
-fixada com 1, relaxar a aresta Escola–Padaria dá 1 + 2 = 3, que é menor, e o
-4 vira 3.
+A operação principal se chama **relaxar** uma aresta. Você tem `dist[u]` e uma aresta de `u`
+para `v`. Se `dist[u] + peso[u][v] < dist[v]`, passar por `u` melhora o caminho até `v`. Então
+você atualiza `dist[v]` com a soma e anota `anterior[v] = u`. Se não melhora, nada muda. No
+Cormen, esse teste é o procedimento `RELAX(u, v, w)`, os vetores são os campos `v.d` e `v.π` e
+os vértices fixos formam o conjunto S (CORMEN et al., 2024, cap. 22). No exemplo da padaria,
+`dist[Padaria]` começa em 4 pela rua direta. Depois a Escola é fixada com 1. Relaxar a aresta
+Escola–Padaria dá 1 + 2 = 3, que é menor, e o 4 vira 3.
 
-O algoritmo repete um passo só. Entre os vértices não fixos, pega o de menor
-`dist`, marca como fixo e relaxa todas as arestas que saem dele. Ele é
-**guloso**: em cada passo, faz a escolha que parece melhor naquele momento e
-nunca a desfaz. Fixar o menor é seguro por um motivo simples. Qualquer outro
-caminho até esse vértice teria de sair dos fixos por algum vértice não fixo,
-que já tem `dist` maior ou igual. Sem pesos negativos, andar mais só soma, e o
-outro caminho não fica mais barato (CORMEN et al., 2024, cap. 22).
+O algoritmo repete sempre o mesmo passo. Entre os vértices não fixos, ele pega o de menor
+`dist`, marca como fixo e relaxa todas as arestas que saem dele. Ele é **guloso**, quer dizer,
+em cada passo faz a escolha que parece melhor naquele momento e nunca a desfaz. Fixar o menor é
+seguro por um motivo simples. Qualquer outro caminho até esse vértice teria de sair dos fixos
+por algum vértice não fixo, e esse já tem `dist` maior ou igual. Sem pesos negativos, andar mais
+só soma. Então o outro caminho não fica mais barato (CORMEN et al., 2024, cap. 22).
 
-O argumento depende de "andar mais só soma". Com uma aresta de peso negativo,
-um caminho mais longo pode ficar mais barato depois de um vértice já fixado, e
-o Dijkstra devolve uma resposta errada sem dar nenhum sinal. Para esse caso
-existe o algoritmo de Bellman-Ford, no assunto 0154, que relaxa todas as
-arestas V - 1 vezes (CORMEN et al., 2024, cap. 22).
+Esse argumento depende de "andar mais só soma". Com uma aresta de peso negativo, um caminho mais
+longo pode ficar mais barato depois que o vértice já foi fixado. Aí o Dijkstra devolve uma
+resposta errada e não dá nenhum sinal. Para esse caso existe o algoritmo de Bellman-Ford, no
+assunto 0154, que relaxa todas as arestas V - 1 vezes (CORMEN et al., 2024, cap. 22).
 
-O custo depende de como você acha o menor `dist`. Com matriz de adjacência,
-cada um dos V passos varre os V vértices para achar o menor não fixo e mais V
-para relaxar a linha: O(V²). Com lista de adjacência e um **heap** de mínimo
-(assunto 0102), que entrega o menor em O(log V), o total cai para
-O((V + E) log V) (CORMEN et al., 2024, cap. 22).
+O custo depende de como você acha o menor `dist`. Com matriz de adjacência, o algoritmo dá V
+passos. Em cada passo, ele olha os V vértices para achar o menor não fixo e olha mais V casas
+para relaxar a linha. O total é O(V²). A outra opção é usar lista de adjacência e um **heap** de
+mínimo (assunto 0102), que entrega o menor em O(log V). Com ela o total cai para O((V + E) log
+V) (CORMEN et al., 2024, cap. 22).
 
 > [!WARNING]
-> `INT_MAX + 3` **estoura**: comportamento indefinido em `int` com sinal, que
-> na prática vira negativo e "ganha" no `<`. Por isso o código só escolhe `u`
-> com `dist[u] != INFINITO`. Um INFINITO folgado (`1000000000`) também evita o
-> estouro (CPPREFERENCE, s.d.).
+> `INT_MAX + 3` **estoura**. Em `int` com sinal isso é comportamento indefinido. Na prática o
+> valor vira negativo e "ganha" no `<`. Por isso o código só escolhe `u` com
+> `dist[u] != INFINITO`. Um INFINITO folgado (`1000000000`) também evita o estouro
+> (CPPREFERENCE, s.d.).
 
 {{exemplo}}
 
-Rumo à praia, o Waze sabe que Casa até Padaria leva 4 minutos, mas Casa,
-Escola, Padaria leva 3. A BFS acharia Casa, Padaria, Praia (14 minutos). Os
-números das arestas são minutos, o de cada lugar é a `dist` final e as arestas
-verdes formam a rota de 11 minutos:
+A caminho da praia, o Waze sabe que Casa até Padaria leva 4 minutos, mas Casa, Escola, Padaria
+leva 3. A BFS acharia Casa, Padaria, Praia (14 minutos). Os números das arestas são minutos. O
+número de cada lugar é a `dist` final. As arestas verdes formam a rota de 11 minutos:
 
 {{ideia}}
 
@@ -129,15 +122,15 @@ int main(void) {
 // Rota até a Praia: Casa -> Escola -> Padaria -> Mercado -> Praia
 ```
 
-É a estrutura da BFS, com a fila trocada por "menor `dist` não fixo". O laço
-acaba com todos fixos ou quando o menor que sobrou é INFINITO:
+A estrutura é a da BFS, com a fila trocada por "menor `dist` não fixo". O laço acaba quando
+todos estão fixos ou quando o menor que sobrou é INFINITO:
 
 {{fluxograma}}
 
 ### Passo a passo
 
-Cada linha fixa um vértice e relaxa os vizinhos: a Padaria cai de 4 para 3 e o
-Mercado de 9 para 8:
+Cada linha fixa um vértice e relaxa os vizinhos dele. A Padaria cai de 4 para 3 e o Mercado cai
+de 9 para 8:
 
 | Fixa | Casa | Escola | Padaria | Mercado | Praia |
 | --- | --- | --- | --- | --- | --- |

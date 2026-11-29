@@ -1,10 +1,9 @@
 # Módulo 18 · Ordenação além da comparação e seleção
 
-Quem só compara faz uns n log₂ n comparações no pior caso (módulo 17). Este
-módulo sai desse piso usando os **dados**: counting, radix e bucket sort são
-lineares, mas gastam memória e supõem algo sobre as chaves. Completam o módulo
-o **shell sort** e o **quickselect**. Depende do módulo 13 (insertion sort e
-separação do quick sort).
+Quem só compara faz uns n log₂ n comparações no pior caso (módulo 17). Este módulo passa desse
+limite usando o que se sabe sobre os **dados**. O counting sort, o radix sort e o bucket sort
+são lineares, mas gastam memória e supõem algo sobre as chaves. O módulo também traz o **shell
+sort** e o **quickselect**. Ele depende do módulo 13 (insertion sort e separação do quick sort).
 
 ## O que você vai aprender
 
@@ -17,16 +16,15 @@ separação do quick sort).
 
 ## Antes de começar
 
-Revise o insertion sort (0093), a separação do quick sort (0095), listas
-encadeadas (0076 a 0078), filas (0085), operadores de bits (0065), `malloc` e
-`calloc` e o `qsort` (0096).
+Revise o insertion sort (0093), a separação do quick sort (0095), listas encadeadas (0076 a
+0078), filas (0085), operadores de bits (0065), `malloc` e `calloc` e o `qsort` (0096).
 
-Nos diagramas, **roxo** marca o pivô ou a posição da vez, **amarelo** o que
-acompanhar, **verde** o que já está no lugar e **cinza** o descartado.
+Nos diagramas, as cores têm sempre o mesmo sentido. **Roxo** marca o pivô ou a posição da vez.
+**Amarelo** marca o que você deve acompanhar. **Verde** marca o que já está no lugar. **Cinza**
+marca o que foi descartado.
 
-O último assunto usa o TAD `pix.h`/`pix.c`, compilado junto com o exemplo. Os
-tempos medidos com `clock()` variam de máquina para máquina: compare
-proporções.
+O último assunto usa o TAD `pix.h`/`pix.c`, compilado junto com o exemplo. Os tempos medidos com
+`clock()` variam de máquina para máquina. Por isso compare as proporções, não os valores.
 
 {{indice}}
 
@@ -48,11 +46,11 @@ de contadores em cada caso?
 
 <details><summary>Resposta</summary>
 
-Base 10: **11 passadas**, 10 contadores. O maior CPF é menor que 10¹¹, que
-é menor que 2³⁷: cabe em 37 bits. Base 256: ⌈37 / 8⌉ = **5 passadas**, 256
-contadores (1 KB). Base 65536: ⌈37 / 16⌉ = **3 passadas**, 65536 contadores
-(256 KB, que já não cabem no cache L1). Menos passadas nem sempre é mais
-rápido: os contadores precisam caber perto do processador.
+Em base 10 são **11 passadas**, com 10 contadores. O maior CPF é menor que 10¹¹, que é menor que
+2³⁷, então ele cabe em 37 bits. Em base 256 são ⌈37 / 8⌉ = **5 passadas**, com 256 contadores (1
+KB). Em base 65536 são ⌈37 / 16⌉ = **3 passadas**, com 65536 contadores (256 KB, que já não
+cabem no cache L1). Menos passadas nem sempre é mais rápido, porque os contadores precisam caber
+na memória mais próxima do processador.
 
 </details>
 
@@ -62,11 +60,10 @@ caso de empate, a ordem de inscrição.
 
 <details><summary>Resposta</summary>
 
-Multiplique por 100: as notas viram inteiros de 0 a 100000. Counting sort
-estável com `k = 100001` contadores (uns 400 KB) e a chave invertida,
-`100000 - nota`, para a ordem decrescente. Os empates ficam na ordem de
-inscrição porque o terceiro laço anda de trás para a frente. Custo:
-O(n + k), uns 2,1 milhões de passos.
+Multiplique por 100, e as notas viram inteiros de 0 a 100000. Use o counting sort estável com
+`k = 100001` contadores (uns 400 KB). Para a ordem decrescente, use a chave invertida,
+`100000 - nota`. Os empates ficam na ordem de inscrição porque o terceiro laço anda de trás para
+a frente. O custo é O(n + k), uns 2,1 milhões de passos.
 
 </details>
 
@@ -76,11 +73,10 @@ dois jeitos: com contagem e com o quickselect.
 
 <details><summary>Resposta</summary>
 
-Contagem: `c[5001]`, um laço, e o `x` com `c[x] > n / 2`. Quickselect: se
-um valor aparece mais de `n / 2` vezes, ele ocupa obrigatoriamente a
-posição `n / 2` do vetor ordenado, então `quickselect(v, n, n / 2)` é a
-resposta. O primeiro gasta 20 KB de contadores e não mexe no vetor; o
-segundo não gasta memória, mas bagunça o vetor.
+Com contagem: use `c[5001]`, um laço, e pegue o `x` com `c[x] > n / 2`. Com o quickselect: se um
+valor aparece mais de `n / 2` vezes, ele ocupa com certeza a posição `n / 2` do vetor ordenado.
+Então `quickselect(v, n, n / 2)` é a resposta. O primeiro jeito gasta 20 KB de contadores e não
+mexe no vetor. O segundo não gasta memória, mas muda a ordem do vetor.
 
 </details>
 
@@ -91,11 +87,10 @@ exemplo A237.
 
 <details><summary>Resposta</summary>
 
-Guarde os saltos num vetor e use do maior que seja menor que `n` até o 1.
-Os de Ciura foram achados por experimento e costumam fazer menos
-comparações que os de Knuth, no caso médio. Para o custo médio, não há fórmula
-fechada com nenhuma das duas sequências: é um dos problemas em aberto da
-análise de algoritmos.
+Guarde os saltos num vetor. Comece pelo maior salto que seja menor que `n` e vá até o 1. Os
+saltos de Ciura foram achados por experimento e costumam fazer menos comparações que os de
+Knuth, no caso médio. Para o custo médio, não há fórmula fechada com nenhuma das duas
+sequências. É um dos problemas em aberto da análise de algoritmos.
 
 </details>
 
@@ -106,11 +101,11 @@ heap de máximo de tamanho 10 (assunto 0102).
 
 <details><summary>Resposta</summary>
 
-Ordenar: O(n log n), uns 3,5 milhões de comparações. Quickselect em
-`k = 9` deixa os 10 menores em `v[0..9]`, e ordenar esses 10 custa quase nada.
-No total, O(n) em média, uns 400 mil passos. O heap de 10 passa uma vez pelo vetor: cada
-motoboy mais perto que o pior do heap entra no lugar dele, O(n log 10), sem
-bagunçar o vetor e funcionando com dados que chegam aos poucos.
+Ordenar tudo custa O(n log n), uns 3,5 milhões de comparações. O quickselect em `k = 9` deixa os
+10 menores em `v[0..9]`, e ordenar esses 10 custa quase nada. No total, é O(n) em média, uns 400
+mil passos. O heap de 10 passa uma vez pelo vetor. Cada motoboy mais perto que o pior do heap
+entra no lugar dele, e o custo é O(n log 10). O heap não muda a ordem do vetor e funciona com
+dados que chegam aos poucos.
 
 </details>
 
@@ -121,10 +116,9 @@ ordenação linear, sem passadas por campo.
 <details><summary>Resposta</summary>
 
 Monte uma chave numérica que já esteja em ordem cronológica:
-`chave = ((ano * 12 + mes) * 31 + dia) * 86400 + segundo`, num
-`uint64_t`. Depois, um radix em base 256 sobre a chave (5 passadas bastam
-para os bits usados). É o mesmo truque das datas do E724, mas com as casas
-juntas num número só.
+`chave = ((ano * 12 + mes) * 31 + dia) * 86400 + segundo`, num `uint64_t`. Depois rode um radix
+em base 256 sobre a chave (5 passadas bastam para os bits usados). É o mesmo truque das datas do
+E724, mas com as casas juntas num número só.
 
 </details>
 
@@ -134,12 +128,12 @@ o intervalo estar bem espalhado.
 
 <details><summary>Resposta</summary>
 
-Escolha as fronteiras dos baldes pelos **dados**, não pelo intervalo: pegue
-uma amostra (por exemplo, 1000 elementos), ordene a amostra e use os seus
-percentis como fronteiras. Para achar o balde de um valor, faça uma busca
-binária (assunto 0090) nas fronteiras. Cada balde recebe mais ou menos a
-mesma quantidade, qualquer que seja a distribuição. É a ideia do
-*samplesort*, usado em ordenações paralelas.
+Escolha as fronteiras dos baldes pelos **dados**, não pelo intervalo. Pegue uma amostra (por
+exemplo, 1000 elementos) e ordene a amostra. Use os percentis dela como fronteiras, quer dizer,
+os valores que dividem a amostra em partes de mesmo tamanho. Para achar o balde de um valor,
+faça uma busca binária (assunto 0090) nas fronteiras. Cada balde recebe mais ou menos a mesma
+quantidade, qualquer que seja a distribuição. É a ideia do *samplesort*, usado em ordenações
+paralelas.
 
 </details>
 
@@ -149,11 +143,10 @@ com radix, sem completar as strings com espaços.
 
 <details><summary>Resposta</summary>
 
-Trate a posição que não existe como o caractere 0, menor que qualquer
-letra: a chave da posição `p` é `p < strlen(s) ? (unsigned char) s[p] : 0`.
-Faça as passadas da posição `max - 1` até 0 (aqui, `max = 6`). O resultado
-é `a an ana bia bianca`. A alternativa é o radix **MSD**: começa pela
-primeira letra, divide em baldes e ordena cada balde recursivamente, o que
+Trate a posição que não existe como o caractere 0, que é menor que qualquer letra. A chave da
+posição `p` é `p < strlen(s) ? (unsigned char) s[p] : 0`. Faça as passadas da posição `max - 1`
+até 0 (aqui, `max = 6`). O resultado é `a an ana bia bianca`. A alternativa é o radix **MSD**.
+Ele começa pela primeira letra, divide em baldes e ordena cada balde recursivamente. Assim ele
 nem olha o fim das strings curtas.
 
 </details>
@@ -164,11 +157,10 @@ cada leitura custa O(n) por leitura. Faça melhor.
 
 <details><summary>Resposta</summary>
 
-Dois heaps (assunto 0102): um heap de **máximo** com a metade menor e um
-de **mínimo** com a metade maior, com tamanhos que diferem no máximo em 1.
-Cada leitura entra num deles e, se precisar, um elemento passa de um para o
-outro. A mediana é a raiz do maior (ou a média das duas raízes). Cada
-leitura custa O(log n).
+Use dois heaps (assunto 0102): um heap de **máximo** com a metade menor e um de **mínimo** com a
+metade maior. Os tamanhos diferem no máximo em 1. Cada leitura entra num deles e, se precisar,
+um elemento passa de um heap para o outro. A mediana é a raiz do heap maior (ou a média das duas
+raízes, se os tamanhos forem iguais). Cada leitura custa O(log n).
 
 </details>
 
@@ -178,11 +170,10 @@ em O(n log n).
 
 <details><summary>Resposta</summary>
 
-Modifique o merge sort (assunto 0094): na intercalação, quando um elemento
-da metade **direita** passa na frente, ele forma inversão com todos os que
-ainda restam na metade esquerda. Some `meio - i` nesse momento. O total sai
-junto com o vetor ordenado. Num vetor decrescente de 100 mil, são
-4.999.950.000 inversões: use `long long`.
+Modifique o merge sort (assunto 0094). Na intercalação, quando um elemento da metade **direita**
+passa na frente, ele forma inversão com todos os que ainda restam na metade esquerda. Some
+`meio - i` nesse momento. O total sai junto com o vetor ordenado. Num vetor decrescente de 100
+mil, são 4.999.950.000 inversões, então use `long long`.
 
 </details>
 
@@ -217,11 +208,10 @@ saída (contando de 0) cai o elemento `v[0]`, o primeiro 3?
 
 <details><summary>Gabarito</summary>
 
-**C.** A contagem dá `2 1 2 3`, e a acumulação, `c = 2 3 5 8`. Os três 3 ocupam
-as posições 5, 6 e 7. Andando de trás para a frente, o último 3 (`v[6]`) pega a
-7, o do meio (`v[3]`) pega a 6 e o primeiro (`v[0]`) pega a 5. É a ordem
-original dos iguais, o que torna o método estável. Com o laço de frente para
-trás, o `v[0]` iria para a 7 (a alternativa E). Veja 0120.
+**C.** A contagem dá `2 1 2 3`, e a acumulação dá `c = 2 3 5 8`. Os três 3 ocupam as posições 5,
+6 e 7. Andando de trás para a frente, o último 3 (`v[6]`) pega a 7, o do meio (`v[3]`) pega a 6
+e o primeiro (`v[0]`) pega a 5. Os iguais ficam na ordem original, e por isso o método é
+estável. Com o laço de frente para trás, o `v[0]` iria para a 7 (a alternativa E). Veja 0120.
 
 </details>
 
@@ -237,10 +227,10 @@ vetor depois da **segunda** passada (a das dezenas)?
 
 <details><summary>Gabarito</summary>
 
-**A.** A passada das unidades dá `891 672 243 123 305 126 457 118` (a
-alternativa B). Na das dezenas, 123 e 126 têm dezena 2 e mantêm a ordem da
-passada anterior (123 antes de 126); a C inverte esse empate, o que só um
-método instável faria. A D é o vetor depois da terceira passada. Veja 0121.
+**A.** A passada das unidades dá `891 672 243 123 305 126 457 118` (a alternativa B). Na passada
+das dezenas, 123 e 126 têm dezena 2 e mantêm a ordem da passada anterior (123 antes de 126). A C
+inverte esse empate, o que só um método instável faria. A D é o vetor depois da terceira
+passada. Veja 0121.
 
 </details>
 
@@ -256,11 +246,10 @@ ordena `23 8 41 5 16 30 2 19`. Como fica o vetor depois da rodada com
 
 <details><summary>Gabarito</summary>
 
-**D.** Depois de `h = 4`: `16 8 2 5 23 30 41 19` (a alternativa A). A rodada
-com `h = 2` faz insertion sort nas posições pares (`16 2 23 41` vira
-`2 16 23 41`) e nas ímpares (`8 5 30 19` vira `5 8 19 30`), intercaladas:
-`2 5 16 8 23 19 41 30`. Falta a rodada `h = 1`, que termina o serviço (a B).
-Veja 0119.
+**D.** Depois de `h = 4`, o vetor é `16 8 2 5 23 30 41 19` (a alternativa A). A rodada com
+`h = 2` faz insertion sort nas posições pares (`16 2 23 41` vira `2 16 23 41`) e nas ímpares
+(`8 5 30 19` vira `5 8 19 30`). Intercalando as duas, fica `2 5 16 8 23 19 41 30`. Falta a
+rodada `h = 1`, que termina a ordenação (a B). Veja 0119.
 
 </details>
 
@@ -284,11 +273,10 @@ Marque a alternativa CORRETA.
 
 <details><summary>Gabarito</summary>
 
-**B.** I é verdadeira: ele usa a chave como índice. II é falsa: só a
-distribuição de trás para a frente preserva a ordem dos iguais; "qualquer que
-seja" é a pegadinha. III é verdadeira: sem estabilidade, a passada de um dígito
-desfaz o trabalho da anterior. IV é verdadeira: o custo e o espaço são
-Θ(n + k). Veja 0120 e 0121.
+**B.** I é verdadeira: ele usa a chave como índice. II é falsa: só a distribuição de trás para a
+frente mantém a ordem dos iguais. O "qualquer que seja" é a pegadinha. III é verdadeira: sem
+estabilidade, a passada de um dígito desfaz o trabalho da anterior. IV é verdadeira: o custo e o
+espaço são Θ(n + k). Veja 0120 e 0121.
 
 </details>
 
@@ -310,14 +298,12 @@ Marque a alternativa CORRETA.
 
 <details><summary>Gabarito</summary>
 
-**E.** I é verdadeira: depois de separar, o quickselect segue por um lado
-só, e a soma `n + n/2 + n/4 + ...` dá menos que 2n. II é verdadeira: os saltos
-de `h` posições passam por cima de iguais (em `2a 2b 1`, com saltos 2 e 1, a rodada de
-salto 2 troca o `2a` com o `1`, e o vetor termina `1 2b 2a`, com os dois iguais
-invertidos). III é verdadeira: a
-árvore de decisão com `n!` folhas tem altura de pelo menos log₂ n!. O "todo"
-aqui está certo porque a afirmação restringe o conjunto aos métodos por
-comparação. Veja 0119, 0123 e 0117.
+**E.** I é verdadeira: depois de separar, o quickselect segue por um lado só, e a soma
+`n + n/2 + n/4 + ...` dá menos que 2n. II é verdadeira: os saltos de `h` posições passam por
+cima de iguais. Em `2a 2b 1`, com saltos 2 e 1, a rodada de salto 2 troca o `2a` com o `1`. O
+vetor termina `1 2b 2a`, com os dois iguais invertidos. III é verdadeira: a árvore de decisão
+com `n!` folhas tem altura de pelo menos log₂ n!. O "todo" aqui está certo porque a afirmação
+fala só dos métodos por comparação. Veja 0119, 0123 e 0117.
 
 </details>
 
@@ -333,9 +319,8 @@ passadas são feitas e quantos contadores o counting sort usa em cada uma?
 
 <details><summary>Gabarito</summary>
 
-**D.** São `b/r = 48/12 = 4` passadas, e cada dígito de 12 bits vai de 0 a
-2¹² - 1 = 4095, ou seja, 4096 contadores. O custo é Θ(4 · (n + 4096)), linear
-em `n`. Veja 0121.
+**D.** São `b/r = 48/12 = 4` passadas. Cada dígito de 12 bits vai de 0 a 2¹² - 1 = 4095, então
+são 4096 contadores. O custo é Θ(4 · (n + 4096)), linear em `n`. Veja 0121.
 
 </details>
 
@@ -370,11 +355,10 @@ O que o programa imprime?
 
 <details><summary>Gabarito</summary>
 
-**A.** O laço pula `c[4]`, que fica com a contagem simples (2) em vez da
-acumulada (8). Os dois 4 vão para as posições 1 e 0, a posição 0 que deveria
-ser do 0, e o 0 acaba sobrescrito pelo 4. As posições 6 e 7 nunca são
-escritas e ficam com o 0 inicial. Compila sem aviso, e o resultado é o
-impresso. O limite correto é `x <= K`. Veja 0120.
+**A.** O laço pula `c[4]`, que fica com a contagem simples (2) em vez da acumulada (8). Os dois
+4 vão para as posições 1 e 0. A posição 0 deveria ser do 0, e o 0 acaba sobrescrito pelo 4. As
+posições 6 e 7 nunca são escritas e ficam com o 0 inicial. O programa compila sem aviso, e o
+resultado é o impresso. O limite correto é `x <= K`. Veja 0120.
 
 </details>
 
@@ -397,11 +381,10 @@ Marque a alternativa CORRETA.
 
 <details><summary>Gabarito</summary>
 
-**B.** I é falsa: o custo é Θ(n + k), e aqui `k` é 10⁹ + 1, ou seja, um bilhão
-de contadores para ordenar 10 números. II é verdadeira: se todos os valores
-caem no mesmo balde, sobra um insertion sort de `n` elementos. III é
-verdadeira, e é a forma de poupar memória quando as chaves ficam longe de 0.
-Veja 0120 e 0122.
+**B.** I é falsa: o custo é Θ(n + k), e aqui `k` é 10⁹ + 1. Seria um bilhão de contadores para
+ordenar 10 números. II é verdadeira: se todos os valores caem no mesmo balde, sobra um insertion
+sort de `n` elementos. III é verdadeira, e é a forma de poupar memória quando as chaves ficam
+longe de 0. Veja 0120 e 0122.
 
 </details>
 
@@ -417,11 +400,10 @@ quantas separações são feitas?
 
 <details><summary>Gabarito</summary>
 
-**C.** O 3º menor está no índice 2 do vetor ordenado. 1ª separação, pivô 21: ele
-fica no índice 6, e o 3º menor está à esquerda. 2ª separação, no trecho `12 7
-19 3 15 8` com pivô 8: o vetor fica `7 3 8 12 15 19 21` e o 8 cai no índice 2.
-Achou, com 2 separações e sem precisar ordenar nada. Veja
-0123.
+**C.** O 3º menor está no índice 2 do vetor ordenado. Na 1ª separação, o pivô é 21. Ele fica no
+índice 6, e o 3º menor está à esquerda. Na 2ª separação, o trecho é `12 7 19 3 15 8` e o pivô
+é 8. O vetor fica `7 3 8 12 15 19 21`, e o 8 cai no índice 2. A busca acaba com 2 separações, sem
+ordenar o vetor. Veja 0123.
 
 </details>
 
@@ -437,9 +419,9 @@ elementos distintos?
 
 <details><summary>Gabarito</summary>
 
-**E.** A árvore de decisão tem 5! = 120 folhas, e uma árvore binária de altura
-`h` tem no máximo 2ʰ folhas. Logo 2ʰ ≥ 120, e `h ≥ ⌈log₂ 120⌉ = 7` (2⁶ = 64
-é pouco; 2⁷ = 128 basta). Veja 0117 e 0120.
+**E.** A árvore de decisão tem 5! = 120 folhas, e uma árvore binária de altura `h` tem no máximo
+2ʰ folhas. Então 2ʰ ≥ 120, e `h ≥ ⌈log₂ 120⌉ = 7` (2⁶ = 64 é pouco, e 2⁷ = 128 basta). Veja 0117
+e 0120.
 
 </details>
 

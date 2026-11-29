@@ -1,50 +1,45 @@
 ## 0124 · Juntando tudo
 
-Este módulo trouxe ordenações que fazem menos que n log n comparações, e o
-assunto 0117 provou que isso é impossível para quem só compara. A conta fecha
-porque essas ordenações não jogam o mesmo jogo. Elas trocam a comparação por
-**suposições sobre os dados**: a chave é um inteiro numa faixa conhecida, os
-dígitos têm tamanho fixo, os reais se espalham por um intervalo sabido
-(CORMEN et al., 2024, cap. 8). Quando a suposição vale, o ganho é grande.
-Quando falha, o resultado pode sair errado ou o programa pode escrever fora do
-vetor.
+Este módulo mostrou ordenações que fazem menos que n log n comparações. O assunto 0117 provou
+que isso é impossível para quem só compara. As duas coisas são verdade porque essas ordenações
+não dependem só de comparar. Elas trocam a comparação por **suposições sobre os dados**: a chave
+é um inteiro numa faixa conhecida, os dígitos têm tamanho fixo, os reais se espalham por um
+intervalo conhecido (CORMEN et al., 2024, cap. 8). Quando a suposição vale, o ganho é grande.
+Quando falha, o resultado pode sair errado ou o programa pode escrever fora do vetor.
 
-Pense num banco que registrou 1 milhão de Pix, cada um com um número, a hora
-em segundos desde a meia-noite e o valor em centavos. O time de fraudes quer
-as transações em ordem de valor e a linha do tempo do dia em ordem de horário.
-O `qsort` resolveria com uns 20 milhões de comparações. Só que as chaves são
-inteiros: o horário vai de 0 a 86399 e o valor cabe em 4 bytes. É o terreno
-das ordenações lineares.
+Pense num banco que registrou 1 milhão de Pix. Cada Pix tem um número, a hora em segundos desde
+a meia-noite e o valor em centavos. O time de fraudes quer as transações em ordem de valor e a
+linha do tempo do dia em ordem de horário. O `qsort` resolveria com uns 20 milhões de
+comparações. Mas as chaves são inteiros: o horário vai de 0 a 86399 e o valor cabe em 4 bytes. É
+o caso em que as ordenações lineares servem.
 
-O `qsort` da biblioteca (assunto 0096) ordena qualquer tipo, e o preço dessa
-generalidade está no jeito como ele trabalha. Ele recebe o vetor como `void *`,
-move blocos de bytes do tamanho que você informar e, para decidir a ordem,
-chama a sua função de comparação por um ponteiro para função. Ele não conhece
-o tipo do registro nem a faixa da chave (KERNIGHAN; RITCHIE, 1989). As
-ordenações lineares exploram o que o `qsort` ignora.
+O `qsort` da biblioteca (assunto 0096) ordena qualquer tipo, e isso tem um preço. Ele recebe o
+vetor como `void *` e move blocos de bytes do tamanho que você informar. Para decidir a ordem,
+ele chama a sua função de comparação por um ponteiro para função. Ele não conhece o tipo do
+registro nem a faixa da chave (KERNIGHAN; RITCHIE, 1989). As ordenações lineares usam justamente
+essas informações que o `qsort` não tem.
 
-Um dos relatórios tem **duas chaves**: horário e, no empate, valor. Os Pix do
-mesmo segundo devem sair do menor para o maior valor. A solução vem do radix
-sort LSD do assunto 0121. Ordene primeiro pela chave **menos** importante, o
-valor. Depois ordene pela mais importante, o horário, com um método
-**estável**. A estabilidade preserva, dentro de cada segundo, a ordem de valor
-que a primeira passada deixou (CORMEN et al., 2024, cap. 8). O counting sort
-com `k = 86400` contadores faz essa segunda passada.
+Um dos relatórios tem **duas chaves**: horário e, no empate, valor. Os Pix do mesmo segundo
+devem sair do menor para o maior valor. A solução vem do radix sort LSD do assunto 0121.
+Primeiro ordene pela chave **menos** importante, o valor. Depois ordene pela mais importante, o
+horário, com um método **estável**. A estabilidade mantém, dentro de cada segundo, a ordem de
+valor que a primeira passada deixou (CORMEN et al., 2024, cap. 8). O counting sort com
+`k = 86400` contadores faz essa segunda passada.
 
-Para comparar os métodos, o exemplo mede o tempo com `clock()`, de
-`<time.h>`, que devolve o tempo de processador já gasto pelo programa. A
-diferença entre duas chamadas, dividida por `CLOCKS_PER_SEC`, vira segundos
-(CPPREFERENCE, s.d.). O assunto 0118 mostra o cuidado com a divisão inteira.
+Para comparar os métodos, o exemplo mede o tempo com `clock()`, de `<time.h>`. Essa função
+devolve o tempo de processador que o programa já gastou. A diferença entre duas chamadas,
+dividida por `CLOCKS_PER_SEC`, dá o tempo em segundos (CPPREFERENCE, s.d.). O assunto 0118
+mostra o cuidado com a divisão inteira.
 
-Ordenação escrita à mão precisa de teste, e há um jeito simples de testar:
-ordene uma cópia dos dados com o `qsort`, que você sabe que está certo,
-ordene outra com o seu método e confira se as duas saem na mesma ordem. Se
-uma posição diferir, o erro está no seu código.
+Uma ordenação escrita à mão precisa de teste, e há um jeito simples de testar. Ordene uma cópia
+dos dados com o `qsort`, que você sabe que está certo. Ordene outra cópia com o seu método.
+Depois confira se as duas saem na mesma ordem. Se uma posição for diferente, o erro está no seu
+código.
 
-A tabela reúne os métodos do módulo e o `qsort`, para você escolher pelo que
-os dados oferecem. Shell sort e quickselect funcionam com qualquer chave
-comparável; counting, radix e bucket dependem de uma suposição sobre as
-chaves; o `qsort` aceita qualquer tipo e qualquer critério:
+A tabela reúne os métodos do módulo e o `qsort`, para você escolher conforme o que sabe sobre os
+dados. O shell sort e o quickselect funcionam com qualquer chave comparável. O counting, o radix
+e o bucket dependem de uma suposição sobre as chaves. O `qsort` aceita qualquer tipo e qualquer
+critério:
 
 | Algoritmo | Custo | Memória extra | Estável | Quando usar |
 | --- | --- | --- | --- | --- |
@@ -55,10 +50,9 @@ chaves; o `qsort` aceita qualquer tipo e qualquer critério:
 | quickselect | O(n) médio, O(n²) pior | O(1) | não | o k-ésimo, a mediana, os k maiores, sem ordenar |
 | qsort | O(n log n) na prática (o padrão C não garante) | depende da biblioteca | não garantido | qualquer tipo, qualquer critério |
 
-As suposições aparecem também no código do exemplo. O radix sort do TAD
-supõe `centavos` positivo: um estorno com valor negativo tem o byte mais alto
-cheio de bits 1 e sairia no fim do relatório, depois dos maiores valores. O
-exercício E726 mostra o conserto.
+As suposições aparecem também no código do exemplo. O radix sort do TAD supõe `centavos`
+positivo. Um estorno com valor negativo tem o byte mais alto cheio de bits 1. Ele sairia no fim
+do relatório, depois dos maiores valores. O exercício E726 mostra o conserto.
 
 > [!WARNING]
 > Chave fora da faixa escreve fora do vetor: um registro com
@@ -85,8 +79,8 @@ typedef struct {
   contadores (337 KB), menor que `n`;
 - `pix_compara_valor`: a comparação para o `qsort`, usada no teste de tempo.
 
-O `qsort` ordena uma cópia e o radix a outra; os valores têm que sair na mesma
-ordem. Depois, o counting sort reorganiza o vetor do radix pelo horário:
+O `qsort` ordena uma cópia e o radix ordena outra. Os valores têm que sair na mesma ordem.
+Depois, o counting sort reorganiza o vetor do radix pelo horário:
 
 {{ideia}}
 
@@ -161,7 +155,7 @@ int main(void) {
 // #0653423 00:00:00 R$      21,63
 ```
 
-O radix levou menos de um terço do tempo do `qsort`. Os quatro primeiros do
-dia estão em ordem de valor: a primeira ordenação sobreviveu à segunda.
+O radix levou menos de um terço do tempo do `qsort`. Os quatro primeiros do dia estão em ordem
+de valor. Isso mostra que a segunda ordenação manteve a ordem deixada pela primeira.
 
 {{fluxograma}}

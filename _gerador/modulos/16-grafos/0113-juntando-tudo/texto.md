@@ -1,42 +1,39 @@
 ## 0113 · Juntando tudo: a central de entregas
 
-Uma transportadora com um centro de distribuição e vários pontos de entrega
-faz perguntas diferentes sobre o mesmo mapa. Dá para chegar em todos os
-pontos? Qual rota tem menos trechos? Qual roda menos quilômetros? Como ligar
-todos os pontos com o mínimo de estrada? Cada pergunta pede um algoritmo do
-módulo, e a graça deste assunto é ver que eles são parentes.
+Uma transportadora tem um centro de distribuição e vários pontos de entrega. Ela faz perguntas
+diferentes sobre o mesmo mapa. Dá para chegar em todos os pontos? Qual rota tem menos trechos?
+Qual rota roda menos quilômetros? Como ligar todos os pontos com o mínimo de estrada? Cada
+pergunta pede um algoritmo do módulo, e esses algoritmos são parecidos entre si.
 
-Olhe para os três primeiros lado a lado. DFS, BFS e Dijkstra marcam quem já
-foi visto, anotam em `pai[]` de onde cada vértice veio e repetem um laço que
-tira um vértice e descobre os vizinhos dele. O que muda é a **ordem** em que os
-vértices saem: na DFS, sai o mais recente, como numa pilha; na BFS, o mais
-antigo, como numa fila; no Dijkstra, o de menor `dist` (CORMEN et al., 2024,
-caps. 20 e 22). Trocar a estrutura que guarda os pendentes troca o algoritmo.
+Compare os três primeiros. DFS, BFS e Dijkstra fazem as mesmas três coisas. Eles marcam quem já
+foi visto. Eles anotam em `pai[]` de onde cada vértice veio. E eles repetem um laço que tira um
+vértice e descobre os vizinhos dele. O que muda é a **ordem** em que os vértices saem. Na DFS,
+sai o mais recente, como numa pilha. Na BFS, sai o mais antigo, como numa fila. No Dijkstra, sai
+o de menor `dist` (CORMEN et al., 2024, caps. 20 e 22). Se você troca a estrutura que guarda os
+pendentes, troca o algoritmo.
 
-Antes de calcular rota, convém perguntar se o destino é alcançável. A DFS
-responde isso: tudo o que ela visita a partir do centro de distribuição dá
-para alcançar, e o que fica de fora, como uma ilha que só tem balsa, não tem
-rota nenhuma a calcular (TENENBAUM; LANGSAM; AUGENSTEIN, 1995, cap. 8).
+Antes de calcular a rota, verifique se o destino é alcançável. A DFS responde isso. Tudo o que
+ela visita a partir do centro de distribuição dá para alcançar. O que fica de fora, como uma
+ilha que só tem balsa, não tem rota nenhuma para calcular (TENENBAUM; LANGSAM; AUGENSTEIN, 1995,
+cap. 8).
 
-Para a rota em si, a pergunta decisiva é "menor em quê?". Se todo trecho custa
-o mesmo, o caminho mínimo é o de menos trechos, e a BFS resolve em O(V + E).
-Se os trechos têm quilometragens diferentes, a BFS ainda devolve um caminho,
-só que o errado, e não avisa (FEOFILOFF, 2009, cap. 5). Aí é Dijkstra.
+Para a rota, você precisa decidir primeiro o que quer dizer "menor". Se todo trecho custa o
+mesmo, o caminho mínimo é o de menos trechos, e a BFS resolve em O(V + E). Se os trechos têm
+quilometragens diferentes, a BFS ainda devolve um caminho. Só que é o caminho errado, e ela não
+avisa (FEOFILOFF, 2009, cap. 5). Nesse caso, use o Dijkstra.
 
-A última pergunta é de outra natureza. A transportadora não quer ir de um
-ponto a outro; quer escolher estradas que deixem **todos** os pontos ligados
-gastando o mínimo. Esse conjunto de arestas se chama **árvore geradora
-mínima**: geradora porque alcança todos os vértices, árvore porque não tem
-ciclo (um ciclo teria uma estrada sobrando) e mínima porque a soma dos pesos é
-a menor possível (CORMEN et al., 2024, cap. 21).
+A última pergunta é de outro tipo. A transportadora não quer ir de um ponto a outro. Ela quer
+escolher estradas que deixem **todos** os pontos ligados, gastando o mínimo. Esse conjunto de
+arestas se chama **árvore geradora mínima**. É geradora porque alcança todos os vértices. É
+árvore porque não tem ciclo: um ciclo teria uma estrada sobrando. E é mínima porque a soma dos
+pesos é a menor possível (CORMEN et al., 2024, cap. 21).
 
-O algoritmo de **Prim** constrói essa árvore e é quase o Dijkstra. Ele também
-fixa, a cada passo, o vértice não fixo de menor valor e atualiza os vizinhos.
-A diferença está numa linha. O Dijkstra compara o custo do caminho inteiro,
-`dist[u] + custo < dist[v]`. O Prim compara só o custo da aresta que liga `v`
-à árvore, `custo < chave[v]`, porque o que importa é o preço de pendurar `v`
-na árvore, não a distância até a origem (CORMEN et al., 2024, cap. 21). A
-tabela resume quem responde o quê:
+O algoritmo de **Prim** constrói essa árvore e é quase igual ao Dijkstra. A cada passo, ele
+também fixa o vértice não fixo de menor valor e atualiza os vizinhos. A diferença está numa
+linha. O Dijkstra compara o custo do caminho inteiro, `dist[u] + custo < dist[v]`. O Prim
+compara só o custo da aresta que liga `v` à árvore, `custo < chave[v]`. Para o Prim, o que
+importa é o preço de pendurar `v` na árvore, não a distância até a origem (CORMEN et al., 2024,
+cap. 21). A tabela resume quem responde o quê:
 
 | Pergunta | Algoritmo | Estrutura auxiliar |
 | --- | --- | --- |
@@ -45,32 +42,29 @@ tabela resume quem responde o quê:
 | Menor caminho em soma de pesos (pesos >= 0) | Dijkstra | vetor `dist` (ou heap) |
 | Ligar todos com o menor custo total | Prim | vetor `chave` |
 
-No código, o mapa vira um tipo. A struct `Grafo` junta o número de vértices,
-os nomes e a matriz de quilômetros, e cada algoritmo é uma função que recebe
-`const Grafo *`. O ponteiro passa 8 bytes em vez de copiar os 328 da struct, e
-o `const` promete que nenhuma função altera o mapa (KERNIGHAN; RITCHIE, 1989).
-Com 1000 vértices a matriz teria 4 MB, e a struct teria de ir para o heap com
-`malloc`.
+No código, o mapa vira um tipo. A struct `Grafo` junta o número de vértices, os nomes e a matriz
+de quilômetros. Cada algoritmo é uma função que recebe `const Grafo *`. O ponteiro passa 8
+bytes, em vez de copiar os 328 bytes da struct. O `const` promete que nenhuma função altera o
+mapa (KERNIGHAN; RITCHIE, 1989). Com 1000 vértices a matriz teria 4 MB, e a struct teria de ir
+para o heap com `malloc`.
 
-Para preencher a struct, o exemplo usa um **inicializador designado**, recurso
-do C99: `{.n = 7, .nomes = {...}}` cita pelo nome só os campos que interessam,
-e todo campo não citado, como `km`, começa zerado (ISO/IEC, 2018).
+Para preencher a struct, o exemplo usa um **inicializador designado**, recurso do C99. Em
+`{.n = 7, .nomes = {...}}`, você cita pelo nome só os campos que interessam. Todo campo que você
+não cita, como `km`, começa zerado (ISO/IEC, 2018).
 
 > [!WARNING]
-> Na matriz de pesos, `0` quer dizer "sem aresta", o que só funciona se nenhum
-> peso real for zero. Se um trecho pode custar R$ 0, use outra marca,
-> como `-1`.
+> Na matriz de pesos, `0` quer dizer "sem aresta". Isso só funciona se nenhum peso real for
+> zero. Se um trecho pode custar R$ 0, use outra marca, como `-1`.
 
 {{exemplo}}
 
-Uma transportadora tem um centro de distribuição (CD) e seis lugares a
-atender. A Ilha só tem balsa, e a DFS a deixa de fora. A BFS acha a rota de 2
-trechos pelo Centro (16 km); o Dijkstra, a de 4 trechos, em verde (10 km):
+Uma transportadora tem um centro de distribuição (CD) e seis lugares para atender. A Ilha só tem
+balsa, e a DFS a deixa de fora. A BFS acha a rota de 2 trechos pelo Centro (16 km). O Dijkstra
+acha a rota de 4 trechos, em verde (10 km):
 
 {{ideia}}
 
-`bfs` e `dijkstra` preenchem o mesmo `pai[]`, e uma só `mostrar_rota` serve aos
-dois:
+`bfs` e `dijkstra` preenchem o mesmo `pai[]`. Por isso uma só `mostrar_rota` serve para os dois:
 
 ```c
 #include <limits.h>
@@ -191,8 +185,8 @@ int main(void) {
 // Menos km:      CD -> Feira -> Morro -> Porto -> Vila (4 trechos, 10 km)
 ```
 
-A DFS vem primeiro, como porteiro: com a Vila fora da rede, não há rota. O
-A225 conta as partes soltas de um mapa e o A226 liga cinco cidades com fibra
-óptica pelo Prim:
+A DFS roda primeiro e decide se o resto faz sentido: se a Vila estivesse fora da rede, não
+haveria rota para calcular. O A225 conta as partes soltas de um mapa e o A226 liga cinco cidades
+com fibra óptica pelo Prim:
 
 {{fluxograma}}

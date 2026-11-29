@@ -1,10 +1,9 @@
 ## 0110 · BFS: busca em largura
 
-Num grafo, uma pergunta aparece o tempo todo: qual é o jeito mais curto de
-sair de um vértice e chegar a outro? Você quer uma indicação para uma vaga e
-não conhece a recrutadora, mas conhece pessoas que conhecem pessoas. A
-corrente mais curta de apresentações é o caminho com menos arestas entre você
-e ela no grafo de amizades.
+Num grafo, uma pergunta aparece o tempo todo: qual é o jeito mais curto de sair de um vértice e
+chegar a outro. Um exemplo: você quer uma indicação para uma vaga e não conhece a recrutadora.
+Mas você conhece pessoas que conhecem outras pessoas. A corrente mais curta de apresentações é o
+caminho com menos arestas entre você e ela no grafo de amizades.
 
 Esse número tem nome. A **distância** de um vértice `s` até um vértice `v` é o
 menor número de arestas de um caminho que sai de `s` e chega a `v`
@@ -12,33 +11,33 @@ menor número de arestas de um caminho que sai de `s` e chega a `v`
 distância 2. Não confunda com o grau do assunto 0109, que conta as arestas que
 tocam um vértice.
 
-Para achar todas as distâncias a partir de `s`, existe a **busca em largura**,
-ou BFS (do inglês *breadth-first search*). Pense numa pedra jogada no lago. A
-onda 0 é o próprio `s`. A onda 1 são os vizinhos dele, a uma aresta. A onda 2
-são os vizinhos desses que ainda não apareceram, a duas arestas. E assim por
-diante, sem pular nenhuma camada (CORMEN et al., 2024, cap. 20). Como a busca
-termina uma onda inteira antes de começar a seguinte, a primeira vez que ela
-encontra um vértice é sempre pelo caminho mais curto.
+Para achar todas as distâncias a partir de `s`, você usa a **busca em largura**, ou BFS (do
+inglês *breadth-first search*). Pense numa pedra jogada no lago. A onda 0 é o próprio `s`. A
+onda 1 são os vizinhos dele, a uma aresta. A onda 2 são os vizinhos desses que ainda não
+apareceram, a duas arestas. A busca segue assim, sem pular nenhuma camada (CORMEN et al., 2024,
+cap. 20). Ela termina uma onda inteira antes de começar a seguinte. Por isso, a primeira vez que
+ela encontra um vértice é sempre pelo caminho mais curto.
 
-A peça que garante a ordem das ondas é a **fila** do assunto 0085: quem foi
-descoberto primeiro sai primeiro. O laço tira um vértice `u` da frente da fila
-e olha cada vizinho `v`. Se `v` ainda não foi descoberto, a busca faz
-`dist[v] = dist[u] + 1`, anota `pai[v] = u` e põe `v` no fim da fila
-(FEOFILOFF, 2009, cap. 5). Os vértices da onda 1 entram todos antes dos da
-onda 2, então também saem antes.
+Quem garante a ordem das ondas é a **fila** do assunto 0085: quem foi descoberto primeiro sai
+primeiro. O laço repete estes passos (FEOFILOFF, 2009, cap. 5):
 
-O vetor `dist[]` faz dois papéis. Ele guarda a distância de cada vértice e,
-com o valor `-1`, marca quem ainda não foi descoberto. A marca impede a busca
-de andar em círculos: num grafo, dá para chegar ao mesmo vértice por caminhos
-diferentes, e sem ela o vértice entraria na fila de novo a cada caminho
-(FEOFILOFF, 2009, cap. 5).
+1. Tira um vértice `u` da frente da fila.
+2. Olha cada vizinho `v` de `u`.
+3. Se `v` ainda não foi descoberto, faz `dist[v] = dist[u] + 1`, anota `pai[v] = u` e põe `v` no
+   fim da fila.
 
-O vetor `pai[]` guarda quem descobriu cada vértice. Os pares (`pai[v]`, `v`)
-formam a **árvore da BFS**, uma árvore com raiz em `s` que contém um caminho
-mais curto até cada vértice alcançado. Para montar o caminho até um destino,
-siga `pai[]` a partir dele até chegar em `-1`, o pai da origem. O caminho sai
-de trás para a frente, e você o inverte na hora de mostrar (CORMEN et al.,
-2024, cap. 20).
+Os vértices da onda 1 entram todos antes dos da onda 2. Então também saem antes.
+
+O vetor `dist[]` tem dois usos. Ele guarda a distância de cada vértice. E, com o valor `-1`, ele
+marca quem ainda não foi descoberto. Essa marca impede a busca de andar em círculos. Num grafo,
+dá para chegar ao mesmo vértice por caminhos diferentes. Sem a marca, o vértice entraria na fila
+de novo a cada caminho (FEOFILOFF, 2009, cap. 5).
+
+O vetor `pai[]` guarda quem descobriu cada vértice. Os pares (`pai[v]`, `v`) formam a **árvore
+da BFS**. É uma árvore com raiz em `s` que contém um caminho mais curto até cada vértice
+alcançado. Para montar o caminho até um destino, comece nele e siga `pai[]` até chegar em `-1`,
+que é o pai da origem. O caminho sai de trás para a frente, então você o inverte na hora de
+mostrar (CORMEN et al., 2024, cap. 20).
 
 O Cormen descreve o mesmo estado com **cores**. **Branco** é o vértice ainda
 não descoberto, o nosso `dist == -1`. **Cinza** é o que já foi descoberto e
@@ -46,28 +45,26 @@ está na fila. **Preto** é o que já saiu da fila e teve todos os vizinhos
 olhados. Na notação dele, `v.d` é o nosso `dist[v]` e `v.π` é o `pai[v]`
 (CORMEN et al., 2024, cap. 20).
 
-O custo tem duas partes. Cada vértice entra na fila no máximo uma vez, então
-um vetor `int fila[V]` basta e tirar da frente é só `fila[inicio++]`, em O(1).
-O resto do custo é olhar vizinhos. Com matriz, cada vértice varre uma linha de V
-casas, e a BFS custa O(V²). Com lista de adjacência, cada aresta é olhada um
-número constante de vezes, e o total cai para O(V + E) (ZIVIANI, 2010, cap. 7).
+O custo tem duas partes. A primeira é a fila. Cada vértice entra na fila no máximo uma vez,
+então um vetor `int fila[V]` basta. Tirar da frente é só `fila[inicio++]`, em O(1). A segunda
+parte é olhar os vizinhos. Com matriz, cada vértice olha uma linha de V casas, e a BFS custa
+O(V²). Com lista de adjacência, cada aresta é olhada um número constante de vezes, e o total cai
+para O(V + E) (ZIVIANI, 2010, cap. 7).
 
-A BFS tem um limite claro: ela acha o caminho com menos **arestas**, e isso só
-é o mais curto quando toda aresta custa o mesmo. Se as arestas têm pesos, como
-minutos de viagem, um caminho com mais arestas pode sair mais barato. Para
-esse caso entra o algoritmo de Dijkstra, no assunto 0112 (CORMEN et al., 2024,
-cap. 22).
+A BFS tem um limite claro. Ela acha o caminho com menos **arestas**, e esse só é o mais curto
+quando toda aresta custa o mesmo. Se as arestas têm pesos, como minutos de viagem, um caminho
+com mais arestas pode sair mais barato. Para esse caso existe o algoritmo de Dijkstra, no
+assunto 0112 (CORMEN et al., 2024, cap. 22).
 
 > [!WARNING]
-> Marque o vértice como descoberto **ao pôr na fila**, não ao tirar. Marcando
-> ao tirar, um vértice com dois vizinhos já vistos entra duas vezes e a fila
-> estoura.
+> Marque o vértice como descoberto **ao pôr na fila**, não ao tirar. Se você marca ao tirar, um
+> vértice com dois vizinhos já vistos entra duas vezes, e a fila estoura.
 
 {{exemplo}}
 
-Lia quer uma indicação para a vaga da recrutadora Rita. A onda 1 é Max e
-Nina; a 2, Otto e Pedro; a 3, Rita. As setas verdes são a árvore da BFS, e o
-número de cada pessoa é a distância:
+Lia quer uma indicação para a vaga da recrutadora Rita. A onda 1 é Max e Nina. A onda 2 é Otto e
+Pedro. A onda 3 é Rita. As setas verdes são a árvore da BFS, e o número de cada pessoa é a
+distância:
 
 {{ideia}}
 
@@ -132,15 +129,14 @@ int main(void) {
 // Caminho até Rita: Lia -> Max -> Otto -> Rita (distância 3)
 ```
 
-A busca termina quando a fila esvazia. O A219 agrupa por onda e o A220 roda a
-BFS numa grade:
+A busca termina quando a fila fica vazia. O A219 agrupa por onda e o A220 roda a BFS numa grade:
 
 {{fluxograma}}
 
 ### Passo a passo
 
-Cada linha é uma volta do `while`. Otto já foi descoberto por Max; quando Nina
-o vê, nada acontece:
+Cada linha é uma volta do `while`. Max descobre Otto primeiro. Quando Nina vê Otto, ele já tem
+distância, e nada acontece:
 
 | Tira | Vizinhos novos | dist anotada | Fila depois |
 | --- | --- | --- | --- |

@@ -16,11 +16,10 @@
 > - [ ] Enfrentar os desafios do módulo
 > - [ ] Chefão: resolver as questões de prova do módulo sem consultar
 
-Quem só compara faz uns n log₂ n comparações no pior caso (módulo 17). Este
-módulo sai desse piso usando os **dados**: counting, radix e bucket sort são
-lineares, mas gastam memória e supõem algo sobre as chaves. Completam o módulo
-o **shell sort** e o **quickselect**. Depende do módulo 13 (insertion sort e
-separação do quick sort).
+Quem só compara faz uns n log₂ n comparações no pior caso (módulo 17). Este módulo passa desse
+limite usando o que se sabe sobre os **dados**. O counting sort, o radix sort e o bucket sort
+são lineares, mas gastam memória e supõem algo sobre as chaves. O módulo também traz o **shell
+sort** e o **quickselect**. Ele depende do módulo 13 (insertion sort e separação do quick sort).
 
 ## O que você vai aprender
 
@@ -33,16 +32,15 @@ separação do quick sort).
 
 ## Antes de começar
 
-Revise o insertion sort (0093), a separação do quick sort (0095), listas
-encadeadas (0076 a 0078), filas (0085), operadores de bits (0065), `malloc` e
-`calloc` e o `qsort` (0096).
+Revise o insertion sort (0093), a separação do quick sort (0095), listas encadeadas (0076 a
+0078), filas (0085), operadores de bits (0065), `malloc` e `calloc` e o `qsort` (0096).
 
-Nos diagramas, **roxo** marca o pivô ou a posição da vez, **amarelo** o que
-acompanhar, **verde** o que já está no lugar e **cinza** o descartado.
+Nos diagramas, as cores têm sempre o mesmo sentido. **Roxo** marca o pivô ou a posição da vez.
+**Amarelo** marca o que você deve acompanhar. **Verde** marca o que já está no lugar. **Cinza**
+marca o que foi descartado.
 
-O último assunto usa o TAD `pix.h`/`pix.c`, compilado junto com o exemplo. Os
-tempos medidos com `clock()` variam de máquina para máquina: compare
-proporções.
+O último assunto usa o TAD `pix.h`/`pix.c`, compilado junto com o exemplo. Os tempos medidos com
+`clock()` variam de máquina para máquina. Por isso compare as proporções, não os valores.
 
 | # | Assunto |
 | --- | --- |
@@ -56,68 +54,66 @@ proporções.
 ---
 
 > [!NOTE]
-> Cada assunto é um capítulo: **Conceito** (a explicação), **Exemplos de uso** (programas que compilam sozinhos: rode com o comando abaixo de cada um e compare com a saída no fim do código) e **Exercícios** (cada um é um arquivo em `material/` com o esqueleto, as dicas e o espaço para a resposta; resoluções em `_respostas/18-ordenacao-linear/`).
+> Cada assunto tem três partes: **Conceito** (a explicação), **Exemplo** (um programa que compila sozinho: rode e compare com a saída no fim do código) e **Exercícios** (cada um é um arquivo em `material/` com o esqueleto e o espaço para a resposta; resoluções em `_respostas/18-ordenacao-linear/`).
 
 ## 0119 · Shell sort
 
 ### Conceito
 
-O insertion sort do assunto 0093 tem um defeito de locomoção: cada elemento
-anda **uma casa por movimento**. Um elemento pequeno que está no fim do vetor
-precisa de um empurrão para cada casa até chegar à frente. Num vetor invertido,
-a conta chega a n²/2 movimentos. Pense no motorista de uma van que recebe 10
-pacotes fora da ordem da rota: se o pacote que deve sair primeiro está na
-quinta posição, ele leva quatro empurrões para chegar ao lugar.
+O insertion sort do assunto 0093 tem um ponto fraco: cada elemento anda **uma casa por
+movimento**. Um elemento pequeno que está no fim do vetor precisa de um movimento para cada casa
+até chegar à frente. Num vetor invertido, a conta chega a n²/2 movimentos. Pense no motorista de
+uma van que recebe 10 pacotes fora da ordem da rota. Se o pacote que deve sair primeiro está na
+quinta posição, ele precisa de quatro movimentos para chegar ao lugar.
 
-Em 1959, Donald Shell propôs deixar os elementos andarem **de h em h** casas.
-O **shell sort** repete o insertion sort várias vezes, com **saltos** `h`
-cada vez menores. Num salto grande, um elemento atravessa o vetor em poucos
-movimentos e já fica perto do lugar certo (SHELL, 1959).
+Em 1959, Donald Shell propôs deixar os elementos andarem **de h em h** casas. O **shell sort**
+repete o insertion sort várias vezes, com **saltos** `h` cada vez menores. Com um salto grande,
+um elemento atravessa o vetor em poucos movimentos e já fica perto do lugar certo (SHELL, 1959).
 
-O que cada rodada produz tem nome. Depois da rodada com salto `h`, o vetor
-está **h-ordenado**: se você pegar um elemento a cada `h` casas, começando de
-qualquer posição, a fileira que sai está em ordem. Com `n = 10` e `h = 4`, as
-fileiras são as posições 0, 4, 8; depois 1, 5, 9; depois 2, 6; e 3, 7. A
-rodada com `h = 4` é, portanto, quatro insertion sorts pequenos entrelaçados
-no mesmo vetor, um por fileira (KNUTH, 1998).
+O resultado de cada rodada tem nome. Depois da rodada com salto `h`, o vetor está
+**h-ordenado**. Quer dizer: se você pegar um elemento a cada `h` casas, começando de qualquer
+posição, a fileira que sai está em ordem. Com `n = 10` e `h = 4`, as fileiras são as posições 0,
+4, 8; depois 1, 5, 9; depois 2, 6; e 3, 7. Então a rodada com `h = 4` são quatro insertion sorts
+pequenos no mesmo vetor, um por fileira, com os elementos intercalados (KNUTH, 1998).
 
-A rodada final usa sempre `h = 1`, que é o insertion sort comum. A diferença
-é que ela recebe um vetor **quase ordenado**, em que cada elemento está a
-poucas casas do seu lugar. Nesse caso o insertion sort faz poucos movimentos e
-fica rápido (ZIVIANI, 2010, cap. 4). As rodadas anteriores existem para
-preparar esse vetor.
+A rodada final usa sempre `h = 1`, que é o insertion sort comum. A diferença é que ela recebe um
+vetor **quase ordenado**, em que cada elemento está a poucas casas do seu lugar. Nesse caso o
+insertion sort faz poucos movimentos e fica rápido (ZIVIANI, 2010, cap. 4). As rodadas
+anteriores servem para preparar esse vetor.
 
-Falta decidir quais saltos usar. A escolha mais ensinada é a sequência de
-**Knuth**, em que cada salto sai do anterior por `h = 3h + 1`: 1, 4, 13, 40, 121,
-364, e assim por diante. O código gera a sequência enquanto `h` fica abaixo de
-`n / 3` e usa o último valor gerado como primeiro salto; depois divide por 3 a
-cada rodada até chegar em 1 (SEDGEWICK, 1998, cap. 6). Com `n = 10`, `n / 3`
-é 3 na divisão inteira, o 1 vira 4, o 4 já não é menor que 3, e os saltos são
-4 e 1.
+Falta decidir quais saltos usar. A escolha mais ensinada é a sequência de **Knuth**, em que cada
+salto sai do anterior por `h = 3h + 1`: 1, 4, 13, 40, 121, 364, e assim por diante. O código faz
+assim (SEDGEWICK, 1998, cap. 6):
 
-A sequência muda o custo. Com os saltos de Knuth, o pior caso é O(n^1,5),
-bem abaixo do n² do insertion sort. Com os saltos que o próprio Shell propôs,
-`n/2, n/4, ..., 1`, o pior caso continua O(n²). O motivo: quando `n` é
-potência de 2, todos esses saltos são pares até o último, então os elementos
-das posições pares e os das ímpares nunca se comparam antes da rodada final,
-e ela pode ter de fazer quase todo o trabalho (TENENBAUM; LANGSAM; AUGENSTEIN, 1995, cap. 6).
+1. Gera a sequência enquanto `h` fica abaixo de `n / 3`.
+2. Usa o último valor gerado como primeiro salto.
+3. Divide `h` por 3 a cada rodada, até chegar em 1.
 
-Quanto à memória, o shell sort ordena **no lugar**: troca elementos dentro do
-próprio vetor e não precisa de vetor extra. Mas ele não é **estável**. Uma
-ordenação estável mantém, entre elementos de chave igual, a ordem em que eles
-vieram na entrada. No shell sort, dois elementos iguais podem cair em fileiras
-diferentes numa rodada com salto grande, e um pode pular por cima do outro
-(ZIVIANI, 2010, cap. 4).
+Com `n = 10`, `n / 3` é 3 na divisão inteira. O 1 vira 4, e o 4 já não é menor que 3. Então os
+saltos são 4 e 1.
+
+A sequência muda o custo. Com os saltos de Knuth, o pior caso é O(n^1,5), bem abaixo do n² do
+insertion sort. Com os saltos que o próprio Shell propôs, `n/2, n/4, ..., 1`, o pior caso
+continua O(n²). O motivo aparece quando `n` é potência de 2. Nesse caso todos esses saltos são
+pares, menos o último. Então os elementos das posições pares e os das ímpares nunca se comparam
+antes da rodada final, e ela pode ter de fazer quase todo o trabalho (TENENBAUM; LANGSAM;
+AUGENSTEIN, 1995, cap. 6).
+
+Na memória, o shell sort ordena **no lugar**: ele troca elementos dentro do próprio vetor e não
+precisa de vetor extra. Mas ele não é **estável**. Uma ordenação estável mantém, entre elementos
+de chave igual, a ordem em que eles vieram na entrada. No shell sort, dois elementos iguais
+podem cair em fileiras diferentes numa rodada com salto grande. Aí um pode passar por cima do
+outro (ZIVIANI, 2010, cap. 4).
 
 > [!WARNING]
-> A última rodada **tem** que ser com `h = 1`; sem ela o vetor termina fora de
-> ordem e sem erro. No laço de dentro, use `j >= h`, não `j > 0`, senão
-> `v[j - h]` lê antes do vetor.
+> A última rodada **tem** que ser com `h = 1`. Sem ela o vetor termina fora de ordem, e nenhum
+> erro aparece. No laço de dentro, use `j >= h`, não `j > 0`. Com `j > 0`, `v[j - h]` lê antes
+> do começo do vetor.
 
-### Exemplos de uso
+### Exemplo
 
-O motorista da van recebe 10 pacotes fora da ordem de rota. Com `n = 10`, os
-saltos são 4 e 1; cada cor do desenho é uma fileira de salto 4:
+O motorista da van recebe 10 pacotes fora da ordem de rota. Com `n = 10`, os saltos são 4 e 1.
+Cada cor do desenho é uma fileira de salto 4:
 
 <p align="center"><img src="material/0119-ideia.svg" alt="Diagrama da ideia: Shell sort" width="858"></p>
 
@@ -171,15 +167,14 @@ int main(void) {
 // h = 1: 9 17 28 33 40 51 62 73 85 94  (6 movimentos)
 ```
 
-São 9 movimentos; o insertion sort comum faria 21. O `h /= 3` desfaz o
-`3 * h + 1` e o laço para quando `h` vira 0:
+São 9 movimentos. O insertion sort comum faria 21. O `h /= 3` desfaz o `3 * h + 1`, e o laço
+para quando `h` vira 0:
 
 <p align="center"><img src="material/0119-fluxograma.svg" alt="Fluxograma: Shell sort" width="437"></p>
 
 #### Passo a passo
 
-A rodada com `h = 4`; cada `v[i]` se compara só com quem está 4, 8, ... casas
-para trás:
+Esta é a rodada com `h = 4`. Cada `v[i]` se compara só com quem está 4, 8, ... casas para trás:
 
 | i | x | compara com | ação | vetor depois |
 | --- | --- | --- | --- | --- |
@@ -190,205 +185,10 @@ para trás:
 | 8 | 94 | v[4] = 62 | nada | 9 17 28 40 62 73 85 51 94 33 |
 | 9 | 33 | v[5] = 73, depois v[1] = 17 | 73 pula para v[9]; 33 vai para v[5] | 9 17 28 40 62 33 85 51 94 73 |
 
-**Exemplo A237 · A escolha dos saltos muda tudo**
+Mais exemplos para rodar:
 
-```c
-#include <stdio.h>
-#include <stdlib.h>
-
-#define N 4096 // potência de 2, de propósito
-
-static long comparacoes;
-static unsigned semente;
-
-// gerador de números pseudoaleatórios simples: a mesma semente dá sempre a
-// mesma sequência, então a saída é igual em qualquer computador
-int sorteia(void) {
-    semente = semente * 1103515245u + 12345u;
-    return (int) ((semente >> 16) % 100000);
-}
-
-// uma rodada de insertion sort com salto h
-void rodada(int v[], int n, int h) {
-    for (int i = h; i < n; i++) {
-        int x = v[i];
-        int j = i;
-        while (j >= h) {
-            comparacoes++;
-            if (v[j - h] <= x) {
-                break;
-            }
-            v[j] = v[j - h];
-            j -= h;
-        }
-        v[j] = x;
-    }
-}
-
-void so_insertion(int v[], int n) {
-    rodada(v, n, 1);
-}
-
-void saltos_de_shell(int v[], int n) { // n/2, n/4, ..., 1
-    for (int h = n / 2; h >= 1; h /= 2) {
-        rodada(v, n, h);
-    }
-}
-
-void saltos_de_knuth(int v[], int n) { // ..., 40, 13, 4, 1
-    int h = 1;
-    while (h < n / 3) {
-        h = 3 * h + 1;
-    }
-    for (; h >= 1; h /= 3) {
-        rodada(v, n, h);
-    }
-}
-
-// tipo 0: aleatório; 1: decrescente; 2: metade de baixo nas posições ímpares,
-// metade de cima nas pares (só se misturam quando o salto é ímpar)
-void testa(const char *nome, void (*ordena)(int[], int), int tipo) {
-    int *v = malloc(N * sizeof(int));
-    if (v == NULL) {
-        return;
-    }
-    semente = 2024;
-    for (int i = 0; i < N; i++) {
-        if (tipo == 0) {
-            v[i] = sorteia();
-        } else if (tipo == 1) {
-            v[i] = N - i;
-        } else {
-            v[i] = i % 2 == 0 ? N / 2 + i / 2 : i / 2;
-        }
-    }
-    comparacoes = 0;
-    ordena(v, N);
-    int ok = 1;
-    for (int i = 1; i < N; i++) {
-        if (v[i - 1] > v[i]) {
-            ok = 0;
-        }
-    }
-    printf("%-18s %10ld comparações%s\n", nome, comparacoes, ok ? "" : " (ERRO)");
-    free(v);
-}
-
-int main(void) {
-    const char *titulos[] = {"aleatórios", "decrescentes", "grandes nas pares, pequenos nas ímpares"};
-    for (int t = 0; t < 3; t++) {
-        printf("%d números %s:\n", N, titulos[t]);
-        testa("  insertion sort", so_insertion, t);
-        testa("  saltos de Shell", saltos_de_shell, t);
-        testa("  saltos de Knuth", saltos_de_knuth, t);
-    }
-    return 0;
-}
-// Saída:
-// 4096 números aleatórios:
-//   insertion sort      4245375 comparações
-//   saltos de Shell      168264 comparações
-//   saltos de Knuth       77422 comparações
-// 4096 números decrescentes:
-//   insertion sort      8386560 comparações
-//   saltos de Shell       65538 comparações
-//   saltos de Knuth       42751 comparações
-// 4096 números grandes nas pares, pequenos nas ímpares:
-//   insertion sort      2102270 comparações
-//   saltos de Shell     2143232 comparações
-//   saltos de Knuth       45536 comparações
-//
-// No último caso, os saltos 2048, 1024, ..., 2 são todos pares: as posições
-// pares nunca encontram as ímpares, e a rodada final com h = 1 faz o
-// trabalho inteiro de um insertion sort. Os saltos de Knuth alternam pares e
-// ímpares (40, 13, 4, 1) e misturam tudo cedo.
-```
-
-```bash
-gcc ~/LPEDC/material/A237.c -o ~/LPEDC/material/A237 && ~/LPEDC/material/A237
-```
-
-**Exemplo A238 · O shell sort embaralha os empates**
-
-```c
-#include <stdio.h>
-
-typedef struct {
-    char hora[6]; // "19:05"
-    int zona;     // zona de entrega: 1, 2 ou 3
-} Pedido;
-
-// ordena pela zona com saltos dados; o último salto é sempre 1
-void ordena_por_zona(Pedido v[], int n, const int saltos[], int qtd) {
-    for (int s = 0; s < qtd; s++) {
-        int h = saltos[s];
-        for (int i = h; i < n; i++) {
-            Pedido x = v[i];
-            int j = i;
-            while (j >= h && v[j - h].zona > x.zona) { // só ">": empate não anda
-                v[j] = v[j - h];
-                j -= h;
-            }
-            v[j] = x;
-        }
-    }
-}
-
-void mostra(const char *rotulo, const Pedido v[], int n) {
-    printf("%s\n", rotulo);
-    for (int z = 1; z <= 3; z++) {
-        printf("  zona %d:", z);
-        for (int i = 0; i < n; i++) {
-            if (v[i].zona == z) {
-                printf(" %s", v[i].hora);
-            }
-        }
-        printf("\n");
-    }
-}
-
-int main(void) {
-    // os pedidos chegam em ordem de horário
-    Pedido chegada[] = {
-        {"19:00", 2}, {"19:04", 3}, {"19:07", 1}, {"19:11", 2}, {"19:15", 1},
-        {"19:18", 3}, {"19:22", 2}, {"19:26", 1}, {"19:30", 3}, {"19:33", 2},
-    };
-    int n = 10;
-    Pedido a[10], b[10];
-    for (int i = 0; i < n; i++) {
-        a[i] = b[i] = chegada[i];
-    }
-
-    int so_um[] = {1};
-    ordena_por_zona(a, n, so_um, 1);           // é o insertion sort
-    mostra("insertion sort (saltos 1):", a, n);
-
-    int knuth[] = {4, 1};
-    ordena_por_zona(b, n, knuth, 2);           // é o shell sort
-    mostra("shell sort (saltos 4 e 1):", b, n);
-    return 0;
-}
-// Saída:
-// insertion sort (saltos 1):
-//   zona 1: 19:07 19:15 19:26
-//   zona 2: 19:00 19:11 19:22 19:33
-//   zona 3: 19:04 19:18 19:30
-// shell sort (saltos 4 e 1):
-//   zona 1: 19:15 19:07 19:26
-//   zona 2: 19:33 19:00 19:22 19:11
-//   zona 3: 19:04 19:30 19:18
-//
-// Os dois deixam as zonas em ordem, mas só o insertion sort é ESTÁVEL: dentro
-// de cada zona, os horários continuam na ordem de chegada. No shell sort,
-// na rodada h = 4, o pedido das 19:00 foi empurrado da posição 0 para a 4 e o
-// das 19:33 pulou da posição 9 para a 1: os dois, da zona 2, se cruzaram sem
-// nunca serem comparados. A rodada h = 1 não desfaz isso, porque empates não
-// se movem.
-```
-
-```bash
-gcc ~/LPEDC/material/A238.c -o ~/LPEDC/material/A238 && ~/LPEDC/material/A238
-```
+- [`A237.c`](material/A237.c): A escolha dos saltos muda tudo
+- [`A238.c`](material/A238.c): O shell sort embaralha os empates
 
 ### Exercícios
 
@@ -471,56 +271,53 @@ total: 837 movimentos (o insertion sort faria 9775)
 
 ### Conceito
 
-Todas as ordenações vistas até o módulo 17 são **ordenações por comparação**:
-decidem a ordem só perguntando qual de duas chaves é menor. O assunto 0117
-provou que elas fazem cerca de n log₂ n comparações no pior caso, e nenhuma
-esperteza muda isso (CORMEN et al., 2024, cap. 8). Para ordenar mais rápido, é
-preciso mudar a regra do jogo e usar alguma coisa além da comparação.
+Todas as ordenações vistas até o módulo 17 são **ordenações por comparação**: elas decidem a
+ordem só perguntando qual de duas chaves é menor. O assunto 0117 provou que elas fazem cerca de
+n log₂ n comparações no pior caso, e nenhum truque muda isso (CORMEN et al., 2024, cap. 8). Para
+ordenar mais rápido, você precisa usar alguma coisa além da comparação.
 
-Pense na dona de uma lanchonete com uma pilha de avaliações, cada uma com nota
-de 0 a 4 estrelas. Ela não compara avaliação com avaliação. Faz cinco montes,
-um por nota, joga cada avaliação no monte da sua nota e no fim junta os montes
-do 0 ao 4. A nota diz direto onde a avaliação vai. Esse é o **counting sort**,
-ou ordenação por contagem: ele usa o **valor** da chave como **índice** de um
-vetor de contadores (CORMEN et al., 2024, cap. 8). Para isso funcionar, as
-chaves precisam ser inteiros num intervalo pequeno, de `0` a `k - 1`.
+Pense na dona de uma lanchonete com uma pilha de avaliações, cada uma com nota de 0 a 4
+estrelas. Ela não compara avaliação com avaliação. Ela faz cinco montes, um por nota, e põe cada
+avaliação no monte da sua nota. No fim, junta os montes do 0 ao 4. A nota diz direto onde a
+avaliação vai. Esse é o **counting sort**, ou ordenação por contagem: ele usa o **valor** da
+chave como **índice** de um vetor de contadores (CORMEN et al., 2024, cap. 8). Para isso
+funcionar, as chaves precisam ser inteiros num intervalo pequeno, de `0` a `k - 1`.
 
-O algoritmo tem três laços, e cada um faz uma coisa simples. O primeiro
-**conta**: percorre a entrada e, para cada chave `x`, soma 1 em `c[x]`. No fim,
-`c[x]` diz quantos elementos têm a chave `x`. Com 8 avaliações de notas 3, 1,
-3, 2, 1, 4, 0 e 3, o vetor fica `c = {1, 2, 1, 3, 1}`.
+O algoritmo tem três laços, e cada um faz uma coisa simples. O primeiro **conta**. Ele passa
+pela entrada e, para cada chave `x`, soma 1 em `c[x]`. No fim, `c[x]` diz quantos elementos têm
+a chave `x`. Com 8 avaliações de notas 3, 1, 3, 2, 1, 4, 0 e 3, o vetor fica
+`c = {1, 2, 1, 3, 1}`.
 
-O segundo laço **acumula**: cada `c[x]` passa a valer a soma dele com todos os
-anteriores, ou seja, quantos elementos têm chave **menor ou igual** a `x`. O
-vetor do exemplo vira `{1, 3, 4, 7, 8}`. Esse número diz onde termina o bloco
-de cada chave na saída: 7 avaliações têm até 3 estrelas, então as três de 3
-estrelas ocupam as posições 4, 5 e 6 (CORMEN et al., 2024, cap. 8).
+O segundo laço **acumula**. Cada `c[x]` passa a valer a soma dele com todos os anteriores. Quer
+dizer, `c[x]` passa a dizer quantos elementos têm chave **menor ou igual** a `x`. O vetor do
+exemplo vira `{1, 3, 4, 7, 8}`. Esse número diz onde termina o bloco de cada chave na saída.
+Como 7 avaliações têm até 3 estrelas, as três de 3 estrelas ocupam as posições 4, 5 e 6 (CORMEN
+et al., 2024, cap. 8).
 
-O terceiro laço **distribui**. Ele percorre a entrada **de trás para a frente**
-e, para cada elemento de chave `x`, faz `c[x]--` e grava o elemento em
-`saida[c[x]]`, a última vaga livre do bloco de `x`. O decremento faz o próximo
-elemento com a mesma chave ocupar a vaga logo antes.
+O terceiro laço **distribui**. Ele passa pela entrada **de trás para a frente**. Para cada
+elemento de chave `x`, ele faz `c[x]--` e grava o elemento em `saida[c[x]]`, que é a última vaga
+livre do bloco de `x`. Por causa do decremento, o próximo elemento com a mesma chave ocupa a
+vaga logo antes.
 
-Andar de trás para a frente tem um motivo. O último elemento de chave `x` na
-entrada pega a última vaga do bloco, o penúltimo pega a anterior, e assim por
-diante. Entre chaves iguais, a ordem da entrada se mantém, e por isso o
-counting sort é **estável** (SEDGEWICK; WAYNE, 2011). Isso importa quando a
-chave vem junto com outros dados, como o código da avaliação, e importa ainda
-mais para o radix sort do assunto 0121, que depende dessa propriedade.
+Andar de trás para a frente tem um motivo. O último elemento de chave `x` na entrada pega a
+última vaga do bloco, o penúltimo pega a anterior, e assim por diante. Entre chaves iguais, a
+ordem da entrada se mantém. Por isso o counting sort é **estável** (SEDGEWICK; WAYNE, 2011).
+Isso importa quando a chave vem junto com outros dados, como o código da avaliação. Importa
+ainda mais para o radix sort do assunto 0121, que depende dessa propriedade.
 
-O custo é Θ(n + k): os laços que andam pela entrada fazem `n` passos, e o que
-acumula faz `k`. Quando `k` é da ordem de `n` ou menor, o total é Θ(n), linear
-(CORMEN et al., 2024, cap. 8). O preço é memória. O counting sort não ordena
-no lugar: precisa de `k` contadores e de um vetor de saída com `n` elementos
-(LINTZMAYER; MOTA, 2023). Com chaves de 0 a 1 bilhão, o vetor `c` teria 4 GB,
-e o `k` dominaria tudo. Por isso ele só vale para chaves num intervalo curto.
+O custo é Θ(n + k). Os laços que passam pela entrada fazem `n` passos, e o que acumula faz `k`.
+Quando `k` é da ordem de `n` ou menor, o total é Θ(n), linear (CORMEN et al., 2024, cap. 8). O
+preço é memória. O counting sort não ordena no lugar: ele precisa de `k` contadores e de um
+vetor de saída com `n` elementos (LINTZMAYER; MOTA, 2023). Com chaves de 0 a 1 bilhão, o vetor
+`c` teria 4 GB, e o `k` pesaria mais que o `n` no custo. Por isso ele só serve para chaves num
+intervalo curto.
 
 > [!WARNING]
-> Com o terceiro laço da frente para trás, os empates saem **invertidos**, sem
-> erro. E a chave tem que caber em `c`: a nota 5 ou -1 vira `c[5]` ou `c[-1]`,
-> escrita fora do vetor.
+> Com o terceiro laço da frente para trás, os empates saem **invertidos**, e nenhum erro
+> aparece. E a chave tem que caber em `c`: a nota 5 ou -1 vira `c[5]` ou `c[-1]`, que é escrita
+> fora do vetor.
 
-### Exemplos de uso
+### Exemplo
 
 Oito avaliações de uma lanchonete (A a H, de 0 a 4 estrelas) vão para a ordem
 de nota. Os pedidos de 3 estrelas (A, C e H, em verde) chegam à saída na ordem
@@ -584,15 +381,15 @@ int main(void) {
 // ordenado:  G0 B1 E1 D2 A3 C3 H3 F4
 ```
 
-Os três laços são sequenciais: dois andam pelos n elementos e um pelas k
-chaves, então o custo é **Θ(n + k)**:
+Os três laços rodam um depois do outro. Dois passam pelos n elementos e um pelas k chaves, então
+o custo é **Θ(n + k)**:
 
 <p align="center"><img src="material/0120-fluxograma.svg" alt="Fluxograma: Counting sort" width="459"></p>
 
 #### Passo a passo
 
-O terceiro laço, com o acumulado `1 3 4 7 8` no começo. Cada linha usa uma
-vaga e diminui o contador da nota:
+Este é o terceiro laço, com o acumulado `1 3 4 7 8` no começo. Cada linha usa uma vaga e diminui
+o contador da nota:
 
 | i | pedido | c[x] antes | vai para | c depois |
 | --- | --- | --- | --- | --- |
@@ -607,129 +404,10 @@ vaga e diminui o contador da nota:
 
 No fim, cada `c[x]` aponta para o **começo** do bloco de `x`.
 
-**Exemplo A239 · Temperaturas abaixo de zero**
+Mais exemplos para rodar:
 
-```c
-#include <stdio.h>
-#include <stdlib.h>
-
-// versão curta: só números, sem registros junto. A chave pode ser negativa,
-// então o índice do contador é (valor - menor)
-int ordena_temperaturas(int v[], int n) {
-    int menor = v[0], maior = v[0];
-    for (int i = 1; i < n; i++) {
-        if (v[i] < menor) {
-            menor = v[i];
-        }
-        if (v[i] > maior) {
-            maior = v[i];
-        }
-    }
-    int k = maior - menor + 1;           // quantos valores possíveis
-    int *c = calloc(k, sizeof(int));     // calloc já zera os contadores
-    if (c == NULL) {
-        return 0;
-    }
-    for (int i = 0; i < n; i++) {
-        c[v[i] - menor]++;               // -3 vai para c[0], -2 para c[1]...
-    }
-    int pos = 0;
-    for (int x = 0; x < k; x++) {        // reescreve cada valor c[x] vezes
-        for (int r = 0; r < c[x]; r++) {
-            v[pos++] = x + menor;
-        }
-    }
-    free(c);
-    return k;
-}
-
-int main(void) {
-    // mínimas de 14 madrugadas de julho numa cidade serrana, em graus
-    int minimas[] = {4, -2, 7, 0, -3, 4, 9, 1, -2, 4, 12, 0, 3, -1};
-    int n = 14;
-
-    int k = ordena_temperaturas(minimas, n);
-    printf("%d leituras, %d contadores\n", n, k);
-    for (int i = 0; i < n; i++) {
-        printf(i == 0 ? "%d" : " %d", minimas[i]);
-    }
-    printf("\nmediana: entre %d e %d graus\n", minimas[n / 2 - 1], minimas[n / 2]);
-    return 0;
-}
-// Saída:
-// 14 leituras, 16 contadores
-// -3 -2 -2 -1 0 0 1 3 4 4 4 7 9 12
-// mediana: entre 1 e 3 graus
-//
-// De -3 a 12 são 16 valores possíveis: o vetor c tem 16 contadores, mesmo
-// que só 10 temperaturas diferentes apareçam. Sem o "- menor", o -3 viraria
-// c[-3], uma escrita antes do começo do vetor.
-```
-
-```bash
-gcc ~/LPEDC/material/A239.c -o ~/LPEDC/material/A239 && ~/LPEDC/material/A239
-```
-
-**Exemplo A240 · A chamada pela inicial**
-
-```c
-#include <stdio.h>
-
-#define LETRAS 26
-
-// a chave não precisa ser um campo pronto: aqui é a inicial do nome,
-// convertida em 0..25
-int chave(const char *nome) {
-    return nome[0] - 'A';
-}
-
-void por_inicial(const char *v[], const char *saida[], int n) {
-    int c[LETRAS] = {0};
-    for (int i = 0; i < n; i++) {
-        c[chave(v[i])]++;
-    }
-    for (int x = 1; x < LETRAS; x++) {
-        c[x] += c[x - 1];
-    }
-    for (int i = n - 1; i >= 0; i--) {
-        saida[--c[chave(v[i])]] = v[i];  // só o ponteiro é copiado
-    }
-}
-
-int main(void) {
-    // ordem de inscrição na escolinha de futebol
-    const char *inscritos[] = {"Mateus", "Bruna", "Lucas", "Beatriz", "Murilo", "Ana",
-                               "Lara", "Bento", "Miguel", "Alice"};
-    const char *chamada[10];
-    int n = 10;
-
-    por_inicial(inscritos, chamada, n);
-    char letra = ' ';
-    for (int i = 0; i < n; i++) {
-        if (chamada[i][0] != letra) {    // começou um bloco novo
-            letra = chamada[i][0];
-            printf("%s%c:", i == 0 ? "" : "\n", letra);
-        }
-        printf(" %s", chamada[i]);
-    }
-    printf("\n");
-    return 0;
-}
-// Saída:
-// A: Ana Alice
-// B: Bruna Beatriz Bento
-// L: Lucas Lara
-// M: Mateus Murilo Miguel
-//
-// As iniciais estão em ordem, mas dentro de cada letra os nomes seguem a
-// ordem de inscrição: Ana veio antes de Alice, então continua antes. O
-// counting sort ordena por UMA chave e não mexe no resto. Para a ordem
-// alfabética completa, é preciso ordenar letra por letra: é o radix sort.
-```
-
-```bash
-gcc ~/LPEDC/material/A240.c -o ~/LPEDC/material/A240 && ~/LPEDC/material/A240
-```
+- [`A239.c`](material/A239.c): Temperaturas abaixo de zero
+- [`A240.c`](material/A240.c): A chamada pela inicial
 
 ### Exercícios
 
@@ -822,66 +500,59 @@ a:9 o:7 r:7 e:4 i:3 u:3 d:2 b:1 c:1 f:1 h:1 m:1 n:1 p:1 t:1 v:1
 
 ### Conceito
 
-O counting sort do assunto 0120 é linear, mas só para chaves num intervalo
-curto. Números de pedido de 0 a 999 já pedem 1000 contadores; CPFs pediriam
-100 bilhões. O radix sort contorna o problema quebrando cada número em
-dígitos, e cada dígito tem só 10 valores possíveis.
+O counting sort do assunto 0120 é linear, mas só para chaves num intervalo curto. Números de
+pedido de 0 a 999 já pedem 1000 contadores. CPFs pediriam 100 bilhões. O radix sort resolve isso
+quebrando cada número em dígitos, porque cada dígito tem só 10 valores possíveis.
 
-A ideia vem de antes dos computadores. Nos censos antigos, cada pessoa virava
-um cartão perfurado, e uma máquina **classificadora** jogava cada cartão num
-de 10 escaninhos, do 0 ao 9, conforme o furo de uma coluna. O operador juntava
-os escaninhos na ordem, sem misturar, e passava o maço de novo pela coluna
-seguinte. Ele começava pela coluna **menos** significativa (KNUTH, 1998).
+A ideia vem de antes dos computadores. Nos censos antigos, cada pessoa virava um cartão
+perfurado. Uma máquina **classificadora** jogava cada cartão num de 10 escaninhos, do 0 ao 9,
+conforme o furo de uma coluna. O operador juntava os escaninhos na ordem, sem misturar, e
+passava o maço de novo pela coluna seguinte. Ele começava pela coluna **menos** significativa
+(KNUTH, 1998).
 
-O **radix sort**, ou ordenação digital, faz o mesmo com números: ordena todos
-pelo dígito das unidades, depois pelo das dezenas, depois pelo das centenas,
-até o dígito mais alto do maior número. Cada passada olha um único dígito
-(CORMEN et al., 2024, cap. 8). Começar pelo dígito menos significativo se
-chama **LSD**, do inglês *least significant digit*.
+O **radix sort**, ou ordenação digital, faz o mesmo com números. Primeiro ele ordena todos pelo
+dígito das unidades. Depois pelo das dezenas, depois pelo das centenas, até o dígito mais alto
+do maior número. Cada passada olha um dígito só (CORMEN et al., 2024, cap. 8). Começar pelo
+dígito menos significativo se chama **LSD**, do inglês *least significant digit*.
 
-Cada passada é um counting sort com chaves de 0 a 9. Falta só extrair o
-dígito. O dígito de `x` na casa `exp`, que vale 1, 10, 100 e assim por diante,
-é `(x / exp) % 10`: a divisão inteira joga fora as casas da direita, e o resto
-por 10 guarda só a última que sobrou. Para `x = 251` e `exp = 10`, `251 / 10`
-dá 25, e `25 % 10` dá 5, o dígito das dezenas (SEDGEWICK, 1998, cap. 10).
+Cada passada é um counting sort com chaves de 0 a 9. Falta só pegar o dígito. A casa é indicada
+por `exp`, que vale 1, 10, 100 e assim por diante. O dígito de `x` na casa `exp` é
+`(x / exp) % 10`. A divisão inteira joga fora as casas da direita, e o resto por 10 fica só com
+a última casa que sobrou. Para `x = 251` e `exp = 10`, `251 / 10` dá 25, e `25 % 10` dá 5, o
+dígito das dezenas (SEDGEWICK, 1998, cap. 10).
 
-O que faz tudo funcionar é a estabilidade. Cada passada **precisa ser estável**:
-números com o mesmo dígito na passada atual têm de ficar na ordem que a
-passada anterior deu a eles (CORMEN et al., 2024, cap. 8). Veja o 807 e o 830.
-Na passada das dezenas, o 807 (dezena 0) fica antes do 830 (dezena 3). Na
-passada das centenas, os dois têm 8. A estabilidade mantém o 807 na frente, e
-o resultado sai certo. Se a passada não fosse estável, ela poderia desfazer o
-trabalho das anteriores. O counting sort com o laço de distribuição de trás
-para a frente garante isso.
+O radix sort só funciona por causa da estabilidade. Cada passada **precisa ser estável**:
+números com o mesmo dígito na passada atual têm de ficar na ordem que a passada anterior deu a
+eles (CORMEN et al., 2024, cap. 8). Veja o 807 e o 830. Na passada das dezenas, o 807 (dezena 0)
+fica antes do 830 (dezena 3). Na passada das centenas, os dois têm 8. A estabilidade mantém o
+807 na frente, e o resultado sai certo. Se a passada não fosse estável, ela poderia desfazer o
+trabalho das anteriores. O counting sort com o laço de distribuição de trás para a frente
+garante a estabilidade.
 
-O custo se conta por passada. Com `d` dígitos e base `b` (10, no caso
-decimal), cada passada é um counting sort de custo O(n + b), e o total é
-**O(d · (n + b))**. Para números de tamanho fixo, `d` é uma constante, e o
-radix sort é linear (CORMEN et al., 2024, cap. 8). O Cormen vai além e mostra
-que, para chaves de `b` bits (aqui `b` conta bits, não é a base) quebradas em
-dígitos de `r` bits, o custo é Θ((b/r)(n + 2^r)), e a melhor escolha de `r`
-fica perto de log₂ n.
+O custo é contado por passada. Com `d` dígitos e base `b` (10, no caso decimal), cada passada é
+um counting sort de custo O(n + b). O total é **O(d · (n + b))**. Para números de tamanho fixo,
+`d` é uma constante, e o radix sort é linear (CORMEN et al., 2024, cap. 8). O Cormen mostra
+também o caso de chaves de `b` bits quebradas em dígitos de `r` bits (aqui `b` conta bits, não é
+a base). Nesse caso o custo é Θ((b/r)(n + 2^r)), e a melhor escolha de `r` fica perto de log₂ n.
 
-A base não precisa ser 10. Em C, a escolha natural é a **base 256**, em que
-cada "dígito" é um byte. O byte número `b` de `x` sai com os operadores bit a
-bit do assunto 0065: `(x >> 8 * b) & 0xFF`, que desloca o byte desejado para
-a direita e apaga o resto. Um `int` de 32 bits tem 4 bytes, e o radix sort
-faz só 4 passadas, cada uma com `c[256]` (KERNIGHAN; RITCHIE, 1989).
+A base não precisa ser 10. Em C, a escolha natural é a **base 256**, em que cada "dígito" é um
+byte. Você pega o byte número `b` de `x` com os operadores bit a bit do assunto 0065:
+`(x >> 8 * b) & 0xFF`. Essa conta desloca o byte desejado para a direita e apaga o resto. Um
+`int` de 32 bits tem 4 bytes, então o radix sort faz só 4 passadas, cada uma com `c[256]`
+(KERNIGHAN; RITCHIE, 1989).
 
-Em nenhum momento o radix sort pergunta se um número é menor que outro: ele
-só lê dígitos e os usa como índice. Por isso escapa do limite de n log n da
-ordenação por comparação (SZWARCFITER; MARKENZON, 2010).
+O radix sort nunca pergunta se um número é menor que outro. Ele só lê dígitos e os usa como
+índice. Por isso ele escapa do limite de n log n da ordenação por comparação (SZWARCFITER;
+MARKENZON, 2010).
 
 > [!WARNING]
-> Se a passada distribuir da frente para trás, os empates se invertem e o
-> resultado sai fora de ordem, sem erro. O número de passadas vem do **maior**
-> elemento, não do primeiro.
+> Se a passada distribuir da frente para trás, os empates se invertem e o resultado sai fora de
+> ordem, sem nenhum erro. O número de passadas vem do **maior** elemento, não do primeiro.
 
-### Exemplos de uso
+### Exemplo
 
-Oito números de pedido, de 047 a 830, ordenados em três passadas. Em amarelo,
-o 807 e o 830: a passada das dezenas põe o 807 na frente, e a das centenas
-respeita essa ordem:
+Oito números de pedido, de 047 a 830, são ordenados em três passadas. Em amarelo estão o 807 e
+o 830. A passada das dezenas põe o 807 na frente, e a das centenas respeita essa ordem:
 
 <p align="center"><img src="material/0121-ideia.svg" alt="Diagrama da ideia: Radix sort" width="858"></p>
 
@@ -950,8 +621,8 @@ int main(void) {
 // exp = 100: 047 074 216 251 509 553 807 830
 ```
 
-O laço para quando `exp` passa do maior número: com 830, são três passadas
-(`exp` = 1, 10, 100), e `830 / 1000` dá 0:
+O laço para quando `exp` passa do maior número. Com 830, são três passadas (`exp` = 1, 10, 100),
+e `830 / 1000` dá 0:
 
 <p align="center"><img src="material/0121-fluxograma.svg" alt="Fluxograma: Radix sort" width="601"></p>
 
@@ -968,147 +639,10 @@ Contagem por dígito: 0 → 2, 1 → 1, 3 → 1, 4 → 1, 5 → 2, 7 → 1. Os b
 na saída ficam `807 509 | 216 | 830 | 047 | 251 553 | 074`. No bloco do 0, o
 807 vem antes do 509 porque já vinha antes.
 
-**Exemplo A241 · Placas de carro, letra por letra**
+Mais exemplos para rodar:
 
-```c
-#include <stdio.h>
-#include <string.h>
-
-#define TAM 7 // placa no padrão Mercosul: ABC1D23
-
-// counting sort estável dos ponteiros pela letra da posição pos
-void passada(const char *v[], const char *aux[], int n, int pos) {
-    int c[256] = {0};
-    for (int i = 0; i < n; i++) {
-        c[(unsigned char) v[i][pos]]++;
-    }
-    for (int x = 1; x < 256; x++) {
-        c[x] += c[x - 1];
-    }
-    for (int i = n - 1; i >= 0; i--) {
-        unsigned char x = (unsigned char) v[i][pos];
-        aux[--c[x]] = v[i];
-    }
-    memcpy(v, aux, n * sizeof(const char *)); // copia os ponteiros de volta
-}
-
-int main(void) {
-    const char *placas[] = {"RIO2A18", "BRA0S17", "RIO1B99", "SPX3C40", "BRA0S09", "MGA7E21"};
-    const char *aux[6];
-    int n = 6;
-
-    for (int pos = TAM - 1; pos >= 0; pos--) { // da última letra para a primeira
-        passada(placas, aux, n, pos);
-        printf("posição %d:", pos);
-        for (int i = 0; i < n; i++) {
-            printf(" %s", placas[i]);
-        }
-        printf("\n");
-    }
-    return 0;
-}
-// Saída:
-// posição 6: SPX3C40 MGA7E21 BRA0S17 RIO2A18 RIO1B99 BRA0S09
-// posição 5: BRA0S09 BRA0S17 RIO2A18 MGA7E21 SPX3C40 RIO1B99
-// posição 4: RIO2A18 RIO1B99 SPX3C40 MGA7E21 BRA0S09 BRA0S17
-// posição 3: BRA0S09 BRA0S17 RIO1B99 RIO2A18 SPX3C40 MGA7E21
-// posição 2: BRA0S09 BRA0S17 MGA7E21 RIO1B99 RIO2A18 SPX3C40
-// posição 1: MGA7E21 RIO1B99 RIO2A18 SPX3C40 BRA0S09 BRA0S17
-// posição 0: BRA0S09 BRA0S17 MGA7E21 RIO1B99 RIO2A18 SPX3C40
-//
-// Sete passadas, uma por posição, sempre da direita para a esquerda. Repare
-// em BRA0S09 e BRA0S17: só diferem na posição 5, e quem decidiu a ordem dos
-// dois foi a passada da posição 5. As passadas seguintes os viram empatados
-// e, por estabilidade, não mexeram. Para strings de tamanhos diferentes, o
-// radix LSD não serve direto: seria preciso completar as curtas.
-```
-
-```bash
-gcc ~/LPEDC/material/A241.c -o ~/LPEDC/material/A241 && ~/LPEDC/material/A241
-```
-
-**Exemplo A242 · Um byte por passada**
-
-```c
-#include <stdio.h>
-#include <stdlib.h>
-#include <stdint.h>
-
-#define N 200000
-
-// radix sort de inteiros sem sinal de 32 bits, em base 256: 4 passadas
-void radix_256(uint32_t v[], uint32_t aux[], int n) {
-    for (int b = 0; b < 4; b++) {
-        int desloca = 8 * b;            // byte 0: bits 0-7; byte 3: bits 24-31
-        int c[256] = {0};
-        for (int i = 0; i < n; i++) {
-            c[(v[i] >> desloca) & 0xFF]++;
-        }
-        for (int x = 1; x < 256; x++) {
-            c[x] += c[x - 1];
-        }
-        for (int i = n - 1; i >= 0; i--) {
-            aux[--c[(v[i] >> desloca) & 0xFF]] = v[i];
-        }
-        uint32_t *t = v;                // em vez de copiar de volta, troca
-        v = aux;                        // os papéis dos dois vetores
-        aux = t;
-    }
-    // 4 trocas (um número par): o resultado terminou no vetor original
-}
-
-int main(void) {
-    uint32_t x = 3000000000u;
-    printf("%u em hexadecimal: %08X\n", (unsigned) x, (unsigned) x);
-    for (int b = 0; b < 4; b++) {
-        printf("  byte %d: %3u\n", b, (unsigned) ((x >> 8 * b) & 0xFF));
-    }
-
-    uint32_t *v = malloc(N * sizeof(uint32_t));
-    uint32_t *aux = malloc(N * sizeof(uint32_t));
-    if (v == NULL || aux == NULL) {
-        free(v);
-        free(aux);
-        return 1;
-    }
-    uint32_t semente = 7;
-    for (int i = 0; i < N; i++) {
-        semente = semente * 1664525u + 1013904223u; // números de 32 bits
-        v[i] = semente;
-    }
-
-    radix_256(v, aux, N);
-    int ordenado = 1;
-    for (int i = 1; i < N; i++) {
-        if (v[i - 1] > v[i]) {
-            ordenado = 0;
-        }
-    }
-    printf("%d números, 4 passadas de %d: ordenado? %s\n", N, N, ordenado ? "sim" : "não");
-    printf("menor: %u, maior: %u\n", (unsigned) v[0], (unsigned) v[N - 1]);
-    free(v);
-    free(aux);
-    return 0;
-}
-// Saída:
-// 3000000000 em hexadecimal: B2D05E00
-//   byte 0:   0
-//   byte 1:  94
-//   byte 2: 208
-//   byte 3: 178
-// 200000 números, 4 passadas de 200000: ordenado? sim
-// menor: 4403, maior: 4294950843
-//
-// Cada passada olha um byte: B2 D0 5E 00 são 178, 208, 94 e 0. O byte 0 (o
-// menos significativo) vem primeiro, como as unidades na base 10. Não há
-// divisão nem resto, só deslocamento e máscara, e o número de passadas não
-// depende dos valores: são sempre 4 para 32 bits. A troca de ponteiros no
-// fim de cada passada economiza a cópia de 200000 números.
-```
-
-```bash
-gcc ~/LPEDC/material/A242.c -o ~/LPEDC/material/A242 && ~/LPEDC/material/A242
-```
+- [`A241.c`](material/A241.c): Placas de carro, letra por letra
+- [`A242.c`](material/A242.c): Um byte por passada
 
 ### Exercícios
 
@@ -1201,67 +735,64 @@ com a chave: -2147483648 -150000 -98000 -7 0 7 3200 98000 2147483647
 
 ### Conceito
 
-O counting sort e o radix sort ordenam inteiros. Notas de prova como 6,4 e
-7,85, preços em reais e medidas de sensor são números reais, e não servem de
-índice de vetor. O bucket sort leva a ideia de "o valor diz onde o elemento
-vai" para esses números, desde que você conheça o intervalo em que eles caem.
+O counting sort e o radix sort ordenam inteiros. Notas de prova como 6,4 e 7,85, preços em reais
+e medidas de sensor são números reais, e não servem de índice de vetor. O bucket sort usa a
+mesma ideia, "o valor diz onde o elemento vai", com esses números. A condição é você conhecer o
+intervalo em que eles caem.
 
-Pense na secretária de uma escola com uma pilha de provas corrigidas, de nota
-0 a 10. Ela separa 10 envelopes, um para cada nota inteira, e joga cada prova
-no envelope da parte inteira da nota: a de 6,4 vai para o envelope 6. Depois
-arruma cada envelope, que tem poucas provas, e empilha os envelopes em ordem.
-Esse é o **bucket sort**, ou ordenação por baldes. Ele divide o intervalo dos
-valores em **faixas** de mesmo tamanho e dá a cada faixa um **balde** (CORMEN
-et al., 2024, cap. 8).
-
-O algoritmo tem três passos. Primeiro, joga cada elemento no balde da sua
-faixa: para notas de 0 a 10 com 10 baldes, o balde de `x` é `(int) x`, a parte
-inteira. Como o intervalo [0, 10] é fechado, a nota 10,0 pediria um décimo
-primeiro balde: use 11 baldes ou trate o máximo à parte. Segundo, ordena cada
-balde, que tem poucos elementos. Terceiro, **concatena** os baldes, do
-primeiro ao último, e o resultado sai em ordem (CORMEN et al., 2024, cap. 8).
-
-O passo três só funciona porque a função que escolhe o balde **preserva a
-ordem**: se `x < y`, o balde de `x` vem antes do balde de `y` ou é o mesmo.
-Tudo o que está no balde 2 é menor que tudo o que está no balde 4, então
-juntar os baldes em sequência não desarruma nada. A literatura chama essa
-escolha de **cálculo de endereço**: o valor calcula a posição aproximada em
-que o elemento vai ficar (TENENBAUM; LANGSAM; AUGENSTEIN, 1995, cap. 6). Uma função
-que não preserva a ordem, como o resto da divisão das tabelas hash do módulo
-15, espalharia os valores e estragaria o resultado.
-
-Cada balde é uma **lista encadeada** (assunto 0076), porque não dá para saber
-de antemão quantos elementos cada um vai receber. O segundo passo pode até
-sumir: se cada elemento entra na lista do balde já na posição certa, como na
-lista ordenada do assunto 0078, o balde nasce em ordem (ROVAI, 2018). Para a
-ordenação ser estável, o elemento novo entra depois dos iguais que já estão
-lá. Cada nó custa um `malloc`, e cada `malloc` pede o seu `free`; o código do
-exemplo libera cada nó logo depois de copiar o valor para a saída. Com 1
-milhão de valores, fica mais rápido contar antes quantos vão para cada balde
-e usar um vetor só, como no counting sort do assunto 0120.
-
-O custo depende de como os valores se espalham. Se eles estão bem
-distribuídos pelo intervalo e há uns `n` baldes, cada balde recebe em média
-um elemento, e ordenar baldes quase vazios é barato. O Cormen faz essa conta
-supondo `n` valores **uniformes** em [0, 1), ou seja, qualquer trecho do
-intervalo tem a mesma chance de receber um valor, e `n` baldes, com `x` indo
-para o balde ⌊n · x⌋. Nessas condições, o custo esperado é Θ(n) (CORMEN et
+Pense na secretária de uma escola com uma pilha de provas corrigidas, de nota 0 a 10. Ela separa
+10 envelopes, um para cada nota inteira. Ela põe cada prova no envelope da parte inteira da
+nota: a de 6,4 vai para o envelope 6. Depois arruma cada envelope, que tem poucas provas, e
+empilha os envelopes em ordem. Esse é o **bucket sort**, ou ordenação por baldes. Ele divide o
+intervalo dos valores em **faixas** de mesmo tamanho e dá a cada faixa um **balde** (CORMEN et
 al., 2024, cap. 8).
 
-O pior caso aparece quando a suposição falha. Se todos os valores caem no
-mesmo balde, sobra um único balde com `n` elementos, e ordenar esse balde por
-inserção custa O(n²) (CORMEN et al., 2024, cap. 8). Uma turma em que todo
-mundo tirou entre 5 e 6 enche o envelope 5 e deixa os outros vazios.
+O algoritmo tem três passos (CORMEN et al., 2024, cap. 8):
+
+1. Põe cada elemento no balde da sua faixa. Para notas de 0 a 10 com 10 baldes, o balde de `x` é
+   `(int) x`, a parte inteira. Como o intervalo [0, 10] é fechado, a nota 10,0 pediria um décimo
+   primeiro balde. Use 11 baldes ou trate o máximo em separado.
+2. Ordena cada balde, que tem poucos elementos.
+3. **Concatena** os baldes, quer dizer, junta do primeiro ao último. O resultado sai em ordem.
+
+O passo 3 só funciona porque a função que escolhe o balde **preserva a ordem**: se `x < y`, o
+balde de `x` vem antes do balde de `y` ou é o mesmo. Tudo o que está no balde 2 é menor que tudo
+o que está no balde 4. Então juntar os baldes em sequência não tira nada do lugar. Na
+literatura, essa escolha se chama **cálculo de endereço**: o valor calcula a posição aproximada
+em que o elemento vai ficar (TENENBAUM; LANGSAM; AUGENSTEIN, 1995, cap. 6). Uma função que não
+preserva a ordem, como o resto da divisão das tabelas hash do módulo 15, espalharia os valores,
+e o resultado sairia fora de ordem.
+
+Cada balde é uma **lista encadeada** (assunto 0076), porque você não sabe antes quantos
+elementos cada um vai receber. O segundo passo pode até sumir. Se cada elemento entra na lista
+do balde já na posição certa, como na lista ordenada do assunto 0078, o balde já fica em ordem
+(ROVAI, 2018). Para a ordenação ser estável, o elemento novo entra depois dos iguais que já
+estão lá. Cada nó custa um `malloc`, e cada `malloc` pede o seu `free`. O código do exemplo
+libera cada nó logo depois de copiar o valor para a saída. Com 1 milhão de valores, fica mais
+rápido contar antes quantos vão para cada balde e usar um vetor só, como no counting sort do
+assunto 0120.
+
+O custo depende de como os valores se espalham. Se eles estão bem distribuídos pelo intervalo e
+há uns `n` baldes, cada balde recebe em média um elemento. Ordenar baldes quase vazios é barato.
+O Cormen faz essa conta com duas suposições. A primeira: são `n` valores **uniformes** em [0,
+1), quer dizer, qualquer trecho do intervalo tem a mesma chance de receber um valor. A segunda:
+há `n` baldes, e `x` vai para o balde ⌊n · x⌋. Nessas condições, o custo esperado é Θ(n) (CORMEN
+et al., 2024, cap. 8).
+
+O pior caso aparece quando a suposição falha. Se todos os valores caem no mesmo balde, sobra um
+único balde com `n` elementos. Ordenar esse balde por inserção custa O(n²) (CORMEN et al., 2024,
+cap. 8). Uma turma em que todo mundo tirou entre 5 e 6 enche o envelope 5 e deixa os outros
+vazios.
 
 > [!WARNING]
-> O índice do balde tem que caber no vetor: a nota 10,0 dá `baldes[10]`, que
-> não existe, e por isso o exemplo a põe no último balde. O bucket sort precisa
-> **conhecer o intervalo**; valor fora da faixa escreve fora do vetor.
+> O índice do balde tem que caber no vetor. A nota 10,0 dá `baldes[10]`, que não existe, e por
+> isso o exemplo a põe no último balde. O bucket sort precisa **conhecer o intervalo**: um valor
+> fora da faixa escreve fora do vetor.
 
-### Exemplos de uso
+### Exemplo
 
-A secretária da escola joga cada prova no envelope da sua nota inteira (a de
-6,4 vai para o 6). Três notas caem no balde 2 e quatro baldes ficam vazios:
+A secretária da escola põe cada prova no envelope da sua nota inteira (a de 6,4 vai para o 6).
+Três notas caem no balde 2, e quatro baldes ficam vazios:
 
 <p align="center"><img src="material/0122-ideia.svg" alt="Diagrama da ideia: Bucket sort" width="858"></p>
 
@@ -1349,186 +880,10 @@ O custo escondido está no `insere_ordenado`, que anda pela lista do balde:
 
 <p align="center"><img src="material/0122-fluxograma.svg" alt="Fluxograma: Bucket sort" width="529"></p>
 
-**Exemplo A243 · Quando todo mundo cai no mesmo balde**
+Mais exemplos para rodar:
 
-```c
-#include <stdio.h>
-#include <stdlib.h>
-
-#define N 1000
-
-typedef struct No {
-    double valor;
-    struct No *prox;
-} No;
-
-static long comparacoes;
-static unsigned semente;
-
-// número entre 0 e 1 (sem chegar a 1), sempre a mesma sequência
-double sorteia(void) {
-    semente = semente * 1103515245u + 12345u;
-    return ((semente >> 8) % 1000000) / 1000000.0;
-}
-
-No *insere_ordenado(No *lista, double x) {
-    No *novo = malloc(sizeof(No));
-    if (novo == NULL) {
-        exit(1);
-    }
-    novo->valor = x;
-    No **p = &lista;                  // ponteiro para o elo que vai mudar
-    while (*p != NULL) {
-        comparacoes++;
-        if ((*p)->valor > x) {
-            break;
-        }
-        p = &(*p)->prox;
-    }
-    novo->prox = *p;
-    *p = novo;
-    return lista;
-}
-
-// n baldes para notas de 0 a 10: cada balde cobre uma faixa de 10 / n
-void bucket_sort(double v[], int n, int *maior_balde) {
-    No **baldes = calloc(n, sizeof(No *));
-    int *tamanho = calloc(n, sizeof(int));
-    if (baldes == NULL || tamanho == NULL) {
-        exit(1);
-    }
-    for (int i = 0; i < n; i++) {
-        int b = (int) (v[i] / 10.0 * n);
-        baldes[b] = insere_ordenado(baldes[b], v[i]);
-        tamanho[b]++;
-    }
-    *maior_balde = 0;
-    int k = 0;
-    for (int b = 0; b < n; b++) {
-        if (tamanho[b] > *maior_balde) {
-            *maior_balde = tamanho[b];
-        }
-        while (baldes[b] != NULL) {
-            No *p = baldes[b];
-            v[k++] = p->valor;
-            baldes[b] = p->prox;
-            free(p);
-        }
-    }
-    free(baldes);
-    free(tamanho);
-}
-
-void testa(const char *nome, double base, double largura) {
-    double v[N];
-    semente = 42;
-    for (int i = 0; i < N; i++) {
-        v[i] = base + largura * sorteia();
-    }
-    comparacoes = 0;
-    int maior;
-    bucket_sort(v, N, &maior);
-    printf("%-22s %7ld comparações, maior balde com %3d notas\n", nome, comparacoes, maior);
-}
-
-int main(void) {
-    testa("notas de 0 a 10:", 0.0, 10.0);
-    testa("notas de 5 a 6:", 5.0, 1.0);
-    testa("notas de 5,0 a 5,01:", 5.0, 0.01);
-    return 0;
-}
-// Saída:
-// notas de 0 a 10:           469 comparações, maior balde com   6 notas
-// notas de 5 a 6:           3237 comparações, maior balde com  18 notas
-// notas de 5,0 a 5,01:    243539 comparações, maior balde com 1000 notas
-//
-// Os mesmos 1000 baldes, três distribuições. Espalhadas de 0 a 10, as notas
-// caem em média uma por balde e o total é menos de meia comparação por nota.
-// Concentradas entre 5 e 6, só 100 baldes trabalham. Entre 5,0 e 5,01, todas
-// caem no balde 500 e sobra um insertion sort de 1000 elementos: perto de
-// n²/4 comparações. O insere_ordenado usa um ponteiro para ponteiro (No **)
-// para não tratar o começo da lista como caso especial.
-```
-
-```bash
-gcc ~/LPEDC/material/A243.c -o ~/LPEDC/material/A243 && ~/LPEDC/material/A243
-```
-
-**Exemplo A244 · Baldes sem lista encadeada**
-
-```c
-#include <stdio.h>
-
-#define NB 10 // faixas etárias: 0-9, 10-19, ..., 90-99
-
-// insertion sort só no pedaço v[ini..fim-1]
-void insertion(int v[], int ini, int fim) {
-    for (int i = ini + 1; i < fim; i++) {
-        int x = v[i];
-        int j = i;
-        while (j > ini && v[j - 1] > x) {
-            v[j] = v[j - 1];
-            j--;
-        }
-        v[j] = x;
-    }
-}
-
-int main(void) {
-    // idades dos voluntários da campanha do agasalho
-    int idades[] = {34, 71, 19, 45, 38, 22, 67, 30, 18, 52, 41, 36, 25, 63, 33};
-    int n = 15;
-    int saida[15];
-
-    // 1) conta quantos caem em cada balde e acha onde cada balde começa
-    int comeco[NB + 1] = {0};
-    for (int i = 0; i < n; i++) {
-        comeco[idades[i] / 10 + 1]++;
-    }
-    for (int b = 1; b <= NB; b++) {
-        comeco[b] += comeco[b - 1];   // balde b ocupa saida[comeco[b]..comeco[b+1]-1]
-    }
-    // 2) espalha: cada um vai para a próxima vaga livre do seu balde
-    int vaga[NB];
-    for (int b = 0; b < NB; b++) {
-        vaga[b] = comeco[b];
-    }
-    for (int i = 0; i < n; i++) {
-        int b = idades[i] / 10;
-        saida[vaga[b]++] = idades[i];
-    }
-    // 3) ordena cada balde no lugar e mostra
-    for (int b = 0; b < NB; b++) {
-        insertion(saida, comeco[b], comeco[b + 1]);
-        if (comeco[b + 1] > comeco[b]) {
-            printf("%2d-%2d anos:", 10 * b, 10 * b + 9);
-            for (int i = comeco[b]; i < comeco[b + 1]; i++) {
-                printf(" %d", saida[i]);
-            }
-            printf("\n");
-        }
-    }
-    return 0;
-}
-// Saída:
-// 10-19 anos: 18 19
-// 20-29 anos: 22 25
-// 30-39 anos: 30 33 34 36 38
-// 40-49 anos: 41 45
-// 50-59 anos: 52
-// 60-69 anos: 63 67
-// 70-79 anos: 71
-//
-// Nenhum malloc: a contagem diz de antemão o tamanho de cada balde, e os
-// baldes viram pedaços vizinhos do mesmo vetor saida. É o counting sort do
-// assunto 0120 com a chave "faixa" (idade / 10) no lugar da idade, seguido de
-// um insertion sort em cada pedaço. O comeco[NB + 1] tem uma casa a mais
-// para que comeco[b + 1] marque o fim do último balde.
-```
-
-```bash
-gcc ~/LPEDC/material/A244.c -o ~/LPEDC/material/A244 && ~/LPEDC/material/A244
-```
+- [`A243.c`](material/A243.c): Quando todo mundo cai no mesmo balde
+- [`A244.c`](material/A244.c): Baldes sem lista encadeada
 
 ### Exercícios
 
@@ -1618,31 +973,28 @@ I:9 B:12 E:12 A:35 C:35 H:35 G:38 F:50 D:87
 
 ### Conceito
 
-Às vezes você não quer o vetor inteiro em ordem: quer um valor só. Ao procurar
-apartamento, você anota nove aluguéis e quer saber o "típico". A média engana,
-porque um aluguel de luxo puxa o número para cima. O valor típico é a
-**mediana**, o que fica no meio da lista quando ela está em ordem. Ordenar
-tudo para achá-la funciona, mas arruma posições que ninguém pediu e custa
-O(n log n).
+Às vezes você não quer o vetor inteiro em ordem: quer um valor só. Ao procurar apartamento, você
+anota nove aluguéis e quer saber o "típico". A média engana, porque um aluguel de luxo puxa o
+número para cima. O valor típico é a **mediana**, quer dizer, o valor que fica no meio da lista
+quando ela está em ordem. Ordenar tudo para achar a mediana funciona. Mas arruma posições que
+ninguém pediu e custa O(n log n).
 
-O problema geral se chama **seleção**: dado um vetor e um número `k`, achar o
-**k-ésimo menor** elemento, o que ocuparia a posição `k` se o vetor estivesse
-ordenado (CORMEN et al., 2024, cap. 9). Contando as posições a partir de 0,
-como em C, o mínimo é `k = 0`, o máximo é `k = n - 1` e a mediana é
-`k = n / 2`. Com 9 aluguéis, a mediana é o elemento de posição 4.
+O problema geral se chama **seleção**: dado um vetor e um número `k`, achar o **k-ésimo menor**
+elemento. É o elemento que ficaria na posição `k` se o vetor estivesse ordenado (CORMEN et al.,
+2024, cap. 9). As posições são contadas a partir de 0, como em C. Então o mínimo é `k = 0`, o
+máximo é `k = n - 1` e a mediana é `k = n / 2`. Com 9 aluguéis, a mediana é o elemento de
+posição 4.
 
-O **quickselect**, proposto por Hoare em 1961, aproveita a separação do quick
-sort, a função `separa` do assunto 0095 (HOARE, 1961). Depois de uma
-separação, o pivô fica na sua posição **final** `j`: todos os menores estão à
-esquerda dele e todos os maiores, à direita. Isso já diz muita coisa sobre o
-`k` procurado.
+O **quickselect**, proposto por Hoare em 1961, usa a separação do quick sort, a função `separa`
+do assunto 0095 (HOARE, 1961). Depois de uma separação, o pivô fica na sua posição **final**
+`j`. Todos os menores estão à esquerda dele e todos os maiores, à direita. Com isso você já sabe
+de que lado está o `k` procurado.
 
-A regra do lado sai daí. Se `j == k`, o pivô é o k-ésimo menor, e a busca
-acaba. Se `k < j`, a resposta está entre os menores, à **esquerda**, e
-tudo o que está à direita pode ser esquecido. Se `k > j`, a resposta está à
-**direita**, e a esquerda sai da conta (FEOFILOFF, 2009). Com os aluguéis, se
-o pivô cai na posição 2, a mediana (posição 4) está à direita, e os três
-primeiros nunca mais são lidos.
+A regra para escolher o lado tem três casos. Se `j == k`, o pivô é o k-ésimo menor, e a busca
+acaba. Se `k < j`, a resposta está entre os menores, à **esquerda**, e você pode esquecer tudo o
+que está à direita. Se `k > j`, a resposta está à **direita**, e a esquerda sai da conta
+(FEOFILOFF, 2009). Com os aluguéis, se o pivô cai na posição 2, a mediana (posição 4) está à
+direita. Os três primeiros nunca mais são lidos.
 
 Essa é a diferença para o quick sort, que depois de separar ordena os **dois**
 lados. O quickselect segue **um lado só**. Como não há dois ramos para
@@ -1650,37 +1002,33 @@ acompanhar, a recursão vira um laço: um `while` que encolhe o intervalo
 `[p, r]` até sobrar a resposta (FEOFILOFF, 2009). É a ideia do exercício E569,
 do módulo 13.
 
-O custo depende do pivô. Se ele cai perto do meio, cada separação descarta
-metade do que sobrou, e o trabalho total é `n + n/2 + n/4 + ...`, uma soma que
-fica abaixo de `2n`. Então o quickselect é **O(n) em média**, contra O(n log n)
-de ordenar tudo. Se o pivô cai sempre num extremo, como acontece num vetor já
-ordenado com o pivô no fim, cada separação descarta um elemento só, e o custo
-sobe para **O(n²)** (CORMEN et al., 2024, cap. 9).
+O custo depende do pivô. Se ele cai perto do meio, cada separação descarta metade do que sobrou.
+O trabalho total é `n + n/2 + n/4 + ...`, uma soma que fica abaixo de `2n`. Então o quickselect
+é **O(n) em média**, contra O(n log n) de ordenar tudo. O caso ruim é o pivô cair sempre num
+extremo, como num vetor já ordenado com o pivô no fim. Aí cada separação descarta um elemento
+só, e o custo sobe para **O(n²)** (CORMEN et al., 2024, cap. 9).
 
-Para fugir do azar, sorteie o pivô. O Cormen chama essa versão de
-`RANDOMIZED-SELECT`, e o tempo esperado dela é O(n) para qualquer entrada,
-porque nenhuma ordem dos dados força pivôs ruins sempre (CORMEN et al., 2024,
-cap. 9). Existe ainda uma garantia mais forte. O algoritmo `SELECT`, conhecido
-como **mediana das medianas**, escolhe o pivô com cuidado: divide o vetor em
-grupos de 5, acha a mediana de cada grupo e usa a mediana dessas medianas como
-pivô. Esse pivô é bom o bastante para garantir O(n) no **pior** caso (BLUM et
-al., 1973).
+Para não depender da ordem da entrada, sorteie o pivô. O Cormen chama essa versão de
+`RANDOMIZED-SELECT`. O tempo esperado dela é O(n) para qualquer entrada, porque nenhuma ordem
+dos dados força pivôs ruins sempre (CORMEN et al., 2024, cap. 9). Existe uma garantia ainda mais
+forte. O algoritmo `SELECT`, conhecido como **mediana das medianas**, escolhe o pivô em três
+passos: divide o vetor em grupos de 5, acha a mediana de cada grupo e usa a mediana dessas
+medianas como pivô. Esse pivô é bom o bastante para garantir O(n) no **pior** caso (BLUM et al.,
+1973).
 
-A memória também é pouca. A versão com `while` usa só algumas variáveis,
-O(1) extra. A versão recursiva faz a chamada como último passo da função, o
-que se chama **recursão de cauda**, e o gcc com `-O2` costuma transformá-la em
-laço. Sem a otimização, cada chamada empilha um frame novo, e no pior caso são
-`n` frames (SEDGEWICK, 1998, cap. 7).
+A memória também é pouca. A versão com `while` usa só algumas variáveis, O(1) extra. A versão
+recursiva faz a chamada como último passo da função. Isso se chama **recursão de cauda**, e o
+gcc com `-O2` costuma transformá-la em laço. Sem a otimização, cada chamada empilha um quadro
+novo, e no pior caso são `n` quadros (SEDGEWICK, 1998, cap. 7).
 
 > [!WARNING]
-> As posições começam em 0: "o 3º menor" é `k = 2`, e `quickselect(v, n, 3)`
-> devolve o 4º. O quickselect também **bagunça o vetor**: para manter a ordem
-> original, passe uma cópia.
+> As posições começam em 0: "o 3º menor" é `k = 2`, e `quickselect(v, n, 3)` devolve o 4º. O
+> quickselect também **muda a ordem do vetor**. Para manter a ordem original, passe uma cópia.
 
-### Exemplos de uso
+### Exemplo
 
-Nove aluguéis anotados, de R$ 980 a R$ 3100; o típico é a mediana. O pivô
-1300 cai na posição 2, e a busca segue só pela direita.
+São nove aluguéis anotados, de R$ 980 a R$ 3100, e o típico é a mediana. O pivô 1300 cai na
+posição 2, e a busca segue só pela direita.
 
 <p align="center"><img src="material/0123-ideia.svg" alt="Diagrama da ideia: Quickselect" width="858"></p>
 
@@ -1750,189 +1098,10 @@ laço escolhe um lado e descarta o outro:
 
 <p align="center"><img src="material/0123-fluxograma.svg" alt="Fluxograma: Quickselect" width="778"></p>
 
-**Exemplo A245 · O pódio sem ordenar a tabela**
+Mais exemplos para rodar:
 
-```c
-#include <stdio.h>
-
-typedef struct {
-    char nome[10];
-    int pontos;
-} Jogador;
-
-void troca(Jogador *a, Jogador *b) {
-    Jogador aux = *a;
-    *a = *b;
-    *b = aux;
-}
-
-int separa(Jogador v[], int p, int r) {
-    int pivo = v[r].pontos, j = p;
-    for (int k = p; k < r; k++) {
-        if (v[k].pontos <= pivo) {
-            troca(&v[j], &v[k]);
-            j++;
-        }
-    }
-    troca(&v[j], &v[r]);
-    return j;
-}
-
-// deixa na posição k quem ficaria lá se v fosse ordenado; de brinde, à
-// esquerda de k só ficam pontos <= e à direita só pontos >=
-void seleciona(Jogador v[], int n, int k) {
-    int p = 0, r = n - 1;
-    while (p < r) {
-        int j = separa(v, p, r);
-        if (j == k) {
-            return;
-        }
-        if (k < j) {
-            r = j - 1;
-        } else {
-            p = j + 1;
-        }
-    }
-}
-
-int main(void) {
-    Jogador torneio[] = {
-        {"Bia", 1820}, {"Davi", 2150}, {"Edu", 1675}, {"Fábio", 2310}, {"Gabi", 1990},
-        {"Hugo", 1540}, {"Íris", 2240}, {"Juca", 1880}, {"Kátia", 2075}, {"Léo", 1760},
-        {"Malu", 1930}, {"Nico", 1610},
-    };
-    int n = 12;
-
-    seleciona(torneio, n, n - 3);       // os 3 maiores vão para v[9..11]
-    printf("depois da seleção:");
-    for (int i = 0; i < n; i++) {
-        printf(" %d", torneio[i].pontos);
-    }
-    printf("\n");
-
-    // só os 3 do fim precisam de ordem: um insertion sort de 3 elementos
-    for (int i = n - 2; i < n; i++) {
-        Jogador x = torneio[i];
-        int j = i;
-        while (j > n - 3 && torneio[j - 1].pontos > x.pontos) {
-            torneio[j] = torneio[j - 1];
-            j--;
-        }
-        torneio[j] = x;
-    }
-    printf("ouro: %s (%d), prata: %s (%d), bronze: %s (%d)\n",
-           torneio[n - 1].nome, torneio[n - 1].pontos, torneio[n - 2].nome,
-           torneio[n - 2].pontos, torneio[n - 3].nome, torneio[n - 3].pontos);
-    return 0;
-}
-// Saída:
-// depois da seleção: 1540 1610 1675 1990 1820 1880 2075 1760 1930 2150 2240 2310
-// ouro: Fábio (2310), prata: Íris (2240), bronze: Davi (2150)
-//
-// Repare na linha do meio: o vetor NÃO está ordenado (1990 antes de 1820,
-// 2075 antes de 1760), mas os três últimos são os três maiores. O
-// quickselect para k = n - 3 garante isso de graça, porque cada separação
-// deixa os maiores à direita do pivô. Para o pódio, basta ordenar esses 3.
-// Com uma tabela de 1 milhão de jogadores, são uns poucos milhões de passos,
-// em vez de ordenar tudo.
-```
-
-```bash
-gcc ~/LPEDC/material/A245.c -o ~/LPEDC/material/A245 && ~/LPEDC/material/A245
-```
-
-**Exemplo A246 · Pivô sorteado contra o vetor já ordenado**
-
-```c
-#include <stdio.h>
-#include <stdlib.h>
-#include <stdbool.h>
-
-#define N 10001
-
-static long comparacoes, separacoes;
-static unsigned semente = 99;
-
-// sorteia um índice em [p, r]; gerador próprio para a saída ser sempre igual
-int sorteia(int p, int r) {
-    semente = semente * 1103515245u + 12345u;
-    return p + (int) ((semente >> 16) % (unsigned) (r - p + 1));
-}
-
-void troca(int *a, int *b) {
-    int aux = *a;
-    *a = *b;
-    *b = aux;
-}
-
-int separa(int v[], int p, int r) {
-    int pivo = v[r], j = p;
-    separacoes++;
-    for (int k = p; k < r; k++) {
-        comparacoes++;
-        if (v[k] <= pivo) {
-            troca(&v[j], &v[k]);
-            j++;
-        }
-    }
-    troca(&v[j], &v[r]);
-    return j;
-}
-
-int quickselect(int v[], int n, int k, bool sorteado) {
-    int p = 0, r = n - 1;
-    while (p < r) {
-        if (sorteado) {
-            troca(&v[sorteia(p, r)], &v[r]); // o sorteado vira o pivô
-        }
-        int j = separa(v, p, r);
-        if (j == k) {
-            return v[j];
-        }
-        if (k < j) {
-            r = j - 1;
-        } else {
-            p = j + 1;
-        }
-    }
-    return v[p];
-}
-
-void testa(const char *nome, bool sorteado) {
-    int *v = malloc(N * sizeof(int));
-    if (v == NULL) {
-        return;
-    }
-    for (int i = 0; i < N; i++) {
-        v[i] = i + 1;                   // 1, 2, ..., 10001: já em ordem
-    }
-    comparacoes = separacoes = 0;
-    int m = quickselect(v, N, N / 2, sorteado);
-    printf("%s mediana %d, %5ld separações, %9ld comparações\n",
-           nome, m, separacoes, comparacoes);
-    free(v);
-}
-
-int main(void) {
-    testa("pivô no fim:  ", false);
-    testa("pivô sorteado:", true);
-    return 0;
-}
-// Saída:
-// pivô no fim:   mediana 5001,  5001 separações,  37507500 comparações
-// pivô sorteado: mediana 5001,    20 separações,     37135 comparações
-//
-// Com o pivô sempre no fim de um vetor ordenado, cada separação só tira o
-// último elemento do caminho: são 5001 separações e 10000 + 9999 + ... +
-// 5000 comparações, O(n²). Sorteando o pivô, a chance de cair sempre num
-// extremo é desprezível: 20 separações e menos de 4 comparações por
-// elemento. A troca de uma linha (sortear e mandar para o fim) não muda o
-// separa.
-```
-
-```bash
-gcc ~/LPEDC/material/A246.c -o ~/LPEDC/material/A246 && ~/LPEDC/material/A246
-```
+- [`A245.c`](material/A245.c): O pódio sem ordenar a tabela
+- [`A246.c`](material/A246.c): Pivô sorteado contra o vetor já ordenado
 
 ### Exercícios
 
@@ -2028,51 +1197,46 @@ mediana: 5001 (19 separações)
 
 ### Conceito
 
-Este módulo trouxe ordenações que fazem menos que n log n comparações, e o
-assunto 0117 provou que isso é impossível para quem só compara. A conta fecha
-porque essas ordenações não jogam o mesmo jogo. Elas trocam a comparação por
-**suposições sobre os dados**: a chave é um inteiro numa faixa conhecida, os
-dígitos têm tamanho fixo, os reais se espalham por um intervalo sabido
-(CORMEN et al., 2024, cap. 8). Quando a suposição vale, o ganho é grande.
-Quando falha, o resultado pode sair errado ou o programa pode escrever fora do
-vetor.
+Este módulo mostrou ordenações que fazem menos que n log n comparações. O assunto 0117 provou
+que isso é impossível para quem só compara. As duas coisas são verdade porque essas ordenações
+não dependem só de comparar. Elas trocam a comparação por **suposições sobre os dados**: a chave
+é um inteiro numa faixa conhecida, os dígitos têm tamanho fixo, os reais se espalham por um
+intervalo conhecido (CORMEN et al., 2024, cap. 8). Quando a suposição vale, o ganho é grande.
+Quando falha, o resultado pode sair errado ou o programa pode escrever fora do vetor.
 
-Pense num banco que registrou 1 milhão de Pix, cada um com um número, a hora
-em segundos desde a meia-noite e o valor em centavos. O time de fraudes quer
-as transações em ordem de valor e a linha do tempo do dia em ordem de horário.
-O `qsort` resolveria com uns 20 milhões de comparações. Só que as chaves são
-inteiros: o horário vai de 0 a 86399 e o valor cabe em 4 bytes. É o terreno
-das ordenações lineares.
+Pense num banco que registrou 1 milhão de Pix. Cada Pix tem um número, a hora em segundos desde
+a meia-noite e o valor em centavos. O time de fraudes quer as transações em ordem de valor e a
+linha do tempo do dia em ordem de horário. O `qsort` resolveria com uns 20 milhões de
+comparações. Mas as chaves são inteiros: o horário vai de 0 a 86399 e o valor cabe em 4 bytes. É
+o caso em que as ordenações lineares servem.
 
-O `qsort` da biblioteca (assunto 0096) ordena qualquer tipo, e o preço dessa
-generalidade está no jeito como ele trabalha. Ele recebe o vetor como `void *`,
-move blocos de bytes do tamanho que você informar e, para decidir a ordem,
-chama a sua função de comparação por um ponteiro para função. Ele não conhece
-o tipo do registro nem a faixa da chave (KERNIGHAN; RITCHIE, 1989). As
-ordenações lineares exploram o que o `qsort` ignora.
+O `qsort` da biblioteca (assunto 0096) ordena qualquer tipo, e isso tem um preço. Ele recebe o
+vetor como `void *` e move blocos de bytes do tamanho que você informar. Para decidir a ordem,
+ele chama a sua função de comparação por um ponteiro para função. Ele não conhece o tipo do
+registro nem a faixa da chave (KERNIGHAN; RITCHIE, 1989). As ordenações lineares usam justamente
+essas informações que o `qsort` não tem.
 
-Um dos relatórios tem **duas chaves**: horário e, no empate, valor. Os Pix do
-mesmo segundo devem sair do menor para o maior valor. A solução vem do radix
-sort LSD do assunto 0121. Ordene primeiro pela chave **menos** importante, o
-valor. Depois ordene pela mais importante, o horário, com um método
-**estável**. A estabilidade preserva, dentro de cada segundo, a ordem de valor
-que a primeira passada deixou (CORMEN et al., 2024, cap. 8). O counting sort
-com `k = 86400` contadores faz essa segunda passada.
+Um dos relatórios tem **duas chaves**: horário e, no empate, valor. Os Pix do mesmo segundo
+devem sair do menor para o maior valor. A solução vem do radix sort LSD do assunto 0121.
+Primeiro ordene pela chave **menos** importante, o valor. Depois ordene pela mais importante, o
+horário, com um método **estável**. A estabilidade mantém, dentro de cada segundo, a ordem de
+valor que a primeira passada deixou (CORMEN et al., 2024, cap. 8). O counting sort com
+`k = 86400` contadores faz essa segunda passada.
 
-Para comparar os métodos, o exemplo mede o tempo com `clock()`, de
-`<time.h>`, que devolve o tempo de processador já gasto pelo programa. A
-diferença entre duas chamadas, dividida por `CLOCKS_PER_SEC`, vira segundos
-(CPPREFERENCE, s.d.). O assunto 0118 mostra o cuidado com a divisão inteira.
+Para comparar os métodos, o exemplo mede o tempo com `clock()`, de `<time.h>`. Essa função
+devolve o tempo de processador que o programa já gastou. A diferença entre duas chamadas,
+dividida por `CLOCKS_PER_SEC`, dá o tempo em segundos (CPPREFERENCE, s.d.). O assunto 0118
+mostra o cuidado com a divisão inteira.
 
-Ordenação escrita à mão precisa de teste, e há um jeito simples de testar:
-ordene uma cópia dos dados com o `qsort`, que você sabe que está certo,
-ordene outra com o seu método e confira se as duas saem na mesma ordem. Se
-uma posição diferir, o erro está no seu código.
+Uma ordenação escrita à mão precisa de teste, e há um jeito simples de testar. Ordene uma cópia
+dos dados com o `qsort`, que você sabe que está certo. Ordene outra cópia com o seu método.
+Depois confira se as duas saem na mesma ordem. Se uma posição for diferente, o erro está no seu
+código.
 
-A tabela reúne os métodos do módulo e o `qsort`, para você escolher pelo que
-os dados oferecem. Shell sort e quickselect funcionam com qualquer chave
-comparável; counting, radix e bucket dependem de uma suposição sobre as
-chaves; o `qsort` aceita qualquer tipo e qualquer critério:
+A tabela reúne os métodos do módulo e o `qsort`, para você escolher conforme o que sabe sobre os
+dados. O shell sort e o quickselect funcionam com qualquer chave comparável. O counting, o radix
+e o bucket dependem de uma suposição sobre as chaves. O `qsort` aceita qualquer tipo e qualquer
+critério:
 
 | Algoritmo | Custo | Memória extra | Estável | Quando usar |
 | --- | --- | --- | --- | --- |
@@ -2083,17 +1247,16 @@ chaves; o `qsort` aceita qualquer tipo e qualquer critério:
 | quickselect | O(n) médio, O(n²) pior | O(1) | não | o k-ésimo, a mediana, os k maiores, sem ordenar |
 | qsort | O(n log n) na prática (o padrão C não garante) | depende da biblioteca | não garantido | qualquer tipo, qualquer critério |
 
-As suposições aparecem também no código do exemplo. O radix sort do TAD
-supõe `centavos` positivo: um estorno com valor negativo tem o byte mais alto
-cheio de bits 1 e sairia no fim do relatório, depois dos maiores valores. O
-exercício E726 mostra o conserto.
+As suposições aparecem também no código do exemplo. O radix sort do TAD supõe `centavos`
+positivo. Um estorno com valor negativo tem o byte mais alto cheio de bits 1. Ele sairia no fim
+do relatório, depois dos maiores valores. O exercício E726 mostra o conserto.
 
 > [!WARNING]
 > Chave fora da faixa escreve fora do vetor: um registro com
 > `segundo = 86400` faz `c[86400]` estourar. Confira a faixa antes de usar o
 > valor como índice.
 
-### Exemplos de uso
+### Exemplo
 
 Um banco registrou 1 milhão de Pix. O time de fraudes pede dois relatórios:
 por **valor** e por **horário**, com os Pix do mesmo segundo do menor para o
@@ -2113,8 +1276,8 @@ typedef struct {
   contadores (337 KB), menor que `n`;
 - `pix_compara_valor`: a comparação para o `qsort`, usada no teste de tempo.
 
-O `qsort` ordena uma cópia e o radix a outra; os valores têm que sair na mesma
-ordem. Depois, o counting sort reorganiza o vetor do radix pelo horário:
+O `qsort` ordena uma cópia e o radix ordena outra. Os valores têm que sair na mesma ordem.
+Depois, o counting sort reorganiza o vetor do radix pelo horário:
 
 <p align="center"><img src="material/0124-ideia.svg" alt="Diagrama da ideia: Juntando tudo" width="858"></p>
 
@@ -2189,196 +1352,15 @@ int main(void) {
 // #0653423 00:00:00 R$      21,63
 ```
 
-O radix levou menos de um terço do tempo do `qsort`. Os quatro primeiros do
-dia estão em ordem de valor: a primeira ordenação sobreviveu à segunda.
+O radix levou menos de um terço do tempo do `qsort`. Os quatro primeiros do dia estão em ordem
+de valor. Isso mostra que a segunda ordenação manteve a ordem deixada pela primeira.
 
 <p align="center"><img src="material/0124-fluxograma.svg" alt="Fluxograma: Juntando tudo" width="374"></p>
 
-**Exemplo A247 · Os maiores Pix do dia, sem ordenar o dia**
+Mais exemplos para rodar:
 
-```c
-#include <stdio.h>
-#include <stdlib.h>
-#include "0124-pix.h"
-
-#define N 1000000
-#define TOP 5
-
-void troca(Pix *a, Pix *b) {
-    Pix aux = *a;
-    *a = *b;
-    *b = aux;
-}
-
-// quickselect pelo valor, com pivô do meio (os dados não vêm ordenados,
-// mas o pivô do meio custa nada e protege do caso ordenado)
-void seleciona(Pix v[], int n, int k) {
-    int p = 0, r = n - 1;
-    while (p < r) {
-        troca(&v[p + (r - p) / 2], &v[r]);
-        int pivo = v[r].centavos, j = p;
-        for (int i = p; i < r; i++) {
-            if (v[i].centavos <= pivo) {
-                troca(&v[j], &v[i]);
-                j++;
-            }
-        }
-        troca(&v[j], &v[r]);
-        if (j == k) {
-            return;
-        }
-        if (k < j) {
-            r = j - 1;
-        } else {
-            p = j + 1;
-        }
-    }
-}
-
-int main(void) {
-    Pix *v = malloc(N * sizeof(Pix));
-    if (v == NULL) {
-        return 1;
-    }
-    pix_gera(v, N, 2024);
-
-    seleciona(v, N, N / 2);
-    printf("valor mediano: R$ %d,%02d\n", v[N / 2].centavos / 100, v[N / 2].centavos % 100);
-
-    // os TOP maiores ficam em v[N-TOP..N-1]; só eles precisam de ordem
-    seleciona(v, N, N - TOP);
-    qsort(v + N - TOP, TOP, sizeof(Pix), pix_compara_valor);
-    printf("os %d maiores do dia:\n", TOP);
-    for (int i = N - 1; i >= N - TOP; i--) {
-        pix_mostra(&v[i]);
-    }
-    free(v);
-    return 0;
-}
-// Saída:
-// valor mediano: R$ 56,98
-// os 5 maiores do dia:
-// #0323438 02:04:16 R$    9999,90
-// #0698564 18:19:13 R$    9999,85
-// #0090794 01:05:26 R$    9999,61
-// #0331073 07:40:47 R$    9999,58
-// #0324779 17:16:28 R$    9999,55
-//
-// Duas seleções e um qsort de 5 elementos, em vez de ordenar 1 milhão. O
-// valor mediano (R$ 56,98) é bem menor que a média, puxada pelos poucos Pix
-// grandes. Repare que pix_compara_valor, feita para o qsort do vetor
-// inteiro, serve igual para ordenar só o pedaço v + N - TOP.
-```
-
-```bash
-gcc ~/LPEDC/material/A247.c ~/LPEDC/material/0124-pix.c -o ~/LPEDC/material/A247 && ~/LPEDC/material/A247
-```
-
-**Exemplo A248 · Três ordenações, o mesmo resultado**
-
-```c
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-#include <time.h>
-#include "0124-pix.h"
-
-#define N 200000
-
-// shell sort pelo valor (assunto 0119): sem memória extra
-void shell_por_valor(Pix v[], int n) {
-    int h = 1;
-    while (h < n / 3) {
-        h = 3 * h + 1;
-    }
-    for (; h >= 1; h /= 3) {
-        for (int i = h; i < n; i++) {
-            Pix x = v[i];
-            int j = i;
-            while (j >= h && v[j - h].centavos > x.centavos) {
-                v[j] = v[j - h];
-                j -= h;
-            }
-            v[j] = x;
-        }
-    }
-}
-
-// mesmos valores, na mesma ordem?
-int mesmos_valores(const Pix a[], const Pix b[], int n) {
-    for (int i = 0; i < n; i++) {
-        if (a[i].centavos != b[i].centavos) {
-            return 0;
-        }
-    }
-    return 1;
-}
-
-// nos empates de valor, os ids continuam crescentes (ordem de chegada)?
-int estavel(const Pix v[], int n) {
-    for (int i = 1; i < n; i++) {
-        if (v[i].centavos == v[i - 1].centavos && v[i].id < v[i - 1].id) {
-            return 0;
-        }
-    }
-    return 1;
-}
-
-int main(void) {
-    Pix *a = malloc(N * sizeof(Pix));
-    Pix *b = malloc(N * sizeof(Pix));
-    Pix *c = malloc(N * sizeof(Pix));
-    Pix *aux = malloc(N * sizeof(Pix));
-    if (a == NULL || b == NULL || c == NULL || aux == NULL) {
-        free(a);
-        free(b);
-        free(c);
-        free(aux);
-        return 1;
-    }
-    pix_gera(a, N, 31);
-    memcpy(b, a, N * sizeof(Pix));
-    memcpy(c, a, N * sizeof(Pix));
-
-    clock_t t = clock();
-    shell_por_valor(a, N);
-    printf("shell sort: %.3f s\n", (double) (clock() - t) / CLOCKS_PER_SEC);
-    t = clock();
-    qsort(b, N, sizeof(Pix), pix_compara_valor);
-    printf("qsort:      %.3f s\n", (double) (clock() - t) / CLOCKS_PER_SEC);
-    t = clock();
-    pix_por_valor(c, aux, N);
-    printf("radix:      %.3f s\n", (double) (clock() - t) / CLOCKS_PER_SEC);
-
-    printf("valores iguais nos três? %s\n",
-           mesmos_valores(a, b, N) && mesmos_valores(b, c, N) ? "sim" : "não");
-    printf("empates na ordem de chegada? shell: %s, radix: %s\n",
-           estavel(a, N) ? "sim" : "não", estavel(c, N) ? "sim" : "não");
-    free(a);
-    free(b);
-    free(c);
-    free(aux);
-    return 0;
-}
-// Saída (os tempos mudam a cada execução):
-// shell sort: 0.077 s
-// qsort:      0.057 s
-// radix:      0.027 s
-// valores iguais nos três? sim
-// empates na ordem de chegada? shell: não, radix: sim
-//
-// Os três concordam nos valores, mas não nos registros: há muitos Pix com o
-// mesmo valor (só 9999 valores pequenos possíveis para 200 mil Pix), e o
-// shell sort, que não é estável, embaralha os empates. O radix mantém a
-// ordem de chegada. E o qsort? O padrão do C não promete estabilidade:
-// dependendo da versão da biblioteca, os empates saem de um jeito ou de
-// outro. Nos tempos, o shell sort perde para os dois, mas não usa nem um
-// byte de memória extra.
-```
-
-```bash
-gcc ~/LPEDC/material/A248.c ~/LPEDC/material/0124-pix.c -o ~/LPEDC/material/A248 && ~/LPEDC/material/A248
-```
+- [`A247.c`](material/A247.c): Os maiores Pix do dia, sem ordenar o dia
+- [`A248.c`](material/A248.c): Três ordenações, o mesmo resultado
 
 ### Exercícios
 
@@ -3378,11 +2360,11 @@ de contadores em cada caso?
 
 <details><summary>Resposta</summary>
 
-Base 10: **11 passadas**, 10 contadores. O maior CPF é menor que 10¹¹, que
-é menor que 2³⁷: cabe em 37 bits. Base 256: ⌈37 / 8⌉ = **5 passadas**, 256
-contadores (1 KB). Base 65536: ⌈37 / 16⌉ = **3 passadas**, 65536 contadores
-(256 KB, que já não cabem no cache L1). Menos passadas nem sempre é mais
-rápido: os contadores precisam caber perto do processador.
+Em base 10 são **11 passadas**, com 10 contadores. O maior CPF é menor que 10¹¹, que é menor que
+2³⁷, então ele cabe em 37 bits. Em base 256 são ⌈37 / 8⌉ = **5 passadas**, com 256 contadores (1
+KB). Em base 65536 são ⌈37 / 16⌉ = **3 passadas**, com 65536 contadores (256 KB, que já não
+cabem no cache L1). Menos passadas nem sempre é mais rápido, porque os contadores precisam caber
+na memória mais próxima do processador.
 
 </details>
 
@@ -3392,11 +2374,10 @@ caso de empate, a ordem de inscrição.
 
 <details><summary>Resposta</summary>
 
-Multiplique por 100: as notas viram inteiros de 0 a 100000. Counting sort
-estável com `k = 100001` contadores (uns 400 KB) e a chave invertida,
-`100000 - nota`, para a ordem decrescente. Os empates ficam na ordem de
-inscrição porque o terceiro laço anda de trás para a frente. Custo:
-O(n + k), uns 2,1 milhões de passos.
+Multiplique por 100, e as notas viram inteiros de 0 a 100000. Use o counting sort estável com
+`k = 100001` contadores (uns 400 KB). Para a ordem decrescente, use a chave invertida,
+`100000 - nota`. Os empates ficam na ordem de inscrição porque o terceiro laço anda de trás para
+a frente. O custo é O(n + k), uns 2,1 milhões de passos.
 
 </details>
 
@@ -3406,11 +2387,10 @@ dois jeitos: com contagem e com o quickselect.
 
 <details><summary>Resposta</summary>
 
-Contagem: `c[5001]`, um laço, e o `x` com `c[x] > n / 2`. Quickselect: se
-um valor aparece mais de `n / 2` vezes, ele ocupa obrigatoriamente a
-posição `n / 2` do vetor ordenado, então `quickselect(v, n, n / 2)` é a
-resposta. O primeiro gasta 20 KB de contadores e não mexe no vetor; o
-segundo não gasta memória, mas bagunça o vetor.
+Com contagem: use `c[5001]`, um laço, e pegue o `x` com `c[x] > n / 2`. Com o quickselect: se um
+valor aparece mais de `n / 2` vezes, ele ocupa com certeza a posição `n / 2` do vetor ordenado.
+Então `quickselect(v, n, n / 2)` é a resposta. O primeiro jeito gasta 20 KB de contadores e não
+mexe no vetor. O segundo não gasta memória, mas muda a ordem do vetor.
 
 </details>
 
@@ -3421,11 +2401,10 @@ exemplo A237.
 
 <details><summary>Resposta</summary>
 
-Guarde os saltos num vetor e use do maior que seja menor que `n` até o 1.
-Os de Ciura foram achados por experimento e costumam fazer menos
-comparações que os de Knuth, no caso médio. Para o custo médio, não há fórmula
-fechada com nenhuma das duas sequências: é um dos problemas em aberto da
-análise de algoritmos.
+Guarde os saltos num vetor. Comece pelo maior salto que seja menor que `n` e vá até o 1. Os
+saltos de Ciura foram achados por experimento e costumam fazer menos comparações que os de
+Knuth, no caso médio. Para o custo médio, não há fórmula fechada com nenhuma das duas
+sequências. É um dos problemas em aberto da análise de algoritmos.
 
 </details>
 
@@ -3436,11 +2415,11 @@ heap de máximo de tamanho 10 (assunto 0102).
 
 <details><summary>Resposta</summary>
 
-Ordenar: O(n log n), uns 3,5 milhões de comparações. Quickselect em
-`k = 9` deixa os 10 menores em `v[0..9]`, e ordenar esses 10 custa quase nada.
-No total, O(n) em média, uns 400 mil passos. O heap de 10 passa uma vez pelo vetor: cada
-motoboy mais perto que o pior do heap entra no lugar dele, O(n log 10), sem
-bagunçar o vetor e funcionando com dados que chegam aos poucos.
+Ordenar tudo custa O(n log n), uns 3,5 milhões de comparações. O quickselect em `k = 9` deixa os
+10 menores em `v[0..9]`, e ordenar esses 10 custa quase nada. No total, é O(n) em média, uns 400
+mil passos. O heap de 10 passa uma vez pelo vetor. Cada motoboy mais perto que o pior do heap
+entra no lugar dele, e o custo é O(n log 10). O heap não muda a ordem do vetor e funciona com
+dados que chegam aos poucos.
 
 </details>
 
@@ -3451,10 +2430,9 @@ ordenação linear, sem passadas por campo.
 <details><summary>Resposta</summary>
 
 Monte uma chave numérica que já esteja em ordem cronológica:
-`chave = ((ano * 12 + mes) * 31 + dia) * 86400 + segundo`, num
-`uint64_t`. Depois, um radix em base 256 sobre a chave (5 passadas bastam
-para os bits usados). É o mesmo truque das datas do E724, mas com as casas
-juntas num número só.
+`chave = ((ano * 12 + mes) * 31 + dia) * 86400 + segundo`, num `uint64_t`. Depois rode um radix
+em base 256 sobre a chave (5 passadas bastam para os bits usados). É o mesmo truque das datas do
+E724, mas com as casas juntas num número só.
 
 </details>
 
@@ -3464,12 +2442,12 @@ o intervalo estar bem espalhado.
 
 <details><summary>Resposta</summary>
 
-Escolha as fronteiras dos baldes pelos **dados**, não pelo intervalo: pegue
-uma amostra (por exemplo, 1000 elementos), ordene a amostra e use os seus
-percentis como fronteiras. Para achar o balde de um valor, faça uma busca
-binária (assunto 0090) nas fronteiras. Cada balde recebe mais ou menos a
-mesma quantidade, qualquer que seja a distribuição. É a ideia do
-*samplesort*, usado em ordenações paralelas.
+Escolha as fronteiras dos baldes pelos **dados**, não pelo intervalo. Pegue uma amostra (por
+exemplo, 1000 elementos) e ordene a amostra. Use os percentis dela como fronteiras, quer dizer,
+os valores que dividem a amostra em partes de mesmo tamanho. Para achar o balde de um valor,
+faça uma busca binária (assunto 0090) nas fronteiras. Cada balde recebe mais ou menos a mesma
+quantidade, qualquer que seja a distribuição. É a ideia do *samplesort*, usado em ordenações
+paralelas.
 
 </details>
 
@@ -3479,11 +2457,10 @@ com radix, sem completar as strings com espaços.
 
 <details><summary>Resposta</summary>
 
-Trate a posição que não existe como o caractere 0, menor que qualquer
-letra: a chave da posição `p` é `p < strlen(s) ? (unsigned char) s[p] : 0`.
-Faça as passadas da posição `max - 1` até 0 (aqui, `max = 6`). O resultado
-é `a an ana bia bianca`. A alternativa é o radix **MSD**: começa pela
-primeira letra, divide em baldes e ordena cada balde recursivamente, o que
+Trate a posição que não existe como o caractere 0, que é menor que qualquer letra. A chave da
+posição `p` é `p < strlen(s) ? (unsigned char) s[p] : 0`. Faça as passadas da posição `max - 1`
+até 0 (aqui, `max = 6`). O resultado é `a an ana bia bianca`. A alternativa é o radix **MSD**.
+Ele começa pela primeira letra, divide em baldes e ordena cada balde recursivamente. Assim ele
 nem olha o fim das strings curtas.
 
 </details>
@@ -3494,11 +2471,10 @@ cada leitura custa O(n) por leitura. Faça melhor.
 
 <details><summary>Resposta</summary>
 
-Dois heaps (assunto 0102): um heap de **máximo** com a metade menor e um
-de **mínimo** com a metade maior, com tamanhos que diferem no máximo em 1.
-Cada leitura entra num deles e, se precisar, um elemento passa de um para o
-outro. A mediana é a raiz do maior (ou a média das duas raízes). Cada
-leitura custa O(log n).
+Use dois heaps (assunto 0102): um heap de **máximo** com a metade menor e um de **mínimo** com a
+metade maior. Os tamanhos diferem no máximo em 1. Cada leitura entra num deles e, se precisar,
+um elemento passa de um heap para o outro. A mediana é a raiz do heap maior (ou a média das duas
+raízes, se os tamanhos forem iguais). Cada leitura custa O(log n).
 
 </details>
 
@@ -3508,11 +2484,10 @@ em O(n log n).
 
 <details><summary>Resposta</summary>
 
-Modifique o merge sort (assunto 0094): na intercalação, quando um elemento
-da metade **direita** passa na frente, ele forma inversão com todos os que
-ainda restam na metade esquerda. Some `meio - i` nesse momento. O total sai
-junto com o vetor ordenado. Num vetor decrescente de 100 mil, são
-4.999.950.000 inversões: use `long long`.
+Modifique o merge sort (assunto 0094). Na intercalação, quando um elemento da metade **direita**
+passa na frente, ele forma inversão com todos os que ainda restam na metade esquerda. Some
+`meio - i` nesse momento. O total sai junto com o vetor ordenado. Num vetor decrescente de 100
+mil, são 4.999.950.000 inversões, então use `long long`.
 
 </details>
 
@@ -3546,11 +2521,10 @@ saída (contando de 0) cai o elemento `v[0]`, o primeiro 3?
 
 <details><summary>Gabarito</summary>
 
-**C.** A contagem dá `2 1 2 3`, e a acumulação, `c = 2 3 5 8`. Os três 3 ocupam
-as posições 5, 6 e 7. Andando de trás para a frente, o último 3 (`v[6]`) pega a
-7, o do meio (`v[3]`) pega a 6 e o primeiro (`v[0]`) pega a 5. É a ordem
-original dos iguais, o que torna o método estável. Com o laço de frente para
-trás, o `v[0]` iria para a 7 (a alternativa E). Veja 0120.
+**C.** A contagem dá `2 1 2 3`, e a acumulação dá `c = 2 3 5 8`. Os três 3 ocupam as posições 5,
+6 e 7. Andando de trás para a frente, o último 3 (`v[6]`) pega a 7, o do meio (`v[3]`) pega a 6
+e o primeiro (`v[0]`) pega a 5. Os iguais ficam na ordem original, e por isso o método é
+estável. Com o laço de frente para trás, o `v[0]` iria para a 7 (a alternativa E). Veja 0120.
 
 </details>
 
@@ -3566,10 +2540,10 @@ vetor depois da **segunda** passada (a das dezenas)?
 
 <details><summary>Gabarito</summary>
 
-**A.** A passada das unidades dá `891 672 243 123 305 126 457 118` (a
-alternativa B). Na das dezenas, 123 e 126 têm dezena 2 e mantêm a ordem da
-passada anterior (123 antes de 126); a C inverte esse empate, o que só um
-método instável faria. A D é o vetor depois da terceira passada. Veja 0121.
+**A.** A passada das unidades dá `891 672 243 123 305 126 457 118` (a alternativa B). Na passada
+das dezenas, 123 e 126 têm dezena 2 e mantêm a ordem da passada anterior (123 antes de 126). A C
+inverte esse empate, o que só um método instável faria. A D é o vetor depois da terceira
+passada. Veja 0121.
 
 </details>
 
@@ -3585,11 +2559,10 @@ ordena `23 8 41 5 16 30 2 19`. Como fica o vetor depois da rodada com
 
 <details><summary>Gabarito</summary>
 
-**D.** Depois de `h = 4`: `16 8 2 5 23 30 41 19` (a alternativa A). A rodada
-com `h = 2` faz insertion sort nas posições pares (`16 2 23 41` vira
-`2 16 23 41`) e nas ímpares (`8 5 30 19` vira `5 8 19 30`), intercaladas:
-`2 5 16 8 23 19 41 30`. Falta a rodada `h = 1`, que termina o serviço (a B).
-Veja 0119.
+**D.** Depois de `h = 4`, o vetor é `16 8 2 5 23 30 41 19` (a alternativa A). A rodada com
+`h = 2` faz insertion sort nas posições pares (`16 2 23 41` vira `2 16 23 41`) e nas ímpares
+(`8 5 30 19` vira `5 8 19 30`). Intercalando as duas, fica `2 5 16 8 23 19 41 30`. Falta a
+rodada `h = 1`, que termina a ordenação (a B). Veja 0119.
 
 </details>
 
@@ -3613,11 +2586,10 @@ Marque a alternativa CORRETA.
 
 <details><summary>Gabarito</summary>
 
-**B.** I é verdadeira: ele usa a chave como índice. II é falsa: só a
-distribuição de trás para a frente preserva a ordem dos iguais; "qualquer que
-seja" é a pegadinha. III é verdadeira: sem estabilidade, a passada de um dígito
-desfaz o trabalho da anterior. IV é verdadeira: o custo e o espaço são
-Θ(n + k). Veja 0120 e 0121.
+**B.** I é verdadeira: ele usa a chave como índice. II é falsa: só a distribuição de trás para a
+frente mantém a ordem dos iguais. O "qualquer que seja" é a pegadinha. III é verdadeira: sem
+estabilidade, a passada de um dígito desfaz o trabalho da anterior. IV é verdadeira: o custo e o
+espaço são Θ(n + k). Veja 0120 e 0121.
 
 </details>
 
@@ -3639,14 +2611,12 @@ Marque a alternativa CORRETA.
 
 <details><summary>Gabarito</summary>
 
-**E.** I é verdadeira: depois de separar, o quickselect segue por um lado
-só, e a soma `n + n/2 + n/4 + ...` dá menos que 2n. II é verdadeira: os saltos
-de `h` posições passam por cima de iguais (em `2a 2b 1`, com saltos 2 e 1, a rodada de
-salto 2 troca o `2a` com o `1`, e o vetor termina `1 2b 2a`, com os dois iguais
-invertidos). III é verdadeira: a
-árvore de decisão com `n!` folhas tem altura de pelo menos log₂ n!. O "todo"
-aqui está certo porque a afirmação restringe o conjunto aos métodos por
-comparação. Veja 0119, 0123 e 0117.
+**E.** I é verdadeira: depois de separar, o quickselect segue por um lado só, e a soma
+`n + n/2 + n/4 + ...` dá menos que 2n. II é verdadeira: os saltos de `h` posições passam por
+cima de iguais. Em `2a 2b 1`, com saltos 2 e 1, a rodada de salto 2 troca o `2a` com o `1`. O
+vetor termina `1 2b 2a`, com os dois iguais invertidos. III é verdadeira: a árvore de decisão
+com `n!` folhas tem altura de pelo menos log₂ n!. O "todo" aqui está certo porque a afirmação
+fala só dos métodos por comparação. Veja 0119, 0123 e 0117.
 
 </details>
 
@@ -3662,9 +2632,8 @@ passadas são feitas e quantos contadores o counting sort usa em cada uma?
 
 <details><summary>Gabarito</summary>
 
-**D.** São `b/r = 48/12 = 4` passadas, e cada dígito de 12 bits vai de 0 a
-2¹² - 1 = 4095, ou seja, 4096 contadores. O custo é Θ(4 · (n + 4096)), linear
-em `n`. Veja 0121.
+**D.** São `b/r = 48/12 = 4` passadas. Cada dígito de 12 bits vai de 0 a 2¹² - 1 = 4095, então
+são 4096 contadores. O custo é Θ(4 · (n + 4096)), linear em `n`. Veja 0121.
 
 </details>
 
@@ -3699,11 +2668,10 @@ O que o programa imprime?
 
 <details><summary>Gabarito</summary>
 
-**A.** O laço pula `c[4]`, que fica com a contagem simples (2) em vez da
-acumulada (8). Os dois 4 vão para as posições 1 e 0, a posição 0 que deveria
-ser do 0, e o 0 acaba sobrescrito pelo 4. As posições 6 e 7 nunca são
-escritas e ficam com o 0 inicial. Compila sem aviso, e o resultado é o
-impresso. O limite correto é `x <= K`. Veja 0120.
+**A.** O laço pula `c[4]`, que fica com a contagem simples (2) em vez da acumulada (8). Os dois
+4 vão para as posições 1 e 0. A posição 0 deveria ser do 0, e o 0 acaba sobrescrito pelo 4. As
+posições 6 e 7 nunca são escritas e ficam com o 0 inicial. O programa compila sem aviso, e o
+resultado é o impresso. O limite correto é `x <= K`. Veja 0120.
 
 </details>
 
@@ -3726,11 +2694,10 @@ Marque a alternativa CORRETA.
 
 <details><summary>Gabarito</summary>
 
-**B.** I é falsa: o custo é Θ(n + k), e aqui `k` é 10⁹ + 1, ou seja, um bilhão
-de contadores para ordenar 10 números. II é verdadeira: se todos os valores
-caem no mesmo balde, sobra um insertion sort de `n` elementos. III é
-verdadeira, e é a forma de poupar memória quando as chaves ficam longe de 0.
-Veja 0120 e 0122.
+**B.** I é falsa: o custo é Θ(n + k), e aqui `k` é 10⁹ + 1. Seria um bilhão de contadores para
+ordenar 10 números. II é verdadeira: se todos os valores caem no mesmo balde, sobra um insertion
+sort de `n` elementos. III é verdadeira, e é a forma de poupar memória quando as chaves ficam
+longe de 0. Veja 0120 e 0122.
 
 </details>
 
@@ -3746,11 +2713,10 @@ quantas separações são feitas?
 
 <details><summary>Gabarito</summary>
 
-**C.** O 3º menor está no índice 2 do vetor ordenado. 1ª separação, pivô 21: ele
-fica no índice 6, e o 3º menor está à esquerda. 2ª separação, no trecho `12 7
-19 3 15 8` com pivô 8: o vetor fica `7 3 8 12 15 19 21` e o 8 cai no índice 2.
-Achou, com 2 separações e sem precisar ordenar nada. Veja
-0123.
+**C.** O 3º menor está no índice 2 do vetor ordenado. Na 1ª separação, o pivô é 21. Ele fica no
+índice 6, e o 3º menor está à esquerda. Na 2ª separação, o trecho é `12 7 19 3 15 8` e o pivô
+é 8. O vetor fica `7 3 8 12 15 19 21`, e o 8 cai no índice 2. A busca acaba com 2 separações, sem
+ordenar o vetor. Veja 0123.
 
 </details>
 
@@ -3766,9 +2732,9 @@ elementos distintos?
 
 <details><summary>Gabarito</summary>
 
-**E.** A árvore de decisão tem 5! = 120 folhas, e uma árvore binária de altura
-`h` tem no máximo 2ʰ folhas. Logo 2ʰ ≥ 120, e `h ≥ ⌈log₂ 120⌉ = 7` (2⁶ = 64
-é pouco; 2⁷ = 128 basta). Veja 0117 e 0120.
+**E.** A árvore de decisão tem 5! = 120 folhas, e uma árvore binária de altura `h` tem no máximo
+2ʰ folhas. Então 2ʰ ≥ 120, e `h ≥ ⌈log₂ 120⌉ = 7` (2⁶ = 64 é pouco, e 2⁷ = 128 basta). Veja 0117
+e 0120.
 
 </details>
 

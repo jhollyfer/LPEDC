@@ -1,64 +1,61 @@
 ## 0114 · Recorrências e árvore de recursão
 
-No módulo 10, você mediu o custo de um algoritmo contando as voltas dos laços.
-Uma função recursiva quase não tem laço: o trabalho está espalhado pelas
-chamadas que ela faz a si mesma. Pense na contabilidade de uma rede de
-farmácias. A chefe recebe um lote de notas fiscais, confere o lote inteiro,
-divide em dois lotes iguais e entrega cada metade a um auditor, que faz o
-mesmo com a sua metade. Com uma nota só, o auditor confere e para. Quantas
-notas são olhadas no total? Contar laços não responde.
+No módulo 10, você mediu o custo de um algoritmo contando as voltas dos laços. Uma função
+recursiva quase não tem laço. O trabalho dela fica espalhado pelas chamadas que ela faz a si
+mesma. Pense na contabilidade de uma rede de farmácias. A chefe recebe um lote de notas fiscais
+e confere o lote inteiro. Depois divide o lote em dois iguais e entrega cada metade a um
+auditor. Cada auditor faz o mesmo com a sua metade. Quem recebe uma nota só confere e para. Para
+saber quantas notas são olhadas no total, contar laços não serve.
 
-A ferramenta para isso é a **recorrência**: uma equação que dá o custo de uma
-função recursiva para uma entrada de tamanho `n` em termos do custo dela para
-entradas menores, mais um caso base que diz quanto custa a menor entrada
-(CORMEN et al., 2024, cap. 4). Chamando de `T(n)` o custo de conferir um lote
-de `n` notas, a auditoria fica assim:
+A ferramenta para isso é a **recorrência**. É uma equação que dá o custo de uma função recursiva
+para uma entrada de tamanho `n` usando o custo dela para entradas menores. Ela vem com um caso
+base, que diz quanto custa a menor entrada (CORMEN et al., 2024, cap. 4). Chame de `T(n)` o
+custo de conferir um lote de `n` notas. A auditoria fica assim:
 
 ```text
 T(1) = 1                  (caso base: confere a nota e para)
 T(n) = 2 T(n/2) + n       (duas chamadas com metade, mais n de trabalho)
 ```
 
-Para escrever a recorrência a partir do código, faça três perguntas. Quantas
-chamadas recursivas a função faz, e com que tamanho? Aqui são 2, com metade
-cada, e isso vira o termo `2 T(n/2)`. Quanto trabalho ela faz fora das
-chamadas? Aqui, olhar as `n` notas, e isso vira o `+ n`. Qual é o caso base e
-quanto ele custa? Aqui, `T(1) = 1` (ZIVIANI, 2010, cap. 2).
+Para escrever a recorrência a partir do código, responda a três perguntas (ZIVIANI, 2010, cap.
+2):
 
-A recorrência tem `T` dos dois lados, então ainda não diz quanto custa.
-**Resolver** é chegar numa fórmula só em `n`. O jeito mais visual é a **árvore
-de recursão**: cada chamada vira um nó, e dentro do nó fica o trabalho que ela
-faz sozinha, sem contar as filhas. Depois você soma **nível por nível**
-(LINTZMAYER; MOTA, 2023). Na auditoria, o nível 0 é a chefe, com `n` notas. O
-nível 1 tem 2 auditores com `n/2` cada, que somam `n`. O nível `k` tem `2^k`
-chamadas de `n/2^k` notas, e de novo a soma dá `n`. Os lotes caem pela metade
-até chegar em 1, o que leva `log₂ n` divisões, então há `log₂ n + 1` níveis.
-O total é `n log₂ n + n`, ou **Θ(n log n)**.
+1. Quantas chamadas recursivas a função faz, e com que tamanho? Aqui são 2, cada uma com metade.
+   Isso vira o termo `2 T(n/2)`.
+2. Quanto trabalho ela faz fora das chamadas? Aqui ela olha as `n` notas. Isso vira o `+ n`.
+3. Qual é o caso base e quanto ele custa? Aqui é `T(1) = 1`.
 
-O símbolo **Θ** (teta) diz que a função cresce **exatamente** naquele ritmo. O
-`O` do assunto 0072 é um teto: garante que o custo não passa daquilo. O Θ é
-teto e piso ao mesmo tempo: o custo nem passa nem fica abaixo daquele ritmo,
-fora constantes. As definições formais estão no assunto 0166 (CORMEN et al.,
-2024, cap. 3).
+A recorrência tem `T` dos dois lados, então ela ainda não diz quanto custa. **Resolver** a
+recorrência é chegar numa fórmula que só depende de `n`. O jeito mais visual é a **árvore de
+recursão**. Cada chamada vira um nó. Dentro do nó fica o trabalho que a chamada faz sozinha, sem
+contar as filhas. Depois você soma **nível por nível** (LINTZMAYER; MOTA, 2023). Na auditoria, o
+nível 0 é a chefe, com `n` notas. O nível 1 tem 2 auditores com `n/2` notas cada, que somam `n`.
+O nível `k` tem `2^k` chamadas de `n/2^k` notas, e a soma dá `n` de novo. Os lotes caem pela
+metade até chegar em 1. Isso leva `log₂ n` divisões, então há `log₂ n + 1` níveis. O total é
+`n log₂ n + n`, ou **Θ(n log n)**.
 
-A árvore também serve para chutar a resposta de uma recorrência difícil. O
-chute então é confirmado pelo **método da substituição**: você supõe que a
-resposta vale para entradas menores e prova por indução que vale para `n`. O
-cuidado é chegar **exatamente** na expressão chutada no passo da indução; uma
-constante a mais que "não faz diferença" invalida a prova (CORMEN et al.,
-2024, cap. 4). O terceiro método, o teorema mestre, é o assunto 0115.
+O símbolo **Θ** (teta) diz que a função cresce **exatamente** naquele ritmo. O `O` do assunto
+0072 é um teto: ele garante que o custo não passa daquilo. O Θ é teto e piso ao mesmo tempo. O
+custo não passa daquele ritmo nem fica abaixo dele, sem contar as constantes. As definições
+formais estão no assunto 0166 (CORMEN et al., 2024, cap. 3).
 
-A árvore mostra ainda os dois recursos que uma função recursiva gasta, porque
-ela é o filme da pilha de chamadas do assunto 0031. O **tempo** é a soma de
-todos os nós: para 8 notas, são `2n - 1 = 15` chamadas. A **memória** é a
-altura da árvore, porque só os frames de um caminho da raiz até uma folha
-ficam vivos ao mesmo tempo: no máximo `log₂ n + 1 = 4` (FEOFILOFF, 2009).
+A árvore também serve para dar um palpite da resposta de uma recorrência difícil. Depois você
+confirma o palpite com o **método da substituição**. Nele, você supõe que a resposta vale para
+entradas menores e prova por indução que ela vale para `n`. O cuidado é chegar **exatamente** na
+expressão do palpite no passo da indução. Uma constante a mais, mesmo que pareça não fazer
+diferença, invalida a prova (CORMEN et al., 2024, cap. 4). O terceiro método é o teorema mestre,
+no assunto 0115.
 
-A forma da recorrência decide a forma da árvore, e a forma da árvore decide o
-resultado. Uma chamada só, com tamanho caindo de 1 em 1, dá uma linha de `n`
-nós. Uma chamada só, com tamanho caindo pela metade, dá uma linha de `log n`
-nós. Duas chamadas com tamanho caindo de 1 em 1 dão uma árvore que dobra a
-cada nível. A tabela reúne os casos que mais aparecem:
+A árvore também mostra os dois recursos que uma função recursiva gasta. Ela é o registro da
+pilha de chamadas do assunto 0031 ao longo da execução. O **tempo** é a soma de todos os nós.
+Para 8 notas, são `2n - 1 = 15` chamadas. A **memória** é a altura da árvore. Só os quadros de
+um caminho da raiz até uma folha ficam vivos ao mesmo tempo, e são no máximo `log₂ n + 1 = 4`
+(FEOFILOFF, 2009).
+
+A forma da recorrência decide a forma da árvore, e a forma da árvore decide o resultado. Uma
+chamada só, com o tamanho caindo de 1 em 1, dá uma linha de `n` nós. Uma chamada só, com o
+tamanho caindo pela metade, dá uma linha de `log n` nós. Duas chamadas, com o tamanho caindo de
+1 em 1, dão uma árvore que dobra a cada nível. A tabela reúne os casos que mais aparecem:
 
 | recorrência | árvore | resultado | exemplo |
 | --- | --- | --- | --- |
@@ -69,20 +66,20 @@ cada nível. A tabela reúne os casos que mais aparecem:
 | `T(n) = 2 T(n-1) + 1` | binária, n níveis que dobram | Θ(2ⁿ) | Hanói (assunto 0033) |
 
 > [!WARNING]
-> "Duas chamadas recursivas" não diz nada sozinho: decide o **tamanho** de cada
-> chamada. `2 T(n/2) + 1` (máximo dividindo o vetor) dá Θ(n); `2 T(n-1) + 1`
-> (Hanói) dá Θ(2ⁿ): para `n = 30`, mais de um bilhão de chamadas.
+> Saber que há "duas chamadas recursivas" não basta. O que decide o custo é o **tamanho** de
+> cada chamada. `2 T(n/2) + 1` (achar o máximo dividindo o vetor) dá Θ(n). `2 T(n-1) + 1`
+> (Hanói) dá Θ(2ⁿ): para `n = 30`, é mais de um bilhão de chamadas.
 
 {{exemplo}}
 
-A chefe da contabilidade confere um lote de notas, divide em dois e passa
-cada metade a um auditor, que faz o mesmo. Com 8 notas, cada caixa é uma
-chamada; cada linha soma 8, e são 4 linhas:
+A chefe da contabilidade confere um lote de notas, divide em dois e passa cada metade a um
+auditor, que faz o mesmo. O desenho mostra o caso de 8 notas. Cada caixa é uma chamada. Cada
+linha soma 8, e são 4 linhas:
 
 {{ideia}}
 
-O código soma as notas de cada nível num vetor indexado pela profundidade e
-confere `n log₂ n + n` para lotes maiores:
+O código soma as notas de cada nível num vetor indexado pela profundidade. Depois ele confere
+`n log₂ n + n` para lotes maiores:
 
 ```c
 #include <stdio.h>
@@ -145,8 +142,8 @@ int main(void) {
 // 1048576     22020096     22020096
 ```
 
-O fluxograma é a função `audita` e não tem laço: as duas caixas `audita` são
-o `2 T(n/2)` e a caixa `custo_nivel += n` é o `+ n`:
+O fluxograma é a função `audita`, e ela não tem laço. As duas caixas `audita` são o `2 T(n/2)`.
+A caixa `custo_nivel += n` é o `+ n`:
 
 {{fluxograma}}
 
@@ -161,4 +158,4 @@ Abrir o `T` até o caso base, com `n = 8`:
 | T(4) | 2 · T(2) + 4 = 8 + 4 | 12 |
 | T(8) | 2 · T(4) + 8 = 24 + 8 | **32** |
 
-Bate com a árvore (4 níveis de 8) e com o programa.
+O valor bate com a árvore (4 níveis de 8) e com o programa.

@@ -1,9 +1,9 @@
 # Módulo 17 · Medindo algoritmos recursivos
 
-Contar laços (módulo 10) não mede função recursiva. O módulo cobre
-recorrências, árvore de recursão, teorema mestre, análise amortizada e o
-limite Ω(n log n) da ordenação, e fecha prevendo o tempo de quatro ordenações.
-Dá prova aos "n log n" dos módulos 13 e 14.
+Contar laços (módulo 10) não mede uma função recursiva. O módulo ensina as ferramentas que
+medem: recorrências, árvore de recursão, teorema mestre, análise amortizada e o limite Ω(n log
+n) da ordenação. No fim, você prevê o tempo de quatro ordenações. É aqui que os "n log n" dos
+módulos 13 e 14 são provados.
 
 ## O que você vai aprender
 
@@ -17,16 +17,16 @@ Dá prova aos "n log n" dos módulos 13 e 14.
 
 ## Antes de começar
 
-Usa recursão (0031 a 0033), Big-O (0071 e 0072), vetor que cresce (0055 e
-0075), pilha (0082), fila (0085), merge e quick sort (módulo 13), heap (0102 e
-0103) e ponteiro para função (0050).
+Você vai usar recursão (0031 a 0033), Big-O (0071 e 0072), vetor que cresce (0055 e 0075), pilha
+(0082), fila (0085), merge e quick sort (módulo 13), heap (0102 e 0103) e ponteiro para função
+(0050).
 
-Matemática: `log₂ n` é quantas vezes n se divide por 2 até chegar em 1
-(`log₂ 1024 = 10`); `log_b a` é o expoente que leva `b` a `a` (`log₃ 9 = 2`).
-`log2` e `log` ficam em `<math.h>`; as flags de estudo já ligam `-lm`.
+Da matemática, você precisa de dois logaritmos. `log₂ n` é quantas vezes você divide n por 2 até
+chegar em 1 (`log₂ 1024 = 10`). `log_b a` é o expoente que leva `b` a `a` (`log₃ 9 = 2`). As
+funções `log2` e `log` ficam em `<math.h>`, e as flags de estudo já ligam `-lm`.
 
-O 0118 traz o TAD `ordena.h` e `ordena.c`, com as quatro ordenações e um
-contador de comparações. Os tempos variam entre execuções; as comparações, não.
+O 0118 traz o TAD `ordena.h` e `ordena.c`, com as quatro ordenações e um contador de
+comparações. Os tempos variam de uma execução para outra. As comparações não variam.
 
 {{indice}}
 
@@ -48,11 +48,11 @@ Compare com o melhor caso.
 
 <details><summary>Resposta</summary>
 
-`T(n) = T(n-1) + (n - 1)`, com `T(1) = 0`: a árvore vira uma linha, e a soma
-é `(n - 1) + (n - 2) + ... + 1 = n(n - 1)/2`. Para 10.000: **49.995.000
-comparações**. No melhor caso (pivô sempre no meio), `T(n) = 2 T(n/2) + n`,
-uns `n log₂ n ≈ 133 mil`. Quase 400 vezes menos. Para conferir, conte as
-comparações de um quick sort com pivô no fim num vetor `0, 1, ..., 9999`.
+A recorrência é `T(n) = T(n-1) + (n - 1)`, com `T(1) = 0`. A árvore vira uma linha, e a soma é
+`(n - 1) + (n - 2) + ... + 1 = n(n - 1)/2`. Para 10.000, são **49.995.000 comparações**. No
+melhor caso (pivô sempre no meio), a recorrência é `T(n) = 2 T(n/2) + n`, que dá uns
+`n log₂ n ≈ 133 mil`. É quase 400 vezes menos. Para conferir, conte as comparações de um quick
+sort com pivô no fim num vetor `0, 1, ..., 9999`.
 
 </details>
 
@@ -61,9 +61,9 @@ teorema mestre e pela árvore. Quanto dá `T(81)`?
 
 <details><summary>Resposta</summary>
 
-`a = 3`, `b = 3`, `k = 1`: `b^k = 3 = a`, caso 2, **Θ(n log n)**. Na árvore,
-cada nível custa `n` e são `log₃ n + 1` níveis: `T(n) = n (log₃ n + 1)`.
-Com `n = 81 = 3⁴`, são 5 níveis de 81: **T(81) = 405**.
+`a = 3`, `b = 3`, `k = 1`. Então `b^k = 3 = a`, que é o caso 2: **Θ(n log n)**. Na árvore, cada
+nível custa `n` e são `log₃ n + 1` níveis. Por isso `T(n) = n (log₃ n + 1)`. Com `n = 81 = 3⁴`,
+são 5 níveis de 81: **T(81) = 405**.
 
 </details>
 
@@ -72,11 +72,10 @@ Com `n = 81 = 3⁴`, são 5 níveis de 81: **T(81) = 405**.
 
 <details><summary>Resposta</summary>
 
-O nível 0 custa `n`. O nível 1 tem pedaços de `n/2` e `n/4`: custa `3n/4`. O
-nível 2 custa `9n/16`, e assim por diante: cada nível custa `3/4` do
-anterior. A soma de uma progressão geométrica de razão `3/4` fica abaixo de
-`4n`, e o primeiro nível já é `n`. Logo **Θ(n)**: a raiz domina, como num
-caso 3.
+O nível 0 custa `n`. O nível 1 tem pedaços de `n/2` e `n/4`, então custa `3n/4`. O nível 2 custa
+`9n/16`. Cada nível custa `3/4` do anterior. A soma de uma progressão geométrica de razão `3/4`
+fica abaixo de `4n`, e o primeiro nível já é `n`. Por isso a classe é **Θ(n)**: a raiz decide o
+total, como num caso 3.
 
 </details>
 
@@ -86,12 +85,11 @@ O(n log n)? Quantos níveis tem a árvore para `n = 1 milhão`?
 
 <details><summary>Resposta</summary>
 
-Sim. Cada nível da árvore custa no máximo `n` (os pedaços de um nível não se
-sobrepõem). O caminho mais fundo é o que segue sempre os 90%: o tamanho cai
-por `10/9` a cada nível, então são `log_{10/9} n` níveis, uns `6,6 log₂ n`.
-Para 1 milhão, **cerca de 131 níveis**, contra 20 da divisão ao meio. A
-constante piora, mas continua **Θ(n log n)**. Qualquer proporção fixa serve;
-o desastre é dividir em `n - 1` e 0.
+Sim. Cada nível da árvore custa no máximo `n`, porque os pedaços de um nível não se sobrepõem. O
+caminho mais fundo é o que segue sempre os 90%. Nele o tamanho é dividido por `10/9` a cada
+nível, então são `log_{10/9} n` níveis, uns `6,6 log₂ n`. Para 1 milhão, são **cerca de 131
+níveis**, contra 20 da divisão ao meio. A constante piora, mas o custo continua **Θ(n log n)**.
+Qualquer proporção fixa serve. O caso ruim é dividir em `n - 1` e 0.
 
 </details>
 
@@ -102,10 +100,9 @@ elementos? Qual o custo amortizado por inserção?
 
 <details><summary>Resposta</summary>
 
-As mudanças acontecem com 1, 2, 4, ..., 512 elementos: `1 + 2 + 4 + ... +
-512` dá **1023 reinserções**, menos que `2 · 1024`. Somando as 1024 inserções
-normais, menos de 3 operações por elemento: **O(1) amortizado**. É a mesma
-conta do vetor que dobra do assunto 0116.
+As mudanças acontecem com 1, 2, 4, ..., 512 elementos. A soma `1 + 2 + 4 + ... + 512` dá **1023
+reinserções**, menos que `2 · 1024`. Somando as 1024 inserções normais, são menos de 3 operações
+por elemento: **O(1) amortizado**. É a mesma conta do vetor que dobra do assunto 0116.
 
 </details>
 
@@ -114,10 +111,10 @@ um incremento por vez. Quantas trocas de bit acontecem no total?
 
 <details><summary>Resposta</summary>
 
-O bit 0 troca 1023 vezes, o bit 1, 511, o bit 2, 255... o bit 9, 1 vez. A
-soma é `(1024 - 1) + (512 - 1) + ... + (2 - 1) = 2046 - 10`:
-**2036 trocas**. Em geral, `n` incrementos a partir do zero fazem `2n` menos
-a quantidade de bits 1 de `n`: aqui, `2 · 1023 - 10`. Menos de 2 por incremento, como no A231.
+O bit 0 troca 1023 vezes, o bit 1 troca 511, o bit 2 troca 255, e assim até o bit 9, que troca 1
+vez. A soma é `(1024 - 1) + (512 - 1) + ... + (2 - 1) = 2046 - 10`: **2036 trocas**. Em geral,
+`n` incrementos a partir do zero fazem `2n` menos a quantidade de bits 1 de `n`. Aqui,
+`2 · 1023 - 10`. São menos de 2 trocas por incremento, como no A231.
 
 </details>
 
@@ -127,11 +124,11 @@ menos no pior caso?
 
 <details><summary>Resposta</summary>
 
-Não. Conte as folhas da árvore de decisão: o resultado é decidido por
-**quais 4 das 8 posições** ficam com elementos da primeira lista, e isso dá
-`C(8, 4) = 70` respostas possíveis. Com `h` comparações cabem `2^h` folhas:
-`2^6 = 64 < 70 ≤ 128 = 2^7`. Precisa de **7 comparações** no pior caso, e a
-intercalação comum faz exatamente `2 · 4 - 1 = 7`: ela é ótima.
+Não. Conte as folhas da árvore de decisão. O resultado é decidido por **quais 4 das 8 posições**
+ficam com elementos da primeira lista, e isso dá `C(8, 4) = 70` respostas possíveis. Com `h`
+comparações cabem `2^h` folhas, e `2^6 = 64 < 70 ≤ 128 = 2^7`. Então você precisa de **7
+comparações** no pior caso. A intercalação comum faz exatamente `2 · 4 - 1 = 7`, então ela é
+ótima.
 
 </details>
 
@@ -141,12 +138,11 @@ comparações. Faça com 18.
 
 <details><summary>Resposta</summary>
 
-Um **torneio**: os 16 jogam em pares, os vencedores jogam em pares, até
-sobrar o campeão. São 15 comparações (todo mundo, menos o campeão, perde uma
-vez). O segundo maior só pode ter perdido **para o campeão**, e o campeão
-jogou `log₂ 16 = 4` vezes. O máximo entre esses 4 adversários sai com 3
-comparações: `15 + 3`, **18 comparações**. Em geral, `n + ⌈log₂ n⌉ - 2`.
-Guarde, para cada vencedor, a lista de quem ele derrotou.
+Use um **torneio**. Os 16 jogam em pares, os vencedores jogam em pares, e assim até sobrar o
+campeão. São 15 comparações, porque todo mundo, menos o campeão, perde uma vez. O segundo maior
+só pode ter perdido **para o campeão**, e o campeão jogou `log₂ 16 = 4` vezes. O máximo entre
+esses 4 adversários sai com 3 comparações. O total é `15 + 3`, **18 comparações**. Em geral,
+`n + ⌈log₂ n⌉ - 2`. Para isso, guarde, para cada vencedor, a lista de quem ele derrotou.
 
 </details>
 
@@ -158,10 +154,9 @@ dígitos? E se usasse o método da escola, Θ(n²), com os mesmos 2 segundos em
 
 <details><summary>Resposta</summary>
 
-O tamanho foi multiplicado por 4. Karatsuba: `4^(log₂ 3) = (2²)^(log₂ 3) =
-3² = 9`, então **uns 18 segundos**. Método da escola: `4² = 16`, **uns 32
-segundos**. A diferença cresce com `n`: com 160 mil dígitos seriam 162
-segundos contra 512.
+O tamanho foi multiplicado por 4. No Karatsuba, `4^(log₂ 3) = (2²)^(log₂ 3) = 3² = 9`, então são
+**uns 18 segundos**. No método da escola, `4² = 16`, então são **uns 32 segundos**. A diferença
+cresce com `n`: com 160 mil dígitos seriam 162 segundos contra 512.
 
 </details>
 
@@ -171,11 +166,10 @@ expoente provável do custo? Quanto deve levar com 400 mil?
 
 <details><summary>Resposta</summary>
 
-A razão é `3,4 / 1,2 ≈ 2,83`. Se o custo é `n^p`, dobrar `n` multiplica por
-`2^p`: `p = log₂ 2,83`, logo **p ≈ 1,5**. De 100 mil para 400 mil, o tamanho
-multiplica por 4 e o tempo por `4^1,5 = 8`: **uns 27 segundos**. Antes de
-confiar, meça mais um ponto (200 mil deve dar uns 9,6 s): duas medidas
-apenas não distinguem `n^1,5` de, digamos, `n log² n`.
+A razão é `3,4 / 1,2 ≈ 2,83`. Se o custo é `n^p`, dobrar `n` multiplica o tempo por `2^p`. Então
+`p = log₂ 2,83`, e **p ≈ 1,5**. De 100 mil para 400 mil, o tamanho é multiplicado por 4 e o
+tempo por `4^1,5 = 8`: **uns 27 segundos**. Antes de confiar, meça mais um ponto (200 mil deve
+dar uns 9,6 s). Só duas medidas não separam `n^1,5` de, por exemplo, `n log² n`.
 
 </details>
 
@@ -213,10 +207,9 @@ Marque a alternativa **CORRETA**.
 
 <details><summary>Gabarito</summary>
 
-**C.** A III é falsa por dois "quaisquer": a notação O descreve o crescimento
-para `n` grande e esconde constantes. Um algoritmo `100n` perde para um `n²` em
-`n < 100`. O limite superior não precisa ser justo, então II e IV são
-verdadeiras. Veja 0114.
+**C.** A III é falsa por causa dos dois "qualquer". A notação O descreve o crescimento para `n`
+grande e esconde as constantes. Um algoritmo `100n` perde para um `n²` quando `n < 100`. O
+limite superior não precisa ser justo, então II e IV são verdadeiras. Veja 0114.
 
 </details>
 
@@ -238,11 +231,10 @@ Marque a alternativa **CORRETA**.
 
 <details><summary>Gabarito</summary>
 
-**A.** Em I, `n^(log₂ 2) = n` empata com `f(n) = n` (caso 2): Θ(n log n). Em II, `a = 1`
-e `n^(log₂ 1) = 1`, e `f(n) = n` domina (caso 3): a solução é Θ(n), não Θ(n log n).
-Em IV, `n^(log₂ 4) = n²` domina `f(n) = n` (caso 1): Θ(n²). A III é verdadeira:
-a forma `T(n − 1)` se resolve pela árvore de recursão (soma `n + (n−1) + ...`,
-Θ(n²)). Veja 0114 e 0115.
+**A.** Em I, `n^(log₂ 2) = n` empata com `f(n) = n` (caso 2): Θ(n log n). Em II, `a = 1` e
+`n^(log₂ 1) = 1`, então `f(n) = n` é maior (caso 3). A solução é Θ(n), não Θ(n log n). Em IV,
+`n^(log₂ 4) = n²` é maior que `f(n) = n` (caso 1): Θ(n²). A III é verdadeira. A forma `T(n − 1)`
+se resolve pela árvore de recursão (soma `n + (n−1) + ...`, Θ(n²)). Veja 0114 e 0115.
 
 </details>
 
@@ -267,11 +259,10 @@ Marque a alternativa **CORRETA**.
 
 <details><summary>Gabarito</summary>
 
-**E.** A II é falsa: a inserção que enche o vetor copia todos os elementos e custa
-Θ(n); só o custo **amortizado** é O(1). A IV é falsa porque o limite vem da
-árvore de decisão, que só existe para quem decide por comparações; ordenações
-que usam os dígitos ou os valores das chaves como índice escapam dele. Veja
-0116 e 0117.
+**E.** A II é falsa. A inserção que enche o vetor copia todos os elementos e custa Θ(n). Só o
+custo **amortizado** é O(1). A IV é falsa porque o limite vem da árvore de decisão, que só
+existe para quem decide por comparações. Ordenações que usam os dígitos ou os valores das chaves
+como índice escapam dele. Veja 0116 e 0117.
 
 </details>
 
@@ -298,10 +289,9 @@ void g(int n) {
 
 <details><summary>Gabarito</summary>
 
-**B.** Seja `c(n)` o valor deixado por `g(n)`. Para `n ≤ 1`, `c = 0`. Então
-`c(2) = c(3) = 1` (só `g(1)` e `g(0)` por dentro), `c(5) = 1 + 2·c(2) + c(1) = 3`,
-`c(10) = 1 + 2·c(5) + c(2) = 8` e `c(20) = 1 + 2·c(10) + c(5) = 1 + 16 + 3 = 20`.
-Veja 0114.
+**B.** Seja `c(n)` o valor deixado por `g(n)`. Para `n ≤ 1`, `c = 0`. Então `c(2) = c(3) = 1`
+(só `g(1)` e `g(0)` por dentro), `c(5) = 1 + 2·c(2) + c(1) = 3`, `c(10) = 1 + 2·c(5) + c(2) = 8`
+e `c(20) = 1 + 2·c(10) + c(5) = 1 + 16 + 3 = 20`. Veja 0114.
 
 </details>
 
@@ -317,11 +307,10 @@ o custo total de 20 incrementos seguidos?
 
 <details><summary>Gabarito</summary>
 
-**D.** O bit 0 troca em todos os 20 incrementos; o bit 1, em 10; o bit 2, em 5;
-o bit 3, em 2; o bit 4, em 1. Total: 20 + 10 + 5 + 2 + 1 = 38 (o valor final do
-contador é 10100). Em geral, `n` incrementos custam `2n − (número de bits 1
-de n)`, sempre menos que `2n`: o custo amortizado por incremento é O(1). A (E)
-é o teto grosseiro `2n`. Veja 0116.
+**D.** O bit 0 troca em todos os 20 incrementos. O bit 1 troca em 10, o bit 2 em 5, o bit 3 em 2
+e o bit 4 em 1. Total: 20 + 10 + 5 + 2 + 1 = 38 (o valor final do contador é 10100). Em geral,
+`n` incrementos custam `2n − (número de bits 1 de n)`, sempre menos que `2n`. Por isso o custo
+amortizado por incremento é O(1). A (E) é o teto folgado `2n`. Veja 0116.
 
 </details>
 
@@ -335,10 +324,9 @@ de n)`, sempre menos que `2n`: o custo amortizado por incremento é O(1). A (E)
 
 <details><summary>Gabarito</summary>
 
-**C.** Aqui `a = 3`, `b = 3` e `n^(log₃ 3) = n`. Como `f(n) = n²` cresce
-polinomialmente mais que `n`, é o caso 3. A condição de regularidade vale:
-`3 · (n/3)² = n²/3 ≤ c · n²` com `c = 1/3`. Solução Θ(n²). A (A) seria o caso 2,
-se `f(n)` fosse `n`. Veja 0115.
+**C.** Aqui `a = 3`, `b = 3` e `n^(log₃ 3) = n`. Como `f(n) = n²` cresce polinomialmente mais
+que `n`, é o caso 3. A condição de regularidade vale: `3 · (n/3)² = n²/3 ≤ c · n²` com
+`c = 1/3`. A solução é Θ(n²). A (A) seria o caso 2, se `f(n)` fosse `n`. Veja 0115.
 
 </details>
 
@@ -359,9 +347,9 @@ for (int i = n; i >= 1; i /= 2)
 
 <details><summary>Gabarito</summary>
 
-**E.** O laço externo roda com `i = 64, 32, 16, 8, 4, 2, 1`: sete vezes (`log₂ 64 + 1`).
-O interno roda `n = 64` vezes a cada volta: 7 · 64 = 448, ordem Θ(n log n). A (A)
-esquece a volta com `i = 1`. Veja 0114.
+**E.** O laço externo roda com `i = 64, 32, 16, 8, 4, 2, 1`, sete vezes (`log₂ 64 + 1`). O laço
+interno roda `n = 64` vezes a cada volta. São 7 · 64 = 448, ordem Θ(n log n). A (A) esquece a
+volta com `i = 1`. Veja 0114.
 
 </details>
 
@@ -386,11 +374,11 @@ int bb(int v[], int ini, int fim, int x) {
 
 <details><summary>Gabarito</summary>
 
-**A.** A primeira chamada tem `meio = 2` e `v[2] = 9 > 5`, então vai para
-`bb(v, 0, 1, 5)`. Aí `meio = 0`, `v[0] = 2 < 5` e a chamada é `bb(v, 0, 1, 5)` de novo,
-sem reduzir nada: recursão infinita. Rodando, o programa termina em falha de
-segmentação. O certo é `bb(v, meio + 1, fim, x)`. O estouro de `ini + fim` (E)
-só ocorre com índices próximos de `INT_MAX`. Veja 0114 e 0090.
+**A.** A primeira chamada tem `meio = 2` e `v[2] = 9 > 5`, então ela chama `bb(v, 0, 1, 5)`.
+Nessa chamada, `meio = 0` e `v[0] = 2 < 5`, e a chamada seguinte é `bb(v, 0, 1, 5)` de novo. O
+intervalo não diminui, e a recursão é infinita. Se você roda o programa, ele termina em falha de
+segmentação. O certo é `bb(v, meio + 1, fim, x)`. O estouro de `ini + fim` (E) só acontece com
+índices próximos de `INT_MAX`. Veja 0114 e 0090.
 
 </details>
 
@@ -405,10 +393,9 @@ só ocorre com índices próximos de `INT_MAX`. Veja 0114 e 0090.
 
 <details><summary>Gabarito</summary>
 
-**B.** Com `n!` folhas, uma árvore binária tem altura de pelo menos ⌈log₂(n!)⌉, que é
-Θ(n log n), muito maior que ⌈log₂ n⌉. As outras são verdadeiras. Em (E), o
-insertion sort num vetor já ordenado faz `n − 1` comparações: o limite fala do
-pior caso, não de toda entrada. Veja 0117.
+**B.** Com `n!` folhas, uma árvore binária tem altura de pelo menos ⌈log₂(n!)⌉. Esse valor é Θ(n
+log n), muito maior que ⌈log₂ n⌉. As outras são verdadeiras. Em (E), o insertion sort num vetor
+já ordenado faz `n − 1` comparações. O limite fala do pior caso, não de toda entrada. Veja 0117.
 
 </details>
 
@@ -424,10 +411,9 @@ no pior caso?
 
 <details><summary>Gabarito</summary>
 
-**D.** Há 6! = 720 ordens possíveis, e uma árvore binária de altura `h` tem no
-máximo `2^h` folhas. Como `2^9 = 512 < 720 ≤ 1024 = 2^10`, a altura mínima é 10:
-⌈log₂ 720⌉ = 10. A (C) é o piso de `log₂ 720 ≈ 9,49`; é preciso arredondar para
-cima. Veja 0117.
+**D.** Há 6! = 720 ordens possíveis, e uma árvore binária de altura `h` tem no máximo `2^h`
+folhas. Como `2^9 = 512 < 720 ≤ 1024 = 2^10`, a altura mínima é 10: ⌈log₂ 720⌉ = 10. A (C) é o
+piso de `log₂ 720 ≈ 9,49`, mas você precisa arredondar para cima. Veja 0117.
 
 </details>
 
