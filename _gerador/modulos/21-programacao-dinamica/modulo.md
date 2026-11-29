@@ -1,10 +1,10 @@
 # Módulo 21 · Programação dinâmica
 
-A **programação dinâmica** (PD) anota a resposta de cada subproblema na
-primeira vez e consulta nas seguintes. Toda PD tem uma **recorrência**, uma
-**tabela** e uma **volta** que reconstrói a solução: troco, mochila 0/1, LCS,
-distância de edição e um **mini-diff**. Depende da recursão (módulo 04) e dos
-gulosos (módulo 20): quando o guloso erra, a PD testa todas as escolhas.
+A **programação dinâmica** (PD) anota a resposta de cada subproblema na primeira vez e
+consulta nas seguintes. Toda PD tem três partes: uma **recorrência**, uma **tabela** e
+uma **volta** que reconstrói a solução. Os problemas do módulo são troco, mochila 0/1,
+LCS, distância de edição e um **mini-diff**. O módulo depende da recursão (módulo 04) e
+dos gulosos (módulo 20): quando o guloso erra, a PD testa todas as escolhas.
 
 ## O que você vai aprender
 
@@ -24,13 +24,12 @@ Revise recursão (0032 e 0033), matrizes (0039), strings (0041 e 0042) e
 memória dinâmica (0054 e 0055). O troco guloso (0133) e a mochila fracionária
 (0135) são o ponto de partida do 0139 e do 0140.
 
-Os exemplos usam matriz fixa (`#define MAX 50`) para deixar a recorrência à
-vista; o mini-diff põe a tabela no heap. A cadeia de matrizes tem assunto
-próprio: o 0185.
+Os exemplos usam matriz fixa (`#define MAX 50`) para deixar a recorrência à vista. Já o
+mini-diff põe a tabela no heap. A cadeia de matrizes tem assunto próprio: o 0185.
 
-Nas tabelas, **roxa** é a célula calculada (ou de onde a volta parte),
-**verde** a escolhida ou o caminho da solução, **amarela** a opção que perdeu
-e **cinza** o que não chega a ser usado.
+Nas tabelas, **roxa** é a célula calculada (ou de onde a volta parte), **verde** é a
+escolhida ou o caminho da solução, **amarela** é a opção que perdeu e **cinza** é o que
+não chega a ser usado.
 
 {{indice}}
 
@@ -52,11 +51,11 @@ faturamento com uma tábua de 8 m, e quais cortes?
 
 <details><summary>Resposta</summary>
 
-É um "troco" de maximização: `B[k] = maior entre preco[i] + B[k - i]`, para
-`i` de 1 a `k`, com `B[0] = 0`. A tabela fica `0 2 5 9 11 14 18 20 23`, e a
-resposta é **R$ 23**: pedaços de 2 + 3 + 3 m (5 + 9 + 9). Vender inteira dá
-só R$ 22. Guarde em `S[k]` o tamanho do primeiro pedaço para reconstruir os
-cortes, como o `ultimo[]` do assunto 0139.
+É um "troco" de maximização: `B[k] = maior entre preco[i] + B[k - i]`, para `i` de 1 a
+`k`, com `B[0] = 0`. A tabela fica `0 2 5 9 11 14 18 20 23`, e a resposta é **R$ 23**,
+com pedaços de 2 + 3 + 3 m (5 + 9 + 9). Vender inteira dá só R$ 22. Para reconstruir os
+cortes, guarde em `S[k]` o tamanho do primeiro pedaço, como o `ultimo[]` do assunto
+0139.
 
 </details>
 
@@ -75,11 +74,10 @@ Qual o maior quadrado só de 1s? Resolva em O(linhas × colunas).
 
 <details><summary>Resposta</summary>
 
-`q[i][j]` = lado do maior quadrado de 1s com canto inferior direito em
-`(i, j)`. Se a célula é 1, `q[i][j] = 1 + menor(q[i-1][j], q[i][j-1],
-q[i-1][j-1])`; se é 0, vale 0. O maior valor é **3**, terminando em `(2, 4)`:
-linhas 0 a 2, colunas 2 a 4. É a mesma "olhada para três vizinhos" da
-distância de edição.
+`q[i][j]` é o lado do maior quadrado de 1s com canto inferior direito em `(i, j)`. Se a
+célula é 1, `q[i][j] = 1 + menor(q[i-1][j], q[i][j-1], q[i-1][j-1])`. Se é 0, vale 0. O
+maior valor é **3**, terminando em `(2, 4)`: linhas 0 a 2, colunas 2 a 4. Cada célula
+olha três vizinhos, como na distância de edição.
 
 </details>
 
@@ -90,9 +88,9 @@ de um canto ao outro?
 
 <details><summary>Resposta</summary>
 
-Agora são três vizinhos: `r[i][j] = r[i-1][j] + r[i][j-1] + r[i-1][j-1]`,
-com `r[0][0] = 1`. São **63** rotas (contra 20 sem a diagonal). Esses são
-os números de Delannoy.
+Agora são três vizinhos: `r[i][j] = r[i-1][j] + r[i][j-1] + r[i-1][j-1]`, com
+`r[0][0] = 1`. São **63** rotas (contra 20 sem a diagonal). Esses valores se chamam
+números de Delannoy.
 
 </details>
 
@@ -102,11 +100,10 @@ de trás para a frente)? E em OVO? E em BANANA?
 
 <details><summary>Resposta</summary>
 
-O que já é "palíndromo escondido" na palavra é a LCS dela com ela mesma
-invertida; o resto precisa ganhar um par. Inserções = `n - LCS(s,
-reverso(s))`: ARARAQUARA precisa de **3**, OVO de **0** e BANANA de **1**
-(BANANAB). Uma PD direta, `p[i][j]` para o pedaço `s[i..j]`, dá o mesmo
-resultado.
+A parte da palavra que já é um "palíndromo escondido" é a LCS dela com ela mesma
+invertida. Cada letra que fica fora dessa LCS precisa ganhar um par. Então inserções =
+`n - LCS(s, reverso(s))`: ARARAQUARA precisa de **3**, OVO de **0** e BANANA de **1**
+(BANANAB). Uma PD direta, com `p[i][j]` para o pedaço `s[i..j]`, dá o mesmo resultado.
 
 </details>
 
@@ -116,10 +113,9 @@ valor) = (3, 40), (4, 50), (5, 62), compare a mochila 0/1 com a mochila
 
 <details><summary>Resposta</summary>
 
-A 0/1 dá **112** (pesos 4 + 5). A ilimitada dá **130** (3 + 3 + 4: 40 + 40
-+ 50). A diferença no código é uma só: no vetor de uma linha, o laço de
-capacidade **sobe** em vez de descer, o mesmo "erro" do A279. Na mochila
-ilimitada, ele é o certo.
+A 0/1 dá **112** (pesos 4 + 5). A ilimitada dá **130** (3 + 3 + 4: 40 + 40 + 50). A
+diferença no código é uma só: no vetor de uma linha, o laço de capacidade **sobe** em
+vez de descer. É o mesmo "erro" do A279, que na mochila ilimitada é o certo.
 
 </details>
 
@@ -128,10 +124,10 @@ ilimitada, ele é o certo.
 
 <details><summary>Resposta</summary>
 
-`w[k]` = de quantos jeitos os `k` primeiros caracteres do padrão aparecem
-no texto lido até agora. Para cada letra do texto, de `k` alto para baixo:
-se ela é igual a `padrao[k-1]`, `w[k] += w[k-1]` (o mesmo laço descendo da
-mochila 0/1). AABBCC tem **8** (2 × 2 × 2 escolhas); BANANA tem **4**.
+`w[k]` é o número de jeitos de os `k` primeiros caracteres do padrão aparecerem no texto
+lido até agora. Para cada letra do texto, passe `k` do maior para o menor. Se a letra é
+igual a `padrao[k-1]`, faça `w[k] += w[k-1]`. É o mesmo laço descendo da mochila 0/1.
+AABBCC tem **8** (2 × 2 × 2 escolhas), e BANANA tem **4**.
 
 </details>
 
@@ -141,10 +137,10 @@ tamanho da maior subsequência estritamente crescente?
 
 <details><summary>Resposta</summary>
 
-`f[i]` = tamanho da maior crescente que **termina** em `v[i]`: `f[i] = 1 +
-maior f[j]` com `j < i` e `v[j] < v[i]`. O vetor `f` fica `1 1 2 2 3 3 4 5
-1 5`, e a resposta é **5** (por exemplo 4 6 8 9 20). É O(n²); existe uma
-versão O(n log n) com busca binária (assunto 0090).
+`f[i]` é o tamanho da maior crescente que **termina** em `v[i]`: `f[i] = 1 + maior f[j]`
+com `j < i` e `v[j] < v[i]`. O vetor `f` fica `1 1 2 2 3 3 4 5 1 5`, e a resposta é
+**5** (por exemplo 4 6 8 9 20). Custa O(n²), porque cada posição olha todas as
+anteriores. Existe uma versão O(n log n) com busca binária (assunto 0090).
 
 </details>
 
@@ -154,9 +150,9 @@ lotes de **mesmo** valor. E se fossem R$ 3, 1, 5, 9 e 11 mil?
 
 <details><summary>Resposta</summary>
 
-É o A280 com a pergunta "a soma total / 2 é alcançável?". No primeiro caso
-o total é 30 e 15 = 3 + 12 é alcançável: **sim**. No segundo, o total é 29,
-ímpar: **não**, sem nem montar a tabela.
+É o A280 com a pergunta "a soma total / 2 é alcançável?". No primeiro caso, o total é
+30, e 15 = 3 + 12 é alcançável: **sim**. No segundo, o total é 29, que é ímpar: **não**,
+sem nem montar a tabela.
 
 </details>
 
@@ -166,11 +162,11 @@ que, nte}, ela pode ser quebrada em palavras? De quantos jeitos?
 
 <details><summary>Resposta</summary>
 
-`q[i]` = de quantos jeitos o prefixo de tamanho `i` se quebra em palavras;
-`q[0] = 1` e `q[i]` soma `q[i - tamanho]` para cada palavra do dicionário
-que termina exatamente na posição `i`. São **4** jeitos: "cafe com leite"
-ou "cafe co mleite", seguido de "quente" ou "que nte". Com memoização, uma
-recursão que testa cada palavra no começo faz o mesmo.
+`q[i]` é o número de jeitos de quebrar em palavras o prefixo de tamanho `i`. Comece com
+`q[0] = 1`. Depois, `q[i]` soma `q[i - tamanho]` para cada palavra do dicionário que
+termina exatamente na posição `i`. São **4** jeitos: "cafe com leite" ou "cafe co
+mleite", seguido de "quente" ou "que nte". Uma recursão com memoização, que testa cada
+palavra no começo, faz o mesmo.
 
 </details>
 
@@ -180,11 +176,11 @@ células. Como calcular só a distância com memória O(n)?
 
 <details><summary>Resposta</summary>
 
-Cada linha da tabela só usa a de cima: guarde duas linhas e troque os
-ponteiros a cada volta, como no A281. São 2 × 100.001 `int`, uns 800 KB, em
-vez de 40 GB. O tempo continua O(m × n). Recuperar as operações com pouca
-memória também é possível (algoritmo de Hirschberg, que divide a tabela ao
-meio recursivamente), mas dá mais trabalho.
+Cada linha da tabela só usa a de cima. Então guarde duas linhas e troque os ponteiros a
+cada volta, como no A281. São 2 × 100.001 `int`, uns 800 KB, em vez de 40 GB. O tempo
+continua O(m × n). Também dá para recuperar as operações com pouca memória, com o
+algoritmo de Hirschberg, que divide a tabela ao meio recursivamente. Mas dá mais
+trabalho.
 
 </details>
 
@@ -206,10 +202,9 @@ só os itens `1..i` com capacidade `c`. Qual o valor de `t[4][7]`?
 
 <details><summary>Gabarito</summary>
 
-**(C).** A linha 4 da tabela fica `0 3 3 4 7 9 10 10`. Dois conjuntos
-empatam em 10: pesos 3 + 4 (4 + 6) e pesos 1 + 5 (3 + 7). O 13 (3 + 4 + 6)
-pesaria 8 kg, e o 16 é a soma de todos os valores, sem limite de peso. Veja
-0140.
+**(C).** A linha 4 da tabela fica `0 3 3 4 7 9 10 10`. Dois conjuntos empatam em 10:
+pesos 3 + 4 (4 + 6) e pesos 1 + 5 (3 + 7). O 13 (3 + 4 + 6) pesaria 8 kg. O 16 é a soma
+de todos os valores, sem limite de peso. Veja 0140.
 
 </details>
 
@@ -224,10 +219,10 @@ pesaria 8 kg, e o 16 é a soma de todos os valores, sem limite de peso. Veja
 
 <details><summary>Gabarito</summary>
 
-**(A).** `MANAS`: M, A, N, A e S aparecem nessa ordem nas duas palavras.
-Uma subsequência não precisa ser contígua; a maior **substring** comum
-seria bem menor. O 6 seria a palavra `MANAUS` inteira, que não é
-subsequência de `AMAZONAS` (não tem U). Veja 0141.
+**(A).** `MANAS`: M, A, N, A e S aparecem nessa ordem nas duas palavras. Uma
+subsequência não precisa ser contígua. A maior **substring** comum seria bem menor. O 6
+seria a palavra `MANAUS` inteira, que não é subsequência de `AMAZONAS` (não tem U). Veja
+0141.
 
 </details>
 
@@ -242,10 +237,10 @@ programação dinâmica, é correto afirmar:
 
 <details><summary>Gabarito</summary>
 
-**(E).** São `(m + 1) × (n + 1)` células, cada uma em O(1). Cada linha só
-lê a de cima, então duas linhas bastam para o tamanho (escolha a sequência
-menor para as colunas). Para **recuperar** a LCS, o caminho simples precisa
-da tabela inteira. Veja 0141 e o A281.
+**(E).** São `(m + 1) × (n + 1)` células, cada uma em O(1). Cada linha só lê a de cima,
+então duas linhas bastam para achar o tamanho (escolha a sequência menor para as
+colunas). Para **recuperar** a LCS, o caminho simples precisa da tabela inteira. Veja
+0141 e o A281.
 
 </details>
 
@@ -260,10 +255,10 @@ da tabela inteira. Veja 0141 e o A281.
 
 <details><summary>Gabarito</summary>
 
-**(B).** Dobrar o número de bits de `W` eleva `W` ao quadrado. O(n × W) é
-polinomial no **valor** de `W`, não no tamanho da entrada; por isso se diz
-**pseudopolinomial**. A versão de decisão da mochila é NP-completa (assunto
-0186). A tabela tem `n + 1` linhas, e a recuperação é O(n). Veja 0140.
+**(B).** Dobrar o número de bits de `W` eleva `W` ao quadrado. O(n × W) é polinomial no
+**valor** de `W`, não no tamanho da entrada. Por isso se diz **pseudopolinomial**. A
+versão de decisão da mochila é NP-completa (assunto 0186). A tabela tem `n + 1` linhas,
+e a recuperação é O(n). Veja 0140.
 
 </details>
 
@@ -293,11 +288,10 @@ long long formas(int n) {
 
 <details><summary>Gabarito</summary>
 
-**(D).** A primeira descida, `formas(20)`, `formas(19)`, ..., `formas(1)`,
-são 20 chamadas. Na volta, cada `n` de 2 a 20 faz a segunda chamada,
-`formas(n - 2)`, que acha a resposta pronta (ou é caso base): mais 19. Em
-geral, `2n - 1`. Sem o memo seriam 21.891 chamadas, e 10.946 é o valor de
-`formas(20)`. Veja 0138.
+**(D).** A primeira descida, `formas(20)`, `formas(19)`, ..., `formas(1)`, são 20
+chamadas. Na volta, cada `n` de 2 a 20 faz a segunda chamada, `formas(n - 2)`, que acha
+a resposta pronta (ou é caso base): são mais 19. Em geral, são `2n - 1` chamadas. Sem o
+memo seriam 21.891 chamadas. O 10.946 é o valor de `formas(20)`. Veja 0138.
 
 </details>
 
@@ -320,12 +314,11 @@ Marque a alternativa **CORRETA**.
 
 <details><summary>Gabarito</summary>
 
-**(A).** I é o critério do Cormen: a solução ótima é feita de soluções ótimas
-de subproblemas (**subestrutura ótima**) e esses subproblemas se repetem
-(**sobrepostos**). II é verdadeira: é por guardar o resultado que o custo cai
-de exponencial para polinomial. III é falsa: guardar os resultados é o
-que define a PD; o guloso é que decide sem olhar para trás (assunto 0133). Veja 0138 e
-0139.
+**(A).** I é o critério do Cormen: a solução ótima é feita de soluções ótimas de
+subproblemas (**subestrutura ótima**), e esses subproblemas se repetem
+(**sobrepostos**). II é verdadeira: é por guardar o resultado que o custo cai de
+exponencial para polinomial. III é falsa: guardar os resultados é o que define a PD.
+Quem decide sem rever o que já escolheu é o guloso (assunto 0133). Veja 0138 e 0139.
 
 </details>
 
@@ -341,9 +334,8 @@ programação dinâmica `dp[v] = 1 + min(dp[v - moeda])`. Então:
 
 <details><summary>Gabarito</summary>
 
-**(C).** O guloso faz 4 + 1 + 1 (três moedas); a PD acha 3 + 3 (duas). A PD
-nunca perde para o guloso, porque testa todas as últimas moedas. Veja 0133
-e 0139.
+**(C).** O guloso faz 4 + 1 + 1 (três moedas), e a PD acha 3 + 3 (duas). A PD nunca
+perde para o guloso, porque testa todas as últimas moedas. Veja 0133 e 0139.
 
 </details>
 
@@ -358,9 +350,9 @@ uma letra, custo 1 cada) entre `TERRA` e `TORTA`?
 
 <details><summary>Gabarito</summary>
 
-**(E).** As palavras têm o mesmo tamanho e diferem em duas posições: troca
-o E por O e o segundo R por T. Não dá com 1, porque uma operação só muda
-uma posição (ou o tamanho). Veja 0142.
+**(E).** As palavras têm o mesmo tamanho e diferem em duas posições: troque o E por O e
+o segundo R por T. Não dá com 1, porque uma operação só muda uma posição (ou o tamanho).
+Veja 0142.
 
 </details>
 
@@ -388,10 +380,10 @@ for (int i = 0; i < 2; i++) {
 
 <details><summary>Gabarito</summary>
 
-**(B).** Com `c` **subindo**, `g[c - peso[i]]` já pode conter o próprio
-item `i`, e cada item vale quantas vezes couber: é a mochila **ilimitada**.
-O melhor é 2 + 2 + 3 (3 + 3 + 5 = 11). Com o laço descendo (mochila 0/1),
-seria 8 (os dois itens, uma vez cada). Veja 0140 e o A279.
+**(B).** Com `c` **subindo**, `g[c - peso[i]]` já pode conter o próprio item `i`. Então
+cada item entra quantas vezes couber: é a mochila **ilimitada**. O melhor é 2 + 2 + 3 (3
++ 3 + 5 = 11). Com o laço descendo (mochila 0/1), seria 8 (os dois itens, uma vez cada).
+Veja 0140 e o A279.
 
 </details>
 
@@ -416,9 +408,9 @@ Marque a alternativa **CORRETA**.
 
 <details><summary>Gabarito</summary>
 
-**(D).** I é falsa: as duas têm o mesmo custo assintótico; a memoização só
-paga o frame de cada chamada (e pode estourar a pilha). II, III e IV são
-verdadeiras. Veja 0138.
+**(D).** I é falsa: as duas têm o mesmo custo assintótico. A memoização só paga a mais o
+quadro de cada chamada (e pode estourar a pilha). II, III e IV são verdadeiras. Veja
+0138.
 
 </details>
 

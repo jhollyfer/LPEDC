@@ -1,38 +1,36 @@
 ## 0141 · Maior subsequência comum (LCS)
 
-Você ditou **MORANGO** e o seu sobrinho escreveu **MANGA**. Quantas letras
-ele acertou na ordem certa? Comparar posição por posição não serve, porque
-um erro no começo desalinha o resto. A pergunta certa é: qual a maior
-sequência de letras que aparece nas duas palavras, na mesma ordem, mesmo com
-outras letras no meio? Aqui é **MANG**, quatro letras. A mesma pergunta
-compara versões de um arquivo e trechos de DNA.
+Você ditou **MORANGO** e o seu sobrinho escreveu **MANGA**. Você quer saber quantas
+letras ele acertou na ordem certa. Comparar posição por posição não serve, porque um
+erro no começo desalinha o resto. O que você precisa achar é a maior sequência de letras
+que aparece nas duas palavras, na mesma ordem, mesmo com outras letras no meio. Aqui é
+**MANG**, quatro letras. A mesma conta serve para comparar versões de um arquivo e
+trechos de DNA.
 
-Uma **subsequência** de uma string é o que sobra depois de apagar algumas
-letras dela, sem mudar a ordem das que ficam (CORMEN et al., 2024, cap. 14).
-`MNG` é subsequência de `MORANGO`: apague O, R, A e O. `GNA` não é, porque
-em MORANGO o G vem depois do N e do A. A **maior subsequência comum**
-(*longest common subsequence*, LCS) de duas strings é a mais comprida que é
-subsequência das duas ao mesmo tempo (CORMEN et al., 2024, cap. 14).
+Uma **subsequência** de uma string é o que sobra depois que você apaga algumas letras
+dela, sem mudar a ordem das que ficam (CORMEN et al., 2024, cap. 14). Por exemplo, `MNG`
+é subsequência de `MORANGO`: apague O, R, A e O. Já `GNA` não é, porque em MORANGO o G
+vem depois do N e do A. A **maior subsequência comum** (*longest common subsequence*,
+LCS) de duas strings é a mais comprida que é subsequência das duas ao mesmo tempo
+(CORMEN et al., 2024, cap. 14).
 
-Testar todas não dá. Cada letra pode ficar ou sair, então uma palavra de 30
-letras tem 2³⁰, mais de um bilhão, de subsequências (CORMEN et al., 2024, cap.
-14). A PD (assunto 0138) resolve olhando só a **última letra** de cada string. Se as
-duas forem **iguais**, essa letra pode fechar a LCS: a resposta é 1 mais a
-LCS das duas strings sem a última letra. Se forem **diferentes**, pelo menos
-uma delas não entra na LCS. Então tire a última de `a` ou a última de `b`,
-resolva cada caso e fique com o melhor (CORMEN et al., 2024, cap. 14).
+Não dá para testar todas. Cada letra pode ficar ou sair, então uma palavra de 30 letras
+tem 2³⁰ subsequências, mais de um bilhão (CORMEN et al., 2024, cap. 14). A PD (assunto
+0138) resolve olhando só a **última letra** de cada string. Há dois casos. Se as duas
+letras são **iguais**, essa letra pode fechar a LCS, e a resposta é 1 mais a LCS das
+duas strings sem a última letra. Se são **diferentes**, pelo menos uma delas não entra
+na LCS. Então tire a última de `a` ou a última de `b`, resolva cada caso e fique com o
+melhor (CORMEN et al., 2024, cap. 14).
 
-Cada passo encurta uma string ou as duas, e o que sobra são sempre
-**prefixos**, os começos das strings. Daí a tabela: `c[i][j]` é o tamanho da
-LCS do prefixo de `a` com `i` letras, `a[0..i-1]`, com o prefixo de `b` com
-`j` letras, `b[0..j-1]`. Com `m` e `n` letras nas duas strings, a resposta
-fica em `c[m][n]` (LINTZMAYER; MOTA, 2023). A linha 0 e a coluna 0 valem 0,
-porque nada é comum com um prefixo vazio.
+Cada passo encurta uma string ou as duas. O que sobra são sempre **prefixos**, quer
+dizer, os começos das strings. Daí vem a tabela: `c[i][j]` é o tamanho da LCS do prefixo
+de `a` com `i` letras, `a[0..i-1]`, com o prefixo de `b` com `j` letras, `b[0..j-1]`. Se
+as strings têm `m` e `n` letras, a resposta fica em `c[m][n]` (LINTZMAYER; MOTA, 2023).
+A linha 0 e a coluna 0 valem 0, porque nada é comum com um prefixo vazio.
 
-O índice fica deslocado. A linha `i` da tabela fala da letra `a[i-1]`, porque
-a linha 0 é reservada ao prefixo vazio. A tabela resume os três casos, e cada
-célula olha no máximo três vizinhas já preenchidas: a de cima, a da esquerda
-e a da diagonal:
+O índice fica deslocado em 1. A linha `i` da tabela fala da letra `a[i-1]`, porque a
+linha 0 é reservada ao prefixo vazio. A tabela abaixo resume os três casos. Cada célula
+olha no máximo três vizinhas já preenchidas: a de cima, a da esquerda e a da diagonal:
 
 | caso | `c[i][j]` |
 | --- | --- |
@@ -40,30 +38,29 @@ e a da diagonal:
 | `a[i-1] == b[j-1]` | `c[i-1][j-1] + 1` (diagonal) |
 | letras diferentes | o maior entre `c[i-1][j]` (cima) e `c[i][j-1]` (esquerda) |
 
-O número no canto diz o tamanho, mas não quais letras. A **recuperação**
-anda do canto `c[m][n]` até a borda. Se as letras da posição são iguais,
-ela entra na resposta e o caminho segue na diagonal. Se não, o caminho vai
-para o vizinho, de cima ou da esquerda, de onde o valor veio (CORMEN et al.,
-2024, cap. 14). As letras saem de trás para a frente: em MORANGO e MANGA,
-primeiro G, depois N, A e M. O Cormen guarda a direção de cada célula numa
-tabela de setas; também dá para refazer a comparação na volta.
+O número no canto diz o tamanho, mas não quais letras. A **recuperação** anda do canto
+`c[m][n]` até a borda. Se as letras da posição são iguais, a letra entra na resposta e o
+caminho segue na diagonal. Se não são, o caminho vai para o vizinho de onde o valor
+veio, o de cima ou o da esquerda (CORMEN et al., 2024, cap. 14). As letras saem de trás
+para a frente: em MORANGO e MANGA, primeiro G, depois N, A e M. O Cormen guarda a
+direção de cada célula numa tabela de setas. Também dá para refazer a comparação na
+volta, sem guardar as setas.
 
-O custo é o tamanho da tabela. São `(m + 1) × (n + 1)` células, cada uma
-calculada em O(1), o que dá **O(m × n)** de tempo e de memória. Se você só
-quer o **tamanho** da LCS, duas linhas bastam, porque cada linha só olha a
-anterior. Para **recuperar** as letras, porém, o caminho de volta precisa da
-tabela inteira (KLEINBERG; TARDOS, 2006, cap. 6).
+O custo é o tamanho da tabela. São `(m + 1) × (n + 1)` células, cada uma calculada em
+O(1), o que dá **O(m × n)** de tempo e de memória. Se você só quer o **tamanho** da LCS,
+duas linhas bastam, porque cada linha só olha a anterior. Mas, para **recuperar** as
+letras, o caminho de volta precisa da tabela inteira (KLEINBERG; TARDOS, 2006, cap. 6).
 
 > [!WARNING]
-> Subsequência não é **substring** (pedaço contíguo): a maior substring comum
-> de MORANGO e MANGA é `ANG` (3), e a LCS tem 4. A linha `i` fala de
-> `a[i - 1]`: escrever `a[i] == b[j]` compila e dá a resposta errada.
+> Subsequência não é **substring** (pedaço contíguo, de letras seguidas). A maior
+> substring comum de MORANGO e MANGA é `ANG` (3), e a LCS tem 4. Outro cuidado: a linha
+> `i` fala de `a[i - 1]`. Escrever `a[i] == b[j]` compila e dá a resposta errada.
 
 {{exemplo}}
 
-Você ditou **MORANGO** e seu sobrinho escreveu **MANGA**. No desenho, o
-caminho sai do canto roxo; as células verdes são as quatro letras da
-resposta, e as amarelas, os passos sem letra:
+Você ditou **MORANGO** e seu sobrinho escreveu **MANGA**. No desenho, o caminho sai do
+canto roxo. As células verdes são as quatro letras da resposta, e as amarelas são os
+passos sem letra:
 
 {{ideia}}
 
@@ -139,8 +136,8 @@ int main(void) {
 // LCS de MORANGO e MANGA: MANG (4 letras)
 ```
 
-O caminho marcado no fluxograma é o de `c[6][4]` (G com G): as letras batem e
-o valor vem da diagonal, `3 + 1`:
+O caminho marcado no fluxograma é o de `c[6][4]` (G com G). As letras batem, e o valor
+vem da diagonal, `3 + 1`:
 
 {{fluxograma}}
 

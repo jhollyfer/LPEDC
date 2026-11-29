@@ -1,67 +1,66 @@
 ## 0131 · Divisão e conquista
 
-Uma corrente no grupo da família: quem recebe a mensagem repassa para 3
-contatos. Quantas mensagens saem na rodada 20? A conta é 3²⁰, e o jeito
-óbvio é um laço que começa em 3 e multiplica por 3 mais 19 vezes. Funciona,
-mas o número de multiplicações cresce junto com o expoente. Para um expoente
-de 1 milhão, seria quase 1 milhão de voltas.
+Uma corrente no grupo da família: quem recebe a mensagem repassa para 3 contatos. Você
+quer saber quantas mensagens saem na rodada 20. A conta é 3²⁰. O jeito direto é um laço
+que começa em 3 e multiplica por 3 mais 19 vezes. Funciona, mas o número de
+multiplicações cresce junto com o expoente. Para um expoente de 1 milhão, seria quase 1
+milhão de voltas.
 
-Existe um atalho. 3²⁰ é 3¹⁰ vezes 3¹⁰: quem já sabe 3¹⁰ chega a 3²⁰ com uma
-única multiplicação. E 3¹⁰ é 3⁵ vezes 3⁵. E 3⁵ é 3² vezes 3² vezes 3, porque
-o expoente ímpar deixa sobrar um 3. A cada passo, o problema vira outro do
-mesmo tipo com metade do tamanho. É como dividir a arrumação de uma casa:
-cada cômodo é uma arrumação menor, e no fim a casa está arrumada porque cada
-cômodo está.
+Existe um atalho. 3²⁰ é 3¹⁰ vezes 3¹⁰. Então, se você já sabe 3¹⁰, chega a 3²⁰ com uma
+única multiplicação. Do mesmo jeito, 3¹⁰ é 3⁵ vezes 3⁵. E 3⁵ é 3² vezes 3² vezes 3,
+porque o expoente ímpar deixa sobrar um 3. A cada passo, o problema vira outro do mesmo
+tipo com metade do tamanho. É como dividir a arrumação de uma casa: cada cômodo é uma
+arrumação menor, e no fim a casa está arrumada porque cada cômodo está.
 
-Essa estratégia tem nome. A **divisão e conquista** (*divide and conquer*)
-resolve um problema quebrando-o em pedaços menores do mesmo tipo, resolvendo
-cada pedaço e juntando as respostas (CORMEN et al., 2024, cap. 4). Ela
-trabalha em três passos. **Dividir** quebra o problema em pedaços menores.
-**Conquistar** resolve cada pedaço chamando a própria função, ou seja, por
-recursão (assunto 0032). **Combinar** junta as respostas dos pedaços na
-resposta do todo (CORMEN et al., 2024, cap. 4).
+A **divisão e conquista** (*divide and conquer*) resolve um problema assim: quebra em
+pedaços menores do mesmo tipo, resolve cada pedaço e junta as respostas
+(CORMEN et al., 2024, cap. 4). São três passos, nesta ordem:
 
-A recursão precisa parar em algum lugar. O pedaço pequeno o bastante para
-ser resolvido direto, sem dividir de novo, é o **caso base** (ZIVIANI, 2010,
-cap. 2). Na potência, o caso base é `n == 0`, porque qualquer x⁰ vale 1.
-Sem ele, a função cortaria o expoente para sempre e a pilha estouraria.
+1. **Dividir**: quebrar o problema em pedaços menores.
+2. **Conquistar**: resolver cada pedaço chamando a própria função, quer dizer, por
+   recursão (assunto 0032).
+3. **Combinar**: juntar as respostas dos pedaços na resposta do todo
+   (CORMEN et al., 2024, cap. 4).
 
-Na potência rápida, dividir é cortar o expoente ao meio e combinar é elevar
-o resultado ao quadrado. Se o expoente é ímpar, a divisão inteira perde uma
-unidade, e a combinação multiplica mais um `x` para compensar: xⁿ =
-(x^(n/2))², com um `x` a mais quando `n` é ímpar (LINTZMAYER; MOTA, 2023).
-Com `n = 5`, a chamada calcula x², eleva ao quadrado (x⁴) e multiplica por
-`x` (x⁵).
+A recursão precisa parar em algum ponto. O **caso base** é o pedaço pequeno o bastante
+para ser resolvido direto, sem dividir de novo (ZIVIANI, 2010, cap. 2). Na potência, o
+caso base é `n == 0`, porque qualquer x⁰ vale 1. Sem ele, a função cortaria o expoente
+para sempre, e a pilha estouraria.
 
-Você já viu essa estratégia em outros lugares, só que com o esforço em
-pontos diferentes. O merge sort (assunto 0094) divide sem esforço, ao meio, e
-gasta o trabalho na combinação, a intercalação. O quick sort (assunto 0095)
-gasta o trabalho na divisão, a partição, e não precisa combinar nada. A busca
-binária (assunto 0090) divide e descarta uma das metades (FEOFILOFF,
-2009). Ao estudar um algoritmo desse tipo, pergunte onde está o trabalho.
+Na potência rápida, dividir é cortar o expoente ao meio, e combinar é elevar o resultado
+ao quadrado. Se o expoente é ímpar, a divisão inteira perde uma unidade. Para compensar,
+a combinação multiplica mais um `x`. A fórmula é xⁿ = (x^(n/2))², com um `x` a mais
+quando `n` é ímpar (LINTZMAYER; MOTA, 2023). Por exemplo, com `n = 5`, a chamada calcula
+x², eleva ao quadrado (x⁴) e multiplica por `x` (x⁵).
 
-O custo sai de uma recorrência. Cada chamada da potência faz uma chamada
-com metade do expoente e mais um trabalho constante: T(n) = T(n/2) + O(1).
-Pelo teorema mestre (assunto 0115), isso dá **O(log n)**. Para n = 1 milhão,
-são uns 20 níveis de recursão contra 1 milhão de voltas do laço (CORMEN et
-al., 2024, cap. 4).
+Você já viu essa estratégia em outros assuntos. O que muda de um para outro é onde fica
+o trabalho. O merge sort (assunto 0094) divide sem esforço, ao meio, e gasta o trabalho
+na combinação, que é a intercalação. O quick sort (assunto 0095) gasta o trabalho na
+divisão, que é a partição, e não precisa combinar nada. A busca binária (assunto 0090)
+divide e descarta uma das metades (FEOFILOFF, 2009). Ao estudar um algoritmo desse tipo,
+procure onde está o trabalho: na divisão ou na combinação.
 
-Há uma condição para a estratégia compensar: os pedaços **não podem se
-repetir**. Se dois pedaços diferentes pedem a mesma sub-resposta, a
-recursão a calcula de novo a cada vez, e o tempo explode (ZIVIANI, 2010,
-cap. 2). Quando os pedaços se repetem, a ferramenta certa é a programação
-dinâmica, do módulo 21.
+O custo sai de uma **recorrência**, quer dizer, uma fórmula que dá o custo de um tamanho
+a partir do custo de tamanhos menores. Cada chamada da potência faz uma chamada com
+metade do expoente e mais um trabalho constante: T(n) = T(n/2) + O(1). Pelo teorema
+mestre (assunto 0115), isso dá **O(log n)**. Para n = 1 milhão, são uns 20 níveis de
+recursão, contra 1 milhão de voltas do laço (CORMEN et al., 2024, cap. 4).
+
+A estratégia só compensa com uma condição: os pedaços **não podem se repetir**. Se dois
+pedaços diferentes pedem a mesma sub-resposta, a recursão calcula essa sub-resposta de
+novo a cada vez, e o tempo cresce demais (ZIVIANI, 2010, cap. 2). Quando os pedaços se
+repetem, use a programação dinâmica, do módulo 21.
 
 > [!WARNING]
-> `return potencia(x, n / 2) * potencia(x, n / 2);` dá o resultado certo, mas
-> faz **duas** chamadas por nível: T(n) = 2T(n/2) + O(1), que é O(n). Guarde a
-> metade numa variável.
+> `return potencia(x, n / 2) * potencia(x, n / 2);` dá o resultado certo, mas faz
+> **duas** chamadas por nível. O custo vira T(n) = 2T(n/2) + O(1), que é O(n). Guarde a
+> metade numa variável e use a variável duas vezes.
 
 {{exemplo}}
 
-Numa corrente de mensagens, cada um repassa para 3 contatos: na rodada 20,
-saem 3²⁰. A recursão desce dividindo o expoente (20, 10, 5, 2, 1, 0) e sobe
-combinando: o 1 do caso base vira 3, 9, 243, até 3²⁰.
+Numa corrente de mensagens, cada um repassa para 3 contatos: na rodada 20, saem 3²⁰. A
+recursão desce dividindo o expoente (20, 10, 5, 2, 1, 0). Depois sobe combinando: o 1 do
+caso base vira 3, 9, 243, até 3²⁰.
 
 {{ideia}}
 

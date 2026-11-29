@@ -1,70 +1,64 @@
 ## 0129 · Labirinto
 
-Num labirinto de milho, quem sai sem mapa usa uma estratégia que todo mundo
-conhece. Segue por um corredor; num beco, volta até a última bifurcação e
-tenta outro corredor; e deixa pedrinhas pelo caminho para não andar em
-círculos. Isso é backtracking, e o labirinto é o lugar mais concreto para
-vê-lo funcionar.
+Para sair de um labirinto de milho sem mapa, você usa uma estratégia conhecida.
+Primeiro, segue por um corredor. Se cair num beco, volta até a última bifurcação e tenta
+outro corredor. E vai deixando pedrinhas pelo caminho para não andar em círculos. Isso é
+backtracking, e o labirinto é o lugar mais concreto para ver como ele funciona.
 
-No C, o labirinto vira uma **matriz** de caracteres, `char lab[L][C + 1]`, em
-que cada linha é uma string (daí o `+ 1`, para o `'\0'`). O caractere `'#'` é
-parede, `'.'` é corredor livre, `'S'` é a entrada e `'F'` é a saída
-(TENENBAUM; LANGSAM; AUGENSTEIN, 1995, cap. 3). Cada casa é um par
-`(l, c)`, e os vizinhos dela são as quatro casas à direita, abaixo, à
-esquerda e acima.
+No C, o labirinto vira uma **matriz** de caracteres, `char lab[L][C + 1]`. Cada linha da
+matriz é uma string, e o `+ 1` guarda lugar para o `'\0'`. O caractere `'#'` é parede,
+`'.'` é corredor livre, `'S'` é a entrada e `'F'` é a saída
+(TENENBAUM; LANGSAM; AUGENSTEIN, 1995, cap. 3). Cada casa é um par `(l, c)`. Os vizinhos
+dela são as quatro casas à direita, abaixo, à esquerda e acima.
 
-A função recursiva `anda(l, c)` responde uma pergunta só: "dá para chegar à
-saída a partir desta casa?". Ela recusa logo três casos: casa fora do mapa,
-parede e casa que já está marcada. Se a casa é a saída, responde sim. Senão,
-**marca** a casa com `'*'`, como uma pedrinha, e tenta os quatro vizinhos. Se
-algum responder sim, ela também responde sim, e as casas com `'*'` formam o
-caminho. Se nenhum servir, ela **desfaz** a marca e responde não (DEITEL;
-DEITEL, 2011).
+A função recursiva `anda(l, c)` responde uma pergunta só: "dá para chegar à saída a
+partir desta casa?". Primeiro, ela recusa três casos: casa fora do mapa, parede e casa
+que já está marcada. Se a casa é a saída, responde sim. Senão, **marca** a casa com
+`'*'`, como uma pedrinha, e tenta os quatro vizinhos. Se algum vizinho responder sim,
+ela também responde sim, e as casas com `'*'` formam o caminho. Se nenhum servir, ela
+**desfaz** a marca e responde não (DEITEL; DEITEL, 2011).
 
-O desfazer tem um detalhe. A casa não volta a ser `'.'`: ela vira `'x'`, uma
-marca de beco. Uma casa de onde não se chega à saída continua sem levar à
-saída na próxima vez que a busca passar por ela, então não adianta entrar de
-novo. Com essa marca, cada casa é visitada no máximo uma vez, e o custo fica
-em **O(L · C)**, proporcional ao tamanho do mapa (ROVAI, 2018).
+O desfazer tem um detalhe. A casa não volta a ser `'.'`: ela vira `'x'`, uma marca de
+beco. O motivo: se de uma casa não dá para chegar à saída, isso continua valendo na
+próxima vez que a busca passar por ela. Então não adianta entrar de novo. Com essa
+marca, a busca visita cada casa no máximo uma vez. Por isso o custo fica em
+**O(L · C)**, proporcional ao tamanho do mapa (ROVAI, 2018).
 
-Se você olhar com atenção, já viu esse algoritmo. É a busca em profundidade,
-a DFS do assunto 0111: a matriz faz o papel do grafo, cada casa livre é um
-vértice e os quatro vizinhos são as arestas. A marca `'*'` ou `'x'` é o
-`visitado[]` (CORMEN et al., 2024, cap. 20).
+Você já viu esse algoritmo. É a busca em profundidade, a DFS do assunto 0111. A matriz
+faz o papel do grafo: cada casa livre é um vértice, e os quatro vizinhos são as arestas.
+A marca `'*'` ou `'x'` é o `visitado[]` (CORMEN et al., 2024, cap. 20).
 
-Os quatro vizinhos são tentados numa expressão só, ligados por `||`. O
-operador `||` do assunto 0013 tem **curto-circuito**: avalia da esquerda para
-a direita e, assim que um termo dá verdadeiro, para, sem avaliar os seguintes.
-Quando um vizinho devolve `true`, os outros nem são chamados (KERNIGHAN;
-RITCHIE, 1989). Por isso a ordem das direções no código, direita, baixo,
-esquerda, cima, decide qual caminho sai.
+O código tenta os quatro vizinhos numa expressão só, ligados por `||`. O operador `||`
+do assunto 0013 tem **curto-circuito**: ele avalia da esquerda para a direita e para
+assim que um termo dá verdadeiro, sem avaliar os seguintes. Então, quando um vizinho
+devolve `true`, os outros nem são chamados (KERNIGHAN; RITCHIE, 1989). Por isso a ordem
+das direções no código (direita, baixo, esquerda, cima) decide qual caminho sai.
 
-Como é uma DFS, o caminho achado é **um** caminho, que pode não ser o mais
-curto. Ele depende da ordem das direções e pode dar voltas enormes. Para o
-menor caminho, use a busca em largura, a BFS do assunto 0110, que explora a
-matriz em ondas (CORMEN et al., 2024, cap. 20).
+Como é uma DFS, ela acha **um** caminho, que pode não ser o mais curto. O caminho
+depende da ordem das direções e pode dar voltas enormes. Para achar o menor caminho, use
+a busca em largura, a BFS do assunto 0110, que explora a matriz em ondas
+(CORMEN et al., 2024, cap. 20).
 
-A profundidade da recursão é o tamanho do caminho atual, que pode chegar a
-`L · C` casas. Um mapa de 1000 × 1000 pede até um milhão de frames, mais que
-os 8 MB de pilha que o Linux costuma dar. Para mapas grandes, troque a
-recursão por uma pilha explícita de coordenadas, como no assunto 0082.
+A profundidade da recursão é o tamanho do caminho atual, que pode chegar a `L · C`
+casas. Um mapa de 1000 × 1000 pede até um milhão de quadros na pilha. Isso é mais que os
+8 MB de pilha que o Linux costuma dar. Para mapas grandes, troque a recursão por uma
+pilha explícita de coordenadas, como no assunto 0082.
 
-A mesma recursão tem outro uso famoso. Tire a saída e tire o desfazer: a
-função marca a casa e se espalha para os quatro vizinhos, até preencher toda a
-região conectada. Isso é o **flood fill**, ou preenchimento por inundação, a
-ferramenta do balde de tinta dos editores de imagem (CASTILHO; SILVA;
-WEINGAERTNER, 2020).
+A mesma recursão tem outro uso conhecido. Tire a saída e tire o desfazer. A função passa
+a marcar a casa e a se espalhar para os quatro vizinhos, até preencher toda a região
+conectada. Isso é o **flood fill**, ou preenchimento por inundação. É a ferramenta do
+balde de tinta dos editores de imagem (CASTILHO; SILVA; WEINGAERTNER, 2020).
 
 > [!WARNING]
-> Sem a marca de visitada, a busca anda em círculos: (0, 0) chama (0, 1), que
-> volta para (0, 0), até a pilha estourar (*stack overflow*). Marque a casa
-> **antes** de chamar os vizinhos.
+> Sem a marca de visitada, a busca anda em círculos: (0, 0) chama (0, 1), que volta para
+> (0, 0), e assim segue até a pilha estourar (*stack overflow*). Marque a casa **antes**
+> de chamar os vizinhos.
 
 {{exemplo}}
 
-Num labirinto de milho 6 × 7, os números do desenho mostram a ordem dos
-passos: a busca tentou o bolsão da direita, achou só becos (vermelho), voltou e
-desceu pela coluna 1:
+Num labirinto de milho 6 × 7, os números do desenho mostram a ordem dos passos. A busca
+tentou primeiro o bolsão da direita e achou só becos (vermelho). Depois voltou e desceu
+pela coluna 1:
 
 {{ideia}}
 
@@ -131,8 +125,8 @@ int main(void) {
 // 13 passos até a saída, 41 chamadas
 ```
 
-O caminho tem 13 passos, mas existe um de 11 (descer direto pela coluna 1).
-Três perguntas descartam as casas impossíveis, e só uma casa nova chega ao
-`'*'`:
+O caminho tem 13 passos, mas existe um de 11 (descer direto pela coluna 1). No
+fluxograma, três perguntas descartam as casas que não servem, e só uma casa nova chega
+ao `'*'`:
 
 {{fluxograma}}

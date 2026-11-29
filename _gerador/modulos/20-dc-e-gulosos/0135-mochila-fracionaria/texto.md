@@ -1,63 +1,62 @@
 ## 0135 · Mochila fracionária
 
-Um feirante leva **60 kg** na caminhonete. Ele tem café, castanha, feijão,
-açafrão e arroz a granel, cada um num saco com peso e preço, e pode levar
-**parte** de um saco, porque grão se divide. O que ele põe na caçamba para
-voltar da feira com o máximo de dinheiro?
+Um feirante leva **60 kg** na caminhonete. Ele tem café, castanha, feijão, açafrão e
+arroz a granel, cada um num saco com peso e preço. Ele pode levar **parte** de um saco,
+porque grão se divide. O problema é escolher o que pôr na caçamba para voltar da feira
+com o máximo de dinheiro.
 
-Na **mochila fracionária**, você tem uma mochila de capacidade `W` e `n`
-itens, cada um com peso e valor, e pode levar qualquer
-**fração** de cada item, recebendo o valor proporcional a essa fração. O
-objetivo é o maior valor total sem passar de `W` (CORMEN et al., 2024, cap.
-15). Metade de um saco de 30 kg que vale R$ 270 pesa 15 kg e vale R$ 135.
+Na **mochila fracionária**, você tem uma mochila de capacidade `W` e `n` itens, cada um
+com peso e valor. Você pode levar qualquer **fração** de cada item e recebe o valor
+proporcional a essa fração. O objetivo é o maior valor total sem passar de `W`
+(CORMEN et al., 2024, cap. 15). Por exemplo, metade de um saco de 30 kg que vale R$ 270
+pesa 15 kg e vale R$ 135.
 
-A intuição é pensar no espaço, não no item. Cada quilo da caçamba é um
-recurso escasso, e ele deve ir para o produto que paga mais por quilo. Essa
-medida é a **razão** `valor / peso`, o valor por unidade de espaço (CORMEN
-et al., 2024, cap. 15). O açafrão pode custar menos por saco que o feijão e,
-mesmo assim, render muito mais por quilo.
+Para entender, pense no espaço, não no item. A caçamba tem poucos quilos, e cada quilo
+deve ir para o produto que paga mais por quilo. Essa medida é a **razão**
+`valor / peso`, o valor por unidade de espaço (CORMEN et al., 2024, cap. 15). O açafrão
+pode custar menos por saco que o feijão e, mesmo assim, render muito mais por quilo.
 
-Daí sai o guloso (assunto 0133). Calcule a razão de cada item e ordene da maior para
-a menor. Percorra nessa ordem e leve cada item **inteiro** enquanto ele
-couber. No primeiro que não couber, leve **só a fração** que completa o
-espaço que sobrou, e pare (ZIVIANI, 2010, cap. 2). No feirante, as razões são
-açafrão R$ 80/kg, castanha R$ 50, café R$ 30, feijão R$ 9 e arroz R$ 5.
-Açafrão, castanha e café cabem inteiros (5 + 15 + 20 = 40 kg). Sobram 20 kg
-e o saco de feijão tem 30: vão dois terços dele. O arroz nem entra.
+Daí sai o guloso (assunto 0133), em três passos (ZIVIANI, 2010, cap. 2):
 
-**No máximo um item fica partido**, o último. Todos antes dele
-entraram inteiros, e todos depois ficaram de fora. O custo é dominado pela
-ordenação, O(n log n); a passada que enche a caçamba é O(n) (CORMEN et al.,
-2024, cap. 15).
+1. Calcule a razão de cada item e ordene da maior para a menor.
+2. Passe pelos itens nessa ordem e leve cada um **inteiro** enquanto ele couber.
+3. No primeiro que não couber, leve **só a fração** que completa o espaço que sobrou, e
+   pare.
 
-Essa ordem é a ótima, e a prova é por troca. Suponha uma carga que
-leva 1 kg de feijão (R$ 9/kg) e deixa de fora 1 kg de castanha (R$ 50/kg).
-Trocar um pelo outro mantém o peso e ganha R$ 41. Então uma carga ótima
-nunca deixa de fora um quilo que paga mais enquanto leva um que paga menos,
-e é isso que a ordem pela razão garante (KLEINBERG; TARDOS, 2006,
-cap. 4).
+No feirante, as razões são açafrão R$ 80/kg, castanha R$ 50, café R$ 30, feijão R$ 9 e
+arroz R$ 5. Açafrão, castanha e café cabem inteiros (5 + 15 + 20 = 40 kg). Sobram 20 kg,
+e o saco de feijão tem 30. Então vão dois terços dele. O arroz nem entra.
 
-Tudo isso depende de poder partir. Na **mochila 0/1**, cada item vai inteiro
-ou não vai, como um notebook ou uma televisão. Ali a troca de um quilo por
-outro deixa de ser possível, e o guloso pela razão pode errar. A mochila 0/1
-se resolve com programação dinâmica (módulo 21), a um custo maior (CORMEN et
-al., 2024, cap. 15).
+**No máximo um item fica partido**, o último. Todos antes dele entraram inteiros, e
+todos depois ficaram de fora. A parte mais cara é a ordenação, O(n log n), e é ela que
+define o custo. A passada que enche a caçamba é O(n) (CORMEN et al., 2024, cap. 15).
+
+Essa ordem é a ótima, e a prova é por troca. Suponha uma carga que leva 1 kg de feijão
+(R$ 9/kg) e deixa de fora 1 kg de castanha (R$ 50/kg). Trocar um pelo outro mantém o
+peso e ganha R$ 41. Então uma carga ótima nunca leva um quilo que paga menos enquanto
+deixa de fora um que paga mais. É isso que a ordem pela razão garante
+(KLEINBERG; TARDOS, 2006, cap. 4).
+
+Tudo isso depende de poder partir o item. Na **mochila 0/1**, cada item vai inteiro ou
+não vai, como um notebook ou uma televisão. Nela não dá para trocar um quilo por outro,
+e o guloso pela razão pode errar. A mochila 0/1 se resolve com programação dinâmica
+(módulo 21), com um custo maior (CORMEN et al., 2024, cap. 15).
 
 > [!WARNING]
-> Esse guloso só vale na versão **fracionária**. Com capacidade 10 e itens
-> (6, R$ 30), (5, R$ 20) e (5, R$ 20) indivisíveis, ele leva o primeiro e faz
-> R$ 30, mas os dois de 5 dão R$ 40.
+> Esse guloso só vale na versão **fracionária**. Veja com capacidade 10 e três itens
+> indivisíveis: (6, R$ 30), (5, R$ 20) e (5, R$ 20). Ele leva o primeiro e faz R$ 30,
+> mas os dois de 5 dão R$ 40.
 
 {{exemplo}}
 
-Um feirante leva 60 kg na caminhonete. Por razão: açafrão R$ 80/kg, castanha
-R$ 50, café R$ 30, feijão R$ 9, arroz R$ 5. Os três primeiros cabem inteiros
-(40 kg); do feijão vão dois terços do saco; o arroz nem entra:
+Um feirante leva 60 kg na caminhonete. Por razão: açafrão R$ 80/kg, castanha R$ 50, café
+R$ 30, feijão R$ 9, arroz R$ 5. Os três primeiros cabem inteiros (40 kg). Do feijão vão
+dois terços do saco. O arroz nem entra:
 
 {{ideia}}
 
-A comparação calcula a razão de cada lado e ordena do maior para o menor.
-Nunca devolva `(int)(ry - rx)`: razões 4,7 e 4,2 virariam 0.
+A função de comparação calcula a razão de cada lado e ordena da maior para a menor.
+Nunca devolva `(int)(ry - rx)`: com as razões 4,7 e 4,2, a diferença viraria 0.
 
 ```c
 #include <stdio.h>
@@ -107,8 +106,8 @@ int main(void) {
 // Total: R$ 1930.00
 ```
 
-O nome vai no fim da linha de propósito: `%-10s` conta **bytes**, e em UTF-8 o
-"ç" e o "ã" ocupam dois. O caminho marcado leva tudo três vezes e a fração uma
-vez, que zera o espaço:
+O nome vai no fim da linha de propósito. O `%-10s` conta **bytes**, e em UTF-8 o "ç" e o
+"ã" ocupam dois bytes cada. No fluxograma, o caminho marcado leva o item inteiro três
+vezes e a fração uma vez, que zera o espaço:
 
 {{fluxograma}}

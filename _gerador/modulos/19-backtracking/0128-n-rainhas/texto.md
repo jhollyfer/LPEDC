@@ -1,61 +1,59 @@
 ## 0128 · N-rainhas
 
-O backtracking do assunto 0127 mostra a força real num quebra-cabeça antigo.
-No xadrez, a rainha ataca qualquer peça na mesma linha, na mesma coluna ou na
-mesma diagonal, a qualquer distância. O desafio é pôr `N` rainhas num
-tabuleiro `N × N` sem que nenhuma ataque outra. Esse é o **problema das
-N-rainhas**, o exemplo clássico de tentativa e erro (WIRTH, 1989).
+Um quebra-cabeça antigo mostra bem o que o backtracking do assunto 0127 consegue fazer.
+No xadrez, a rainha ataca qualquer peça na mesma linha, na mesma coluna ou na mesma
+diagonal, a qualquer distância. O desafio é pôr `N` rainhas num tabuleiro `N × N` sem
+que nenhuma ataque outra. Esse é o **problema das N-rainhas**, o exemplo clássico de
+tentativa e erro (WIRTH, 1989).
 
-Comece pelo tamanho do problema. Num tabuleiro 4 × 4, a força bruta escolheria
-4 das 16 casas, sem olhar mais nada: são 1820 jeitos. A primeira observação
-corta isso. Duas rainhas na mesma linha se atacam, e há `N` rainhas para `N`
-linhas, então cada linha tem **exatamente uma** rainha. A solução deixa de ser
-"quais casas" e vira "em que coluna fica a rainha de cada linha", um vetor
-`pos` em que `pos[l]` é a coluna da rainha da linha `l` (TENENBAUM; LANGSAM;
-AUGENSTEIN, 1995, cap. 3).
+Comece pelo tamanho do problema. Num tabuleiro 4 × 4, a força bruta, quer dizer, testar
+tudo sem critério, escolheria 4 das 16 casas: são 1820 jeitos. Uma observação reduz
+isso. Duas rainhas na mesma linha se atacam, e há `N` rainhas para `N` linhas. Então
+cada linha tem **exatamente uma** rainha. A pergunta deixa de ser "quais casas" e vira
+"em que coluna fica a rainha de cada linha". A resposta cabe num vetor `pos`, em que
+`pos[l]` é a coluna da rainha da linha `l`
+(TENENBAUM; LANGSAM; AUGENSTEIN, 1995, cap. 3).
 
-A busca segue o esqueleto do assunto 0127, uma linha por chamada. A função
-`rainha(l)` tenta cada coluna `c` da linha `l`. Se a casa `(l, c)` é atacada
-por alguma rainha já posta nas linhas de cima, a busca **poda** e passa para a
-próxima coluna. Se a casa está livre, ela marca a rainha ali, desce para
-`rainha(l + 1)` e, na volta, desmarca, para a casa estar limpa quando a
-próxima coluna for tentada (FEOFILOFF, 2009). Quando `l` chega a `N`, todas as
-linhas têm rainha, e a solução é mostrada.
+A busca segue o esqueleto do assunto 0127, uma linha por chamada. A função `rainha(l)`
+tenta cada coluna `c` da linha `l`. Se a casa `(l, c)` é atacada por alguma rainha já
+posta nas linhas de cima, a busca **poda** e passa para a próxima coluna. Se a casa está
+livre, a função faz três passos. Primeiro, marca a rainha ali. Depois, desce para
+`rainha(l + 1)`. Por fim, na volta, desmarca, para a casa estar limpa quando a próxima
+coluna for tentada (FEOFILOFF, 2009). Quando `l` chega a `N`, todas as linhas têm
+rainha, e a função mostra a solução.
 
-Falta testar o ataque. O jeito óbvio é um laço pelas rainhas anteriores,
-conferindo coluna e diagonais de cada uma. Há um jeito melhor, que depende de
-uma propriedade das diagonais. Na diagonal que sobe para a direita, ↗, a
-soma `l + c` é a mesma em todas as casas: andar uma casa na diagonal diminui a
-linha em 1 e aumenta a coluna em 1. Essa soma vai de 0 a `2N - 2`, e serve
-direto de índice. Na diagonal que desce para a direita, ↘, o que se mantém é a
-diferença `l - c`, que vai de `-(N - 1)` a `N - 1`. Como índice de vetor não
-pode ser negativo, some `N - 1`, e a faixa vira 0 a `2N - 2` (WIRTH, 1989).
-Num 4 × 4, a casa da linha 1, coluna 3, está na ↗ de número 4 e na ↘ de número
-`1 - 3 + 3 = 1`.
+Falta testar o ataque. O jeito mais direto é um laço pelas rainhas anteriores,
+conferindo a coluna e as diagonais de cada uma. Há um jeito mais rápido, que usa uma
+propriedade das diagonais. Na diagonal que sobe para a direita, ↗, a soma `l + c` é a
+mesma em todas as casas. Isso acontece porque andar uma casa nessa diagonal diminui a
+linha em 1 e aumenta a coluna em 1. Essa soma vai de 0 a `2N - 2` e serve direto de
+índice de vetor. Na diagonal que desce para a direita, ↘, o que não muda é a diferença
+`l - c`, que vai de `-(N - 1)` a `N - 1`. Índice de vetor não pode ser negativo. Por
+isso some `N - 1`, e a faixa vira 0 a `2N - 2` (WIRTH, 1989). Por exemplo, num 4 × 4, a
+casa da linha 1, coluna 3, está na ↗ de número 4 e na ↘ de número `1 - 3 + 3 = 1`.
 
-Com esses números, três vetores de `bool` guardam o que está ocupado:
-`coluna[N]`, `diag1[2N - 1]` para as ↗ e `diag2[2N - 1]` para as ↘. A casa
-`(l, c)` está livre se `coluna[c]`, `diag1[l + c]` e `diag2[l - c + N - 1]`
-estão todos falsos. O laço pelas rainhas anteriores vira três leituras, em
-O(1) (WIRTH, 1989). Com isso, o 8-rainhas acha as 92 soluções com 2057
-chamadas.
+Com esses números, três vetores de `bool` guardam o que está ocupado: `coluna[N]`,
+`diag1[2N - 1]` para as ↗ e `diag2[2N - 1]` para as ↘. A casa `(l, c)` está livre se
+`coluna[c]`, `diag1[l + c]` e `diag2[l - c + N - 1]` estão todos falsos. O laço pelas
+rainhas anteriores vira três leituras de vetor, e o teste custa O(1) (WIRTH, 1989). Com
+isso, o 8-rainhas acha as 92 soluções com 2057 chamadas.
 
 Para marcar a rainha, o código usa uma **atribuição em cadeia**:
-`coluna[c] = diag1[l + c] = diag2[l - c + N - 1] = true`. Ela funciona porque,
-em C, a atribuição é uma expressão que devolve o valor atribuído, e o
-operador agrupa da direita para a esquerda: a atribuição mais à direita
-acontece primeiro, e o valor dela alimenta a seguinte (KERNIGHAN; RITCHIE,
-1989). Na volta, a mesma linha com `false` desmarca as três.
+`coluna[c] = diag1[l + c] = diag2[l - c + N - 1] = true`. Ela funciona por dois motivos.
+Em C, a atribuição é uma expressão que devolve o valor atribuído. E o operador de
+atribuição agrupa da direita para a esquerda. Então a atribuição mais à direita acontece
+primeiro, e o valor dela passa para a seguinte (KERNIGHAN; RITCHIE, 1989). Na volta, a
+mesma linha com `false` desmarca as três.
 
 > [!WARNING]
-> O índice da ↘ é `l - c + N - 1`, não `l - c`: para (0, 3), `diag2[-3]`
-> escreve **fora** do vetor. Desmarcar só a coluna e esquecer as diagonais faz
-> o programa achar menos soluções.
+> O índice da ↘ é `l - c + N - 1`, não `l - c`. Para (0, 3), `diag2[-3]` escreve
+> **fora** do vetor. Outro erro é desmarcar só a coluna e esquecer as diagonais: aí o
+> programa acha menos soluções.
 
 {{exemplo}}
 
-Quatro rainhas num tabuleiro 4 × 4. À esquerda do desenho, a primeira solução;
-no meio, `l + c` de cada casa; à direita, `l - c + 3`. A rainha da linha 1,
+Quatro rainhas num tabuleiro 4 × 4. À esquerda do desenho está a primeira solução. No
+meio, o valor de `l + c` de cada casa. À direita, o de `l - c + 3`. A rainha da linha 1,
 coluna 3, ocupa a ↗ 4 e a ↘ 1:
 
 {{ideia}}
@@ -120,9 +118,8 @@ int main(void) {
 // 2 soluções, 17 chamadas
 ```
 
-A rainha em (0, 0) nunca dá certo: a busca gasta 4 chamadas para descobrir e
-esquece o galho. O fluxograma é o do assunto anterior, com um laço pelas
-colunas:
+A rainha em (0, 0) nunca dá certo. A busca gasta 4 chamadas para descobrir isso e
+abandona o galho. O fluxograma é o do assunto anterior, com um laço pelas colunas:
 
 {{fluxograma}}
 

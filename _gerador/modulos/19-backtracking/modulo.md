@@ -1,10 +1,10 @@
 # Módulo 19 · Enumeração e backtracking
 
-Problema sem fórmula pede **testar as possibilidades** sem esquecer nem
-repetir. O módulo enumera subconjuntos e permutações com recursão e chega ao
-**backtracking**, que volta atrás e **poda** o que não serve: soma de
-subconjuntos, N-rainhas, labirinto, flood fill e sudoku. Depende da recursão
-(módulos 04 e 13) e da DFS (módulo 16).
+Quando um problema não tem fórmula, você precisa **testar as possibilidades**, sem
+esquecer nenhuma e sem repetir. Este módulo começa enumerando subconjuntos e permutações
+com recursão. Depois chega ao **backtracking**, que volta atrás e **poda** o que não
+serve. Os problemas são soma de subconjuntos, N-rainhas, labirinto, flood fill e sudoku.
+O módulo depende da recursão (módulos 04 e 13) e da DFS (módulo 16).
 
 ## O que você vai aprender
 
@@ -21,13 +21,13 @@ subconjuntos, N-rainhas, labirinto, flood fill e sudoku. Depende da recursão
 Revise a recursão (0031 a 0033), as matrizes (0039), os operadores de bits
 (0065) e o vetor de `bool` de `<stdbool.h>`.
 
-Em cada função recursiva, ache onde ela **para**, onde **poda** e onde
-**escolhe e desfaz**. Os programas contam as **chamadas**: com a poda, a saída
-é a mesma e o número cai.
+Em cada função recursiva, ache três lugares: onde ela **para**, onde **poda** e onde
+**escolhe e desfaz**. Os programas contam as **chamadas**. Com a poda, a saída é a mesma
+e o número de chamadas cai.
 
-Nas árvores de decisão, amarelo é decisão aberta, verde solução, vermelho
-galho podado e cinza beco sem saída; nos tabuleiros, verde é a solução e
-vermelho, casa proibida.
+Nas árvores de decisão, amarelo é decisão aberta, verde é solução, vermelho é galho
+podado e cinza é beco sem saída. Nos tabuleiros, verde é a solução e vermelho é casa
+proibida.
 
 {{indice}}
 
@@ -48,9 +48,9 @@ tirar o próprio nome. Quantos sorteios válidos existem? E com cinco amigos?
 <details><summary>Resposta</summary>
 
 São **9** com quatro e **44** com cinco. Cada sorteio é uma permutação em que
-`pos[i] != i` para todo `i` (um **desarranjo**). Caminho: a permutação com
-vetor de usados do exemplo A251, com uma poda a mais: na posição `i`, pule o
-candidato `i`. A conta direta é 4! · (1 - 1 + 1/2 - 1/6 + 1/24) = 9.
+`pos[i] != i` para todo `i`. Uma permutação assim se chama **desarranjo**. Caminho: use
+a permutação com vetor de usados do exemplo A251 e acrescente uma poda: na posição `i`,
+pule o candidato `i`. A conta direta é 4! · (1 - 1 + 1/2 - 1/6 + 1/24) = 9.
 
 </details>
 
@@ -59,10 +59,10 @@ diferentes de 1 a 9 que somam 15 (sem importar a ordem)?
 
 <details><summary>Resposta</summary>
 
-São **8**: {1, 5, 9}, {1, 6, 8}, {2, 4, 9}, {2, 5, 8}, {2, 6, 7}, {3, 4, 8},
-{3, 5, 7} e {4, 5, 6}. São exatamente as 3 linhas, as 3 colunas e as 2
-diagonais do quadrado mágico 3 × 3. Caminho: combinações de 3 com o
-`inicio` do exemplo A250 e a poda "passou de 15, volte".
+São **8**: {1, 5, 9}, {1, 6, 8}, {2, 4, 9}, {2, 5, 8}, {2, 6, 7}, {3, 4, 8}, {3, 5, 7} e
+{4, 5, 6}. São exatamente as 3 linhas, as 3 colunas e as 2 diagonais do quadrado mágico
+3 × 3. Caminho: gere as combinações de 3 com o `inicio` do exemplo A250 e use a poda
+"passou de 15, volte".
 
 </details>
 
@@ -71,10 +71,10 @@ diagonais do quadrado mágico 3 × 3. Caminho: combinações de 3 com o
 
 <details><summary>Resposta</summary>
 
-São **20** subconjuntos. Com os números em ordem crescente, dá para podar mais
-cedo que no texto: se `soma + v[i]` já passa de 15, nenhum item a partir de
-`i` cabe (todos são maiores), e a função pode voltar sem tentar nem o caminho
-"sem o item".
+São **20** subconjuntos. Com os números em ordem crescente, dá para podar mais cedo que
+no assunto 0127. Se `soma + v[i]` já passa de 15, nenhum item a partir de `i` cabe,
+porque todos são maiores. Então a função pode voltar sem tentar nem o caminho "sem o
+item".
 
 </details>
 
@@ -83,10 +83,10 @@ em dois times cuja soma dos números seja igual. De quantas formas?
 
 <details><summary>Resposta</summary>
 
-A soma total é 36, então cada time soma **18**. Há 14 subconjuntos de
-{1..8} com soma 18, mas cada divisão aparece duas vezes (o time e o
-complemento): **7** divisões. Caminho: o E748, fixando a camisa 1 num dos
-times para não contar em dobro.
+A soma total é 36, então cada time soma **18**. Há 14 subconjuntos de {1..8} com soma
+18. Mas cada divisão aparece duas vezes, uma como o time e outra como o complemento. Por
+isso são **7** divisões. Caminho: use o E748 e fixe a camisa 1 num dos times para não
+contar em dobro.
 
 </details>
 
@@ -95,10 +95,9 @@ linhas a recursão por trocas do texto mostraria?
 
 <details><summary>Resposta</summary>
 
-São 6! / (3! · 2!) = 720 / 12 = **60** anagramas diferentes. A recursão por
-trocas não sabe que as letras iguais são iguais: mostraria as **720** ordens,
-cada anagrama repetido 12 vezes. O jeito do exemplo A252, com a contagem de
-cada letra, gera só os 60.
+São 6! / (3! · 2!) = 720 / 12 = **60** anagramas diferentes. A recursão por trocas não
+sabe que há letras iguais. Ela mostraria as **720** ordens, com cada anagrama repetido
+12 vezes. O jeito do exemplo A252, que guarda a contagem de cada letra, gera só os 60.
 
 </details>
 
@@ -108,10 +107,10 @@ de 5, 10, 25 e 50 centavos, podendo repetir moedas? Como evitar contar
 
 <details><summary>Resposta</summary>
 
-São **40** formas. Para não repetir, escolha as moedas em ordem não
-crescente: a função recebe o índice da maior moeda ainda permitida e só
-desce para moedas iguais ou menores. É a mesma ideia do `inicio` das
-combinações (A250), e o problema volta no módulo 21.
+São **40** formas. Para não repetir, escolha as moedas em ordem não crescente, quer
+dizer, cada moeda é igual ou menor que a anterior. A função recebe o índice da maior
+moeda ainda permitida e só desce para moedas iguais ou menores. É a mesma ideia do
+`inicio` das combinações (A250). O problema volta no módulo 21.
 
 </details>
 
@@ -121,9 +120,9 @@ vertical)? E numa 4 × 4?
 
 <details><summary>Resposta</summary>
 
-São **12** na 3 × 3 e **184** na 4 × 4 (numa 5 × 5, 8512). É o exemplo A258
-sem paredes. O número explode porque, ao desmarcar a casa na volta, a busca
-deixa de ser O(L · C): cada caminho diferente é visitado inteiro.
+São **12** na 3 × 3 e **184** na 4 × 4 (numa 5 × 5, 8512). É o exemplo A258 sem paredes.
+O número cresce tanto porque a busca desmarca a casa na volta. Com isso ela deixa de ser
+O(L · C): passa inteira por cada caminho diferente.
 
 </details>
 
@@ -133,11 +132,11 @@ rainha em algum canto do tabuleiro?
 
 <details><summary>Resposta</summary>
 
-N = 2: as duas casas da linha 1 estão na coluna ou na diagonal da rainha da
-linha 0. N = 3: rainha da linha 0 no canto deixa uma casa só na linha 1, e as
-duas juntas atacam a linha 2 inteira; no meio, ela ataca a linha 1 inteira. No
-8-rainhas, **16** soluções têm rainha num canto. Caminho: conte as soluções
-em que `pos[0]` ou `pos[7]` vale 0 ou 7.
+N = 2: as duas casas da linha 1 estão na coluna ou na diagonal da rainha da linha 0. N =
+3: se a rainha da linha 0 fica no canto, sobra uma casa só na linha 1, e as duas rainhas
+juntas atacam a linha 2 inteira. Se ela fica no meio, ataca a linha 1 inteira. No
+8-rainhas, **16** soluções têm rainha num canto. Caminho: conte as soluções em que
+`pos[0]` ou `pos[7]` vale 0 ou 7.
 
 </details>
 
@@ -146,8 +145,8 @@ com quatro lâmpadas), qual é o 10º estado, contando o 0000 como o 1º?
 
 <details><summary>Resposta</summary>
 
-O 10º estado é o de `m = 9`: `9 ^ (9 >> 1)` = `1001 ^ 0100` = **1101**. O
-anterior (m = 8) é 1100, então a passagem acende a lâmpada 0.
+O 10º estado é o de `m = 9`: `9 ^ (9 >> 1)` = `1001 ^ 0100` = **1101**. O anterior (m =
+8) é 1100. Então a passagem acende a lâmpada 0.
 
 </details>
 
@@ -157,11 +156,11 @@ busca ajuda?
 
 <details><summary>Resposta</summary>
 
-São **2**: a (4, 0), que só aceita o 3, e a (5, 5), que só aceita o 7.
-Preencher uma casa de candidato único não cria ramo nenhum na árvore, e ainda
-corta candidatos das vizinhas, que às vezes ficam com um candidato só também.
-A heurística do exemplo A260 já faz isso: a casa de 1 candidato é sempre a
-mais apertada.
+São **2**: a (4, 0), que só aceita o 3, e a (5, 5), que só aceita o 7. Preencher uma
+casa de candidato único não abre ramo nenhum na árvore. Além disso, corta candidatos das
+casas vizinhas, que às vezes também ficam com um candidato só. A heurística do exemplo
+A260, quer dizer, a regra prática de escolher a casa com menos candidatos, já faz isso:
+a casa de 1 candidato é sempre a que tem menos opções.
 
 </details>
 
@@ -171,10 +170,10 @@ subconjuntos de 30 itens, sem poda nenhuma? E de 40?
 
 <details><summary>Resposta</summary>
 
-A árvore tem 2ⁿ⁺¹ - 1 nós. Com 30 itens, uns **2,1 bilhões** de chamadas:
-cerca de 21 segundos. Com 40, uns **2,2 trilhões**: mais de 6 horas. Cada
-item a mais dobra o tempo. Por isso a poda importa, e problemas como a
-mochila ganham, no módulo 21, um método que não testa tudo.
+A árvore tem 2ⁿ⁺¹ - 1 nós. Com 30 itens, são uns **2,1 bilhões** de chamadas, cerca de
+21 segundos. Com 40, uns **2,2 trilhões**, mais de 6 horas. Cada item a mais dobra o
+tempo. Por isso a poda importa. E por isso problemas como a mochila ganham, no módulo
+21, um método que não testa tudo.
 
 </details>
 
@@ -217,9 +216,9 @@ void gera(int i) {
 
 <details><summary>Gabarito</summary>
 
-**C.** A árvore de decisões é binária completa com 6 níveis (i = 0 a 5): 1 +
-2 + 4 + 8 + 16 + 32 = 2⁶ - 1 = 63 chamadas, das quais 32 são folhas (os 2⁵
-subconjuntos). Veja 0125.
+**C.** A árvore de decisões é binária e completa, com 6 níveis (i = 0 a 5). São 1 + 2 +
+4 + 8 + 16 + 32 = 2⁶ - 1 = 63 chamadas. Dessas, 32 são folhas (os 2⁵ subconjuntos). Veja
+0125.
 
 </details>
 
@@ -249,9 +248,8 @@ void permuta(int v[], int i) {
 
 <details><summary>Gabarito</summary>
 
-**A.** O nível `i` tem 4!/(4 - i)! chamadas: 1, 4, 12, 24 e 24 (o último nível
-é o das folhas, com `i == n`). Soma: 65. As folhas são as 4! = 24
-permutações. Veja 0126.
+**A.** O nível `i` tem 4!/(4 - i)! chamadas: 1, 4, 12, 24 e 24. O último nível é o das
+folhas, com `i == n`. A soma dá 65. As folhas são as 4! = 24 permutações. Veja 0126.
 
 </details>
 
@@ -282,9 +280,9 @@ int main(void) {
 
 <details><summary>Gabarito</summary>
 
-**E.** `f(1)` mostra `1`; `f(2)` mostra f(1), `2`, f(1): `121`; `f(3)` mostra
-`121`, `3`, `121`. São 2³ - 1 = 7 dígitos, o mesmo padrão dos movimentos da
-Torre de Hanói. Veja 0033 e 0125.
+**E.** `f(1)` mostra `1`. `f(2)` mostra f(1), `2`, f(1): `121`. `f(3)` mostra `121`,
+`3`, `121`. São 2³ - 1 = 7 dígitos, o mesmo padrão dos movimentos da Torre de Hanói.
+Veja 0033 e 0125.
 
 </details>
 
@@ -337,10 +335,10 @@ void soma(int i, int s) {
 
 <details><summary>Gabarito</summary>
 
-**D.** Sem poda, seriam 31 chamadas (a árvore completa de 4 itens). A poda
-corta, por exemplo, o ramo 7 + 5 + ... (a soma bate 12 e volta) e o 7 + 4 + 3
-(passa de 12). As soluções são {7, 5} e {5, 4, 3}; contando as chamadas com
-um contador global, saem 25. Veja 0127.
+**D.** Sem poda, seriam 31 chamadas (a árvore completa de 4 itens). A poda corta, por
+exemplo, o ramo 7 + 5 + ..., em que a soma bate 12 e volta, e o ramo 7 + 4 + 3, que
+passa de 12. As soluções são {7, 5} e {5, 4, 3}. Contando as chamadas com um contador
+global, dá 25. Veja 0127.
 
 </details>
 
@@ -356,9 +354,9 @@ Quais são os custos?
 
 <details><summary>Gabarito</summary>
 
-**B.** São 2ⁿ subconjuntos e n! permutações, e mostrar cada um custa até `n`
-passos. A recursão em si (os nós internos) não muda a classe. Veja 0125 e
-0126.
+**B.** São 2ⁿ subconjuntos e n! permutações, e mostrar cada um custa até `n` passos. As
+chamadas internas da recursão (os nós que não são folhas) não mudam a classe de custo.
+Veja 0125 e 0126.
 
 </details>
 
@@ -374,8 +372,8 @@ passos. A recursão em si (os nós internos) não muda a classe. Veja 0125 e
 
 <details><summary>Gabarito</summary>
 
-**E.** `l + c = 2 + 5 = 7` e `l - c + N - 1 = 2 - 5 + 7 = 4`. O `-3` da (B) é
-o `l - c` sem o deslocamento, que escreveria fora do vetor. Veja 0128.
+**E.** `l + c = 2 + 5 = 7` e `l - c + N - 1 = 2 - 5 + 7 = 4`. O `-3` da (B) é o `l - c`
+sem somar `N - 1`, e escreveria fora do vetor. Veja 0128.
 
 </details>
 
@@ -398,11 +396,11 @@ Marque a alternativa **CORRETA**.
 
 <details><summary>Gabarito</summary>
 
-**B.** I e II estão certas: a DFS para no primeiro caminho que dá certo, e a
-ordem das direções decide qual é ele; a BFS anda por camadas e a primeira vez
-que chega à saída é pelo menor número de passos. III é falsa: sem a marca,
-duas casas vizinhas se chamam uma à outra sem fim (ou a busca anda em
-círculos) e a pilha estoura. Veja 0129 e 0110.
+**B.** I e II estão certas. A DFS para no primeiro caminho que dá certo, e a ordem das
+direções decide qual é ele. A BFS anda por camadas, então a primeira vez que chega à
+saída é pelo menor número de passos. III é falsa: sem a marca, duas casas vizinhas se
+chamam uma à outra sem fim (ou a busca anda em círculos) e a pilha estoura. Veja 0129 e
+0110.
 
 </details>
 
@@ -424,11 +422,10 @@ int fib(int n) {
 
 <details><summary>Gabarito</summary>
 
-**D.** Chamando de `C(n)` as chamadas: C(0) = C(1) = 1 e C(n) = 1 + C(n - 1)
-+ C(n - 2). Daí C(2) = 3, C(3) = 5, C(4) = 9, C(5) = 15, **C(6) = 25**. Em
-geral, C(n) = 2 · fib(n + 1) - 1, que cresce como φⁿ (φ ≈ 1,618): a mesma
-sub-resposta é recalculada muitas vezes. A programação dinâmica do módulo 21
-resolve isso. Veja 0032.
+**D.** Chame de `C(n)` o número de chamadas: C(0) = C(1) = 1 e C(n) = 1 + C(n - 1) + C(n
+- 2). Daí C(2) = 3, C(3) = 5, C(4) = 9, C(5) = 15, **C(6) = 25**. Em geral, C(n) = 2 ·
+fib(n + 1) - 1, que cresce como φⁿ (φ ≈ 1,618). Cresce assim porque a mesma sub-resposta
+é recalculada muitas vezes. A programação dinâmica do módulo 21 resolve isso. Veja 0032.
 
 </details>
 

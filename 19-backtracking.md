@@ -16,11 +16,11 @@
 > - [ ] Enfrentar os desafios do módulo
 > - [ ] Chefão: resolver as questões de prova do módulo sem consultar
 
-Problema sem fórmula pede **testar as possibilidades** sem esquecer nem
-repetir. O módulo enumera subconjuntos e permutações com recursão e chega ao
-**backtracking**, que volta atrás e **poda** o que não serve: soma de
-subconjuntos, N-rainhas, labirinto, flood fill e sudoku. Depende da recursão
-(módulos 04 e 13) e da DFS (módulo 16).
+Quando um problema não tem fórmula, você precisa **testar as possibilidades**, sem
+esquecer nenhuma e sem repetir. Este módulo começa enumerando subconjuntos e permutações
+com recursão. Depois chega ao **backtracking**, que volta atrás e **poda** o que não
+serve. Os problemas são soma de subconjuntos, N-rainhas, labirinto, flood fill e sudoku.
+O módulo depende da recursão (módulos 04 e 13) e da DFS (módulo 16).
 
 ## O que você vai aprender
 
@@ -37,13 +37,13 @@ subconjuntos, N-rainhas, labirinto, flood fill e sudoku. Depende da recursão
 Revise a recursão (0031 a 0033), as matrizes (0039), os operadores de bits
 (0065) e o vetor de `bool` de `<stdbool.h>`.
 
-Em cada função recursiva, ache onde ela **para**, onde **poda** e onde
-**escolhe e desfaz**. Os programas contam as **chamadas**: com a poda, a saída
-é a mesma e o número cai.
+Em cada função recursiva, ache três lugares: onde ela **para**, onde **poda** e onde
+**escolhe e desfaz**. Os programas contam as **chamadas**. Com a poda, a saída é a mesma
+e o número de chamadas cai.
 
-Nas árvores de decisão, amarelo é decisão aberta, verde solução, vermelho
-galho podado e cinza beco sem saída; nos tabuleiros, verde é a solução e
-vermelho, casa proibida.
+Nas árvores de decisão, amarelo é decisão aberta, verde é solução, vermelho é galho
+podado e cinza é beco sem saída. Nos tabuleiros, verde é a solução e vermelho é casa
+proibida.
 
 | # | Assunto |
 | --- | --- |
@@ -57,50 +57,49 @@ vermelho, casa proibida.
 ---
 
 > [!NOTE]
-> Cada assunto é um capítulo: **Conceito** (a explicação), **Exemplos de uso** (programas que compilam sozinhos: rode com o comando abaixo de cada um e compare com a saída no fim do código) e **Exercícios** (cada um é um arquivo em `material/` com o esqueleto, as dicas e o espaço para a resposta; resoluções em `_respostas/19-backtracking/`).
+> Cada assunto tem três partes: **Conceito** (a explicação), **Exemplo** (um programa que compila sozinho: rode e compare com a saída no fim do código) e **Exercícios** (cada um é um arquivo em `material/` com o esqueleto e o espaço para a resposta; resoluções em `_respostas/19-backtracking/`).
 
 ## 0125 · Subconjuntos
 
 ### Conceito
 
-Muitos problemas se resolvem testando todas as possibilidades: todas as
-combinações de itens que cabem num orçamento, todas as escalas de plantão,
-todas as jogadas. Para isso, você precisa de um jeito de gerar cada
-possibilidade uma vez, sem esquecer nenhuma e sem repetir. Este módulo começa
-pelo caso mais simples: escolher quais itens de uma lista entram.
+Muitos problemas se resolvem testando todas as possibilidades: todas as combinações de
+itens que cabem num orçamento, todas as escalas de plantão, todas as jogadas. Para isso,
+você precisa de um jeito de gerar cada possibilidade uma vez, sem esquecer nenhuma e sem
+repetir. O caso mais simples é escolher quais itens de uma lista entram.
 
-Pense num copo de açaí com três complementos à escolha: granola, banana e
-paçoca. Para cada complemento a pergunta é sim ou não, e as respostas são
-independentes. Dois jeitos para a granola, vezes dois para a banana, vezes
-dois para a paçoca: 2 × 2 × 2 = 8 copos. Cada copo é um **subconjunto** do
-conjunto {granola, banana, paçoca}: um grupo formado por alguns dos itens, em
-que a ordem não importa. Com `n` itens há **2ⁿ** subconjuntos, contando o
-vazio (o copo puro) e o conjunto inteiro (o copo com tudo). A coleção de todos
-eles se chama **conjunto das partes** (FEOFILOFF, 2009).
+Pense num copo de açaí com três complementos à escolha: granola, banana e paçoca. Para
+cada complemento a resposta é sim ou não, e uma resposta não depende da outra. São dois
+jeitos para a granola, vezes dois para a banana, vezes dois para a paçoca: 2 × 2 × 2 = 8
+copos. Cada copo é um **subconjunto** do conjunto {granola, banana, paçoca}, quer dizer,
+um grupo formado por alguns dos itens, em que a ordem não importa. Com `n` itens há
+**2ⁿ** subconjuntos. Essa conta inclui o vazio (o copo puro) e o conjunto inteiro (o
+copo com tudo). A coleção de todos os subconjuntos se chama **conjunto das partes**
+(FEOFILOFF, 2009).
 
-Gerar todos os casos de um problema desse jeito se chama **enumerar**
-(FEOFILOFF, 2009). A enumeração fica fácil de enxergar numa
-**árvore de decisões**. Cada nível da árvore decide um item. De cada nó saem
-dois ramos: um deixa o item de fora, o outro o põe. Depois de `n` níveis, cada
-caminho da raiz até uma folha é uma sequência completa de decisões, e as
-folhas são exatamente os 2ⁿ subconjuntos (ZIVIANI, 2010, cap. 2).
+Gerar todos os casos de um problema, um por um, se chama **enumerar** (FEOFILOFF, 2009).
+Para enxergar a enumeração, desenhe uma **árvore de decisões**. Cada nível da árvore
+decide um item. De cada nó saem dois ramos: um deixa o item de fora, o outro põe o item
+dentro. Depois de `n` níveis, todas as decisões foram tomadas. Cada caminho da raiz até
+uma folha é uma sequência completa de decisões. Por isso as folhas são exatamente os 2ⁿ
+subconjuntos (ZIVIANI, 2010, cap. 2).
 
-A recursão do assunto 0032 percorre essa árvore. A função `gera(i, k)` cuida
-do item `i` e abre os dois ramos: chama `gera(i + 1, ...)` sem o item e depois
-chama de novo com o item dentro. Quando `i` chega a `n`, todas as decisões
-foram tomadas, e a função mostra o subconjunto. Os itens escolhidos ficam num
-vetor `cesta`, e `k` conta quantas posições dele estão ocupadas. Como `k` é
-**parâmetro**, cada chamada recebe a sua cópia. Quando uma chamada termina, a
-anterior continua com o `k` dela, e a escolha feita lá embaixo se desfaz
-sozinha (KERNIGHAN; RITCHIE, 1989).
+A recursão do assunto 0032 passa por essa árvore inteira. A função `gera(i, k)` cuida do
+item `i` e abre os dois ramos. Primeiro, ela chama `gera(i + 1, ...)` sem o item.
+Depois, põe o item na cesta e chama de novo, agora com o item dentro. Quando `i` chega a
+`n`, todas as decisões foram tomadas, e a função mostra o subconjunto.
 
-Há um segundo jeito, sem recursão, que usa os bits de um número inteiro
-(assunto 0065). Um número de `n` bits tem exatamente 2ⁿ valores, de 0 a
-2ⁿ - 1, e cada bit pode valer 0 ou 1, como cada item pode estar fora ou
-dentro. Conte `m` de 0 a 2ⁿ - 1 e leia o bit `i` de `m` como "o item `i`
-entra". O 5 em binário é `101`: bits 0 e 2 ligados, itens 0 e 2 dentro,
-granola e paçoca (KNUTH, 2011). O teste do bit usa `1 << i`, um 1
-deslocado `i` casas para a esquerda:
+Os itens escolhidos ficam num vetor `cesta`, e `k` conta quantas posições dele estão
+ocupadas. Como `k` é **parâmetro**, cada chamada recebe a sua própria cópia. Quando uma
+chamada termina, a anterior continua com o `k` dela. Por isso a escolha feita lá embaixo
+se desfaz sozinha, sem você escrever nada (KERNIGHAN; RITCHIE, 1989).
+
+Há um segundo jeito, sem recursão, que usa os bits de um número inteiro (assunto 0065).
+Um número de `n` bits tem exatamente 2ⁿ valores, de 0 a 2ⁿ - 1. Cada bit vale 0 ou 1, do
+mesmo jeito que cada item está fora ou dentro. Então conte `m` de 0 a 2ⁿ - 1 e leia o
+bit `i` de `m` como "o item `i` entra". Por exemplo, o 5 em binário é `101`. Os bits 0 e
+2 estão ligados, então os itens 0 e 2 estão dentro: granola e paçoca (KNUTH, 2011). Para
+testar o bit, use `1 << i`, que é um 1 deslocado `i` casas para a esquerda:
 
 ```c
 for (int m = 0; m < (1 << N); m++)      // 1 << 3 vale 8
@@ -108,23 +107,23 @@ for (int m = 0; m < (1 << N); m++)      // 1 << 3 vale 8
         if (m & (1 << i)) { /* o item i está no subconjunto m */ }
 ```
 
-Escreva o teste como `if (m & (1 << i))`, sem comparar com nada. Se escrever
-`m & 1 << i == 1`, o `==` é avaliado antes do `&`, e a conta sai outra.
+Escreva o teste como `if (m & (1 << i))`, sem comparar com nada. Se você escrever
+`m & 1 << i == 1`, o C calcula o `==` antes do `&`, e a conta sai outra.
 
-O custo de enumerar tudo sai da árvore. Ela tem 2ⁿ folhas e 2ⁿ⁺¹ - 1 nós ao
-todo, então a versão recursiva faz 2ⁿ⁺¹ - 1 chamadas: 15 para três itens. Mostrar
-cada subconjunto custa até `n` passos, e o total é **O(n · 2ⁿ)**. O número
-dobra a cada item novo: 20 itens já dão mais de um milhão de subconjuntos, e
-o método só serve para `n` pequeno (FEOFILOFF, 2009). A memória é bem menor:
-a pilha guarda só os frames de um caminho da raiz até a folha, no máximo
-`n + 1` ao mesmo tempo, 4 para três itens.
+O custo de enumerar tudo sai da árvore. Ela tem 2ⁿ folhas e 2ⁿ⁺¹ - 1 nós ao todo. A
+versão recursiva faz uma chamada por nó, então são 2ⁿ⁺¹ - 1 chamadas: 15 para três
+itens. Mostrar cada subconjunto custa até `n` passos, e por isso o total é
+**O(n · 2ⁿ)**. O número de subconjuntos dobra a cada item novo. Com 20 itens já passa de
+um milhão, e por isso o método só serve para `n` pequeno (FEOFILOFF, 2009). A memória é
+bem menor. A pilha guarda só os quadros de um caminho da raiz até a folha. São no máximo
+`n + 1` quadros ao mesmo tempo, 4 para três itens.
 
 > [!WARNING]
-> `m & (1 << i)` não dá 1 com o bit ligado: dá o próprio `1 << i`. Com `== 1`,
-> só o item 0 é reconhecido. Com `int`, `1 << i` vale até `i = 30`; acima,
+> Com o bit ligado, `m & (1 << i)` não dá 1: dá o próprio `1 << i`. Se você comparar com
+> `== 1`, só o item 0 é reconhecido. Com `int`, `1 << i` vale até `i = 30`. Acima disso,
 > use `1ULL << i`.
 
-### Exemplos de uso
+### Exemplo
 
 Na fila do açaí há três complementos: granola (R$ 2), banana (R$ 3) e paçoca
 (R$ 4). São 8 copos possíveis, as 8 folhas da árvore, na ordem em que o
@@ -178,121 +177,15 @@ int main(void) {
 // 15 chamadas
 ```
 
-A árvore tem 1 + 2 + 4 + 8 = 15 nós, um por chamada, e a pilha nunca passa de
-4 frames. O fluxograma não tem laço: quem repete é a recursão:
+A árvore tem 1 + 2 + 4 + 8 = 15 nós, um por chamada, e a pilha nunca passa de 4 quadros.
+O fluxograma não tem laço, porque quem repete é a recursão:
 
 <p align="center"><img src="material/0125-fluxograma.svg" alt="Fluxograma: Subconjuntos" width="531"></p>
 
-**Exemplo A249 · Quem vai na carona: subconjuntos pelos bits**
+Mais exemplos para rodar:
 
-```c
-#include <stdio.h>
-
-#define N 4
-
-int main(void) {
-    const char *amigos[N] = {"Ana", "Beto", "Caio", "Duda"};
-    int cabem = 0; // grupos que cabem no carro (até 3 caronas)
-
-    // cada número de 0 a 15 é um grupo: o bit i ligado = o amigo i vai
-    // (o bit 0, da Ana, é o último dígito da direita)
-    for (int m = 0; m < (1 << N); m++) {
-        int pessoas = 0;
-        printf("%2d = ", m);
-        for (int b = N - 1; b >= 0; b--) {
-            printf("%d", (m >> b) & 1);   // o número em binário, bit 3 primeiro
-        }
-        printf(":");
-        for (int i = 0; i < N; i++) {
-            if (m & (1 << i)) {           // diferente de zero = bit ligado
-                printf(" %s", amigos[i]);
-                pessoas++;
-            }
-        }
-        if (pessoas == 0) {
-            printf(" ninguém");
-        }
-        if (pessoas <= 3) {
-            cabem++;
-        }
-        printf("\n");
-    }
-    printf("%d grupos possíveis, %d cabem no carro\n", 1 << N, cabem);
-    return 0;
-}
-// Saída:
-//  0 = 0000: ninguém
-//  1 = 0001: Ana
-//  2 = 0010: Beto
-//  3 = 0011: Ana Beto
-//  4 = 0100: Caio
-//  5 = 0101: Ana Caio
-//  6 = 0110: Beto Caio
-//  7 = 0111: Ana Beto Caio
-//  8 = 1000: Duda
-//  9 = 1001: Ana Duda
-// 10 = 1010: Beto Duda
-// 11 = 1011: Ana Beto Duda
-// 12 = 1100: Caio Duda
-// 13 = 1101: Ana Caio Duda
-// 14 = 1110: Beto Caio Duda
-// 15 = 1111: Ana Beto Caio Duda
-// 16 grupos possíveis, 15 cabem no carro
-```
-
-```bash
-gcc ~/LPEDC/material/A249.c -o ~/LPEDC/material/A249 && ~/LPEDC/material/A249
-```
-
-**Exemplo A250 · Dois sabores na casquinha: só os subconjuntos de tamanho k**
-
-```c
-#include <stdio.h>
-
-#define N 5
-#define K 2
-
-const char *sabores[N] = {"açaí", "coco", "limão", "manga", "uva"};
-int escolha[K];
-int total = 0;
-
-// escolhe o sabor da posição pos da casquinha, a partir do sabor inicio
-void combina(int pos, int inicio) {
-    if (pos == K) {
-        total++;
-        printf("%2d: %s + %s\n", total, sabores[escolha[0]], sabores[escolha[1]]);
-        return;
-    }
-    // só sabores depois do último escolhido: "coco + açaí" não aparece,
-    // porque é a mesma casquinha que "açaí + coco"
-    for (int s = inicio; s < N; s++) {
-        escolha[pos] = s;
-        combina(pos + 1, s + 1);
-    }
-}
-
-int main(void) {
-    combina(0, 0);
-    printf("C(%d, %d) = %d casquinhas\n", N, K, total);
-    return 0;
-}
-// Saída:
-//  1: açaí + coco
-//  2: açaí + limão
-//  3: açaí + manga
-//  4: açaí + uva
-//  5: coco + limão
-//  6: coco + manga
-//  7: coco + uva
-//  8: limão + manga
-//  9: limão + uva
-// 10: manga + uva
-// C(5, 2) = 10 casquinhas
-```
-
-```bash
-gcc ~/LPEDC/material/A250.c -o ~/LPEDC/material/A250 && ~/LPEDC/material/A250
-```
+- [`A249.c`](material/A249.c): Quem vai na carona: subconjuntos pelos bits
+- [`A250.c`](material/A250.c): Dois sabores na casquinha: só os subconjuntos de tamanho k
 
 ### Exercícios
 
@@ -387,66 +280,67 @@ Saída esperada:
 
 ### Conceito
 
-No assunto 0125, a pergunta era quais itens entram. Agora todos entram, e a
-pergunta é em que ordem. A organização de um sarau com três grupos, rap, samba
-e forró, quer conhecer todas as ordens possíveis de apresentação para escolher
-a melhor. Qualquer um dos 3 pode abrir a noite; para o segundo lugar sobram 2;
-para o último, 1. São 3 × 2 × 1 = 6 ordens.
+No assunto 0125, a pergunta era quais itens entram. Agora todos entram, e a pergunta é
+em que ordem. Pense num sarau com três grupos: rap, samba e forró. A organização quer
+ver todas as ordens possíveis de apresentação para escolher a melhor. Qualquer um dos 3
+pode abrir a noite. Para o segundo lugar sobram 2. Para o último sobra 1. São 3 × 2 × 1
+= 6 ordens.
 
-Cada ordem é uma **permutação**: um arranjo dos `n` elementos em sequência,
-usando cada um exatamente uma vez. A conta do sarau vale em geral: há `n`
-escolhas para a primeira posição, `n - 1` para a segunda, e assim por diante
-até 1, e o total é o fatorial, **n!** (FEOFILOFF, 2009).
+Cada ordem é uma **permutação**, quer dizer, um jeito de pôr os `n` elementos em
+sequência usando cada um exatamente uma vez. A conta do sarau vale para qualquer `n`. Há
+`n` escolhas para a primeira posição, `n - 1` para a segunda, e assim por diante até 1.
+O total é o fatorial, **n!** (FEOFILOFF, 2009).
 
 A recursão gera as permutações decidindo **uma posição por vez**. A função
-`permuta(v, i)` trabalha com uma promessa: as posições `0` até `i - 1` do vetor
-já estão decididas, e os candidatos à posição `i` são os elementos que sobraram,
-guardados em `v[i..n-1]` (WIRTH, 1989). Quando `i` chega a `n`, não há mais
-posição a decidir, e a ordem completa é mostrada.
+`permuta(v, i)` parte de uma garantia: as posições `0` até `i - 1` do vetor já estão
+decididas. Os candidatos à posição `i` são os elementos que sobraram, guardados em
+`v[i..n-1]` (WIRTH, 1989). Quando `i` chega a `n`, não sobra posição para decidir, e a
+função mostra a ordem completa.
 
-Para cada candidato `j`, de `i` até `n - 1`, a função faz três movimentos.
-**Escolhe**: troca `v[i]` com `v[j]`, e o candidato vai para a posição `i`.
-**Desce**: chama `permuta(v, i + 1)`, que cuida das posições seguintes.
-**Desfaz**: troca `v[i]` com `v[j]` de novo, e o vetor volta a ser o que era
-antes da escolha (FEOFILOFF, 2009). Com o vetor {rap, samba, forró} e `i = 0`,
-a primeira volta do laço troca o rap com ele mesmo e gera as ordens que abrem
-com rap; a segunda troca rap com samba e gera as que abrem com samba; a
-terceira, as que abrem com forró.
+Para cada candidato `j`, de `i` até `n - 1`, a função faz três passos (FEOFILOFF, 2009):
 
-O terceiro movimento é o que separa este assunto do anterior. Nos
-subconjuntos, a escolha ficava num parâmetro e se desfazia sozinha na volta da
-chamada. Aqui a troca mexe no **vetor**, e o vetor é um só, compartilhado por
-todas as chamadas, porque o C passa vetor como endereço. Se você não destroca,
-a próxima volta do laço recebe o vetor bagunçado pela chamada anterior, e os
-candidatos deixam de ser os que deveriam (TENENBAUM; LANGSAM; AUGENSTEIN,
-1995, cap. 3).
+1. **Escolhe**: troca `v[i]` com `v[j]`. Assim o candidato vai para a posição `i`.
+2. **Desce**: chama `permuta(v, i + 1)`, que cuida das posições seguintes.
+3. **Desfaz**: troca `v[i]` com `v[j]` de novo. Assim o vetor volta a ser o que era
+   antes da escolha.
 
-Um efeito colateral das trocas: as ordens não saem em ordem de dicionário.
-Para três elementos a diferença aparece só no fim, mas cresce com `n`. Quem
-precisa da ordem lexicográfica usa outro método de geração (KNUTH, 2011).
+Veja com o vetor {rap, samba, forró} e `i = 0`. A primeira volta do laço troca o rap com
+ele mesmo e gera as ordens que abrem com rap. A segunda troca rap com samba e gera as
+que abrem com samba. A terceira gera as que abrem com forró.
 
-O custo cresce mais rápido que o dos subconjuntos. São `n!` folhas, e cada uma
-gasta `n` passos para mostrar a ordem, então o total é **O(n · n!)**, pior que
-O(n · 2ⁿ). Para ter ideia, 13! vale 6.227.020.800 e já não cabe num `int` de
-32 bits; 20!, cerca de 2,4 · 10¹⁸, fica perto do limite de um `long long`
-(FEOFILOFF, 2009). Se os elementos são textos, troque os ponteiros e não os
-textos: trocar dois `char *` custa 8 bytes por elemento, qualquer que seja o
-tamanho do nome.
+O terceiro passo é a diferença para o assunto anterior. Nos subconjuntos, a escolha
+ficava num parâmetro e se desfazia sozinha na volta da chamada. Aqui a troca mexe no
+**vetor**. O vetor é um só, e todas as chamadas usam o mesmo, porque o C passa vetor
+como endereço. Se você não destroca, a próxima volta do laço recebe o vetor bagunçado
+pela chamada anterior. Aí os candidatos deixam de ser os que deveriam
+(TENENBAUM; LANGSAM; AUGENSTEIN, 1995, cap. 3).
+
+As trocas têm um efeito colateral: as ordens não saem em ordem de dicionário, que também
+se chama **ordem lexicográfica**. Para três elementos a diferença aparece só no fim, mas
+cresce com `n`. Se você precisa da ordem lexicográfica, use outro método de geração
+(KNUTH, 2011).
+
+O custo cresce mais rápido que o dos subconjuntos. São `n!` folhas, e cada uma gasta `n`
+passos para mostrar a ordem. Por isso o total é **O(n · n!)**, pior que O(n · 2ⁿ). Para
+ter ideia do tamanho, 13! vale 6.227.020.800 e já não cabe num `int` de 32 bits. E 20!,
+cerca de 2,4 · 10¹⁸, fica perto do limite de um `long long` (FEOFILOFF, 2009). Se os
+elementos são textos, troque os ponteiros e não os textos. Trocar dois `char *` custa 8
+bytes por elemento, seja qual for o tamanho do nome.
 
 > [!WARNING]
-> Sem o **desfaz**, o programa ainda mostra n! linhas, mas com ordens
-> repetidas e outras faltando. Toda alteração feita antes da chamada recursiva
-> é desfeita depois dela, na ordem inversa.
+> Sem o **desfaz**, o programa ainda mostra n! linhas, mas com ordens repetidas e outras
+> faltando. A regra: tudo o que você altera antes da chamada recursiva, você desfaz
+> depois dela, na ordem inversa.
 
-### Exemplos de uso
+### Exemplo
 
-Num sarau, três grupos (rap, samba e forró) se apresentam em todas as ordens
-possíveis. As 6 folhas da árvore são as 6 ordens, na sequência da saída:
+Num sarau, três grupos (rap, samba e forró) se apresentam em todas as ordens possíveis.
+As 6 folhas da árvore são as 6 ordens, na sequência da saída:
 
 <p align="center"><img src="material/0126-ideia.svg" alt="Diagrama da ideia: Permutações" width="860"></p>
 
-O vetor guarda ponteiros para os nomes (assunto 0048): trocar dois elementos é
-trocar dois ponteiros, e os textos não saem do lugar.
+O vetor guarda ponteiros para os nomes (assunto 0048). Trocar dois elementos é trocar
+dois ponteiros, e os textos não saem do lugar.
 
 ```c
 #include <stdio.h>
@@ -491,123 +385,16 @@ int main(void) {
 // 6 ordens; no fim: Rap, Samba, Forró
 ```
 
-Na última linha, o vetor voltou a ser `Rap, Samba, Forró`: cada chamada
-desfez o que fez. O laço do `j` abre os ramos, com troca e destroca em volta da
-chamada recursiva:
+Na última linha, o vetor voltou a ser `Rap, Samba, Forró`, porque cada chamada desfez o
+que fez. O laço do `j` abre os ramos, com troca e destroca em volta da chamada
+recursiva:
 
 <p align="center"><img src="material/0126-fluxograma.svg" alt="Fluxograma: Permutações" width="520"></p>
 
-**Exemplo A251 · Os anagramas de AMOR em ordem de dicionário**
+Mais exemplos para rodar:
 
-```c
-#include <stdbool.h>
-#include <stdio.h>
-
-#define N 4
-
-const char letras[N + 1] = "AMOR"; // já em ordem alfabética
-char palavra[N + 1];               // a permutação sendo montada
-bool usada[N];                     // usada[k]: a letra k já está na palavra?
-int total = 0;
-
-// em vez de trocar, escolhe para a posição pos a primeira letra livre,
-// sempre da esquerda para a direita: a saída sai em ordem de dicionário
-void anagramas(int pos) {
-    if (pos == N) {
-        palavra[N] = '\0';
-        total++;
-        printf("%s%s", palavra, total % 6 == 0 ? "\n" : " ");
-        return;
-    }
-    for (int k = 0; k < N; k++) {
-        if (usada[k]) {
-            continue;              // essa letra já foi usada antes
-        }
-        usada[k] = true;           // escolhe
-        palavra[pos] = letras[k];
-        anagramas(pos + 1);        // desce
-        usada[k] = false;          // desfaz (palavra[pos] é sobrescrita depois)
-    }
-}
-
-int main(void) {
-    anagramas(0);
-    printf("%d anagramas\n", total);
-    return 0;
-}
-// Saída:
-// AMOR AMRO AOMR AORM ARMO AROM
-// MAOR MARO MOAR MORA MRAO MROA
-// OAMR OARM OMAR OMRA ORAM ORMA
-// RAMO RAOM RMAO RMOA ROAM ROMA
-// 24 anagramas
-```
-
-```bash
-gcc ~/LPEDC/material/A251.c -o ~/LPEDC/material/A251 && ~/LPEDC/material/A251
-```
-
-**Exemplo A252 · ARARA: anagramas sem repetir quando há letras iguais**
-
-```c
-#include <stdio.h>
-#include <string.h>
-
-#define MAX 16
-
-int conta[26];      // quantas de cada letra ainda estão disponíveis
-char palavra[MAX];
-int n, total = 0;
-
-// em cada posição, tenta cada LETRA diferente uma vez só (e não cada
-// cópia dela): assim os dois R de ARARA nunca geram anagramas repetidos
-void gera(int pos) {
-    if (pos == n) {
-        palavra[n] = '\0';
-        total++;
-        printf("%2d: %s\n", total, palavra);
-        return;
-    }
-    for (int c = 0; c < 26; c++) {
-        if (conta[c] == 0) {
-            continue;
-        }
-        conta[c]--;                 // escolhe uma letra c
-        palavra[pos] = (char)('A' + c);
-        gera(pos + 1);
-        conta[c]++;                 // desfaz: devolve a letra
-    }
-}
-
-int main(void) {
-    const char *origem = "ARARA";
-    n = (int)strlen(origem);
-    for (int i = 0; i < n; i++) {
-        conta[origem[i] - 'A']++;   // A: 3, R: 2
-    }
-    gera(0);
-    // 5! / (3! · 2!) = 120 / 12 = 10: trocar os A entre si ou os R entre si
-    // não muda a palavra
-    printf("5! = 120 ordens das letras, mas só %d anagramas diferentes\n", total);
-    return 0;
-}
-// Saída:
-//  1: AAARR
-//  2: AARAR
-//  3: AARRA
-//  4: ARAAR
-//  5: ARARA
-//  6: ARRAA
-//  7: RAAAR
-//  8: RAARA
-//  9: RARAA
-// 10: RRAAA
-// 5! = 120 ordens das letras, mas só 10 anagramas diferentes
-```
-
-```bash
-gcc ~/LPEDC/material/A252.c -o ~/LPEDC/material/A252 && ~/LPEDC/material/A252
-```
+- [`A251.c`](material/A251.c): Os anagramas de AMOR em ordem de dicionário
+- [`A252.c`](material/A252.c): ARARA: anagramas sem repetir quando há letras iguais
 
 ### Exercícios
 
@@ -694,64 +481,61 @@ depois de 1 3 5 4 2 vem 1 4 2 3 5
 
 ### Conceito
 
-A enumeração dos assuntos 0125 e 0126 visita tudo, inclusive o que já nasceu
-perdido. Imagine um cartão-presente de R$ 35 que não dá troco: ou você gasta o
-valor exato, ou o resto se perde. Na vitrine há um atlas de R$ 30, um mangá de
-R$ 20, um livro de poesia de R$ 15 e um marcador de R$ 5. Você quer as
-combinações que fecham R$ 35. Bastaria testar os 2⁴ = 16 subconjuntos, só que
-atlas e mangá juntos já somam R$ 50, e a enumeração cega continua testando
-todo subconjunto que começa assim, como se ainda houvesse chance.
+A enumeração dos assuntos 0125 e 0126 visita tudo, até os caminhos que já começaram
+errados. Imagine um cartão-presente de R$ 35 que não dá troco: ou você gasta o valor
+exato, ou o resto se perde. Na vitrine há um atlas de R$ 30, um mangá de R$ 20, um livro
+de poesia de R$ 15 e um marcador de R$ 5. Você quer as combinações que fecham R$ 35. Dá
+para testar os 2⁴ = 16 subconjuntos. Mas atlas e mangá juntos já somam R$ 50. Mesmo
+assim, a enumeração sem critério continua testando todo subconjunto que começa com os
+dois, como se ainda houvesse chance.
 
-O **backtracking**, que também se chama retrocesso ou **tentativa e erro**, é
-a enumeração que **desiste cedo**. A cada escolha, ele pergunta se o começo
-montado até ali ainda pode virar uma solução. Se não pode, volta um passo e
-tenta outra coisa, sem completar o que já está condenado (ZIVIANI, 2010,
-cap. 2).
+O **backtracking**, que também se chama retrocesso ou **tentativa e erro**, é a
+enumeração que **desiste cedo**. A cada escolha, ele verifica se o começo montado até
+ali ainda pode virar uma solução. Se não pode, volta um passo e tenta outra opção. Assim
+ele não gasta tempo completando o que já não tem como dar certo (ZIVIANI, 2010, cap. 2).
 
-Na árvore de decisões, desistir cedo tem um efeito grande. Cada nó tem abaixo
-dele uma subárvore inteira de possibilidades, e voltar daquele nó descarta
-todas de uma vez. Cortar um galho inteiro sem visitá-lo se chama **poda**
-(WIRTH, 1989). Quanto mais perto da raiz a poda acontece, mais folhas ela
-elimina.
+Na árvore de decisões, desistir cedo economiza muito. Cada nó tem abaixo dele uma
+subárvore inteira de possibilidades. Quando você volta daquele nó, descarta todas de uma
+vez. Cortar um galho inteiro sem visitar o que há nele se chama **poda** (WIRTH, 1989).
+Quanto mais perto da raiz a poda acontece, mais folhas ela elimina.
 
 Todo backtracking segue o mesmo esqueleto, com três partes, nesta ordem
-(FEOFILOFF, 2009). Primeiro, o **caso de parada**: a solução está completa? Se
-está, mostre ou conte e volte. Segundo, a **poda**: o começo já é inviável? Se
-é, volte sem descer. Terceiro, a **escolha**: para cada opção disponível,
-escolha, desça com uma chamada recursiva e, na volta, **desfaça** a escolha,
-como nas permutações.
+(FEOFILOFF, 2009):
 
-O problema do cartão é um caso clássico, a **soma de subconjuntos**: achar
-quais itens de uma lista somam exatamente um valor-alvo (FEOFILOFF, 2009). A
-poda vem de uma propriedade dos dados. Os preços são positivos, então
-acrescentar um item só aumenta a soma. Se a soma **passou** de 35, nenhum item
-a mais conserta, e o galho pode ser cortado. E se a soma bateu
-**exatamente** 35, a solução está pronta, e também não há por que descer. Com
-atlas e mangá na cesta, a soma de 50 corta de uma vez os quatro subconjuntos
-que começam com os dois.
+1. O **caso de parada**: a solução está completa? Se está, mostre ou conte e volte.
+2. A **poda**: o começo já é inviável, quer dizer, já não tem como virar solução? Se é,
+   volte sem descer.
+3. A **escolha**: para cada opção disponível, escolha, desça com uma chamada recursiva
+   e, na volta, **desfaça** a escolha, como nas permutações.
 
-Assim como nos subconjuntos, a volta precisa deixar o estado como estava. O
-que é **parâmetro**, como a soma acumulada, se desfaz sozinho: cada chamada tem
-a sua cópia, e voltar devolve o valor anterior. O que é global, como o vetor
-`leva[]` que marca os itens escolhidos, é um só para todas as chamadas e
-precisa ser desfeito à mão: `leva[i] = false` antes de tentar o caminho sem o
-item (KERNIGHAN; RITCHIE, 1989).
+O problema do cartão é um caso clássico, a **soma de subconjuntos**: achar quais itens
+de uma lista somam exatamente um valor-alvo (FEOFILOFF, 2009). A poda vem de uma
+propriedade dos dados. Os preços são positivos, então acrescentar um item só aumenta a
+soma. Se a soma **passou** de 35, nenhum item a mais conserta, e você pode cortar o
+galho. Se a soma deu **exatamente** 35, a solução está pronta, e também não há motivo
+para descer. Por exemplo, com atlas e mangá na cesta, a soma de 50 corta de uma vez os
+quatro subconjuntos que começam com os dois.
 
-A poda não muda a garantia de pior caso. Se os dados forem desfavoráveis, ela
-quase não corta nada, e o backtracking continua **O(2ⁿ)**. O que muda é quanto
-da árvore você visita na prática, e em muitos problemas a diferença é enorme
-(ROVAI, 2018).
+Como nos subconjuntos, a volta precisa deixar o estado como estava. O que é
+**parâmetro**, como a soma acumulada, se desfaz sozinho. Cada chamada tem a sua cópia, e
+voltar devolve o valor anterior. O que é global, como o vetor `leva[]` que marca os
+itens escolhidos, é um só para todas as chamadas. Esse você precisa desfazer à mão:
+`leva[i] = false` antes de tentar o caminho sem o item (KERNIGHAN; RITCHIE, 1989).
+
+A poda não muda a garantia de pior caso. Se os dados forem desfavoráveis, ela quase não
+corta nada, e o backtracking continua **O(2ⁿ)**. O que muda é quanto da árvore você
+visita na prática. Em muitos problemas a diferença é enorme (ROVAI, 2018).
 
 > [!WARNING]
-> A poda só corta o que **com certeza** não leva a solução. Poda com `>=` no
-> lugar de `>` descarta as somas que batem o alvo, e a saída fica vazia. A
-> ordem dos testes também importa: teste "fechou" antes de "acabaram os itens".
+> A poda só pode cortar o que **com certeza** não leva a solução. Se você podar com `>=`
+> no lugar de `>`, descarta as somas que batem o alvo, e a saída fica vazia. A ordem dos
+> testes também importa: teste "fechou" antes de "acabaram os itens".
 
-### Exemplos de uso
+### Exemplo
 
-Um cartão-presente de R$ 35 não dá troco. Na vitrine: atlas (R$ 30), mangá
-(R$ 20), poesia (R$ 15) e marcador (R$ 5). Na árvore, a esquerda leva o item;
-caixas vermelhas são podas, verdes são soluções e cinzas, becos sem saída:
+Um cartão-presente de R$ 35 não dá troco. Na vitrine: atlas (R$ 30), mangá (R$ 20),
+poesia (R$ 15) e marcador (R$ 5). Na árvore, o ramo da esquerda leva o item. As caixas
+vermelhas são podas, as verdes são soluções e as cinzas são becos sem saída:
 
 <p align="center"><img src="material/0127-ideia.svg" alt="Diagrama da ideia: Backtracking" width="858"></p>
 
@@ -803,157 +587,15 @@ int main(void) {
 // 21 chamadas (sem poda seriam 31)
 ```
 
-A árvore completa de 4 itens tem 31 nós, e a poda deixou 21. Com 30 itens e um
-alvo pequeno, são alguns milhares de chamadas em vez de um bilhão:
+A árvore completa de 4 itens tem 31 nós, e a poda deixou 21. Com 30 itens e um alvo
+pequeno, são alguns milhares de chamadas em vez de um bilhão:
 
 <p align="center"><img src="material/0127-fluxograma.svg" alt="Fluxograma: Backtracking" width="588"></p>
 
-**Exemplo A253 · Lote de 40 kg: a segunda poda, "o que falta não alcança"**
+Mais exemplos para rodar:
 
-```c
-#include <stdbool.h>
-#include <stdio.h>
-
-#define N 7
-#define ALVO 40
-
-const int pesos[N] = {18, 15, 12, 9, 7, 4, 2}; // caixas de doação, em kg
-int resto[N + 1];   // resto[i] = soma dos pesos de i até o fim
-bool leva[N];
-int chamadas;
-
-// modo 0: sem poda; 1: só "passou do alvo"; 2: as duas podas
-void tenta(int i, int soma, int modo, bool mostrar) {
-    chamadas++;
-    if (modo >= 1 && soma > ALVO) {
-        return;                       // poda 1: passou
-    }
-    if (modo >= 2 && soma + resto[i] < ALVO) {
-        return;                       // poda 2: nem levando tudo chega
-    }
-    if (i == N) {
-        if (soma == ALVO && mostrar) {
-            printf("  40 kg:");
-            for (int j = 0; j < N; j++) {
-                if (leva[j]) {
-                    printf(" %d", pesos[j]);
-                }
-            }
-            printf("\n");
-        }
-        return;
-    }
-    leva[i] = true;
-    tenta(i + 1, soma + pesos[i], modo, mostrar);
-    leva[i] = false;
-    tenta(i + 1, soma, modo, mostrar);
-}
-
-int main(void) {
-    resto[N] = 0;
-    for (int i = N - 1; i >= 0; i--) {
-        resto[i] = resto[i + 1] + pesos[i];  // somas do fim para o começo
-    }
-    printf("Lotes possíveis:\n");
-    tenta(0, 0, 2, true);
-
-    const char *nomes[3] = {"sem poda", "poda 1", "podas 1 e 2"};
-    for (int modo = 0; modo <= 2; modo++) {
-        chamadas = 0;
-        tenta(0, 0, modo, false);
-        printf("%-12s %3d chamadas\n", nomes[modo], chamadas);
-    }
-    return 0;
-}
-// Saída:
-// Lotes possíveis:
-//   40 kg: 18 15 7
-//   40 kg: 18 9 7 4 2
-//   40 kg: 15 12 9 4
-//   40 kg: 15 12 7 4 2
-// sem poda     255 chamadas
-// poda 1       193 chamadas
-// podas 1 e 2   55 chamadas
-```
-
-```bash
-gcc ~/LPEDC/material/A253.c -o ~/LPEDC/material/A253 && ~/LPEDC/material/A253
-```
-
-**Exemplo A254 · Playlist de 30 minutos: parar na primeira solução**
-
-```c
-#include <stdbool.h>
-#include <stdio.h>
-
-#define N 7
-#define ALVO 30
-
-const char *musicas[N] = {"Aquarela", "Bossa", "Ciranda", "Dengo", "Estrada", "Frevo", "Garoa"};
-const int minutos[N] = {7, 4, 9, 5, 6, 3, 8};
-bool toca[N];
-int chamadas = 0;
-
-// devolve true assim que acha uma playlist; o true sobe pela pilha de
-// chamadas e cada nível volta na hora, sem tentar mais nada
-bool procura(int i, int soma) {
-    chamadas++;
-    if (soma > ALVO) {
-        return false;
-    }
-    if (soma == ALVO) {
-        return true;                    // achou: toca[0..i-1] é a resposta
-    }
-    if (i == N) {
-        return false;
-    }
-    toca[i] = true;
-    if (procura(i + 1, soma + minutos[i])) {
-        return true;                    // não desfaz: a resposta fica em toca[]
-    }
-    toca[i] = false;
-    return procura(i + 1, soma);
-}
-
-// a mesma busca, mas conta todas as soluções em vez de parar
-int conta_todas(int i, int soma) {
-    chamadas++;
-    if (soma > ALVO) {
-        return 0;
-    }
-    if (soma == ALVO) {
-        return 1;
-    }
-    if (i == N) {
-        return 0;
-    }
-    return conta_todas(i + 1, soma + minutos[i]) + conta_todas(i + 1, soma);
-}
-
-int main(void) {
-    if (procura(0, 0)) {
-        printf("Primeira playlist:");
-        for (int j = 0; j < N; j++) {
-            if (toca[j]) {
-                printf(" %s (%d)", musicas[j], minutos[j]);
-            }
-        }
-        printf("\nachada em %d chamadas\n", chamadas);
-    }
-    chamadas = 0;
-    int total = conta_todas(0, 0);
-    printf("todas: %d playlists, %d chamadas\n", total, chamadas);
-    return 0;
-}
-// Saída:
-// Primeira playlist: Aquarela (7) Bossa (4) Dengo (5) Estrada (6) Garoa (8)
-// achada em 36 chamadas
-// todas: 4 playlists, 247 chamadas
-```
-
-```bash
-gcc ~/LPEDC/material/A254.c -o ~/LPEDC/material/A254 && ~/LPEDC/material/A254
-```
+- [`A253.c`](material/A253.c): Lote de 40 kg: a segunda poda, "o que falta não alcança"
+- [`A254.c`](material/A254.c): Playlist de 30 minutos: parar na primeira solução
 
 ### Exercícios
 
@@ -1033,62 +675,60 @@ Saída esperada:
 
 ### Conceito
 
-O backtracking do assunto 0127 mostra a força real num quebra-cabeça antigo.
-No xadrez, a rainha ataca qualquer peça na mesma linha, na mesma coluna ou na
-mesma diagonal, a qualquer distância. O desafio é pôr `N` rainhas num
-tabuleiro `N × N` sem que nenhuma ataque outra. Esse é o **problema das
-N-rainhas**, o exemplo clássico de tentativa e erro (WIRTH, 1989).
+Um quebra-cabeça antigo mostra bem o que o backtracking do assunto 0127 consegue fazer.
+No xadrez, a rainha ataca qualquer peça na mesma linha, na mesma coluna ou na mesma
+diagonal, a qualquer distância. O desafio é pôr `N` rainhas num tabuleiro `N × N` sem
+que nenhuma ataque outra. Esse é o **problema das N-rainhas**, o exemplo clássico de
+tentativa e erro (WIRTH, 1989).
 
-Comece pelo tamanho do problema. Num tabuleiro 4 × 4, a força bruta escolheria
-4 das 16 casas, sem olhar mais nada: são 1820 jeitos. A primeira observação
-corta isso. Duas rainhas na mesma linha se atacam, e há `N` rainhas para `N`
-linhas, então cada linha tem **exatamente uma** rainha. A solução deixa de ser
-"quais casas" e vira "em que coluna fica a rainha de cada linha", um vetor
-`pos` em que `pos[l]` é a coluna da rainha da linha `l` (TENENBAUM; LANGSAM;
-AUGENSTEIN, 1995, cap. 3).
+Comece pelo tamanho do problema. Num tabuleiro 4 × 4, a força bruta, quer dizer, testar
+tudo sem critério, escolheria 4 das 16 casas: são 1820 jeitos. Uma observação reduz
+isso. Duas rainhas na mesma linha se atacam, e há `N` rainhas para `N` linhas. Então
+cada linha tem **exatamente uma** rainha. A pergunta deixa de ser "quais casas" e vira
+"em que coluna fica a rainha de cada linha". A resposta cabe num vetor `pos`, em que
+`pos[l]` é a coluna da rainha da linha `l`
+(TENENBAUM; LANGSAM; AUGENSTEIN, 1995, cap. 3).
 
-A busca segue o esqueleto do assunto 0127, uma linha por chamada. A função
-`rainha(l)` tenta cada coluna `c` da linha `l`. Se a casa `(l, c)` é atacada
-por alguma rainha já posta nas linhas de cima, a busca **poda** e passa para a
-próxima coluna. Se a casa está livre, ela marca a rainha ali, desce para
-`rainha(l + 1)` e, na volta, desmarca, para a casa estar limpa quando a
-próxima coluna for tentada (FEOFILOFF, 2009). Quando `l` chega a `N`, todas as
-linhas têm rainha, e a solução é mostrada.
+A busca segue o esqueleto do assunto 0127, uma linha por chamada. A função `rainha(l)`
+tenta cada coluna `c` da linha `l`. Se a casa `(l, c)` é atacada por alguma rainha já
+posta nas linhas de cima, a busca **poda** e passa para a próxima coluna. Se a casa está
+livre, a função faz três passos. Primeiro, marca a rainha ali. Depois, desce para
+`rainha(l + 1)`. Por fim, na volta, desmarca, para a casa estar limpa quando a próxima
+coluna for tentada (FEOFILOFF, 2009). Quando `l` chega a `N`, todas as linhas têm
+rainha, e a função mostra a solução.
 
-Falta testar o ataque. O jeito óbvio é um laço pelas rainhas anteriores,
-conferindo coluna e diagonais de cada uma. Há um jeito melhor, que depende de
-uma propriedade das diagonais. Na diagonal que sobe para a direita, ↗, a
-soma `l + c` é a mesma em todas as casas: andar uma casa na diagonal diminui a
-linha em 1 e aumenta a coluna em 1. Essa soma vai de 0 a `2N - 2`, e serve
-direto de índice. Na diagonal que desce para a direita, ↘, o que se mantém é a
-diferença `l - c`, que vai de `-(N - 1)` a `N - 1`. Como índice de vetor não
-pode ser negativo, some `N - 1`, e a faixa vira 0 a `2N - 2` (WIRTH, 1989).
-Num 4 × 4, a casa da linha 1, coluna 3, está na ↗ de número 4 e na ↘ de número
-`1 - 3 + 3 = 1`.
+Falta testar o ataque. O jeito mais direto é um laço pelas rainhas anteriores,
+conferindo a coluna e as diagonais de cada uma. Há um jeito mais rápido, que usa uma
+propriedade das diagonais. Na diagonal que sobe para a direita, ↗, a soma `l + c` é a
+mesma em todas as casas. Isso acontece porque andar uma casa nessa diagonal diminui a
+linha em 1 e aumenta a coluna em 1. Essa soma vai de 0 a `2N - 2` e serve direto de
+índice de vetor. Na diagonal que desce para a direita, ↘, o que não muda é a diferença
+`l - c`, que vai de `-(N - 1)` a `N - 1`. Índice de vetor não pode ser negativo. Por
+isso some `N - 1`, e a faixa vira 0 a `2N - 2` (WIRTH, 1989). Por exemplo, num 4 × 4, a
+casa da linha 1, coluna 3, está na ↗ de número 4 e na ↘ de número `1 - 3 + 3 = 1`.
 
-Com esses números, três vetores de `bool` guardam o que está ocupado:
-`coluna[N]`, `diag1[2N - 1]` para as ↗ e `diag2[2N - 1]` para as ↘. A casa
-`(l, c)` está livre se `coluna[c]`, `diag1[l + c]` e `diag2[l - c + N - 1]`
-estão todos falsos. O laço pelas rainhas anteriores vira três leituras, em
-O(1) (WIRTH, 1989). Com isso, o 8-rainhas acha as 92 soluções com 2057
-chamadas.
+Com esses números, três vetores de `bool` guardam o que está ocupado: `coluna[N]`,
+`diag1[2N - 1]` para as ↗ e `diag2[2N - 1]` para as ↘. A casa `(l, c)` está livre se
+`coluna[c]`, `diag1[l + c]` e `diag2[l - c + N - 1]` estão todos falsos. O laço pelas
+rainhas anteriores vira três leituras de vetor, e o teste custa O(1) (WIRTH, 1989). Com
+isso, o 8-rainhas acha as 92 soluções com 2057 chamadas.
 
 Para marcar a rainha, o código usa uma **atribuição em cadeia**:
-`coluna[c] = diag1[l + c] = diag2[l - c + N - 1] = true`. Ela funciona porque,
-em C, a atribuição é uma expressão que devolve o valor atribuído, e o
-operador agrupa da direita para a esquerda: a atribuição mais à direita
-acontece primeiro, e o valor dela alimenta a seguinte (KERNIGHAN; RITCHIE,
-1989). Na volta, a mesma linha com `false` desmarca as três.
+`coluna[c] = diag1[l + c] = diag2[l - c + N - 1] = true`. Ela funciona por dois motivos.
+Em C, a atribuição é uma expressão que devolve o valor atribuído. E o operador de
+atribuição agrupa da direita para a esquerda. Então a atribuição mais à direita acontece
+primeiro, e o valor dela passa para a seguinte (KERNIGHAN; RITCHIE, 1989). Na volta, a
+mesma linha com `false` desmarca as três.
 
 > [!WARNING]
-> O índice da ↘ é `l - c + N - 1`, não `l - c`: para (0, 3), `diag2[-3]`
-> escreve **fora** do vetor. Desmarcar só a coluna e esquecer as diagonais faz
-> o programa achar menos soluções.
+> O índice da ↘ é `l - c + N - 1`, não `l - c`. Para (0, 3), `diag2[-3]` escreve
+> **fora** do vetor. Outro erro é desmarcar só a coluna e esquecer as diagonais: aí o
+> programa acha menos soluções.
 
-### Exemplos de uso
+### Exemplo
 
-Quatro rainhas num tabuleiro 4 × 4. À esquerda do desenho, a primeira solução;
-no meio, `l + c` de cada casa; à direita, `l - c + 3`. A rainha da linha 1,
+Quatro rainhas num tabuleiro 4 × 4. À esquerda do desenho está a primeira solução. No
+meio, o valor de `l + c` de cada casa. À direita, o de `l - c + 3`. A rainha da linha 1,
 coluna 3, ocupa a ↗ 4 e a ↘ 1:
 
 <p align="center"><img src="material/0128-ideia.svg" alt="Diagrama da ideia: N-rainhas" width="858"></p>
@@ -1153,9 +793,8 @@ int main(void) {
 // 2 soluções, 17 chamadas
 ```
 
-A rainha em (0, 0) nunca dá certo: a busca gasta 4 chamadas para descobrir e
-esquece o galho. O fluxograma é o do assunto anterior, com um laço pelas
-colunas:
+A rainha em (0, 0) nunca dá certo. A busca gasta 4 chamadas para descobrir isso e
+abandona o galho. O fluxograma é o do assunto anterior, com um laço pelas colunas:
 
 <p align="center"><img src="material/0128-fluxograma.svg" alt="Fluxograma: N-rainhas" width="757"></p>
 
@@ -1175,135 +814,10 @@ cortou a casa antes de qualquer chamada:
 | 3 | colunas 0 a 3 | todas atacadas: volta; na linha 2, as colunas 2 e 3 também estão atacadas, e a linha 1 já tentou tudo: volta à linha 0 |
 | 0 | coluna 1 | livre: desce, e o caminho 3, 0, 2 fecha a solução 1 |
 
-**Exemplo A255 · Quantas soluções de 1 a 12 rainhas: o tabuleiro em bits**
+Mais exemplos para rodar:
 
-```c
-#include <stdio.h>
-
-long long chamadas;
-
-// cada bit de um unsigned é uma coluna. cols: colunas ocupadas;
-// d1 e d2: casas desta linha atacadas pelas diagonais das rainhas de cima
-long long conta(int n, unsigned cols, unsigned d1, unsigned d2) {
-    chamadas++;
-    unsigned todas = (1u << n) - 1;   // n bits ligados
-    if (cols == todas) {
-        return 1;                     // uma rainha em cada coluna: solução
-    }
-    long long total = 0;
-    unsigned livres = todas & ~(cols | d1 | d2);
-    while (livres != 0) {
-        unsigned bit = livres & (~livres + 1);   // o bit ligado mais baixo
-        livres -= bit;
-        // na linha de baixo, a diagonal ↘ ataca uma coluna à frente (<< 1)
-        // e a ↙ uma coluna atrás (>> 1): basta deslocar os bits
-        total += conta(n, cols | bit, ((d1 | bit) << 1) & todas, (d2 | bit) >> 1);
-    }
-    return total;
-}
-
-int main(void) {
-    // as chamadas batem com as do texto (17 para n = 4): mesma árvore,
-    // só que o teste de ataque virou uma conta de bits
-    printf(" n  soluções   chamadas\n");
-    for (int n = 1; n <= 12; n++) {
-        chamadas = 0;
-        long long s = conta(n, 0, 0, 0);
-        printf("%2d  %8lld  %9lld\n", n, s, chamadas);
-    }
-    return 0;
-}
-// Saída:
-//  n  soluções   chamadas
-//  1         1          2
-//  2         0          3
-//  3         0          6
-//  4         2         17
-//  5        10         54
-//  6         4        153
-//  7        40        552
-//  8        92       2057
-//  9       352       8394
-// 10       724      35539
-// 11      2680     166926
-// 12     14200     856189
-```
-
-```bash
-gcc ~/LPEDC/material/A255.c -o ~/LPEDC/material/A255 && ~/LPEDC/material/A255
-```
-
-**Exemplo A256 · A primeira solução do 8-rainhas, sem vetores auxiliares**
-
-```c
-#include <stdbool.h>
-#include <stdio.h>
-#include <stdlib.h>
-
-#define N 8
-
-int pos[N];
-int chamadas = 0;
-
-// a casa (l, c) é atacada por alguma rainha das linhas 0..l-1?
-// custa O(l) em vez de O(1), mas não precisa de vetor nenhum além de pos
-bool pode(int l, int c) {
-    for (int k = 0; k < l; k++) {
-        if (pos[k] == c || abs(pos[k] - c) == l - k) {
-            return false;   // mesma coluna, ou mesma distância nas duas direções
-        }
-    }
-    return true;
-}
-
-// devolve true na primeira solução: o true sobe e ninguém tenta mais nada
-bool rainha(int l) {
-    chamadas++;
-    if (l == N) {
-        return true;
-    }
-    for (int c = 0; c < N; c++) {
-        if (pode(l, c)) {
-            pos[l] = c;     // não precisa desfazer: pos[l] é sobrescrito
-            if (rainha(l + 1)) {
-                return true;
-            }
-        }
-    }
-    return false;
-}
-
-int main(void) {
-    if (rainha(0)) {
-        for (int l = 0; l < N; l++) {
-            for (int c = 0; c < N; c++) {
-                printf(c == 0 ? "%c" : " %c", pos[l] == c ? 'R' : '.');
-            }
-            printf("\n");
-        }
-        printf("pos = {");
-        for (int l = 0; l < N; l++) {
-            printf(l == 0 ? "%d" : ", %d", pos[l]);
-        }
-        printf("}, achada em %d chamadas\n", chamadas);
-    }
-    return 0;
-}
-// Saída:
-// R . . . . . . .
-// . . . . R . . .
-// . . . . . . . R
-// . . . . . R . .
-// . . R . . . . .
-// . . . . . . R .
-// . R . . . . . .
-// . . . R . . . .
-// pos = {0, 4, 7, 5, 2, 6, 1, 3}, achada em 114 chamadas
-```
-
-```bash
-gcc ~/LPEDC/material/A256.c -o ~/LPEDC/material/A256 && ~/LPEDC/material/A256
-```
+- [`A255.c`](material/A255.c): Quantas soluções de 1 a 12 rainhas: o tabuleiro em bits
+- [`A256.c`](material/A256.c): A primeira solução do 8-rainhas, sem vetores auxiliares
 
 ### Exercícios
 
@@ -1384,71 +898,65 @@ vetores limpos no fim: sim
 
 ### Conceito
 
-Num labirinto de milho, quem sai sem mapa usa uma estratégia que todo mundo
-conhece. Segue por um corredor; num beco, volta até a última bifurcação e
-tenta outro corredor; e deixa pedrinhas pelo caminho para não andar em
-círculos. Isso é backtracking, e o labirinto é o lugar mais concreto para
-vê-lo funcionar.
+Para sair de um labirinto de milho sem mapa, você usa uma estratégia conhecida.
+Primeiro, segue por um corredor. Se cair num beco, volta até a última bifurcação e tenta
+outro corredor. E vai deixando pedrinhas pelo caminho para não andar em círculos. Isso é
+backtracking, e o labirinto é o lugar mais concreto para ver como ele funciona.
 
-No C, o labirinto vira uma **matriz** de caracteres, `char lab[L][C + 1]`, em
-que cada linha é uma string (daí o `+ 1`, para o `'\0'`). O caractere `'#'` é
-parede, `'.'` é corredor livre, `'S'` é a entrada e `'F'` é a saída
-(TENENBAUM; LANGSAM; AUGENSTEIN, 1995, cap. 3). Cada casa é um par
-`(l, c)`, e os vizinhos dela são as quatro casas à direita, abaixo, à
-esquerda e acima.
+No C, o labirinto vira uma **matriz** de caracteres, `char lab[L][C + 1]`. Cada linha da
+matriz é uma string, e o `+ 1` guarda lugar para o `'\0'`. O caractere `'#'` é parede,
+`'.'` é corredor livre, `'S'` é a entrada e `'F'` é a saída
+(TENENBAUM; LANGSAM; AUGENSTEIN, 1995, cap. 3). Cada casa é um par `(l, c)`. Os vizinhos
+dela são as quatro casas à direita, abaixo, à esquerda e acima.
 
-A função recursiva `anda(l, c)` responde uma pergunta só: "dá para chegar à
-saída a partir desta casa?". Ela recusa logo três casos: casa fora do mapa,
-parede e casa que já está marcada. Se a casa é a saída, responde sim. Senão,
-**marca** a casa com `'*'`, como uma pedrinha, e tenta os quatro vizinhos. Se
-algum responder sim, ela também responde sim, e as casas com `'*'` formam o
-caminho. Se nenhum servir, ela **desfaz** a marca e responde não (DEITEL;
-DEITEL, 2011).
+A função recursiva `anda(l, c)` responde uma pergunta só: "dá para chegar à saída a
+partir desta casa?". Primeiro, ela recusa três casos: casa fora do mapa, parede e casa
+que já está marcada. Se a casa é a saída, responde sim. Senão, **marca** a casa com
+`'*'`, como uma pedrinha, e tenta os quatro vizinhos. Se algum vizinho responder sim,
+ela também responde sim, e as casas com `'*'` formam o caminho. Se nenhum servir, ela
+**desfaz** a marca e responde não (DEITEL; DEITEL, 2011).
 
-O desfazer tem um detalhe. A casa não volta a ser `'.'`: ela vira `'x'`, uma
-marca de beco. Uma casa de onde não se chega à saída continua sem levar à
-saída na próxima vez que a busca passar por ela, então não adianta entrar de
-novo. Com essa marca, cada casa é visitada no máximo uma vez, e o custo fica
-em **O(L · C)**, proporcional ao tamanho do mapa (ROVAI, 2018).
+O desfazer tem um detalhe. A casa não volta a ser `'.'`: ela vira `'x'`, uma marca de
+beco. O motivo: se de uma casa não dá para chegar à saída, isso continua valendo na
+próxima vez que a busca passar por ela. Então não adianta entrar de novo. Com essa
+marca, a busca visita cada casa no máximo uma vez. Por isso o custo fica em
+**O(L · C)**, proporcional ao tamanho do mapa (ROVAI, 2018).
 
-Se você olhar com atenção, já viu esse algoritmo. É a busca em profundidade,
-a DFS do assunto 0111: a matriz faz o papel do grafo, cada casa livre é um
-vértice e os quatro vizinhos são as arestas. A marca `'*'` ou `'x'` é o
-`visitado[]` (CORMEN et al., 2024, cap. 20).
+Você já viu esse algoritmo. É a busca em profundidade, a DFS do assunto 0111. A matriz
+faz o papel do grafo: cada casa livre é um vértice, e os quatro vizinhos são as arestas.
+A marca `'*'` ou `'x'` é o `visitado[]` (CORMEN et al., 2024, cap. 20).
 
-Os quatro vizinhos são tentados numa expressão só, ligados por `||`. O
-operador `||` do assunto 0013 tem **curto-circuito**: avalia da esquerda para
-a direita e, assim que um termo dá verdadeiro, para, sem avaliar os seguintes.
-Quando um vizinho devolve `true`, os outros nem são chamados (KERNIGHAN;
-RITCHIE, 1989). Por isso a ordem das direções no código, direita, baixo,
-esquerda, cima, decide qual caminho sai.
+O código tenta os quatro vizinhos numa expressão só, ligados por `||`. O operador `||`
+do assunto 0013 tem **curto-circuito**: ele avalia da esquerda para a direita e para
+assim que um termo dá verdadeiro, sem avaliar os seguintes. Então, quando um vizinho
+devolve `true`, os outros nem são chamados (KERNIGHAN; RITCHIE, 1989). Por isso a ordem
+das direções no código (direita, baixo, esquerda, cima) decide qual caminho sai.
 
-Como é uma DFS, o caminho achado é **um** caminho, que pode não ser o mais
-curto. Ele depende da ordem das direções e pode dar voltas enormes. Para o
-menor caminho, use a busca em largura, a BFS do assunto 0110, que explora a
-matriz em ondas (CORMEN et al., 2024, cap. 20).
+Como é uma DFS, ela acha **um** caminho, que pode não ser o mais curto. O caminho
+depende da ordem das direções e pode dar voltas enormes. Para achar o menor caminho, use
+a busca em largura, a BFS do assunto 0110, que explora a matriz em ondas
+(CORMEN et al., 2024, cap. 20).
 
-A profundidade da recursão é o tamanho do caminho atual, que pode chegar a
-`L · C` casas. Um mapa de 1000 × 1000 pede até um milhão de frames, mais que
-os 8 MB de pilha que o Linux costuma dar. Para mapas grandes, troque a
-recursão por uma pilha explícita de coordenadas, como no assunto 0082.
+A profundidade da recursão é o tamanho do caminho atual, que pode chegar a `L · C`
+casas. Um mapa de 1000 × 1000 pede até um milhão de quadros na pilha. Isso é mais que os
+8 MB de pilha que o Linux costuma dar. Para mapas grandes, troque a recursão por uma
+pilha explícita de coordenadas, como no assunto 0082.
 
-A mesma recursão tem outro uso famoso. Tire a saída e tire o desfazer: a
-função marca a casa e se espalha para os quatro vizinhos, até preencher toda a
-região conectada. Isso é o **flood fill**, ou preenchimento por inundação, a
-ferramenta do balde de tinta dos editores de imagem (CASTILHO; SILVA;
-WEINGAERTNER, 2020).
+A mesma recursão tem outro uso conhecido. Tire a saída e tire o desfazer. A função passa
+a marcar a casa e a se espalhar para os quatro vizinhos, até preencher toda a região
+conectada. Isso é o **flood fill**, ou preenchimento por inundação. É a ferramenta do
+balde de tinta dos editores de imagem (CASTILHO; SILVA; WEINGAERTNER, 2020).
 
 > [!WARNING]
-> Sem a marca de visitada, a busca anda em círculos: (0, 0) chama (0, 1), que
-> volta para (0, 0), até a pilha estourar (*stack overflow*). Marque a casa
-> **antes** de chamar os vizinhos.
+> Sem a marca de visitada, a busca anda em círculos: (0, 0) chama (0, 1), que volta para
+> (0, 0), e assim segue até a pilha estourar (*stack overflow*). Marque a casa **antes**
+> de chamar os vizinhos.
 
-### Exemplos de uso
+### Exemplo
 
-Num labirinto de milho 6 × 7, os números do desenho mostram a ordem dos
-passos: a busca tentou o bolsão da direita, achou só becos (vermelho), voltou e
-desceu pela coluna 1:
+Num labirinto de milho 6 × 7, os números do desenho mostram a ordem dos passos. A busca
+tentou primeiro o bolsão da direita e achou só becos (vermelho). Depois voltou e desceu
+pela coluna 1:
 
 <p align="center"><img src="material/0129-ideia.svg" alt="Diagrama da ideia: Labirinto" width="858"></p>
 
@@ -1515,145 +1023,16 @@ int main(void) {
 // 13 passos até a saída, 41 chamadas
 ```
 
-O caminho tem 13 passos, mas existe um de 11 (descer direto pela coluna 1).
-Três perguntas descartam as casas impossíveis, e só uma casa nova chega ao
-`'*'`:
+O caminho tem 13 passos, mas existe um de 11 (descer direto pela coluna 1). No
+fluxograma, três perguntas descartam as casas que não servem, e só uma casa nova chega
+ao `'*'`:
 
 <p align="center"><img src="material/0129-fluxograma.svg" alt="Fluxograma: Labirinto" width="700"></p>
 
-**Exemplo A257 · Balde de tinta: o flood fill pinta a sala inteira**
+Mais exemplos para rodar:
 
-```c
-#include <stdio.h>
-
-#define L 7
-#define C 12
-
-// a planta do apartamento: # é parede, . é piso
-char planta[L][C + 1] = {
-    "############",
-    "#....#.....#",
-    "#....#.....#",
-    "#..###.#####",
-    "#......#...#",
-    "#####..#...#",
-    "############",
-};
-
-// pinta com cor a região de piso que contém (l, c); devolve quantas casas
-// pintou. Não tem saída para procurar nem nada para desfazer: a tinta fica
-int pinta(int l, int c, char cor) {
-    if (l < 0 || l >= L || c < 0 || c >= C || planta[l][c] != '.') {
-        return 0;                    // fora, parede ou já pintada
-    }
-    planta[l][c] = cor;              // pintar É marcar como visitada
-    return 1 + pinta(l, c + 1, cor) + pinta(l + 1, c, cor)
-             + pinta(l, c - 1, cor) + pinta(l - 1, c, cor);
-}
-
-void mostra(void) {
-    for (int l = 0; l < L; l++) {
-        printf("%s\n", planta[l]);
-    }
-}
-
-int main(void) {
-    int sala = pinta(2, 2, 'o');     // um clique na sala (a cozinha, à direita,
-                                     // vem junto: o corredor liga as duas)
-    int quarto = pinta(4, 9, '+');   // outro clique no quarto
-    mostra();
-    printf("sala e cozinha: %d casas; quarto: %d casas\n", sala, quarto);
-    printf("clicar de novo na sala pinta %d casas\n", pinta(2, 2, 'o'));
-    return 0;
-}
-// Saída:
-// ############
-// #oooo#ooooo#
-// #oooo#ooooo#
-// #oo###o#####
-// #oooooo#+++#
-// #####oo#+++#
-// ############
-// sala e cozinha: 29 casas; quarto: 6 casas
-// clicar de novo na sala pinta 0 casas
-```
-
-```bash
-gcc ~/LPEDC/material/A257.c -o ~/LPEDC/material/A257 && ~/LPEDC/material/A257
-```
-
-**Exemplo A258 · Todos os caminhos da praça: desfazer de verdade para achar o menor**
-
-```c
-#include <stdio.h>
-
-#define L 4
-#define C 5
-
-char mapa[L][C + 1] = {
-    "S...#",
-    ".#...",
-    "...#.",
-    "#...F",
-};
-char melhor[L][C + 1];   // cópia do mapa com o menor caminho desenhado
-int caminhos = 0, menor = -1, maior = -1;
-
-// conta TODOS os caminhos simples (sem repetir casa) até F. Na volta, a casa
-// volta a ser '.': outro caminho pode passar por ela. Sem o 'x' do texto, a
-// busca deixa de ser O(L · C) e vira exponencial
-void anda(int l, int c, int passos) {
-    if (l < 0 || l >= L || c < 0 || c >= C) {
-        return;
-    }
-    if (mapa[l][c] == 'F') {
-        caminhos++;
-        if (maior < 0 || passos > maior) {
-            maior = passos;
-        }
-        if (menor < 0 || passos < menor) {
-            menor = passos;
-            for (int i = 0; i < L; i++) {
-                for (int j = 0; j <= C; j++) {
-                    melhor[i][j] = mapa[i][j];   // guarda o desenho
-                }
-            }
-        }
-        return;
-    }
-    if (mapa[l][c] != '.' && mapa[l][c] != 'S') {
-        return;
-    }
-    char antes = mapa[l][c];
-    mapa[l][c] = '*';
-    anda(l, c + 1, passos + 1);
-    anda(l + 1, c, passos + 1);
-    anda(l, c - 1, passos + 1);
-    anda(l - 1, c, passos + 1);
-    mapa[l][c] = antes;              // desfaz: libera a casa
-}
-
-int main(void) {
-    anda(0, 0, 0);
-    printf("%d caminhos diferentes, de %d a %d passos\n", caminhos, menor, maior);
-    printf("um dos menores:\n");
-    for (int l = 0; l < L; l++) {
-        printf("%s\n", melhor[l]);
-    }
-    return 0;
-}
-// Saída:
-// 12 caminhos diferentes, de 7 a 13 passos
-// um dos menores:
-// ****#
-// .#.**
-// ...#*
-// #...F
-```
-
-```bash
-gcc ~/LPEDC/material/A258.c -o ~/LPEDC/material/A258 && ~/LPEDC/material/A258
-```
+- [`A257.c`](material/A257.c): Balde de tinta: o flood fill pinta a sala inteira
+- [`A258.c`](material/A258.c): Todos os caminhos da praça: desfazer de verdade para achar o menor
 
 ### Exercícios
 
@@ -1742,64 +1121,61 @@ menor caminho: 9 passos
 
 ### Conceito
 
-O sudoku junta tudo o que o módulo mostrou num problema que muita gente
-resolve no papel. A grade tem 9 × 9 casas, algumas já preenchidas. O objetivo
-é completar as vazias com dígitos de 1 a 9 sem repetir nenhum dígito numa
-linha, numa coluna ou numa das nove caixas 3 × 3 em que a grade se divide.
-Problemas assim, em que se procura uma atribuição de valores que respeite um
-conjunto de regras, se chamam **problemas de satisfação de restrições**, e o
-backtracking é a forma natural de atacá-los (DEITEL; DEITEL, 2011).
+O sudoku usa tudo o que o módulo mostrou, num problema que muita gente resolve no papel.
+A grade tem 9 × 9 casas, algumas já preenchidas. O objetivo é completar as vazias com
+dígitos de 1 a 9. Nenhum dígito pode se repetir numa linha, numa coluna ou numa das nove
+caixas 3 × 3 em que a grade se divide. Um problema assim, em que você procura valores
+que respeitem um conjunto de regras, se chama **problema de satisfação de restrições**.
+O backtracking é o jeito natural de resolver esse tipo de problema
+(DEITEL; DEITEL, 2011).
 
-A grade vira uma matriz `int g[9][9]`, com 0 marcando a casa vazia. Para o
-backtracking, cada casa vazia é uma decisão com 9 opções, e a
-árvore de decisões tem um nível por casa vazia (DEITEL; DEITEL, 2011). Com 51
-casas vazias, a força bruta pura teria 9⁵¹ folhas, um número impossível de
-percorrer. A poda é o que torna o problema viável.
+A grade vira uma matriz `int g[9][9]`, com 0 marcando a casa vazia. Para o backtracking,
+cada casa vazia é uma decisão com 9 opções. A árvore de decisões tem um nível por casa
+vazia (DEITEL; DEITEL, 2011). Com 51 casas vazias, a força bruta teria 9⁵¹ folhas, um
+número grande demais para testar. É a poda que torna o problema viável.
 
-A poda é a própria regra do jogo: um dígito que já aparece na linha, na
-coluna ou na caixa da casa não pode entrar. Para testar isso sem varrer a
-grade, o programa usa **vetores de marcação**, como os das N-rainhas no
-assunto 0128. `na_linha[l][d]` diz se o dígito `d` já está na linha `l`;
-`na_coluna[c][d]` faz o mesmo para a coluna `c`; e `na_caixa[b][d]`, para a
-caixa `b`. O teste vira três leituras, em O(1) (WIRTH, 1989). Os vetores têm 10
-posições por linha, e o índice 0 fica sem uso, para que o próprio dígito sirva
-de índice.
+A poda é a própria regra do jogo: um dígito que já aparece na linha, na coluna ou na
+caixa da casa não pode entrar. Para testar isso sem passar pela grade toda, o programa
+usa **vetores de marcação**, como os das N-rainhas no assunto 0128. São três:
+`na_linha[l][d]` diz se o dígito `d` já está na linha `l`, `na_coluna[c][d]` faz o mesmo
+para a coluna `c`, e `na_caixa[b][d]`, para a caixa `b`. O teste vira três leituras e
+custa O(1) (WIRTH, 1989). Os vetores têm 10 posições por linha, e o índice 0 fica sem
+uso. Assim o próprio dígito serve de índice.
 
-Falta numerar as caixas. As linhas 0 a 2 formam a primeira faixa de caixas, as
-linhas 3 a 5 a segunda e as 6 a 8 a terceira; o mesmo vale para as colunas. A
-divisão inteira `l / 3` dá a faixa da linha e `c / 3` dá a faixa da coluna, e a
-casa `(l, c)` fica na caixa `b = (l / 3) * 3 + c / 3`, um número de 0 a 8. A
-casa (4, 7), por exemplo, está na caixa `1 * 3 + 2 = 5`.
+Falta numerar as caixas. As linhas 0 a 2 formam a primeira faixa de caixas, as linhas 3
+a 5 a segunda e as 6 a 8 a terceira. O mesmo vale para as colunas. A divisão inteira
+`l / 3` dá a faixa da linha, e `c / 3` dá a faixa da coluna. Então a casa `(l, c)` fica
+na caixa `b = (l / 3) * 3 + c / 3`, um número de 0 a 8. A casa (4, 7), por exemplo, está
+na caixa `1 * 3 + 2 = 5`.
 
-A função `resolve(k)` percorre as casas em ordem de leitura, da esquerda para
-a direita e de cima para baixo. A casa número `k`, de 0 a 80, fica na linha
-`k / 9` e na coluna `k % 9`. A função pula as casas já preenchidas e, na
-primeira vazia, tenta cada dígito que passa pela poda: **escreve e marca**,
-desce para `resolve(k + 1)` e, se não deu certo, **apaga e desmarca**
-(FEOFILOFF, 2009). Quando não sobra casa vazia, a grade está completa, e o
-`true` sobe pelas chamadas até o `main`.
+A função `resolve(k)` passa pelas casas em ordem de leitura, da esquerda para a direita
+e de cima para baixo. A casa número `k`, de 0 a 80, fica na linha `k / 9` e na coluna
+`k % 9`. Primeiro, a função pula as casas já preenchidas. Na primeira vazia, tenta cada
+dígito que passa pela poda: **escreve e marca**, desce para `resolve(k + 1)` e, se não
+deu certo, **apaga e desmarca** (FEOFILOFF, 2009). Quando não sobra casa vazia, a grade
+está completa, e o `true` sobe pelas chamadas até o `main`.
 
-A ordem em que as casas são decididas pesa muito. Ir em ordem de leitura é
-simples, mas escolher primeiro a casa com **menos** candidatos poda muito mais
-cedo: uma casa com uma opção só não gera ramo nenhum, e uma escolha errada é
-descoberta antes de a árvore crescer (ZIVIANI, 2010, cap. 2).
+A ordem em que você decide as casas pesa muito. Ir em ordem de leitura é simples. Mas
+escolher primeiro a casa com **menos** candidatos poda muito mais cedo. Uma casa com uma
+opção só não abre ramo nenhum. E uma escolha errada aparece antes de a árvore crescer
+(ZIVIANI, 2010, cap. 2).
 
-A grade do exemplo chega como texto, uma string por linha, com `.` para casa
-vazia. Para transformar o caractere `'7'` no número 7, o código faz
-`jogo[l][c] - '0'`. A conta funciona porque os caracteres de `'0'` a `'9'` são
-consecutivos na tabela de caracteres (assunto 0040): a distância entre `'7'` e
-`'0'` é exatamente 7 (KERNIGHAN; RITCHIE, 1989).
+A grade do exemplo chega como texto, uma string por linha, com `.` para casa vazia. Para
+transformar o caractere `'7'` no número 7, o código faz `jogo[l][c] - '0'`. A conta
+funciona porque os caracteres de `'0'` a `'9'` ficam um depois do outro na tabela de
+caracteres (assunto 0040). Então a distância entre `'7'` e `'0'` é exatamente 7
+(KERNIGHAN; RITCHIE, 1989).
 
 > [!WARNING]
-> No desfazer, as duas coisas voltam: `g[l][c] = 0` **e**
-> `marca(..., false)`. Sem o `g[l][c] = 0`, a casa fica com o último dígito
-> tentado e o `while` passa a tratá-la como **dada**: a grade sai errada.
+> No desfazer, as duas coisas voltam: `g[l][c] = 0` **e** `marca(..., false)`. Sem o
+> `g[l][c] = 0`, a casa fica com o último dígito tentado. Aí o `while` passa a tratar a
+> casa como **dada**, e a grade sai errada.
 
-### Exemplos de uso
+### Exemplo
 
-Um jogo com 51 casas vazias, escrito como texto (`.` é casa vazia). Na casa
-(0, 1), a poda deixa só o 5 e o 7. O programa tenta o 5 e, só depois de muitos
-retrocessos, descobre que é o 7:
+Um jogo com 51 casas vazias, escrito como texto (`.` é casa vazia). Na casa (0, 1), a
+poda deixa só o 5 e o 7. O programa tenta o 5 primeiro. Só depois de muitos retrocessos
+ele descobre que o certo é o 7:
 
 <p align="center"><img src="material/0130-ideia.svg" alt="Diagrama da ideia: Juntando tudo" width="858"></p>
 
@@ -1888,172 +1264,16 @@ int main(void) {
 // 2999 chamadas
 ```
 
-São 2999 chamadas; a força bruta testaria até 9⁵¹ preenchimentos. Escolher a
-casa com menos candidatos derruba este jogo para 64 chamadas (exemplo A260). O
-fluxograma é o esqueleto do módulo, com a regra do jogo no lugar da poda:
+São 2999 chamadas. A força bruta testaria até 9⁵¹ preenchimentos. Escolher a casa com
+menos candidatos reduz este jogo para 64 chamadas (exemplo A260). O fluxograma é o
+esqueleto do módulo, com a regra do jogo no lugar da poda:
 
 <p align="center"><img src="material/0130-fluxograma.svg" alt="Fluxograma: Juntando tudo" width="767"></p>
 
-**Exemplo A259 · Quantas grades de sudoku 4 × 4 existem?**
+Mais exemplos para rodar:
 
-```c
-#include <stdbool.h>
-#include <stdio.h>
-
-#define N 4
-
-int g[N][N];
-int grades = 0;
-long chamadas = 0;
-
-// confere direto na grade, sem vetores de marcação: com N = 4, varrer a
-// linha, a coluna e o bloco 2 × 2 custa só alguns passos
-bool cabe(int l, int c, int d) {
-    int bl = l / 2 * 2, bc = c / 2 * 2;
-    for (int i = 0; i < N; i++) {
-        if (g[l][i] == d || g[i][c] == d || g[bl + i / 2][bc + i % 2] == d) {
-            return false;
-        }
-    }
-    return true;
-}
-
-// preenche a casa k e CONTA as soluções: não para na primeira
-void preenche(int k) {
-    chamadas++;
-    if (k == N * N) {
-        grades++;
-        if (grades == 1) {
-            printf("a primeira:\n");
-            for (int l = 0; l < N; l++) {
-                printf("%d %d | %d %d\n", g[l][0], g[l][1], g[l][2], g[l][3]);
-            }
-        }
-        return;
-    }
-    int l = k / N, c = k % N;
-    for (int d = 1; d <= N; d++) {
-        if (cabe(l, c, d)) {
-            g[l][c] = d;
-            preenche(k + 1);
-            g[l][c] = 0;     // desfaz: senão cabe() enxerga um d que não existe
-        }
-    }
-}
-
-int main(void) {
-    preenche(0);
-    printf("%d grades 4 × 4 válidas, %ld chamadas\n", grades, chamadas);
-    printf("com a 1ª linha fixa em 1 2 3 4: %d\n", grades / 24); // 4! trocas de dígitos
-    return 0;
-}
-// Saída:
-// a primeira:
-// 1 2 | 3 4
-// 3 4 | 1 2
-// 2 1 | 4 3
-// 4 3 | 2 1
-// 288 grades 4 × 4 válidas, 2753 chamadas
-// com a 1ª linha fixa em 1 2 3 4: 12
-```
-
-```bash
-gcc ~/LPEDC/material/A259.c -o ~/LPEDC/material/A259 && ~/LPEDC/material/A259
-```
-
-**Exemplo A260 · Sudoku com heurística: começar pela casa mais apertada**
-
-```c
-#include <stdbool.h>
-#include <stdio.h>
-
-int g[9][9];
-long chamadas;
-
-// quantos dígitos cabem em (l, c); os que cabem ficam marcados em pode[]
-int candidatos(int l, int c, bool pode[10]) {
-    for (int d = 1; d <= 9; d++) {
-        pode[d] = true;
-    }
-    int bl = l / 3 * 3, bc = c / 3 * 3;
-    for (int i = 0; i < 9; i++) {
-        pode[g[l][i]] = false;                       // linha (casa vazia
-                                                     // apaga pode[0]: tanto faz)
-        pode[g[i][c]] = false;                       // coluna
-        pode[g[bl + i / 3][bc + i % 3]] = false;     // caixa (i de 0 a 8)
-    }
-    int n = 0;
-    for (int d = 1; d <= 9; d++) {
-        n += pode[d];
-    }
-    return n;
-}
-
-// em vez da próxima casa vazia na leitura, escolhe a vazia com MENOS
-// candidatos: se ela tem 1, não há escolha; se tem 0, o ramo morre já
-bool resolve(void) {
-    chamadas++;
-    int ml = -1, mc = -1, menor = 10;
-    bool pode[10], melhor[10];
-    for (int l = 0; l < 9; l++) {
-        for (int c = 0; c < 9; c++) {
-            if (g[l][c] == 0) {
-                int n = candidatos(l, c, pode);
-                if (n < menor) {
-                    menor = n;
-                    ml = l;
-                    mc = c;
-                    for (int d = 1; d <= 9; d++) {
-                        melhor[d] = pode[d];
-                    }
-                }
-            }
-        }
-    }
-    if (ml < 0) {
-        return true;                 // nenhuma casa vazia
-    }
-    for (int d = 1; d <= 9; d++) {   // se menor for 0, o laço nem entra
-        if (melhor[d]) {
-            g[ml][mc] = d;
-            if (resolve()) {
-                return true;
-            }
-            g[ml][mc] = 0;
-        }
-    }
-    return false;
-}
-
-int main(void) {
-    const char *jogo[9] = {  // o mesmo jogo do texto (lá: 2999 chamadas)
-        "2.3.8....", "6......7.", ".412.3.86",
-        "5........", ".97.28...", "164.9...5",
-        ".3...6...", "4.....2..", ".1.832.5.",
-    };
-    for (int l = 0; l < 9; l++) {
-        for (int c = 0; c < 9; c++) {
-            g[l][c] = jogo[l][c] == '.' ? 0 : jogo[l][c] - '0';
-        }
-    }
-    chamadas = 0;
-    if (resolve()) {
-        printf("linha do meio: ");
-        for (int c = 0; c < 9; c++) {
-            printf("%d", g[4][c]);
-        }
-        printf("\n%ld chamadas com a casa mais apertada primeiro\n", chamadas);
-    }
-    return 0;
-}
-// Saída:
-// linha do meio: 397528461
-// 64 chamadas com a casa mais apertada primeiro
-```
-
-```bash
-gcc ~/LPEDC/material/A260.c -o ~/LPEDC/material/A260 && ~/LPEDC/material/A260
-```
+- [`A259.c`](material/A259.c): Quantas grades de sudoku 4 × 4 existem?
+- [`A260.c`](material/A260.c): Sudoku com heurística: começar pela casa mais apertada
 
 ### Exercícios
 
@@ -3013,9 +2233,9 @@ tirar o próprio nome. Quantos sorteios válidos existem? E com cinco amigos?
 <details><summary>Resposta</summary>
 
 São **9** com quatro e **44** com cinco. Cada sorteio é uma permutação em que
-`pos[i] != i` para todo `i` (um **desarranjo**). Caminho: a permutação com
-vetor de usados do exemplo A251, com uma poda a mais: na posição `i`, pule o
-candidato `i`. A conta direta é 4! · (1 - 1 + 1/2 - 1/6 + 1/24) = 9.
+`pos[i] != i` para todo `i`. Uma permutação assim se chama **desarranjo**. Caminho: use
+a permutação com vetor de usados do exemplo A251 e acrescente uma poda: na posição `i`,
+pule o candidato `i`. A conta direta é 4! · (1 - 1 + 1/2 - 1/6 + 1/24) = 9.
 
 </details>
 
@@ -3024,10 +2244,10 @@ diferentes de 1 a 9 que somam 15 (sem importar a ordem)?
 
 <details><summary>Resposta</summary>
 
-São **8**: {1, 5, 9}, {1, 6, 8}, {2, 4, 9}, {2, 5, 8}, {2, 6, 7}, {3, 4, 8},
-{3, 5, 7} e {4, 5, 6}. São exatamente as 3 linhas, as 3 colunas e as 2
-diagonais do quadrado mágico 3 × 3. Caminho: combinações de 3 com o
-`inicio` do exemplo A250 e a poda "passou de 15, volte".
+São **8**: {1, 5, 9}, {1, 6, 8}, {2, 4, 9}, {2, 5, 8}, {2, 6, 7}, {3, 4, 8}, {3, 5, 7} e
+{4, 5, 6}. São exatamente as 3 linhas, as 3 colunas e as 2 diagonais do quadrado mágico
+3 × 3. Caminho: gere as combinações de 3 com o `inicio` do exemplo A250 e use a poda
+"passou de 15, volte".
 
 </details>
 
@@ -3036,10 +2256,10 @@ diagonais do quadrado mágico 3 × 3. Caminho: combinações de 3 com o
 
 <details><summary>Resposta</summary>
 
-São **20** subconjuntos. Com os números em ordem crescente, dá para podar mais
-cedo que no texto: se `soma + v[i]` já passa de 15, nenhum item a partir de
-`i` cabe (todos são maiores), e a função pode voltar sem tentar nem o caminho
-"sem o item".
+São **20** subconjuntos. Com os números em ordem crescente, dá para podar mais cedo que
+no assunto 0127. Se `soma + v[i]` já passa de 15, nenhum item a partir de `i` cabe,
+porque todos são maiores. Então a função pode voltar sem tentar nem o caminho "sem o
+item".
 
 </details>
 
@@ -3048,10 +2268,10 @@ em dois times cuja soma dos números seja igual. De quantas formas?
 
 <details><summary>Resposta</summary>
 
-A soma total é 36, então cada time soma **18**. Há 14 subconjuntos de
-{1..8} com soma 18, mas cada divisão aparece duas vezes (o time e o
-complemento): **7** divisões. Caminho: o E748, fixando a camisa 1 num dos
-times para não contar em dobro.
+A soma total é 36, então cada time soma **18**. Há 14 subconjuntos de {1..8} com soma
+18. Mas cada divisão aparece duas vezes, uma como o time e outra como o complemento. Por
+isso são **7** divisões. Caminho: use o E748 e fixe a camisa 1 num dos times para não
+contar em dobro.
 
 </details>
 
@@ -3060,10 +2280,9 @@ linhas a recursão por trocas do texto mostraria?
 
 <details><summary>Resposta</summary>
 
-São 6! / (3! · 2!) = 720 / 12 = **60** anagramas diferentes. A recursão por
-trocas não sabe que as letras iguais são iguais: mostraria as **720** ordens,
-cada anagrama repetido 12 vezes. O jeito do exemplo A252, com a contagem de
-cada letra, gera só os 60.
+São 6! / (3! · 2!) = 720 / 12 = **60** anagramas diferentes. A recursão por trocas não
+sabe que há letras iguais. Ela mostraria as **720** ordens, com cada anagrama repetido
+12 vezes. O jeito do exemplo A252, que guarda a contagem de cada letra, gera só os 60.
 
 </details>
 
@@ -3073,10 +2292,10 @@ de 5, 10, 25 e 50 centavos, podendo repetir moedas? Como evitar contar
 
 <details><summary>Resposta</summary>
 
-São **40** formas. Para não repetir, escolha as moedas em ordem não
-crescente: a função recebe o índice da maior moeda ainda permitida e só
-desce para moedas iguais ou menores. É a mesma ideia do `inicio` das
-combinações (A250), e o problema volta no módulo 21.
+São **40** formas. Para não repetir, escolha as moedas em ordem não crescente, quer
+dizer, cada moeda é igual ou menor que a anterior. A função recebe o índice da maior
+moeda ainda permitida e só desce para moedas iguais ou menores. É a mesma ideia do
+`inicio` das combinações (A250). O problema volta no módulo 21.
 
 </details>
 
@@ -3086,9 +2305,9 @@ vertical)? E numa 4 × 4?
 
 <details><summary>Resposta</summary>
 
-São **12** na 3 × 3 e **184** na 4 × 4 (numa 5 × 5, 8512). É o exemplo A258
-sem paredes. O número explode porque, ao desmarcar a casa na volta, a busca
-deixa de ser O(L · C): cada caminho diferente é visitado inteiro.
+São **12** na 3 × 3 e **184** na 4 × 4 (numa 5 × 5, 8512). É o exemplo A258 sem paredes.
+O número cresce tanto porque a busca desmarca a casa na volta. Com isso ela deixa de ser
+O(L · C): passa inteira por cada caminho diferente.
 
 </details>
 
@@ -3098,11 +2317,11 @@ rainha em algum canto do tabuleiro?
 
 <details><summary>Resposta</summary>
 
-N = 2: as duas casas da linha 1 estão na coluna ou na diagonal da rainha da
-linha 0. N = 3: rainha da linha 0 no canto deixa uma casa só na linha 1, e as
-duas juntas atacam a linha 2 inteira; no meio, ela ataca a linha 1 inteira. No
-8-rainhas, **16** soluções têm rainha num canto. Caminho: conte as soluções
-em que `pos[0]` ou `pos[7]` vale 0 ou 7.
+N = 2: as duas casas da linha 1 estão na coluna ou na diagonal da rainha da linha 0. N =
+3: se a rainha da linha 0 fica no canto, sobra uma casa só na linha 1, e as duas rainhas
+juntas atacam a linha 2 inteira. Se ela fica no meio, ataca a linha 1 inteira. No
+8-rainhas, **16** soluções têm rainha num canto. Caminho: conte as soluções em que
+`pos[0]` ou `pos[7]` vale 0 ou 7.
 
 </details>
 
@@ -3111,8 +2330,8 @@ com quatro lâmpadas), qual é o 10º estado, contando o 0000 como o 1º?
 
 <details><summary>Resposta</summary>
 
-O 10º estado é o de `m = 9`: `9 ^ (9 >> 1)` = `1001 ^ 0100` = **1101**. O
-anterior (m = 8) é 1100, então a passagem acende a lâmpada 0.
+O 10º estado é o de `m = 9`: `9 ^ (9 >> 1)` = `1001 ^ 0100` = **1101**. O anterior (m =
+8) é 1100. Então a passagem acende a lâmpada 0.
 
 </details>
 
@@ -3122,11 +2341,11 @@ busca ajuda?
 
 <details><summary>Resposta</summary>
 
-São **2**: a (4, 0), que só aceita o 3, e a (5, 5), que só aceita o 7.
-Preencher uma casa de candidato único não cria ramo nenhum na árvore, e ainda
-corta candidatos das vizinhas, que às vezes ficam com um candidato só também.
-A heurística do exemplo A260 já faz isso: a casa de 1 candidato é sempre a
-mais apertada.
+São **2**: a (4, 0), que só aceita o 3, e a (5, 5), que só aceita o 7. Preencher uma
+casa de candidato único não abre ramo nenhum na árvore. Além disso, corta candidatos das
+casas vizinhas, que às vezes também ficam com um candidato só. A heurística do exemplo
+A260, quer dizer, a regra prática de escolher a casa com menos candidatos, já faz isso:
+a casa de 1 candidato é sempre a que tem menos opções.
 
 </details>
 
@@ -3136,10 +2355,10 @@ subconjuntos de 30 itens, sem poda nenhuma? E de 40?
 
 <details><summary>Resposta</summary>
 
-A árvore tem 2ⁿ⁺¹ - 1 nós. Com 30 itens, uns **2,1 bilhões** de chamadas:
-cerca de 21 segundos. Com 40, uns **2,2 trilhões**: mais de 6 horas. Cada
-item a mais dobra o tempo. Por isso a poda importa, e problemas como a
-mochila ganham, no módulo 21, um método que não testa tudo.
+A árvore tem 2ⁿ⁺¹ - 1 nós. Com 30 itens, são uns **2,1 bilhões** de chamadas, cerca de
+21 segundos. Com 40, uns **2,2 trilhões**, mais de 6 horas. Cada item a mais dobra o
+tempo. Por isso a poda importa. E por isso problemas como a mochila ganham, no módulo
+21, um método que não testa tudo.
 
 </details>
 
@@ -3181,9 +2400,9 @@ void gera(int i) {
 
 <details><summary>Gabarito</summary>
 
-**C.** A árvore de decisões é binária completa com 6 níveis (i = 0 a 5): 1 +
-2 + 4 + 8 + 16 + 32 = 2⁶ - 1 = 63 chamadas, das quais 32 são folhas (os 2⁵
-subconjuntos). Veja 0125.
+**C.** A árvore de decisões é binária e completa, com 6 níveis (i = 0 a 5). São 1 + 2 +
+4 + 8 + 16 + 32 = 2⁶ - 1 = 63 chamadas. Dessas, 32 são folhas (os 2⁵ subconjuntos). Veja
+0125.
 
 </details>
 
@@ -3213,9 +2432,8 @@ void permuta(int v[], int i) {
 
 <details><summary>Gabarito</summary>
 
-**A.** O nível `i` tem 4!/(4 - i)! chamadas: 1, 4, 12, 24 e 24 (o último nível
-é o das folhas, com `i == n`). Soma: 65. As folhas são as 4! = 24
-permutações. Veja 0126.
+**A.** O nível `i` tem 4!/(4 - i)! chamadas: 1, 4, 12, 24 e 24. O último nível é o das
+folhas, com `i == n`. A soma dá 65. As folhas são as 4! = 24 permutações. Veja 0126.
 
 </details>
 
@@ -3246,9 +2464,9 @@ int main(void) {
 
 <details><summary>Gabarito</summary>
 
-**E.** `f(1)` mostra `1`; `f(2)` mostra f(1), `2`, f(1): `121`; `f(3)` mostra
-`121`, `3`, `121`. São 2³ - 1 = 7 dígitos, o mesmo padrão dos movimentos da
-Torre de Hanói. Veja 0033 e 0125.
+**E.** `f(1)` mostra `1`. `f(2)` mostra f(1), `2`, f(1): `121`. `f(3)` mostra `121`,
+`3`, `121`. São 2³ - 1 = 7 dígitos, o mesmo padrão dos movimentos da Torre de Hanói.
+Veja 0033 e 0125.
 
 </details>
 
@@ -3301,10 +2519,10 @@ void soma(int i, int s) {
 
 <details><summary>Gabarito</summary>
 
-**D.** Sem poda, seriam 31 chamadas (a árvore completa de 4 itens). A poda
-corta, por exemplo, o ramo 7 + 5 + ... (a soma bate 12 e volta) e o 7 + 4 + 3
-(passa de 12). As soluções são {7, 5} e {5, 4, 3}; contando as chamadas com
-um contador global, saem 25. Veja 0127.
+**D.** Sem poda, seriam 31 chamadas (a árvore completa de 4 itens). A poda corta, por
+exemplo, o ramo 7 + 5 + ..., em que a soma bate 12 e volta, e o ramo 7 + 4 + 3, que
+passa de 12. As soluções são {7, 5} e {5, 4, 3}. Contando as chamadas com um contador
+global, dá 25. Veja 0127.
 
 </details>
 
@@ -3320,9 +2538,9 @@ Quais são os custos?
 
 <details><summary>Gabarito</summary>
 
-**B.** São 2ⁿ subconjuntos e n! permutações, e mostrar cada um custa até `n`
-passos. A recursão em si (os nós internos) não muda a classe. Veja 0125 e
-0126.
+**B.** São 2ⁿ subconjuntos e n! permutações, e mostrar cada um custa até `n` passos. As
+chamadas internas da recursão (os nós que não são folhas) não mudam a classe de custo.
+Veja 0125 e 0126.
 
 </details>
 
@@ -3338,8 +2556,8 @@ passos. A recursão em si (os nós internos) não muda a classe. Veja 0125 e
 
 <details><summary>Gabarito</summary>
 
-**E.** `l + c = 2 + 5 = 7` e `l - c + N - 1 = 2 - 5 + 7 = 4`. O `-3` da (B) é
-o `l - c` sem o deslocamento, que escreveria fora do vetor. Veja 0128.
+**E.** `l + c = 2 + 5 = 7` e `l - c + N - 1 = 2 - 5 + 7 = 4`. O `-3` da (B) é o `l - c`
+sem somar `N - 1`, e escreveria fora do vetor. Veja 0128.
 
 </details>
 
@@ -3362,11 +2580,11 @@ Marque a alternativa **CORRETA**.
 
 <details><summary>Gabarito</summary>
 
-**B.** I e II estão certas: a DFS para no primeiro caminho que dá certo, e a
-ordem das direções decide qual é ele; a BFS anda por camadas e a primeira vez
-que chega à saída é pelo menor número de passos. III é falsa: sem a marca,
-duas casas vizinhas se chamam uma à outra sem fim (ou a busca anda em
-círculos) e a pilha estoura. Veja 0129 e 0110.
+**B.** I e II estão certas. A DFS para no primeiro caminho que dá certo, e a ordem das
+direções decide qual é ele. A BFS anda por camadas, então a primeira vez que chega à
+saída é pelo menor número de passos. III é falsa: sem a marca, duas casas vizinhas se
+chamam uma à outra sem fim (ou a busca anda em círculos) e a pilha estoura. Veja 0129 e
+0110.
 
 </details>
 
@@ -3388,11 +2606,10 @@ int fib(int n) {
 
 <details><summary>Gabarito</summary>
 
-**D.** Chamando de `C(n)` as chamadas: C(0) = C(1) = 1 e C(n) = 1 + C(n - 1)
-+ C(n - 2). Daí C(2) = 3, C(3) = 5, C(4) = 9, C(5) = 15, **C(6) = 25**. Em
-geral, C(n) = 2 · fib(n + 1) - 1, que cresce como φⁿ (φ ≈ 1,618): a mesma
-sub-resposta é recalculada muitas vezes. A programação dinâmica do módulo 21
-resolve isso. Veja 0032.
+**D.** Chame de `C(n)` o número de chamadas: C(0) = C(1) = 1 e C(n) = 1 + C(n - 1) + C(n
+- 2). Daí C(2) = 3, C(3) = 5, C(4) = 9, C(5) = 15, **C(6) = 25**. Em geral, C(n) = 2 ·
+fib(n + 1) - 1, que cresce como φⁿ (φ ≈ 1,618). Cresce assim porque a mesma sub-resposta
+é recalculada muitas vezes. A programação dinâmica do módulo 21 resolve isso. Veja 0032.
 
 </details>
 

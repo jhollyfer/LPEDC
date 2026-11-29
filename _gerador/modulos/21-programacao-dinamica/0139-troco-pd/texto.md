@@ -1,65 +1,61 @@
 ## 0139 · Troco com programação dinâmica
 
-Nos Correios, o balcão só tem selos de R$ 1, R$ 4 e R$ 5, e a sua carta
-custa R$ 8 de porte. Você quer colar o **menor número de selos** que somam
-exatamente R$ 8. É o problema do **troco mínimo**: dado um conjunto de
-valores, achar o menor número de peças que somam exatamente um total
+Nos Correios, o balcão só tem selos de R$ 1, R$ 4 e R$ 5, e a sua carta custa R$ 8 de
+porte. Você quer colar o **menor número de selos** que somam exatamente R$ 8. Esse é o
+problema do **troco mínimo**: você recebe um conjunto de valores e quer o menor número
+de peças que somam exatamente um total (CORMEN et al., 2024, cap. 14).
+
+O atendente guloso do assunto 0133 pega o maior selo que cabe, R$ 5, e completa com três
+de R$ 1: quatro selos. Mas dois selos de R$ 4 resolvem com dois. É o mesmo erro das
+fichas `{1, 3, 4}` daquele assunto: o sistema não é canônico, e a escolha que parece
+melhor agora estraga o resto. O guloso fica com uma escolha e não volta atrás. A PD
+(assunto 0138) testa **todas** as escolhas, mas sem repetir trabalho.
+
+O raciocínio é o mesmo dos degraus: olhe para o **último selo** colado. Ele foi de R$ 1,
+de R$ 4 ou de R$ 5. Antes dele, havia um valor menor para pagar, e esse valor já foi
+pago com o mínimo de selos. Chame de `dp[v]` o menor número de selos que somam
+exatamente `v` reais. Então vale `dp[v] = 1 + mín(dp[v - s])`. O mínimo é tomado sobre
+cada selo `s` que cabe em `v`, quer dizer, com `s ≤ v`. O caso base é `dp[0] = 0`: pagar
+zero não pede selo nenhum (LINTZMAYER; MOTA, 2023).
+
+Veja a conta para R$ 8. Se o último selo foi de R$ 1, antes sobraram 7, e `dp[7] = 3`:
+total 4. Se foi de R$ 4, sobraram 4, e `dp[4] = 1`: total 2. Se foi de R$ 5, sobraram 3,
+e `dp[3] = 3`: total 4. O menor é 2, pelo selo de R$ 4. Para essa conta funcionar,
+`dp[7]`, `dp[4]` e `dp[3]` precisam estar prontos antes. Por isso você enche a tabela de
+`v = 1` até o total.
+
+Olhar só o último selo basta por causa da **subestrutura ótima**. Tire o último selo de
+uma solução ótima para `v`. O que sobra é uma solução para `v - s`, e ela também é
+ótima. Se não fosse, você poderia trocar essa parte por uma melhor e melhorar a solução
+de `v` inteira. Isso não pode acontecer, porque a solução de `v` já era ótima
 (CORMEN et al., 2024, cap. 14).
 
-O atendente guloso do assunto 0133 pega o maior selo que cabe, R$ 5, e
-completa com três de R$ 1: quatro selos. Dois selos de R$ 4 resolvem com
-dois. É o mesmo tropeço das fichas `{1, 3, 4}` de lá: o sistema não é
-canônico, e a escolha que parece melhor agora estraga o resto. O guloso
-aposta numa escolha e não volta atrás. A PD (assunto 0138) não aposta: ela testa
-**todas** as escolhas, mas sem repetir trabalho.
+A tabela `dp` diz **quantos** selos, mas não **quais**. Para saber quais, guarde num
+segundo vetor, `ultimo[v]`, o selo que deu o mínimo em cada `v`. Depois ande para trás:
+comece em `v`, anote `ultimo[v]`, vá para `v - ultimo[v]` e repita até chegar a 0
+(ZIVIANI, 2010, cap. 2). Para R$ 8, `ultimo[8] = 4` leva a `v = 4`, e `ultimo[4] = 4`
+leva a 0: dois selos de R$ 4.
 
-O raciocínio é o mesmo dos degraus: olhe para o **último selo** colado. Ele
-foi de R$ 1, de R$ 4 ou de R$ 5. Antes dele, sobrou um valor menor, que já
-foi pago com o mínimo de selos. Então, chamando de `dp[v]` o menor número de
-selos que somam exatamente `v` reais, vale `dp[v] = 1 + mín(dp[v - s])`,
-tomando o mínimo sobre cada selo `s` que cabe em `v`, isto é, com `s ≤ v`. O
-caso base é `dp[0] = 0`: pagar zero não pede selo nenhum (LINTZMAYER; MOTA,
-2023).
+Alguns valores podem ser impossíveis. Só com selos de R$ 4 e R$ 5, não dá para pagar
+R$ 3. A célula de um valor impossível guarda um "infinito", quer dizer, um número maior
+que qualquer resposta real. Assim ele nunca ganha a comparação do mínimo.
 
-Veja a conta para R$ 8. Se o último selo foi de R$ 1, antes sobraram 7, e
-`dp[7] = 3`, total 4. Se foi de R$ 4, sobraram 4, e `dp[4] = 1`, total 2. Se
-foi de R$ 5, sobraram 3, e `dp[3] = 3`, total 4. O menor é 2, pelo selo de
-R$ 4. Para essa conta funcionar, `dp[7]`, `dp[4]` e `dp[3]` precisam estar
-prontos antes, e por isso a tabela se enche de `v = 1` até o total.
-
-Olhar só o último selo basta por causa da **subestrutura ótima**. Tire o
-último selo de uma solução ótima para `v`: o que sobra é uma solução para
-`v - s`, e ela também é ótima. Se não fosse, daria para trocá-la por uma
-melhor e melhorar a solução de `v` inteira, o que contradiz ela ser ótima
-(CORMEN et al., 2024, cap. 14).
-
-A tabela `dp` diz **quantos** selos, mas não **quais**. Para isso, guarde
-num segundo vetor, `ultimo[v]`, o selo que deu o mínimo em cada `v`. Depois,
-ande para trás: comece em `v`, anote `ultimo[v]`, vá para `v - ultimo[v]` e
-repita até chegar a 0 (ZIVIANI, 2010, cap. 2). Para R$ 8, `ultimo[8] = 4`
-leva a `v = 4`, e `ultimo[4] = 4` leva a 0: dois selos de R$ 4.
-
-Alguns valores podem ser impossíveis. Com selos de R$ 4 e R$ 5 apenas, não
-dá para pagar R$ 3. A célula de um valor impossível guarda um "infinito",
-um número maior que qualquer resposta de verdade, e ele nunca vence a
-comparação do mínimo.
-
-O custo segue a regra da PD: `total` subproblemas, cada um testando `k`
-selos, dá **O(total × k)** de tempo e O(total) de memória (LINTZMAYER; MOTA,
-2023). Para totais altos, a tabela pesa. Um milhão de `int` são 4 MB, e
-`dp` e `ultimo` juntos já batem nos 8 MB da pilha padrão do Linux. Aloque
-os vetores com `malloc` (assunto 0054) (KERNIGHAN; RITCHIE, 1989).
+O custo segue a regra da PD. São `total` subproblemas, e cada um testa `k` selos. Isso
+dá **O(total × k)** de tempo e O(total) de memória (LINTZMAYER; MOTA, 2023). Para totais
+altos, a tabela ocupa muita memória. Um milhão de `int` são 4 MB, e `dp` e `ultimo`
+juntos já chegam aos 8 MB da pilha padrão do Linux. Nesse caso, aloque os vetores com
+`malloc` (assunto 0054) (KERNIGHAN; RITCHIE, 1989).
 
 > [!WARNING]
-> O "infinito" precisa sobreviver a um `+ 1`. Com `INT_MAX`, a conta
-> `dp[v - selo[s]] + 1` **estoura** o `int`. Use `1000000`, `total + 1` ou
-> teste `dp[v - selo[s]] != INF` antes de somar.
+> O "infinito" precisa aguentar um `+ 1`. Com `INT_MAX`, a conta `dp[v - selo[s]] + 1`
+> **estoura** o `int`. Use `1000000` ou `total + 1`, ou teste `dp[v - selo[s]] != INF`
+> antes de somar.
 
 {{exemplo}}
 
-Nos Correios só há selos de R$ 1, R$ 4 e R$ 5, e a carta custa R$ 8. O guloso
-cola 5 + 1 + 1 + 1, quatro selos; dois de R$ 4 bastam. No desenho, `dp[8]` olha
-três vizinhos e escolhe o menor, o `dp[4]`:
+Nos Correios só há selos de R$ 1, R$ 4 e R$ 5, e a carta custa R$ 8. O guloso cola 5 + 1
++ 1 + 1, quatro selos. Dois de R$ 4 bastam. No desenho, `dp[8]` olha três vizinhos e
+escolhe o menor, o `dp[4]`:
 
 {{ideia}}
 
@@ -120,8 +116,8 @@ O laço de fora anda pelos valores e o de dentro testa cada selo como "o
 
 ### Passo a passo
 
-As três últimas células. Cada coluna é um selo testado como último; o mínimo
-da linha vira `dp[v]`:
+As três últimas células. Cada coluna é um selo testado como último. O mínimo da linha
+vira `dp[v]`:
 
 | v | selo 1: dp[v - 1] + 1 | selo 4: dp[v - 4] + 1 | selo 5: dp[v - 5] + 1 | dp[v] | ultimo[v] |
 | --- | --- | --- | --- | --- | --- |

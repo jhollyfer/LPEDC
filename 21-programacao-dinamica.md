@@ -16,11 +16,11 @@
 > - [ ] Enfrentar os desafios do módulo
 > - [ ] Chefão: resolver as questões de prova do módulo sem consultar
 
-A **programação dinâmica** (PD) anota a resposta de cada subproblema na
-primeira vez e consulta nas seguintes. Toda PD tem uma **recorrência**, uma
-**tabela** e uma **volta** que reconstrói a solução: troco, mochila 0/1, LCS,
-distância de edição e um **mini-diff**. Depende da recursão (módulo 04) e dos
-gulosos (módulo 20): quando o guloso erra, a PD testa todas as escolhas.
+A **programação dinâmica** (PD) anota a resposta de cada subproblema na primeira vez e
+consulta nas seguintes. Toda PD tem três partes: uma **recorrência**, uma **tabela** e
+uma **volta** que reconstrói a solução. Os problemas do módulo são troco, mochila 0/1,
+LCS, distância de edição e um **mini-diff**. O módulo depende da recursão (módulo 04) e
+dos gulosos (módulo 20): quando o guloso erra, a PD testa todas as escolhas.
 
 ## O que você vai aprender
 
@@ -40,13 +40,12 @@ Revise recursão (0032 e 0033), matrizes (0039), strings (0041 e 0042) e
 memória dinâmica (0054 e 0055). O troco guloso (0133) e a mochila fracionária
 (0135) são o ponto de partida do 0139 e do 0140.
 
-Os exemplos usam matriz fixa (`#define MAX 50`) para deixar a recorrência à
-vista; o mini-diff põe a tabela no heap. A cadeia de matrizes tem assunto
-próprio: o 0185.
+Os exemplos usam matriz fixa (`#define MAX 50`) para deixar a recorrência à vista. Já o
+mini-diff põe a tabela no heap. A cadeia de matrizes tem assunto próprio: o 0185.
 
-Nas tabelas, **roxa** é a célula calculada (ou de onde a volta parte),
-**verde** a escolhida ou o caminho da solução, **amarela** a opção que perdeu
-e **cinza** o que não chega a ser usado.
+Nas tabelas, **roxa** é a célula calculada (ou de onde a volta parte), **verde** é a
+escolhida ou o caminho da solução, **amarela** é a opção que perdeu e **cinza** é o que
+não chega a ser usado.
 
 | # | Assunto |
 | --- | --- |
@@ -60,15 +59,15 @@ e **cinza** o que não chega a ser usado.
 ---
 
 > [!NOTE]
-> Cada assunto é um capítulo: **Conceito** (a explicação), **Exemplos de uso** (programas que compilam sozinhos: rode com o comando abaixo de cada um e compare com a saída no fim do código) e **Exercícios** (cada um é um arquivo em `material/` com o esqueleto, as dicas e o espaço para a resposta; resoluções em `_respostas/21-programacao-dinamica/`).
+> Cada assunto tem três partes: **Conceito** (a explicação), **Exemplo** (um programa que compila sozinho: rode e compare com a saída no fim do código) e **Exercícios** (cada um é um arquivo em `material/` com o esqueleto e o espaço para a resposta; resoluções em `_respostas/21-programacao-dinamica/`).
 
 ## 0138 · Memoização
 
 ### Conceito
 
-Você vai subir 35 degraus a pé, de um em um ou de dois em dois. De quantos
-jeitos diferentes dá para chegar ao topo? Contar na mão é impossível, e a
-pergunta esconde a ideia que guia o módulo inteiro.
+Você vai subir 35 degraus a pé, de um em um ou de dois em dois. A pergunta é: de quantos
+jeitos diferentes dá para chegar ao topo? Não dá para contar na mão. A ideia que resolve
+essa conta é a mesma que o módulo inteiro usa.
 
 Pense no **último passo**. Para pisar no degrau `n`, você veio do degrau
 `n - 1`, com um passo simples, ou do `n - 2`, com um passo duplo. Então o
@@ -76,35 +75,33 @@ número de jeitos de chegar a `n` é a soma dos jeitos de chegar a cada um
 desses dois: `formas(n) = formas(n - 1) + formas(n - 2)`, com `formas(0) =
 formas(1) = 1`. É a recorrência de Fibonacci, que você viu no assunto 0033.
 
-Escrita como recursão pura, essa função é **exponencial**. `formas(35)` faz
-quase 30 milhões de chamadas, porque `formas(33)` é calculada duas vezes,
-`formas(32)` três, e assim por diante, numa avalanche de contas repetidas
-(TENENBAUM; LANGSAM; AUGENSTEIN, 1995, cap. 3). E só existem 36 perguntas
-diferentes, de `formas(0)` a `formas(35)`. O desperdício é refazer conta
-pronta. A saída é **anotar cada resposta na primeira vez e consultar nas
-próximas**, como quem cola um lembrete na geladeira.
+Escrita como recursão pura, essa função é **exponencial**. `formas(35)` faz quase 30
+milhões de chamadas. O motivo: `formas(33)` é calculada duas vezes, `formas(32)` três, e
+assim por diante, com cada vez mais contas repetidas
+(TENENBAUM; LANGSAM; AUGENSTEIN, 1995, cap. 3). Mas só existem 36 perguntas diferentes,
+de `formas(0)` a `formas(35)`. O desperdício é refazer conta pronta. A solução é
+**anotar cada resposta na primeira vez e consultar nas próximas**, como quem cola um
+lembrete na geladeira.
 
-Essa é a **programação dinâmica** (PD): resolver um problema combinando as
-respostas de **subproblemas que se repetem**, calculando cada um uma vez só
-(CORMEN et al., 2024, cap. 14). O nome engana. "Programação" aqui não quer
-dizer escrever código; quer dizer planejamento, preencher uma tabela, no
-sentido antigo da palavra.
+Essa é a **programação dinâmica** (PD): resolver um problema combinando as respostas de
+**subproblemas que se repetem**, calculando cada um uma vez só
+(CORMEN et al., 2024, cap. 14). O nome confunde. "Programação" aqui não quer dizer
+escrever código. Quer dizer planejamento, preencher uma tabela, que é o sentido antigo
+da palavra.
 
-A PD exige duas condições do problema. A primeira é a **subestrutura
-ótima**: a resposta do problema sai das respostas ótimas de problemas
-menores do mesmo tipo (CORMEN et al., 2024, cap. 14). Nos degraus, a resposta
-de `n` sai das de `n - 1` e `n - 2`. A segunda é ter **subproblemas
-sobrepostos**: os problemas menores **se repetem** ao longo da recursão
-(CORMEN et al., 2024, cap. 14). É ela que separa a PD da divisão e conquista
-(assunto 0131). As metades do merge sort nunca se repetem, e guardar a resposta
-delas não economizaria nada.
+A PD exige duas condições do problema. A primeira é a **subestrutura ótima**: a resposta
+do problema sai das respostas ótimas de problemas menores do mesmo tipo
+(CORMEN et al., 2024, cap. 14). Nos degraus, a resposta de `n` sai das de `n - 1` e
+`n - 2`. A segunda é ter **subproblemas sobrepostos**: os problemas menores
+**se repetem** ao longo da recursão (CORMEN et al., 2024, cap. 14). É essa segunda
+condição que separa a PD da divisão e conquista (assunto 0131). As metades do merge sort
+nunca se repetem, então guardar a resposta delas não economizaria nada.
 
-Há dois jeitos de anotar. Na **memoização** (de *memo*, lembrete), você
-mantém a recursão como está e acrescenta um vetor `memo[]`. Antes de
-calcular, a função consulta o vetor; se a resposta já está lá, devolve na
-hora; se não, calcula, anota e devolve. Ela resolve de **cima para baixo**
-(*top-down*): parte do problema grande e desce só até os subproblemas de
-que precisa (LINTZMAYER; MOTA, 2023).
+Há dois jeitos de anotar. Na **memoização** (de *memo*, lembrete), você mantém a
+recursão como está e acrescenta um vetor `memo[]`. Antes de calcular, a função consulta
+o vetor. Se a resposta já está lá, devolve na hora. Se não está, calcula, anota e
+devolve. Ela resolve de **cima para baixo** (*top-down*): parte do problema grande e
+desce só até os subproblemas de que precisa (LINTZMAYER; MOTA, 2023).
 
 ```c
 long long formas_memo(int n) {
@@ -115,37 +112,36 @@ long long formas_memo(int n) {
 }
 ```
 
-O outro jeito é a **tabela**. Você joga a recursão fora e enche um vetor
-num laço, do menor subproblema para o maior: `t[0]`, `t[1]`, depois `t[2]`
-a partir deles, e assim até `t[n]`. Ela resolve de **baixo para cima**
-(*bottom-up*): quando chega a vez de `t[i]`, tudo de que ele depende já está
-pronto (CORMEN et al., 2024, cap. 14). O Cormen chama as duas versões de
-*top-down with memoization* e *bottom-up method*.
+O outro jeito é a **tabela**. Você tira a recursão e enche um vetor num laço, do menor
+subproblema para o maior: `t[0]`, `t[1]`, depois `t[2]` a partir deles, e assim até
+`t[n]`. Ela resolve de **baixo para cima** (*bottom-up*): quando chega a vez de `t[i]`,
+tudo de que ele depende já está pronto (CORMEN et al., 2024, cap. 14). O Cormen chama as
+duas versões de *top-down with memoization* e *bottom-up method*.
 
-Com as anotações, `formas(35)` cai de 29.860.703 chamadas para 69 na
-memoização e 34 voltas de laço na tabela. A conta de custo vale para toda
-PD: **número de subproblemas × trabalho de cada um**. Aqui são 36
-subproblemas: os 2 casos base e 34 que custam uma soma cada. Dá O(n), contra
-o crescimento exponencial da recursão pura (TENENBAUM; LANGSAM; AUGENSTEIN,
-1995, cap. 3).
+Com as anotações, `formas(35)` cai de 29.860.703 chamadas para 69 na memoização e 34
+voltas de laço na tabela. A conta de custo vale para toda PD:
+**número de subproblemas × trabalho de cada um**. Aqui são 36 subproblemas: os 2 casos
+base e 34 que custam uma soma cada. Isso dá O(n), contra o crescimento exponencial da
+recursão pura (TENENBAUM; LANGSAM; AUGENSTEIN, 1995, cap. 3).
 
-As duas versões têm o mesmo custo de tempo, mas diferem na pilha. A
-memoização ainda é recursiva e empilha um frame por chamada aberta, então
-`formas_memo(100000)` estouraria a pilha. A tabela é um laço comum, sem
-chamadas (FEOFILOFF, 2009). A memoização ganha quando só uma parte dos
-subproblemas é necessária, porque ela calcula só essa parte.
+As duas versões têm o mesmo custo de tempo, mas usam a pilha de jeitos diferentes. A
+memoização ainda é recursiva e empilha um quadro por chamada aberta. Por isso
+`formas_memo(100000)` estouraria a pilha. A tabela é um laço comum, sem chamadas
+(FEOFILOFF, 2009). A memoização ganha quando você só precisa de uma parte dos
+subproblemas, porque ela calcula só essa parte.
 
 > [!WARNING]
-> O valor de "ainda não calculei" deve ser **impossível** como resposta (aqui,
-> `-1`). Com `0` e 0 sendo resposta válida, cada célula 0 é recalculada e o
-> tempo volta a ser exponencial, com a resposta certa.
+> O valor que quer dizer "ainda não calculei" tem de ser **impossível** como resposta
+> (aqui, `-1`). Se você usar `0` e 0 for uma resposta válida, cada célula 0 é
+> recalculada. O tempo volta a ser exponencial, mas a resposta continua certa, e por
+> isso o erro passa despercebido.
 
-### Exemplos de uso
+### Exemplo
 
-Subir 35 degraus de um em um ou de dois em dois: pelo último passo,
-`formas(n) = formas(n - 1) + formas(n - 2)`, com `formas(0) = formas(1) = 1`.
-Com 5 degraus e memo, as chamadas verdes calculam e anotam, as amarelas acham
-a resposta pronta e o cinza deixa de existir:
+Subir 35 degraus de um em um ou de dois em dois. Pelo último passo,
+`formas(n) = formas(n - 1) + formas(n - 2)`, com `formas(0) = formas(1) = 1`. No
+desenho, com 5 degraus e memo, as chamadas verdes calculam e anotam, as amarelas acham a
+resposta pronta e o cinza deixa de existir:
 
 <p align="center"><img src="material/0138-ideia.svg" alt="Diagrama da ideia: Memoização" width="858"></p>
 
@@ -215,8 +211,8 @@ int main(void) {
 // tabela:        14930352 formas, 34 voltas no laço
 ```
 
-De 29.860.703 para 69 chamadas: 34 somas, O(n), contra O(1,6ⁿ) da recursão
-pura. No fluxograma, quem já está no memo volta sem chamar ninguém:
+O programa cai de 29.860.703 para 69 chamadas. São 34 somas, O(n), contra O(1,6ⁿ) da
+recursão pura. No fluxograma, quem já está no memo volta sem chamar ninguém:
 
 <p align="center"><img src="material/0138-fluxograma.svg" alt="Fluxograma: Memoização" width="730"></p>
 
@@ -235,110 +231,10 @@ Versão de baixo para cima, para 5 degraus. Cada linha usa as duas anteriores:
 
 São 8 jeitos: 11111, 2111, 1211, 1121, 1112, 221, 212, 122.
 
-**Exemplo A275 · Quantas rotas o entregador tem até o cliente**
+Mais exemplos para rodar:
 
-```c
-#include <stdio.h>
-
-#define LIN 5
-#define COL 6
-
-// O entregador sai do cruzamento do canto de cima à esquerda e vai até o de
-// baixo à direita, andando só para a direita (leste) ou para baixo (sul).
-// Dois cruzamentos estão fechados por obra (marcados com 1).
-int main(void) {
-    int obra[LIN][COL] = {
-        {0, 0, 0, 0, 0, 0},
-        {0, 0, 1, 0, 0, 0},
-        {0, 0, 0, 0, 1, 0},
-        {0, 0, 0, 0, 0, 0},
-        {0, 0, 0, 0, 0, 0},
-    };
-    long long rotas[LIN][COL];
-
-    // rotas[i][j] = de quantos jeitos se chega no cruzamento (i, j):
-    // ou vindo de cima (i - 1, j), ou vindo da esquerda (i, j - 1)
-    for (int i = 0; i < LIN; i++) {
-        for (int j = 0; j < COL; j++) {
-            if (obra[i][j]) {
-                rotas[i][j] = 0;              // ninguém passa por aqui
-            } else if (i == 0 && j == 0) {
-                rotas[i][j] = 1;              // a saída: um jeito, ficar parado
-            } else {
-                long long de_cima = (i > 0) ? rotas[i - 1][j] : 0;
-                long long da_esquerda = (j > 0) ? rotas[i][j - 1] : 0;
-                rotas[i][j] = de_cima + da_esquerda;
-            }
-        }
-    }
-
-    for (int i = 0; i < LIN; i++) {
-        for (int j = 0; j < COL; j++) {
-            if (obra[i][j]) {
-                printf("   X");
-            } else {
-                printf("%4lld", rotas[i][j]);
-            }
-        }
-        printf("\n");
-    }
-    printf("Rotas até o cliente: %lld (sem as obras seriam 126)\n", rotas[LIN - 1][COL - 1]);
-    return 0;
-}
-// Saída:
-//    1   1   1   1   1   1
-//    1   2   X   1   2   3
-//    1   3   3   4   X   3
-//    1   4   7  11  11  14
-//    1   5  12  23  34  48
-// Rotas até o cliente: 48 (sem as obras seriam 126)
-```
-
-```bash
-gcc ~/LPEDC/material/A275.c -o ~/LPEDC/material/A275 && ~/LPEDC/material/A275
-```
-
-**Exemplo A276 · Duas variáveis bastam (até o long long acabar)**
-
-```c
-#include <limits.h>
-#include <stdio.h>
-
-// formas de subir n degraus de 1 ou 2 em 2, de baixo para cima, guardando só
-// os dois últimos valores: O(1) de memória em vez de um vetor de n posições
-int main(void) {
-    long long dois_atras = 1;   // formas(0)
-    long long um_atras = 1;     // formas(1)
-    int n = 1;
-
-    while (1) {
-        // a próxima soma cabe no long long? confere ANTES de somar
-        if (um_atras > LLONG_MAX - dois_atras) {
-            break;
-        }
-        long long atual = um_atras + dois_atras;
-        dois_atras = um_atras;      // a janela anda um degrau:
-        um_atras = atual;           // o velho "um atrás" vira "dois atrás"
-        n++;
-        if (n == 10 || n == 50 || n == 90) {
-            printf("formas(%d) = %lld\n", n, um_atras);
-        }
-    }
-    printf("o último que cabe: formas(%d) = %lld\n", n, um_atras);
-    printf("formas(%d) passaria de LLONG_MAX = %lld\n", n + 1, LLONG_MAX);
-    return 0;
-}
-// Saída:
-// formas(10) = 89
-// formas(50) = 20365011074
-// formas(90) = 4660046610375530309
-// o último que cabe: formas(91) = 7540113804746346429
-// formas(92) passaria de LLONG_MAX = 9223372036854775807
-```
-
-```bash
-gcc ~/LPEDC/material/A276.c -o ~/LPEDC/material/A276 && ~/LPEDC/material/A276
-```
+- [`A275.c`](material/A275.c): Quantas rotas o entregador tem até o cliente
+- [`A276.c`](material/A276.c): Duas variáveis bastam (até o long long acabar)
 
 ### Exercícios
 
@@ -437,66 +333,62 @@ subproblemas guardados no memo: 1044
 
 ### Conceito
 
-Nos Correios, o balcão só tem selos de R$ 1, R$ 4 e R$ 5, e a sua carta
-custa R$ 8 de porte. Você quer colar o **menor número de selos** que somam
-exatamente R$ 8. É o problema do **troco mínimo**: dado um conjunto de
-valores, achar o menor número de peças que somam exatamente um total
+Nos Correios, o balcão só tem selos de R$ 1, R$ 4 e R$ 5, e a sua carta custa R$ 8 de
+porte. Você quer colar o **menor número de selos** que somam exatamente R$ 8. Esse é o
+problema do **troco mínimo**: você recebe um conjunto de valores e quer o menor número
+de peças que somam exatamente um total (CORMEN et al., 2024, cap. 14).
+
+O atendente guloso do assunto 0133 pega o maior selo que cabe, R$ 5, e completa com três
+de R$ 1: quatro selos. Mas dois selos de R$ 4 resolvem com dois. É o mesmo erro das
+fichas `{1, 3, 4}` daquele assunto: o sistema não é canônico, e a escolha que parece
+melhor agora estraga o resto. O guloso fica com uma escolha e não volta atrás. A PD
+(assunto 0138) testa **todas** as escolhas, mas sem repetir trabalho.
+
+O raciocínio é o mesmo dos degraus: olhe para o **último selo** colado. Ele foi de R$ 1,
+de R$ 4 ou de R$ 5. Antes dele, havia um valor menor para pagar, e esse valor já foi
+pago com o mínimo de selos. Chame de `dp[v]` o menor número de selos que somam
+exatamente `v` reais. Então vale `dp[v] = 1 + mín(dp[v - s])`. O mínimo é tomado sobre
+cada selo `s` que cabe em `v`, quer dizer, com `s ≤ v`. O caso base é `dp[0] = 0`: pagar
+zero não pede selo nenhum (LINTZMAYER; MOTA, 2023).
+
+Veja a conta para R$ 8. Se o último selo foi de R$ 1, antes sobraram 7, e `dp[7] = 3`:
+total 4. Se foi de R$ 4, sobraram 4, e `dp[4] = 1`: total 2. Se foi de R$ 5, sobraram 3,
+e `dp[3] = 3`: total 4. O menor é 2, pelo selo de R$ 4. Para essa conta funcionar,
+`dp[7]`, `dp[4]` e `dp[3]` precisam estar prontos antes. Por isso você enche a tabela de
+`v = 1` até o total.
+
+Olhar só o último selo basta por causa da **subestrutura ótima**. Tire o último selo de
+uma solução ótima para `v`. O que sobra é uma solução para `v - s`, e ela também é
+ótima. Se não fosse, você poderia trocar essa parte por uma melhor e melhorar a solução
+de `v` inteira. Isso não pode acontecer, porque a solução de `v` já era ótima
 (CORMEN et al., 2024, cap. 14).
 
-O atendente guloso do assunto 0133 pega o maior selo que cabe, R$ 5, e
-completa com três de R$ 1: quatro selos. Dois selos de R$ 4 resolvem com
-dois. É o mesmo tropeço das fichas `{1, 3, 4}` de lá: o sistema não é
-canônico, e a escolha que parece melhor agora estraga o resto. O guloso
-aposta numa escolha e não volta atrás. A PD (assunto 0138) não aposta: ela testa
-**todas** as escolhas, mas sem repetir trabalho.
+A tabela `dp` diz **quantos** selos, mas não **quais**. Para saber quais, guarde num
+segundo vetor, `ultimo[v]`, o selo que deu o mínimo em cada `v`. Depois ande para trás:
+comece em `v`, anote `ultimo[v]`, vá para `v - ultimo[v]` e repita até chegar a 0
+(ZIVIANI, 2010, cap. 2). Para R$ 8, `ultimo[8] = 4` leva a `v = 4`, e `ultimo[4] = 4`
+leva a 0: dois selos de R$ 4.
 
-O raciocínio é o mesmo dos degraus: olhe para o **último selo** colado. Ele
-foi de R$ 1, de R$ 4 ou de R$ 5. Antes dele, sobrou um valor menor, que já
-foi pago com o mínimo de selos. Então, chamando de `dp[v]` o menor número de
-selos que somam exatamente `v` reais, vale `dp[v] = 1 + mín(dp[v - s])`,
-tomando o mínimo sobre cada selo `s` que cabe em `v`, isto é, com `s ≤ v`. O
-caso base é `dp[0] = 0`: pagar zero não pede selo nenhum (LINTZMAYER; MOTA,
-2023).
+Alguns valores podem ser impossíveis. Só com selos de R$ 4 e R$ 5, não dá para pagar
+R$ 3. A célula de um valor impossível guarda um "infinito", quer dizer, um número maior
+que qualquer resposta real. Assim ele nunca ganha a comparação do mínimo.
 
-Veja a conta para R$ 8. Se o último selo foi de R$ 1, antes sobraram 7, e
-`dp[7] = 3`, total 4. Se foi de R$ 4, sobraram 4, e `dp[4] = 1`, total 2. Se
-foi de R$ 5, sobraram 3, e `dp[3] = 3`, total 4. O menor é 2, pelo selo de
-R$ 4. Para essa conta funcionar, `dp[7]`, `dp[4]` e `dp[3]` precisam estar
-prontos antes, e por isso a tabela se enche de `v = 1` até o total.
-
-Olhar só o último selo basta por causa da **subestrutura ótima**. Tire o
-último selo de uma solução ótima para `v`: o que sobra é uma solução para
-`v - s`, e ela também é ótima. Se não fosse, daria para trocá-la por uma
-melhor e melhorar a solução de `v` inteira, o que contradiz ela ser ótima
-(CORMEN et al., 2024, cap. 14).
-
-A tabela `dp` diz **quantos** selos, mas não **quais**. Para isso, guarde
-num segundo vetor, `ultimo[v]`, o selo que deu o mínimo em cada `v`. Depois,
-ande para trás: comece em `v`, anote `ultimo[v]`, vá para `v - ultimo[v]` e
-repita até chegar a 0 (ZIVIANI, 2010, cap. 2). Para R$ 8, `ultimo[8] = 4`
-leva a `v = 4`, e `ultimo[4] = 4` leva a 0: dois selos de R$ 4.
-
-Alguns valores podem ser impossíveis. Com selos de R$ 4 e R$ 5 apenas, não
-dá para pagar R$ 3. A célula de um valor impossível guarda um "infinito",
-um número maior que qualquer resposta de verdade, e ele nunca vence a
-comparação do mínimo.
-
-O custo segue a regra da PD: `total` subproblemas, cada um testando `k`
-selos, dá **O(total × k)** de tempo e O(total) de memória (LINTZMAYER; MOTA,
-2023). Para totais altos, a tabela pesa. Um milhão de `int` são 4 MB, e
-`dp` e `ultimo` juntos já batem nos 8 MB da pilha padrão do Linux. Aloque
-os vetores com `malloc` (assunto 0054) (KERNIGHAN; RITCHIE, 1989).
+O custo segue a regra da PD. São `total` subproblemas, e cada um testa `k` selos. Isso
+dá **O(total × k)** de tempo e O(total) de memória (LINTZMAYER; MOTA, 2023). Para totais
+altos, a tabela ocupa muita memória. Um milhão de `int` são 4 MB, e `dp` e `ultimo`
+juntos já chegam aos 8 MB da pilha padrão do Linux. Nesse caso, aloque os vetores com
+`malloc` (assunto 0054) (KERNIGHAN; RITCHIE, 1989).
 
 > [!WARNING]
-> O "infinito" precisa sobreviver a um `+ 1`. Com `INT_MAX`, a conta
-> `dp[v - selo[s]] + 1` **estoura** o `int`. Use `1000000`, `total + 1` ou
-> teste `dp[v - selo[s]] != INF` antes de somar.
+> O "infinito" precisa aguentar um `+ 1`. Com `INT_MAX`, a conta `dp[v - selo[s]] + 1`
+> **estoura** o `int`. Use `1000000` ou `total + 1`, ou teste `dp[v - selo[s]] != INF`
+> antes de somar.
 
-### Exemplos de uso
+### Exemplo
 
-Nos Correios só há selos de R$ 1, R$ 4 e R$ 5, e a carta custa R$ 8. O guloso
-cola 5 + 1 + 1 + 1, quatro selos; dois de R$ 4 bastam. No desenho, `dp[8]` olha
-três vizinhos e escolhe o menor, o `dp[4]`:
+Nos Correios só há selos de R$ 1, R$ 4 e R$ 5, e a carta custa R$ 8. O guloso cola 5 + 1
++ 1 + 1, quatro selos. Dois de R$ 4 bastam. No desenho, `dp[8]` olha três vizinhos e
+escolhe o menor, o `dp[4]`:
 
 <p align="center"><img src="material/0139-ideia.svg" alt="Diagrama da ideia: Troco com programação dinâmica" width="858"></p>
 
@@ -557,8 +449,8 @@ O laço de fora anda pelos valores e o de dentro testa cada selo como "o
 
 #### Passo a passo
 
-As três últimas células. Cada coluna é um selo testado como último; o mínimo
-da linha vira `dp[v]`:
+As três últimas células. Cada coluna é um selo testado como último. O mínimo da linha
+vira `dp[v]`:
 
 | v | selo 1: dp[v - 1] + 1 | selo 4: dp[v - 4] + 1 | selo 5: dp[v - 5] + 1 | dp[v] | ultimo[v] |
 | --- | --- | --- | --- | --- | --- |
@@ -569,114 +461,10 @@ da linha vira `dp[v]`:
 Em `v = 6` os selos 1 e 5 empatam. Como o teste é `<`, fica o primeiro que
 achou o mínimo.
 
-**Exemplo A277 · De quantos jeitos dá para pagar R$ 1,00 em moedas**
+Mais exemplos para rodar:
 
-```c
-#include <stdio.h>
-
-#define TOTAL 100 // centavos
-
-int main(void) {
-    int moeda[] = {5, 10, 25, 50};
-    int k = 4;
-    long long jeitos[TOTAL + 1];
-
-    // jeitos[v] = quantas COMBINAÇÕES de moedas somam v centavos.
-    // Laço de fora nas moedas: cada combinação é contada uma vez só, na ordem
-    // "primeiro as de 5, depois as de 10, ...".
-    for (int v = 0; v <= TOTAL; v++) {
-        jeitos[v] = 0;
-    }
-    jeitos[0] = 1; // somar 0: um jeito, não usar moeda nenhuma
-    printf("Combinações para pagar R$ 1,00:\n");
-    for (int m = 0; m < k; m++) {
-        for (int v = moeda[m]; v <= TOTAL; v++) {
-            jeitos[v] += jeitos[v - moeda[m]]; // usa mais uma moeda[m]
-        }
-        printf("  usando moedas até %2d centavos: %3lld\n", moeda[m], jeitos[TOTAL]);
-    }
-
-    // Laços trocados: o de fora nos valores. Agora 5 + 10 e 10 + 5 contam
-    // separado: são as SEQUÊNCIAS de moedas jogadas na máquina, uma a uma.
-    long long sequencias[TOTAL + 1];
-    sequencias[0] = 1;
-    for (int v = 1; v <= TOTAL; v++) {
-        sequencias[v] = 0;
-        for (int m = 0; m < k; m++) {
-            if (moeda[m] <= v) {
-                sequencias[v] += sequencias[v - moeda[m]]; // a última moeda foi moeda[m]
-            }
-        }
-    }
-    printf("com a ordem importando: %lld sequências\n", sequencias[TOTAL]);
-    return 0;
-}
-// Saída:
-// Combinações para pagar R$ 1,00:
-//   usando moedas até  5 centavos:   1
-//   usando moedas até 10 centavos:  11
-//   usando moedas até 25 centavos:  29
-//   usando moedas até 50 centavos:  40
-// com a ordem importando: 27517 sequências
-```
-
-```bash
-gcc ~/LPEDC/material/A277.c -o ~/LPEDC/material/A277 && ~/LPEDC/material/A277
-```
-
-**Exemplo A278 · Os pedidos que a pastelaria não consegue fechar**
-
-```c
-#include <stdio.h>
-
-#define MAX 60
-
-int main(void) {
-    // a pastelaria só vende caixas fechadas de 6, 9 ou 20 pastéis
-    int caixa[] = {6, 9, 20};
-    int k = 3;
-    int inf = MAX + 1; // nunca se usa mais que MAX caixas: MAX + 1 é "impossível"
-    int dp[MAX + 1];   // dp[v] = menor número de caixas com exatamente v pastéis
-
-    dp[0] = 0;
-    for (int v = 1; v <= MAX; v++) {
-        dp[v] = inf;
-        for (int c = 0; c < k; c++) {
-            // só aproveita um resto que tem solução: inf + 1 não é solução
-            if (caixa[c] <= v && dp[v - caixa[c]] != inf && dp[v - caixa[c]] + 1 < dp[v]) {
-                dp[v] = dp[v - caixa[c]] + 1;
-            }
-        }
-    }
-
-    printf("Pedidos impossíveis:");
-    int maior = 0;
-    for (int v = 1; v <= MAX; v++) {
-        if (dp[v] == inf) {
-            printf(" %d", v);
-            maior = v;
-        }
-    }
-    // de 44 a 49 tudo dá; somando caixas de 6, todo pedido acima de 43 dá
-    printf("\nMaior pedido impossível: %d\n", maior);
-    int pedidos[] = {15, 29, 44, 60};
-    for (int i = 0; i < 4; i++) {
-        printf("%2d pastéis: %d caixas\n", pedidos[i], dp[pedidos[i]]);
-    }
-    return 0;
-}
-// Saída:
-// Pedidos impossíveis: 1 2 3 4 5 7 8 10 11 13 14 16 17 19 22 23 25 28 31 34 37 43
-// Maior pedido impossível: 43
-// 15 pastéis: 2 caixas
-// 29 pastéis: 2 caixas
-// 44 pastéis: 4 caixas
-// 60 pastéis: 3 caixas
-```
-
-```bash
-gcc ~/LPEDC/material/A278.c -o ~/LPEDC/material/A278 && ~/LPEDC/material/A278
-```
+- [`A277.c`](material/A277.c): De quantos jeitos dá para pagar R$ 1,00 em moedas
+- [`A278.c`](material/A278.c): Os pedidos que a pastelaria não consegue fechar
 
 ### Exercícios
 
@@ -767,67 +555,63 @@ até 6 moedas: 7 combinações
 
 ### Conceito
 
-Um vendedor ambulante tem um isopor que aguenta 7 kg e quatro opções para
-levar à praia: um fardo de água (2 kg, lucro de R$ 18), uma caixa de
-refrigerante (3 kg, R$ 24), uma caixa de suco (4 kg, R$ 30) e um pote de
-açaí (5 kg, R$ 35). Cada coisa vai inteira ou não vai: ninguém leva meia
-caixa de suco. O que ele põe no isopor para lucrar o máximo?
+Um vendedor ambulante tem um isopor que aguenta 7 kg e quatro opções para levar à praia:
+um fardo de água (2 kg, lucro de R$ 18), uma caixa de refrigerante (3 kg, R$ 24), uma
+caixa de suco (4 kg, R$ 30) e um pote de açaí (5 kg, R$ 35). Cada coisa vai inteira ou
+não vai: ninguém leva meia caixa de suco. Ele quer saber o que pôr no isopor para lucrar
+o máximo.
 
-Esse é o problema da **mochila 0/1**. Há uma capacidade `W` e `n` itens,
-cada um com peso e lucro, e cada item vai inteiro (1) ou fica de fora (0).
-O objetivo é o maior lucro sem passar de `W` (CORMEN et al., 2024, seção
-15.2). Como cada item tem duas opções, são `2ⁿ` escolhas possíveis. Para 50
-itens, testar todas está fora de cogitação.
+Esse é o problema da **mochila 0/1**. Há uma capacidade `W` e `n` itens, cada um com
+peso e lucro. Cada item vai inteiro (1) ou fica de fora (0). O objetivo é o maior lucro
+sem passar de `W` (CORMEN et al., 2024, seção 15.2). Como cada item tem duas opções, são
+`2ⁿ` escolhas possíveis. Para 50 itens, não dá tempo de testar todas.
 
-Na mochila fracionária (assunto 0135), o guloso pelo lucro por quilo
-resolvia. Aqui ele erra (CORMEN et al., 2024, seção 15.2). Pela razão, a
-água (R$ 9/kg) vem antes do refrigerante (R$ 8/kg). Os dois juntos pesam 5
-kg e dão R$ 42, e nada mais cabe nos 2 kg que sobram. Mas refrigerante e
-suco pesam exatamente 7 kg e dão **R$ 54**. O guloso deixou espaço vazio, e
-como não dá para partir o suco, esse espaço virou prejuízo.
+Na mochila fracionária (assunto 0135), o guloso pelo lucro por quilo resolvia. Aqui ele
+erra (CORMEN et al., 2024, seção 15.2). Pela razão, a água (R$ 9/kg) vem antes do
+refrigerante (R$ 8/kg). Os dois juntos pesam 5 kg e dão R$ 42, e nada mais cabe nos 2 kg
+que sobram. Mas refrigerante e suco pesam exatamente 7 kg e dão **R$ 54**. O guloso
+deixou espaço vazio. Como não dá para partir o suco, esse espaço ficou sem render nada.
 
-A PD (assunto 0138) olha **um item de cada vez** e pergunta: o último item, o de
-número `i`, vai ou não vai? Se não vai, o lucro é o melhor que os itens de 1
-a `i - 1` conseguem com a mesma capacidade `c`. Se vai, e só pode ir se
-`peso[i] <= c`, o lucro é `lucro[i]` mais o melhor que os itens de 1 a
-`i - 1` conseguem no espaço que sobrou, `c - peso[i]`. A resposta é a maior
-das duas (KLEINBERG; TARDOS, 2006, cap. 6).
+A PD (assunto 0138) olha **um item de cada vez** e decide se o último item, o de número
+`i`, vai ou não vai. Se não vai, o lucro é o melhor que os itens de 1 a `i - 1`
+conseguem com a mesma capacidade `c`. Se vai, o lucro é `lucro[i]` mais o melhor que os
+itens de 1 a `i - 1` conseguem no espaço que sobrou, `c - peso[i]`. O item só pode ir se
+`peso[i] <= c`. A resposta é a maior das duas (KLEINBERG; TARDOS, 2006, cap. 6).
 
-Para guardar essas respostas, a tabela é uma matriz. A célula `t[i][c]` é o
-maior lucro usando só os itens de 1 a `i`, com capacidade `c`. A recorrência
-fica: `t[i][c]` é o maior entre `t[i-1][c]` e `lucro[i] + t[i-1][c -
-peso[i]]`, este último só quando o item cabe. A linha 0, sem nenhum item, é
-toda zero. A resposta fica no canto de baixo, em `t[n][W]` (KLEINBERG;
-TARDOS, 2006, cap. 6). No isopor, `t[3][7]` escolhe entre não levar o suco
-(`t[2][7] = 42`) e levar (`30 + t[2][3] = 30 + 24 = 54`), e fica com 54.
+Para guardar essas respostas, a tabela é uma matriz. A célula `t[i][c]` é o maior lucro
+usando só os itens de 1 a `i`, com capacidade `c`. A recorrência fica assim: `t[i][c]` é
+o maior entre `t[i-1][c]` e `lucro[i] + t[i-1][c - peso[i]]`. A segunda opção só vale
+quando o item cabe. A linha 0, sem nenhum item, é toda zero. A resposta fica no canto de
+baixo, em `t[n][W]` (KLEINBERG; TARDOS, 2006, cap. 6). No isopor, `t[3][7]` escolhe
+entre não levar o suco (`t[2][7] = 42`) e levar (`30 + t[2][3] = 30 + 24 = 54`), e fica
+com 54.
 
-A tabela diz o lucro, mas não **o que levar**. A **recuperação** responde
-isso andando de baixo para cima, a partir de `t[n][W]`. Em cada linha, compare
-`t[i][c]` com a célula de cima, `t[i-1][c]`. Se forem iguais, o item `i` não
-fez diferença e ficou de fora. Se mudou, o item `i` foi junto, e a busca
-segue na linha de cima com a capacidade reduzida, `c - peso[i]` (ZIVIANI,
-2010, cap. 2). No isopor, o açaí não muda nada e fica; o suco muda e vai, e
-a capacidade cai para 3; o refrigerante muda e vai, e ela cai para 0.
+A tabela diz o lucro, mas não **o que levar**. A **recuperação** responde isso. Ela anda
+de baixo para cima, a partir de `t[n][W]`. Em cada linha, compare `t[i][c]` com a célula
+de cima, `t[i-1][c]`. Se forem iguais, o item `i` não fez diferença e ficou de fora. Se
+o valor mudou, o item `i` foi junto, e a busca segue na linha de cima com a capacidade
+reduzida, `c - peso[i]` (ZIVIANI, 2010, cap. 2). No isopor acontece assim. O açaí não
+muda nada e fica de fora. O suco muda e vai, e a capacidade cai para 3. O refrigerante
+muda e vai, e a capacidade cai para 0.
 
-O custo é o tamanho da tabela: `(n + 1) × (W + 1)` células, cada uma
-preenchida em tempo constante, ou seja, **O(n × W)**. Parece polinomial, mas
-há uma pegadinha. `W` é um **número**, e um número se escreve com uns log₂ W
-bits. Dobrar o tamanho da entrada, de 20 para 40 bits, eleva `W` ao
-quadrado. Por isso esse custo se chama **pseudopolinomial**: é polinomial
-no valor de `W`, não no tamanho da entrada. A mochila 0/1 continua
-NP-difícil (assunto 0186) (LINTZMAYER; MOTA, 2023).
+O custo é o tamanho da tabela. Ela tem `(n + 1) × (W + 1)` células, e cada uma é
+preenchida em tempo constante. Isso dá **O(n × W)**. Parece polinomial, mas há um
+detalhe. `W` é um **número**, e um número se escreve com uns log₂ W bits. Se o tamanho
+da entrada dobra, de 20 para 40 bits, `W` é elevado ao quadrado. Por isso esse custo se
+chama **pseudopolinomial**: é polinomial no valor de `W`, não no tamanho da entrada. A
+mochila 0/1 continua NP-difícil (assunto 0186) (LINTZMAYER; MOTA, 2023).
 
 > [!WARNING]
-> Na recuperação, o teste é "o valor **mudou**?", e não "dá para levar?". E
-> confira `peso[i] <= c` antes de ler `t[i - 1][c - peso[i]]`: com índice
-> negativo, o C lê outra linha da matriz sem avisar.
+> Na recuperação, o teste é "o valor **mudou**?", e não "dá para levar?". Outro cuidado:
+> confira `peso[i] <= c` antes de ler `t[i - 1][c - peso[i]]`. Com índice negativo, o C
+> lê outra linha da matriz sem avisar.
 
-### Exemplos de uso
+### Exemplo
 
-Um ambulante tem um isopor de 7 kg: água (2 kg, R$ 18), refri (3 kg, R$ 24),
-suco (4 kg, R$ 30) e açaí (5 kg, R$ 35). O guloso leva água e refri (R$ 42);
-refri e suco dão R$ 54. No desenho, `t[3][7] = 54` (roxo) escolheu entre não
-levar o suco (amarelo) e levar (verde):
+Um ambulante tem um isopor de 7 kg: água (2 kg, R$ 18), refri (3 kg, R$ 24), suco (4 kg,
+R$ 30) e açaí (5 kg, R$ 35). O guloso leva água e refri (R$ 42), mas refri e suco dão
+R$ 54. No desenho, `t[3][7] = 54` (roxo) escolheu entre não levar o suco (amarelo) e
+levar (verde):
 
 <p align="center"><img src="material/0140-ideia.svg" alt="Diagrama da ideia: Mochila 0/1" width="858"></p>
 
@@ -889,8 +673,7 @@ int main(void) {
 // Leva: suco (4 kg) refri (3 kg)
 ```
 
-O fluxograma mostra a decisão de uma célula; o caminho marcado é o de
-`t[3][7]`:
+O fluxograma mostra a decisão de uma célula. O caminho marcado é o de `t[3][7]`:
 
 <p align="center"><img src="material/0140-fluxograma.svg" alt="Fluxograma: Mochila 0/1" width="451"></p>
 
@@ -905,140 +688,10 @@ A recuperação, partindo do canto `t[4][7]`:
 | 2 (refri) | 3 | 24 | 18 | sim | **leva** | 3 - 3 = 0 |
 | 1 (água) | 0 | 0 | 0 | não | fica | 0 |
 
-**Exemplo A279 · O pen drive com uma linha só de tabela**
+Mais exemplos para rodar:
 
-```c
-#include <stdio.h>
-
-#define N 4
-#define CAP 16 // GB livres no pen drive
-
-int tamanho[N] = {5, 4, 7, 3};     // GB de cada videoaula
-int nota[N] = {30, 24, 40, 20};    // o quanto cada uma interessa
-const char *nome[N] = {"A", "B", "C", "D"};
-
-// mochila 0/1 com UM vetor: melhor[c] faz o papel da linha "de cima".
-// O laço de c DESCE: assim melhor[c - tamanho] ainda é o valor da linha
-// anterior, sem o item i.
-int mochila_descendo(void) {
-    int melhor[CAP + 1] = {0};
-    for (int i = 0; i < N; i++) {
-        for (int c = CAP; c >= tamanho[i]; c--) {
-            int com_i = nota[i] + melhor[c - tamanho[i]];
-            if (com_i > melhor[c]) {
-                melhor[c] = com_i;
-            }
-        }
-    }
-    return melhor[CAP];
-}
-
-// O MESMO código com o laço subindo: melhor[c - tamanho] já pode ter usado
-// o item i nesta mesma volta. O item vira infinito (mochila "ilimitada").
-int mochila_subindo(int copias[]) {
-    int melhor[CAP + 1] = {0};
-    int ultimo[CAP + 1];
-    for (int c = 0; c <= CAP; c++) {
-        ultimo[c] = -1;
-    }
-    for (int i = 0; i < N; i++) {
-        for (int c = tamanho[i]; c <= CAP; c++) {
-            int com_i = nota[i] + melhor[c - tamanho[i]];
-            if (com_i > melhor[c]) {
-                melhor[c] = com_i;
-                ultimo[c] = i;
-            }
-        }
-    }
-    // conta quantas vezes cada item entrou (anda pelo último item escolhido)
-    for (int c = CAP; c > 0 && ultimo[c] != -1; c -= tamanho[ultimo[c]]) {
-        copias[ultimo[c]]++;
-    }
-    return melhor[CAP];
-}
-
-int main(void) {
-    // o certo: A + B + C = 16 GB, nota 94; cada aula entra uma vez só
-    printf("laço descendo (0/1): nota %d\n", mochila_descendo());
-
-    int copias[N] = {0};
-    printf("laço subindo:        nota %d, com", mochila_subindo(copias));
-    for (int i = 0; i < N; i++) {
-        if (copias[i] > 0) {
-            printf(" %s x%d", nome[i], copias[i]);
-        }
-    }
-    printf("\n");
-    return 0;
-}
-// Saída:
-// laço descendo (0/1): nota 94
-// laço subindo:        nota 104, com B x1 D x4
-```
-
-```bash
-gcc ~/LPEDC/material/A279.c -o ~/LPEDC/material/A279 && ~/LPEDC/material/A279
-```
-
-**Exemplo A280 · A conta do mercado dividida ao meio**
-
-```c
-#include <stdbool.h>
-#include <stdio.h>
-
-#define N 7
-#define MAXS 200
-
-// Dois amigos racharam as compras, mas cada item vai inteiro para a casa de
-// um deles. Quem leva o quê, para os dois gastos ficarem o mais perto
-// possível? É uma mochila 0/1 em que o "lucro" é o próprio preço: a
-// pergunta vira "que somas dá para formar com um subconjunto?".
-int main(void) {
-    const char *item[N + 1] = {"", "carne", "arroz", "café", "queijo",
-                               "frutas", "sabão", "pão"};
-    int preco[N + 1] = {0, 41, 23, 17, 35, 28, 12, 9}; // reais (índice 0 sem uso)
-    int total = 0;
-    for (int i = 1; i <= N; i++) {
-        total += preco[i];
-    }
-
-    // pode[i][s] == true: algum subconjunto dos itens 1..i soma exatamente s
-    static bool pode[N + 1][MAXS + 1]; // static: começa tudo false
-    pode[0][0] = true;                 // nenhum item soma 0
-    for (int i = 1; i <= N; i++) {
-        for (int s = 0; s <= total; s++) {
-            pode[i][s] = pode[i - 1][s] ||
-                         (preco[i] <= s && pode[i - 1][s - preco[i]]);
-        }
-    }
-
-    // a melhor divisão: a maior soma possível que não passa da metade
-    int alvo = total / 2;
-    while (!pode[N][alvo]) {
-        alvo--;
-    }
-    printf("Total R$ %d: um paga R$ %d, o outro R$ %d\n", total, alvo, total - alvo);
-
-    // recuperação: se a soma já era possível sem o item i, ele fica de fora
-    printf("Leva para a casa 1:");
-    int s = alvo;
-    for (int i = N; i >= 1; i--) {
-        if (!pode[i - 1][s]) {         // sem o item i não dava: ele entra
-            printf(" %s", item[i]);
-            s -= preco[i];
-        }
-    }
-    printf("\n");
-    return 0;
-}
-// Saída:
-// Total R$ 165: um paga R$ 81, o outro R$ 84
-// Leva para a casa 1: café arroz carne
-```
-
-```bash
-gcc ~/LPEDC/material/A280.c -o ~/LPEDC/material/A280 && ~/LPEDC/material/A280
-```
+- [`A279.c`](material/A279.c): O pen drive com uma linha só de tabela
+- [`A280.c`](material/A280.c): A conta do mercado dividida ao meio
 
 ### Exercícios
 
@@ -1147,39 +800,37 @@ Força bruta: R$ 79
 
 ### Conceito
 
-Você ditou **MORANGO** e o seu sobrinho escreveu **MANGA**. Quantas letras
-ele acertou na ordem certa? Comparar posição por posição não serve, porque
-um erro no começo desalinha o resto. A pergunta certa é: qual a maior
-sequência de letras que aparece nas duas palavras, na mesma ordem, mesmo com
-outras letras no meio? Aqui é **MANG**, quatro letras. A mesma pergunta
-compara versões de um arquivo e trechos de DNA.
+Você ditou **MORANGO** e o seu sobrinho escreveu **MANGA**. Você quer saber quantas
+letras ele acertou na ordem certa. Comparar posição por posição não serve, porque um
+erro no começo desalinha o resto. O que você precisa achar é a maior sequência de letras
+que aparece nas duas palavras, na mesma ordem, mesmo com outras letras no meio. Aqui é
+**MANG**, quatro letras. A mesma conta serve para comparar versões de um arquivo e
+trechos de DNA.
 
-Uma **subsequência** de uma string é o que sobra depois de apagar algumas
-letras dela, sem mudar a ordem das que ficam (CORMEN et al., 2024, cap. 14).
-`MNG` é subsequência de `MORANGO`: apague O, R, A e O. `GNA` não é, porque
-em MORANGO o G vem depois do N e do A. A **maior subsequência comum**
-(*longest common subsequence*, LCS) de duas strings é a mais comprida que é
-subsequência das duas ao mesmo tempo (CORMEN et al., 2024, cap. 14).
+Uma **subsequência** de uma string é o que sobra depois que você apaga algumas letras
+dela, sem mudar a ordem das que ficam (CORMEN et al., 2024, cap. 14). Por exemplo, `MNG`
+é subsequência de `MORANGO`: apague O, R, A e O. Já `GNA` não é, porque em MORANGO o G
+vem depois do N e do A. A **maior subsequência comum** (*longest common subsequence*,
+LCS) de duas strings é a mais comprida que é subsequência das duas ao mesmo tempo
+(CORMEN et al., 2024, cap. 14).
 
-Testar todas não dá. Cada letra pode ficar ou sair, então uma palavra de 30
-letras tem 2³⁰, mais de um bilhão, de subsequências (CORMEN et al., 2024, cap.
-14). A PD (assunto 0138) resolve olhando só a **última letra** de cada string. Se as
-duas forem **iguais**, essa letra pode fechar a LCS: a resposta é 1 mais a
-LCS das duas strings sem a última letra. Se forem **diferentes**, pelo menos
-uma delas não entra na LCS. Então tire a última de `a` ou a última de `b`,
-resolva cada caso e fique com o melhor (CORMEN et al., 2024, cap. 14).
+Não dá para testar todas. Cada letra pode ficar ou sair, então uma palavra de 30 letras
+tem 2³⁰ subsequências, mais de um bilhão (CORMEN et al., 2024, cap. 14). A PD (assunto
+0138) resolve olhando só a **última letra** de cada string. Há dois casos. Se as duas
+letras são **iguais**, essa letra pode fechar a LCS, e a resposta é 1 mais a LCS das
+duas strings sem a última letra. Se são **diferentes**, pelo menos uma delas não entra
+na LCS. Então tire a última de `a` ou a última de `b`, resolva cada caso e fique com o
+melhor (CORMEN et al., 2024, cap. 14).
 
-Cada passo encurta uma string ou as duas, e o que sobra são sempre
-**prefixos**, os começos das strings. Daí a tabela: `c[i][j]` é o tamanho da
-LCS do prefixo de `a` com `i` letras, `a[0..i-1]`, com o prefixo de `b` com
-`j` letras, `b[0..j-1]`. Com `m` e `n` letras nas duas strings, a resposta
-fica em `c[m][n]` (LINTZMAYER; MOTA, 2023). A linha 0 e a coluna 0 valem 0,
-porque nada é comum com um prefixo vazio.
+Cada passo encurta uma string ou as duas. O que sobra são sempre **prefixos**, quer
+dizer, os começos das strings. Daí vem a tabela: `c[i][j]` é o tamanho da LCS do prefixo
+de `a` com `i` letras, `a[0..i-1]`, com o prefixo de `b` com `j` letras, `b[0..j-1]`. Se
+as strings têm `m` e `n` letras, a resposta fica em `c[m][n]` (LINTZMAYER; MOTA, 2023).
+A linha 0 e a coluna 0 valem 0, porque nada é comum com um prefixo vazio.
 
-O índice fica deslocado. A linha `i` da tabela fala da letra `a[i-1]`, porque
-a linha 0 é reservada ao prefixo vazio. A tabela resume os três casos, e cada
-célula olha no máximo três vizinhas já preenchidas: a de cima, a da esquerda
-e a da diagonal:
+O índice fica deslocado em 1. A linha `i` da tabela fala da letra `a[i-1]`, porque a
+linha 0 é reservada ao prefixo vazio. A tabela abaixo resume os três casos. Cada célula
+olha no máximo três vizinhas já preenchidas: a de cima, a da esquerda e a da diagonal:
 
 | caso | `c[i][j]` |
 | --- | --- |
@@ -1187,30 +838,29 @@ e a da diagonal:
 | `a[i-1] == b[j-1]` | `c[i-1][j-1] + 1` (diagonal) |
 | letras diferentes | o maior entre `c[i-1][j]` (cima) e `c[i][j-1]` (esquerda) |
 
-O número no canto diz o tamanho, mas não quais letras. A **recuperação**
-anda do canto `c[m][n]` até a borda. Se as letras da posição são iguais,
-ela entra na resposta e o caminho segue na diagonal. Se não, o caminho vai
-para o vizinho, de cima ou da esquerda, de onde o valor veio (CORMEN et al.,
-2024, cap. 14). As letras saem de trás para a frente: em MORANGO e MANGA,
-primeiro G, depois N, A e M. O Cormen guarda a direção de cada célula numa
-tabela de setas; também dá para refazer a comparação na volta.
+O número no canto diz o tamanho, mas não quais letras. A **recuperação** anda do canto
+`c[m][n]` até a borda. Se as letras da posição são iguais, a letra entra na resposta e o
+caminho segue na diagonal. Se não são, o caminho vai para o vizinho de onde o valor
+veio, o de cima ou o da esquerda (CORMEN et al., 2024, cap. 14). As letras saem de trás
+para a frente: em MORANGO e MANGA, primeiro G, depois N, A e M. O Cormen guarda a
+direção de cada célula numa tabela de setas. Também dá para refazer a comparação na
+volta, sem guardar as setas.
 
-O custo é o tamanho da tabela. São `(m + 1) × (n + 1)` células, cada uma
-calculada em O(1), o que dá **O(m × n)** de tempo e de memória. Se você só
-quer o **tamanho** da LCS, duas linhas bastam, porque cada linha só olha a
-anterior. Para **recuperar** as letras, porém, o caminho de volta precisa da
-tabela inteira (KLEINBERG; TARDOS, 2006, cap. 6).
+O custo é o tamanho da tabela. São `(m + 1) × (n + 1)` células, cada uma calculada em
+O(1), o que dá **O(m × n)** de tempo e de memória. Se você só quer o **tamanho** da LCS,
+duas linhas bastam, porque cada linha só olha a anterior. Mas, para **recuperar** as
+letras, o caminho de volta precisa da tabela inteira (KLEINBERG; TARDOS, 2006, cap. 6).
 
 > [!WARNING]
-> Subsequência não é **substring** (pedaço contíguo): a maior substring comum
-> de MORANGO e MANGA é `ANG` (3), e a LCS tem 4. A linha `i` fala de
-> `a[i - 1]`: escrever `a[i] == b[j]` compila e dá a resposta errada.
+> Subsequência não é **substring** (pedaço contíguo, de letras seguidas). A maior
+> substring comum de MORANGO e MANGA é `ANG` (3), e a LCS tem 4. Outro cuidado: a linha
+> `i` fala de `a[i - 1]`. Escrever `a[i] == b[j]` compila e dá a resposta errada.
 
-### Exemplos de uso
+### Exemplo
 
-Você ditou **MORANGO** e seu sobrinho escreveu **MANGA**. No desenho, o
-caminho sai do canto roxo; as células verdes são as quatro letras da
-resposta, e as amarelas, os passos sem letra:
+Você ditou **MORANGO** e seu sobrinho escreveu **MANGA**. No desenho, o caminho sai do
+canto roxo. As células verdes são as quatro letras da resposta, e as amarelas são os
+passos sem letra:
 
 <p align="center"><img src="material/0141-ideia.svg" alt="Diagrama da ideia: Maior subsequência comum (LCS)" width="858"></p>
 
@@ -1286,8 +936,8 @@ int main(void) {
 // LCS de MORANGO e MANGA: MANG (4 letras)
 ```
 
-O caminho marcado no fluxograma é o de `c[6][4]` (G com G): as letras batem e
-o valor vem da diagonal, `3 + 1`:
+O caminho marcado no fluxograma é o de `c[6][4]` (G com G). As letras batem, e o valor
+vem da diagonal, `3 + 1`:
 
 <p align="center"><img src="material/0141-fluxograma.svg" alt="Fluxograma: Maior subsequência comum (LCS)" width="706"></p>
 
@@ -1306,139 +956,10 @@ A volta, partindo de `c[7][5]`, monta a resposta **de trás para a frente**:
 | (2, 1) | O, M | não | 1 / 0 | sobe | ANG |
 | (1, 1) | M, M | sim | | diagonal | MANG |
 
-**Exemplo A281 · DNA comparado com duas linhas de tabela**
+Mais exemplos para rodar:
 
-```c
-#include <stdio.h>
-#include <string.h>
-
-#define MAX 100
-
-// Só o TAMANHO da LCS: cada linha da tabela só usa a de cima, então bastam
-// duas linhas. Em vez de copiar a linha nova para a velha, os PONTEIROS
-// trocam de papel a cada volta.
-int lcs_tamanho(const char *a, const char *b) {
-    int m = strlen(a), n = strlen(b);
-    int linha1[MAX + 1], linha2[MAX + 1];
-    int *cima = linha1, *atual = linha2;
-
-    for (int j = 0; j <= n; j++) {
-        cima[j] = 0;                    // linha 0: prefixo vazio de a
-    }
-    for (int i = 1; i <= m; i++) {
-        atual[0] = 0;                   // coluna 0: prefixo vazio de b
-        for (int j = 1; j <= n; j++) {
-            if (a[i - 1] == b[j - 1]) {
-                atual[j] = cima[j - 1] + 1;
-            } else {
-                atual[j] = cima[j] > atual[j - 1] ? cima[j] : atual[j - 1];
-            }
-        }
-        int *t = cima;                  // a linha atual vira a "de cima"
-        cima = atual;
-        atual = t;
-    }
-    return cima[n];                     // depois da troca, a última está em cima
-}
-
-int main(void) {
-    const char *amostra = "ATGCGTACGTTAGCCATGACGTAGCTAGGCTTACGATCGA";
-    const char *suspeito = "ATGCCTACGTAGCATGTCGTAGCAAGGCTACGTTCGA";
-    const char *outro = "TTAGGCATCCAGTTACGGATCATGCCAGTAATGCTGAA";
-
-    int m = strlen(amostra);
-    printf("amostra x suspeito: %d de %d bases em comum, na ordem\n",
-           lcs_tamanho(amostra, suspeito), m);
-    printf("amostra x outro:    %d de %d bases em comum, na ordem\n",
-           lcs_tamanho(amostra, outro), m);
-    printf("memória: 2 linhas de %d int = %zu bytes (a tabela inteira teria %zu)\n",
-           MAX + 1, 2 * (MAX + 1) * sizeof(int), (size_t) (MAX + 1) * (MAX + 1) * sizeof(int));
-    return 0;
-}
-// Saída:
-// amostra x suspeito: 33 de 40 bases em comum, na ordem
-// amostra x outro:    25 de 40 bases em comum, na ordem
-// memória: 2 linhas de 101 int = 808 bytes (a tabela inteira teria 40804)
-```
-
-```bash
-gcc ~/LPEDC/material/A281.c -o ~/LPEDC/material/A281 && ~/LPEDC/material/A281
-```
-
-**Exemplo A282 · Pedaço contíguo ou letras na ordem?**
-
-```c
-#include <stdio.h>
-#include <string.h>
-
-#define MAX 50
-
-// maior SUBSTRING comum: o pedaço tem que ser contíguo nas duas.
-// s[i][j] = tamanho do maior pedaço comum que TERMINA em a[i-1] e b[j-1].
-// Letras diferentes quebram a sequência: s volta a 0.
-int maior_substring(const char *a, const char *b, int *fim_em_a) {
-    int m = strlen(a), n = strlen(b), melhor = 0;
-    int s[MAX + 1][MAX + 1];
-    for (int i = 0; i <= m; i++) {
-        for (int j = 0; j <= n; j++) {
-            if (i == 0 || j == 0 || a[i - 1] != b[j - 1]) {
-                s[i][j] = 0;
-            } else {
-                s[i][j] = s[i - 1][j - 1] + 1;
-                if (s[i][j] > melhor) {
-                    melhor = s[i][j];
-                    *fim_em_a = i;      // o pedaço é a[i - melhor .. i - 1]
-                }
-            }
-        }
-    }
-    return melhor;
-}
-
-// maior SUBSEQUÊNCIA comum: as letras só precisam estar na mesma ordem
-int maior_subsequencia(const char *a, const char *b) {
-    int m = strlen(a), n = strlen(b);
-    int c[MAX + 1][MAX + 1];
-    for (int i = 0; i <= m; i++) {
-        for (int j = 0; j <= n; j++) {
-            if (i == 0 || j == 0) {
-                c[i][j] = 0;
-            } else if (a[i - 1] == b[j - 1]) {
-                c[i][j] = c[i - 1][j - 1] + 1;
-            } else {
-                c[i][j] = c[i - 1][j] > c[i][j - 1] ? c[i - 1][j] : c[i][j - 1];
-            }
-        }
-    }
-    return c[m][n];
-}
-
-int main(void) {
-    const char *pares[][2] = {
-        {"PARALELEPIPEDO", "PAPELARIA"},
-        {"FERROVIARIO", "FERRUGEM"},
-        {"ABCDEF", "FEDCBA"},
-    };
-    for (int p = 0; p < 3; p++) {
-        const char *a = pares[p][0], *b = pares[p][1];
-        int fim = 0;
-        int sub = maior_substring(a, b, &fim);
-        printf("%s x %s: substring %d (\"%.*s\"), subsequência %d\n",
-               a, b, sub, sub, a + fim - sub, maior_subsequencia(a, b));
-    }
-    return 0;
-}
-// Em ABCDEF x FEDCBA as letras são as mesmas, mas em ordem contrária:
-// só uma delas fica "na ordem".
-// Saída:
-// PARALELEPIPEDO x PAPELARIA: substring 2 ("PA"), subsequência 5
-// FERROVIARIO x FERRUGEM: substring 4 ("FERR"), subsequência 4
-// ABCDEF x FEDCBA: substring 1 ("A"), subsequência 1
-```
-
-```bash
-gcc ~/LPEDC/material/A282.c -o ~/LPEDC/material/A282 && ~/LPEDC/material/A282
-```
+- [`A281.c`](material/A281.c): DNA comparado com duas linhas de tabela
+- [`A282.c`](material/A282.c): Pedaço contíguo ou letras na ordem?
 
 ### Exercícios
 
@@ -1548,74 +1069,70 @@ Preços: 28 30 33 36 40 41
 
 ### Conceito
 
-Você digita "pesoa" e o corretor oferece "pessoa". Ele percebeu que falta
-um `s`, e que "pesoa" está muito mais perto de "pessoa" do que de "pedra".
-Para ordenar as sugestões, o corretor precisa de um número que diga o
-quanto duas palavras são parecidas. A medida mais usada conta quantas
-correções separam uma da outra.
+Você digita "pesoa" e o corretor oferece "pessoa". Ele percebeu que falta um `s`, e que
+"pesoa" está muito mais perto de "pessoa" do que de "pedra". Para ordenar as sugestões,
+o corretor precisa de um número que diga quanto duas palavras são parecidas. A medida
+mais usada conta quantas correções separam uma da outra.
 
-A **distância de edição**, também chamada **distância de Levenshtein**, é o
-menor número de operações que transforma uma string em outra. São três
-operações, e cada uma custa 1: **inserir** uma letra, **remover** uma letra
-e **trocar** uma letra por outra (LEVENSHTEIN, 1966). De "pesoa" para
-"pessoa", basta inserir um `s`: distância 1. De CARTA para ARTES, a
-distância é 3: remova o C (ARTA), insira um E (ARTEA) e troque o último A
-por S (ARTES).
+A **distância de edição**, também chamada **distância de Levenshtein**, é o menor número
+de operações que transforma uma string em outra. São três operações, e cada uma custa 1:
+**inserir** uma letra, **remover** uma letra e **trocar** uma letra por outra
+(LEVENSHTEIN, 1966). De "pesoa" para "pessoa", basta inserir um `s`: distância 1. De
+CARTA para ARTES, a distância é 3. Primeiro, remova o C (ARTA). Depois, insira um E
+(ARTEA). Por fim, troque o último A por S (ARTES).
 
-A PD segue o mesmo raciocínio da LCS (assunto 0141): olhe o **fim** das duas
-palavras. Se as últimas letras são **iguais**, elas não pedem correção, e a
-distância é a mesma das palavras sem elas. Se são **diferentes**, alguma
-operação tem de resolver essa última posição, e há três candidatas
-(KLEINBERG; TARDOS, 2006, cap. 6).
+A PD segue o mesmo raciocínio da LCS (assunto 0141): olhe o **fim** das duas palavras.
+Se as últimas letras são **iguais**, elas não pedem correção, e a distância é a mesma
+das palavras sem elas. Se são **diferentes**, alguma operação tem de resolver essa
+última posição. Há três candidatas (KLEINBERG; TARDOS, 2006, cap. 6).
 
-Cada candidata deixa um problema menor. **Trocar** a última letra de `a`
-pela última de `b` custa 1, e sobra transformar as duas palavras sem a
-última letra. **Remover** a última letra de `a` custa 1, e sobra transformar
-`a` sem ela em `b` inteira. **Inserir** no fim de `a` a última letra de `b`
-custa 1, e sobra transformar `a` inteira em `b` sem a última letra. A
-distância é 1 mais a mais barata das três.
+Cada candidata custa 1 e deixa um problema menor. Se você **trocar** a última letra de
+`a` pela última de `b`, sobra transformar as duas palavras sem a última letra. Se você
+**remover** a última letra de `a`, sobra transformar `a` sem ela em `b` inteira. Se você
+**inserir** no fim de `a` a última letra de `b`, sobra transformar `a` inteira em `b`
+sem a última letra. A distância é 1 mais a mais barata das três.
 
-A tabela segue os prefixos, como na LCS. A célula `d[i][j]` é a distância
-entre o prefixo `a[0..i-1]`, com `i` letras, e o prefixo `b[0..j-1]`, com
-`j` letras. A resposta fica em `d[m][n]` (LINTZMAYER; MOTA, 2023). As três
-operações viram três vizinhas: a diagonal `d[i-1][j-1]` é a troca, a de
-cima `d[i-1][j]` é a remoção e a da esquerda `d[i][j-1]` é a inserção. A
-tabela de consulta resume:
+A tabela segue os prefixos, como na LCS. A célula `d[i][j]` é a distância entre o
+prefixo `a[0..i-1]`, com `i` letras, e o prefixo `b[0..j-1]`, com `j` letras. A resposta
+fica em `d[m][n]` (LINTZMAYER; MOTA, 2023). As três operações viram três vizinhas. A
+diagonal `d[i-1][j-1]` é a troca, a de cima `d[i-1][j]` é a remoção e a da esquerda
+`d[i][j-1]` é a inserção. A tabela abaixo resume:
 
 | caso | `d[i][j]` |
 | --- | --- |
 | `a[i-1] == b[j-1]` | `d[i-1][j-1]` (diagonal, de graça) |
 | letras diferentes | `1 +` o menor entre `d[i-1][j-1]` (troca), `d[i-1][j]` (remove) e `d[i][j-1]` (insere) |
 
-A diferença para a LCS está na **borda**. Na LCS, a linha e a coluna 0
-valiam zero. Aqui, transformar `i` letras numa palavra vazia pede `i`
-remoções, então `d[i][0] = i`. E transformar a palavra vazia em `j` letras
-pede `j` inserções, então `d[0][j] = j` (LINTZMAYER; MOTA, 2023).
+A diferença para a LCS está na **borda**. Na LCS, a linha 0 e a coluna 0 valiam zero.
+Aqui, transformar `i` letras numa palavra vazia pede `i` remoções, então `d[i][0] = i`.
+E transformar a palavra vazia em `j` letras pede `j` inserções, então `d[0][j] = j`
+(LINTZMAYER; MOTA, 2023).
 
-O custo é o da tabela: `(m + 1) × (n + 1)` células de O(1), **O(m × n)**.
-Um corretor que compara a palavra digitada com 300 mil palavras do
-dicionário não quer pagar isso para todas. Ele usa um limite inferior
-barato: a distância é pelo menos a diferença dos tamanhos, porque cada
-letra a mais pede uma remoção ou inserção. Palavras de tamanho muito
-diferente saem antes de qualquer tabela (KLEINBERG; TARDOS, 2006).
+O custo é o da tabela: `(m + 1) × (n + 1)` células de O(1), o que dá **O(m × n)**. Um
+corretor que compara a palavra digitada com 300 mil palavras do dicionário não pode
+pagar isso para todas. Por isso ele usa um **limite inferior** barato, quer dizer, um
+valor que a distância com certeza alcança ou passa. A distância é pelo menos a diferença
+dos tamanhos, porque cada letra a mais pede uma remoção ou uma inserção. Assim, palavras
+de tamanho muito diferente são descartadas antes de qualquer tabela
+(KLEINBERG; TARDOS, 2006).
 
-A tabela dá o número; a volta dá as edições. Partindo de `d[m][n]`, você
-pergunta em cada célula de qual vizinha o valor veio: diagonal sem custo
-quer dizer letras iguais; diagonal com custo é troca; de cima é remoção; da
-esquerda é inserção. As operações saem do fim para o começo. Escritas em
-ordem, elas formam um **alinhamento** das duas palavras, como o que se usa
-para comparar trechos de DNA (KLEINBERG; TARDOS, 2006, cap. 6).
+A tabela dá o número, e a volta dá as edições. Partindo de `d[m][n]`, você verifica em
+cada célula de qual vizinha o valor veio. Diagonal sem custo quer dizer letras iguais.
+Diagonal com custo é troca. De cima é remoção. Da esquerda é inserção. As operações saem
+do fim para o começo. Escritas em ordem, elas formam um **alinhamento** das duas
+palavras, como o que se usa para comparar trechos de DNA
+(KLEINBERG; TARDOS, 2006, cap. 6).
 
 > [!WARNING]
-> A borda **não** é zero, como na LCS: sem `d[i][0] = i` e `d[0][j] = j`,
-> CARTA e ARTES dariam 2. Na volta, confira `i > 0` e `j > 0` antes de ler
-> `d[i - 1][...]` ou `a[i - 1]`.
+> A borda **não** é zero, como era na LCS. Sem `d[i][0] = i` e `d[0][j] = j`, CARTA e
+> ARTES dariam 2. Na volta, confira `i > 0` e `j > 0` antes de ler `d[i - 1][...]` ou
+> `a[i - 1]`.
 
-### Exemplos de uso
+### Exemplo
 
-Um corretor ranqueia sugestões pelo número de edições. CARTA e ARTES distam 3:
-remover o C, inserir um E e trocar o último A por S (CARTA, ARTA, ARTEA,
-ARTES). As setas mostram de onde cada célula veio:
+Um corretor ordena as sugestões pelo número de edições. CARTA e ARTES distam 3: remover
+o C, inserir um E e trocar o último A por S (CARTA, ARTA, ARTEA, ARTES). As setas
+mostram de onde cada célula veio:
 
 <p align="center"><img src="material/0142-ideia.svg" alt="Diagrama da ideia: Distância de edição" width="858"></p>
 
@@ -1724,147 +1241,10 @@ A volta, partindo de `d[5][5] = 3`. Em cada célula: "de qual vizinho eu vim?"
 | (2, 1) | A, A | iguais | diagonal | nenhuma |
 | (1, 0) | C, - | borda | cima | remove C |
 
-**Exemplo A283 · O corretor que sugere a palavra mais perto**
+Mais exemplos para rodar:
 
-```c
-#include <stdio.h>
-#include <string.h>
-
-#define MAX 30
-
-int menor3(int x, int y, int z) {
-    int m = x < y ? x : y;
-    return m < z ? m : z;
-}
-
-int distancia(const char *a, const char *b) {
-    int m = strlen(a), n = strlen(b);
-    int d[MAX + 1][MAX + 1];
-    for (int i = 0; i <= m; i++) {
-        d[i][0] = i;
-    }
-    for (int j = 0; j <= n; j++) {
-        d[0][j] = j;
-    }
-    for (int i = 1; i <= m; i++) {
-        for (int j = 1; j <= n; j++) {
-            if (a[i - 1] == b[j - 1]) {
-                d[i][j] = d[i - 1][j - 1];
-            } else {
-                d[i][j] = 1 + menor3(d[i - 1][j - 1], d[i - 1][j], d[i][j - 1]);
-            }
-        }
-    }
-    return d[m][n];
-}
-
-int main(void) {
-    // palavras sem acento: em UTF-8, "ç" e "ã" ocupam 2 bytes cada, e a
-    // distância contaria bytes, não letras
-    const char *dicionario[] = {"pessoa", "pesca", "peso", "lagoa", "pose",
-                                "pessoal", "mesa", "proa", "passeio"};
-    int n = 9;
-    const char *digitadas[] = {"pesoa", "lagao", "pasoe"};
-
-    for (int k = 0; k < 3; k++) {
-        int melhor = MAX + 1;
-        for (int p = 0; p < n; p++) {
-            int dist = distancia(digitadas[k], dicionario[p]);
-            if (dist < melhor) {
-                melhor = dist;
-            }
-        }
-        printf("%s -> distância %d:", digitadas[k], melhor);
-        for (int p = 0; p < n; p++) {       // todas as que empatam no mínimo
-            if (distancia(digitadas[k], dicionario[p]) == melhor) {
-                printf(" %s", dicionario[p]);
-            }
-        }
-        printf("\n");
-    }
-    return 0;
-}
-// Empates são comuns: corretores de verdade desempatam pela frequência de
-// uso de cada palavra. E "lagao" trocou duas letras vizinhas de lugar, mas
-// a distância conta 2: o A284 mostra como contar isso como 1.
-// Saída:
-// pesoa -> distância 1: pessoa pesca peso
-// lagao -> distância 2: lagoa
-// pasoe -> distância 2: peso pose
-```
-
-```bash
-gcc ~/LPEDC/material/A283.c -o ~/LPEDC/material/A283 && ~/LPEDC/material/A283
-```
-
-**Exemplo A284 · Letras trocadas de lugar contam como um erro só**
-
-```c
-#include <stdio.h>
-#include <string.h>
-
-#define MAX 30
-
-int menor(int x, int y) {
-    return x < y ? x : y;
-}
-
-// Levenshtein com uma quarta operação: TRANSPOR duas letras vizinhas
-// ("ac" <-> "ca"), também com custo 1. É o erro de digitação mais comum.
-// Com transpoe == 0, é a distância de edição comum.
-int distancia(const char *a, const char *b, int transpoe) {
-    int m = strlen(a), n = strlen(b);
-    int d[MAX + 1][MAX + 1];
-    for (int i = 0; i <= m; i++) {
-        d[i][0] = i;
-    }
-    for (int j = 0; j <= n; j++) {
-        d[0][j] = j;
-    }
-    for (int i = 1; i <= m; i++) {
-        for (int j = 1; j <= n; j++) {
-            int custo = (a[i - 1] == b[j - 1]) ? 0 : 1;
-            d[i][j] = menor(menor(d[i - 1][j] + 1,      // remove
-                                  d[i][j - 1] + 1),     // insere
-                            d[i - 1][j - 1] + custo);   // troca (ou igual)
-            // as duas últimas de a são as duas últimas de b, invertidas?
-            if (transpoe && i > 1 && j > 1 &&
-                a[i - 1] == b[j - 2] && a[i - 2] == b[j - 1]) {
-                d[i][j] = menor(d[i][j], d[i - 2][j - 2] + 1);
-            }
-        }
-    }
-    return d[m][n];
-}
-
-int main(void) {
-    const char *pares[][2] = {
-        {"cmaa", "cama"},
-        {"lagao", "lagoa"},
-        {"teclaod", "teclado"},
-        {"qeuijo", "queijo"},
-        {"abcd", "badc"},
-    };
-    printf("%-8s %-8s  comum  com transposição\n", "digitou", "queria");
-    for (int p = 0; p < 5; p++) {
-        printf("%-8s %-8s  %5d  %16d\n", pares[p][0], pares[p][1],
-               distancia(pares[p][0], pares[p][1], 0),
-               distancia(pares[p][0], pares[p][1], 1));
-    }
-    return 0;
-}
-// Saída:
-// digitou  queria    comum  com transposição
-// cmaa     cama          2                 1
-// lagao    lagoa         2                 1
-// teclaod  teclado       2                 1
-// qeuijo   queijo        2                 1
-// abcd     badc          3                 2
-```
-
-```bash
-gcc ~/LPEDC/material/A284.c -o ~/LPEDC/material/A284 && ~/LPEDC/material/A284
-```
+- [`A283.c`](material/A283.c): O corretor que sugere a palavra mais perto
+- [`A284.c`](material/A284.c): Letras trocadas de lugar contam como um erro só
 
 ### Exercícios
 
@@ -1966,71 +1346,70 @@ ESTRELA -> ESTERIL: distância 3
 
 ### Conceito
 
-Você e a sua mãe dividem a lista de compras num arquivo de texto, uma coisa
-por linha. Ela abriu, mexeu e salvou, e você quer saber o que mudou. O programa
-que responde isso é o `diff`: ele recebe duas versões de um arquivo e mostra o que entrou
-e o que saiu (LINUX MAN-PAGES PROJECT, s.d.). Este projeto monta uma versão pequena
-dele.
+Você e a sua mãe dividem a lista de compras num arquivo de texto, uma coisa por linha.
+Ela abriu, mexeu e salvou, e você quer saber o que mudou. O programa que responde isso é
+o `diff`: ele recebe duas versões de um arquivo e mostra o que entrou e o que saiu
+(LINUX MAN-PAGES PROJECT, s.d.). Aqui você monta uma versão pequena dele.
 
-A primeira ideia, comparar a linha 1 com a linha 1, a 2 com a 2, e assim
-por diante, não serve. Se ela acrescentou "açúcar" no começo, todas as
-linhas descem uma posição, e todas parecem diferentes, embora quase nada
-tenha mudado. O que você quer é achar o maior pedaço que ficou igual, na
-mesma ordem, mesmo com linhas novas no meio (CORMEN et al., 2024, cap. 14).
+A primeira ideia é comparar a linha 1 com a linha 1, a 2 com a 2, e assim por diante.
+Ela não serve. Se a sua mãe acrescentou "açúcar" no começo, todas as linhas descem uma
+posição. Aí todas parecem diferentes, embora quase nada tenha mudado. O que você quer é
+achar o maior pedaço que ficou igual, na mesma ordem, mesmo com linhas novas no meio
+(CORMEN et al., 2024, cap. 14).
 
-Isso é a LCS do assunto 0141, com **linhas** no lugar de letras. Duas linhas
-casam quando `strcmp` devolve 0. As linhas que entram na LCS ficaram iguais
-nas duas versões. As que só estão na versão antiga foram **removidas** e
-saem com `-`. As que só estão na nova foram **adicionadas** e saem com `+`
-(CORMEN et al., 2024, cap. 14). Uma linha alterada, como "leite" que virou
-"leite sem lactose", aparece como uma remoção e uma adição.
+Isso é a LCS do assunto 0141, com **linhas** no lugar de letras. Duas linhas casam
+quando o `strcmp` devolve 0. As linhas que entram na LCS ficaram iguais nas duas
+versões. As que só estão na versão antiga foram **removidas** e saem com `-`. As que só
+estão na nova foram **adicionadas** e saem com `+` (CORMEN et al., 2024, cap. 14). Uma
+linha alterada, como "leite" que virou "leite sem lactose", aparece como uma remoção e
+uma adição.
 
-Há um ajuste na tabela. No assunto 0141, `c[i][j]` falava dos prefixos e a
-volta andava do fim para o começo, então as letras saíam ao contrário. Para
-o diff, a saída tem de vir na ordem do arquivo. A solução é trabalhar com
-**sufixos**, os finais das listas: `c[i][j]` é a LCS de `a[i..m-1]` e
-`b[j..n-1]`. A tabela se enche de trás para a frente, a resposta fica em
-`c[0][0]` e a volta anda do **começo** para o fim, imprimindo na ordem
-certa (LINTZMAYER; MOTA, 2023).
+A tabela precisa de um ajuste. No assunto 0141, `c[i][j]` falava dos prefixos, e a volta
+andava do fim para o começo. Por isso as letras saíam ao contrário. No diff, a saída tem
+de vir na ordem do arquivo. A solução é trabalhar com **sufixos**, quer dizer, os finais
+das listas: `c[i][j]` é a LCS de `a[i..m-1]` e `b[j..n-1]`. Você enche a tabela de trás
+para a frente, e a resposta fica em `c[0][0]`. Assim a volta anda do **começo** para o
+fim e imprime na ordem certa (LINTZMAYER; MOTA, 2023).
 
-Na volta, em cada posição `(i, j)`, se as linhas são iguais, a linha sai
-com dois espaços na frente e as duas listas avançam. Se não são, olhe os
-vizinhos `c[i+1][j]` e `c[i][j+1]`: o maior diz qual lado avançar. Avançar
-em `a` quer dizer que a linha `a[i]` não está na nova versão, e ela sai com
-`-`; avançar em `b` quer dizer que `b[j]` é nova, e ela sai com `+`.
+Na volta, em cada posição `(i, j)`, há dois casos. Se as linhas são iguais, a linha sai
+com dois espaços na frente, e as duas listas avançam. Se não são, olhe os vizinhos
+`c[i+1][j]` e `c[i][j+1]`: o maior diz qual lado avançar. Avançar em `a` quer dizer que
+a linha `a[i]` não está na nova versão, e ela sai com `-`. Avançar em `b` quer dizer que
+`b[j]` é nova, e ela sai com `+`.
 
-Para ler as linhas, o programa usa `fgets`, que traz a linha inteira para
-um buffer, inclusive o `'\n'` do fim. Esse `'\n'` atrapalha a comparação e
-precisa sair. A linha `buf[strcspn(buf, "\n")] = '\0'` resolve: `strcspn`
-devolve a posição do primeiro `'\n'`, ou o tamanho da string se não houver
-nenhum, e ali entra o terminador (CPPREFERENCE, s.d.).
+Para ler as linhas, o programa usa o `fgets`, que traz a linha inteira para um buffer,
+com o `'\n'` do fim junto. Esse `'\n'` atrapalha a comparação e precisa sair. A linha
+`buf[strcspn(buf, "\n")] = '\0'` resolve. O `strcspn` devolve a posição do primeiro
+`'\n'`, ou o tamanho da string se não houver nenhum. Nessa posição entra o terminador
+(CPPREFERENCE, s.d.).
 
-A tabela pode ser grande. Dois arquivos de 2000 linhas pedem 4 milhões de
-células, 16 MB de `int`, o dobro da pilha padrão do Linux. Por isso ela não
-é uma matriz local: vem de um único `malloc` de `(m + 1) × (n + 1)` inteiros,
-e a célula `(i, j)` mora na posição `i * w + j` desse bloco, com `w = n + 1`,
-a largura de uma linha (KERNIGHAN; RITCHIE, 1989).
+A tabela pode ser grande. Dois arquivos de 2000 linhas pedem 4 milhões de células, 16 MB
+de `int`, o dobro da pilha padrão do Linux. Por isso ela não é uma matriz local. Ela vem
+de um único `malloc` de `(m + 1) × (n + 1)` inteiros. A célula `(i, j)` fica na posição
+`i * w + j` desse bloco, em que `w = n + 1` é a largura de uma linha
+(KERNIGHAN; RITCHIE, 1989).
 
-Mesmo assim, O(m × n) não escala. Com 100 mil linhas de cada lado, seriam
-40 GB de tabela. O `diff` de verdade usa o algoritmo de Myers, que gasta
-O((m + n) × D), com D o número de diferenças (MYERS, 1986). Como dois
-arquivos parecidos têm poucas diferenças, ele roda rápido no caso mais comum.
+Mesmo assim, O(m × n) não serve para arquivos grandes. Com 100 mil linhas de cada lado,
+seriam 40 GB de tabela. O `diff` real usa o algoritmo de Myers, que gasta O((m + n) ×
+D), em que D é o número de diferenças (MYERS, 1986). Dois arquivos parecidos têm poucas
+diferenças, então ele roda rápido no caso mais comum.
 
 > [!WARNING]
-> Sem tirar o `'\n'`, "banana\n" e "banana" diferem no `strcmp` e o diff acusa
-> uma mudança invisível. A última linha do arquivo pode vir **sem** `'\n'`.
+> Sem tirar o `'\n'`, "banana\n" e "banana" são diferentes para o `strcmp`, e o diff
+> acusa uma mudança que você não vê. Lembre que a última linha do arquivo pode vir
+> **sem** `'\n'`.
 
-### Exemplos de uso
+### Exemplo
 
-Você e sua mãe dividem a lista de compras num arquivo. `linhas.h` e
-`linhas.c` (assunto 0034) leem as linhas num `char **` que dobra com
-`realloc` (assunto 0055). No desenho, a lista antiga fica à esquerda, a nova à
-direita, e os traços ligam as cinco linhas da LCS:
+Você e sua mãe dividem a lista de compras num arquivo. `linhas.h` e `linhas.c` (assunto
+0034) leem as linhas num `char **` que dobra de tamanho com o `realloc` (assunto 0055).
+No desenho, a lista antiga fica à esquerda, a nova à direita, e os traços ligam as cinco
+linhas da LCS:
 
 <p align="center"><img src="material/0143-ideia.svg" alt="Diagrama da ideia: Juntando tudo: um mini-diff" width="858"></p>
 
-Sem argumentos, o programa compara duas listas gravadas em `/tmp`; com dois
-nomes de arquivo (assunto 0069), compara os seus:
+Sem argumentos, o programa compara duas listas gravadas em `/tmp`. Com dois nomes de
+arquivo (assunto 0069), compara os seus:
 
 ```c
 #include <stdio.h>
@@ -2119,201 +1498,16 @@ int main(int argc, char *argv[]) {
 // (5 iguais, 2 removidas, 2 adicionadas)
 ```
 
-"leite" e "leite sem lactose" viram uma remoção e uma adição; o A286 usa a
-distância de edição (assunto 0142) para ver que a linha só foi **alterada**. O caminho
-marcado é o das duas primeiras linhas, iguais:
+"leite" e "leite sem lactose" viram uma remoção e uma adição. O A286 usa a distância de
+edição (assunto 0142) para ver que a linha só foi **alterada**. O caminho marcado é o
+das duas primeiras linhas, iguais:
 
 <p align="center"><img src="material/0143-fluxograma.svg" alt="Fluxograma: Juntando tudo: um mini-diff" width="796"></p>
 
-**Exemplo A285 · Diff palavra por palavra**
+Mais exemplos para rodar:
 
-```c
-#include <stdio.h>
-#include <string.h>
-
-#define MAXP 30 // palavras por frase
-#define TAM 20  // letras por palavra
-
-// quebra a frase em palavras (separadas por espaço); devolve quantas
-int separa(const char *frase, char palavras[][TAM]) {
-    int n = 0, k = 0;
-    for (const char *p = frase;; p++) {
-        if (*p == ' ' || *p == '\0') {
-            if (k > 0 && n < MAXP) {
-                palavras[n][k] = '\0';
-                n++;
-            }
-            k = 0;
-            if (*p == '\0') {
-                break;
-            }
-        } else if (k < TAM - 1) {
-            palavras[n][k++] = *p;
-        }
-    }
-    return n;
-}
-
-// o mesmo diff do texto, com palavras no lugar de linhas: [-saiu-] {+entrou+}
-void diff_palavras(const char *antes, const char *depois) {
-    char a[MAXP][TAM], b[MAXP][TAM];
-    int m = separa(antes, a), n = separa(depois, b);
-    int c[MAXP + 1][MAXP + 1]; // LCS dos sufixos
-    for (int i = m; i >= 0; i--) {
-        for (int j = n; j >= 0; j--) {
-            if (i == m || j == n) {
-                c[i][j] = 0;
-            } else if (strcmp(a[i], b[j]) == 0) {
-                c[i][j] = c[i + 1][j + 1] + 1;
-            } else {
-                c[i][j] = c[i + 1][j] >= c[i][j + 1] ? c[i + 1][j] : c[i][j + 1];
-            }
-        }
-    }
-    int i = 0, j = 0;
-    while (i < m || j < n) {
-        if (i > 0 || j > 0) {
-            printf(" ");                    // espaço entre palavras, não no fim
-        }
-        if (i < m && j < n && strcmp(a[i], b[j]) == 0) {
-            printf("%s", a[i]);
-            i++;
-            j++;
-        } else if (j == n || (i < m && c[i + 1][j] >= c[i][j + 1])) {
-            printf("[-%s-]", a[i++]);
-        } else {
-            printf("{+%s+}", b[j++]);
-        }
-    }
-    printf("\n");
-}
-
-int main(void) {
-    diff_palavras("o ônibus 175 sai do terminal às 8h e passa pelo centro",
-                  "o ônibus 175 parte do terminal às 7h30 e passa pelo centro e pela orla");
-    diff_palavras("reunião de condomínio na quinta no salão",
-                  "reunião de condomínio adiada para sexta no salão de festas");
-    return 0;
-}
-// Saída:
-// o ônibus 175 [-sai-] {+parte+} do terminal às [-8h-] {+7h30+} e passa pelo centro {+e+} {+pela+} {+orla+}
-// reunião de condomínio [-na-] [-quinta-] {+adiada+} {+para+} {+sexta+} no salão {+de+} {+festas+}
-```
-
-```bash
-gcc ~/LPEDC/material/A285.c ~/LPEDC/material/0143-linhas.c -o ~/LPEDC/material/A285 && ~/LPEDC/material/A285
-```
-
-**Exemplo A286 · O diff que percebe uma linha só alterada**
-
-```c
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-#include "0143-linhas.h"
-
-#define MAXL 100 // linhas por arquivo, neste exemplo
-#define TAM 256
-
-int menor3(int x, int y, int z) {
-    int m = x < y ? x : y;
-    return m < z ? m : z;
-}
-
-// distância de edição (assunto 0142) com duas linhas de tabela
-int distancia(const char *a, const char *b) {
-    int m = strlen(a), n = strlen(b);
-    int ant[TAM + 1], at[TAM + 1];
-    for (int j = 0; j <= n; j++) {
-        ant[j] = j;
-    }
-    for (int i = 1; i <= m; i++) {
-        at[0] = i;
-        for (int j = 1; j <= n; j++) {
-            if (a[i - 1] == b[j - 1]) {
-                at[j] = ant[j - 1];
-            } else {
-                at[j] = 1 + menor3(ant[j - 1], ant[j], at[j - 1]);
-            }
-        }
-        memcpy(ant, at, (n + 1) * sizeof ant[0]);
-    }
-    return ant[n];
-}
-
-// "parecidas": a distância é no máximo um terço da linha mais comprida
-int parecidas(const char *a, const char *b) {
-    int maior = strlen(a) > strlen(b) ? strlen(a) : strlen(b);
-    return 3 * distancia(a, b) <= maior;
-}
-
-int main(void) {
-    const char *v1[] = {"segunda: feijoada", "terça: frango assado", "quarta: lasanha",
-                        "quinta: peixe frito", "sexta: pizza"};
-    const char *v2[] = {"segunda: feijoada", "terça: frango grelhado", "quarta: lasanha",
-                        "quinta: strogonoff", "sexta: pizza", "sábado: churrasco"};
-    grava_linhas("/tmp/cardapio-v1.txt", v1, 5);
-    grava_linhas("/tmp/cardapio-v2.txt", v2, 6);
-
-    int m = 0, n = 0;
-    char **a = le_linhas("/tmp/cardapio-v1.txt", &m);
-    char **b = le_linhas("/tmp/cardapio-v2.txt", &n);
-    if (a == NULL || b == NULL || m > MAXL || n > MAXL) {
-        libera_linhas(a, m);
-        libera_linhas(b, n);
-        return 1;
-    }
-
-    static int c[MAXL + 1][MAXL + 1]; // LCS dos sufixos, como no texto
-    for (int i = m; i >= 0; i--) {
-        for (int j = n; j >= 0; j--) {
-            if (i == m || j == n) {
-                c[i][j] = 0;
-            } else if (strcmp(a[i], b[j]) == 0) {
-                c[i][j] = c[i + 1][j + 1] + 1;
-            } else {
-                c[i][j] = c[i + 1][j] >= c[i][j + 1] ? c[i + 1][j] : c[i][j + 1];
-            }
-        }
-    }
-
-    int i = 0, j = 0;
-    while (i < m || j < n) {
-        if (i < m && j < n && strcmp(a[i], b[j]) == 0) {
-            printf("  %s\n", a[i]);
-            i++;
-            j++;
-        } else if (i < m && j < n && c[i + 1][j + 1] == c[i][j] && parecidas(a[i], b[j])) {
-            // pular as duas não perde nada da LCS, e elas são parecidas:
-            // em vez de "- a[i]" e "+ b[j]", é uma linha alterada
-            printf("~ %s  ->  %s\n", a[i], b[j]);
-            i++;
-            j++;
-        } else if (j == n || (i < m && c[i + 1][j] >= c[i][j + 1])) {
-            printf("- %s\n", a[i++]);
-        } else {
-            printf("+ %s\n", b[j++]);
-        }
-    }
-
-    libera_linhas(a, m);
-    libera_linhas(b, n);
-    return 0;
-}
-// Na saída, "peixe frito" e "strogonoff" são diferentes demais: viram - e +.
-// Saída:
-//   segunda: feijoada
-// ~ terça: frango assado  ->  terça: frango grelhado
-//   quarta: lasanha
-// - quinta: peixe frito
-// + quinta: strogonoff
-//   sexta: pizza
-// + sábado: churrasco
-```
-
-```bash
-gcc ~/LPEDC/material/A286.c ~/LPEDC/material/0143-linhas.c -o ~/LPEDC/material/A286 && ~/LPEDC/material/A286
-```
+- [`A285.c`](material/A285.c): Diff palavra por palavra
+- [`A286.c`](material/A286.c): O diff que percebe uma linha só alterada
 
 ### Exercícios
 
@@ -3247,11 +2441,11 @@ faturamento com uma tábua de 8 m, e quais cortes?
 
 <details><summary>Resposta</summary>
 
-É um "troco" de maximização: `B[k] = maior entre preco[i] + B[k - i]`, para
-`i` de 1 a `k`, com `B[0] = 0`. A tabela fica `0 2 5 9 11 14 18 20 23`, e a
-resposta é **R$ 23**: pedaços de 2 + 3 + 3 m (5 + 9 + 9). Vender inteira dá
-só R$ 22. Guarde em `S[k]` o tamanho do primeiro pedaço para reconstruir os
-cortes, como o `ultimo[]` do assunto 0139.
+É um "troco" de maximização: `B[k] = maior entre preco[i] + B[k - i]`, para `i` de 1 a
+`k`, com `B[0] = 0`. A tabela fica `0 2 5 9 11 14 18 20 23`, e a resposta é **R$ 23**,
+com pedaços de 2 + 3 + 3 m (5 + 9 + 9). Vender inteira dá só R$ 22. Para reconstruir os
+cortes, guarde em `S[k]` o tamanho do primeiro pedaço, como o `ultimo[]` do assunto
+0139.
 
 </details>
 
@@ -3270,11 +2464,10 @@ Qual o maior quadrado só de 1s? Resolva em O(linhas × colunas).
 
 <details><summary>Resposta</summary>
 
-`q[i][j]` = lado do maior quadrado de 1s com canto inferior direito em
-`(i, j)`. Se a célula é 1, `q[i][j] = 1 + menor(q[i-1][j], q[i][j-1],
-q[i-1][j-1])`; se é 0, vale 0. O maior valor é **3**, terminando em `(2, 4)`:
-linhas 0 a 2, colunas 2 a 4. É a mesma "olhada para três vizinhos" da
-distância de edição.
+`q[i][j]` é o lado do maior quadrado de 1s com canto inferior direito em `(i, j)`. Se a
+célula é 1, `q[i][j] = 1 + menor(q[i-1][j], q[i][j-1], q[i-1][j-1])`. Se é 0, vale 0. O
+maior valor é **3**, terminando em `(2, 4)`: linhas 0 a 2, colunas 2 a 4. Cada célula
+olha três vizinhos, como na distância de edição.
 
 </details>
 
@@ -3285,9 +2478,9 @@ de um canto ao outro?
 
 <details><summary>Resposta</summary>
 
-Agora são três vizinhos: `r[i][j] = r[i-1][j] + r[i][j-1] + r[i-1][j-1]`,
-com `r[0][0] = 1`. São **63** rotas (contra 20 sem a diagonal). Esses são
-os números de Delannoy.
+Agora são três vizinhos: `r[i][j] = r[i-1][j] + r[i][j-1] + r[i-1][j-1]`, com
+`r[0][0] = 1`. São **63** rotas (contra 20 sem a diagonal). Esses valores se chamam
+números de Delannoy.
 
 </details>
 
@@ -3297,11 +2490,10 @@ de trás para a frente)? E em OVO? E em BANANA?
 
 <details><summary>Resposta</summary>
 
-O que já é "palíndromo escondido" na palavra é a LCS dela com ela mesma
-invertida; o resto precisa ganhar um par. Inserções = `n - LCS(s,
-reverso(s))`: ARARAQUARA precisa de **3**, OVO de **0** e BANANA de **1**
-(BANANAB). Uma PD direta, `p[i][j]` para o pedaço `s[i..j]`, dá o mesmo
-resultado.
+A parte da palavra que já é um "palíndromo escondido" é a LCS dela com ela mesma
+invertida. Cada letra que fica fora dessa LCS precisa ganhar um par. Então inserções =
+`n - LCS(s, reverso(s))`: ARARAQUARA precisa de **3**, OVO de **0** e BANANA de **1**
+(BANANAB). Uma PD direta, com `p[i][j]` para o pedaço `s[i..j]`, dá o mesmo resultado.
 
 </details>
 
@@ -3311,10 +2503,9 @@ valor) = (3, 40), (4, 50), (5, 62), compare a mochila 0/1 com a mochila
 
 <details><summary>Resposta</summary>
 
-A 0/1 dá **112** (pesos 4 + 5). A ilimitada dá **130** (3 + 3 + 4: 40 + 40
-+ 50). A diferença no código é uma só: no vetor de uma linha, o laço de
-capacidade **sobe** em vez de descer, o mesmo "erro" do A279. Na mochila
-ilimitada, ele é o certo.
+A 0/1 dá **112** (pesos 4 + 5). A ilimitada dá **130** (3 + 3 + 4: 40 + 40 + 50). A
+diferença no código é uma só: no vetor de uma linha, o laço de capacidade **sobe** em
+vez de descer. É o mesmo "erro" do A279, que na mochila ilimitada é o certo.
 
 </details>
 
@@ -3323,10 +2514,10 @@ ilimitada, ele é o certo.
 
 <details><summary>Resposta</summary>
 
-`w[k]` = de quantos jeitos os `k` primeiros caracteres do padrão aparecem
-no texto lido até agora. Para cada letra do texto, de `k` alto para baixo:
-se ela é igual a `padrao[k-1]`, `w[k] += w[k-1]` (o mesmo laço descendo da
-mochila 0/1). AABBCC tem **8** (2 × 2 × 2 escolhas); BANANA tem **4**.
+`w[k]` é o número de jeitos de os `k` primeiros caracteres do padrão aparecerem no texto
+lido até agora. Para cada letra do texto, passe `k` do maior para o menor. Se a letra é
+igual a `padrao[k-1]`, faça `w[k] += w[k-1]`. É o mesmo laço descendo da mochila 0/1.
+AABBCC tem **8** (2 × 2 × 2 escolhas), e BANANA tem **4**.
 
 </details>
 
@@ -3336,10 +2527,10 @@ tamanho da maior subsequência estritamente crescente?
 
 <details><summary>Resposta</summary>
 
-`f[i]` = tamanho da maior crescente que **termina** em `v[i]`: `f[i] = 1 +
-maior f[j]` com `j < i` e `v[j] < v[i]`. O vetor `f` fica `1 1 2 2 3 3 4 5
-1 5`, e a resposta é **5** (por exemplo 4 6 8 9 20). É O(n²); existe uma
-versão O(n log n) com busca binária (assunto 0090).
+`f[i]` é o tamanho da maior crescente que **termina** em `v[i]`: `f[i] = 1 + maior f[j]`
+com `j < i` e `v[j] < v[i]`. O vetor `f` fica `1 1 2 2 3 3 4 5 1 5`, e a resposta é
+**5** (por exemplo 4 6 8 9 20). Custa O(n²), porque cada posição olha todas as
+anteriores. Existe uma versão O(n log n) com busca binária (assunto 0090).
 
 </details>
 
@@ -3349,9 +2540,9 @@ lotes de **mesmo** valor. E se fossem R$ 3, 1, 5, 9 e 11 mil?
 
 <details><summary>Resposta</summary>
 
-É o A280 com a pergunta "a soma total / 2 é alcançável?". No primeiro caso
-o total é 30 e 15 = 3 + 12 é alcançável: **sim**. No segundo, o total é 29,
-ímpar: **não**, sem nem montar a tabela.
+É o A280 com a pergunta "a soma total / 2 é alcançável?". No primeiro caso, o total é
+30, e 15 = 3 + 12 é alcançável: **sim**. No segundo, o total é 29, que é ímpar: **não**,
+sem nem montar a tabela.
 
 </details>
 
@@ -3361,11 +2552,11 @@ que, nte}, ela pode ser quebrada em palavras? De quantos jeitos?
 
 <details><summary>Resposta</summary>
 
-`q[i]` = de quantos jeitos o prefixo de tamanho `i` se quebra em palavras;
-`q[0] = 1` e `q[i]` soma `q[i - tamanho]` para cada palavra do dicionário
-que termina exatamente na posição `i`. São **4** jeitos: "cafe com leite"
-ou "cafe co mleite", seguido de "quente" ou "que nte". Com memoização, uma
-recursão que testa cada palavra no começo faz o mesmo.
+`q[i]` é o número de jeitos de quebrar em palavras o prefixo de tamanho `i`. Comece com
+`q[0] = 1`. Depois, `q[i]` soma `q[i - tamanho]` para cada palavra do dicionário que
+termina exatamente na posição `i`. São **4** jeitos: "cafe com leite" ou "cafe co
+mleite", seguido de "quente" ou "que nte". Uma recursão com memoização, que testa cada
+palavra no começo, faz o mesmo.
 
 </details>
 
@@ -3375,11 +2566,11 @@ células. Como calcular só a distância com memória O(n)?
 
 <details><summary>Resposta</summary>
 
-Cada linha da tabela só usa a de cima: guarde duas linhas e troque os
-ponteiros a cada volta, como no A281. São 2 × 100.001 `int`, uns 800 KB, em
-vez de 40 GB. O tempo continua O(m × n). Recuperar as operações com pouca
-memória também é possível (algoritmo de Hirschberg, que divide a tabela ao
-meio recursivamente), mas dá mais trabalho.
+Cada linha da tabela só usa a de cima. Então guarde duas linhas e troque os ponteiros a
+cada volta, como no A281. São 2 × 100.001 `int`, uns 800 KB, em vez de 40 GB. O tempo
+continua O(m × n). Também dá para recuperar as operações com pouca memória, com o
+algoritmo de Hirschberg, que divide a tabela ao meio recursivamente. Mas dá mais
+trabalho.
 
 </details>
 
@@ -3401,10 +2592,9 @@ só os itens `1..i` com capacidade `c`. Qual o valor de `t[4][7]`?
 
 <details><summary>Gabarito</summary>
 
-**(C).** A linha 4 da tabela fica `0 3 3 4 7 9 10 10`. Dois conjuntos
-empatam em 10: pesos 3 + 4 (4 + 6) e pesos 1 + 5 (3 + 7). O 13 (3 + 4 + 6)
-pesaria 8 kg, e o 16 é a soma de todos os valores, sem limite de peso. Veja
-0140.
+**(C).** A linha 4 da tabela fica `0 3 3 4 7 9 10 10`. Dois conjuntos empatam em 10:
+pesos 3 + 4 (4 + 6) e pesos 1 + 5 (3 + 7). O 13 (3 + 4 + 6) pesaria 8 kg. O 16 é a soma
+de todos os valores, sem limite de peso. Veja 0140.
 
 </details>
 
@@ -3419,10 +2609,10 @@ pesaria 8 kg, e o 16 é a soma de todos os valores, sem limite de peso. Veja
 
 <details><summary>Gabarito</summary>
 
-**(A).** `MANAS`: M, A, N, A e S aparecem nessa ordem nas duas palavras.
-Uma subsequência não precisa ser contígua; a maior **substring** comum
-seria bem menor. O 6 seria a palavra `MANAUS` inteira, que não é
-subsequência de `AMAZONAS` (não tem U). Veja 0141.
+**(A).** `MANAS`: M, A, N, A e S aparecem nessa ordem nas duas palavras. Uma
+subsequência não precisa ser contígua. A maior **substring** comum seria bem menor. O 6
+seria a palavra `MANAUS` inteira, que não é subsequência de `AMAZONAS` (não tem U). Veja
+0141.
 
 </details>
 
@@ -3437,10 +2627,10 @@ programação dinâmica, é correto afirmar:
 
 <details><summary>Gabarito</summary>
 
-**(E).** São `(m + 1) × (n + 1)` células, cada uma em O(1). Cada linha só
-lê a de cima, então duas linhas bastam para o tamanho (escolha a sequência
-menor para as colunas). Para **recuperar** a LCS, o caminho simples precisa
-da tabela inteira. Veja 0141 e o A281.
+**(E).** São `(m + 1) × (n + 1)` células, cada uma em O(1). Cada linha só lê a de cima,
+então duas linhas bastam para achar o tamanho (escolha a sequência menor para as
+colunas). Para **recuperar** a LCS, o caminho simples precisa da tabela inteira. Veja
+0141 e o A281.
 
 </details>
 
@@ -3455,10 +2645,10 @@ da tabela inteira. Veja 0141 e o A281.
 
 <details><summary>Gabarito</summary>
 
-**(B).** Dobrar o número de bits de `W` eleva `W` ao quadrado. O(n × W) é
-polinomial no **valor** de `W`, não no tamanho da entrada; por isso se diz
-**pseudopolinomial**. A versão de decisão da mochila é NP-completa (assunto
-0186). A tabela tem `n + 1` linhas, e a recuperação é O(n). Veja 0140.
+**(B).** Dobrar o número de bits de `W` eleva `W` ao quadrado. O(n × W) é polinomial no
+**valor** de `W`, não no tamanho da entrada. Por isso se diz **pseudopolinomial**. A
+versão de decisão da mochila é NP-completa (assunto 0186). A tabela tem `n + 1` linhas,
+e a recuperação é O(n). Veja 0140.
 
 </details>
 
@@ -3488,11 +2678,10 @@ long long formas(int n) {
 
 <details><summary>Gabarito</summary>
 
-**(D).** A primeira descida, `formas(20)`, `formas(19)`, ..., `formas(1)`,
-são 20 chamadas. Na volta, cada `n` de 2 a 20 faz a segunda chamada,
-`formas(n - 2)`, que acha a resposta pronta (ou é caso base): mais 19. Em
-geral, `2n - 1`. Sem o memo seriam 21.891 chamadas, e 10.946 é o valor de
-`formas(20)`. Veja 0138.
+**(D).** A primeira descida, `formas(20)`, `formas(19)`, ..., `formas(1)`, são 20
+chamadas. Na volta, cada `n` de 2 a 20 faz a segunda chamada, `formas(n - 2)`, que acha
+a resposta pronta (ou é caso base): são mais 19. Em geral, são `2n - 1` chamadas. Sem o
+memo seriam 21.891 chamadas. O 10.946 é o valor de `formas(20)`. Veja 0138.
 
 </details>
 
@@ -3515,12 +2704,11 @@ Marque a alternativa **CORRETA**.
 
 <details><summary>Gabarito</summary>
 
-**(A).** I é o critério do Cormen: a solução ótima é feita de soluções ótimas
-de subproblemas (**subestrutura ótima**) e esses subproblemas se repetem
-(**sobrepostos**). II é verdadeira: é por guardar o resultado que o custo cai
-de exponencial para polinomial. III é falsa: guardar os resultados é o
-que define a PD; o guloso é que decide sem olhar para trás (assunto 0133). Veja 0138 e
-0139.
+**(A).** I é o critério do Cormen: a solução ótima é feita de soluções ótimas de
+subproblemas (**subestrutura ótima**), e esses subproblemas se repetem
+(**sobrepostos**). II é verdadeira: é por guardar o resultado que o custo cai de
+exponencial para polinomial. III é falsa: guardar os resultados é o que define a PD.
+Quem decide sem rever o que já escolheu é o guloso (assunto 0133). Veja 0138 e 0139.
 
 </details>
 
@@ -3536,9 +2724,8 @@ programação dinâmica `dp[v] = 1 + min(dp[v - moeda])`. Então:
 
 <details><summary>Gabarito</summary>
 
-**(C).** O guloso faz 4 + 1 + 1 (três moedas); a PD acha 3 + 3 (duas). A PD
-nunca perde para o guloso, porque testa todas as últimas moedas. Veja 0133
-e 0139.
+**(C).** O guloso faz 4 + 1 + 1 (três moedas), e a PD acha 3 + 3 (duas). A PD nunca
+perde para o guloso, porque testa todas as últimas moedas. Veja 0133 e 0139.
 
 </details>
 
@@ -3553,9 +2740,9 @@ uma letra, custo 1 cada) entre `TERRA` e `TORTA`?
 
 <details><summary>Gabarito</summary>
 
-**(E).** As palavras têm o mesmo tamanho e diferem em duas posições: troca
-o E por O e o segundo R por T. Não dá com 1, porque uma operação só muda
-uma posição (ou o tamanho). Veja 0142.
+**(E).** As palavras têm o mesmo tamanho e diferem em duas posições: troque o E por O e
+o segundo R por T. Não dá com 1, porque uma operação só muda uma posição (ou o tamanho).
+Veja 0142.
 
 </details>
 
@@ -3583,10 +2770,10 @@ for (int i = 0; i < 2; i++) {
 
 <details><summary>Gabarito</summary>
 
-**(B).** Com `c` **subindo**, `g[c - peso[i]]` já pode conter o próprio
-item `i`, e cada item vale quantas vezes couber: é a mochila **ilimitada**.
-O melhor é 2 + 2 + 3 (3 + 3 + 5 = 11). Com o laço descendo (mochila 0/1),
-seria 8 (os dois itens, uma vez cada). Veja 0140 e o A279.
+**(B).** Com `c` **subindo**, `g[c - peso[i]]` já pode conter o próprio item `i`. Então
+cada item entra quantas vezes couber: é a mochila **ilimitada**. O melhor é 2 + 2 + 3 (3
++ 3 + 5 = 11). Com o laço descendo (mochila 0/1), seria 8 (os dois itens, uma vez cada).
+Veja 0140 e o A279.
 
 </details>
 
@@ -3611,9 +2798,9 @@ Marque a alternativa **CORRETA**.
 
 <details><summary>Gabarito</summary>
 
-**(D).** I é falsa: as duas têm o mesmo custo assintótico; a memoização só
-paga o frame de cada chamada (e pode estourar a pilha). II, III e IV são
-verdadeiras. Veja 0138.
+**(D).** I é falsa: as duas têm o mesmo custo assintótico. A memoização só paga a mais o
+quadro de cada chamada (e pode estourar a pilha). II, III e IV são verdadeiras. Veja
+0138.
 
 </details>
 

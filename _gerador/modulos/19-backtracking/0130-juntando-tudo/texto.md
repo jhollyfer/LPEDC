@@ -1,63 +1,60 @@
 ## 0130 · Juntando tudo
 
-O sudoku junta tudo o que o módulo mostrou num problema que muita gente
-resolve no papel. A grade tem 9 × 9 casas, algumas já preenchidas. O objetivo
-é completar as vazias com dígitos de 1 a 9 sem repetir nenhum dígito numa
-linha, numa coluna ou numa das nove caixas 3 × 3 em que a grade se divide.
-Problemas assim, em que se procura uma atribuição de valores que respeite um
-conjunto de regras, se chamam **problemas de satisfação de restrições**, e o
-backtracking é a forma natural de atacá-los (DEITEL; DEITEL, 2011).
+O sudoku usa tudo o que o módulo mostrou, num problema que muita gente resolve no papel.
+A grade tem 9 × 9 casas, algumas já preenchidas. O objetivo é completar as vazias com
+dígitos de 1 a 9. Nenhum dígito pode se repetir numa linha, numa coluna ou numa das nove
+caixas 3 × 3 em que a grade se divide. Um problema assim, em que você procura valores
+que respeitem um conjunto de regras, se chama **problema de satisfação de restrições**.
+O backtracking é o jeito natural de resolver esse tipo de problema
+(DEITEL; DEITEL, 2011).
 
-A grade vira uma matriz `int g[9][9]`, com 0 marcando a casa vazia. Para o
-backtracking, cada casa vazia é uma decisão com 9 opções, e a
-árvore de decisões tem um nível por casa vazia (DEITEL; DEITEL, 2011). Com 51
-casas vazias, a força bruta pura teria 9⁵¹ folhas, um número impossível de
-percorrer. A poda é o que torna o problema viável.
+A grade vira uma matriz `int g[9][9]`, com 0 marcando a casa vazia. Para o backtracking,
+cada casa vazia é uma decisão com 9 opções. A árvore de decisões tem um nível por casa
+vazia (DEITEL; DEITEL, 2011). Com 51 casas vazias, a força bruta teria 9⁵¹ folhas, um
+número grande demais para testar. É a poda que torna o problema viável.
 
-A poda é a própria regra do jogo: um dígito que já aparece na linha, na
-coluna ou na caixa da casa não pode entrar. Para testar isso sem varrer a
-grade, o programa usa **vetores de marcação**, como os das N-rainhas no
-assunto 0128. `na_linha[l][d]` diz se o dígito `d` já está na linha `l`;
-`na_coluna[c][d]` faz o mesmo para a coluna `c`; e `na_caixa[b][d]`, para a
-caixa `b`. O teste vira três leituras, em O(1) (WIRTH, 1989). Os vetores têm 10
-posições por linha, e o índice 0 fica sem uso, para que o próprio dígito sirva
-de índice.
+A poda é a própria regra do jogo: um dígito que já aparece na linha, na coluna ou na
+caixa da casa não pode entrar. Para testar isso sem passar pela grade toda, o programa
+usa **vetores de marcação**, como os das N-rainhas no assunto 0128. São três:
+`na_linha[l][d]` diz se o dígito `d` já está na linha `l`, `na_coluna[c][d]` faz o mesmo
+para a coluna `c`, e `na_caixa[b][d]`, para a caixa `b`. O teste vira três leituras e
+custa O(1) (WIRTH, 1989). Os vetores têm 10 posições por linha, e o índice 0 fica sem
+uso. Assim o próprio dígito serve de índice.
 
-Falta numerar as caixas. As linhas 0 a 2 formam a primeira faixa de caixas, as
-linhas 3 a 5 a segunda e as 6 a 8 a terceira; o mesmo vale para as colunas. A
-divisão inteira `l / 3` dá a faixa da linha e `c / 3` dá a faixa da coluna, e a
-casa `(l, c)` fica na caixa `b = (l / 3) * 3 + c / 3`, um número de 0 a 8. A
-casa (4, 7), por exemplo, está na caixa `1 * 3 + 2 = 5`.
+Falta numerar as caixas. As linhas 0 a 2 formam a primeira faixa de caixas, as linhas 3
+a 5 a segunda e as 6 a 8 a terceira. O mesmo vale para as colunas. A divisão inteira
+`l / 3` dá a faixa da linha, e `c / 3` dá a faixa da coluna. Então a casa `(l, c)` fica
+na caixa `b = (l / 3) * 3 + c / 3`, um número de 0 a 8. A casa (4, 7), por exemplo, está
+na caixa `1 * 3 + 2 = 5`.
 
-A função `resolve(k)` percorre as casas em ordem de leitura, da esquerda para
-a direita e de cima para baixo. A casa número `k`, de 0 a 80, fica na linha
-`k / 9` e na coluna `k % 9`. A função pula as casas já preenchidas e, na
-primeira vazia, tenta cada dígito que passa pela poda: **escreve e marca**,
-desce para `resolve(k + 1)` e, se não deu certo, **apaga e desmarca**
-(FEOFILOFF, 2009). Quando não sobra casa vazia, a grade está completa, e o
-`true` sobe pelas chamadas até o `main`.
+A função `resolve(k)` passa pelas casas em ordem de leitura, da esquerda para a direita
+e de cima para baixo. A casa número `k`, de 0 a 80, fica na linha `k / 9` e na coluna
+`k % 9`. Primeiro, a função pula as casas já preenchidas. Na primeira vazia, tenta cada
+dígito que passa pela poda: **escreve e marca**, desce para `resolve(k + 1)` e, se não
+deu certo, **apaga e desmarca** (FEOFILOFF, 2009). Quando não sobra casa vazia, a grade
+está completa, e o `true` sobe pelas chamadas até o `main`.
 
-A ordem em que as casas são decididas pesa muito. Ir em ordem de leitura é
-simples, mas escolher primeiro a casa com **menos** candidatos poda muito mais
-cedo: uma casa com uma opção só não gera ramo nenhum, e uma escolha errada é
-descoberta antes de a árvore crescer (ZIVIANI, 2010, cap. 2).
+A ordem em que você decide as casas pesa muito. Ir em ordem de leitura é simples. Mas
+escolher primeiro a casa com **menos** candidatos poda muito mais cedo. Uma casa com uma
+opção só não abre ramo nenhum. E uma escolha errada aparece antes de a árvore crescer
+(ZIVIANI, 2010, cap. 2).
 
-A grade do exemplo chega como texto, uma string por linha, com `.` para casa
-vazia. Para transformar o caractere `'7'` no número 7, o código faz
-`jogo[l][c] - '0'`. A conta funciona porque os caracteres de `'0'` a `'9'` são
-consecutivos na tabela de caracteres (assunto 0040): a distância entre `'7'` e
-`'0'` é exatamente 7 (KERNIGHAN; RITCHIE, 1989).
+A grade do exemplo chega como texto, uma string por linha, com `.` para casa vazia. Para
+transformar o caractere `'7'` no número 7, o código faz `jogo[l][c] - '0'`. A conta
+funciona porque os caracteres de `'0'` a `'9'` ficam um depois do outro na tabela de
+caracteres (assunto 0040). Então a distância entre `'7'` e `'0'` é exatamente 7
+(KERNIGHAN; RITCHIE, 1989).
 
 > [!WARNING]
-> No desfazer, as duas coisas voltam: `g[l][c] = 0` **e**
-> `marca(..., false)`. Sem o `g[l][c] = 0`, a casa fica com o último dígito
-> tentado e o `while` passa a tratá-la como **dada**: a grade sai errada.
+> No desfazer, as duas coisas voltam: `g[l][c] = 0` **e** `marca(..., false)`. Sem o
+> `g[l][c] = 0`, a casa fica com o último dígito tentado. Aí o `while` passa a tratar a
+> casa como **dada**, e a grade sai errada.
 
 {{exemplo}}
 
-Um jogo com 51 casas vazias, escrito como texto (`.` é casa vazia). Na casa
-(0, 1), a poda deixa só o 5 e o 7. O programa tenta o 5 e, só depois de muitos
-retrocessos, descobre que é o 7:
+Um jogo com 51 casas vazias, escrito como texto (`.` é casa vazia). Na casa (0, 1), a
+poda deixa só o 5 e o 7. O programa tenta o 5 primeiro. Só depois de muitos retrocessos
+ele descobre que o certo é o 7:
 
 {{ideia}}
 
@@ -146,8 +143,8 @@ int main(void) {
 // 2999 chamadas
 ```
 
-São 2999 chamadas; a força bruta testaria até 9⁵¹ preenchimentos. Escolher a
-casa com menos candidatos derruba este jogo para 64 chamadas (exemplo A260). O
-fluxograma é o esqueleto do módulo, com a regra do jogo no lugar da poda:
+São 2999 chamadas. A força bruta testaria até 9⁵¹ preenchimentos. Escolher a casa com
+menos candidatos reduz este jogo para 64 chamadas (exemplo A260). O fluxograma é o
+esqueleto do módulo, com a regra do jogo no lugar da poda:
 
 {{fluxograma}}

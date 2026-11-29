@@ -1,10 +1,10 @@
 # Módulo 20 · Divisão e conquista e algoritmos gulosos
 
-Duas técnicas de projeto. A **divisão e conquista** quebra o problema em
-pedaços do mesmo tipo e combina as respostas: potência rápida, inversões,
-subvetor máximo. A **estratégia gulosa** escolhe o melhor agora e nunca
-desfaz: troco, intervalos, mochila fracionária e Huffman. Depende da recursão
-e do merge sort (módulos 04 e 13) e do heap (módulo 14).
+Este módulo traz duas técnicas para projetar algoritmos. A **divisão e conquista**
+quebra o problema em pedaços do mesmo tipo e combina as respostas. Os exemplos são
+potência rápida, inversões e subvetor máximo. A **estratégia gulosa** escolhe o melhor
+agora e nunca desfaz. Os exemplos são troco, intervalos, mochila fracionária e Huffman.
+O módulo depende da recursão e do merge sort (módulos 04 e 13) e do heap (módulo 14).
 
 ## O que você vai aprender
 
@@ -18,19 +18,18 @@ e do merge sort (módulos 04 e 13) e do heap (módulo 14).
 
 ## Antes de começar
 
-Revise recursão (0032 e 0033), merge sort (0094), `qsort` (0050 e 0096), heap
-(0102) e arquivos binários (0068). Os custos usam as recorrências do módulo
-17 (0114 e 0115).
+Revise recursão (0032 e 0033), merge sort (0094), o `qsort` (0050 e 0096), heap (0102) e
+arquivos binários (0068). Os custos usam as recorrências do módulo 17 (0114 e 0115).
 
-Os dois últimos assuntos trazem um TAD (`huffman.h`, `compactador.h`); o
+Os dois últimos assuntos trazem um TAD (`huffman.h`, `compactador.h`). Por isso o
 comando compila junto o `.c` de apoio:
 
 ```bash
 gcc ~/LPEDC/material/A271.c ~/LPEDC/material/0136-huffman.c -o ~/LPEDC/material/A271 && ~/LPEDC/material/A271
 ```
 
-O último assunto cria arquivos de teste na pasta atual e os apaga no fim. Nos
-desenhos, verde é o escolhido, cinza o que ficou de fora e vermelho a escolha
+O último assunto cria arquivos de teste na pasta atual e apaga todos no fim. Nos
+desenhos, verde é o escolhido, cinza é o que ficou de fora e vermelho é a escolha
 errada.
 
 {{indice}}
@@ -53,11 +52,10 @@ pelo expoente escrito em binário.
 
 <details><summary>Resposta</summary>
 
-x¹⁰⁰: os expoentes visitados são 100, 50, 25, 12, 6, 3, 1 (e o 0 do caso
-base); três ímpares e quatro pares, **10** multiplicações. x¹²⁷: 127, 63, 31,
-15, 7, 3, 1, todos ímpares, **14**. A regra: número de bits do expoente +
-número de bits 1. 100 = 1100100₂ (7 bits, três 1): 7 + 3 = 10; 127 = 1111111₂:
-7 + 7 = 14.
+x¹⁰⁰: os expoentes visitados são 100, 50, 25, 12, 6, 3, 1 (e o 0 do caso base). São três
+ímpares e quatro pares, o que dá **10** multiplicações. x¹²⁷: 127, 63, 31, 15, 7, 3, 1,
+todos ímpares, o que dá **14**. A regra: some o número de bits do expoente com o número
+de bits 1. 100 = 1100100₂ (7 bits, três 1): 7 + 3 = 10. 127 = 1111111₂: 7 + 7 = 14.
 
 </details>
 
@@ -67,10 +65,10 @@ programa passa a contar.
 
 <details><summary>Resposta</summary>
 
-São **4** inversões: cada 2 com cada 1. Com `<`, a intercalação de `[2]` com
-`[2]` tira o da direita primeiro e soma 1, e o mesmo acontece com `[1]` e
-`[1]`: o programa conta **6**, dois pares de iguais tratados como fora de
-ordem. Dois valores iguais nunca formam inversão.
+São **4** inversões: cada 2 com cada 1. Com `<`, a intercalação de `[2]` com `[2]` tira
+o da direita primeiro e soma 1. O mesmo acontece com `[1]` e `[1]`. Então o programa
+conta **6**, porque trata dois pares de iguais como fora de ordem. Dois valores iguais
+nunca formam inversão.
 
 </details>
 
@@ -80,10 +78,10 @@ direita ou cruzando) dá a resposta na primeira chamada?
 
 <details><summary>Resposta</summary>
 
-A soma máxima é **6**, com `5 -1 2` (posições 2 a 4). Na primeira chamada, a
-esquerda (`3 -4 5 -1`) tem melhor trecho `5` (soma 5); a direita
-(`2 -6 4 1`), `4 1` (5); o cruzamento junta o melhor final da esquerda (`5 -1`,
-soma 4) com o melhor começo da direita (`2`): **6**. Ganha o caso que cruza.
+A soma máxima é **6**, com `5 -1 2` (posições 2 a 4). Na primeira chamada, a esquerda
+(`3 -4 5 -1`) tem como melhor trecho o `5` (soma 5). A direita (`2 -6 4 1`) tem o `4 1`
+(5). O cruzamento junta o melhor final da esquerda (`5 -1`, soma 4) com o melhor começo
+da direita (`2`): **6**. Ganha o caso que cruza.
 
 </details>
 
@@ -93,10 +91,10 @@ existindo um jeito de pagar?
 
 <details><summary>Resposta</summary>
 
-O guloso trava em **6, 8, 11 e 13**: ele pega a nota de 5 (ou de 10) e sobra
-R$ 1, que nenhuma nota paga. Mas 6 = 2 + 2 + 2, 8 = 2 + 2 + 2 + 2,
-11 = 5 + 2 + 2 + 2 e 13 = 5 + 2 + 2 + 2 + 2. R$ 1 e R$ 3 não têm solução
-nenhuma. Sem a "moeda de 1", o guloso não garante nem achar uma resposta.
+O guloso trava em **6, 8, 11 e 13**. Ele pega a nota de 5 (ou de 10) e sobra R$ 1, que
+nenhuma nota paga. Mas existe jeito de pagar: 6 = 2 + 2 + 2, 8 = 2 + 2 + 2 + 2, 11 = 5 +
+2 + 2 + 2 e 13 = 5 + 2 + 2 + 2 + 2. Já R$ 1 e R$ 3 não têm solução nenhuma. Sem a "moeda
+de 1", o guloso não garante nem achar uma resposta.
 
 </details>
 
@@ -107,10 +105,10 @@ maximiza o faturamento?
 
 <details><summary>Resposta</summary>
 
-Não. Ele escolhe [0, 5) e [5, 10): dois eventos, **R$ 600**. Aceitar só o
-[0, 10) rende **R$ 1000**. Com pesos, a seleção de intervalos deixa de ser
-gulosa: é um problema de programação dinâmica (módulo 21), em que cada
-pedido é "aceito" ou "recusado" e as duas opções são comparadas.
+Não. Ele escolhe [0, 5) e [5, 10): dois eventos, **R$ 600**. Aceitar só o [0, 10) rende
+**R$ 1000**. Com pesos, o guloso deixa de resolver a seleção de intervalos. Ela vira um
+problema de programação dinâmica (módulo 21): cada pedido é "aceito" ou "recusado", e o
+algoritmo compara as duas opções.
 
 </details>
 
@@ -120,10 +118,10 @@ mochila fracionária? E a 0/1?
 
 <details><summary>Resposta</summary>
 
-As razões são 10, 7, 6 e 4 R$/kg. Fracionária: os três primeiros inteiros (35
-kg, R$ 240) e 5/15 do último (R$ 20): **R$ 260**. A 0/1: os três primeiros dão
-R$ 240 com 35 kg, e nenhuma outra combinação que cabe passa disso (5 + 20 + 15
-dá R$ 230): **R$ 240**. A fracionária é sempre um teto para a 0/1.
+As razões são 10, 7, 6 e 4 R$/kg. Fracionária: entram os três primeiros inteiros (35 kg,
+R$ 240) e 5/15 do último (R$ 20), o que dá **R$ 260**. Na 0/1: os três primeiros dão
+R$ 240 com 35 kg, e nenhuma outra combinação que cabe passa disso (5 + 20 + 15 dá
+R$ 230). Então são **R$ 240**. O valor da fracionária é sempre um teto para o da 0/1.
 
 </details>
 
@@ -134,9 +132,9 @@ bits?
 <details><summary>Resposta</summary>
 
 Junções: M + P = 3; 3 + I = 7 (ou com o S, conforme o desempate); 7 + S = 11.
-Comprimentos: S 1 bit, I 2, M e P 3. Total: 4·1 + 4·2 + 1·3 + 2·3 = **21 bits**
-(a soma das junções: 3 + 7 + 11). O código fixo de 2 bits dá 11 · 2 = **22**.
-Com frequências parecidas, o Huffman ganha pouco.
+Comprimentos: S 1 bit, I 2, M e P 3. Total: 4·1 + 4·2 + 1·3 + 2·3 = **21 bits**, igual à
+soma das junções (3 + 7 + 11). O código fixo de 2 bits dá 11 · 2 = **22**. Quando as
+frequências são parecidas, o Huffman ganha pouco.
 
 </details>
 
@@ -146,10 +144,10 @@ para juntar os quatro? E se você juntar do maior para o menor?
 
 <details><summary>Resposta</summary>
 
-Guloso de Huffman (os dois menores primeiro): 10 + 20 = 30; 30 + 30 = 60;
-60 + 40 = 100. Total **190** mil. Do maior para o menor: 40 + 30 = 70;
-70 + 20 = 90; 90 + 10 = 100. Total **260** mil. O arquivo de 40 mil devia ser
-juntado por último, uma vez só.
+Com o guloso de Huffman (os dois menores primeiro): 10 + 20 = 30; 30 + 30 = 60; 60 + 40
+= 100. Total **190** mil. Do maior para o menor: 40 + 30 = 70; 70 + 20 = 90; 90 + 10 =
+100. Total **260** mil. O arquivo de 40 mil deve entrar por último, para ser juntado uma
+vez só.
 
 </details>
 
@@ -159,11 +157,11 @@ qualquer que seja a regra de desempate.
 
 <details><summary>Resposta</summary>
 
-Com k símbolos, a árvore pode virar uma "escada" de altura k - 1: para 5
-símbolos, **4 bits**. Frequências como **1, 1, 2, 3, 5** (Fibonacci) fazem
-isso: 1 + 1 = 2; os dois 2 (o nó novo e a folha) se juntam em 4, seja qual
-for o desempate; 3 + 4 = 7; 5 + 7 = 12. Os dois símbolos de frequência 1
-ficam a 4 arestas da raiz. É o caso do exercício E815, em tamanho menor.
+Com k símbolos, a árvore pode virar uma "escada" de altura k - 1. Para 5 símbolos, isso
+dá **4 bits**. Frequências como **1, 1, 2, 3, 5** (Fibonacci) produzem esse caso: 1 + 1
+= 2; os dois 2 (o nó novo e a folha) se juntam em 4, seja qual for o desempate; 3 + 4 =
+7; 5 + 7 = 12. Os dois símbolos de frequência 1 ficam a 4 arestas da raiz. É o caso do
+exercício E815, em tamanho menor.
 
 </details>
 
@@ -173,10 +171,9 @@ guloso escolhe?
 
 <details><summary>Resposta</summary>
 
-Ordenados pelo fim (já estão), o guloso aceita **[1, 3), [4, 7), [8, 10) e
-[11, 13)**: 4 palestras. Não dá para ter 5: os sete pedidos formam uma cadeia
-em que cada um se choca com o seguinte, e quaisquer 5 deles teriam dois
-vizinhos na cadeia.
+Ordenados pelo fim (já estão), o guloso aceita **[1, 3), [4, 7), [8, 10) e [11, 13)**: 4
+palestras. Não dá para ter 5. Os sete pedidos formam uma cadeia em que cada um se choca
+com o seguinte. Quaisquer 5 deles teriam dois vizinhos na cadeia, e vizinhos se chocam.
 
 </details>
 
@@ -233,9 +230,9 @@ int main(void) {
 
 <details><summary>Gabarito</summary>
 
-**B.** 3¹² = 531441. Os expoentes visitados são 12, 6, 3, 1 e 0. O 12 e o 6
-são pares (1 multiplicação cada) e o 3 e o 1 são ímpares (2 cada): 1 + 1 + 2 +
-2 = 6. O laço simples faria 11 multiplicações; o 1594323 é 3¹³. Veja 0131.
+**B.** 3¹² = 531441. Os expoentes visitados são 12, 6, 3, 1 e 0. O 12 e o 6 são pares (1
+multiplicação cada), e o 3 e o 1 são ímpares (2 cada): 1 + 1 + 2 + 2 = 6. O laço simples
+faria 11 multiplicações. O 1594323 é 3¹³. Veja 0131.
 
 </details>
 
@@ -251,10 +248,10 @@ numa variável. Qual passa a ser a recorrência e o custo?
 
 <details><summary>Gabarito</summary>
 
-**D.** São duas chamadas iguais com metade do expoente e trabalho constante
-fora delas: `a = 2`, `b = 2`, `f(n) = 1`. Como `n^(log₂ 2) = n` é maior,
-caso 1 do teorema mestre: Θ(n). O resultado continua certo, mas a vantagem da
-divisão e conquista some. Veja 0131 e 0115.
+**D.** São duas chamadas iguais com metade do expoente e trabalho constante fora delas:
+`a = 2`, `b = 2`, `f(n) = 1`. Como `n^(log₂ 2) = n` é maior que `f(n)`, vale o caso 1 do
+teorema mestre: Θ(n). O resultado continua certo, mas a vantagem da divisão e conquista
+some. Veja 0131 e 0115.
 
 </details>
 
@@ -285,10 +282,10 @@ contrário. O merge sort conta todas em O(n log n). Veja 0132.
 
 <details><summary>Gabarito</summary>
 
-**E.** `5 - 1 + 3 = 7`. Ir além custa: somar `-6 4 2` dá 7 de novo, e o `-3`
-do fim só tira. O `4 2` sozinho dá 6, e somar todos os positivos (14) não
-vale, porque o subvetor tem de ser contíguo. A divisão e conquista testa a
-melhor soma da esquerda, a da direita e a que cruza o meio. Veja 0132.
+**E.** `5 - 1 + 3 = 7`. Ir além não ajuda: somar `-6 4 2` dá 7 de novo, e o `-3` do fim
+só diminui. O `4 2` sozinho dá 6. Somar todos os positivos (14) não vale, porque o
+subvetor tem de ser contíguo, quer dizer, formado por posições seguidas. A divisão e
+conquista testa a melhor soma da esquerda, a da direita e a que cruza o meio. Veja 0132.
 
 </details>
 
@@ -304,10 +301,9 @@ número de moedas?
 
 <details><summary>Gabarito</summary>
 
-**D.** Para 11, o guloso dá 9 + 1 + 1 (três moedas), e o ótimo é 6 + 5 (duas).
-Nos outros, ele acerta: 6 e 9 são uma moeda; 10 = 9 + 1 e 15 = 9 + 6 são duas,
-o mínimo. Um contraexemplo basta para mostrar que o sistema não é canônico.
-Veja 0133.
+**D.** Para 11, o guloso dá 9 + 1 + 1 (três moedas), e o ótimo é 6 + 5 (duas). Nos
+outros, ele acerta: 6 e 9 são uma moeda, e 10 = 9 + 1 e 15 = 9 + 6 são duas, o mínimo.
+Um contraexemplo basta para mostrar que o sistema não é canônico. Veja 0133.
 
 </details>
 
@@ -323,10 +319,10 @@ que aceita primeiro quem **termina** mais cedo escolhe quantos pedidos?
 
 <details><summary>Gabarito</summary>
 
-**C.** Em ordem de fim: `[8,10)` entra; `[9,11)` choca; `[10,12)` entra;
-`[11,13)` choca; `[13,14)` entra; `[12,15)` e `[9,16)` chocam; `[14,17)`
-entra; `[15,18)` choca. São 4, e testando os 2⁹ subconjuntos não há escolha
-com 5. É o `GREEDY-ACTIVITY-SELECTOR` do Cormen. Veja 0134.
+**C.** Em ordem de fim: `[8,10)` entra; `[9,11)` choca; `[10,12)` entra; `[11,13)`
+choca; `[13,14)` entra; `[12,15)` e `[9,16)` chocam; `[14,17)` entra; `[15,18)` choca.
+São 4. Testando os 2⁹ subconjuntos, não há escolha com 5. É o `GREEDY-ACTIVITY-SELECTOR`
+do Cormen. Veja 0134.
 
 </details>
 
@@ -342,10 +338,10 @@ mochila **fracionária** e na mochila **0/1**?
 
 <details><summary>Gabarito</summary>
 
-**A.** Valor por quilo: W 8, Y 6, X 5, Z 4. A fracionária leva W, Y e X
-inteiros (40 kg, R$ 240) e 5 kg de Z (um quarto, R$ 20): R$ 260. Na 0/1, Z não
-pode ser partido, e o melhor que cabe em 45 kg é W + X + Y = R$ 240. O
-guloso pela razão é ótimo só na fracionária. Veja 0135.
+**A.** Valor por quilo: W 8, Y 6, X 5, Z 4. A fracionária leva W, Y e X inteiros (40 kg,
+R$ 240) e 5 kg de Z (um quarto, R$ 20): R$ 260. Na 0/1, Z não pode ser partido, e o
+melhor que cabe em 45 kg é W + X + Y = R$ 240. O guloso pela razão só é ótimo na
+fracionária. Veja 0135.
 
 </details>
 
@@ -360,9 +356,9 @@ tem a mensagem codificada com o código de Huffman?
 
 <details><summary>Gabarito</summary>
 
-**C.** Junções: S2 + Q3 = 5; 5 + R6 = 11; P10 + 11 = 21; T15 + 21 = 36. O total
-é a soma dos nós internos: 5 + 11 + 21 + 36 = 73. As profundidades são T 1,
-P 2, R 3, Q 4 e S 4: 15 + 20 + 18 + 12 + 8 = 73. Com código fixo de 3 bits
+**C.** Junções: S2 + Q3 = 5; 5 + R6 = 11; P10 + 11 = 21; T15 + 21 = 36. O total é a soma
+dos nós internos: 5 + 11 + 21 + 36 = 73. A conta pelas profundidades dá o mesmo. Elas
+são T 1, P 2, R 3, Q 4 e S 4: 15 + 20 + 18 + 12 + 8 = 73. Com código fixo de 3 bits
 seriam 36 × 3 = 108. Veja 0136.
 
 </details>
@@ -388,10 +384,10 @@ Marque a alternativa **CORRETA**.
 
 <details><summary>Gabarito</summary>
 
-**B.** I e II são verdadeiras. III é falsa: subestrutura ótima sozinha não
-basta, e a mochila 0/1 tem e pede programação dinâmica; o guloso precisa
-também da propriedade da escolha gulosa. IV é falsa: o intervalo mais curto
-pode bloquear dois intervalos compridos que caberiam; o que funciona é o que
+**B.** I e II são verdadeiras. III é falsa: subestrutura ótima sozinha não basta. A
+mochila 0/1 tem subestrutura ótima e mesmo assim pede programação dinâmica. O guloso
+precisa também da propriedade da escolha gulosa. IV é falsa: o intervalo mais curto pode
+bloquear dois intervalos compridos que caberiam juntos. O critério que funciona é o que
 termina primeiro. Veja 0133, 0134 e 0135.
 
 </details>
@@ -414,11 +410,10 @@ Marque a alternativa **CORRETA**.
 
 <details><summary>Gabarito</summary>
 
-**E.** As três recorrências estão certas. I: `n^(log₂ 7) ≈ n^2,81` é
-polinomialmente maior que `n²`, caso 1 do teorema mestre; o método escolar,
-com 8 multiplicações de metades, dá Θ(n³). II: caso 2 com `a = 1`. III: caso 2
-com `a = b = 2`, e o merge sort não depende da ordem da entrada. Veja 0115 e
-0131.
+**E.** As três recorrências estão certas. I: `n^(log₂ 7) ≈ n^2,81` é polinomialmente
+maior que `n²`, então vale o caso 1 do teorema mestre. O método escolar, com 8
+multiplicações de metades, dá Θ(n³). II: caso 2 com `a = 1`. III: caso 2 com
+`a = b = 2`, e o merge sort não depende da ordem da entrada. Veja 0115 e 0131.
 
 </details>
 

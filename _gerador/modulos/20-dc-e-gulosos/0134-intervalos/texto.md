@@ -1,67 +1,67 @@
 ## 0134 · Seleção de intervalos
 
-A quadra do condomínio atende uma reserva por vez, e no sábado chegaram
-nove pedidos, cada um com hora de início e de fim. Alguns horários se
-chocam. O síndico quer aceitar o **maior número possível** de pedidos, sem
-dois na quadra ao mesmo tempo. Quais ele aceita?
+A quadra do condomínio atende uma reserva por vez. No sábado chegaram nove pedidos, cada
+um com hora de início e de fim, e alguns horários se chocam. O síndico quer aceitar o
+**maior número possível** de pedidos, sem dois na quadra ao mesmo tempo. O problema é
+decidir quais ele aceita.
 
-Esse é um problema clássico de escalonamento. Na **seleção de atividades**,
-você recebe um conjunto de intervalos `[início, fim)` e quer o maior
-subconjunto deles sem sobreposição (CORMEN et al., 2024, cap. 15). O mesmo
-problema aparece com salas de reunião, com uma máquina que roda uma tarefa
-por vez e com a grade de um canal de TV.
+Esse é um problema clássico de escalonamento, quer dizer, de decidir quem usa um recurso
+e quando. Na **seleção de atividades**, você recebe um conjunto de intervalos
+`[início, fim)` e quer o maior subconjunto deles sem sobreposição
+(CORMEN et al., 2024, cap. 15). O mesmo problema aparece com salas de reunião, com uma
+máquina que roda uma tarefa por vez e com a grade de um canal de TV.
 
-Testar todos os subconjuntos (assunto 0125) resolve, mas custa O(2ⁿ): são 512
-casos para nove pedidos e mais de um bilhão para trinta. Um guloso (assunto
-0133) ordena os pedidos uma vez e decide cada um numa passada. A dúvida é o critério.
-Aceitar primeiro quem começa mais cedo parece justo. Aceitar primeiro o
-pedido mais curto parece econômico. Aceitar primeiro quem termina mais cedo
-parece estranho, e é o único que funciona sempre.
+Testar todos os subconjuntos (assunto 0125) resolve, mas custa O(2ⁿ): são 512 casos para
+nove pedidos e mais de um bilhão para trinta. Um guloso (assunto 0133) ordena os pedidos
+uma vez e decide cada um numa passada. Falta escolher o critério. Aceitar primeiro quem
+começa mais cedo parece justo. Aceitar primeiro o pedido mais curto parece econômico.
+Aceitar primeiro quem termina mais cedo parece estranho, mas é o único dos três que
+funciona sempre.
 
-O motivo é simples de ver. O pedido que termina primeiro **devolve a quadra
-mais cedo** e deixa o maior pedaço do dia livre para os outros (CORMEN et
-al., 2024, cap. 15). Quem começa cedo pode ocupar a quadra o dia inteiro. Um
-pedido curto pode cair bem no meio de dois outros que cabiam juntos.
+O motivo: o pedido que termina primeiro **devolve a quadra mais cedo** e deixa o maior
+pedaço do dia livre para os outros (CORMEN et al., 2024, cap. 15). Já quem começa cedo
+pode ocupar a quadra o dia inteiro. E um pedido curto pode cair bem no meio de dois
+outros que cabiam juntos.
 
-A prova é uma troca, como no troco (assunto 0133). Pegue uma escolha ótima qualquer
-e olhe o primeiro pedido dela. Troque-o pelo pedido que termina mais cedo
-de todos. Esse termina antes ou junto, então não choca com nenhum dos
-seguintes, e a escolha continua com o mesmo tamanho. Logo existe uma
-solução ótima que começa pela escolha gulosa. Kleinberg e Tardos chamam esse
-raciocínio de "ficar à frente": a cada passo, o guloso termina no máximo na
-mesma hora que qualquer outra solução (KLEINBERG; TARDOS, 2006, cap. 4).
+A prova é uma troca, como no troco (assunto 0133). Pegue uma escolha ótima qualquer e
+olhe o primeiro pedido dela. Troque esse pedido pelo que termina mais cedo de todos. O
+novo termina antes ou junto, então não choca com nenhum dos seguintes, e a escolha
+continua com o mesmo tamanho. Por isso existe uma solução ótima que começa pela escolha
+gulosa. Kleinberg e Tardos chamam esse raciocínio de "ficar à frente": a cada passo, o
+guloso termina no máximo na mesma hora que qualquer outra solução
+(KLEINBERG; TARDOS, 2006, cap. 4).
 
-O algoritmo, que o Cormen chama de `GREEDY-ACTIVITY-SELECTOR`, tem três
-partes. Primeiro, ordene os pedidos pela hora de fim. Depois, guarde numa
-variável `livre_em` a hora em que a quadra fica livre, começando em 0. Por
-fim, percorra os pedidos em ordem: se o pedido começa em `livre_em` ou
-depois, aceite e mova `livre_em` para o fim dele; senão, recuse (CORMEN et
-al., 2024, cap. 15).
+O algoritmo, que o Cormen chama de `GREEDY-ACTIVITY-SELECTOR`, tem três passos
+(CORMEN et al., 2024, cap. 15):
 
-O custo é dominado pela ordenação, O(n log n). A passada que decide é O(n),
-porque olha cada pedido uma vez. Comparado com O(2ⁿ) de testar todos os
-subconjuntos, a diferença é enorme já para poucas dezenas de pedidos
+1. Ordene os pedidos pela hora de fim.
+2. Guarde numa variável `livre_em` a hora em que a quadra fica livre, começando em 0.
+3. Passe pelos pedidos em ordem. Se o pedido começa em `livre_em` ou depois, aceite e
+   mova `livre_em` para o fim dele. Senão, recuse.
+
+A parte mais cara é a ordenação, O(n log n), e é ela que define o custo total. A passada
+que decide é O(n), porque olha cada pedido uma vez. Comparado com o O(2ⁿ) de testar
+todos os subconjuntos, a diferença é enorme já para poucas dezenas de pedidos
 (CORMEN et al., 2024, cap. 15).
 
-Um detalhe na comparação. Os intervalos são **semiabertos**: `[8, 10)`
-inclui as 8h e não inclui as 10h. Quem sai às 10h libera a quadra às 10h, e
-quem entra às 10h pode usá-la. Por isso o teste é `ini >= livre_em`, com o
-igual (CORMEN et al., 2024, cap. 15). Com `>`, a reserva das 10h às 11h
-seria recusada sem motivo.
+Um detalhe na comparação. Os intervalos são **semiabertos**: `[8, 10)` inclui as 8h e
+não inclui as 10h. Quem sai às 10h libera a quadra às 10h, e quem entra às 10h pode
+usar. Por isso o teste é `ini >= livre_em`, com o igual (CORMEN et al., 2024, cap. 15).
+Com `>`, a reserva das 10h às 11h seria recusada sem motivo.
 
 > [!WARNING]
-> Os outros critérios falham sem erro, só com resposta pior: "começa primeiro"
-> e "mais curto primeiro" rodam até o fim e aceitam menos pedidos.
+> Os outros critérios falham sem dar erro, só com resposta pior. "Começa primeiro" e
+> "mais curto primeiro" rodam até o fim e aceitam menos pedidos.
 
 {{exemplo}}
 
-Nove pedidos de reserva da quadra do condomínio no sábado. No desenho, verdes
-foram aceitos e cinzas chocaram com alguém aceito. O pedido da Iara (7h às 17h)
-seria o primeiro pelo critério "começa antes":
+Nove pedidos de reserva da quadra do condomínio no sábado. No desenho, os verdes foram
+aceitos e os cinzas chocaram com alguém aceito. O pedido da Iara (7h às 17h) seria o
+primeiro pelo critério "começa antes":
 
 {{ideia}}
 
-Os pedidos são structs, ordenados com `qsort` (assunto 0096) pelo fim. A comparação
+Os pedidos são structs, ordenados pelo fim com o `qsort` (assunto 0096). A comparação
 usa `(x > y) - (x < y)`, que não estoura como a subtração:
 
 ```c
@@ -117,8 +117,8 @@ int main(void) {
 // Reservas aceitas: 5 de 9
 ```
 
-"Começa primeiro" aceitaria a Iara e depois só o Hugo: 1 pedido em vez de 5.
-Depois da ordenação, o laço tem uma pergunta só; o caminho marcado mostra a
-Ana aceita e o Bruno recusado:
+"Começa primeiro" aceitaria a Iara e depois só o Hugo: 1 pedido em vez de 5. Depois da
+ordenação, o laço tem uma pergunta só. O caminho marcado mostra a Ana aceita e o Bruno
+recusado:
 
 {{fluxograma}}

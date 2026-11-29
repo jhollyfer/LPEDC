@@ -1,8 +1,8 @@
 ## 0138 · Memoização
 
-Você vai subir 35 degraus a pé, de um em um ou de dois em dois. De quantos
-jeitos diferentes dá para chegar ao topo? Contar na mão é impossível, e a
-pergunta esconde a ideia que guia o módulo inteiro.
+Você vai subir 35 degraus a pé, de um em um ou de dois em dois. A pergunta é: de quantos
+jeitos diferentes dá para chegar ao topo? Não dá para contar na mão. A ideia que resolve
+essa conta é a mesma que o módulo inteiro usa.
 
 Pense no **último passo**. Para pisar no degrau `n`, você veio do degrau
 `n - 1`, com um passo simples, ou do `n - 2`, com um passo duplo. Então o
@@ -10,35 +10,33 @@ número de jeitos de chegar a `n` é a soma dos jeitos de chegar a cada um
 desses dois: `formas(n) = formas(n - 1) + formas(n - 2)`, com `formas(0) =
 formas(1) = 1`. É a recorrência de Fibonacci, que você viu no assunto 0033.
 
-Escrita como recursão pura, essa função é **exponencial**. `formas(35)` faz
-quase 30 milhões de chamadas, porque `formas(33)` é calculada duas vezes,
-`formas(32)` três, e assim por diante, numa avalanche de contas repetidas
-(TENENBAUM; LANGSAM; AUGENSTEIN, 1995, cap. 3). E só existem 36 perguntas
-diferentes, de `formas(0)` a `formas(35)`. O desperdício é refazer conta
-pronta. A saída é **anotar cada resposta na primeira vez e consultar nas
-próximas**, como quem cola um lembrete na geladeira.
+Escrita como recursão pura, essa função é **exponencial**. `formas(35)` faz quase 30
+milhões de chamadas. O motivo: `formas(33)` é calculada duas vezes, `formas(32)` três, e
+assim por diante, com cada vez mais contas repetidas
+(TENENBAUM; LANGSAM; AUGENSTEIN, 1995, cap. 3). Mas só existem 36 perguntas diferentes,
+de `formas(0)` a `formas(35)`. O desperdício é refazer conta pronta. A solução é
+**anotar cada resposta na primeira vez e consultar nas próximas**, como quem cola um
+lembrete na geladeira.
 
-Essa é a **programação dinâmica** (PD): resolver um problema combinando as
-respostas de **subproblemas que se repetem**, calculando cada um uma vez só
-(CORMEN et al., 2024, cap. 14). O nome engana. "Programação" aqui não quer
-dizer escrever código; quer dizer planejamento, preencher uma tabela, no
-sentido antigo da palavra.
+Essa é a **programação dinâmica** (PD): resolver um problema combinando as respostas de
+**subproblemas que se repetem**, calculando cada um uma vez só
+(CORMEN et al., 2024, cap. 14). O nome confunde. "Programação" aqui não quer dizer
+escrever código. Quer dizer planejamento, preencher uma tabela, que é o sentido antigo
+da palavra.
 
-A PD exige duas condições do problema. A primeira é a **subestrutura
-ótima**: a resposta do problema sai das respostas ótimas de problemas
-menores do mesmo tipo (CORMEN et al., 2024, cap. 14). Nos degraus, a resposta
-de `n` sai das de `n - 1` e `n - 2`. A segunda é ter **subproblemas
-sobrepostos**: os problemas menores **se repetem** ao longo da recursão
-(CORMEN et al., 2024, cap. 14). É ela que separa a PD da divisão e conquista
-(assunto 0131). As metades do merge sort nunca se repetem, e guardar a resposta
-delas não economizaria nada.
+A PD exige duas condições do problema. A primeira é a **subestrutura ótima**: a resposta
+do problema sai das respostas ótimas de problemas menores do mesmo tipo
+(CORMEN et al., 2024, cap. 14). Nos degraus, a resposta de `n` sai das de `n - 1` e
+`n - 2`. A segunda é ter **subproblemas sobrepostos**: os problemas menores
+**se repetem** ao longo da recursão (CORMEN et al., 2024, cap. 14). É essa segunda
+condição que separa a PD da divisão e conquista (assunto 0131). As metades do merge sort
+nunca se repetem, então guardar a resposta delas não economizaria nada.
 
-Há dois jeitos de anotar. Na **memoização** (de *memo*, lembrete), você
-mantém a recursão como está e acrescenta um vetor `memo[]`. Antes de
-calcular, a função consulta o vetor; se a resposta já está lá, devolve na
-hora; se não, calcula, anota e devolve. Ela resolve de **cima para baixo**
-(*top-down*): parte do problema grande e desce só até os subproblemas de
-que precisa (LINTZMAYER; MOTA, 2023).
+Há dois jeitos de anotar. Na **memoização** (de *memo*, lembrete), você mantém a
+recursão como está e acrescenta um vetor `memo[]`. Antes de calcular, a função consulta
+o vetor. Se a resposta já está lá, devolve na hora. Se não está, calcula, anota e
+devolve. Ela resolve de **cima para baixo** (*top-down*): parte do problema grande e
+desce só até os subproblemas de que precisa (LINTZMAYER; MOTA, 2023).
 
 ```c
 long long formas_memo(int n) {
@@ -49,37 +47,36 @@ long long formas_memo(int n) {
 }
 ```
 
-O outro jeito é a **tabela**. Você joga a recursão fora e enche um vetor
-num laço, do menor subproblema para o maior: `t[0]`, `t[1]`, depois `t[2]`
-a partir deles, e assim até `t[n]`. Ela resolve de **baixo para cima**
-(*bottom-up*): quando chega a vez de `t[i]`, tudo de que ele depende já está
-pronto (CORMEN et al., 2024, cap. 14). O Cormen chama as duas versões de
-*top-down with memoization* e *bottom-up method*.
+O outro jeito é a **tabela**. Você tira a recursão e enche um vetor num laço, do menor
+subproblema para o maior: `t[0]`, `t[1]`, depois `t[2]` a partir deles, e assim até
+`t[n]`. Ela resolve de **baixo para cima** (*bottom-up*): quando chega a vez de `t[i]`,
+tudo de que ele depende já está pronto (CORMEN et al., 2024, cap. 14). O Cormen chama as
+duas versões de *top-down with memoization* e *bottom-up method*.
 
-Com as anotações, `formas(35)` cai de 29.860.703 chamadas para 69 na
-memoização e 34 voltas de laço na tabela. A conta de custo vale para toda
-PD: **número de subproblemas × trabalho de cada um**. Aqui são 36
-subproblemas: os 2 casos base e 34 que custam uma soma cada. Dá O(n), contra
-o crescimento exponencial da recursão pura (TENENBAUM; LANGSAM; AUGENSTEIN,
-1995, cap. 3).
+Com as anotações, `formas(35)` cai de 29.860.703 chamadas para 69 na memoização e 34
+voltas de laço na tabela. A conta de custo vale para toda PD:
+**número de subproblemas × trabalho de cada um**. Aqui são 36 subproblemas: os 2 casos
+base e 34 que custam uma soma cada. Isso dá O(n), contra o crescimento exponencial da
+recursão pura (TENENBAUM; LANGSAM; AUGENSTEIN, 1995, cap. 3).
 
-As duas versões têm o mesmo custo de tempo, mas diferem na pilha. A
-memoização ainda é recursiva e empilha um frame por chamada aberta, então
-`formas_memo(100000)` estouraria a pilha. A tabela é um laço comum, sem
-chamadas (FEOFILOFF, 2009). A memoização ganha quando só uma parte dos
-subproblemas é necessária, porque ela calcula só essa parte.
+As duas versões têm o mesmo custo de tempo, mas usam a pilha de jeitos diferentes. A
+memoização ainda é recursiva e empilha um quadro por chamada aberta. Por isso
+`formas_memo(100000)` estouraria a pilha. A tabela é um laço comum, sem chamadas
+(FEOFILOFF, 2009). A memoização ganha quando você só precisa de uma parte dos
+subproblemas, porque ela calcula só essa parte.
 
 > [!WARNING]
-> O valor de "ainda não calculei" deve ser **impossível** como resposta (aqui,
-> `-1`). Com `0` e 0 sendo resposta válida, cada célula 0 é recalculada e o
-> tempo volta a ser exponencial, com a resposta certa.
+> O valor que quer dizer "ainda não calculei" tem de ser **impossível** como resposta
+> (aqui, `-1`). Se você usar `0` e 0 for uma resposta válida, cada célula 0 é
+> recalculada. O tempo volta a ser exponencial, mas a resposta continua certa, e por
+> isso o erro passa despercebido.
 
 {{exemplo}}
 
-Subir 35 degraus de um em um ou de dois em dois: pelo último passo,
-`formas(n) = formas(n - 1) + formas(n - 2)`, com `formas(0) = formas(1) = 1`.
-Com 5 degraus e memo, as chamadas verdes calculam e anotam, as amarelas acham
-a resposta pronta e o cinza deixa de existir:
+Subir 35 degraus de um em um ou de dois em dois. Pelo último passo,
+`formas(n) = formas(n - 1) + formas(n - 2)`, com `formas(0) = formas(1) = 1`. No
+desenho, com 5 degraus e memo, as chamadas verdes calculam e anotam, as amarelas acham a
+resposta pronta e o cinza deixa de existir:
 
 {{ideia}}
 
@@ -149,8 +146,8 @@ int main(void) {
 // tabela:        14930352 formas, 34 voltas no laço
 ```
 
-De 29.860.703 para 69 chamadas: 34 somas, O(n), contra O(1,6ⁿ) da recursão
-pura. No fluxograma, quem já está no memo volta sem chamar ninguém:
+O programa cai de 29.860.703 para 69 chamadas. São 34 somas, O(n), contra O(1,6ⁿ) da
+recursão pura. No fluxograma, quem já está no memo volta sem chamar ninguém:
 
 {{fluxograma}}
 

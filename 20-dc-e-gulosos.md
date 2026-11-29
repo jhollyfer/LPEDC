@@ -16,11 +16,11 @@
 > - [ ] Enfrentar os desafios do módulo
 > - [ ] Chefão: resolver as questões de prova do módulo sem consultar
 
-Duas técnicas de projeto. A **divisão e conquista** quebra o problema em
-pedaços do mesmo tipo e combina as respostas: potência rápida, inversões,
-subvetor máximo. A **estratégia gulosa** escolhe o melhor agora e nunca
-desfaz: troco, intervalos, mochila fracionária e Huffman. Depende da recursão
-e do merge sort (módulos 04 e 13) e do heap (módulo 14).
+Este módulo traz duas técnicas para projetar algoritmos. A **divisão e conquista**
+quebra o problema em pedaços do mesmo tipo e combina as respostas. Os exemplos são
+potência rápida, inversões e subvetor máximo. A **estratégia gulosa** escolhe o melhor
+agora e nunca desfaz. Os exemplos são troco, intervalos, mochila fracionária e Huffman.
+O módulo depende da recursão e do merge sort (módulos 04 e 13) e do heap (módulo 14).
 
 ## O que você vai aprender
 
@@ -34,19 +34,18 @@ e do merge sort (módulos 04 e 13) e do heap (módulo 14).
 
 ## Antes de começar
 
-Revise recursão (0032 e 0033), merge sort (0094), `qsort` (0050 e 0096), heap
-(0102) e arquivos binários (0068). Os custos usam as recorrências do módulo
-17 (0114 e 0115).
+Revise recursão (0032 e 0033), merge sort (0094), o `qsort` (0050 e 0096), heap (0102) e
+arquivos binários (0068). Os custos usam as recorrências do módulo 17 (0114 e 0115).
 
-Os dois últimos assuntos trazem um TAD (`huffman.h`, `compactador.h`); o
+Os dois últimos assuntos trazem um TAD (`huffman.h`, `compactador.h`). Por isso o
 comando compila junto o `.c` de apoio:
 
 ```bash
 gcc ~/LPEDC/material/A271.c ~/LPEDC/material/0136-huffman.c -o ~/LPEDC/material/A271 && ~/LPEDC/material/A271
 ```
 
-O último assunto cria arquivos de teste na pasta atual e os apaga no fim. Nos
-desenhos, verde é o escolhido, cinza o que ficou de fora e vermelho a escolha
+O último assunto cria arquivos de teste na pasta atual e apaga todos no fim. Nos
+desenhos, verde é o escolhido, cinza é o que ficou de fora e vermelho é a escolha
 errada.
 
 | # | Assunto |
@@ -62,74 +61,73 @@ errada.
 ---
 
 > [!NOTE]
-> Cada assunto é um capítulo: **Conceito** (a explicação), **Exemplos de uso** (programas que compilam sozinhos: rode com o comando abaixo de cada um e compare com a saída no fim do código) e **Exercícios** (cada um é um arquivo em `material/` com o esqueleto, as dicas e o espaço para a resposta; resoluções em `_respostas/20-dc-e-gulosos/`).
+> Cada assunto tem três partes: **Conceito** (a explicação), **Exemplo** (um programa que compila sozinho: rode e compare com a saída no fim do código) e **Exercícios** (cada um é um arquivo em `material/` com o esqueleto e o espaço para a resposta; resoluções em `_respostas/20-dc-e-gulosos/`).
 
 ## 0131 · Divisão e conquista
 
 ### Conceito
 
-Uma corrente no grupo da família: quem recebe a mensagem repassa para 3
-contatos. Quantas mensagens saem na rodada 20? A conta é 3²⁰, e o jeito
-óbvio é um laço que começa em 3 e multiplica por 3 mais 19 vezes. Funciona,
-mas o número de multiplicações cresce junto com o expoente. Para um expoente
-de 1 milhão, seria quase 1 milhão de voltas.
+Uma corrente no grupo da família: quem recebe a mensagem repassa para 3 contatos. Você
+quer saber quantas mensagens saem na rodada 20. A conta é 3²⁰. O jeito direto é um laço
+que começa em 3 e multiplica por 3 mais 19 vezes. Funciona, mas o número de
+multiplicações cresce junto com o expoente. Para um expoente de 1 milhão, seria quase 1
+milhão de voltas.
 
-Existe um atalho. 3²⁰ é 3¹⁰ vezes 3¹⁰: quem já sabe 3¹⁰ chega a 3²⁰ com uma
-única multiplicação. E 3¹⁰ é 3⁵ vezes 3⁵. E 3⁵ é 3² vezes 3² vezes 3, porque
-o expoente ímpar deixa sobrar um 3. A cada passo, o problema vira outro do
-mesmo tipo com metade do tamanho. É como dividir a arrumação de uma casa:
-cada cômodo é uma arrumação menor, e no fim a casa está arrumada porque cada
-cômodo está.
+Existe um atalho. 3²⁰ é 3¹⁰ vezes 3¹⁰. Então, se você já sabe 3¹⁰, chega a 3²⁰ com uma
+única multiplicação. Do mesmo jeito, 3¹⁰ é 3⁵ vezes 3⁵. E 3⁵ é 3² vezes 3² vezes 3,
+porque o expoente ímpar deixa sobrar um 3. A cada passo, o problema vira outro do mesmo
+tipo com metade do tamanho. É como dividir a arrumação de uma casa: cada cômodo é uma
+arrumação menor, e no fim a casa está arrumada porque cada cômodo está.
 
-Essa estratégia tem nome. A **divisão e conquista** (*divide and conquer*)
-resolve um problema quebrando-o em pedaços menores do mesmo tipo, resolvendo
-cada pedaço e juntando as respostas (CORMEN et al., 2024, cap. 4). Ela
-trabalha em três passos. **Dividir** quebra o problema em pedaços menores.
-**Conquistar** resolve cada pedaço chamando a própria função, ou seja, por
-recursão (assunto 0032). **Combinar** junta as respostas dos pedaços na
-resposta do todo (CORMEN et al., 2024, cap. 4).
+A **divisão e conquista** (*divide and conquer*) resolve um problema assim: quebra em
+pedaços menores do mesmo tipo, resolve cada pedaço e junta as respostas
+(CORMEN et al., 2024, cap. 4). São três passos, nesta ordem:
 
-A recursão precisa parar em algum lugar. O pedaço pequeno o bastante para
-ser resolvido direto, sem dividir de novo, é o **caso base** (ZIVIANI, 2010,
-cap. 2). Na potência, o caso base é `n == 0`, porque qualquer x⁰ vale 1.
-Sem ele, a função cortaria o expoente para sempre e a pilha estouraria.
+1. **Dividir**: quebrar o problema em pedaços menores.
+2. **Conquistar**: resolver cada pedaço chamando a própria função, quer dizer, por
+   recursão (assunto 0032).
+3. **Combinar**: juntar as respostas dos pedaços na resposta do todo
+   (CORMEN et al., 2024, cap. 4).
 
-Na potência rápida, dividir é cortar o expoente ao meio e combinar é elevar
-o resultado ao quadrado. Se o expoente é ímpar, a divisão inteira perde uma
-unidade, e a combinação multiplica mais um `x` para compensar: xⁿ =
-(x^(n/2))², com um `x` a mais quando `n` é ímpar (LINTZMAYER; MOTA, 2023).
-Com `n = 5`, a chamada calcula x², eleva ao quadrado (x⁴) e multiplica por
-`x` (x⁵).
+A recursão precisa parar em algum ponto. O **caso base** é o pedaço pequeno o bastante
+para ser resolvido direto, sem dividir de novo (ZIVIANI, 2010, cap. 2). Na potência, o
+caso base é `n == 0`, porque qualquer x⁰ vale 1. Sem ele, a função cortaria o expoente
+para sempre, e a pilha estouraria.
 
-Você já viu essa estratégia em outros lugares, só que com o esforço em
-pontos diferentes. O merge sort (assunto 0094) divide sem esforço, ao meio, e
-gasta o trabalho na combinação, a intercalação. O quick sort (assunto 0095)
-gasta o trabalho na divisão, a partição, e não precisa combinar nada. A busca
-binária (assunto 0090) divide e descarta uma das metades (FEOFILOFF,
-2009). Ao estudar um algoritmo desse tipo, pergunte onde está o trabalho.
+Na potência rápida, dividir é cortar o expoente ao meio, e combinar é elevar o resultado
+ao quadrado. Se o expoente é ímpar, a divisão inteira perde uma unidade. Para compensar,
+a combinação multiplica mais um `x`. A fórmula é xⁿ = (x^(n/2))², com um `x` a mais
+quando `n` é ímpar (LINTZMAYER; MOTA, 2023). Por exemplo, com `n = 5`, a chamada calcula
+x², eleva ao quadrado (x⁴) e multiplica por `x` (x⁵).
 
-O custo sai de uma recorrência. Cada chamada da potência faz uma chamada
-com metade do expoente e mais um trabalho constante: T(n) = T(n/2) + O(1).
-Pelo teorema mestre (assunto 0115), isso dá **O(log n)**. Para n = 1 milhão,
-são uns 20 níveis de recursão contra 1 milhão de voltas do laço (CORMEN et
-al., 2024, cap. 4).
+Você já viu essa estratégia em outros assuntos. O que muda de um para outro é onde fica
+o trabalho. O merge sort (assunto 0094) divide sem esforço, ao meio, e gasta o trabalho
+na combinação, que é a intercalação. O quick sort (assunto 0095) gasta o trabalho na
+divisão, que é a partição, e não precisa combinar nada. A busca binária (assunto 0090)
+divide e descarta uma das metades (FEOFILOFF, 2009). Ao estudar um algoritmo desse tipo,
+procure onde está o trabalho: na divisão ou na combinação.
 
-Há uma condição para a estratégia compensar: os pedaços **não podem se
-repetir**. Se dois pedaços diferentes pedem a mesma sub-resposta, a
-recursão a calcula de novo a cada vez, e o tempo explode (ZIVIANI, 2010,
-cap. 2). Quando os pedaços se repetem, a ferramenta certa é a programação
-dinâmica, do módulo 21.
+O custo sai de uma **recorrência**, quer dizer, uma fórmula que dá o custo de um tamanho
+a partir do custo de tamanhos menores. Cada chamada da potência faz uma chamada com
+metade do expoente e mais um trabalho constante: T(n) = T(n/2) + O(1). Pelo teorema
+mestre (assunto 0115), isso dá **O(log n)**. Para n = 1 milhão, são uns 20 níveis de
+recursão, contra 1 milhão de voltas do laço (CORMEN et al., 2024, cap. 4).
+
+A estratégia só compensa com uma condição: os pedaços **não podem se repetir**. Se dois
+pedaços diferentes pedem a mesma sub-resposta, a recursão calcula essa sub-resposta de
+novo a cada vez, e o tempo cresce demais (ZIVIANI, 2010, cap. 2). Quando os pedaços se
+repetem, use a programação dinâmica, do módulo 21.
 
 > [!WARNING]
-> `return potencia(x, n / 2) * potencia(x, n / 2);` dá o resultado certo, mas
-> faz **duas** chamadas por nível: T(n) = 2T(n/2) + O(1), que é O(n). Guarde a
-> metade numa variável.
+> `return potencia(x, n / 2) * potencia(x, n / 2);` dá o resultado certo, mas faz
+> **duas** chamadas por nível. O custo vira T(n) = 2T(n/2) + O(1), que é O(n). Guarde a
+> metade numa variável e use a variável duas vezes.
 
-### Exemplos de uso
+### Exemplo
 
-Numa corrente de mensagens, cada um repassa para 3 contatos: na rodada 20,
-saem 3²⁰. A recursão desce dividindo o expoente (20, 10, 5, 2, 1, 0) e sobe
-combinando: o 1 do caso base vira 3, 9, 243, até 3²⁰.
+Numa corrente de mensagens, cada um repassa para 3 contatos: na rodada 20, saem 3²⁰. A
+recursão desce dividindo o expoente (20, 10, 5, 2, 1, 0). Depois sobe combinando: o 1 do
+caso base vira 3, 9, 243, até 3²⁰.
 
 <p align="center"><img src="material/0131-ideia.svg" alt="Diagrama da ideia: Divisão e conquista" width="858"></p>
 
@@ -178,139 +176,10 @@ com `n = 20`:
 
 <p align="center"><img src="material/0131-fluxograma.svg" alt="Fluxograma: Divisão e conquista" width="584"></p>
 
-**Exemplo A261 · Potência rápida sem recursão: os bits do expoente**
+Mais exemplos para rodar:
 
-```c
-#include <stdio.h>
-
-// base^exp % m sem recursão: lê o expoente bit a bit, do menos significativo
-// para o mais significativo. A cada volta, "base" vira o quadrado dela
-// (b, b^2, b^4, b^8...) e entra no resultado quando o bit vale 1.
-long long potencia_mod(long long base, long long exp, long long m) {
-    long long r = 1;
-    base %= m;
-    printf("bit  base  resultado\n");
-    while (exp > 0) {
-        int bit = exp & 1;
-        if (bit) {
-            r = r * base % m;  // este pedaço do expoente entra na conta
-        }
-        printf("%3d  %4lld  %9lld\n", bit, base, r);
-        base = base * base % m; // próxima potência: o quadrado da atual
-        exp >>= 1;              // anda um bit para a esquerda
-    }
-    return r;
-}
-
-int main(void) {
-    const char *dias[] = {"domingo", "segunda", "terça", "quarta",
-                          "quinta", "sexta", "sábado"};
-    // hoje é domingo: que dia da semana será daqui a 2^100 dias?
-    // 100 em binário é 1100100: 7 bits, 7 voltas
-    long long resto = potencia_mod(2, 100, 7);
-    printf("2^100 dias: %lld dia(s) além de semanas inteiras -> %s\n\n",
-           resto, dias[resto]);
-
-    // os 4 últimos dígitos de 2^64, que não cabe nem num unsigned long long
-    // (o maior é 2^64 - 1); com % 10000, nenhuma conta passa de 10^8
-    long long fim = potencia_mod(2, 64, 10000);
-    printf("2^64 termina em %04lld\n", fim);
-    return 0;
-}
-// Saída:
-// bit  base  resultado
-//   0     2          1
-//   0     4          1
-//   1     2          2
-//   0     4          2
-//   0     2          2
-//   1     4          1
-//   1     2          2
-// 2^100 dias: 2 dia(s) além de semanas inteiras -> terça
-//
-// bit  base  resultado
-//   0     2          1
-//   0     4          1
-//   0    16          1
-//   0   256          1
-//   0  5536          1
-//   0  7296          1
-//   1  1616       1616
-// 2^64 termina em 1616
-```
-
-```bash
-gcc ~/LPEDC/material/A261.c -o ~/LPEDC/material/A261 && ~/LPEDC/material/A261
-```
-
-**Exemplo A262 · Maior e menor de uma vez, dividindo ao meio**
-
-```c
-#include <stdio.h>
-
-static int comparacoes = 0;
-
-typedef struct {
-    int menor;
-    int maior;
-} Extremos;
-
-// menor e maior de v[ini..fim] (intervalo fechado)
-Extremos extremos(const int v[], int ini, int fim) {
-    Extremos e;
-    if (ini == fim) {                   // 1 elemento: é o menor e o maior
-        e.menor = e.maior = v[ini];
-        return e;
-    }
-    if (fim == ini + 1) {               // 2 elementos: 1 comparação basta
-        comparacoes++;
-        if (v[ini] < v[fim]) {
-            e.menor = v[ini];
-            e.maior = v[fim];
-        } else {
-            e.menor = v[fim];
-            e.maior = v[ini];
-        }
-        return e;
-    }
-    int meio = ini + (fim - ini) / 2;
-    Extremos a = extremos(v, ini, meio);     // metade esquerda
-    Extremos b = extremos(v, meio + 1, fim); // metade direita
-    comparacoes += 2;                        // combina: 2 comparações
-    e.menor = a.menor < b.menor ? a.menor : b.menor;
-    e.maior = a.maior > b.maior ? a.maior : b.maior;
-    return e;
-}
-
-int main(void) {
-    // temperaturas mínimas de 16 dias em Curitiba, em graus
-    int temp[] = {12, 9, 15, 7, 11, 14, 6, 10, 13, 8, 16, 5, 9, 12, 17, 10};
-    int n = 16;
-
-    // jeito simples: cada elemento compara com o menor E com o maior
-    int menor = temp[0], maior = temp[0], simples = 0;
-    for (int i = 1; i < n; i++) {
-        simples += 2;
-        if (temp[i] < menor) menor = temp[i];
-        if (temp[i] > maior) maior = temp[i];
-    }
-    printf("Laço simples: menor %d, maior %d, %d comparações\n", menor, maior, simples);
-
-    // dividindo: cada par custa 1 comparação (e não 2), e cada combinação
-    // custa 2. Total: 3n/2 - 2 = 22, contra 2(n - 1) = 30. O Big-O é o mesmo,
-    // O(n); a divisão e conquista ganhou na constante.
-    Extremos e = extremos(temp, 0, n - 1);
-    printf("Dividindo:    menor %d, maior %d, %d comparações\n", e.menor, e.maior, comparacoes);
-    return 0;
-}
-// Saída:
-// Laço simples: menor 5, maior 17, 30 comparações
-// Dividindo:    menor 5, maior 17, 22 comparações
-```
-
-```bash
-gcc ~/LPEDC/material/A262.c -o ~/LPEDC/material/A262 && ~/LPEDC/material/A262
-```
+- [`A261.c`](material/A261.c): Potência rápida sem recursão: os bits do expoente
+- [`A262.c`](material/A262.c): Maior e menor de uma vez, dividindo ao meio
 
 ### Exercícios
 
@@ -395,61 +264,60 @@ F(90) = 2880067194370816120 (11 produtos de matriz)
 
 ### Conceito
 
-Você e o Caio montaram o top 8 de séries do ano. Os gostos batem? Se você
-põe "Sintonia" antes de "Cidade Invisível" e o Caio faz o contrário, esse
-par de séries está em desacordo. Medir o quanto dois rankings discordam
-serve para recomendação de filmes, comparação de buscadores e votação.
+Você e o Caio montaram o top 8 de séries do ano, e você quer saber se os gostos batem.
+Se você põe "Sintonia" antes de "Cidade Invisível" e o Caio faz o contrário, esse par de
+séries está em desacordo. Medir quanto dois rankings discordam serve para recomendação
+de filmes, comparação de buscadores e votação.
 
-Para transformar a pergunta em conta, escreva as suas séries em ordem e,
-embaixo de cada uma, a posição que ela tem no ranking do Caio. Se ele
-concordasse com tudo, o vetor sairia `1 2 3 4 5 6 7 8`. Cada par fora de
-ordem nesse vetor é uma **inversão**: um par de posições `i < j` com
-`v[i] > v[j]` (CORMEN et al., 2024). O vetor ordenado tem zero inversões. O
-vetor ao contrário tem todas: cada um dos `n(n - 1)/2` pares está invertido.
+Para transformar a pergunta em conta, escreva as suas séries em ordem. Embaixo de cada
+uma, escreva a posição que ela tem no ranking do Caio. Se ele concordasse com tudo, o
+vetor sairia `1 2 3 4 5 6 7 8`. Cada par fora de ordem nesse vetor é uma **inversão**:
+um par de posições `i < j` com `v[i] > v[j]` (CORMEN et al., 2024). O vetor ordenado tem
+zero inversões. O vetor ao contrário tem todas, porque cada um dos `n(n - 1)/2` pares
+está invertido.
 
-O jeito direto é testar todos os pares com dois laços, o que custa O(n²).
-A divisão e conquista (assunto 0131) faz melhor. Divida o vetor ao meio. Toda
-inversão cai num de três tipos: os dois elementos estão inteiros na metade
-esquerda, os dois estão inteiros na metade direita, ou um está em cada
-metade e a inversão **cruza** o meio. A recursão conta os dois primeiros
-tipos sozinha, porque cada metade é o mesmo problema com metade do tamanho
-(KLEINBERG; TARDOS, 2006, cap. 5).
+O jeito direto é testar todos os pares com dois laços, o que custa O(n²). A divisão e
+conquista (assunto 0131) faz melhor. Divida o vetor ao meio. Toda inversão cai num de
+três tipos. No primeiro, os dois elementos estão na metade esquerda. No segundo, os dois
+estão na metade direita. No terceiro, um está em cada metade, e a inversão **cruza** o
+meio. A recursão conta os dois primeiros tipos sozinha, porque cada metade é o mesmo
+problema com metade do tamanho (KLEINBERG; TARDOS, 2006, cap. 5).
 
-Falta contar as que cruzam, e aqui entra o truque. Se as duas metades já
-estiverem **ordenadas**, a intercalação do merge sort (assunto 0094) conta de
-graça. Na intercalação, `i` anda pela esquerda (que termina antes de `q`) e
-`j` anda pela direita. Quando o menor da vez vem da direita, `v[j]` é menor
-que `v[i]` e, como a esquerda está ordenada, menor também que todos os que
-vêm depois dele. São `q - i` inversões de uma vez (KLEINBERG; TARDOS, 2006,
-cap. 5). Intercalando `1 3 5 7` com `2 4 6 8`, o 2 sai antes de 3, 5 e 7 e
-soma 3; o 4 sai antes de 5 e 7 e soma 2; o 6 sai antes do 7 e soma 1.
+Falta contar as que cruzam. Se as duas metades já estiverem **ordenadas**, a
+intercalação do merge sort (assunto 0094) conta essas inversões sem trabalho a mais. Na
+intercalação, `i` anda pela metade esquerda (que termina antes de `q`) e `j` anda pela
+direita. Quando o menor da vez vem da direita, `v[j]` é menor que `v[i]`. Como a
+esquerda está ordenada, ele também é menor que todos os que vêm depois de `v[i]`. São
+`q - i` inversões de uma vez (KLEINBERG; TARDOS, 2006, cap. 5). Por exemplo, ao
+intercalar `1 3 5 7` com `2 4 6 8`, o 2 sai antes de 3, 5 e 7 e soma 3. O 4 sai antes de
+5 e 7 e soma 2. O 6 sai antes do 7 e soma 1.
 
-Para isso funcionar, a função precisa devolver a contagem **e** deixar o
-pedaço ordenado, pronto para a intercalação do nível de cima. Ela é o merge
-sort com um contador, e o custo é o mesmo: **O(n log n)**, contra O(n²) de
-testar todos os pares (KLEINBERG; TARDOS, 2006, cap. 5). Um efeito colateral:
-contar ordena o vetor. Se precisar da ordem original, conte numa cópia.
+Para isso funcionar, a função precisa fazer duas coisas: devolver a contagem **e**
+deixar o pedaço ordenado, pronto para a intercalação do nível de cima. Ela é o merge
+sort com um contador, e o custo é o mesmo: **O(n log n)**, contra O(n²) de testar todos
+os pares (KLEINBERG; TARDOS, 2006, cap. 5). Um efeito colateral: contar ordena o vetor.
+Se você precisa da ordem original, conte numa cópia.
 
-O número de inversões cresce rápido. Um vetor de 100.000 elementos ao
-contrário tem 4.999.950.000 inversões, mais do que um `int` de 32 bits
-guarda. O contador tem de ser `long long` (KERNIGHAN; RITCHIE, 1989).
+O número de inversões cresce rápido. Um vetor de 100.000 elementos ao contrário tem
+4.999.950.000 inversões, mais do que cabe num `int` de 32 bits. Por isso o contador tem
+de ser `long long` (KERNIGHAN; RITCHIE, 1989).
 
 A mesma divisão em três casos resolve outro problema clássico, o
-**subvetor de soma máxima**: a faixa de posições **seguidas** cuja soma é a
-maior possível. Um food truck anotou o lucro de 8 dias, `4 -6 3 5 -2 6 -9 2`,
-e quer saber qual sequência de dias rendeu mais. Divida ao meio. A melhor
-faixa está inteira na esquerda (`3 5`, soma 8), inteira na direita (`6`,
-soma 6) ou cruzando o meio. A que cruza é o melhor final da esquerda (`3 5`,
-8) somado ao melhor começo da direita (`-2 6`, 4): `3 5 -2 6`, soma 12. A
-resposta é o maior dos três, 12. Achar a que cruza é um laço do meio para
-fora, O(n), e o total fica O(n log n) (CORMEN et al., 2012, seção 4.1).
+**subvetor de soma máxima**: achar a faixa de posições **seguidas** cuja soma é a maior
+possível. Um food truck anotou o lucro de 8 dias, `4 -6 3 5 -2 6 -9 2`, e quer saber
+qual sequência de dias rendeu mais. Divida ao meio. A melhor faixa está em um de três
+lugares: inteira na esquerda (`3 5`, soma 8), inteira na direita (`6`, soma 6) ou
+cruzando o meio. A que cruza é o melhor final da esquerda (`3 5`, 8) somado ao melhor
+começo da direita (`-2 6`, 4): `3 5 -2 6`, soma 12. A resposta é o maior dos três, 12.
+Para achar a que cruza, basta um laço que parte do meio para fora, O(n). O total fica
+O(n log n) (CORMEN et al., 2012, seção 4.1).
 
 > [!WARNING]
-> A soma é `inv += q - i`, e não `inv++`: o `v[j]` que sai está fora de ordem
-> com **todos** de `v[i]` a `v[q - 1]`. E o `<=` importa: valores iguais
+> A soma é `inv += q - i`, e não `inv++`, porque o `v[j]` que sai está fora de ordem com
+> **todos** de `v[i]` a `v[q - 1]`. O `<=` da comparação também importa: valores iguais
 > **não** são inversão.
 
-### Exemplos de uso
+### Exemplo
 
 Você e o Caio montaram o top 8 de séries. Embaixo de cada série sua vai a
 posição dela no ranking do Caio. São 3 inversões na esquerda, 4 na direita e 6
@@ -544,128 +412,10 @@ No subvetor de soma máxima do food truck, ganha o trecho que cruza o meio,
 `3 5 -2 6`, com soma **12**, do dia 2 ao 5. O A263 traz o algoritmo em C e o
 A264, um jeito em O(n).
 
-**Exemplo A263 · A melhor sequência de dias, dividindo ao meio**
+Mais exemplos para rodar:
 
-```c
-#include <stdio.h>
-
-typedef struct {
-    int soma;
-    int ini, fim; // a faixa v[ini..fim]
-} Faixa;
-
-// melhor faixa que CRUZA o meio: obrigatoriamente contém v[meio] e v[meio + 1]
-Faixa cruzando(const int v[], int ini, int meio, int fim) {
-    Faixa f = {0, meio, meio + 1};
-    int soma = 0, melhor_esq = v[meio];
-    for (int i = meio; i >= ini; i--) {      // do meio para a esquerda
-        soma += v[i];
-        if (soma >= melhor_esq) {
-            melhor_esq = soma;
-            f.ini = i;
-        }
-    }
-    soma = 0;
-    int melhor_dir = v[meio + 1];
-    for (int j = meio + 1; j <= fim; j++) {  // do meio para a direita
-        soma += v[j];
-        if (soma > melhor_dir) {
-            melhor_dir = soma;
-            f.fim = j;
-        }
-    }
-    f.soma = melhor_esq + melhor_dir;
-    return f;
-}
-
-// melhor faixa de v[ini..fim]
-Faixa melhor(const int v[], int ini, int fim) {
-    if (ini == fim) {
-        return (Faixa){v[ini], ini, fim};   // um dia só
-    }
-    int meio = ini + (fim - ini) / 2;
-    Faixa e = melhor(v, ini, meio);         // inteira na esquerda
-    Faixa d = melhor(v, meio + 1, fim);     // inteira na direita
-    Faixa c = cruzando(v, ini, meio, fim);  // cruzando o meio
-    if (e.soma >= d.soma && e.soma >= c.soma) return e;
-    if (d.soma >= c.soma) return d;
-    return c;
-}
-
-int main(void) {
-    // lucro de uma barraca de praia em 10 dias (R$); chuva dá prejuízo
-    int lucro[] = {120, -80, 200, -50, -90, 300, 150, -400, 180, 60};
-    int n = 10;
-
-    Faixa f = melhor(lucro, 0, n - 1);
-    printf("Melhor sequência: dia %d ao dia %d\n", f.ini, f.fim);
-    printf("Dias:");
-    for (int i = f.ini; i <= f.fim; i++) {
-        printf(" %d", lucro[i]);
-    }
-    printf("\nLucro somado: R$ %d\n", f.soma);
-    // repare: a melhor faixa engole dois dias de prejuízo (-50 e -90) para
-    // juntar os dias bons dos dois lados
-
-    return 0;
-}
-// Saída:
-// Melhor sequência: dia 0 ao dia 6
-// Dias: 120 -80 200 -50 -90 300 150
-// Lucro somado: R$ 550
-```
-
-```bash
-gcc ~/LPEDC/material/A263.c -o ~/LPEDC/material/A263 && ~/LPEDC/material/A263
-```
-
-**Exemplo A264 · Kadane: a soma máxima numa passada só**
-
-```c
-#include <stdio.h>
-
-// a melhor faixa que TERMINA no dia i ou é o próprio dia i (começar de novo)
-// ou é a melhor que terminava no dia i - 1 com o dia i grudado no fim.
-// Guardando só esse número, uma passada resolve: O(n), sem recursão.
-void kadane(const char *rotulo, const int v[], int n) {
-    int aqui = v[0], ini_aqui = 0;          // melhor faixa que termina em i
-    int melhor = v[0], ini = 0, fim = 0;    // melhor faixa vista até agora
-    for (int i = 1; i < n; i++) {
-        if (aqui + v[i] < v[i]) {
-            aqui = v[i];                    // o passado só atrapalha: recomeça
-            ini_aqui = i;
-        } else {
-            aqui += v[i];                   // vale a pena continuar
-        }
-        if (aqui > melhor) {
-            melhor = aqui;
-            ini = ini_aqui;
-            fim = i;
-        }
-    }
-    printf("%-10s rodadas %d a %d, saldo %+d\n", rotulo, ini + 1, fim + 1, melhor);
-}
-
-int main(void) {
-    // saldo de gols de dois times, rodada a rodada
-    int tigre[] = {2, -1, -3, 4, -1, 2, 1, -5, 4, 1};
-    int lanterna[] = {-2, -1, -4, -1, -3}; // perdeu todas
-
-    kadane("Tigre:", tigre, 10);
-    kadane("Lanterna:", lanterna, 5);
-    // com tudo negativo, a melhor faixa é a menos ruim: um jogo só (-1).
-    // Começar "aqui" e "melhor" com 0 em vez de v[0] daria saldo 0 numa faixa
-    // vazia, o que não é uma sequência de rodadas.
-    return 0;
-}
-// Saída:
-// Tigre:     rodadas 4 a 7, saldo +6
-// Lanterna:  rodadas 2 a 2, saldo -1
-```
-
-```bash
-gcc ~/LPEDC/material/A264.c -o ~/LPEDC/material/A264 && ~/LPEDC/material/A264
-```
+- [`A263.c`](material/A263.c): A melhor sequência de dias, dividindo ao meio
+- [`A264.c`](material/A264.c): Kadane: a soma máxima numa passada só
 
 ### Exercícios
 
@@ -757,64 +507,60 @@ Força bruta: 7
 
 ### Conceito
 
-Na padaria, o pão deu R$ 3,10 e você pagou com uma nota de 5. O caixa
-precisa devolver R$ 1,90 com o menor número de moedas. Ninguém no balcão
-testa todas as combinações. O caixa pega a maior moeda que cabe no que
-falta, depois a maior que cabe no resto, e assim por diante: 100, 50, 25,
-10 e 5 centavos. Cinco moedas, e é o mínimo possível.
+Na padaria, o pão deu R$ 3,10 e você pagou com uma nota de 5. O caixa precisa devolver
+R$ 1,90 com o menor número de moedas. Ninguém no balcão testa todas as combinações. O
+caixa pega a maior moeda que cabe no que falta, depois a maior que cabe no resto, e
+assim por diante: 100, 50, 25, 10 e 5 centavos. São cinco moedas, e é o mínimo possível.
 
-Esse jeito de decidir tem nome. Um **algoritmo guloso** (*greedy*) monta a
-solução passo a passo e, a cada passo, faz a escolha que parece a **melhor
-agora**, sem nunca voltar atrás (CORMEN et al., 2024, cap. 15). Ele não
-desfaz escolhas, como o backtracking (assunto 0127), e não divide o problema
-em pedaços para resolver cada um, como a divisão e conquista (assunto 0131).
-Você já viu um guloso: o Dijkstra (assunto 0112) fixa o vértice mais perto da
-origem e nunca mais mexe nele (ZIVIANI, 2010, cap. 2).
+Um **algoritmo guloso** (*greedy*) monta a solução passo a passo. A cada passo, ele faz
+a escolha que parece a **melhor agora** e nunca volta atrás
+(CORMEN et al., 2024, cap. 15). Ele não desfaz escolhas, como faz o backtracking
+(assunto 0127). Também não divide o problema em pedaços para resolver cada um, como faz
+a divisão e conquista (assunto 0131). Você já viu um guloso: o Dijkstra (assunto 0112)
+fixa o vértice mais perto da origem e nunca mais mexe nele (ZIVIANI, 2010, cap. 2).
 
-Quando funciona, o guloso é curto e barato. O troco é um laço que percorre
-os `k` tipos de moeda do maior para o menor, e o custo é O(k + moedas
-dadas). O problema é que uma escolha boa agora pode estragar o resto, e o
-guloso não percebe, porque nunca olha para trás.
+Quando funciona, o guloso é curto e barato. O troco é um laço que passa pelos `k` tipos
+de moeda, do maior para o menor, e o custo é O(k + moedas dadas). O problema é que uma
+escolha boa agora pode estragar o resto. O guloso não percebe, porque nunca revê o que
+já escolheu.
 
-Veja isso num fliperama com fichas de 1, 3 e 4 créditos. O troco de 6
-créditos pelo guloso começa pela maior ficha que cabe, a de 4. Sobram 2,
-que só se pagam com 1 + 1. São três fichas. Mas 3 + 3 resolve com duas. O 4
-parecia a melhor escolha e fechou o caminho bom. O sistema do Real é
-**canônico**: para ele, o guloso sempre acha o mínimo. O sistema {1, 3, 4}
-não é (KOZEN; ZAKS, 1994).
+Veja isso num fliperama com fichas de 1, 3 e 4 créditos. Para dar um troco de 6
+créditos, o guloso começa pela maior ficha que cabe, a de 4. Sobram 2, que só dá para
+pagar com 1 + 1. São três fichas. Mas 3 + 3 resolve com duas. O 4 parecia a melhor
+escolha e impediu a solução boa. Um sistema de moedas em que o guloso sempre acha o
+mínimo se chama **canônico**. O sistema do Real é canônico. O sistema {1, 3, 4} não é
+(KOZEN; ZAKS, 1994).
 
-Para saber se o guloso acerta, o Cormen pede duas propriedades. A
-**propriedade da escolha gulosa** diz que existe alguma solução ótima que
-começa pela escolha que o guloso faz. Então escolher assim não fecha a porta
-para o ótimo (CORMEN et al., 2024, cap. 15). A **subestrutura ótima** diz que,
-depois da escolha, o que sobra é um problema do mesmo tipo, menor, e que a
-solução ótima do todo contém uma solução ótima desse resto (CORMEN et al.,
-2024, cap. 15). No troco: depois de dar a moeda de 100, falta dar R$ 0,90 com
-o mínimo de moedas, que é o mesmo problema.
+Para saber se o guloso acerta, o Cormen pede duas propriedades. A primeira é a
+**propriedade da escolha gulosa**: existe alguma solução ótima que começa pela escolha
+que o guloso faz. Então escolher assim não impede você de chegar ao ótimo
+(CORMEN et al., 2024, cap. 15). A segunda é a **subestrutura ótima**: depois da escolha,
+o que sobra é um problema do mesmo tipo, menor, e a solução ótima do todo contém uma
+solução ótima desse resto (CORMEN et al., 2024, cap. 15). No troco é assim: depois de
+dar a moeda de 100, falta dar R$ 0,90 com o mínimo de moedas, que é o mesmo problema.
 
-A primeira propriedade costuma sair de uma **prova por troca**. Você pega
-uma solução ótima qualquer, troca um pedaço dela pela escolha gulosa e
-mostra que o resultado não piora (KLEINBERG; TARDOS, 2006, cap. 4). No Real,
-se um troco usasse duas moedas de 25 no lugar de uma de 50, trocar as duas
-pela de 50 diminuiria a contagem. Logo o ótimo nunca evita a moeda maior que
-cabe. Com {1, 3, 4} a troca falha: duas fichas de 3 não viram uma de 4.
+A primeira propriedade costuma sair de uma **prova por troca**. Você pega uma solução
+ótima qualquer, troca um pedaço dela pela escolha gulosa e mostra que o resultado não
+piora (KLEINBERG; TARDOS, 2006, cap. 4). No Real, imagine um troco que usasse duas
+moedas de 25 no lugar de uma de 50. Trocar as duas pela de 50 diminuiria a contagem. Por
+isso o ótimo nunca evita a moeda maior que cabe. Com {1, 3, 4} a troca falha: duas
+fichas de 3 não viram uma de 4.
 
-A lição vale para todo guloso: **um contraexemplo derruba, e só uma prova
-garante** (KLEINBERG; TARDOS, 2006, cap. 4). Testar meia dúzia de casos que
-dão certo não prova nada. Quando o guloso não serve, a programação dinâmica
-(módulo 21) resolve o troco de qualquer sistema de moedas, a um custo maior
-(CORMEN et al., 2024, cap. 15).
+A regra vale para todo guloso: **um contraexemplo derruba, e só uma prova garante**
+(KLEINBERG; TARDOS, 2006, cap. 4). Testar meia dúzia de casos que dão certo não prova
+nada. Quando o guloso não serve, a programação dinâmica (módulo 21) resolve o troco de
+qualquer sistema de moedas, com um custo maior (CORMEN et al., 2024, cap. 15).
 
 > [!WARNING]
-> O troco guloso **depende da ordem** do vetor: com `{5, 10, 25, 50, 100}`, a
-> função dá 38 moedas de 5 centavos para R$ 1,90. E use **centavos** em `int`:
-> em `double`, `1.90 - 1.00 - 0.50 - 0.25 - 0.10` não dá 0,05 exato.
+> O troco guloso **depende da ordem** do vetor. Com `{5, 10, 25, 50, 100}`, a função dá
+> 38 moedas de 5 centavos para R$ 1,90. Outro cuidado: use **centavos** em `int`. Em
+> `double`, `1.90 - 1.00 - 0.50 - 0.25 - 0.10` não dá 0,05 exato.
 
-### Exemplos de uso
+### Exemplo
 
-O troco de R$ 1,90 na padaria (o guloso acerta) e o de 6 créditos no
-fliperama com fichas de 1, 3 e 4 (o 4 deixa um resto de 2, e o 3 + 3 nunca é
-visto):
+Dois trocos: o de R$ 1,90 na padaria, em que o guloso acerta, e o de 6 créditos no
+fliperama com fichas de 1, 3 e 4. No fliperama, o 4 deixa um resto de 2, e o guloso
+nunca chega a testar o 3 + 3:
 
 <p align="center"><img src="material/0133-ideia.svg" alt="Diagrama da ideia: Algoritmos gulosos" width="858"></p>
 
@@ -853,111 +599,15 @@ int main(void) {
 // Troco de 6: 4 1 1 (3 moedas)
 ```
 
-O código não sabe que errou: só o contraexemplo mostra que 3 não é o mínimo.
-No fluxograma não há volta a uma moeda maior:
+O código não sabe que errou. Só o contraexemplo mostra que 3 não é o mínimo. No
+fluxograma não há volta a uma moeda maior:
 
 <p align="center"><img src="material/0133-fluxograma.svg" alt="Fluxograma: Algoritmos gulosos" width="922"></p>
 
-**Exemplo A265 · Postos na estrada: parar o mínimo de vezes**
+Mais exemplos para rodar:
 
-```c
-#include <stdio.h>
-
-// guloso que ACERTA: siga até onde o tanque deixa e só abasteça no último
-// posto antes de o combustível acabar. Parar antes nunca ajuda: o tanque
-// cheio num posto mais à frente leva você pelo menos tão longe.
-int main(void) {
-    int destino = 600;   // km da viagem
-    int autonomia = 200; // km com o tanque cheio
-    int posto[] = {80, 150, 230, 310, 360, 450, 520, 590}; // km de cada posto
-    int n = 8;
-
-    int alcance = autonomia; // até onde chego sem parar
-    int paradas = 0;
-    int i = 0;
-    while (alcance < destino) {
-        int ultimo = -1;
-        while (i < n && posto[i] <= alcance) {
-            ultimo = posto[i];   // o posto mais distante que ainda alcanço
-            i++;
-        }
-        if (ultimo < 0) {
-            printf("Sem posto ao alcance: a viagem não dá\n");
-            return 1;
-        }
-        paradas++;
-        alcance = ultimo + autonomia;
-        printf("Parada %d: km %d (agora chego ao km %d)\n", paradas, ultimo, alcance);
-    }
-    printf("Chegou ao km %d com %d paradas\n", destino, paradas);
-    return 0;
-}
-// Saída:
-// Parada 1: km 150 (agora chego ao km 350)
-// Parada 2: km 310 (agora chego ao km 510)
-// Parada 3: km 450 (agora chego ao km 650)
-// Chegou ao km 600 com 3 paradas
-```
-
-```bash
-gcc ~/LPEDC/material/A265.c -o ~/LPEDC/material/A265 && ~/LPEDC/material/A265
-```
-
-**Exemplo A266 · Fila do cartório: o mais rápido primeiro**
-
-```c
-#include <stdio.h>
-#include <stdlib.h>
-
-typedef struct {
-    const char *nome;
-    int minutos; // tempo de atendimento
-} Pessoa;
-
-int por_duracao(const void *a, const void *b) {
-    const Pessoa *x = a;
-    const Pessoa *y = b;
-    return (x->minutos > y->minutos) - (x->minutos < y->minutos);
-}
-
-// soma o tempo que cada pessoa ESPERA antes de ser atendida
-int espera_total(const Pessoa fila[], int n) {
-    int relogio = 0, total = 0;
-    for (int i = 0; i < n; i++) {
-        total += relogio;          // a pessoa i esperou até agora
-        relogio += fila[i].minutos;
-        printf(" %s", fila[i].nome);
-    }
-    return total;
-}
-
-int main(void) {
-    Pessoa fila[] = {{"Ana", 12}, {"Bruno", 3}, {"Carla", 8}, {"Davi", 1}, {"Eva", 5}};
-    int n = 5;
-
-    printf("Por chegada:");
-    int chegada = espera_total(fila, n);
-    printf("\n  espera total %d min, média %.1f min\n", chegada, chegada / (double)n);
-
-    // guloso: atender sempre o serviço mais curto que está na fila.
-    // Quem é atendido primeiro faz TODOS os outros esperarem; por isso o
-    // primeiro deve ser o mais curto.
-    qsort(fila, n, sizeof fila[0], por_duracao);
-    printf("Mais curto primeiro:");
-    int curto = espera_total(fila, n);
-    printf("\n  espera total %d min, média %.1f min\n", curto, curto / (double)n);
-    return 0;
-}
-// Saída:
-// Por chegada: Ana Bruno Carla Davi Eva
-//   espera total 74 min, média 14.8 min
-// Mais curto primeiro: Davi Bruno Eva Carla Ana
-//   espera total 31 min, média 6.2 min
-```
-
-```bash
-gcc ~/LPEDC/material/A266.c -o ~/LPEDC/material/A266 && ~/LPEDC/material/A266
-```
+- [`A265.c`](material/A265.c): Postos na estrada: parar o mínimo de vezes
+- [`A266.c`](material/A266.c): Fila do cartório: o mais rápido primeiro
 
 ### Exercícios
 
@@ -1055,68 +705,68 @@ Carla -> Fábio: R$ 15.00
 
 ### Conceito
 
-A quadra do condomínio atende uma reserva por vez, e no sábado chegaram
-nove pedidos, cada um com hora de início e de fim. Alguns horários se
-chocam. O síndico quer aceitar o **maior número possível** de pedidos, sem
-dois na quadra ao mesmo tempo. Quais ele aceita?
+A quadra do condomínio atende uma reserva por vez. No sábado chegaram nove pedidos, cada
+um com hora de início e de fim, e alguns horários se chocam. O síndico quer aceitar o
+**maior número possível** de pedidos, sem dois na quadra ao mesmo tempo. O problema é
+decidir quais ele aceita.
 
-Esse é um problema clássico de escalonamento. Na **seleção de atividades**,
-você recebe um conjunto de intervalos `[início, fim)` e quer o maior
-subconjunto deles sem sobreposição (CORMEN et al., 2024, cap. 15). O mesmo
-problema aparece com salas de reunião, com uma máquina que roda uma tarefa
-por vez e com a grade de um canal de TV.
+Esse é um problema clássico de escalonamento, quer dizer, de decidir quem usa um recurso
+e quando. Na **seleção de atividades**, você recebe um conjunto de intervalos
+`[início, fim)` e quer o maior subconjunto deles sem sobreposição
+(CORMEN et al., 2024, cap. 15). O mesmo problema aparece com salas de reunião, com uma
+máquina que roda uma tarefa por vez e com a grade de um canal de TV.
 
-Testar todos os subconjuntos (assunto 0125) resolve, mas custa O(2ⁿ): são 512
-casos para nove pedidos e mais de um bilhão para trinta. Um guloso (assunto
-0133) ordena os pedidos uma vez e decide cada um numa passada. A dúvida é o critério.
-Aceitar primeiro quem começa mais cedo parece justo. Aceitar primeiro o
-pedido mais curto parece econômico. Aceitar primeiro quem termina mais cedo
-parece estranho, e é o único que funciona sempre.
+Testar todos os subconjuntos (assunto 0125) resolve, mas custa O(2ⁿ): são 512 casos para
+nove pedidos e mais de um bilhão para trinta. Um guloso (assunto 0133) ordena os pedidos
+uma vez e decide cada um numa passada. Falta escolher o critério. Aceitar primeiro quem
+começa mais cedo parece justo. Aceitar primeiro o pedido mais curto parece econômico.
+Aceitar primeiro quem termina mais cedo parece estranho, mas é o único dos três que
+funciona sempre.
 
-O motivo é simples de ver. O pedido que termina primeiro **devolve a quadra
-mais cedo** e deixa o maior pedaço do dia livre para os outros (CORMEN et
-al., 2024, cap. 15). Quem começa cedo pode ocupar a quadra o dia inteiro. Um
-pedido curto pode cair bem no meio de dois outros que cabiam juntos.
+O motivo: o pedido que termina primeiro **devolve a quadra mais cedo** e deixa o maior
+pedaço do dia livre para os outros (CORMEN et al., 2024, cap. 15). Já quem começa cedo
+pode ocupar a quadra o dia inteiro. E um pedido curto pode cair bem no meio de dois
+outros que cabiam juntos.
 
-A prova é uma troca, como no troco (assunto 0133). Pegue uma escolha ótima qualquer
-e olhe o primeiro pedido dela. Troque-o pelo pedido que termina mais cedo
-de todos. Esse termina antes ou junto, então não choca com nenhum dos
-seguintes, e a escolha continua com o mesmo tamanho. Logo existe uma
-solução ótima que começa pela escolha gulosa. Kleinberg e Tardos chamam esse
-raciocínio de "ficar à frente": a cada passo, o guloso termina no máximo na
-mesma hora que qualquer outra solução (KLEINBERG; TARDOS, 2006, cap. 4).
+A prova é uma troca, como no troco (assunto 0133). Pegue uma escolha ótima qualquer e
+olhe o primeiro pedido dela. Troque esse pedido pelo que termina mais cedo de todos. O
+novo termina antes ou junto, então não choca com nenhum dos seguintes, e a escolha
+continua com o mesmo tamanho. Por isso existe uma solução ótima que começa pela escolha
+gulosa. Kleinberg e Tardos chamam esse raciocínio de "ficar à frente": a cada passo, o
+guloso termina no máximo na mesma hora que qualquer outra solução
+(KLEINBERG; TARDOS, 2006, cap. 4).
 
-O algoritmo, que o Cormen chama de `GREEDY-ACTIVITY-SELECTOR`, tem três
-partes. Primeiro, ordene os pedidos pela hora de fim. Depois, guarde numa
-variável `livre_em` a hora em que a quadra fica livre, começando em 0. Por
-fim, percorra os pedidos em ordem: se o pedido começa em `livre_em` ou
-depois, aceite e mova `livre_em` para o fim dele; senão, recuse (CORMEN et
-al., 2024, cap. 15).
+O algoritmo, que o Cormen chama de `GREEDY-ACTIVITY-SELECTOR`, tem três passos
+(CORMEN et al., 2024, cap. 15):
 
-O custo é dominado pela ordenação, O(n log n). A passada que decide é O(n),
-porque olha cada pedido uma vez. Comparado com O(2ⁿ) de testar todos os
-subconjuntos, a diferença é enorme já para poucas dezenas de pedidos
+1. Ordene os pedidos pela hora de fim.
+2. Guarde numa variável `livre_em` a hora em que a quadra fica livre, começando em 0.
+3. Passe pelos pedidos em ordem. Se o pedido começa em `livre_em` ou depois, aceite e
+   mova `livre_em` para o fim dele. Senão, recuse.
+
+A parte mais cara é a ordenação, O(n log n), e é ela que define o custo total. A passada
+que decide é O(n), porque olha cada pedido uma vez. Comparado com o O(2ⁿ) de testar
+todos os subconjuntos, a diferença é enorme já para poucas dezenas de pedidos
 (CORMEN et al., 2024, cap. 15).
 
-Um detalhe na comparação. Os intervalos são **semiabertos**: `[8, 10)`
-inclui as 8h e não inclui as 10h. Quem sai às 10h libera a quadra às 10h, e
-quem entra às 10h pode usá-la. Por isso o teste é `ini >= livre_em`, com o
-igual (CORMEN et al., 2024, cap. 15). Com `>`, a reserva das 10h às 11h
-seria recusada sem motivo.
+Um detalhe na comparação. Os intervalos são **semiabertos**: `[8, 10)` inclui as 8h e
+não inclui as 10h. Quem sai às 10h libera a quadra às 10h, e quem entra às 10h pode
+usar. Por isso o teste é `ini >= livre_em`, com o igual (CORMEN et al., 2024, cap. 15).
+Com `>`, a reserva das 10h às 11h seria recusada sem motivo.
 
 > [!WARNING]
-> Os outros critérios falham sem erro, só com resposta pior: "começa primeiro"
-> e "mais curto primeiro" rodam até o fim e aceitam menos pedidos.
+> Os outros critérios falham sem dar erro, só com resposta pior. "Começa primeiro" e
+> "mais curto primeiro" rodam até o fim e aceitam menos pedidos.
 
-### Exemplos de uso
+### Exemplo
 
-Nove pedidos de reserva da quadra do condomínio no sábado. No desenho, verdes
-foram aceitos e cinzas chocaram com alguém aceito. O pedido da Iara (7h às 17h)
-seria o primeiro pelo critério "começa antes":
+Nove pedidos de reserva da quadra do condomínio no sábado. No desenho, os verdes foram
+aceitos e os cinzas chocaram com alguém aceito. O pedido da Iara (7h às 17h) seria o
+primeiro pelo critério "começa antes":
 
 <p align="center"><img src="material/0134-ideia.svg" alt="Diagrama da ideia: Seleção de intervalos" width="858"></p>
 
-Os pedidos são structs, ordenados com `qsort` (assunto 0096) pelo fim. A comparação
+Os pedidos são structs, ordenados pelo fim com o `qsort` (assunto 0096). A comparação
 usa `(x > y) - (x < y)`, que não estoura como a subtração:
 
 ```c
@@ -1172,158 +822,16 @@ int main(void) {
 // Reservas aceitas: 5 de 9
 ```
 
-"Começa primeiro" aceitaria a Iara e depois só o Hugo: 1 pedido em vez de 5.
-Depois da ordenação, o laço tem uma pergunta só; o caminho marcado mostra a
-Ana aceita e o Bruno recusado:
+"Começa primeiro" aceitaria a Iara e depois só o Hugo: 1 pedido em vez de 5. Depois da
+ordenação, o laço tem uma pergunta só. O caminho marcado mostra a Ana aceita e o Bruno
+recusado:
 
 <p align="center"><img src="material/0134-fluxograma.svg" alt="Fluxograma: Seleção de intervalos" width="651"></p>
 
-**Exemplo A267 · Quantas salas? Todas as aulas, o mínimo de salas**
+Mais exemplos para rodar:
 
-```c
-#include <stdio.h>
-#include <stdlib.h>
-
-#define MAX_SALAS 10
-
-typedef struct {
-    const char *materia;
-    int ini, fim; // [ini, fim), em horas
-} Aula;
-
-int por_inicio(const void *a, const void *b) {
-    const Aula *x = a;
-    const Aula *y = b;
-    if (x->ini != y->ini) {
-        return (x->ini > y->ini) - (x->ini < y->ini);
-    }
-    return (x->fim > y->fim) - (x->fim < y->fim); // empate: a que acaba antes
-}
-
-// outro problema de intervalos: agora TODAS as aulas acontecem, e a pergunta
-// é quantas salas são precisas. Guloso: pela hora de INÍCIO, cada aula vai
-// para uma sala que já ficou livre; se nenhuma ficou, abre uma sala nova.
-int main(void) {
-    Aula a[] = {
-        {"Química", 10, 12}, {"Português", 8, 10}, {"Física", 9, 11},
-        {"História", 11, 13}, {"Matemática", 8, 9}, {"Inglês", 12, 14},
-        {"Biologia", 9, 12},  {"Redação", 13, 15},
-    };
-    int n = 8;
-    int livre_em[MAX_SALAS]; // hora em que cada sala aberta fica livre
-    int salas = 0;
-
-    qsort(a, n, sizeof a[0], por_inicio);
-    for (int i = 0; i < n; i++) {
-        int s = 0;
-        while (s < salas && livre_em[s] > a[i].ini) {
-            s++;                // esta sala ainda está ocupada
-        }
-        if (s == salas) {
-            salas++;            // nenhuma livre: abre a próxima
-        }
-        livre_em[s] = a[i].fim;
-        printf("%2dh-%2dh  sala %d  %s\n", a[i].ini, a[i].fim, s + 1, a[i].materia);
-    }
-    printf("Salas necessárias: %d\n", salas);
-    // 3 é o mínimo: às 9h, Português, Física e Biologia acontecem juntas.
-    // O número de salas nunca passa do maior número de aulas simultâneas.
-    return 0;
-}
-// Saída:
-//  8h- 9h  sala 1  Matemática
-//  8h-10h  sala 2  Português
-//  9h-11h  sala 1  Física
-//  9h-12h  sala 3  Biologia
-// 10h-12h  sala 2  Química
-// 11h-13h  sala 1  História
-// 12h-14h  sala 2  Inglês
-// 13h-15h  sala 1  Redação
-// Salas necessárias: 3
-```
-
-```bash
-gcc ~/LPEDC/material/A267.c -o ~/LPEDC/material/A267 && ~/LPEDC/material/A267
-```
-
-**Exemplo A268 · Juntando horários: a agenda livre do consultório**
-
-```c
-#include <stdio.h>
-#include <stdlib.h>
-
-typedef struct {
-    int ini, fim; // minutos desde a meia-noite, [ini, fim)
-} Bloco;
-
-int por_inicio(const void *a, const void *b) {
-    const Bloco *x = a;
-    const Bloco *y = b;
-    return (x->ini > y->ini) - (x->ini < y->ini);
-}
-
-void hora(int m) {
-    printf("%02d:%02d", m / 60, m % 60);
-}
-
-int main(void) {
-    // consultas marcadas por três atendentes, fora de ordem e encavaladas
-    Bloco c[] = {
-        {9 * 60, 10 * 60},       {14 * 60, 15 * 60 + 30}, {9 * 60 + 30, 11 * 60},
-        {16 * 60, 17 * 60},      {11 * 60, 11 * 60 + 45}, {15 * 60, 15 * 60 + 45},
-        {13 * 60, 13 * 60 + 30},
-    };
-    int n = 7;
-
-    // ordena pelo início e vai "engolindo" quem começa antes do fim atual
-    qsort(c, n, sizeof c[0], por_inicio);
-    Bloco junto[7];
-    int k = 0;
-    junto[0] = c[0];
-    for (int i = 1; i < n; i++) {
-        if (c[i].ini <= junto[k].fim) {        // encosta ou sobrepõe: junta
-            if (c[i].fim > junto[k].fim) {
-                junto[k].fim = c[i].fim;
-            }
-        } else {
-            junto[++k] = c[i];                 // buraco: começa outro bloco
-        }
-    }
-    k++;
-
-    printf("Ocupado:");
-    for (int i = 0; i < k; i++) {
-        printf("  ");
-        hora(junto[i].ini);
-        printf("-");
-        hora(junto[i].fim);
-    }
-    // o que sobra entre 08:00 e 18:00 é horário livre
-    printf("\nLivre:  ");
-    int de = 8 * 60;
-    for (int i = 0; i <= k; i++) {
-        int ate = i < k ? junto[i].ini : 18 * 60;
-        if (ate > de) {
-            printf("  ");
-            hora(de);
-            printf("-");
-            hora(ate);
-        }
-        if (i < k) {
-            de = junto[i].fim;
-        }
-    }
-    printf("\n");
-    return 0;
-}
-// Saída:
-// Ocupado:  09:00-11:45  13:00-13:30  14:00-15:45  16:00-17:00
-// Livre:    08:00-09:00  11:45-13:00  13:30-14:00  15:45-16:00  17:00-18:00
-```
-
-```bash
-gcc ~/LPEDC/material/A268.c -o ~/LPEDC/material/A268 && ~/LPEDC/material/A268
-```
+- [`A267.c`](material/A267.c): Quantas salas? Todas as aulas, o mínimo de salas
+- [`A268.c`](material/A268.c): Juntando horários: a agenda livre do consultório
 
 ### Exercícios
 
@@ -1429,64 +937,63 @@ Jogos aceitos: 7 de 10
 
 ### Conceito
 
-Um feirante leva **60 kg** na caminhonete. Ele tem café, castanha, feijão,
-açafrão e arroz a granel, cada um num saco com peso e preço, e pode levar
-**parte** de um saco, porque grão se divide. O que ele põe na caçamba para
-voltar da feira com o máximo de dinheiro?
+Um feirante leva **60 kg** na caminhonete. Ele tem café, castanha, feijão, açafrão e
+arroz a granel, cada um num saco com peso e preço. Ele pode levar **parte** de um saco,
+porque grão se divide. O problema é escolher o que pôr na caçamba para voltar da feira
+com o máximo de dinheiro.
 
-Na **mochila fracionária**, você tem uma mochila de capacidade `W` e `n`
-itens, cada um com peso e valor, e pode levar qualquer
-**fração** de cada item, recebendo o valor proporcional a essa fração. O
-objetivo é o maior valor total sem passar de `W` (CORMEN et al., 2024, cap.
-15). Metade de um saco de 30 kg que vale R$ 270 pesa 15 kg e vale R$ 135.
+Na **mochila fracionária**, você tem uma mochila de capacidade `W` e `n` itens, cada um
+com peso e valor. Você pode levar qualquer **fração** de cada item e recebe o valor
+proporcional a essa fração. O objetivo é o maior valor total sem passar de `W`
+(CORMEN et al., 2024, cap. 15). Por exemplo, metade de um saco de 30 kg que vale R$ 270
+pesa 15 kg e vale R$ 135.
 
-A intuição é pensar no espaço, não no item. Cada quilo da caçamba é um
-recurso escasso, e ele deve ir para o produto que paga mais por quilo. Essa
-medida é a **razão** `valor / peso`, o valor por unidade de espaço (CORMEN
-et al., 2024, cap. 15). O açafrão pode custar menos por saco que o feijão e,
-mesmo assim, render muito mais por quilo.
+Para entender, pense no espaço, não no item. A caçamba tem poucos quilos, e cada quilo
+deve ir para o produto que paga mais por quilo. Essa medida é a **razão**
+`valor / peso`, o valor por unidade de espaço (CORMEN et al., 2024, cap. 15). O açafrão
+pode custar menos por saco que o feijão e, mesmo assim, render muito mais por quilo.
 
-Daí sai o guloso (assunto 0133). Calcule a razão de cada item e ordene da maior para
-a menor. Percorra nessa ordem e leve cada item **inteiro** enquanto ele
-couber. No primeiro que não couber, leve **só a fração** que completa o
-espaço que sobrou, e pare (ZIVIANI, 2010, cap. 2). No feirante, as razões são
-açafrão R$ 80/kg, castanha R$ 50, café R$ 30, feijão R$ 9 e arroz R$ 5.
-Açafrão, castanha e café cabem inteiros (5 + 15 + 20 = 40 kg). Sobram 20 kg
-e o saco de feijão tem 30: vão dois terços dele. O arroz nem entra.
+Daí sai o guloso (assunto 0133), em três passos (ZIVIANI, 2010, cap. 2):
 
-**No máximo um item fica partido**, o último. Todos antes dele
-entraram inteiros, e todos depois ficaram de fora. O custo é dominado pela
-ordenação, O(n log n); a passada que enche a caçamba é O(n) (CORMEN et al.,
-2024, cap. 15).
+1. Calcule a razão de cada item e ordene da maior para a menor.
+2. Passe pelos itens nessa ordem e leve cada um **inteiro** enquanto ele couber.
+3. No primeiro que não couber, leve **só a fração** que completa o espaço que sobrou, e
+   pare.
 
-Essa ordem é a ótima, e a prova é por troca. Suponha uma carga que
-leva 1 kg de feijão (R$ 9/kg) e deixa de fora 1 kg de castanha (R$ 50/kg).
-Trocar um pelo outro mantém o peso e ganha R$ 41. Então uma carga ótima
-nunca deixa de fora um quilo que paga mais enquanto leva um que paga menos,
-e é isso que a ordem pela razão garante (KLEINBERG; TARDOS, 2006,
-cap. 4).
+No feirante, as razões são açafrão R$ 80/kg, castanha R$ 50, café R$ 30, feijão R$ 9 e
+arroz R$ 5. Açafrão, castanha e café cabem inteiros (5 + 15 + 20 = 40 kg). Sobram 20 kg,
+e o saco de feijão tem 30. Então vão dois terços dele. O arroz nem entra.
 
-Tudo isso depende de poder partir. Na **mochila 0/1**, cada item vai inteiro
-ou não vai, como um notebook ou uma televisão. Ali a troca de um quilo por
-outro deixa de ser possível, e o guloso pela razão pode errar. A mochila 0/1
-se resolve com programação dinâmica (módulo 21), a um custo maior (CORMEN et
-al., 2024, cap. 15).
+**No máximo um item fica partido**, o último. Todos antes dele entraram inteiros, e
+todos depois ficaram de fora. A parte mais cara é a ordenação, O(n log n), e é ela que
+define o custo. A passada que enche a caçamba é O(n) (CORMEN et al., 2024, cap. 15).
+
+Essa ordem é a ótima, e a prova é por troca. Suponha uma carga que leva 1 kg de feijão
+(R$ 9/kg) e deixa de fora 1 kg de castanha (R$ 50/kg). Trocar um pelo outro mantém o
+peso e ganha R$ 41. Então uma carga ótima nunca leva um quilo que paga menos enquanto
+deixa de fora um que paga mais. É isso que a ordem pela razão garante
+(KLEINBERG; TARDOS, 2006, cap. 4).
+
+Tudo isso depende de poder partir o item. Na **mochila 0/1**, cada item vai inteiro ou
+não vai, como um notebook ou uma televisão. Nela não dá para trocar um quilo por outro,
+e o guloso pela razão pode errar. A mochila 0/1 se resolve com programação dinâmica
+(módulo 21), com um custo maior (CORMEN et al., 2024, cap. 15).
 
 > [!WARNING]
-> Esse guloso só vale na versão **fracionária**. Com capacidade 10 e itens
-> (6, R$ 30), (5, R$ 20) e (5, R$ 20) indivisíveis, ele leva o primeiro e faz
-> R$ 30, mas os dois de 5 dão R$ 40.
+> Esse guloso só vale na versão **fracionária**. Veja com capacidade 10 e três itens
+> indivisíveis: (6, R$ 30), (5, R$ 20) e (5, R$ 20). Ele leva o primeiro e faz R$ 30,
+> mas os dois de 5 dão R$ 40.
 
-### Exemplos de uso
+### Exemplo
 
-Um feirante leva 60 kg na caminhonete. Por razão: açafrão R$ 80/kg, castanha
-R$ 50, café R$ 30, feijão R$ 9, arroz R$ 5. Os três primeiros cabem inteiros
-(40 kg); do feijão vão dois terços do saco; o arroz nem entra:
+Um feirante leva 60 kg na caminhonete. Por razão: açafrão R$ 80/kg, castanha R$ 50, café
+R$ 30, feijão R$ 9, arroz R$ 5. Os três primeiros cabem inteiros (40 kg). Do feijão vão
+dois terços do saco. O arroz nem entra:
 
 <p align="center"><img src="material/0135-ideia.svg" alt="Diagrama da ideia: Mochila fracionária" width="858"></p>
 
-A comparação calcula a razão de cada lado e ordena do maior para o menor.
-Nunca devolva `(int)(ry - rx)`: razões 4,7 e 4,2 virariam 0.
+A função de comparação calcula a razão de cada lado e ordena da maior para a menor.
+Nunca devolva `(int)(ry - rx)`: com as razões 4,7 e 4,2, a diferença viraria 0.
 
 ```c
 #include <stdio.h>
@@ -1536,156 +1043,16 @@ int main(void) {
 // Total: R$ 1930.00
 ```
 
-O nome vai no fim da linha de propósito: `%-10s` conta **bytes**, e em UTF-8 o
-"ç" e o "ã" ocupam dois. O caminho marcado leva tudo três vezes e a fração uma
-vez, que zera o espaço:
+O nome vai no fim da linha de propósito. O `%-10s` conta **bytes**, e em UTF-8 o "ç" e o
+"ã" ocupam dois bytes cada. No fluxograma, o caminho marcado leva o item inteiro três
+vezes e a fração uma vez, que zera o espaço:
 
 <p align="center"><img src="material/0135-fluxograma.svg" alt="Fluxograma: Mochila fracionária" width="736"></p>
 
-**Exemplo A269 · Três critérios para a mesma carga**
+Mais exemplos para rodar:
 
-```c
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-
-typedef struct {
-    const char *nome;
-    double peso, valor;
-} Item;
-
-int maior_valor(const void *a, const void *b) {
-    const Item *x = a, *y = b;
-    return (x->valor < y->valor) - (x->valor > y->valor);
-}
-
-int menor_peso(const void *a, const void *b) {
-    const Item *x = a, *y = b;
-    return (x->peso > y->peso) - (x->peso < y->peso);
-}
-
-int maior_razao(const void *a, const void *b) {
-    const Item *x = a, *y = b;
-    double rx = x->valor / x->peso, ry = y->valor / y->peso;
-    return (rx < ry) - (rx > ry);
-}
-
-// o mesmo guloso da mochila fracionária, com o critério de ordem como parâmetro
-double carrega(const Item itens[], int n, double cap,
-               int (*criterio)(const void *, const void *)) {
-    Item c[10];
-    memcpy(c, itens, n * sizeof itens[0]); // não bagunça o vetor original
-    qsort(c, n, sizeof c[0], criterio);
-    double total = 0;
-    for (int i = 0; i < n && cap > 0; i++) {
-        double leva = c[i].peso <= cap ? c[i].peso : cap;
-        total += c[i].valor * leva / c[i].peso;
-        cap -= leva;
-        printf(" %s %.0f", c[i].nome, leva);
-    }
-    printf("\n");
-    return total;
-}
-
-int main(void) {
-    // sucata a granel no ferro-velho; o carrinho leva 100 kg
-    Item s[] = {
-        {"cobre", 30, 1050}, {"alumínio", 50, 400}, {"latão", 25, 500},
-        {"ferro", 120, 600}, {"fios", 10, 30},
-    };
-    int n = 5;
-
-    printf("Maior valor primeiro:");
-    double a = carrega(s, n, 100, maior_valor);
-    printf("  R$ %.2f\n", a);
-    printf("Menor peso primeiro:");
-    double b = carrega(s, n, 100, menor_peso);
-    printf("  R$ %.2f\n", b);
-    printf("Maior R$/kg primeiro:");
-    double c = carrega(s, n, 100, maior_razao);
-    printf("  R$ %.2f\n", c);
-    // o ferro tem o maior valor TOTAL, mas paga só R$ 5/kg: ocupa 70 kg que
-    // renderiam muito mais com latão e alumínio
-    return 0;
-}
-// Saída:
-// Maior valor primeiro: cobre 30 ferro 70
-//   R$ 1400.00
-// Menor peso primeiro: fios 10 latão 25 cobre 30 alumínio 35
-//   R$ 1860.00
-// Maior R$/kg primeiro: cobre 30 latão 25 alumínio 45
-//   R$ 1910.00
-```
-
-```bash
-gcc ~/LPEDC/material/A269.c -o ~/LPEDC/material/A269 && ~/LPEDC/material/A269
-```
-
-**Exemplo A270 · Quando o item não se divide: o guloso perde**
-
-```c
-#include <stdio.h>
-
-#define N 5
-
-// mochila 0/1: cada item vai inteiro ou fica. O guloso por razão é rápido,
-// mas não garante o melhor. Aqui ele é comparado com a força bruta, que testa
-// os 2^5 = 32 subconjuntos (um bit por item, como no assunto 0125).
-int main(void) {
-    const char *nome[N] = {"videogame", "relógios", "caixas de som", "TV", "panela elétrica"};
-    int peso[N] = {6, 2, 8, 12, 9};             // kg (já em ordem de R$/kg)
-    int valor[N] = {600, 180, 640, 900, 630};   // R$ de revenda
-    int cap = 20;                               // limite da mala, em kg
-
-    // guloso por razão: leva o item inteiro se couber
-    int livre = cap, guloso = 0;
-    printf("Guloso:");
-    for (int i = 0; i < N; i++) {
-        if (peso[i] <= livre) {
-            livre -= peso[i];
-            guloso += valor[i];
-            printf(" [%s]", nome[i]);
-        }
-    }
-    printf(" = R$ %d (%d kg)\n", guloso, cap - livre);
-
-    // força bruta: o subconjunto de maior valor que cabe
-    int melhor = 0, escolha = 0;
-    for (int m = 0; m < (1 << N); m++) {
-        int p = 0, v = 0;
-        for (int i = 0; i < N; i++) {
-            if (m & (1 << i)) {
-                p += peso[i];
-                v += valor[i];
-            }
-        }
-        if (p <= cap && v > melhor) {
-            melhor = v;
-            escolha = m;
-        }
-    }
-    printf("Ótimo: ");
-    int p = 0;
-    for (int i = 0; i < N; i++) {
-        if (escolha & (1 << i)) {
-            printf(" [%s]", nome[i]);
-            p += peso[i];
-        }
-    }
-    printf(" = R$ %d (%d kg)\n", melhor, p);
-    // o guloso enche 16 kg com os itens de melhor razão e deixa 4 kg sem
-    // uso, porque a TV (12 kg) não cabe mais. Na fracionária, esses 4 kg
-    // levariam um terço da TV (R$ 300): R$ 1720, um teto para a 0/1.
-    return 0;
-}
-// Saída:
-// Guloso: [videogame] [relógios] [caixas de som] = R$ 1420 (16 kg)
-// Ótimo:  [videogame] [relógios] [TV] = R$ 1680 (20 kg)
-```
-
-```bash
-gcc ~/LPEDC/material/A270.c -o ~/LPEDC/material/A270 && ~/LPEDC/material/A270
-```
+- [`A269.c`](material/A269.c): Três critérios para a mesma carga
+- [`A270.c`](material/A270.c): Quando o item não se divide: o guloso perde
 
 ### Exercícios
 
@@ -1786,72 +1153,71 @@ Itens tirados do heap: 5 de 8
 
 ### Conceito
 
-Na placa da barraca está escrito `BANANA NA CABANA`. São 16 caracteres, e
-com 8 bits por caractere a frase ocupa 128 bits. Mas ela usa só **5
-símbolos**: A, N, B, C e o espaço. Com 3 bits cada, já daria para numerar os
-cinco, e a frase cairia para 48 bits. E dá para gastar menos ainda, porque o
-A aparece 7 vezes e o C, uma só.
+Na placa da barraca está escrito `BANANA NA CABANA`. São 16 caracteres. Com 8 bits por
+caractere, a frase ocupa 128 bits. Mas ela usa só **5 símbolos**: A, N, B, C e o espaço.
+Com 3 bits cada, já dá para numerar os cinco, e a frase cai para 48 bits. Dá para gastar
+menos ainda, porque o A aparece 7 vezes e o C, uma só.
 
-A ideia é usar um **código de tamanho variável**: o símbolo frequente ganha
-um código curto e o raro ganha um comprido, como no Morse, em que o E é um
-ponto só. No total, a mensagem gasta menos bits que com o código fixo
-(TENENBAUM; LANGSAM; AUGENSTEIN, 1995, seção 5.3). O preço é uma dúvida nova:
-na hora de ler, onde termina um código e começa o seguinte? Se A = `0` e
-N = `01`, a sequência `001` pode ser "A, A, e o começo de outra coisa" ou
-"A, N".
+A ideia é usar um **código de tamanho variável**: o símbolo frequente ganha um código
+curto, e o raro ganha um comprido. É como no Morse, em que o E é um ponto só. No total,
+a mensagem gasta menos bits que com o código de tamanho fixo
+(TENENBAUM; LANGSAM; AUGENSTEIN, 1995, seção 5.3). Mas aparece um problema novo: na hora
+de ler, você precisa saber onde termina um código e começa o seguinte. Por exemplo, se A
+= `0` e N = `01`, a sequência `001` pode ser "A, A, e o começo de outra coisa" ou "A,
+N".
 
-A saída é exigir um **código livre de prefixo**: nenhum código é o começo de
-outro. Assim, quem lê a sequência de bits da esquerda para a direita sabe
-que um código terminou no instante em que ele bate com um da tabela, sem
-precisar olhar adiante (CORMEN et al., 2024, cap. 15). Com A = `0` e N = `10`,
-o `0` só pode ser A, e `10` só pode ser N.
+A solução é exigir um **código livre de prefixo**: nenhum código é o começo de outro.
+Assim, quem lê os bits da esquerda para a direita sabe que um código terminou assim que
+ele bate com um da tabela, sem precisar olhar os bits seguintes
+(CORMEN et al., 2024, cap. 15). Com A = `0` e N = `10`, o `0` só pode ser A, e `10` só
+pode ser N.
 
-Todo código livre de prefixo cabe numa **árvore binária de código**. Cada
-símbolo é uma **folha**, um nó sem filhos. O código de um símbolo é o
-caminho da raiz até a folha dele: cada passo para a esquerda escreve `0` e
-cada passo para a direita escreve `1`. Como os símbolos só moram nas folhas,
-o caminho até um símbolo nunca passa por outro, e por isso nenhum código é
-prefixo de outro. O tamanho do código é a **profundidade** da folha, e o total de bits da
-mensagem é a soma de `frequência × profundidade` de todas as folhas
-(SZWARCFITER; MARKENZON, 2010).
+Todo código livre de prefixo cabe numa **árvore binária de código**. Cada símbolo é uma
+**folha**, um nó sem filhos. O código de um símbolo é o caminho da raiz até a folha
+dele: cada passo para a esquerda escreve `0`, e cada passo para a direita escreve `1`.
+Os símbolos ficam só nas folhas. Então o caminho até um símbolo nunca passa por outro, e
+por isso nenhum código é prefixo de outro. O tamanho do código é a **profundidade** da
+folha, quer dizer, quantos passos ela está abaixo da raiz. O total de bits da mensagem é
+a soma de `frequência × profundidade` de todas as folhas (SZWARCFITER; MARKENZON, 2010).
 
-Resta achar a árvore que deixa essa soma mínima. David Huffman mostrou que
-um guloso (assunto 0133) acha (HUFFMAN, 1952). Crie uma folha por símbolo, com
-a frequência dele, e ponha todas num **heap de mínimo** (assunto 0102), a estrutura
-que entrega sempre o menor elemento. Enquanto houver mais de um nó no heap,
-tire os dois de menor frequência, crie um nó pai com os dois como filhos e
-com a **soma** das frequências, e devolva o pai ao heap. Quando sobrar um nó
-só, ele é a raiz.
+Falta achar a árvore que deixa essa soma mínima. David Huffman mostrou que um guloso
+(assunto 0133) acha essa árvore (HUFFMAN, 1952). O algoritmo usa um **heap de mínimo**
+(assunto 0102), a estrutura que entrega sempre o menor elemento:
 
-A intuição do guloso: os dois símbolos mais raros devem ficar no fundo da
-árvore, com os códigos mais longos, porque pagam pouco por isso. Juntá-los
-primeiro garante que fiquem lá embaixo, irmãos. Na frase da barraca, A = 7,
-N = 4, B = 2, espaço = 2 e C = 1. C e espaço viram um nó de 3; ele e o B viram
-5; com o N, 9; com o A, a raiz, 16. O A fica a um passo da raiz e ganha o
-código `0`; o C fica no fundo e ganha `1110`. O total cai para 33 bits.
+1. Crie uma folha por símbolo, com a frequência dele, e ponha todas no heap.
+2. Enquanto houver mais de um nó no heap, repita: tire os dois de menor frequência, crie
+   um nó pai com os dois como filhos e com a **soma** das frequências, e devolva o pai
+   ao heap.
+3. Quando sobrar um nó só, ele é a raiz.
 
-O custo vem do heap. Para `k` símbolos são `k - 1` junções, porque cada uma
-diminui o heap em um nó, e cada operação no heap custa O(log k). O total é
-**O(k log k)**. A árvore final tem `k` folhas e `k - 1` nós internos, ou
-seja, `2k - 1` nós (CORMEN et al., 2024, cap. 15).
+A ideia por trás do guloso: os dois símbolos mais raros devem ficar no fundo da árvore,
+com os códigos mais longos, porque aparecem pouco e pagam pouco por isso. Juntar os dois
+primeiro garante que eles fiquem lá embaixo, como irmãos. Na frase da barraca, A = 7, N
+= 4, B = 2, espaço = 2 e C = 1. Primeiro, C e espaço viram um nó de 3. Depois, esse nó e
+o B viram 5. Com o N, 9. Com o A, a raiz, 16. O A fica a um passo da raiz e ganha o
+código `0`. O C fica no fundo e ganha `1110`. O total cai para 33 bits.
 
-Quando duas frequências empatam, o heap pode tirar uma ou outra primeiro, e
-saem árvores diferentes. Todas são ótimas, com o mesmo total de bits, mas
-os códigos mudam. Por isso quem decodifica precisa da **mesma** árvore de
-quem codificou: o arquivo compactado guarda a árvore, ou as frequências e a
-regra de desempate (TENENBAUM; LANGSAM; AUGENSTEIN, 1995, seção 5.3).
+O custo vem do heap. Para `k` símbolos são `k - 1` junções, porque cada junção diminui o
+heap em um nó. Cada operação no heap custa O(log k). Por isso o total é **O(k log k)**.
+A árvore final tem `k` folhas e `k - 1` nós internos, quer dizer, `2k - 1` nós
+(CORMEN et al., 2024, cap. 15).
+
+Quando duas frequências empatam, o heap pode tirar uma ou outra primeiro, e saem árvores
+diferentes. Todas são ótimas, com o mesmo total de bits, mas os códigos mudam. Por isso
+quem decodifica precisa da **mesma** árvore de quem codificou. Para isso, o arquivo
+compactado guarda a árvore, ou guarda as frequências e a regra de desempate
+(TENENBAUM; LANGSAM; AUGENSTEIN, 1995, seção 5.3).
 
 > [!WARNING]
-> Se o desempate mudar entre codificar e decodificar, os códigos mudam e a
-> frase sai trocada. E indexe a frequência por `(unsigned char)*p`: com
-> `char` com sinal, os bytes de acento em UTF-8 são negativos e `freq[*p]` lê
-> fora do vetor.
+> Se o desempate mudar entre codificar e decodificar, os códigos mudam e a frase sai
+> trocada. Outro cuidado: indexe a frequência por `(unsigned char)*p`. Com `char` com
+> sinal, os bytes de acento em UTF-8 são negativos, e `freq[*p]` lê fora do vetor.
 
-### Exemplos de uso
+### Exemplo
 
-A placa `BANANA NA CABANA` tem 16 letras e só 5 símbolos: A = 7, N = 4, B = 2,
-espaço = 2 e C = 1. C e espaço viram 3; com o B, 5; com o N, 9; com o A, a raiz
-16. O A ganha `0` e o C, `1110`:
+A placa `BANANA NA CABANA` tem 16 letras e só 5 símbolos: A = 7, N = 4, B = 2, espaço =
+2 e C = 1. C e espaço viram 3. Com o B, 5. Com o N, 9. Com o A, a raiz 16. O A ganha `0`
+e o C, `1110`:
 
 <p align="center"><img src="material/0136-ideia.svg" alt="Diagrama da ideia: Código de Huffman" width="858"></p>
 
@@ -1879,9 +1245,9 @@ NoHuf *huf_constroi(const long freq[256]) {
 }
 ```
 
-O campo `ordem` (terceiro argumento de `novo_no`) desempata frequências
-iguais: folhas usam o próprio byte e nós internos, 256 em diante. O cliente
-conta as frequências, monta a árvore e mostra os códigos:
+O campo `ordem` (terceiro argumento de `novo_no`) desempata frequências iguais. As
+folhas usam o próprio byte, e os nós internos usam de 256 em diante. O cliente conta as
+frequências, monta a árvore e mostra os códigos:
 
 ```c
 #include <stdio.h>
@@ -1925,14 +1291,15 @@ int main(void) {
 // 33 bits, contra 128 com 8 bits por letra
 ```
 
-São 7·1 + 4·2 + 2·3 + 1·4 + 2·4 = 33 bits, contra 48 do código fixo de 3 bits.
-No `huf_constroi`, cada volta tira dois nós e põe um: 4 voltas para 5 folhas:
+São 7·1 + 4·2 + 2·3 + 1·4 + 2·4 = 33 bits, contra 48 do código fixo de 3 bits. No
+`huf_constroi`, cada volta tira dois nós e põe um. São 4 voltas para 5 folhas:
 
 <p align="center"><img src="material/0136-fluxograma.svg" alt="Fluxograma: Código de Huffman" width="588"></p>
 
 #### Passo a passo
 
-Heap a cada junção. No empate, desempata o byte (espaço, 32, antes do B, 66):
+O heap a cada junção. No empate, quem decide é o valor do byte (o espaço, 32, sai antes
+do B, 66):
 
 | junção | heap antes | tira | cria |
 | --- | --- | --- | --- |
@@ -1941,154 +1308,10 @@ Heap a cada junção. No empate, desempata o byte (espaço, 32, antes do B, 66):
 | 3 | N:4, 5, A:7 | N:4 e 5 | 9 |
 | 4 | A:7, 9 | A:7 e 9 | 16 (a raiz) |
 
-**Exemplo A271 · Decodificar descendo a árvore (e o estrago de um bit errado)**
+Mais exemplos para rodar:
 
-```c
-#include <stdio.h>
-#include <string.h>
-#include "0136-huffman.h"
-
-// lê os bits: 0 desce à esquerda, 1 à direita; ao chegar numa folha,
-// escreve o símbolo e volta para a raiz
-void decodifica(const NoHuf *raiz, const char *bits) {
-    const NoHuf *no = raiz;
-    for (const char *b = bits; *b != '\0'; b++) {
-        no = (*b == '0') ? no->esq : no->dir;
-        if (huf_folha(no)) {
-            putchar(no->simbolo);
-            no = raiz;
-        }
-    }
-    putchar('\n');
-}
-
-int main(void) {
-    const char *frase = "O RATO ROEU A ROUPA";
-    long freq[256] = {0};
-    for (const char *p = frase; *p != '\0'; p++) {
-        freq[(unsigned char)*p]++;
-    }
-    NoHuf *raiz = huf_constroi(freq);
-    static char cod[256][256];
-    huf_codigos(raiz, cod);
-
-    // quem envia: concatena os códigos
-    char bits[256] = "";
-    for (const char *p = frase; *p != '\0'; p++) {
-        strcat(bits, cod[(unsigned char)*p]);
-    }
-    printf("Bits (%zu): %s\n", strlen(bits), bits);
-
-    // quem recebe: só com a árvore e os bits, refaz a frase
-    printf("Decodificado: ");
-    decodifica(raiz, bits);
-
-    // um bit trocado na transmissão: o leitor perde o passo, junta pedaços
-    // de códigos vizinhos e só se reencontra algumas letras depois. Até o
-    // número de letras muda. Arquivo compactado não tolera bit errado.
-    bits[7] = (bits[7] == '0') ? '1' : '0';
-    printf("Com o bit 7 trocado: ");
-    decodifica(raiz, bits);
-
-    huf_libera(raiz);
-    return 0;
-}
-// Saída:
-// Bits (54): 010011010111100100110011000111100101001100111111001101
-// Decodificado: O RATO ROEU A ROUPA
-// Com o bit 7 trocado: O R U PPEU A ROUPA
-```
-
-```bash
-gcc ~/LPEDC/material/A271.c ~/LPEDC/material/0136-huffman.c -o ~/LPEDC/material/A271 && ~/LPEDC/material/A271
-```
-
-**Exemplo A272 · Juntar planilhas pelo menor custo: o mesmo guloso, sem árvore**
-
-```c
-#include <stdio.h>
-
-// heap de mínimo de int, escrito aqui mesmo (bem menor que o do huffman.c)
-typedef struct {
-    int v[16];
-    int n;
-} Heap;
-
-void poe(Heap *h, int x) {
-    int i = h->n++;
-    h->v[i] = x;
-    while (i > 0 && h->v[i] < h->v[(i - 1) / 2]) {
-        int t = h->v[i];
-        h->v[i] = h->v[(i - 1) / 2];
-        h->v[(i - 1) / 2] = t;
-        i = (i - 1) / 2;
-    }
-}
-
-int tira(Heap *h) {
-    int topo = h->v[0];
-    h->v[0] = h->v[--h->n];
-    int i = 0;
-    while (2 * i + 1 < h->n) {
-        int f = 2 * i + 1;
-        if (f + 1 < h->n && h->v[f + 1] < h->v[f]) {
-            f++;
-        }
-        if (h->v[i] <= h->v[f]) {
-            break;
-        }
-        int t = h->v[i];
-        h->v[i] = h->v[f];
-        h->v[f] = t;
-        i = f;
-    }
-    return topo;
-}
-
-int main(void) {
-    // mil linhas de cada planilha de vendas, já ordenadas por data.
-    // Juntar (intercalar) duas custa a soma das linhas das duas.
-    int linhas[] = {12, 40, 7, 25, 18};
-    int n = 5;
-
-    // na ordem em que chegaram: junta a 1ª com a 2ª, o resultado com a 3ª...
-    int acumulado = linhas[0], custo_ordem = 0;
-    for (int i = 1; i < n; i++) {
-        acumulado += linhas[i];
-        custo_ordem += acumulado;
-    }
-    printf("Na ordem de chegada: %d mil linhas lidas\n", custo_ordem);
-
-    // guloso de Huffman: sempre as duas MENORES
-    Heap h = {.n = 0};
-    for (int i = 0; i < n; i++) {
-        poe(&h, linhas[i]);
-    }
-    int custo = 0;
-    while (h.n > 1) {
-        int a = tira(&h);
-        int b = tira(&h);
-        printf("  junta %2d + %2d = %3d\n", a, b, a + b);
-        custo += a + b;
-        poe(&h, a + b);
-    }
-    printf("As duas menores primeiro: %d mil linhas lidas\n", custo);
-    // cada planilha é relida uma vez por junção de que participa: a
-    // "profundidade" dela na árvore das junções. Exatamente a conta do Huffman.
-    return 0;
-}
-// Saída:
-// Na ordem de chegada: 297 mil linhas lidas
-//   junta  7 + 12 =  19
-//   junta 18 + 19 =  37
-//   junta 25 + 37 =  62
-//   junta 40 + 62 = 102
-// As duas menores primeiro: 220 mil linhas lidas
-```
-
-```bash
-gcc ~/LPEDC/material/A272.c ~/LPEDC/material/0136-huffman.c -o ~/LPEDC/material/A272 && ~/LPEDC/material/A272
-```
+- [`A271.c`](material/A271.c): Decodificar descendo a árvore (e o estrago de um bit errado)
+- [`A272.c`](material/A272.c): Juntar planilhas pelo menor custo: o mesmo guloso, sem árvore
 
 ### Exercícios
 
@@ -2194,73 +1417,71 @@ gcc ~/LPEDC/material/E815.c ~/LPEDC/material/0136-huffman.c -o ~/LPEDC/material/
 
 ### Conceito
 
-A feira do bairro manda a lista de preços para as barracas por um rádio
-lento, e cada byte economizado é tempo de transmissão a menos. Para isso
-servem dois programas que andam juntos. Um **compactador** grava uma versão
-menor de um arquivo; um **descompactador** recebe essa versão e devolve o
-original, idêntico byte por byte (SZWARCFITER; MARKENZON, 2010). Este
-projeto monta os dois em cima do Huffman (assunto 0136).
+A feira do bairro manda a lista de preços para as barracas por um rádio lento. Cada byte
+economizado é tempo de transmissão a menos. Para isso servem dois programas que
+trabalham juntos. O **compactador** grava uma versão menor de um arquivo. O
+**descompactador** recebe essa versão e devolve o original, idêntico byte por byte
+(SZWARCFITER; MARKENZON, 2010). Aqui você monta os dois em cima do Huffman (assunto
+0136).
 
-No assunto 0136, os códigos eram textos como `"1110"`, um caractere por bit. Isso
-serve para ver a árvore, mas não economiza nada: cada `'1'` ocupa um byte
-inteiro. Num arquivo de verdade, o código vira **bits de verdade**. O arquivo
-só sabe gravar bytes, então o programa junta os bits, 8 por vez, num
-`unsigned char`, empurrando cada bit novo com `<<` e acendendo-o com `|`
-(assunto 0065). Quando o byte enche, ele vai para o arquivo. O último byte quase
-nunca enche, e vai completado com zeros (KERNIGHAN; RITCHIE, 1989).
+No assunto 0136, os códigos eram textos como `"1110"`, um caractere por bit. Isso serve
+para ver a árvore, mas não economiza nada, porque cada `'1'` ocupa um byte inteiro. Num
+arquivo real, o código tem de virar **bits de verdade**. O arquivo só sabe gravar bytes.
+Então o programa junta os bits, 8 por vez, num `unsigned char`. Ele empurra cada bit
+novo com `<<` e acende o bit com `|` (assunto 0065). Quando o byte enche, ele vai para o
+arquivo. O último byte quase nunca enche, e vai completado com zeros
+(KERNIGHAN; RITCHIE, 1989).
 
-Esses zeros criam um problema. O descompactador lê bits até o fim do
-arquivo, e os zeros de enchimento parecem dados: um `0` pode ser o código do
-A. Por isso o descompactador precisa saber quantos bytes o original tinha e
-parar exatamente ao escrever o último (LINTZMAYER; MOTA, 2023).
+Esses zeros criam um problema. O descompactador lê bits até o fim do arquivo, e os zeros
+de enchimento parecem dados: um `0` pode ser o código do A. Por isso o descompactador
+precisa saber quantos bytes o original tinha. Assim ele para exatamente ao escrever o
+último (LINTZMAYER; MOTA, 2023).
 
-O descompactador também precisa da **mesma** árvore que o compactador usou,
-senão os códigos não batem. Ele não tem o texto original para contar as
-frequências. A saída é gravar um **cabeçalho** no começo do arquivo
-compactado: uma assinatura, `HUF1`, que identifica o formato; o tamanho
-original; e as 256 frequências, uma por valor de byte. Com elas, o
-descompactador chama o mesmo `huf_constroi`, que desempata sempre do mesmo
-jeito, e chega à mesma árvore (TENENBAUM; LANGSAM; AUGENSTEIN, 1995, seção
-5.3).
+O descompactador também precisa da **mesma** árvore que o compactador usou, senão os
+códigos não batem. Mas ele não tem o texto original para contar as frequências. A
+solução é gravar um **cabeçalho** no começo do arquivo compactado, com três partes: uma
+assinatura, `HUF1`, que identifica o formato, o tamanho original, e as 256 frequências,
+uma por valor de byte. Com as frequências, o descompactador chama o mesmo
+`huf_constroi`, que desempata sempre do mesmo jeito, e chega à mesma árvore
+(TENENBAUM; LANGSAM; AUGENSTEIN, 1995, seção 5.3).
 
-O cabeçalho precisa ter o mesmo tamanho em qualquer máquina. O tamanho de
-`long` varia: 8 bytes no Linux de 64 bits, 4 no Windows. Os tipos `uint64_t`
-e `uint32_t`, de `stdint.h`, têm sempre 8 e 4 bytes (CPPREFERENCE, s.d.). Com
-eles, o cabeçalho tem sempre 4 + 8 + 1024 = 1036 bytes.
+O cabeçalho precisa ter o mesmo tamanho em qualquer máquina. O tamanho de `long` varia:
+8 bytes no Linux de 64 bits, 4 no Windows. Já os tipos `uint64_t` e `uint32_t`, de
+`stdint.h`, têm sempre 8 e 4 bytes (CPPREFERENCE, s.d.). Com eles, o cabeçalho tem
+sempre 4 + 8 + 1024 = 1036 bytes.
 
-O compactador lê o arquivo **duas vezes**. Na primeira passada, conta quantas
-vezes cada byte aparece e monta a árvore. Na segunda, com a árvore pronta,
-troca cada byte pelo seu código. Entre uma e outra, `rewind` volta a leitura
-para o começo do arquivo (KERNIGHAN; RITCHIE, 1989).
+O compactador lê o arquivo **duas vezes**. Na primeira passada, conta quantas vezes cada
+byte aparece e monta a árvore. Na segunda, com a árvore pronta, troca cada byte pelo seu
+código. Entre uma e outra, o `rewind` volta a leitura para o começo do arquivo
+(KERNIGHAN; RITCHIE, 1989).
 
-O descompactador faz o caminho inverso. Ele lê o cabeçalho, monta a árvore
-e anda nela bit a bit, a partir da raiz: `0` desce para a esquerda, `1` para
-a direita. Ao chegar numa folha, escreve o byte dela e volta à raiz para o
-próximo (CORMEN et al., 2024, cap. 15). Como o código é livre de prefixo,
-nunca há dúvida sobre onde um símbolo termina.
+O descompactador faz o caminho inverso. Primeiro, lê o cabeçalho e monta a árvore.
+Depois, anda nela bit a bit, a partir da raiz: `0` desce para a esquerda, `1` para a
+direita. Quando chega numa folha, escreve o byte dela e volta à raiz para o próximo
+(CORMEN et al., 2024, cap. 15). Como o código é livre de prefixo, nunca há dúvida sobre
+onde um símbolo termina.
 
-O ganho tem um limite. Shannon mostrou que nenhum código sem
-perda comprime abaixo da **entropia** da fonte, uma medida de quanta
-incerteza cada símbolo carrega em média (SHANNON, 1948). Um arquivo com
-poucos símbolos, alguns muito frequentes, tem entropia baixa e comprime bem.
-Um arquivo em que todos os 256 bytes aparecem por igual quase não comprime,
-e o cabeçalho de 1036 bytes ainda o deixa maior.
+O ganho tem um limite. Shannon mostrou que nenhum código sem perda comprime abaixo da
+**entropia** da fonte, uma medida de quanta incerteza cada símbolo carrega em média
+(SHANNON, 1948). Um arquivo com poucos símbolos, alguns muito frequentes, tem entropia
+baixa e comprime bem. Um arquivo em que todos os 256 bytes aparecem por igual quase não
+comprime. Nesse caso, o cabeçalho de 1036 bytes ainda deixa o arquivo maior que o
+original.
 
 > [!WARNING]
-> Sem o `descarrega` no fim, os bits do byte incompleto se perdem. Teste a ida
-> e volta comparando **byte a byte**, e abra os arquivos em modo binário
-> (`"rb"`, `"wb"`).
+> Sem o `descarrega` no fim, os bits do byte incompleto se perdem. Teste a ida e a volta
+> comparando **byte a byte**, e abra os arquivos em modo binário (`"rb"`, `"wb"`).
 
-### Exemplos de uso
+### Exemplo
 
-A feira do bairro manda a lista de preços por um rádio lento. A lista (6
-linhas repetidas 40 vezes) tem 9560 bytes; compactada, 6156: 1036 de
-cabeçalho e 5120 de bits:
+A feira do bairro manda a lista de preços por um rádio lento. A lista (6 linhas
+repetidas 40 vezes) tem 9560 bytes. Compactada, tem 6156: 1036 de cabeçalho e 5120 de
+bits:
 
 <p align="center"><img src="material/0137-ideia.svg" alt="Diagrama da ideia: Juntando tudo" width="858"></p>
 
-A peça central do `compactador.c` escreve bits soltos; a struct `Bits` guarda
-o byte em construção e quantos bits ele já tem:
+A peça central do `compactador.c` escreve bits soltos. A struct `Bits` guarda o byte em
+construção e quantos bits ele já tem:
 
 ```c
 static void escreve_bit(Bits *b, int bit) {
@@ -2351,125 +1572,16 @@ int main(void) {
 // feira2.txt: 9560 bytes, igual ao original
 ```
 
-O cabeçalho é custo fixo: pesado em arquivo pequeno, irrelevante nos grandes.
-No `huf_descompacta`, cada byte começa na raiz e lê bits até uma folha; o laço
-de fora para no tamanho original:
+O cabeçalho é um custo fixo: pesa muito em arquivo pequeno e quase nada nos grandes. No
+`huf_descompacta`, cada byte começa na raiz e lê bits até uma folha. O laço de fora para
+no tamanho original:
 
 <p align="center"><img src="material/0137-fluxograma.svg" alt="Fluxograma: Juntando tudo" width="487"></p>
 
-**Exemplo A273 · O compactador na linha de comando**
+Mais exemplos para rodar:
 
-```c
-#include <stdio.h>
-#include <string.h>
-#include "0137-compactador.h"
-
-// uso:  c entrada saida   (compacta)
-//       d entrada saida   (descompacta)
-int main(int argc, char *argv[]) {
-    if (argc != 4 || (strcmp(argv[1], "c") != 0 && strcmp(argv[1], "d") != 0)) {
-        fprintf(stderr, "uso: A273 c|d entrada saida\n");
-        return 1;
-    }
-    long antes = arq_tamanho(argv[2]);
-    if (antes < 0) {
-        fprintf(stderr, "não consegui abrir %s\n", argv[2]);
-        return 1;
-    }
-    long depois = argv[1][0] == 'c' ? huf_compacta(argv[2], argv[3])
-                                    : huf_descompacta(argv[2], argv[3]);
-    if (depois < 0) {
-        fprintf(stderr, "falhou (%s não é um arquivo .huf?)\n", argv[2]);
-        return 1;
-    }
-    printf("%s: %ld bytes -> %s: %ld bytes", argv[2], antes, argv[3], depois);
-    if (antes > 0) {
-        printf(" (%.1f%%)", 100.0 * depois / antes);
-    }
-    printf("\n");
-    return 0;
-}
-// Sem argumentos, mostra o uso e termina com 1:
-//   uso: A273 c|d entrada saida
-//
-// Rodando de dentro de ~/LPEDC, compactando e descompactando o huffman.c
-// desta pasta:
-//   ~/LPEDC/rodar 20-dc-e-gulosos/0137-juntando-tudo/A273.c c 20-dc-e-gulosos/0137-juntando-tudo/huffman.c /tmp/h.huf
-//   20-dc-e-gulosos/0137-juntando-tudo/huffman.c: 3110 bytes -> /tmp/h.huf: 2900 bytes (93.2%)
-//   ~/LPEDC/rodar 20-dc-e-gulosos/0137-juntando-tudo/A273.c d /tmp/h.huf /tmp/h.c
-//   /tmp/h.huf: 2900 bytes -> /tmp/h.c: 3110 bytes (107.2%)
-//
-// Um código-fonte pequeno mal compensa o cabeçalho de 1036 bytes: sem ele,
-// os bits ocupariam 1864 bytes, 60% do original.
-```
-
-```bash
-gcc ~/LPEDC/material/A273.c ~/LPEDC/material/0137-compactador.c ~/LPEDC/material/0137-huffman.c -o ~/LPEDC/material/A273 && ~/LPEDC/material/A273
-```
-
-**Exemplo A274 · Nem tudo encolhe**
-
-```c
-#include <stdio.h>
-#include <stdlib.h>
-#include "0137-compactador.h"
-
-// grava n bytes gerados por uma regra e mostra quanto o .huf ocupa
-void testa(const char *rotulo, int n, int tipo) {
-    FILE *f = fopen("teste.bin", "wb");
-    if (f == NULL) {
-        return;
-    }
-    srand(2026);
-    for (int i = 0; i < n; i++) {
-        int c;
-        if (tipo == 0) {
-            c = 'A';                          // um byte só, repetido
-        } else if (tipo == 1) {
-            c = "ACGT"[rand() % 4];           // DNA: 4 letras sorteadas
-        } else {
-            c = rand() % 256;                 // qualquer byte, sorteado
-        }
-        fputc(c, f);
-    }
-    fclose(f);
-    long depois = huf_compacta("teste.bin", "teste.huf");
-    printf("%-22s %6d -> %6ld bytes", rotulo, n, depois);
-    if (n > 0) {
-        printf("  (%.1f%%)", 100.0 * depois / n);
-    }
-    printf("\n");
-    remove("teste.bin");
-    remove("teste.huf");
-}
-
-int main(void) {
-    testa("vazio", 0, 0);
-    testa("1000 letras A", 1000, 0);
-    testa("100 000 letras A", 100000, 0);
-    testa("DNA sorteado", 100000, 1);
-    testa("bytes sorteados", 100000, 2);
-    // - vazio: só o cabeçalho (1036 bytes) e nenhum bit.
-    // - um símbolo só: 1 bit por byte, 1/8 do tamanho mais o cabeçalho.
-    //   (Huffman nunca gasta menos de 1 bit por símbolo; quem comprime
-    //   "AAAA..." de verdade conta repetições.)
-    // - DNA: 4 letras igualmente frequentes, 2 bits cada: 25%.
-    // - bytes sorteados: os 256 valores aparecem quase igual, todo código
-    //   tem 8 bits, e o arquivo CRESCE com o cabeçalho. Por isso não adianta
-    //   compactar um arquivo que já foi compactado.
-    return 0;
-}
-// Saída:
-// vazio                       0 ->   1036 bytes
-// 1000 letras A            1000 ->   1161 bytes  (116.1%)
-// 100 000 letras A       100000 ->  13536 bytes  (13.5%)
-// DNA sorteado           100000 ->  26036 bytes  (26.0%)
-// bytes sorteados        100000 -> 101036 bytes  (101.0%)
-```
-
-```bash
-gcc ~/LPEDC/material/A274.c ~/LPEDC/material/0137-compactador.c ~/LPEDC/material/0137-huffman.c -o ~/LPEDC/material/A274 && ~/LPEDC/material/A274
-```
+- [`A273.c`](material/A273.c): O compactador na linha de comando
+- [`A274.c`](material/A274.c): Nem tudo encolhe
 
 ### Exercícios
 
@@ -3421,11 +2533,10 @@ pelo expoente escrito em binário.
 
 <details><summary>Resposta</summary>
 
-x¹⁰⁰: os expoentes visitados são 100, 50, 25, 12, 6, 3, 1 (e o 0 do caso
-base); três ímpares e quatro pares, **10** multiplicações. x¹²⁷: 127, 63, 31,
-15, 7, 3, 1, todos ímpares, **14**. A regra: número de bits do expoente +
-número de bits 1. 100 = 1100100₂ (7 bits, três 1): 7 + 3 = 10; 127 = 1111111₂:
-7 + 7 = 14.
+x¹⁰⁰: os expoentes visitados são 100, 50, 25, 12, 6, 3, 1 (e o 0 do caso base). São três
+ímpares e quatro pares, o que dá **10** multiplicações. x¹²⁷: 127, 63, 31, 15, 7, 3, 1,
+todos ímpares, o que dá **14**. A regra: some o número de bits do expoente com o número
+de bits 1. 100 = 1100100₂ (7 bits, três 1): 7 + 3 = 10. 127 = 1111111₂: 7 + 7 = 14.
 
 </details>
 
@@ -3435,10 +2546,10 @@ programa passa a contar.
 
 <details><summary>Resposta</summary>
 
-São **4** inversões: cada 2 com cada 1. Com `<`, a intercalação de `[2]` com
-`[2]` tira o da direita primeiro e soma 1, e o mesmo acontece com `[1]` e
-`[1]`: o programa conta **6**, dois pares de iguais tratados como fora de
-ordem. Dois valores iguais nunca formam inversão.
+São **4** inversões: cada 2 com cada 1. Com `<`, a intercalação de `[2]` com `[2]` tira
+o da direita primeiro e soma 1. O mesmo acontece com `[1]` e `[1]`. Então o programa
+conta **6**, porque trata dois pares de iguais como fora de ordem. Dois valores iguais
+nunca formam inversão.
 
 </details>
 
@@ -3448,10 +2559,10 @@ direita ou cruzando) dá a resposta na primeira chamada?
 
 <details><summary>Resposta</summary>
 
-A soma máxima é **6**, com `5 -1 2` (posições 2 a 4). Na primeira chamada, a
-esquerda (`3 -4 5 -1`) tem melhor trecho `5` (soma 5); a direita
-(`2 -6 4 1`), `4 1` (5); o cruzamento junta o melhor final da esquerda (`5 -1`,
-soma 4) com o melhor começo da direita (`2`): **6**. Ganha o caso que cruza.
+A soma máxima é **6**, com `5 -1 2` (posições 2 a 4). Na primeira chamada, a esquerda
+(`3 -4 5 -1`) tem como melhor trecho o `5` (soma 5). A direita (`2 -6 4 1`) tem o `4 1`
+(5). O cruzamento junta o melhor final da esquerda (`5 -1`, soma 4) com o melhor começo
+da direita (`2`): **6**. Ganha o caso que cruza.
 
 </details>
 
@@ -3461,10 +2572,10 @@ existindo um jeito de pagar?
 
 <details><summary>Resposta</summary>
 
-O guloso trava em **6, 8, 11 e 13**: ele pega a nota de 5 (ou de 10) e sobra
-R$ 1, que nenhuma nota paga. Mas 6 = 2 + 2 + 2, 8 = 2 + 2 + 2 + 2,
-11 = 5 + 2 + 2 + 2 e 13 = 5 + 2 + 2 + 2 + 2. R$ 1 e R$ 3 não têm solução
-nenhuma. Sem a "moeda de 1", o guloso não garante nem achar uma resposta.
+O guloso trava em **6, 8, 11 e 13**. Ele pega a nota de 5 (ou de 10) e sobra R$ 1, que
+nenhuma nota paga. Mas existe jeito de pagar: 6 = 2 + 2 + 2, 8 = 2 + 2 + 2 + 2, 11 = 5 +
+2 + 2 + 2 e 13 = 5 + 2 + 2 + 2 + 2. Já R$ 1 e R$ 3 não têm solução nenhuma. Sem a "moeda
+de 1", o guloso não garante nem achar uma resposta.
 
 </details>
 
@@ -3475,10 +2586,10 @@ maximiza o faturamento?
 
 <details><summary>Resposta</summary>
 
-Não. Ele escolhe [0, 5) e [5, 10): dois eventos, **R$ 600**. Aceitar só o
-[0, 10) rende **R$ 1000**. Com pesos, a seleção de intervalos deixa de ser
-gulosa: é um problema de programação dinâmica (módulo 21), em que cada
-pedido é "aceito" ou "recusado" e as duas opções são comparadas.
+Não. Ele escolhe [0, 5) e [5, 10): dois eventos, **R$ 600**. Aceitar só o [0, 10) rende
+**R$ 1000**. Com pesos, o guloso deixa de resolver a seleção de intervalos. Ela vira um
+problema de programação dinâmica (módulo 21): cada pedido é "aceito" ou "recusado", e o
+algoritmo compara as duas opções.
 
 </details>
 
@@ -3488,10 +2599,10 @@ mochila fracionária? E a 0/1?
 
 <details><summary>Resposta</summary>
 
-As razões são 10, 7, 6 e 4 R$/kg. Fracionária: os três primeiros inteiros (35
-kg, R$ 240) e 5/15 do último (R$ 20): **R$ 260**. A 0/1: os três primeiros dão
-R$ 240 com 35 kg, e nenhuma outra combinação que cabe passa disso (5 + 20 + 15
-dá R$ 230): **R$ 240**. A fracionária é sempre um teto para a 0/1.
+As razões são 10, 7, 6 e 4 R$/kg. Fracionária: entram os três primeiros inteiros (35 kg,
+R$ 240) e 5/15 do último (R$ 20), o que dá **R$ 260**. Na 0/1: os três primeiros dão
+R$ 240 com 35 kg, e nenhuma outra combinação que cabe passa disso (5 + 20 + 15 dá
+R$ 230). Então são **R$ 240**. O valor da fracionária é sempre um teto para o da 0/1.
 
 </details>
 
@@ -3502,9 +2613,9 @@ bits?
 <details><summary>Resposta</summary>
 
 Junções: M + P = 3; 3 + I = 7 (ou com o S, conforme o desempate); 7 + S = 11.
-Comprimentos: S 1 bit, I 2, M e P 3. Total: 4·1 + 4·2 + 1·3 + 2·3 = **21 bits**
-(a soma das junções: 3 + 7 + 11). O código fixo de 2 bits dá 11 · 2 = **22**.
-Com frequências parecidas, o Huffman ganha pouco.
+Comprimentos: S 1 bit, I 2, M e P 3. Total: 4·1 + 4·2 + 1·3 + 2·3 = **21 bits**, igual à
+soma das junções (3 + 7 + 11). O código fixo de 2 bits dá 11 · 2 = **22**. Quando as
+frequências são parecidas, o Huffman ganha pouco.
 
 </details>
 
@@ -3514,10 +2625,10 @@ para juntar os quatro? E se você juntar do maior para o menor?
 
 <details><summary>Resposta</summary>
 
-Guloso de Huffman (os dois menores primeiro): 10 + 20 = 30; 30 + 30 = 60;
-60 + 40 = 100. Total **190** mil. Do maior para o menor: 40 + 30 = 70;
-70 + 20 = 90; 90 + 10 = 100. Total **260** mil. O arquivo de 40 mil devia ser
-juntado por último, uma vez só.
+Com o guloso de Huffman (os dois menores primeiro): 10 + 20 = 30; 30 + 30 = 60; 60 + 40
+= 100. Total **190** mil. Do maior para o menor: 40 + 30 = 70; 70 + 20 = 90; 90 + 10 =
+100. Total **260** mil. O arquivo de 40 mil deve entrar por último, para ser juntado uma
+vez só.
 
 </details>
 
@@ -3527,11 +2638,11 @@ qualquer que seja a regra de desempate.
 
 <details><summary>Resposta</summary>
 
-Com k símbolos, a árvore pode virar uma "escada" de altura k - 1: para 5
-símbolos, **4 bits**. Frequências como **1, 1, 2, 3, 5** (Fibonacci) fazem
-isso: 1 + 1 = 2; os dois 2 (o nó novo e a folha) se juntam em 4, seja qual
-for o desempate; 3 + 4 = 7; 5 + 7 = 12. Os dois símbolos de frequência 1
-ficam a 4 arestas da raiz. É o caso do exercício E815, em tamanho menor.
+Com k símbolos, a árvore pode virar uma "escada" de altura k - 1. Para 5 símbolos, isso
+dá **4 bits**. Frequências como **1, 1, 2, 3, 5** (Fibonacci) produzem esse caso: 1 + 1
+= 2; os dois 2 (o nó novo e a folha) se juntam em 4, seja qual for o desempate; 3 + 4 =
+7; 5 + 7 = 12. Os dois símbolos de frequência 1 ficam a 4 arestas da raiz. É o caso do
+exercício E815, em tamanho menor.
 
 </details>
 
@@ -3541,10 +2652,9 @@ guloso escolhe?
 
 <details><summary>Resposta</summary>
 
-Ordenados pelo fim (já estão), o guloso aceita **[1, 3), [4, 7), [8, 10) e
-[11, 13)**: 4 palestras. Não dá para ter 5: os sete pedidos formam uma cadeia
-em que cada um se choca com o seguinte, e quaisquer 5 deles teriam dois
-vizinhos na cadeia.
+Ordenados pelo fim (já estão), o guloso aceita **[1, 3), [4, 7), [8, 10) e [11, 13)**: 4
+palestras. Não dá para ter 5. Os sete pedidos formam uma cadeia em que cada um se choca
+com o seguinte. Quaisquer 5 deles teriam dois vizinhos na cadeia, e vizinhos se chocam.
 
 </details>
 
@@ -3600,9 +2710,9 @@ int main(void) {
 
 <details><summary>Gabarito</summary>
 
-**B.** 3¹² = 531441. Os expoentes visitados são 12, 6, 3, 1 e 0. O 12 e o 6
-são pares (1 multiplicação cada) e o 3 e o 1 são ímpares (2 cada): 1 + 1 + 2 +
-2 = 6. O laço simples faria 11 multiplicações; o 1594323 é 3¹³. Veja 0131.
+**B.** 3¹² = 531441. Os expoentes visitados são 12, 6, 3, 1 e 0. O 12 e o 6 são pares (1
+multiplicação cada), e o 3 e o 1 são ímpares (2 cada): 1 + 1 + 2 + 2 = 6. O laço simples
+faria 11 multiplicações. O 1594323 é 3¹³. Veja 0131.
 
 </details>
 
@@ -3618,10 +2728,10 @@ numa variável. Qual passa a ser a recorrência e o custo?
 
 <details><summary>Gabarito</summary>
 
-**D.** São duas chamadas iguais com metade do expoente e trabalho constante
-fora delas: `a = 2`, `b = 2`, `f(n) = 1`. Como `n^(log₂ 2) = n` é maior,
-caso 1 do teorema mestre: Θ(n). O resultado continua certo, mas a vantagem da
-divisão e conquista some. Veja 0131 e 0115.
+**D.** São duas chamadas iguais com metade do expoente e trabalho constante fora delas:
+`a = 2`, `b = 2`, `f(n) = 1`. Como `n^(log₂ 2) = n` é maior que `f(n)`, vale o caso 1 do
+teorema mestre: Θ(n). O resultado continua certo, mas a vantagem da divisão e conquista
+some. Veja 0131 e 0115.
 
 </details>
 
@@ -3652,10 +2762,10 @@ contrário. O merge sort conta todas em O(n log n). Veja 0132.
 
 <details><summary>Gabarito</summary>
 
-**E.** `5 - 1 + 3 = 7`. Ir além custa: somar `-6 4 2` dá 7 de novo, e o `-3`
-do fim só tira. O `4 2` sozinho dá 6, e somar todos os positivos (14) não
-vale, porque o subvetor tem de ser contíguo. A divisão e conquista testa a
-melhor soma da esquerda, a da direita e a que cruza o meio. Veja 0132.
+**E.** `5 - 1 + 3 = 7`. Ir além não ajuda: somar `-6 4 2` dá 7 de novo, e o `-3` do fim
+só diminui. O `4 2` sozinho dá 6. Somar todos os positivos (14) não vale, porque o
+subvetor tem de ser contíguo, quer dizer, formado por posições seguidas. A divisão e
+conquista testa a melhor soma da esquerda, a da direita e a que cruza o meio. Veja 0132.
 
 </details>
 
@@ -3671,10 +2781,9 @@ número de moedas?
 
 <details><summary>Gabarito</summary>
 
-**D.** Para 11, o guloso dá 9 + 1 + 1 (três moedas), e o ótimo é 6 + 5 (duas).
-Nos outros, ele acerta: 6 e 9 são uma moeda; 10 = 9 + 1 e 15 = 9 + 6 são duas,
-o mínimo. Um contraexemplo basta para mostrar que o sistema não é canônico.
-Veja 0133.
+**D.** Para 11, o guloso dá 9 + 1 + 1 (três moedas), e o ótimo é 6 + 5 (duas). Nos
+outros, ele acerta: 6 e 9 são uma moeda, e 10 = 9 + 1 e 15 = 9 + 6 são duas, o mínimo.
+Um contraexemplo basta para mostrar que o sistema não é canônico. Veja 0133.
 
 </details>
 
@@ -3690,10 +2799,10 @@ que aceita primeiro quem **termina** mais cedo escolhe quantos pedidos?
 
 <details><summary>Gabarito</summary>
 
-**C.** Em ordem de fim: `[8,10)` entra; `[9,11)` choca; `[10,12)` entra;
-`[11,13)` choca; `[13,14)` entra; `[12,15)` e `[9,16)` chocam; `[14,17)`
-entra; `[15,18)` choca. São 4, e testando os 2⁹ subconjuntos não há escolha
-com 5. É o `GREEDY-ACTIVITY-SELECTOR` do Cormen. Veja 0134.
+**C.** Em ordem de fim: `[8,10)` entra; `[9,11)` choca; `[10,12)` entra; `[11,13)`
+choca; `[13,14)` entra; `[12,15)` e `[9,16)` chocam; `[14,17)` entra; `[15,18)` choca.
+São 4. Testando os 2⁹ subconjuntos, não há escolha com 5. É o `GREEDY-ACTIVITY-SELECTOR`
+do Cormen. Veja 0134.
 
 </details>
 
@@ -3709,10 +2818,10 @@ mochila **fracionária** e na mochila **0/1**?
 
 <details><summary>Gabarito</summary>
 
-**A.** Valor por quilo: W 8, Y 6, X 5, Z 4. A fracionária leva W, Y e X
-inteiros (40 kg, R$ 240) e 5 kg de Z (um quarto, R$ 20): R$ 260. Na 0/1, Z não
-pode ser partido, e o melhor que cabe em 45 kg é W + X + Y = R$ 240. O
-guloso pela razão é ótimo só na fracionária. Veja 0135.
+**A.** Valor por quilo: W 8, Y 6, X 5, Z 4. A fracionária leva W, Y e X inteiros (40 kg,
+R$ 240) e 5 kg de Z (um quarto, R$ 20): R$ 260. Na 0/1, Z não pode ser partido, e o
+melhor que cabe em 45 kg é W + X + Y = R$ 240. O guloso pela razão só é ótimo na
+fracionária. Veja 0135.
 
 </details>
 
@@ -3727,9 +2836,9 @@ tem a mensagem codificada com o código de Huffman?
 
 <details><summary>Gabarito</summary>
 
-**C.** Junções: S2 + Q3 = 5; 5 + R6 = 11; P10 + 11 = 21; T15 + 21 = 36. O total
-é a soma dos nós internos: 5 + 11 + 21 + 36 = 73. As profundidades são T 1,
-P 2, R 3, Q 4 e S 4: 15 + 20 + 18 + 12 + 8 = 73. Com código fixo de 3 bits
+**C.** Junções: S2 + Q3 = 5; 5 + R6 = 11; P10 + 11 = 21; T15 + 21 = 36. O total é a soma
+dos nós internos: 5 + 11 + 21 + 36 = 73. A conta pelas profundidades dá o mesmo. Elas
+são T 1, P 2, R 3, Q 4 e S 4: 15 + 20 + 18 + 12 + 8 = 73. Com código fixo de 3 bits
 seriam 36 × 3 = 108. Veja 0136.
 
 </details>
@@ -3755,10 +2864,10 @@ Marque a alternativa **CORRETA**.
 
 <details><summary>Gabarito</summary>
 
-**B.** I e II são verdadeiras. III é falsa: subestrutura ótima sozinha não
-basta, e a mochila 0/1 tem e pede programação dinâmica; o guloso precisa
-também da propriedade da escolha gulosa. IV é falsa: o intervalo mais curto
-pode bloquear dois intervalos compridos que caberiam; o que funciona é o que
+**B.** I e II são verdadeiras. III é falsa: subestrutura ótima sozinha não basta. A
+mochila 0/1 tem subestrutura ótima e mesmo assim pede programação dinâmica. O guloso
+precisa também da propriedade da escolha gulosa. IV é falsa: o intervalo mais curto pode
+bloquear dois intervalos compridos que caberiam juntos. O critério que funciona é o que
 termina primeiro. Veja 0133, 0134 e 0135.
 
 </details>
@@ -3781,11 +2890,10 @@ Marque a alternativa **CORRETA**.
 
 <details><summary>Gabarito</summary>
 
-**E.** As três recorrências estão certas. I: `n^(log₂ 7) ≈ n^2,81` é
-polinomialmente maior que `n²`, caso 1 do teorema mestre; o método escolar,
-com 8 multiplicações de metades, dá Θ(n³). II: caso 2 com `a = 1`. III: caso 2
-com `a = b = 2`, e o merge sort não depende da ordem da entrada. Veja 0115 e
-0131.
+**E.** As três recorrências estão certas. I: `n^(log₂ 7) ≈ n^2,81` é polinomialmente
+maior que `n²`, então vale o caso 1 do teorema mestre. O método escolar, com 8
+multiplicações de metades, dá Θ(n³). II: caso 2 com `a = 1`. III: caso 2 com
+`a = b = 2`, e o merge sort não depende da ordem da entrada. Veja 0115 e 0131.
 
 </details>
 

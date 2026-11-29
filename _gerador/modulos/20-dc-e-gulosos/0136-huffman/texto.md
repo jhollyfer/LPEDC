@@ -1,71 +1,70 @@
 ## 0136 · Código de Huffman
 
-Na placa da barraca está escrito `BANANA NA CABANA`. São 16 caracteres, e
-com 8 bits por caractere a frase ocupa 128 bits. Mas ela usa só **5
-símbolos**: A, N, B, C e o espaço. Com 3 bits cada, já daria para numerar os
-cinco, e a frase cairia para 48 bits. E dá para gastar menos ainda, porque o
-A aparece 7 vezes e o C, uma só.
+Na placa da barraca está escrito `BANANA NA CABANA`. São 16 caracteres. Com 8 bits por
+caractere, a frase ocupa 128 bits. Mas ela usa só **5 símbolos**: A, N, B, C e o espaço.
+Com 3 bits cada, já dá para numerar os cinco, e a frase cai para 48 bits. Dá para gastar
+menos ainda, porque o A aparece 7 vezes e o C, uma só.
 
-A ideia é usar um **código de tamanho variável**: o símbolo frequente ganha
-um código curto e o raro ganha um comprido, como no Morse, em que o E é um
-ponto só. No total, a mensagem gasta menos bits que com o código fixo
-(TENENBAUM; LANGSAM; AUGENSTEIN, 1995, seção 5.3). O preço é uma dúvida nova:
-na hora de ler, onde termina um código e começa o seguinte? Se A = `0` e
-N = `01`, a sequência `001` pode ser "A, A, e o começo de outra coisa" ou
-"A, N".
+A ideia é usar um **código de tamanho variável**: o símbolo frequente ganha um código
+curto, e o raro ganha um comprido. É como no Morse, em que o E é um ponto só. No total,
+a mensagem gasta menos bits que com o código de tamanho fixo
+(TENENBAUM; LANGSAM; AUGENSTEIN, 1995, seção 5.3). Mas aparece um problema novo: na hora
+de ler, você precisa saber onde termina um código e começa o seguinte. Por exemplo, se A
+= `0` e N = `01`, a sequência `001` pode ser "A, A, e o começo de outra coisa" ou "A,
+N".
 
-A saída é exigir um **código livre de prefixo**: nenhum código é o começo de
-outro. Assim, quem lê a sequência de bits da esquerda para a direita sabe
-que um código terminou no instante em que ele bate com um da tabela, sem
-precisar olhar adiante (CORMEN et al., 2024, cap. 15). Com A = `0` e N = `10`,
-o `0` só pode ser A, e `10` só pode ser N.
+A solução é exigir um **código livre de prefixo**: nenhum código é o começo de outro.
+Assim, quem lê os bits da esquerda para a direita sabe que um código terminou assim que
+ele bate com um da tabela, sem precisar olhar os bits seguintes
+(CORMEN et al., 2024, cap. 15). Com A = `0` e N = `10`, o `0` só pode ser A, e `10` só
+pode ser N.
 
-Todo código livre de prefixo cabe numa **árvore binária de código**. Cada
-símbolo é uma **folha**, um nó sem filhos. O código de um símbolo é o
-caminho da raiz até a folha dele: cada passo para a esquerda escreve `0` e
-cada passo para a direita escreve `1`. Como os símbolos só moram nas folhas,
-o caminho até um símbolo nunca passa por outro, e por isso nenhum código é
-prefixo de outro. O tamanho do código é a **profundidade** da folha, e o total de bits da
-mensagem é a soma de `frequência × profundidade` de todas as folhas
-(SZWARCFITER; MARKENZON, 2010).
+Todo código livre de prefixo cabe numa **árvore binária de código**. Cada símbolo é uma
+**folha**, um nó sem filhos. O código de um símbolo é o caminho da raiz até a folha
+dele: cada passo para a esquerda escreve `0`, e cada passo para a direita escreve `1`.
+Os símbolos ficam só nas folhas. Então o caminho até um símbolo nunca passa por outro, e
+por isso nenhum código é prefixo de outro. O tamanho do código é a **profundidade** da
+folha, quer dizer, quantos passos ela está abaixo da raiz. O total de bits da mensagem é
+a soma de `frequência × profundidade` de todas as folhas (SZWARCFITER; MARKENZON, 2010).
 
-Resta achar a árvore que deixa essa soma mínima. David Huffman mostrou que
-um guloso (assunto 0133) acha (HUFFMAN, 1952). Crie uma folha por símbolo, com
-a frequência dele, e ponha todas num **heap de mínimo** (assunto 0102), a estrutura
-que entrega sempre o menor elemento. Enquanto houver mais de um nó no heap,
-tire os dois de menor frequência, crie um nó pai com os dois como filhos e
-com a **soma** das frequências, e devolva o pai ao heap. Quando sobrar um nó
-só, ele é a raiz.
+Falta achar a árvore que deixa essa soma mínima. David Huffman mostrou que um guloso
+(assunto 0133) acha essa árvore (HUFFMAN, 1952). O algoritmo usa um **heap de mínimo**
+(assunto 0102), a estrutura que entrega sempre o menor elemento:
 
-A intuição do guloso: os dois símbolos mais raros devem ficar no fundo da
-árvore, com os códigos mais longos, porque pagam pouco por isso. Juntá-los
-primeiro garante que fiquem lá embaixo, irmãos. Na frase da barraca, A = 7,
-N = 4, B = 2, espaço = 2 e C = 1. C e espaço viram um nó de 3; ele e o B viram
-5; com o N, 9; com o A, a raiz, 16. O A fica a um passo da raiz e ganha o
-código `0`; o C fica no fundo e ganha `1110`. O total cai para 33 bits.
+1. Crie uma folha por símbolo, com a frequência dele, e ponha todas no heap.
+2. Enquanto houver mais de um nó no heap, repita: tire os dois de menor frequência, crie
+   um nó pai com os dois como filhos e com a **soma** das frequências, e devolva o pai
+   ao heap.
+3. Quando sobrar um nó só, ele é a raiz.
 
-O custo vem do heap. Para `k` símbolos são `k - 1` junções, porque cada uma
-diminui o heap em um nó, e cada operação no heap custa O(log k). O total é
-**O(k log k)**. A árvore final tem `k` folhas e `k - 1` nós internos, ou
-seja, `2k - 1` nós (CORMEN et al., 2024, cap. 15).
+A ideia por trás do guloso: os dois símbolos mais raros devem ficar no fundo da árvore,
+com os códigos mais longos, porque aparecem pouco e pagam pouco por isso. Juntar os dois
+primeiro garante que eles fiquem lá embaixo, como irmãos. Na frase da barraca, A = 7, N
+= 4, B = 2, espaço = 2 e C = 1. Primeiro, C e espaço viram um nó de 3. Depois, esse nó e
+o B viram 5. Com o N, 9. Com o A, a raiz, 16. O A fica a um passo da raiz e ganha o
+código `0`. O C fica no fundo e ganha `1110`. O total cai para 33 bits.
 
-Quando duas frequências empatam, o heap pode tirar uma ou outra primeiro, e
-saem árvores diferentes. Todas são ótimas, com o mesmo total de bits, mas
-os códigos mudam. Por isso quem decodifica precisa da **mesma** árvore de
-quem codificou: o arquivo compactado guarda a árvore, ou as frequências e a
-regra de desempate (TENENBAUM; LANGSAM; AUGENSTEIN, 1995, seção 5.3).
+O custo vem do heap. Para `k` símbolos são `k - 1` junções, porque cada junção diminui o
+heap em um nó. Cada operação no heap custa O(log k). Por isso o total é **O(k log k)**.
+A árvore final tem `k` folhas e `k - 1` nós internos, quer dizer, `2k - 1` nós
+(CORMEN et al., 2024, cap. 15).
+
+Quando duas frequências empatam, o heap pode tirar uma ou outra primeiro, e saem árvores
+diferentes. Todas são ótimas, com o mesmo total de bits, mas os códigos mudam. Por isso
+quem decodifica precisa da **mesma** árvore de quem codificou. Para isso, o arquivo
+compactado guarda a árvore, ou guarda as frequências e a regra de desempate
+(TENENBAUM; LANGSAM; AUGENSTEIN, 1995, seção 5.3).
 
 > [!WARNING]
-> Se o desempate mudar entre codificar e decodificar, os códigos mudam e a
-> frase sai trocada. E indexe a frequência por `(unsigned char)*p`: com
-> `char` com sinal, os bytes de acento em UTF-8 são negativos e `freq[*p]` lê
-> fora do vetor.
+> Se o desempate mudar entre codificar e decodificar, os códigos mudam e a frase sai
+> trocada. Outro cuidado: indexe a frequência por `(unsigned char)*p`. Com `char` com
+> sinal, os bytes de acento em UTF-8 são negativos, e `freq[*p]` lê fora do vetor.
 
 {{exemplo}}
 
-A placa `BANANA NA CABANA` tem 16 letras e só 5 símbolos: A = 7, N = 4, B = 2,
-espaço = 2 e C = 1. C e espaço viram 3; com o B, 5; com o N, 9; com o A, a raiz
-16. O A ganha `0` e o C, `1110`:
+A placa `BANANA NA CABANA` tem 16 letras e só 5 símbolos: A = 7, N = 4, B = 2, espaço =
+2 e C = 1. C e espaço viram 3. Com o B, 5. Com o N, 9. Com o A, a raiz 16. O A ganha `0`
+e o C, `1110`:
 
 {{ideia}}
 
@@ -93,9 +92,9 @@ NoHuf *huf_constroi(const long freq[256]) {
 }
 ```
 
-O campo `ordem` (terceiro argumento de `novo_no`) desempata frequências
-iguais: folhas usam o próprio byte e nós internos, 256 em diante. O cliente
-conta as frequências, monta a árvore e mostra os códigos:
+O campo `ordem` (terceiro argumento de `novo_no`) desempata frequências iguais. As
+folhas usam o próprio byte, e os nós internos usam de 256 em diante. O cliente conta as
+frequências, monta a árvore e mostra os códigos:
 
 ```c
 #include <stdio.h>
@@ -139,14 +138,15 @@ int main(void) {
 // 33 bits, contra 128 com 8 bits por letra
 ```
 
-São 7·1 + 4·2 + 2·3 + 1·4 + 2·4 = 33 bits, contra 48 do código fixo de 3 bits.
-No `huf_constroi`, cada volta tira dois nós e põe um: 4 voltas para 5 folhas:
+São 7·1 + 4·2 + 2·3 + 1·4 + 2·4 = 33 bits, contra 48 do código fixo de 3 bits. No
+`huf_constroi`, cada volta tira dois nós e põe um. São 4 voltas para 5 folhas:
 
 {{fluxograma}}
 
 ### Passo a passo
 
-Heap a cada junção. No empate, desempata o byte (espaço, 32, antes do B, 66):
+O heap a cada junção. No empate, quem decide é o valor do byte (o espaço, 32, sai antes
+do B, 66):
 
 | junção | heap antes | tira | cria |
 | --- | --- | --- | --- |
