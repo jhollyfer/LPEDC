@@ -1,66 +1,67 @@
 ## 0026 · Aleatórios
 
 No jogo de tabuleiro, você caiu na prisão. Para sair, precisa tirar **dupla**
-nos dois dados. Joga, não sai, joga de novo. A estrutura é um `do...while`
-(assunto 0021), mas com uma peça que você ainda não tem: o resultado de cada
-volta é sorteado. Até aqui, todo valor vinha de uma conta ou do teclado. Para
-jogos, simulações e testes, o programa precisa de números que pareçam acaso.
+nos dois dados. Joga, não sai, joga de novo. Isso é um `do...while` (assunto
+0021), mas com uma peça que você ainda não tem: o resultado de cada volta é
+sorteado. Até aqui, todo valor vinha de uma conta ou do teclado. Para jogos,
+simulações e testes, o programa precisa de números que pareçam sorteados.
 
-O problema é que o computador não sorteia. Ele é **determinístico**: a mesma
-entrada dá sempre a mesma saída. O jeito é gerar números
-**pseudoaleatórios**, uma sequência produzida por uma conta fixa em que cada
-número sai do anterior, mas que, olhada de fora, parece não seguir regra
-nenhuma (DEITEL; DEITEL, 2011, cap. 5). Pense num baralho que vem de fábrica
-sempre embaralhado na mesma ordem. As cartas parecem misturadas, mas quem
-souber a ordem prevê todas.
+O problema é que o computador não sorteia. Ele é **determinístico**, quer
+dizer, a mesma entrada dá sempre a mesma saída. A solução é gerar números
+**pseudoaleatórios**. Eles formam uma sequência feita por uma conta fixa, em
+que cada número sai do anterior. Mas, para quem olha de fora, a sequência
+parece não seguir regra nenhuma (DEITEL; DEITEL, 2011, cap. 5). Pense num
+baralho que vem de fábrica sempre embaralhado na mesma ordem. As cartas
+parecem misturadas, mas quem sabe a ordem prevê todas.
 
 Em C, o gerador fica em `<stdlib.h>`. A função **`rand()`** devolve o próximo
 número da sequência, um inteiro de 0 até a constante **`RAND_MAX`**. O padrão
-da linguagem garante que `RAND_MAX` vale pelo menos 32767; na glibc, a
+da linguagem garante que `RAND_MAX` vale pelo menos 32767. Na glibc, a
 biblioteca do Linux, ele vale 2147483647 (CPPREFERENCE, s.d.). Como o valor
-muda de um sistema para outro, o programa nunca deve contar com um `RAND_MAX`
-específico.
+muda de um sistema para outro, o programa nunca deve depender de um
+`RAND_MAX` específico.
 
 Um dado só tem 6 faces, então você precisa trazer o número para a faixa
-certa. A ferramenta é o resto da divisão (assunto 0007). O resto de qualquer
-número por 6 fica entre 0 e 5; somando 1, fica entre 1 e 6. Daí vem
+certa. Para isso, use o resto da divisão (assunto 0007). O resto de qualquer
+número por 6 fica entre 0 e 5. Somando 1, fica entre 1 e 6. Daí vem
 `1 + rand() % 6`. Para uma faixa qualquer de `a` até `b`, a quantidade de
 valores possíveis é `b - a + 1`, e a fórmula vira
 `a + rand() % (b - a + 1)` (DEITEL; DEITEL, 2011, cap. 5). Para sortear de 10
 a 20, por exemplo: `10 + rand() % 11`.
 
 Falta escolher onde a sequência começa. Esse ponto de partida é a
-**semente**, e a função **`srand(semente)`** o define. A mesma semente dá
-sempre a mesma sequência. Se o programa não chamar `srand`, vale `srand(1)`, e
-toda execução sorteia os mesmos números (LINUX MAN-PAGES PROJECT, s.d.). No
-baralho de fábrica, a semente diz de que ponto da pilha você começa a tirar
-cartas.
+**semente**, e você escolhe a semente com a função **`srand(semente)`**. A
+mesma semente dá sempre a mesma sequência. Se o programa não chamar `srand`,
+vale `srand(1)`, e toda execução sorteia os mesmos números (LINUX MAN-PAGES
+PROJECT, s.d.). No baralho de fábrica, a semente diz de que ponto da pilha
+você começa a tirar cartas.
 
-A semente certa depende do objetivo (DEITEL; DEITEL, 2011, cap. 5). Uma
+A semente certa depende do que você quer (DEITEL; DEITEL, 2011, cap. 5). Uma
 **semente fixa**, como `srand(2022)`, sorteia sempre os mesmos números. Isso
-ajuda a testar e depurar, porque o erro que apareceu uma vez volta a aparecer.
-Os exemplos do curso usam semente fixa para a saída do comentário bater com a
-sua. Já a **semente do relógio**, `srand(time(NULL))` com `<time.h>`, usa
-`time(NULL)`, que devolve os segundos passados desde 1º de janeiro de 1970.
-Cada execução começa num segundo diferente e sorteia outra sequência. Um jogo
-de verdade usa esta.
+ajuda a testar e a achar erros, porque o erro que apareceu uma vez aparece de
+novo. Os exemplos do curso usam semente fixa para a saída do comentário ser
+igual à sua. Já a **semente do relógio** é `srand(time(NULL))`, com
+`<time.h>`. O `time(NULL)` devolve os segundos passados desde 1º de janeiro
+de 1970. Cada execução começa num segundo diferente e sorteia outra
+sequência. Um jogo de verdade usa a semente do relógio.
 
 Como a sequência inteira sai da semente, quem descobre a semente prevê todos
 os números. Por isso o `rand` nunca serve para senha, token ou criptografia
-(LINUX MAN-PAGES PROJECT, s.d.). Para esses casos o Linux oferece o
-`getrandom`, e existem bibliotecas de criptografia feitas para isso.
+(LINUX MAN-PAGES PROJECT, s.d.). Para esses casos o Linux tem o `getrandom`,
+e existem bibliotecas de criptografia feitas para isso.
 
 > [!WARNING]
 > `srand(time(NULL))` **dentro** do laço reinicia a sequência a cada volta. O
-> laço roda em milissegundos, no mesmo segundo, então a semente é sempre a
-> mesma e o dado "sorteia" 4, 4, 4... O `srand` vai uma vez, no começo do
-> `main`. E ele não devolve nada (é `void`): quem sorteia é o `rand`.
+> laço roda em milissegundos, tudo no mesmo segundo. Então a semente é sempre
+> a mesma e o dado "sorteia" 4, 4, 4... O `srand` vai uma vez só, no começo
+> do `main`. E ele não devolve nada (é `void`): quem sorteia é o `rand`.
 
 {{exemplo}}
 
 No jogo de tabuleiro, só sai da prisão quem tira **dupla**. A semente 2022
-entra no gerador, o `% 6 + 1` vira cada número numa face, e na quarta jogada
-sai 4 e 4. A saída é a da glibc (Linux); em outro sistema, a sequência muda:
+entra no gerador. O `% 6 + 1` transforma cada número numa face. Na quarta
+jogada sai 4 e 4. A saída é a da glibc (Linux). Em outro sistema, a sequência
+muda:
 
 {{ideia}}
 
@@ -92,7 +93,7 @@ int main(void) {
 // Dupla de 4 na jogada 4. Saiu da prisão!
 ```
 
-O `srand` fica **fora** do laço e roda uma vez; o sorteio fica dentro, e a
+O `srand` fica **fora** do laço e roda uma vez. O sorteio fica dentro, e a
 seta do Sim volta do losango para ele:
 
 {{fluxograma}}

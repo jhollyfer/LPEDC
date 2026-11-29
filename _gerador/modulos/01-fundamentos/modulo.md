@@ -1,10 +1,11 @@
 # Módulo 01 · Fundamentos de C
 
-Um **algoritmo** é uma sequência finita de passos sem ambiguidade; um programa
-é um algoritmo escrito em C. Este módulo cobre a **estrutura sequencial**:
-variáveis, tipos e limites, constantes, `printf`, `scanf`, aritmética,
-conversões e `math.h`, no modelo entrada → processamento → saída. É o ponto de
-partida e não depende de nenhum módulo; o 02 e o 03 constroem sobre ele.
+Um **algoritmo** é uma sequência finita de passos, cada um sem dupla
+interpretação. Um programa é um algoritmo escrito em C. Este módulo trata da
+**estrutura sequencial**: variáveis, tipos e limites, constantes, `printf`,
+`scanf`, aritmética, conversões e `math.h`, no modelo entrada → processamento
+→ saída. É o começo do curso e não depende de nenhum outro módulo. Os módulos
+02 e 03 usam o que você aprende aqui.
 
 ## O que você vai aprender
 
@@ -46,11 +47,12 @@ Confira com `gcc --version`. Para compilar e rodar um arquivo do curso:
 gcc ~/LPEDC/material/A001.c -o ~/LPEDC/material/A001 && ~/LPEDC/material/A001
 ```
 
-O `-o` dá o nome do executável. Acrescente antes dele as **flags de estudo**,
-`-std=c17 -Wall -Wextra -pedantic -g -fsanitize=address,undefined -lm`: padrão
-C17, todos os avisos, o **AddressSanitizer** (erros de memória), o detector de
-**comportamento indefinido** e a biblioteca matemática. Os avisos citados nos
-módulos aparecem com elas, e os exercícios devem compilar **sem nenhum aviso**.
+O `-o` dá o nome do executável. Ponha antes dele as **flags de estudo**:
+`-std=c17 -Wall -Wextra -pedantic -g -fsanitize=address,undefined -lm`. Elas
+pedem o padrão C17, todos os avisos, o **AddressSanitizer** (que pega erros de
+memória), o detector de **comportamento indefinido** e a biblioteca
+matemática. Os avisos citados nos módulos aparecem com essas flags. Os
+exercícios devem compilar **sem nenhum aviso**.
 
 Para testar sem digitar, use um cano (`|`): o que vem antes vira o teclado do
 programa.
@@ -61,7 +63,7 @@ gcc ~/LPEDC/material/A011.c -o ~/LPEDC/material/A011 && printf '3 4.99\n2\n' | ~
 
 Material antigo de C usa `void main`, `conio.h`, `getch()`,
 `system("pause")`, `fflush(stdin)` e `gets`. Nada disso é C padrão ou
-seguro; quando aparecer, o curso mostra a alternativa.
+seguro. Quando aparecer, o curso mostra o que usar no lugar.
 
 {{indice}}
 
@@ -84,8 +86,9 @@ moedas de cada valor entregar, sempre da maior para a menor. Teste com 3.85.
 <details><summary>Resposta</summary>
 
 3 de R$ 1, 1 de R$ 0,50, 1 de R$ 0,25, 1 de R$ 0,10 e nenhuma de R$ 0,05: **6
-moedas**. O caminho: converta para centavos inteiros **arredondando**
-(`(int) round(troco * 100)`; sem o round, 19.99 * 100 dá 1998.99999... e o cast cortaria para 1998) e, para cada moeda,
+moedas**. Primeiro, converta o troco para centavos inteiros **arredondando**:
+`(int) round(troco * 100)`. Sem o round, 19.99 * 100 dá 1998.99999... e o cast
+cortaria para 1998. Depois, para cada moeda, faça
 `quantidade = centavos / moeda` e `centavos %= moeda`.
 
 </details>
@@ -102,7 +105,7 @@ Dia da semana: 1
 ```
 
 Com 1000 sai `Dia da semana: 5`: **segunda-feira** e **sexta-feira**.
-A conta inteira é `(6 + dias) % 7`. O `%` serve para tudo que "dá a volta",
+A conta toda é `(6 + dias) % 7`. O `%` serve para tudo que "dá a volta",
 como dias da semana e horas do relógio.
 
 </details>
@@ -115,8 +118,9 @@ o programa que desfaz. Teste com 2026.
 <details><summary>Resposta</summary>
 
 2, 0, 2, 6 viram 9, 7, 9, 3 e, com as trocas, **9397**. Para desfazer, troque
-as posições de volta e some 3 em cada dígito, com `% 10` (somar 7 e depois 3
-dá 10, que o `% 10` zera). Separe os dígitos com `/` e `%` como no E042.
+as posições de volta e some 3 em cada dígito, com `% 10`. Funciona porque
+somar 7 e depois 3 dá 10, e o `% 10` zera esse 10. Separe os dígitos com `/`
+e `%` como no E042.
 
 </details>
 
@@ -126,10 +130,10 @@ multiplicando um por um e use as flags de estudo para descobrir em que ponto est
 
 <details><summary>Resposta</summary>
 
-**12!** = 479.001.600 cabe no `int`; 13! = 6.227.020.800 passa de `INT_MAX`.
-No `long long`, **20!** = 2.432.902.008.176.640.000 cabe; 21! não. O detector
-de comportamento indefinido das flags de estudo acusa `signed integer overflow` na
-primeira multiplicação que estoura.
+**12!** = 479.001.600 cabe no `int`. Já 13! = 6.227.020.800 passa de
+`INT_MAX`. No `long long`, **20!** = 2.432.902.008.176.640.000 cabe, e 21! não
+cabe. O detector de comportamento indefinido das flags de estudo mostra
+`signed integer overflow` na primeira multiplicação que estoura.
 
 </details>
 
@@ -146,7 +150,8 @@ Precisa tirar na P3: 6.33
 ```
 
 Média = (3·P1 + 4·P2 + 3·P3) / 10. Isolando: P3 = (média·10 − 3·P1 − 4·P2) / 3
-= (60 − 15 − 26) / 3. Use `double` em tudo: com `int`, a divisão final daria 6.
+= (60 − 15 − 26) / 3. Use `double` em tudo, porque com `int` a divisão final
+daria 6.
 
 </details>
 
@@ -163,8 +168,8 @@ Saída (hh mm) e duração em minutos: 22 40 230
 Pouso em São Paulo: 03:30 (+1 dia)
 ```
 
-Em minutos: 22·60 + 40 = 1360; mais 230 de voo e 60 de fuso = 1650. Os dias
-são `1650 / 1440` = 1; o resto, `1650 % 1440` = 210 minutos, vira `210 / 60`
+Em minutos: 22·60 + 40 = 1360. Mais 230 de voo e 60 de fuso, dá 1650. Os dias
+são `1650 / 1440` = 1. O resto, `1650 % 1440` = 210 minutos, vira `210 / 60`
 horas e `210 % 60` minutos, mostrados com `%02d`. É a mesma técnica do E066.
 
 </details>
@@ -196,9 +201,10 @@ sizeof(1.0)  = 8
 Total: 19
 ```
 
-As armadilhas: `'a'` é `int` no C (4 bytes) e `"a"` tem o byte zero do fim (2
-bytes). O resultado de `sizeof` é do tipo `size_t`: mostre com `%zu`, e para
-o `"` dentro do `printf` use a sequência de escape `\"`.
+Os dois pontos que enganam: `'a'` é `int` no C (4 bytes), e `"a"` tem o byte
+zero do fim (2 bytes). O resultado de `sizeof` é do tipo `size_t`, então
+mostre com `%zu`. Para pôr o `"` dentro do `printf`, use a sequência de
+escape `\"`.
 
 </details>
 
@@ -207,8 +213,8 @@ Leia um valor e mostre no formato `mm:ss.mmm`. Teste com 754321.
 
 <details><summary>Resposta</summary>
 
-`754321 / 60000` = 12 minutos; `754321 % 60000` = 34321; `34321 / 1000` = 34
-segundos; `34321 % 1000` = 321. Com `printf("%02d:%02d.%03d\n", ...)` sai
+`754321 / 60000` = 12 minutos. `754321 % 60000` = 34321. `34321 / 1000` = 34
+segundos. `34321 % 1000` = 321. Com `printf("%02d:%02d.%03d\n", ...)` sai
 **12:34.321**. Sem o `%03d`, 5 milissegundos sairiam como `.5`, que parece
 meio segundo.
 
@@ -239,7 +245,7 @@ pontos = 2147483648
 ```
 
 O `unsigned short` dá a volta com garantia: 65540 − 65536 = 4. O `int` com
-sinal estoura, e isso é **comportamento indefinido**: costuma virar
+sinal estoura, e isso é **comportamento indefinido**. Costuma virar
 -2147483648, mas o padrão não garante nada.
 
 </details>
@@ -275,8 +281,8 @@ printf("%.1f\n", m);
 
 <details><summary>Gabarito</summary>
 
-**(B).** `a / b` é uma divisão entre dois `int`: dá 3, e só **depois** o 3
-vira `double` na atribuição. O `%.1f` mostra `3.0`. Para sair 3.5, um dos
+**(B).** `a / b` é uma divisão entre dois `int` e dá 3. Só **depois** o 3
+vira `double`, na atribuição. O `%.1f` mostra `3.0`. Para sair 3.5, um dos
 operandos tem que ser real antes da conta: `(double) a / b`. O (D) seria o
 `printf` com `%d`, que nem combina com `double`. Veja 0007 e 0008.
 
@@ -292,9 +298,9 @@ operandos tem que ser real antes da conta: `(double) a / b`. O (D) seria o
 
 <details><summary>Gabarito</summary>
 
-**(D).** `*` e `%` têm a mesma precedência e associam da esquerda para a
-direita: `3 * 2` é 6 e `6 % 4` é 2. Os dois `-` também vão da esquerda para a
-direita: `(10 - 4) - 2` é 4. Quem faz `4 - 3` primeiro chega em 9 ou em
+**(D).** `*` e `%` têm a mesma precedência e são calculados da esquerda para
+a direita: `3 * 2` é 6 e `6 % 4` é 2. Os dois `-` também vão da esquerda para
+a direita: `(10 - 4) - 2` é 4. Quem faz `4 - 3` primeiro chega em 9 ou em
 outros valores. Veja 0007.
 
 </details>
@@ -311,9 +317,10 @@ outros valores. Veja 0007.
 <details><summary>Gabarito</summary>
 
 **(A).** Desde o C99, a divisão inteira corta **em direção ao zero**: -3,5
-vira -3. O resto acompanha o sinal do dividendo e mantém a identidade
-`(a / b) * b + a % b == a`: `(-7 / 3) * 3 + (-7 % 3)` é `-6 + (-1)`. O par
-(-4, 2) seria o arredondamento para baixo da matemática. Veja 0007.
+vira -3. O resto fica com o sinal do dividendo, e a igualdade
+`(a / b) * b + a % b == a` continua valendo: `(-7 / 3) * 3 + (-7 % 3)` é
+`-6 + (-1)`. O par (-4, 2) seria o arredondamento para baixo da matemática.
+Veja 0007.
 
 </details>
 
@@ -334,7 +341,7 @@ printf("%d %d %d\n", x, y, z);
 
 <details><summary>Gabarito</summary>
 
-**(E).** O pós-incremento `x++` vale o valor **antigo** (5) e só depois `x`
+**(E).** O pós-incremento `x++` vale o valor **antigo** (5), e só depois `x`
 vira 6: `y = 5 + 2 = 7`. O pré-incremento `++x` aumenta primeiro (7) e vale o
 valor novo: `z = 7 * 2 = 14`. No fim, `x` é 7. Veja 0009.
 
@@ -358,9 +365,10 @@ printf("%d\n", c);
 <details><summary>Gabarito</summary>
 
 **(C).** Um `unsigned char` vai de 0 a 255. Para tipos **sem sinal**, o C
-garante a volta (aritmética módulo 256): 260 - 256 = 4. Comportamento
-indefinido é o estouro de um tipo **com sinal**, como o `int`. O (B) seria
-uma saturação, que o C não faz. Veja 0003.
+garante que o valor dá a volta (aritmética módulo 256): 260 - 256 = 4.
+Comportamento indefinido é o estouro de um tipo **com sinal**, como o `int`.
+O (B) seria uma saturação, quer dizer, parar no maior valor, e o C não faz
+isso. Veja 0003.
 
 </details>
 
@@ -379,7 +387,7 @@ uma saturação, que o C não faz. Veja 0003.
 
 <details><summary>Gabarito</summary>
 
-**(E).** I é verdadeira: `char` é a unidade de medida do `sizeof`. II é falsa: o padrão só exige mínimos (o `int` tem pelo menos 16 bits). III é verdadeira: `sizeof` é resolvido na compilação e não precisa de `#include`. IV é falsa: `unsigned` muda a faixa de valores, não o tamanho. Veja 0002 e 0003.
+**(E).** I é verdadeira: `char` é a unidade de medida do `sizeof`. II é falsa: o padrão só exige tamanhos mínimos (o `int` tem pelo menos 16 bits). III é verdadeira: o `sizeof` é resolvido na compilação e não precisa de `#include`. IV é falsa: `unsigned` muda a faixa de valores, não o tamanho. Veja 0002 e 0003.
 
 </details>
 
@@ -398,7 +406,7 @@ uma saturação, que o C não faz. Veja 0003.
 
 <details><summary>Gabarito</summary>
 
-**(D).** I é verdadeira: `x *= 2 + 3` é `x = x * (2 + 3)`. II é falsa: o C99 corta em direção ao zero e `-7 / 2` vale -3. III é verdadeira: o pós-incremento entrega o valor antigo. IV é verdadeira: o cast tem precedência maior que o `/`, então a divisão já é real. Veja 0007, 0008 e 0009.
+**(D).** I é verdadeira: `x *= 2 + 3` é `x = x * (2 + 3)`. II é falsa: o C99 corta em direção ao zero, e `-7 / 2` vale -3. III é verdadeira: o pós-incremento entrega o valor antigo. IV é verdadeira: o cast tem precedência maior que o `/`, então a divisão já é real. Veja 0007, 0008 e 0009.
 
 </details>
 
@@ -412,10 +420,10 @@ uma saturação, que o C não faz. Veja 0003.
 
 <details><summary>Gabarito</summary>
 
-**(C).** O cast tem precedência maior que a divisão: `(double) 7` vira 7.0
-**antes** do `/`, e real dividido por inteiro é divisão real. Em (A) e (B) a
-divisão inteira `7 / 2` acontece primeiro e o 3 vira 3.0 tarde demais. Em (D)
-e (E) os dois operandos são `int`. Veja 0008.
+**(C).** O cast tem precedência maior que a divisão. Por isso `(double) 7`
+vira 7.0 **antes** do `/`, e real dividido por inteiro é divisão real. Em (A)
+e (B) a divisão inteira `7 / 2` acontece primeiro, e o 3 só vira 3.0 depois.
+Em (D) e (E) os dois operandos são `int`. Veja 0008.
 
 </details>
 

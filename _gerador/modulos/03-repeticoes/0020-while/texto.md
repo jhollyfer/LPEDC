@@ -1,15 +1,15 @@
 ## 0020 · While
 
-Você quer um celular de R$ 1.000 e guarda R$ 150 por mês. Em quantos meses
-consegue comprar? Com o que você viu até aqui, teria de escrever um `if` para
-cada mês, sem saber quantos `if` seriam necessários. O raciocínio que você faz
-de cabeça já mostra a saída: "guardo, confiro se deu; se não deu, guardo de
-novo". Falta ao programa esse "de novo".
+Você quer um celular de R$ 1.000 e guarda R$ 150 por mês. O programa tem de
+dizer em quantos meses você consegue comprar. Com o que você viu até aqui,
+seria preciso escrever um `if` para cada mês, sem saber quantos `if` usar. De
+cabeça você faz assim: "guardo, confiro se deu; se não deu, guardo de novo".
+O que falta ao programa é esse "de novo".
 
 Esse "de novo" é a **repetição**: rodar o mesmo trecho de código várias vezes.
-Cada passada pelo trecho repetido se chama **iteração**, ou volta, e o trecho
-em si é o **corpo** do laço (DEITEL; DEITEL, 2011, cap. 3). A forma mais
-simples de repetir em C é o **`while`** ("enquanto"): ele faz uma pergunta e,
+Cada passada pelo trecho repetido se chama **iteração**, ou volta. O trecho
+repetido é o **corpo** do laço (DEITEL; DEITEL, 2011, cap. 3). O jeito mais
+simples de repetir em C é o **`while`** ("enquanto"). Ele faz uma pergunta e,
 enquanto a resposta for verdadeira, roda o corpo (BACKES, 2013, cap. 5).
 
 ```c
@@ -18,56 +18,64 @@ while (condição) {
 }
 ```
 
-A leitura segue o ciclo do cofrinho. O `while` testa a condição; se ela vale,
-roda o corpo inteiro, volta ao topo e testa de novo. Quando a resposta for
-falsa, ele pula o corpo e o programa segue na linha depois da `}`. A condição
-é a mesma que você já usa no `if`: um número, e todo valor diferente de zero
-conta como verdadeiro (assunto 0012). A diferença para o `if` é a volta: o
-`if` pergunta uma vez, o `while` pergunta a cada passada.
+O `while` funciona como o cofrinho, nesta ordem:
+
+1. Primeiro, ele testa a condição.
+2. Se ela é verdadeira, ele roda o corpo inteiro, volta ao topo e testa de
+   novo.
+3. Quando a resposta é falsa, ele pula o corpo, e o programa segue na linha
+   depois da `}`.
+
+A condição é a mesma que você já usa no `if`: um número, e todo valor
+diferente de zero conta como verdadeiro (assunto 0012). A diferença para o
+`if` é a volta: o `if` pergunta uma vez, e o `while` pergunta a cada passada.
 
 Como a pergunta vem **antes** do corpo, o `while` é um laço **com teste no
-início**, também chamado de pré-teste. Isso tem uma consequência prática: o
-corpo pode rodar **zero vezes**. Se o saldo já começasse em R$ 1.200, a
-primeira pergunta daria falso e o programa nem entraria no laço (BACKES, 2013,
-cap. 5). Esse comportamento é o certo aqui, porque quem já tem o dinheiro não
-precisa guardar nada.
+início**, também chamado de pré-teste. Por causa disso, o corpo pode rodar
+**zero vezes**. Se o saldo já começasse em R$ 1.200, a primeira pergunta
+daria falso e o programa nem entraria no laço (BACKES, 2013, cap. 5). Aqui
+isso é o certo, porque quem já tem o dinheiro não precisa guardar nada.
 
-O `while` serve bem quando você **não sabe quantas voltas** vão acontecer, mas
-sabe **quando parar**. No cofrinho, ninguém diz "repita 7 vezes"; a regra é
-"repita até o saldo chegar na meta". O número de voltas sai como resultado da
-conta, não como dado de entrada (CARVALHO, 2010).
+Use o `while` quando você **não sabe quantas voltas** vão acontecer, mas
+sabe **quando parar**. No cofrinho, ninguém diz "repita 7 vezes". A regra é
+"repita até o saldo chegar na meta". O número de voltas é o resultado da
+conta, não um dado de entrada (CARVALHO, 2010).
 
-Para um `while` funcionar, três peças precisam estar no lugar, todas ligadas à
-mesma variável (DEITEL; DEITEL, 2011, cap. 3). Primeiro, a variável da
-pergunta tem um valor **antes** do laço: `saldo = 0`. Sem isso, a primeira
-pergunta compara lixo de memória. Segundo, a condição usa essa variável:
-`saldo < meta`. Terceiro, o corpo **muda** essa variável na direção de parar:
-`saldo = saldo + deposito`. É a terceira peça que garante o fim, porque cada
-volta deixa o saldo mais perto da meta.
+Para um `while` funcionar, você precisa de três peças, todas ligadas à mesma
+variável (DEITEL; DEITEL, 2011, cap. 3):
+
+1. A variável da pergunta tem um valor **antes** do laço: `saldo = 0`. Sem
+   isso, a primeira pergunta compara lixo de memória.
+2. A condição usa essa variável: `saldo < meta`.
+3. O corpo **muda** essa variável na direção de parar:
+   `saldo = saldo + deposito`.
+
+É a terceira peça que garante o fim, porque cada volta deixa o saldo mais
+perto da meta.
 
 Se a terceira peça falta, a condição dá sempre a mesma resposta e o laço nunca
 acaba. Esse é o **laço infinito**. O programa parece travado: não aparece
-nada novo ou aparece a mesma linha sem parar. No terminal, `Ctrl+C` interrompe
+nada novo, ou aparece a mesma linha sem parar. No terminal, `Ctrl+C` interrompe
 o programa (BACKES, 2013, cap. 5). Quando isso acontecer, procure no corpo a
 linha que deveria mudar a variável da condição.
 
-Para conferir quantas voltas um laço dá, monte um **teste de mesa**: uma
-linha por pergunta, uma coluna por variável. O detalhe que mais engana é
-contar as perguntas. Um laço que roda o corpo 7 vezes faz 8 perguntas, porque
-a última pergunta é a que responde "não" e libera a saída.
+Para conferir quantas voltas um laço dá, faça um **teste de mesa**: uma
+linha por pergunta, uma coluna por variável. O erro mais comum é contar as
+perguntas errado. Um laço que roda o corpo 7 vezes faz 8 perguntas, porque
+a última pergunta é a que responde "não" e faz o laço terminar.
 
 > [!WARNING]
-> Um `;` logo depois do `while` acaba com o laço: `while (saldo < meta);` tem
-> corpo **vazio**, o bloco seguinte nunca é alcançado e o programa trava. Sem
+> Um `;` logo depois do `while` estraga o laço. `while (saldo < meta);` tem
+> corpo **vazio**. O programa nunca chega ao bloco seguinte e trava. Sem
 > chaves, só a **primeira** linha depois do `while` repete, seja qual for o
-> recuo. O gcc avisa este caso com `-Wmisleading-indentation`, mas o `;` vazio
-> passa calado. Use chaves sempre.
+> recuo. O gcc avisa este caso com `-Wmisleading-indentation`, mas não avisa
+> nada sobre o `;` vazio. Use chaves sempre.
 
 {{exemplo}}
 
 Um celular de R$ 1.000, guardando R$ 150 por mês. "saldo < 1000?" responde
-Sim sete vezes, com um depósito a cada Sim; na oitava, com R$ 1.050, responde
-Não:
+Sim sete vezes, com um depósito a cada Sim. Na oitava vez, com R$ 1.050,
+responde Não:
 
 {{ideia}}
 
@@ -113,7 +121,8 @@ perguntas** para **7 voltas**: a última dá Não.
 | 7ª | 900 | Sim | 1050 | 7 |
 | 8ª | 1050 | **Não** | (sai) | 7 |
 
-A seta de "Mostrar mês e saldo" **volta para o losango**: assim a repetição
-aparece. O caminho verde passa várias vezes pelo Sim e uma pelo Não:
+A seta de "Mostrar mês e saldo" **volta para o losango**. É assim que o
+desenho mostra a repetição. O caminho verde passa várias vezes pelo Sim e
+uma vez pelo Não:
 
 {{fluxograma}}

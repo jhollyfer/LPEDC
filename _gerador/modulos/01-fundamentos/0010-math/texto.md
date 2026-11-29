@@ -1,23 +1,23 @@
 ## 0010 · math.h
 
-O C tem operadores para as quatro operações e para o resto, e parou aí.
-Não há operador de potência, de raiz nem de arredondamento. Mesmo assim,
-muita conta do dia a dia precisa deles: a área de um círculo pede o raio ao
-quadrado, a distância entre dois pontos pede uma raiz, e saber quantas latas
-de tinta comprar pede arredondar para cima.
+O C tem operadores para as quatro operações e para o resto, e mais nenhum
+de conta. Não há operador de potência, de raiz nem de arredondamento. Mesmo
+assim, muita conta do dia a dia precisa deles. A área de um círculo pede o
+raio ao quadrado. A distância entre dois pontos pede uma raiz. Saber quantas
+latas de tinta comprar pede arredondar para cima.
 
 Pense na pizzaria: a grande, de 35 cm, custa R$ 59,90, e a média, de 25 cm,
-R$ 39,90. Duas médias dão mais pizza que uma grande? A intuição diz que
-não, mas a área cresce com o **quadrado** do raio. A conta mostra que duas
-médias somam 981,75 cm², um pouco mais que os 962,11 cm² da grande. Para
-fazer essa conta no C, você recorre a uma caixa de ferramentas pronta.
+R$ 39,90. Parece que duas médias dão menos pizza que uma grande. Mas a área
+cresce com o **quadrado** do raio. A conta mostra que duas médias somam
+981,75 cm², um pouco mais que os 962,11 cm² da grande. Para fazer essa conta
+no C, você usa funções que já vêm prontas.
 
-Essa caixa é a biblioteca de matemática, declarada no cabeçalho
-**`<math.h>`**. Ela traz funções prontas, e quase todas recebem e devolvem
-`double` (DEITEL; DEITEL, 2011, cap. 5). Uma **função** aqui é uma conta
-com nome: você escreve o nome, passa os valores entre parênteses e recebe o
-resultado no lugar da chamada. `pow(2, 10)` vale 1024, e você pode usar
-essa chamada dentro de qualquer expressão, como usaria um número.
+Essas funções estão na biblioteca de matemática, declarada no cabeçalho
+**`<math.h>`**. Quase todas recebem e devolvem `double` (DEITEL; DEITEL,
+2011, cap. 5). Uma **função** aqui é uma conta com nome. Você escreve o
+nome, passa os valores entre parênteses e recebe o resultado no lugar da
+chamada. `pow(2, 10)` vale 1024. Você pode usar essa chamada dentro de
+qualquer expressão, como usaria um número.
 
 | Função | Faz | Exemplo | Resultado |
 | --- | --- | --- | --- |
@@ -30,41 +30,42 @@ essa chamada dentro de qualquer expressão, como usaria um número.
 | `fmod(x, y)` | resto de divisão real | `fmod(7.5, 2)` | 1.5 |
 | `sin`, `cos`, `tan` | trigonometria, em **radianos** | `cos(0)` | 1 |
 
-O `math.h`, porém, só **declara** as funções: diz o nome, o que cada uma
+Mas o `math.h` só **declara** as funções: ele diz o nome, o que cada uma
 recebe e o que devolve. Por isso `sqrt(144)` funciona mesmo com um `int`: o
 compilador lê a declaração e converte o 144 para `double`. O código das
-funções mora em outro lugar, na biblioteca `libm`, e o ligador (assunto 0001) só a
-junta ao programa se você pedir com `-lm` no fim do comando do `gcc` (GNU,
-s.d.). Sem isso, a compilação para com `undefined reference to 'pow'`. As
-flags de estudo do curso já incluem o `-lm`.
+funções fica em outro lugar, na biblioteca `libm`. O ligador (assunto 0001)
+só junta a `libm` ao programa se você pedir com `-lm` no fim do comando do
+`gcc` (GNU, s.d.). Sem o `-lm`, a compilação para com
+`undefined reference to 'pow'`. As flags de estudo do curso já incluem o
+`-lm`.
 
-Os três arredondamentos parecem iguais com números positivos e divergem com
-os negativos. O `floor` sempre desce, rumo ao menos infinito:
-`floor(-2.3)` é -3. O `ceil` sempre sobe: `ceil(-2.7)` é -2. O `round` vai
-para o inteiro mais perto, e quando está bem no meio vai para longe do
-zero: `round(2.5)` é 3 e `round(-2.5)` é -3 (DEITEL; DEITEL, 2011,
-cap. 5). O cast do assunto 0008 é uma quarta coisa: ele **corta** a parte
-fracionária, e `(int) -2.7` dá -2. Para "quantas latas preciso comprar", o
-certo é o `ceil`: 2,78 latas viram 3.
+Os três arredondamentos dão o mesmo resultado em muitos números positivos e
+resultados diferentes nos negativos. O `floor` sempre desce, em direção ao
+menos infinito: `floor(-2.3)` é -3. O `ceil` sempre sobe: `ceil(-2.7)` é -2.
+O `round` vai para o inteiro mais perto. Quando o número está bem no meio,
+ele vai para longe do zero: `round(2.5)` é 3 e `round(-2.5)` é -3 (DEITEL;
+DEITEL, 2011, cap. 5). O cast do assunto 0008 é uma quarta coisa: ele
+**corta** a parte depois da vírgula, e `(int) -2.7` dá -2. Para "quantas
+latas preciso comprar", o certo é o `ceil`: 2,78 latas viram 3.
 
-Faltam dois detalhes que pegam desprevenido. O C padrão não define o
-número pi. O `M_PI`, que aparece em muito código por aí, é uma extensão e
-não existe com `-std=c17`; crie o seu com `#define PI 3.14159265358979`
-(ISO/IEC, 2018). E o valor absoluto de inteiros, `abs`, não fica no
-`math.h`, e sim no `<stdlib.h>`. Para números reais, a função é a `fabs`
+Faltam dois detalhes que costumam causar erro. O primeiro: o C padrão não
+define o número pi. O `M_PI`, que aparece em muito código, é uma extensão e
+não existe com `-std=c17`. Crie o seu com `#define PI 3.14159265358979`
+(ISO/IEC, 2018). O segundo: o valor absoluto de inteiros, `abs`, não fica no
+`math.h`. Ele fica no `<stdlib.h>`. Para números reais, a função é a `fabs`
 (BACKES, 2013). Usar `abs(-2.75)` dá 2, porque o valor é convertido para
-`int` antes; o `-Wextra` avisa.
+`int` antes. O `-Wextra` avisa.
 
 > [!WARNING]
 > `pow(27, 1/3)` dá **1**, não 3: `1/3` é divisão inteira e vale 0, e todo
-> número elevado a 0 é 1. Escreva `1.0 / 3`. Do mesmo modo, `ceil(7 / 2)`
+> número elevado a 0 é 1. Escreva `1.0 / 3`. Do mesmo jeito, `ceil(7 / 2)`
 > dá 3, não 4: o `ceil` recebe o 3 já cortado.
 
 {{exemplo}}
 
-Duas pizzas médias de 25 cm dão mais pizza que uma grande de 35 cm? A área
-cresce com o quadrado do raio: o diâmetro vira raio, `pow` eleva ao quadrado
-e o resultado vezes pi dá a área:
+A dúvida é se duas pizzas médias de 25 cm dão mais pizza que uma grande de
+35 cm. A área cresce com o quadrado do raio. Primeiro o diâmetro vira raio,
+depois o `pow` eleva ao quadrado e por fim o resultado vezes pi dá a área:
 
 {{ideia}}
 

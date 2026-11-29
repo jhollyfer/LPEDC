@@ -16,11 +16,11 @@
 > - [ ] Enfrentar os desafios do módulo
 > - [ ] Chefão: resolver as questões de prova do módulo sem consultar
 
-A terceira peça de todo algoritmo: a **repetição**. O módulo cobre `while`,
-`do...while`, `for`, `break` e `continue`, laços aninhados, os padrões de laço
-(contador, acumulador, maior/menor, flag e sentinela) e números aleatórios.
-Depende do módulo 01 (`scanf` e seu retorno) e do 02 (`if`, `switch`,
-ternário e `bool`); prepara o 04, de funções.
+Repetir é a terceira peça de todo algoritmo: a **repetição**. O módulo trata
+de `while`, `do...while`, `for`, `break` e `continue`, laços aninhados, os
+padrões de laço (contador, acumulador, maior/menor, flag e sentinela) e
+números aleatórios. Você precisa do módulo 01 (`scanf` e o retorno dele) e do
+02 (`if`, `switch`, ternário e `bool`). Este módulo prepara o 04, de funções.
 
 ## O que você vai aprender
 
@@ -34,16 +34,16 @@ ternário e `bool`); prepara o 04, de funções.
 
 ## Antes de começar
 
-Ainda não há funções (módulo 04) nem vetores (módulo 05): tudo cabe no `main`.
-Para não digitar a entrada a cada teste, mande-a pelo `printf` do terminal,
-um valor por linha:
+Ainda não há funções (módulo 04) nem vetores (módulo 05), então tudo fica no
+`main`. Para não digitar a entrada a cada teste, mande a entrada pelo `printf`
+do terminal, um valor por linha:
 
 ```bash
 gcc ~/LPEDC/material/A049.c -o ~/LPEDC/material/A049 && printf '28\n31\n36\n25\n30\n999\n' | ~/LPEDC/material/A049
 ```
 
 Se um programa travar num laço infinito, `Ctrl+C` encerra. Nos fluxogramas,
-toda repetição é uma seta que **volta**: conte quantas vezes você passa por
+toda repetição é uma seta que **volta**. Conte quantas vezes você passa por
 ela.
 
 | # | Assunto |
@@ -60,22 +60,22 @@ ela.
 ---
 
 > [!NOTE]
-> Cada assunto é um capítulo: **Conceito** (a explicação), **Exemplos de uso** (programas que compilam sozinhos: rode com o comando abaixo de cada um e compare com a saída no fim do código) e **Exercícios** (cada um é um arquivo em `material/` com o esqueleto, as dicas e o espaço para a resposta; resoluções em `_respostas/03-repeticoes/`).
+> Cada assunto tem três partes: **Conceito** (a explicação), **Exemplo** (um programa que compila sozinho: rode e compare com a saída no fim do código) e **Exercícios** (cada um é um arquivo em `material/` com o esqueleto e o espaço para a resposta; resoluções em `_respostas/03-repeticoes/`).
 
 ## 0020 · While
 
 ### Conceito
 
-Você quer um celular de R$ 1.000 e guarda R$ 150 por mês. Em quantos meses
-consegue comprar? Com o que você viu até aqui, teria de escrever um `if` para
-cada mês, sem saber quantos `if` seriam necessários. O raciocínio que você faz
-de cabeça já mostra a saída: "guardo, confiro se deu; se não deu, guardo de
-novo". Falta ao programa esse "de novo".
+Você quer um celular de R$ 1.000 e guarda R$ 150 por mês. O programa tem de
+dizer em quantos meses você consegue comprar. Com o que você viu até aqui,
+seria preciso escrever um `if` para cada mês, sem saber quantos `if` usar. De
+cabeça você faz assim: "guardo, confiro se deu; se não deu, guardo de novo".
+O que falta ao programa é esse "de novo".
 
 Esse "de novo" é a **repetição**: rodar o mesmo trecho de código várias vezes.
-Cada passada pelo trecho repetido se chama **iteração**, ou volta, e o trecho
-em si é o **corpo** do laço (DEITEL; DEITEL, 2011, cap. 3). A forma mais
-simples de repetir em C é o **`while`** ("enquanto"): ele faz uma pergunta e,
+Cada passada pelo trecho repetido se chama **iteração**, ou volta. O trecho
+repetido é o **corpo** do laço (DEITEL; DEITEL, 2011, cap. 3). O jeito mais
+simples de repetir em C é o **`while`** ("enquanto"). Ele faz uma pergunta e,
 enquanto a resposta for verdadeira, roda o corpo (BACKES, 2013, cap. 5).
 
 ```c
@@ -84,56 +84,64 @@ while (condição) {
 }
 ```
 
-A leitura segue o ciclo do cofrinho. O `while` testa a condição; se ela vale,
-roda o corpo inteiro, volta ao topo e testa de novo. Quando a resposta for
-falsa, ele pula o corpo e o programa segue na linha depois da `}`. A condição
-é a mesma que você já usa no `if`: um número, e todo valor diferente de zero
-conta como verdadeiro (assunto 0012). A diferença para o `if` é a volta: o
-`if` pergunta uma vez, o `while` pergunta a cada passada.
+O `while` funciona como o cofrinho, nesta ordem:
+
+1. Primeiro, ele testa a condição.
+2. Se ela é verdadeira, ele roda o corpo inteiro, volta ao topo e testa de
+   novo.
+3. Quando a resposta é falsa, ele pula o corpo, e o programa segue na linha
+   depois da `}`.
+
+A condição é a mesma que você já usa no `if`: um número, e todo valor
+diferente de zero conta como verdadeiro (assunto 0012). A diferença para o
+`if` é a volta: o `if` pergunta uma vez, e o `while` pergunta a cada passada.
 
 Como a pergunta vem **antes** do corpo, o `while` é um laço **com teste no
-início**, também chamado de pré-teste. Isso tem uma consequência prática: o
-corpo pode rodar **zero vezes**. Se o saldo já começasse em R$ 1.200, a
-primeira pergunta daria falso e o programa nem entraria no laço (BACKES, 2013,
-cap. 5). Esse comportamento é o certo aqui, porque quem já tem o dinheiro não
-precisa guardar nada.
+início**, também chamado de pré-teste. Por causa disso, o corpo pode rodar
+**zero vezes**. Se o saldo já começasse em R$ 1.200, a primeira pergunta
+daria falso e o programa nem entraria no laço (BACKES, 2013, cap. 5). Aqui
+isso é o certo, porque quem já tem o dinheiro não precisa guardar nada.
 
-O `while` serve bem quando você **não sabe quantas voltas** vão acontecer, mas
-sabe **quando parar**. No cofrinho, ninguém diz "repita 7 vezes"; a regra é
-"repita até o saldo chegar na meta". O número de voltas sai como resultado da
-conta, não como dado de entrada (CARVALHO, 2010).
+Use o `while` quando você **não sabe quantas voltas** vão acontecer, mas
+sabe **quando parar**. No cofrinho, ninguém diz "repita 7 vezes". A regra é
+"repita até o saldo chegar na meta". O número de voltas é o resultado da
+conta, não um dado de entrada (CARVALHO, 2010).
 
-Para um `while` funcionar, três peças precisam estar no lugar, todas ligadas à
-mesma variável (DEITEL; DEITEL, 2011, cap. 3). Primeiro, a variável da
-pergunta tem um valor **antes** do laço: `saldo = 0`. Sem isso, a primeira
-pergunta compara lixo de memória. Segundo, a condição usa essa variável:
-`saldo < meta`. Terceiro, o corpo **muda** essa variável na direção de parar:
-`saldo = saldo + deposito`. É a terceira peça que garante o fim, porque cada
-volta deixa o saldo mais perto da meta.
+Para um `while` funcionar, você precisa de três peças, todas ligadas à mesma
+variável (DEITEL; DEITEL, 2011, cap. 3):
+
+1. A variável da pergunta tem um valor **antes** do laço: `saldo = 0`. Sem
+   isso, a primeira pergunta compara lixo de memória.
+2. A condição usa essa variável: `saldo < meta`.
+3. O corpo **muda** essa variável na direção de parar:
+   `saldo = saldo + deposito`.
+
+É a terceira peça que garante o fim, porque cada volta deixa o saldo mais
+perto da meta.
 
 Se a terceira peça falta, a condição dá sempre a mesma resposta e o laço nunca
 acaba. Esse é o **laço infinito**. O programa parece travado: não aparece
-nada novo ou aparece a mesma linha sem parar. No terminal, `Ctrl+C` interrompe
+nada novo, ou aparece a mesma linha sem parar. No terminal, `Ctrl+C` interrompe
 o programa (BACKES, 2013, cap. 5). Quando isso acontecer, procure no corpo a
 linha que deveria mudar a variável da condição.
 
-Para conferir quantas voltas um laço dá, monte um **teste de mesa**: uma
-linha por pergunta, uma coluna por variável. O detalhe que mais engana é
-contar as perguntas. Um laço que roda o corpo 7 vezes faz 8 perguntas, porque
-a última pergunta é a que responde "não" e libera a saída.
+Para conferir quantas voltas um laço dá, faça um **teste de mesa**: uma
+linha por pergunta, uma coluna por variável. O erro mais comum é contar as
+perguntas errado. Um laço que roda o corpo 7 vezes faz 8 perguntas, porque
+a última pergunta é a que responde "não" e faz o laço terminar.
 
 > [!WARNING]
-> Um `;` logo depois do `while` acaba com o laço: `while (saldo < meta);` tem
-> corpo **vazio**, o bloco seguinte nunca é alcançado e o programa trava. Sem
+> Um `;` logo depois do `while` estraga o laço. `while (saldo < meta);` tem
+> corpo **vazio**. O programa nunca chega ao bloco seguinte e trava. Sem
 > chaves, só a **primeira** linha depois do `while` repete, seja qual for o
-> recuo. O gcc avisa este caso com `-Wmisleading-indentation`, mas o `;` vazio
-> passa calado. Use chaves sempre.
+> recuo. O gcc avisa este caso com `-Wmisleading-indentation`, mas não avisa
+> nada sobre o `;` vazio. Use chaves sempre.
 
-### Exemplos de uso
+### Exemplo
 
 Um celular de R$ 1.000, guardando R$ 150 por mês. "saldo < 1000?" responde
-Sim sete vezes, com um depósito a cada Sim; na oitava, com R$ 1.050, responde
-Não:
+Sim sete vezes, com um depósito a cada Sim. Na oitava vez, com R$ 1.050,
+responde Não:
 
 <p align="center"><img src="material/0020-ideia.svg" alt="Diagrama da ideia: While" width="858"></p>
 
@@ -179,87 +187,16 @@ perguntas** para **7 voltas**: a última dá Não.
 | 7ª | 900 | Sim | 1050 | 7 |
 | 8ª | 1050 | **Não** | (sai) | 7 |
 
-A seta de "Mostrar mês e saldo" **volta para o losango**: assim a repetição
-aparece. O caminho verde passa várias vezes pelo Sim e uma pelo Não:
+A seta de "Mostrar mês e saldo" **volta para o losango**. É assim que o
+desenho mostra a repetição. O caminho verde passa várias vezes pelo Sim e
+uma vez pelo Não:
 
 <p align="center"><img src="material/0020-fluxograma.svg" alt="Fluxograma: While" width="581"></p>
 
-**Exemplo A039 · Dividindo pizzas sem usar a divisão**
+Mais exemplos para rodar:
 
-```c
-#include <stdio.h>
-
-int main(void) {
-    // 47 fatias para 5 amigos: quantas cada um come e quantas sobram?
-    int fatias = 47;
-    int amigos = 5;
-    int sobra = fatias;
-    int rodadas = 0;          // cada rodada dá 1 fatia para cada amigo
-
-    while (sobra >= amigos) { // ainda dá uma rodada completa?
-        sobra = sobra - amigos;
-        rodadas++;
-    }
-    printf("%d fatias para %d amigos: %d para cada, sobram %d\n",
-           fatias, amigos, rodadas, sobra);
-    printf("Conferindo com / e %%: %d e %d\n", fatias / amigos, fatias % amigos);
-
-    // caso de borda: menos fatias que amigos. A pergunta já começa falsa
-    fatias = 3;
-    sobra = fatias;
-    rodadas = 0;
-    while (sobra >= amigos) { // 3 >= 5? Não: o corpo roda ZERO vezes
-        sobra = sobra - amigos;
-        rodadas++;
-    }
-    printf("%d fatias para %d amigos: %d para cada, sobram %d\n",
-           fatias, amigos, rodadas, sobra);
-    return 0;
-}
-// Saída:
-// 47 fatias para 5 amigos: 9 para cada, sobram 2
-// Conferindo com / e %: 9 e 2
-// 3 fatias para 5 amigos: 0 para cada, sobram 3
-```
-
-```bash
-gcc ~/LPEDC/material/A039.c -o ~/LPEDC/material/A039 && ~/LPEDC/material/A039
-```
-
-**Exemplo A040 · Desmontando um número, dígito por dígito**
-
-```c
-#include <stdio.h>
-
-int main(void) {
-    int numero = 4093;
-    int resto = numero;   // cópia que vai sendo "comida"
-    int quantidade = 0;
-    int soma = 0;
-
-    printf("Dígitos de %d, da direita para a esquerda:", numero);
-    while (resto > 0) {
-        int digito = resto % 10; // o último dígito
-        printf(" %d", digito);
-        soma = soma + digito;
-        quantidade++;
-        resto = resto / 10;      // tira o último dígito
-    }
-    printf("\n");
-
-    printf("Quantidade: %d\n", quantidade);
-    printf("Soma: %d\n", soma);
-    return 0;
-}
-// Saída:
-// Dígitos de 4093, da direita para a esquerda: 3 9 0 4
-// Quantidade: 4
-// Soma: 16
-```
-
-```bash
-gcc ~/LPEDC/material/A040.c -o ~/LPEDC/material/A040 && ~/LPEDC/material/A040
-```
+- [`A039.c`](material/A039.c): Dividindo pizzas sem usar a divisão
+- [`A040.c`](material/A040.c): Desmontando um número, dígito por dígito
 
 ### Exercícios
 
@@ -325,15 +262,16 @@ C: | voltas 0, k final 10
 A geladeira custa R$ 1.200 e o app pergunta: "em quantas parcelas (1 a 12)?".
 Você digita 15, ele recusa e pergunta de novo. A ordem importa: o app precisa
 fazer a pergunta pelo menos uma vez antes de ter algo para conferir. Com o
-`while` do assunto 0020, a conferência vem antes de tudo, e você teria de
-inventar um valor inválido só para entrar no laço (`parcelas = 0`). O truque
-funciona, mas esconde a intenção.
+`while` do assunto 0020, a conferência vem antes de tudo. Você teria de
+inventar um valor inválido só para entrar no laço (`parcelas = 0`). Isso
+funciona, mas quem lê o código não entende de primeira por que o valor está
+ali.
 
-Pense numa prova de roupa. Você veste primeiro e só depois decide se serve; se
+Pense numa prova de roupa. Você veste primeiro e só depois decide se serve. Se
 não serviu, troca e veste de novo. Ninguém decide se a roupa serve antes de
-vestir. O **`do...while`** segue essa lógica: **faz primeiro e pergunta
-depois**. Ele roda o corpo, testa a condição e, se ela for verdadeira, volta
-ao começo do corpo (DEITEL; DEITEL, 2011, cap. 4).
+vestir. O **`do...while`** funciona assim: **faz primeiro e pergunta
+depois**. Primeiro ele roda o corpo. Depois testa a condição. Se ela for
+verdadeira, volta ao começo do corpo (DEITEL; DEITEL, 2011, cap. 4).
 
 ```c
 do {
@@ -342,22 +280,23 @@ do {
 ```
 
 Como a pergunta fica no fim, ele é o laço **com teste no fim**, também chamado
-de pós-teste. A consequência é a diferença inteira em relação ao `while`: o
-corpo roda **uma ou mais vezes**, nunca zero. Por isso você não precisa de
-valor inicial falso para a variável da condição; a primeira volta acontece de
-qualquer jeito e é ela que dá o primeiro valor (CARVALHO, 2010).
+de pós-teste. A diferença para o `while` é esta: o corpo roda **uma ou mais
+vezes**, nunca zero. Por isso você não precisa dar um valor inicial falso
+para a variável da condição. A primeira volta acontece de qualquer jeito, e é
+ela que dá o primeiro valor (CARVALHO, 2010).
 
-Um detalhe de escrita pega muita gente. No `do...while`, o `while (...)` do
-fim é o último pedaço do comando, então leva **`;`** logo depois do parêntese
-(BACKES, 2013, cap. 5). Sem ele, o compilador acusa erro. É o oposto do
-`while` comum, em que o `;` depois do parêntese estraga o laço.
+Um detalhe de escrita causa muito erro. No `do...while`, o `while (...)` do
+fim é o último pedaço do comando. Por isso ele leva **`;`** logo depois do
+parêntese (BACKES, 2013, cap. 5). Sem o `;`, o compilador dá erro. É o
+contrário do `while` comum, em que o `;` depois do parêntese estraga o laço.
 
 Use o `do...while` quando a primeira volta é obrigatória (BACKES, 2013, cap.
 5). O caso mais comum é a **validação de entrada**: você lê o dado e repete a
-leitura enquanto ele vier inválido. Outro é o **menu**: o programa mostra as
-opções, executa a escolhida e repete até a pessoa escolher "sair" (o exemplo
-A042 faz um caixa eletrônico assim). O terceiro é o "jogar de novo?": a
-primeira partida sempre acontece, e só depois faz sentido perguntar.
+leitura enquanto ele vier inválido. Outro caso é o **menu**: o programa mostra
+as opções, executa a escolhida e repete até a pessoa escolher "sair" (o
+exemplo A042 faz um caixa eletrônico assim). O terceiro caso é o "jogar de
+novo?": a primeira partida sempre acontece, e só depois faz sentido
+perguntar.
 
 Na validação, a condição descreve o valor **inválido**, porque é ele que faz o
 programa perguntar de novo. Para parcelas de 1 a 12, o valor inválido é o que
@@ -367,22 +306,22 @@ menores que 1 ou maiores que 12".
 
 O pseudocódigo da prova costuma usar outra forma de pós-teste: `repita ...
 até condição`. Ele também testa no fim, mas a condição é de **parar**, não de
-continuar. Para levar para C, você inverte a condição: `repita ... até x > 10`
+continuar. Para passar para C, você inverte a condição: `repita ... até x > 10`
 vira `do { ... } while (!(x > 10));`, que é o mesmo que `while (x <= 10)`
-(DORNELLES FILHO, 1997). Na prova, confira sempre se o enunciado usa "enquanto"
+(DORNELLES FILHO, 1997). Na prova, veja sempre se o enunciado usa "enquanto"
 ou "até" antes de contar as voltas.
 
 > [!WARNING]
 > A condição é de **continuar**, não de parar. Quem escreve
-> `while (parcelas >= 1 && parcelas <= 12)` inverte o programa: repete com o 4
-> e aceita o 15. Para inverter uma condição com `&&`, use De Morgan (assunto
-> 0013): o contrário de `a && b` é `!a || !b`.
+> `while (parcelas >= 1 && parcelas <= 12)` faz o programa ao contrário: ele
+> repete com o 4 e aceita o 15. Para inverter uma condição com `&&`, use De
+> Morgan (assunto 0013): o contrário de `a && b` é `!a || !b`.
 
-### Exemplos de uso
+### Exemplo
 
-A geladeira de R$ 1.200 em 1 a 12 parcelas. A pessoa digita 0, 15 e 4: os
-dois primeiros caem fora da faixa e o programa pergunta de novo; o 4 passa. O
-`if` em volta do `scanf` confere se chegou um número (assunto 0006):
+A geladeira de R$ 1.200 em 1 a 12 parcelas. A pessoa digita 0, 15 e 4. Os
+dois primeiros ficam fora da faixa, e o programa pergunta de novo. O 4 passa.
+O `if` em volta do `scanf` confere se chegou um número (assunto 0006):
 
 <p align="center"><img src="material/0021-ideia.svg" alt="Diagrama da ideia: Do-while" width="858"></p>
 
@@ -412,116 +351,14 @@ int main(void) {
 ```
 
 A leitura vem **antes** do losango, e a seta do Sim volta ao começo do corpo.
-No `while` o losango abria o laço; aqui ele fecha:
+No `while` o losango ficava no começo do laço. Aqui ele fica no fim:
 
 <p align="center"><img src="material/0021-fluxograma.svg" alt="Fluxograma: Do-while" width="392"></p>
 
-**Exemplo A041 · Quantos dígitos tem o zero?**
+Mais exemplos para rodar:
 
-```c
-#include <stdio.h>
-
-int main(void) {
-    int numero = 0;
-    int resto, digitos;
-
-    // com while: pergunta antes, e 0 > 0 já é falso
-    resto = numero;
-    digitos = 0;
-    while (resto > 0) {
-        resto = resto / 10;
-        digitos++;
-    }
-    printf("while:    %d tem %d dígitos\n", numero, digitos);
-
-    // com do-while: conta o primeiro dígito antes de perguntar
-    resto = numero;
-    digitos = 0;
-    do {
-        resto = resto / 10;
-        digitos++;
-    } while (resto > 0);
-    printf("do-while: %d tem %d dígito\n", numero, digitos);
-
-    // para números maiores que zero, os dois concordam
-    numero = 2026;
-    resto = numero;
-    digitos = 0;
-    do {
-        resto = resto / 10;
-        digitos++;
-    } while (resto > 0);
-    printf("do-while: %d tem %d dígitos\n", numero, digitos);
-    return 0;
-}
-// Saída:
-// while:    0 tem 0 dígitos
-// do-while: 0 tem 1 dígito
-// do-while: 2026 tem 4 dígitos
-```
-
-```bash
-gcc ~/LPEDC/material/A041.c -o ~/LPEDC/material/A041 && ~/LPEDC/material/A041
-```
-
-**Exemplo A042 · O menu do caixa eletrônico**
-
-```c
-#include <stdio.h>
-
-int main(void) {
-    double saldo = 500.0;
-    double valor;
-    int opcao;
-
-    do {
-        printf("1 Saldo | 2 Sacar | 0 Sair: ");
-        if (scanf("%d", &opcao) != 1) {
-            opcao = 0; // entrada que não é número: encerra
-        }
-
-        switch (opcao) {
-        case 1:
-            printf("Saldo: R$ %.2f\n", saldo);
-            break;
-        case 2:
-            printf("Valor do saque: ");
-            if (scanf("%lf", &valor) == 1 && valor > 0 && valor <= saldo) {
-                saldo = saldo - valor;
-                printf("Retire R$ %.2f\n", valor);
-            } else {
-                printf("Saque recusado.\n");
-            }
-            break;
-        case 0:
-            printf("Até logo!\n");
-            break;
-        default:
-            printf("Opção inválida.\n");
-        }
-    } while (opcao != 0); // o menu aparece pelo menos uma vez
-
-    return 0;
-}
-// 1 Saldo | 2 Sacar | 0 Sair: 1
-// Saldo: R$ 500.00
-// 1 Saldo | 2 Sacar | 0 Sair: 2
-// Valor do saque: 120
-// Retire R$ 120.00
-// 1 Saldo | 2 Sacar | 0 Sair: 2
-// Valor do saque: 900
-// Saque recusado.
-// 1 Saldo | 2 Sacar | 0 Sair: 7
-// Opção inválida.
-// 1 Saldo | 2 Sacar | 0 Sair: 1
-// Saldo: R$ 380.00
-// 1 Saldo | 2 Sacar | 0 Sair: 0
-// Até logo!
-```
-
-```bash
-gcc ~/LPEDC/material/A042.c -o ~/LPEDC/material/A042 && ~/LPEDC/material/A042
-```
+- [`A041.c`](material/A041.c): Quantos dígitos tem o zero?
+- [`A042.c`](material/A042.c): O menu do caixa eletrônico
 
 ### Exercícios
 
@@ -639,10 +476,10 @@ while (parcela <= 6) {        // pergunta
 }
 ```
 
-O começo está antes do laço, a pergunta no cabeçalho e o passo lá no fim do
-corpo. Num corpo longo, o `parcela++` some de vista, e esquecer dele dá laço
-infinito. O **`for`** junta as três peças numa linha só, o cabeçalho, e deixa
-o corpo livre para o trabalho (BACKES, 2013, cap. 5):
+O começo está antes do laço, a pergunta está no cabeçalho e o passo está no
+fim do corpo. Num corpo longo, é fácil não ver o `parcela++`, e esquecer dele
+dá laço infinito. O **`for`** junta as três peças numa linha só, o cabeçalho.
+Assim o corpo fica só com o trabalho de cada volta (BACKES, 2013, cap. 5):
 
 ```c
 for (int parcela = 1; parcela <= 6; parcela++) {
@@ -650,37 +487,43 @@ for (int parcela = 1; parcela <= 6; parcela++) {
 }
 ```
 
-Pense na catraca do ônibus com contador. Ela começa zerada uma vez, no início
-do dia; antes de cada passageiro, confere se ainda cabe gente; o passageiro
-passa; e só depois que ele passou o número sobe. O `for` roda nessa mesma
-ordem, que não é a ordem em que você lê a linha (CARVALHO, 2010). O **início**
-(`int parcela = 1`) roda **uma vez**, antes de tudo. A **condição**
-(`parcela <= 6`) é testada antes de cada volta; se der falso, o laço acaba. Se
-der verdadeiro, roda o **corpo**. Por fim roda o **passo** (`parcela++`), e o
-fluxo volta para a condição. O passo é a última parte do cabeçalho, mas só
-acontece depois do corpo.
+Pense na catraca do ônibus com contador. Ela é zerada uma vez, no início do
+dia. Antes de cada passageiro, confere se ainda cabe gente. O passageiro
+passa. Só depois que ele passou o número sobe. O `for` roda nessa mesma
+ordem, que não é a ordem em que você lê a linha (CARVALHO, 2010):
 
-O `for` é o `while` de cima reorganizado; o compilador trata os dois do mesmo
-jeito (KERNIGHAN; RITCHIE, 1988, cap. 3). A escolha é de leitura. Use `for`
-quando há um contador com começo, fim e passo conhecidos, como o carnê. Use
-`while` quando só se sabe a condição de parada, como o cofrinho do assunto
-0020, em que o número de meses é a resposta.
+1. O **início** (`int parcela = 1`) roda **uma vez**, antes de tudo.
+2. A **condição** (`parcela <= 6`) é testada antes de cada volta. Se der
+   falso, o laço acaba.
+3. Se der verdadeiro, roda o **corpo**.
+4. Por fim roda o **passo** (`parcela++`), e o programa volta para a
+   condição.
+
+O passo é a última parte do cabeçalho, mas só acontece depois do corpo.
+
+O `for` é o `while` de cima escrito de outro jeito. O compilador trata os
+dois do mesmo jeito (KERNIGHAN; RITCHIE, 1988, cap. 3). Você escolhe pelo que
+fica mais fácil de ler. Use `for` quando há um contador com começo, fim e
+passo conhecidos, como o carnê. Use `while` quando você só sabe a condição de
+parada, como no cofrinho do assunto 0020, em que o número de meses é a
+resposta.
 
 O cabeçalho aceita várias formas (BACKES, 2013, cap. 5). A variável declarada
-no início, como o `int parcela`, só existe dentro do laço; isso vale do padrão
-C99 em diante e evita que o contador vaze para o resto do programa. O passo
-pode ser qualquer conta: `c += 10`, `s--`, `x *= 3`. O contador pode ser
-`char`, porque em C um caractere é um número. A vírgula permite controlar duas
-variáveis ao mesmo tempo: `for (int i = 1, j = 9; i < j; i++, j--)`. O exemplo
-A044 mostra essas variações. Qualquer parte do cabeçalho pode ficar vazia, mas
-os dois `;` são obrigatórios: `for (;;)` não tem condição, roda para sempre e
-é um laço infinito escrito de propósito.
+no início, como o `int parcela`, só existe dentro do laço. Isso vale do padrão
+C99 em diante e impede que o contador seja usado por engano no resto do
+programa. O passo pode ser qualquer conta: `c += 10`, `s--`, `x *= 3`. O
+contador pode ser `char`, porque em C um caractere é um número. Com a vírgula
+você controla duas variáveis ao mesmo tempo:
+`for (int i = 1, j = 9; i < j; i++, j--)`. O exemplo A044 mostra essas
+variações. Qualquer parte do cabeçalho pode ficar vazia, mas os dois `;` são
+obrigatórios. `for (;;)` não tem condição e roda para sempre: é um laço
+infinito escrito de propósito.
 
 Para saber quantas voltas um `for` dá sem rodar o programa, olhe o primeiro e
 o último valor que passam pela condição (DEITEL; DEITEL, 2011, cap. 4). Em
-`for (i = a; i < b; i++)`, o contador vai de `a` até `b - 1`, o que dá
-`b - a` voltas. Com `<=`, ele chega até o próprio `b` e dá `b - a + 1`. O
-carnê, de 1 a 6 com `<=`, dá 6 voltas.
+`for (i = a; i < b; i++)`, o contador vai de `a` até `b - 1`, e isso dá
+`b - a` voltas. Com `<=`, ele chega até o próprio `b` e dá `b - a + 1`
+voltas. O carnê, de 1 a 6 com `<=`, dá 6 voltas.
 
 > [!WARNING]
 > O erro mais comum é o **erro por um** (*off-by-one*): uma volta a mais ou a
@@ -689,11 +532,11 @@ carnê, de 1 a 6 com `<=`, dá 6 voltas.
 > `for (double x = 0.1; x != 1.0; x += 0.1)` nunca termina, porque 0,1 não é
 > exato em binário e `x` pula o 1,0.
 
-### Exemplos de uso
+### Exemplo
 
 Uma TV de R$ 1.800 em 6 parcelas. O carnê começa com `parcela = 1` uma vez
-só, pergunta "parcela <= 6?", roda o corpo, dá o passo e volta à pergunta; na
-sétima, a resposta é Não:
+só. Depois pergunta "parcela <= 6?", roda o corpo, dá o passo e volta à
+pergunta. Na sétima pergunta, a resposta é Não:
 
 <p align="center"><img src="material/0022-ideia.svg" alt="Diagrama da ideia: For" width="858"></p>
 
@@ -724,95 +567,15 @@ int main(void) {
 // Carnê quitado!
 ```
 
-O fluxograma é igual ao de um `while`: o passo `parcela++` fica no fim do
+O fluxograma é igual ao de um `while`. O passo `parcela++` fica no fim do
 corpo, e a seta sai dele de volta ao losango:
 
 <p align="center"><img src="material/0022-fluxograma.svg" alt="Fluxograma: For" width="608"></p>
 
-**Exemplo A043 · Postes e vãos: o erro por um na cerca**
+Mais exemplos para rodar:
 
-```c
-#include <stdio.h>
-
-int main(void) {
-    int comprimento = 30; // a cerca tem 30 metros
-    int espaco = 5;       // um poste a cada 5 metros
-    int postes = 0;
-    int vaos = 0;
-
-    // postes: do metro 0 ATÉ o metro 30, inclusive (<=)
-    printf("Postes nos metros:");
-    for (int metro = 0; metro <= comprimento; metro += espaco) {
-        printf(" %d", metro);
-        postes++;
-    }
-    printf("\n");
-
-    // vãos: cada vão começa num poste, menos no último (<)
-    for (int metro = 0; metro < comprimento; metro += espaco) {
-        vaos++;
-    }
-
-    printf("Postes: %d | Vãos: %d\n", postes, vaos);
-    printf("Pela conta: %d vãos, %d postes\n",
-           comprimento / espaco, comprimento / espaco + 1);
-    return 0;
-}
-// Saída:
-// Postes nos metros: 0 5 10 15 20 25 30
-// Postes: 7 | Vãos: 6
-// Pela conta: 6 vãos, 7 postes
-```
-
-```bash
-gcc ~/LPEDC/material/A043.c -o ~/LPEDC/material/A043 && ~/LPEDC/material/A043
-```
-
-**Exemplo A044 · De 10 em 10, para trás e com letras**
-
-```c
-#include <stdio.h>
-
-int main(void) {
-    // passo de 10: tabela de temperatura
-    for (int c = 0; c <= 40; c += 10) {
-        double f = c * 1.8 + 32;
-        printf("%2d °C = %5.1f °F\n", c, f);
-    }
-
-    // para trás: contagem regressiva do réveillon
-    for (int s = 5; s >= 1; s--) {
-        printf("%d... ", s);
-    }
-    printf("Feliz Ano Novo!\n");
-
-    // char também é número: as fileiras do ônibus
-    for (char fileira = 'A'; fileira <= 'F'; fileira++) {
-        printf("%c ", fileira);
-    }
-    printf("\n");
-
-    // duas variáveis com vírgula: uma sobe, a outra desce
-    for (int i = 1, j = 9; i < j; i++, j--) {
-        printf("(%d,%d) ", i, j);
-    }
-    printf("\n");
-    return 0;
-}
-// Saída:
-//  0 °C =  32.0 °F
-// 10 °C =  50.0 °F
-// 20 °C =  68.0 °F
-// 30 °C =  86.0 °F
-// 40 °C = 104.0 °F
-// 5... 4... 3... 2... 1... Feliz Ano Novo!
-// A B C D E F 
-// (1,9) (2,8) (3,7) (4,6)
-```
-
-```bash
-gcc ~/LPEDC/material/A044.c -o ~/LPEDC/material/A044 && ~/LPEDC/material/A044
-```
+- [`A043.c`](material/A043.c): Postes e vãos: o erro por um na cerca
+- [`A044.c`](material/A044.c): De 10 em 10, para trás e com letras
 
 ### Exercícios
 
@@ -902,9 +665,10 @@ pi ~ 3.140593
 ### Conceito
 
 Até aqui, um laço só para quando a condição do cabeçalho dá falso, e cada volta
-roda o corpo inteiro. Às vezes isso não basta. Você só descobre que precisa
-parar no meio do corpo, depois de ler um dado. Ou descobre que um dado não
-presta e quer pular o resto da volta sem encerrar o laço.
+roda o corpo inteiro. Às vezes isso não basta. Em alguns casos você só
+descobre que precisa parar no meio do corpo, depois de ler um dado. Em outros,
+você descobre que um dado não serve e quer pular o resto da volta sem
+encerrar o laço.
 
 No caixa do mercado, a atendente passa os produtos um a um. Se o leitor falha
 e marca um preço negativo, ela ignora aquela leitura e passa o próximo. Quando
@@ -912,55 +676,56 @@ a compra acaba, ela digita 0 e fecha a conta. São dois atalhos na mesma
 repetição: "pula este" e "para tudo". Em C, eles se chamam **`continue`** e
 **`break`** (DEITEL; DEITEL, 2011, cap. 4).
 
-O **`break`** sai do laço **na hora**. O que resta do corpo não roda, a
-condição não é testada de novo e o programa segue na primeira linha depois da
-`}` do laço. É o mesmo `break` que você usou no assunto 0018 para sair de um `case` no
-`switch` (DEITEL; DEITEL, 2011, cap. 4).
+O **`break`** sai do laço **na hora**. O resto do corpo não roda, a condição
+não é testada de novo e o programa segue na primeira linha depois da `}` do
+laço. É o mesmo `break` que você usou no assunto 0018 para sair de um `case`
+no `switch` (DEITEL; DEITEL, 2011, cap. 4).
 
-O **`continue`** é mais brando: abandona só a **volta atual**. O resto do
-corpo é pulado e o laço segue para a próxima volta. Onde ele cai depende do
-laço (DEITEL; DEITEL, 2011, cap. 4). No `for`, o passo (`i++`) ainda roda e só
-depois vem a condição. No `while` e no `do...while`, o salto vai direto para a
-condição. Essa diferença parece pequena, mas é ela que decide se o contador
-anda ou fica parado, como o alerta no fim deste texto mostra.
+O **`continue`** faz menos: ele abandona só a **volta atual**. O resto do
+corpo é pulado e o laço segue para a próxima volta. O ponto para onde ele
+vai depende do laço (DEITEL; DEITEL, 2011, cap. 4). No `for`, o passo (`i++`)
+ainda roda, e só depois vem a condição. No `while` e no `do...while`, ele vai
+direto para a condição. É essa diferença que decide se o contador anda ou
+fica parado. O alerta mais abaixo mostra um caso.
 
 Os dois quase sempre aparecem dentro de um `if`, porque só fazem sentido
-quando algo acontece: "se o preço for 0, saia" ou "se o preço for negativo,
-pule" (BACKES, 2013, cap. 5). Um `break` solto, sem `if`, encerraria o laço
-logo na primeira volta.
+quando alguma coisa acontece: "se o preço for 0, saia" ou "se o preço for
+negativo, pule" (BACKES, 2013, cap. 5). Um `break` solto, sem `if`,
+encerraria o laço logo na primeira volta.
 
-O `break` abre caminho para um laço muito usado: o **`while (1)`**, que também
-se escreve `for (;;)`. A condição é sempre verdadeira, então quem decide a
-saída é um `break` no meio do corpo (KERNIGHAN; RITCHIE, 1988, cap. 3). Ele
-serve quando o motivo de parar só aparece **depois** de ler o dado. No caixa,
-você lê o preço e só então descobre que é 0; um `while` comum teria de testar
-um valor que ainda não foi lido.
+Com o `break` você pode escrever um laço muito usado: o **`while (1)`**, que
+também se escreve `for (;;)`. A condição é sempre verdadeira, então quem
+decide a saída é um `break` no meio do corpo (KERNIGHAN; RITCHIE, 1988,
+cap. 3). Ele serve quando o motivo de parar só aparece **depois** de ler o
+dado. No caixa, você lê o preço e só depois descobre que é 0. Um `while`
+comum teria de testar um valor que ainda não foi lido.
 
 Depois de um laço com `break`, às vezes você precisa saber **por que** ele
-parou: porque a condição deu falso ou porque o `break` disparou? A resposta
-muda o que o programa conclui. O exemplo A046 testa se um número é primo
-assim: o laço procura um divisor e dá `break` ao achar um. Se chegou ao fim
-sem `break`, nenhum divisor apareceu e o número é primo.
+parou. Há dois motivos possíveis: a condição deu falso ou o `break` rodou. O
+motivo muda a conclusão do programa. O exemplo A046 testa assim se um número
+é primo: o laço procura um divisor e dá `break` quando acha um. Se o laço
+chegou ao fim sem `break`, nenhum divisor apareceu e o número é primo.
 
-Por fim, o alcance. `break` e `continue` valem só para o laço **mais
-interno**, aquele que os envolve mais de perto (BACKES, 2013, cap. 5). Com um
-laço dentro de outro, o `break` de dentro encerra só o de dentro, e o de fora
-continua. O C não tem um `break` que saia de dois laços de uma vez. Existe o
-`goto`, que salta para um rótulo em qualquer ponto da função, mas ele embaralha
-o caminho do programa e deve ser evitado.
+Por fim, até onde eles valem. O `break` e o `continue` valem só para o laço
+**mais interno**, quer dizer, o laço mais próximo em volta deles (BACKES,
+2013, cap. 5). Com um laço dentro de outro, o `break` de dentro encerra só o
+de dentro, e o de fora continua. O C não tem um `break` que saia de dois
+laços de uma vez. Existe o `goto`, que salta para um rótulo em qualquer ponto
+da função. Mas ele deixa o caminho do programa difícil de seguir, e você
+deve evitar.
 
 > [!WARNING]
-> `continue` num `while` pode pular o passo. Em
+> O `continue` num `while` pode pular o passo. Em
 > `while (i < 10) { if (i == 5) continue; printf("%d", i); i++; }`, quando `i`
-> chega a 5, o `continue` volta à pergunta **sem** passar pelo `i++`: `i` fica
-> 5 para sempre. No `for`, o mesmo código funciona, porque o `i++` está no
-> cabeçalho e roda mesmo com `continue`.
+> chega a 5, o `continue` volta à pergunta **sem** passar pelo `i++`. Aí `i`
+> fica 5 para sempre. No `for`, o mesmo código funciona, porque o `i++` está
+> no cabeçalho e roda mesmo com `continue`.
 
-### Exemplos de uso
+### Exemplo
 
 No caixa do mercado entram 12,90, uma leitura com erro (-1), 8,50, 4,00 e, para
 fechar, 0. O -1 cai no `continue` e volta direto à leitura, sem passar pela
-soma; o 0 cai no `break` e sai do laço:
+soma. O 0 cai no `break` e sai do laço:
 
 <p align="center"><img src="material/0023-ideia.svg" alt="Diagrama da ideia: Break e continue" width="858"></p>
 
@@ -1011,85 +776,10 @@ a soma, e a do fim normal do corpo. A **única** saída é o Sim de
 
 <p align="center"><img src="material/0023-fluxograma.svg" alt="Fluxograma: Break e continue" width="726"></p>
 
-**Exemplo A045 · Poltronas da excursão: continue com o passo no topo**
+Mais exemplos para rodar:
 
-```c
-#include <stdio.h>
-
-int main(void) {
-    int alunos = 10;    // a excursão leva 10 alunos
-    int poltrona = 0;   // última poltrona olhada
-    int reservadas = 0;
-
-    // a sala tem 20 poltronas; as de número múltiplo de 5 estão quebradas
-    printf("Poltronas reservadas:");
-    while (poltrona < 20) {
-        poltrona++;               // o passo vem PRIMEIRO: o continue não o pula
-        if (poltrona % 5 == 0) {
-            continue;             // quebrada: volta para a pergunta do while
-        }
-        printf(" %d", poltrona);
-        reservadas++;
-        if (reservadas == alunos) {
-            break;                // todo mundo sentado: para de procurar
-        }
-    }
-    printf("\n");
-
-    printf("Reservadas: %d | Última poltrona olhada: %d\n", reservadas, poltrona);
-    return 0;
-}
-// Saída:
-// Poltronas reservadas: 1 2 3 4 6 7 8 9 11 12
-// Reservadas: 10 | Última poltrona olhada: 12
-```
-
-```bash
-gcc ~/LPEDC/material/A045.c -o ~/LPEDC/material/A045 && ~/LPEDC/material/A045
-```
-
-**Exemplo A046 · É primo? Para no primeiro divisor**
-
-```c
-#include <stdio.h>
-
-int main(void) {
-    int n = 91;
-    int divisor;
-    int testes = 0;
-
-    for (divisor = 2; divisor < n; divisor++) {
-        testes++;
-        if (n % divisor == 0) {
-            break; // achou um divisor: não precisa testar o resto
-        }
-    }
-
-    // por que o laço parou? pela condição ou pelo break?
-    if (divisor == n) {
-        printf("%d é primo (%d testes)\n", n, testes);
-    } else {
-        printf("%d = %d x %d, não é primo (%d testes)\n", n, divisor, n / divisor, testes);
-    }
-
-    // continue: só os números de 1 a 15 que não são múltiplos de 3
-    for (int i = 1; i <= 15; i++) {
-        if (i % 3 == 0) {
-            continue; // pula o printf, mas o i++ do for ainda roda
-        }
-        printf("%d ", i);
-    }
-    printf("\n");
-    return 0;
-}
-// Saída:
-// 91 = 7 x 13, não é primo (6 testes)
-// 1 2 4 5 7 8 10 11 13 14
-```
-
-```bash
-gcc ~/LPEDC/material/A046.c -o ~/LPEDC/material/A046 && ~/LPEDC/material/A046
-```
+- [`A045.c`](material/A045.c): Poltronas da excursão: continue com o passo no topo
+- [`A046.c`](material/A046.c): É primo? Para no primeiro divisor
 
 ### Exercícios
 
@@ -1199,63 +889,65 @@ Média de 3 notas: 7.83
 ### Conceito
 
 Uma sala de cinema tem 4 fileiras, de A a D, com 5 poltronas cada. Para
-imprimir o mapa da sala, você percorre a fileira A da poltrona 1 à 5, desce
-para a B e faz tudo de novo, até a D. Há duas repetições, uma dentro da
-outra: a das fileiras e, para cada fileira, a das poltronas. Um laço
-só não dá conta disso.
+mostrar o mapa da sala, você passa pela fileira A da poltrona 1 à 5, desce
+para a B e faz tudo de novo, até a D. São duas repetições, uma dentro da
+outra: a das fileiras e, para cada fileira, a das poltronas. Um laço só não
+resolve isso.
 
-O nome dessa construção é **laço aninhado**: o corpo de um laço contém outro
-laço inteiro (BACKES, 2013, cap. 5). A regra é esta: a cada
-volta do laço **de fora**, o laço **de dentro** roda **do começo ao fim**.
-Pense no relógio de ponteiros. O dos minutos dá uma volta completa a cada hora,
-e só então o das horas avança uma casa. O de fora é o das horas; o de dentro,
-o dos minutos.
+Isso se chama **laço aninhado**: o corpo de um laço tem outro laço inteiro
+dentro (BACKES, 2013, cap. 5). A regra é esta: a cada volta do laço **de
+fora**, o laço **de dentro** roda **do começo ao fim**. Pense no relógio de
+ponteiros. O ponteiro dos minutos dá uma volta completa a cada hora, e só
+depois o das horas avança uma casa. O laço de fora é o das horas. O de
+dentro é o dos minutos.
 
-Da regra sai a primeira consequência: o contador de dentro **recomeça** a cada
-volta de fora (BACKES, 2013, cap. 5). No `for`, isso é automático, porque o
-início do cabeçalho (`int poltrona = 1`) roda de novo toda vez que o laço de
-dentro começa. No `while`, o início fica fora do laço, e você precisa zerar o
-contador à mão antes de cada nova fileira. Esquecer disso faz o laço de dentro
-rodar só na primeira fileira, porque nas seguintes o contador já está no fim.
-O exercício E142 mostra esse estrago.
+Dessa regra saem três coisas. A primeira: o contador de dentro **recomeça**
+a cada volta de fora (BACKES, 2013, cap. 5). No `for`, isso é automático,
+porque o início do cabeçalho (`int poltrona = 1`) roda de novo toda vez que o
+laço de dentro começa. No `while`, o início fica fora do laço. Então você
+mesmo precisa pôr o contador de volta no valor inicial antes de cada nova
+fileira. Se esquecer, o laço de dentro roda só na primeira fileira, porque
+nas seguintes o contador já está no fim. O exercício E142 mostra esse erro.
 
-A segunda consequência é a conta de voltas. O corpo do laço de dentro roda
+A segunda é a conta de voltas. O corpo do laço de dentro roda
 (voltas de fora) × (voltas de dentro) vezes (DEITEL; DEITEL, 2011, cap. 4). No
-cinema, são 4 × 5 = 20 poltronas impressas. Essa conta vale quando o laço de
+cinema, são 4 × 5 = 20 poltronas mostradas. Essa conta vale quando o laço de
 dentro tem sempre o mesmo tamanho.
 
-Ele nem sempre tem. A terceira consequência é que o limite de dentro pode
-**depender** do contador de fora (DEITEL; DEITEL, 2011, cap. 4). Com
+Nem sempre ele tem o mesmo tamanho. A terceira coisa é que o limite de dentro
+pode **depender** do contador de fora (DEITEL; DEITEL, 2011, cap. 4). Com
 `for (int col = 1; col <= linha; col++)`, a linha 1 tem 1 asterisco, a linha 2
 tem 2, a linha 3 tem 3, e o desenho vira um triângulo. O exemplo A048 faz
-isso. Aqui a conta de voltas deixa de ser multiplicação e vira soma:
-1 + 2 + 3 + ... até a última linha.
+isso. Nesse caso a conta de voltas não é mais uma multiplicação. Ela vira uma
+soma: 1 + 2 + 3 + ... até a última linha.
 
-A multiplicação também mostra o **custo** de um laço aninhado. Com 4 × 5, não
-há o que medir. Mas comparar 1.000 clientes com 1.000 pedidos, cada um contra
-cada um, dá 1 milhão de comparações. Quando o tamanho da entrada dobra, o
-trabalho quadruplica. É o crescimento quadrático, o **O(n²)** que o módulo 10
-estuda (CELES; CERQUEIRA; RANGEL, 2016). Ao ver um laço
-dentro de outro, faça a conta antes de rodar com dados grandes.
+A multiplicação também mostra o **custo** de um laço aninhado. Com 4 × 5, o
+custo é pequeno demais para importar. Mas comparar 1.000 clientes com 1.000
+pedidos, cada um contra cada um, dá 1 milhão de comparações. Quando o tamanho
+da entrada dobra, o trabalho fica quatro vezes maior. Isso é o crescimento
+quadrático, o **O(n²)** que o módulo 10 estuda (CELES; CERQUEIRA; RANGEL,
+2016). Quando você vir um laço dentro de outro, faça a conta antes de rodar
+com dados grandes.
 
-Com dois contadores no ar, o nome pesa. Use nomes que digam quem é quem:
-`fileira` e `poltrona`, `linha` e `coluna`. Com `i` e `j`, é fácil trocar um
-pelo outro numa condição ou num `printf` sem perceber, e o programa compila do
-mesmo jeito. E `break` e `continue` valem só para o laço mais
-interno (assunto 0023): um `break` no laço das poltronas encerra a fileira
-atual, não o mapa.
+Com dois contadores ao mesmo tempo, o nome faz diferença. Use nomes que digam
+o que cada um conta: `fileira` e `poltrona`, `linha` e `coluna`. Com `i` e
+`j`, é fácil trocar um pelo outro numa condição ou num `printf` sem perceber,
+e o programa compila do mesmo jeito. Lembre também que `break` e `continue`
+valem só para o laço mais interno (assunto 0023): um `break` no laço das
+poltronas encerra a fileira atual, não o mapa.
 
 > [!WARNING]
-> O `printf("\n")` no lugar errado muda o desenho: dentro do laço de dentro,
-> sai uma poltrona por linha; fora dos dois, tudo numa linha. Pergunte: isto
-> acontece **uma vez por poltrona**, **uma vez por fileira** ou **uma vez no
-> programa**? A resposta diz em que nível o comando vai.
+> O `printf("\n")` no lugar errado muda o desenho. Dentro do laço de dentro,
+> sai uma poltrona por linha. Fora dos dois laços, sai tudo numa linha só.
+> Pergunte: isto acontece **uma vez por poltrona**, **uma vez por fileira** ou
+> **uma vez no programa**? A resposta diz em que nível o comando vai.
 
-### Exemplos de uso
+### Exemplo
 
-O mapa de um cinema com 4 fileiras (A a D) de 5 poltronas. O desenho congela
-o meio do caminho: a fileira A já saiu inteira, a B está na poltrona 3, e a C
-e a D esperam o laço de fora. O `printf("\n")` fica **entre** os dois laços:
+O mapa de um cinema com 4 fileiras (A a D) de 5 poltronas. O desenho mostra
+o programa no meio do caminho: a fileira A já saiu inteira, a B está na
+poltrona 3, e a C e a D esperam o laço de fora. O `printf("\n")` fica
+**entre** os dois laços:
 
 <p align="center"><img src="material/0024-ideia.svg" alt="Diagrama da ideia: Laços aninhados" width="858"></p>
 
@@ -1283,98 +975,16 @@ int main(void) {
 // Total: 20 lugares
 ```
 
-São dois losangos, cada um com sua seta de volta; a volta pequena fica
-**dentro** da grande. Logo depois do Sim de fora vem `poltrona = 1`: ali o
-laço de dentro recomeça:
+São dois losangos, cada um com sua seta de volta. A volta pequena fica
+**dentro** da grande. Logo depois do Sim de fora vem `poltrona = 1`: é ali
+que o laço de dentro recomeça:
 
 <p align="center"><img src="material/0024-fluxograma.svg" alt="Fluxograma: Laços aninhados" width="558"></p>
 
-**Exemplo A047 · As horas capicua do relógio digital**
+Mais exemplos para rodar:
 
-```c
-#include <stdio.h>
-
-int main(void) {
-    int voltas = 0;
-    int capicuas = 0;
-
-    // de 00:00 a 23:59: o minuto dá a volta inteira a cada hora
-    for (int hora = 0; hora <= 23; hora++) {           // laço de fora
-        for (int minuto = 0; minuto <= 59; minuto++) { // laço de dentro
-            voltas++;
-            // hh:mm se lê igual de trás para frente: 12:21, 05:50...
-            if (hora / 10 == minuto % 10 && hora % 10 == minuto / 10) {
-                printf("%02d:%02d ", hora, minuto);
-                capicuas++;
-                if (capicuas % 8 == 0) {
-                    printf("\n");
-                }
-            }
-        }
-    }
-
-    printf("Horários testados: %d (24 x 60)\n", voltas);
-    printf("Capicuas: %d\n", capicuas);
-    return 0;
-}
-// Saída:
-// 00:00 01:10 02:20 03:30 04:40 05:50 10:01 11:11 
-// 12:21 13:31 14:41 15:51 20:02 21:12 22:22 23:32 
-// Horários testados: 1440 (24 x 60)
-// Capicuas: 16
-```
-
-```bash
-gcc ~/LPEDC/material/A047.c -o ~/LPEDC/material/A047 && ~/LPEDC/material/A047
-```
-
-**Exemplo A048 · Triângulos de asteriscos: o de dentro depende do de fora**
-
-```c
-#include <stdio.h>
-
-int main(void) {
-    int altura = 5;
-
-    // linha 1 tem 1 asterisco, linha 2 tem 2... o limite de dentro é "linha"
-    for (int linha = 1; linha <= altura; linha++) {
-        for (int col = 1; col <= linha; col++) {
-            printf("*");
-        }
-        printf("\n");
-    }
-
-    printf("\n");
-
-    // de cabeça para baixo: espaços à esquerda, depois os asteriscos
-    for (int linha = altura; linha >= 1; linha--) {
-        for (int esp = 1; esp <= altura - linha; esp++) {
-            printf(" ");
-        }
-        for (int col = 1; col <= linha; col++) {
-            printf("*");
-        }
-        printf("\n");
-    }
-    return 0;
-}
-// Saída:
-// *
-// **
-// ***
-// ****
-// *****
-//
-// *****
-//  ****
-//   ***
-//    **
-//     *
-```
-
-```bash
-gcc ~/LPEDC/material/A048.c -o ~/LPEDC/material/A048 && ~/LPEDC/material/A048
-```
+- [`A047.c`](material/A047.c): As horas capicua do relógio digital
+- [`A048.c`](material/A048.c): Triângulos de asteriscos: o de dentro depende do de fora
 
 ### Exercícios
 
@@ -1455,57 +1065,60 @@ Altura:
 Fim de semana de calor e você anotou a máxima de cada dia: 28, 31, 36, 25 e
 30 °C. Agora quer saber quantos dias foram, qual a média, qual o dia mais
 quente e o mais frio, e se teve algum dia de 35 °C ou mais. O laço que lê as
-temperaturas você já sabe escrever. A dúvida é o que fazer com cada valor lido
-para que, no fim, as respostas estejam prontas.
+temperaturas você já sabe escrever. Falta saber o que fazer com cada valor
+lido para as respostas estarem prontas no fim.
 
-Cada uma dessas perguntas tem uma solução conhecida, um **padrão de laço**: um
-jeito de usar uma variável que já foi resolvido milhares de vezes e que você
-só precisa reconhecer (DEITEL; DEITEL, 2011, cap. 3). Todos seguem o mesmo
-roteiro em três tempos. A variável ganha um valor **antes** do laço, é
-atualizada **dentro** dele e é usada **depois**. Errar qualquer um dos três
-tempos dá resposta errada, mesmo com o laço certo.
+Cada uma dessas perguntas tem uma solução conhecida, chamada **padrão de
+laço**. Um padrão é um jeito de usar uma variável que já foi usado milhares
+de vezes. Você só precisa reconhecer qual é o caso (DEITEL; DEITEL, 2011,
+cap. 3). Todos seguem o mesmo roteiro, em três momentos. A variável recebe um
+valor **antes** do laço, é atualizada **dentro** dele e é usada **depois**.
+Um erro em qualquer um dos três momentos dá resposta errada, mesmo com o laço
+certo.
 
-O **contador** responde "quantos?". Começa em 0 e soma 1 a cada volta:
-`dias++`. O **acumulador** responde "quanto ao todo?". Também começa em 0, mas
-soma o valor lido: `soma += temp` (DEITEL; DEITEL, 2011, cap. 3). Com os dois,
-a média sai depois do laço. O acumulador também multiplica, e aí muda o ponto
-de partida: um **produto** começa em 1, porque começar em 0 zera tudo na
-primeira volta.
+O **contador** responde "quantos?". Ele começa em 0 e soma 1 a cada volta:
+`dias++`. O **acumulador** responde "quanto ao todo?". Ele também começa em 0,
+mas soma o valor lido: `soma += temp` (DEITEL; DEITEL, 2011, cap. 3). Com os
+dois, você calcula a média depois do laço. O acumulador também pode
+multiplicar, e aí o valor inicial muda: um **produto** começa em 1, porque
+começar em 0 deixaria tudo em 0 desde a primeira volta.
 
 O **maior** e o **menor** guardam o recorde até agora. A cada valor lido, você
 compara com o recorde e troca se o novo for melhor:
-`if (temp > maior) maior = temp`. A pegadinha está no primeiro tempo. O
+`if (temp > maior) maior = temp`. O cuidado é com o valor inicial. O
 recorde começa com o **primeiro valor lido**, nunca com um número inventado
-como 0, porque o 0 pode vencer todos os valores reais (BACKES, 2013, cap. 5).
-O alerta no fim do texto mostra o caso.
+como 0, porque o 0 pode ganhar de todos os valores reais (BACKES, 2013,
+cap. 5). O alerta mais abaixo mostra o caso.
 
 A **flag** (bandeira) responde "aconteceu alguma vez?". É uma variável `bool`
-que começa `false` e sobe para `true` quando o caso aparece:
-`if (temp >= 35) calorao = true`. Ela só sobe, nunca desce. Se você puser um
-`else calorao = false`, um dia de 25 °C depois do de 36 apaga a resposta, e a
-flag passa a dizer só se o **último** dia foi quente (LEAL, 2016).
+que começa `false` e passa para `true` quando o caso aparece:
+`if (temp >= 35) calorao = true`. Ela só vai de `false` para `true`, nunca
+volta. Se você puser um `else calorao = false`, um dia de 25 °C depois do de
+36 apaga a resposta. Aí a flag passa a dizer só se o **último** dia foi
+quente (LEAL, 2016).
 
 A **sentinela** resolve outro problema: como avisar ao programa que os dados
 acabaram. Ela é um valor que **não pode** ser dado real e só serve para mandar
-parar (DEITEL; DEITEL, 2011, cap. 3). Temperatura pode ser 0 ou negativa,
-então a sentinela aqui é 999. Ela não entra em conta nenhuma: o laço testa o
-valor antes de contar ou somar.
+parar (DEITEL; DEITEL, 2011, cap. 3). Temperatura pode ser 0 ou negativa, e
+por isso a sentinela aqui é 999. Ela não entra em conta nenhuma, porque o
+laço testa o valor antes de contar ou somar.
 
 Para isso funcionar, a leitura aparece em dois lugares: uma vez **antes** do
-laço e outra no **fim** do corpo. Essa é a **leitura antecipada**. Com ela, a
-pergunta do `while` sempre olha um valor que acabou de chegar, e a sentinela é
-barrada antes de entrar no corpo (DEITEL; DEITEL, 2011, cap. 3).
+laço e outra no **fim** do corpo. Isso se chama **leitura antecipada**. Com
+ela, a pergunta do `while` sempre olha um valor que acabou de chegar. Assim a
+sentinela é barrada antes de entrar no corpo (DEITEL; DEITEL, 2011, cap. 3).
 
 A média pede dois cuidados. O primeiro é o tipo: `soma / dias` com dois `int`
-descarta os decimais, então você escreve `(double) soma / dias`, com o cast do
-assunto 0008. O segundo é o zero: se a primeira entrada for a sentinela,
-`dias` fica 0. Com `double`, 0 / 0 dá `nan` (*not a number*); com `int`, o
-programa quebra. Teste `dias > 0` antes de dividir. E o acumulador tem os
-limites do tipo: um `int` que passa de 2.147.483.647 estoura, e somar 0,1 em
-`double` acumula erro de arredondamento. Para dinheiro, some **centavos** num
-`long long` e divida por 100 só ao mostrar (DEITEL; DEITEL, 2011).
+joga fora os decimais. Por isso você escreve `(double) soma / dias`, com o
+cast do assunto 0008. O segundo é o zero: se a primeira entrada for a
+sentinela, `dias` fica 0. Com `double`, 0 / 0 dá `nan` (*not a number*). Com
+`int`, o programa quebra. Teste `dias > 0` antes de dividir. O acumulador
+também tem os limites do tipo. Um `int` que passa de 2.147.483.647 estoura.
+Somar 0,1 em `double` muitas vezes acumula erro de arredondamento. Para
+dinheiro, some **centavos** num `long long` e divida por 100 só na hora de
+mostrar (DEITEL; DEITEL, 2011).
 
-A tabela junta os padrões para consulta:
+A tabela junta os padrões para você consultar:
 
 | Padrão | Antes do laço | Dentro do laço | Depois |
 | --- | --- | --- | --- |
@@ -1516,15 +1129,15 @@ A tabela junta os padrões para consulta:
 | **sentinela** | ler o primeiro valor | ler o próximo, no fim | (o laço para nela) |
 
 > [!WARNING]
-> `maior = 0` parece inofensivo, até o inverno: com máximas de -3, -1 e -4 °C,
-> o programa diz que o dia mais quente teve 0 °C, um dia que nunca existiu.
-> Comece com o **primeiro valor lido** ou com `INT_MIN` (e `INT_MAX` para o
-> menor), de `<limits.h>`.
+> `maior = 0` parece certo, mas falha no inverno. Com máximas de -3, -1 e
+> -4 °C, o programa diz que o dia mais quente teve 0 °C, um dia que nunca
+> existiu. Comece com o **primeiro valor lido** ou com `INT_MIN` (e `INT_MAX`
+> para o menor), de `<limits.h>`.
 
-### Exemplos de uso
+### Exemplo
 
 As máximas de cinco dias: 28, 31, 36, 25 e 30 °C, e 999 como sentinela (uma
-temperatura pode ser 0 ou negativa). Cada valor atualiza as caixinhas; o 999
+temperatura pode ser 0 ou negativa). Cada valor atualiza as caixinhas. O 999
 só manda parar:
 
 <p align="center"><img src="material/0025-ideia.svg" alt="Diagrama da ideia: Padrões de laço" width="858"></p>
@@ -1591,109 +1204,10 @@ temp", no fim do corpo, de onde sai a seta de volta:
 
 <p align="center"><img src="material/0025-fluxograma.svg" alt="Fluxograma: Padrões de laço" width="540"></p>
 
-**Exemplo A049 · Inverno na serra: maior e menor com INT_MIN e INT_MAX**
+Mais exemplos para rodar:
 
-```c
-#include <limits.h>
-#include <stdbool.h>
-#include <stdio.h>
-
-int main(void) {
-    const int FIM = 999;      // sentinela
-    int temp;
-    int dias = 0;             // contador
-    int soma = 0;             // acumulador
-    int geada = 0;            // contador com condição: dias com máxima <= 0
-    int maior = INT_MIN;      // qualquer temperatura ganha do menor int
-    int menor = INT_MAX;      // qualquer temperatura perde do maior int
-    bool esquentou = false;   // flag: algum dia passou de 0 °C?
-
-    // ler e testar a sentinela na própria pergunta do while
-    printf("Máxima do dia (999 encerra): ");
-    while (scanf("%d", &temp) == 1 && temp != FIM) {
-        dias++;
-        soma += temp;
-        if (temp > maior) {
-            maior = temp;     // sem o "dias == 1 ||": INT_MIN cuida disso
-        }
-        if (temp < menor) {
-            menor = temp;
-        }
-        if (temp <= 0) {
-            geada++;
-        } else {
-            esquentou = true;
-        }
-        printf("Máxima do dia (999 encerra): ");
-    }
-
-    if (dias == 0) {
-        printf("Nenhum dia lido.\n");
-        return 0;
-    }
-    printf("Dias: %d | Com máxima até 0 °C: %d\n", dias, geada);
-    printf("Média: %.1f °C\n", (double) soma / dias);
-    printf("Maior: %d °C | Menor: %d °C\n", maior, menor);
-    printf("Algum dia acima de 0 °C? %s\n", esquentou ? "sim" : "não");
-    return 0;
-}
-// Máxima do dia (999 encerra): -3
-// Máxima do dia (999 encerra): -1
-// Máxima do dia (999 encerra): -4
-// Máxima do dia (999 encerra): 999
-// Dias: 3 | Com máxima até 0 °C: 3
-// Média: -2.7 °C
-// Maior: -1 °C | Menor: -4 °C
-// Algum dia acima de 0 °C? não
-```
-
-```bash
-gcc ~/LPEDC/material/A049.c -o ~/LPEDC/material/A049 && ~/LPEDC/material/A049
-```
-
-**Exemplo A050 · Os divisores de 28: contar, somar e levantar uma flag**
-
-```c
-#include <stdbool.h>
-#include <stdio.h>
-
-int main(void) {
-    int n = 28;
-    int quantos = 0;      // contador: começa em 0
-    int soma = 0;         // acumulador de soma: começa em 0
-    long produto = 1;     // acumulador de produto: começa em 1!
-
-    printf("Divisores de %d:", n);
-    for (int d = 1; d <= n; d++) {
-        if (n % d == 0) {
-            printf(" %d", d);
-            quantos++;
-            if (d < n) {
-                soma += d; // só os divisores próprios (menores que n)
-            }
-            produto *= d;
-        }
-    }
-    printf("\n");
-
-    bool perfeito = (soma == n); // a flag pode nascer de uma comparação
-    printf("Quantos: %d\n", quantos);
-    printf("Soma dos próprios: %d\n", soma);
-    printf("Produto de todos: %ld\n", produto);
-    printf("%d é perfeito? %s\n", n, perfeito ? "sim" : "não");
-    return 0;
-}
-// Saída:
-// Divisores de 28: 1 2 4 7 14 28
-// Quantos: 6
-// Soma dos próprios: 28
-// Produto de todos: 21952
-// 28 é perfeito? sim
-```
-
-```bash
-gcc ~/LPEDC/material/A050.c -o ~/LPEDC/material/A050 && ~/LPEDC/material/A050
-```
+- [`A049.c`](material/A049.c): Inverno na serra: maior e menor com INT_MIN e INT_MAX
+- [`A050.c`](material/A050.c): Os divisores de 28: contar, somar e levantar uma flag
 
 ### Exercícios
 
@@ -1815,66 +1329,67 @@ Nota 8:
 ### Conceito
 
 No jogo de tabuleiro, você caiu na prisão. Para sair, precisa tirar **dupla**
-nos dois dados. Joga, não sai, joga de novo. A estrutura é um `do...while`
-(assunto 0021), mas com uma peça que você ainda não tem: o resultado de cada
-volta é sorteado. Até aqui, todo valor vinha de uma conta ou do teclado. Para
-jogos, simulações e testes, o programa precisa de números que pareçam acaso.
+nos dois dados. Joga, não sai, joga de novo. Isso é um `do...while` (assunto
+0021), mas com uma peça que você ainda não tem: o resultado de cada volta é
+sorteado. Até aqui, todo valor vinha de uma conta ou do teclado. Para jogos,
+simulações e testes, o programa precisa de números que pareçam sorteados.
 
-O problema é que o computador não sorteia. Ele é **determinístico**: a mesma
-entrada dá sempre a mesma saída. O jeito é gerar números
-**pseudoaleatórios**, uma sequência produzida por uma conta fixa em que cada
-número sai do anterior, mas que, olhada de fora, parece não seguir regra
-nenhuma (DEITEL; DEITEL, 2011, cap. 5). Pense num baralho que vem de fábrica
-sempre embaralhado na mesma ordem. As cartas parecem misturadas, mas quem
-souber a ordem prevê todas.
+O problema é que o computador não sorteia. Ele é **determinístico**, quer
+dizer, a mesma entrada dá sempre a mesma saída. A solução é gerar números
+**pseudoaleatórios**. Eles formam uma sequência feita por uma conta fixa, em
+que cada número sai do anterior. Mas, para quem olha de fora, a sequência
+parece não seguir regra nenhuma (DEITEL; DEITEL, 2011, cap. 5). Pense num
+baralho que vem de fábrica sempre embaralhado na mesma ordem. As cartas
+parecem misturadas, mas quem sabe a ordem prevê todas.
 
 Em C, o gerador fica em `<stdlib.h>`. A função **`rand()`** devolve o próximo
 número da sequência, um inteiro de 0 até a constante **`RAND_MAX`**. O padrão
-da linguagem garante que `RAND_MAX` vale pelo menos 32767; na glibc, a
+da linguagem garante que `RAND_MAX` vale pelo menos 32767. Na glibc, a
 biblioteca do Linux, ele vale 2147483647 (CPPREFERENCE, s.d.). Como o valor
-muda de um sistema para outro, o programa nunca deve contar com um `RAND_MAX`
-específico.
+muda de um sistema para outro, o programa nunca deve depender de um
+`RAND_MAX` específico.
 
 Um dado só tem 6 faces, então você precisa trazer o número para a faixa
-certa. A ferramenta é o resto da divisão (assunto 0007). O resto de qualquer
-número por 6 fica entre 0 e 5; somando 1, fica entre 1 e 6. Daí vem
+certa. Para isso, use o resto da divisão (assunto 0007). O resto de qualquer
+número por 6 fica entre 0 e 5. Somando 1, fica entre 1 e 6. Daí vem
 `1 + rand() % 6`. Para uma faixa qualquer de `a` até `b`, a quantidade de
 valores possíveis é `b - a + 1`, e a fórmula vira
 `a + rand() % (b - a + 1)` (DEITEL; DEITEL, 2011, cap. 5). Para sortear de 10
 a 20, por exemplo: `10 + rand() % 11`.
 
 Falta escolher onde a sequência começa. Esse ponto de partida é a
-**semente**, e a função **`srand(semente)`** o define. A mesma semente dá
-sempre a mesma sequência. Se o programa não chamar `srand`, vale `srand(1)`, e
-toda execução sorteia os mesmos números (LINUX MAN-PAGES PROJECT, s.d.). No
-baralho de fábrica, a semente diz de que ponto da pilha você começa a tirar
-cartas.
+**semente**, e você escolhe a semente com a função **`srand(semente)`**. A
+mesma semente dá sempre a mesma sequência. Se o programa não chamar `srand`,
+vale `srand(1)`, e toda execução sorteia os mesmos números (LINUX MAN-PAGES
+PROJECT, s.d.). No baralho de fábrica, a semente diz de que ponto da pilha
+você começa a tirar cartas.
 
-A semente certa depende do objetivo (DEITEL; DEITEL, 2011, cap. 5). Uma
+A semente certa depende do que você quer (DEITEL; DEITEL, 2011, cap. 5). Uma
 **semente fixa**, como `srand(2022)`, sorteia sempre os mesmos números. Isso
-ajuda a testar e depurar, porque o erro que apareceu uma vez volta a aparecer.
-Os exemplos do curso usam semente fixa para a saída do comentário bater com a
-sua. Já a **semente do relógio**, `srand(time(NULL))` com `<time.h>`, usa
-`time(NULL)`, que devolve os segundos passados desde 1º de janeiro de 1970.
-Cada execução começa num segundo diferente e sorteia outra sequência. Um jogo
-de verdade usa esta.
+ajuda a testar e a achar erros, porque o erro que apareceu uma vez aparece de
+novo. Os exemplos do curso usam semente fixa para a saída do comentário ser
+igual à sua. Já a **semente do relógio** é `srand(time(NULL))`, com
+`<time.h>`. O `time(NULL)` devolve os segundos passados desde 1º de janeiro
+de 1970. Cada execução começa num segundo diferente e sorteia outra
+sequência. Um jogo de verdade usa a semente do relógio.
 
 Como a sequência inteira sai da semente, quem descobre a semente prevê todos
 os números. Por isso o `rand` nunca serve para senha, token ou criptografia
-(LINUX MAN-PAGES PROJECT, s.d.). Para esses casos o Linux oferece o
-`getrandom`, e existem bibliotecas de criptografia feitas para isso.
+(LINUX MAN-PAGES PROJECT, s.d.). Para esses casos o Linux tem o `getrandom`,
+e existem bibliotecas de criptografia feitas para isso.
 
 > [!WARNING]
 > `srand(time(NULL))` **dentro** do laço reinicia a sequência a cada volta. O
-> laço roda em milissegundos, no mesmo segundo, então a semente é sempre a
-> mesma e o dado "sorteia" 4, 4, 4... O `srand` vai uma vez, no começo do
-> `main`. E ele não devolve nada (é `void`): quem sorteia é o `rand`.
+> laço roda em milissegundos, tudo no mesmo segundo. Então a semente é sempre
+> a mesma e o dado "sorteia" 4, 4, 4... O `srand` vai uma vez só, no começo
+> do `main`. E ele não devolve nada (é `void`): quem sorteia é o `rand`.
 
-### Exemplos de uso
+### Exemplo
 
 No jogo de tabuleiro, só sai da prisão quem tira **dupla**. A semente 2022
-entra no gerador, o `% 6 + 1` vira cada número numa face, e na quarta jogada
-sai 4 e 4. A saída é a da glibc (Linux); em outro sistema, a sequência muda:
+entra no gerador. O `% 6 + 1` transforma cada número numa face. Na quarta
+jogada sai 4 e 4. A saída é a da glibc (Linux). Em outro sistema, a sequência
+muda:
 
 <p align="center"><img src="material/0026-ideia.svg" alt="Diagrama da ideia: Aleatórios" width="858"></p>
 
@@ -1906,99 +1421,15 @@ int main(void) {
 // Dupla de 4 na jogada 4. Saiu da prisão!
 ```
 
-O `srand` fica **fora** do laço e roda uma vez; o sorteio fica dentro, e a
+O `srand` fica **fora** do laço e roda uma vez. O sorteio fica dentro, e a
 seta do Sim volta do losango para ele:
 
 <p align="center"><img src="material/0026-fluxograma.svg" alt="Fluxograma: Aleatórios" width="360"></p>
 
-**Exemplo A051 · Mesma semente, mesmo sorteio**
+Mais exemplos para rodar:
 
-```c
-#include <stdio.h>
-#include <stdlib.h>
-
-int main(void) {
-    // bingo da quermesse: 5 bolas de 1 a 75 (a + rand() % (b - a + 1))
-    srand(2026);
-    printf("Semente 2026:        ");
-    for (int i = 0; i < 5; i++) {
-        printf("%3d", 1 + rand() % 75);
-    }
-    printf("\n");
-
-    // a mesma semente de novo: a sequência recomeça do mesmo ponto
-    srand(2026);
-    printf("Semente 2026 de novo:");
-    for (int i = 0; i < 5; i++) {
-        printf("%3d", 1 + rand() % 75);
-    }
-    printf("\n");
-
-    // outra semente: outra sequência
-    srand(2027);
-    printf("Semente 2027:        ");
-    for (int i = 0; i < 5; i++) {
-        printf("%3d", 1 + rand() % 75);
-    }
-    printf("\n");
-    return 0;
-}
-// Saída (glibc, Linux; em outro sistema os números podem ser outros,
-// mas as duas primeiras linhas continuam iguais entre si):
-// Semente 2026:         38 73 74 70 62
-// Semente 2026 de novo: 38 73 74 70 62
-// Semente 2027:         54 29  7  5 53
-```
-
-```bash
-gcc ~/LPEDC/material/A051.c -o ~/LPEDC/material/A051 && ~/LPEDC/material/A051
-```
-
-**Exemplo A052 · 6000 lançamentos: o dado é honesto?**
-
-```c
-#include <stdio.h>
-#include <stdlib.h>
-#include <time.h> // time
-
-int main(void) {
-    srand(42); // semente fixa, para a saída abaixo ser reproduzível
-    // srand((unsigned) time(NULL)); // use esta linha para variar a cada execução
-
-    int um = 0, dois = 0, tres = 0, quatro = 0, cinco = 0, seis = 0;
-    int total = 6000;
-
-    for (int i = 0; i < total; i++) {
-        switch (1 + rand() % 6) {
-        case 1: um++; break;
-        case 2: dois++; break;
-        case 3: tres++; break;
-        case 4: quatro++; break;
-        case 5: cinco++; break;
-        default: seis++;
-        }
-    }
-
-    printf("Face 1: %4d (%.1f%%)\n", um, 100.0 * um / total);
-    printf("Face 2: %4d (%.1f%%)\n", dois, 100.0 * dois / total);
-    printf("Face 3: %4d (%.1f%%)\n", tres, 100.0 * tres / total);
-    printf("Face 4: %4d (%.1f%%)\n", quatro, 100.0 * quatro / total);
-    printf("Face 5: %4d (%.1f%%)\n", cinco, 100.0 * cinco / total);
-    printf("Face 6: %4d (%.1f%%)\n", seis, 100.0 * seis / total);
-    return 0;
-}
-// Saída (glibc, Linux, semente 42):
-// Face 1:  976 (16.3%)
-// Face 2: 1001 (16.7%)
-// Face 3:  978 (16.3%)
-// Face 4: 1026 (17.1%)
-// Face 5: 1024 (17.1%)
-// Face 6:  995 (16.6%)
-```
-
-```bash
-gcc ~/LPEDC/material/A052.c -o ~/LPEDC/material/A052 && ~/LPEDC/material/A052
-```
+- [`A051.c`](material/A051.c): Mesma semente, mesmo sorteio
+- [`A052.c`](material/A052.c): 6000 lançamentos: o dado é honesto?
 
 ### Exercícios
 
@@ -2070,59 +1501,61 @@ pi ~ 3.1388
 
 Cada assunto do módulo resolveu um pedaço: repetir enquanto algo vale,
 repetir pelo menos uma vez, contar, sair no meio, sortear. Um programa de
-verdade raramente usa uma peça só. Este assunto monta um jogo inteiro com
-elas, para você ver as peças encaixadas e treinar a pergunta que mais importa
-num laço: como ele termina?
+verdade quase nunca usa uma peça só. Aqui você monta um jogo inteiro com
+todas elas. Assim você vê as peças juntas e treina a pergunta mais
+importante sobre um laço: como ele termina.
 
-O jogo é o **craps**, o dos dados da mesa de cassino (DEITEL; DEITEL, 2011,
-cap. 5). Você lança dois dados e olha a soma. No **primeiro** lançamento, 7 ou
-11 **ganha** na hora, e 2, 3 ou 12 **perde** na hora. Qualquer outra soma (4,
-5, 6, 8, 9 ou 10) vira o **ponto**, o número que você precisa repetir. A
-partir daí, você relança até tirar o ponto de novo, e **ganha**, ou até tirar
-um 7, e **perde**. As outras somas não fazem nada.
+O jogo é o **craps**, o jogo de dados da mesa de cassino (DEITEL; DEITEL,
+2011, cap. 5). Você lança dois dados e olha a soma. No **primeiro**
+lançamento, 7 ou 11 **ganha** na hora, e 2, 3 ou 12 **perde** na hora.
+Qualquer outra soma (4, 5, 6, 8, 9 ou 10) vira o **ponto**, que é o número
+que você precisa repetir. Daí em diante, você lança de novo até acontecer uma
+de duas coisas: sair o ponto, e você **ganha**, ou sair um 7, e você
+**perde**. As outras somas não fazem nada.
 
-Cada regra vira uma peça já conhecida. O lançamento é o sorteio com
+Cada regra vira uma peça que você já conhece. O lançamento é o sorteio com
 `1 + rand() % 6` para cada dado (assunto 0026). O primeiro lançamento tem
-três destinos, decididos por valores exatos da soma, e o `switch` com casos
-agrupados resolve isso: `case 7: case 11:` ganha, `case 2: case 3: case 12:`
-perde, e o `default` guarda o ponto (assunto 0018). Os relançamentos são um
-`while` (assunto 0020), e um contador de lançamentos (assunto 0025) diz em
-que jogada a partida acabou.
+três resultados possíveis, decididos por valores exatos da soma. O `switch`
+com casos agrupados resolve isso: `case 7: case 11:` ganha,
+`case 2: case 3: case 12:` perde, e o `default` guarda o ponto (assunto
+0018). Os relançamentos são um `while` (assunto 0020). Um contador de
+lançamentos (assunto 0025) diz em que jogada a partida acabou.
 
 O `while` dos relançamentos é do tipo "não sei quantas voltas": a partida
 pode acabar no segundo lançamento ou no trigésimo. Por isso a condição não
-conta voltas. Ela testa uma **variável de situação**, que guarda o estado da
+conta voltas. Ela testa uma **variável de situação**, que guarda como está a
 partida: `0` continua, `1` ganhou, `-1` perdeu (DEITEL; DEITEL, 2011, cap. 5).
 Ela funciona como a flag do assunto 0025, com um valor a mais. Só o corpo do
 laço sabe o que saiu no dado, então só ele muda a situação.
 
-Os valores `1`, `-1` e `0` são **números mágicos**: códigos que só fazem
-sentido para quem lembra o que cada um quer dizer. Quem lê `situacao == -1`
-precisa voltar ao começo do programa para entender. O módulo 08 resolve isso
-com o `enum`, que dá nomes a esses valores (`GANHOU`, `PERDEU`, `CONTINUA`);
-por baixo, eles continuam sendo `int`.
+Os valores `1`, `-1` e `0` são **números mágicos**, quer dizer, códigos que
+só fazem sentido para quem lembra o que cada um significa. Quem lê
+`situacao == -1` precisa voltar ao começo do programa para entender. O módulo
+08 resolve isso com o `enum`, que dá nomes a esses valores (`GANHOU`,
+`PERDEU`, `CONTINUA`). Na memória, eles continuam sendo `int`.
 
-O programa também mostra o que ainda falta. O sorteio `1 + rand() % 6`
-aparece quatro vezes no código, dois dados no primeiro lançamento e dois nos
-relançamentos. Repetir a mesma conta em vários lugares obriga a corrigir
-todos quando algo muda. No módulo 04 o sorteio vira uma **função** chamada
-`lancar()`, escrita uma vez e usada onde for preciso, e o programa encolhe.
+O programa também mostra uma coisa que ainda falta. O sorteio
+`1 + rand() % 6` aparece quatro vezes no código: dois dados no primeiro
+lançamento e dois nos relançamentos. Quando a mesma conta está em vários
+lugares, você precisa corrigir todos quando algo muda. No módulo 04 o sorteio
+vira uma **função** chamada `lancar()`, escrita uma vez e usada em todos os
+lugares, e o programa fica menor.
 
-Por fim, a pergunta do começo. Este laço sempre termina, porque a cada
-lançamento há chance de sair o ponto ou o 7. Mas a garantia depende de as
-duas saídas estarem no código, e é essa conferência que o alerta pede.
+Por fim, como este laço termina. Ele sempre termina, porque a cada lançamento
+há chance de sair o ponto ou o 7. Mas isso só vale se as duas saídas
+estiverem no código. É isso que o alerta manda conferir.
 
 > [!WARNING]
 > Confira se o laço **termina**. Com `while (soma != ponto)` e sem o 7, o jogo
-> nunca perde e o programa está errado sem dar erro nenhum. Antes de escrever
-> um `while`, diga **todas** as formas de sair dele e confira se cada uma está
-> na condição ou num `break`.
+> nunca perde, e o programa está errado sem dar erro nenhum. Antes de escrever
+> um `while`, diga **todas** as formas de sair dele. Depois confira se cada
+> uma está na condição ou num `break`.
 
-### Exemplos de uso
+### Exemplo
 
 Com a semente 21, o primeiro lançamento dá 3 + 6 = 9, que vira o ponto. O
-jogo relança: 8, depois 5 (nada acontece), depois 9. Saiu o ponto antes do 7:
-ganhou no quarto lançamento:
+jogo lança de novo: sai 8, depois 5 (nada acontece), depois 9. O ponto saiu
+antes do 7, e você ganhou no quarto lançamento:
 
 <p align="center"><img src="material/0027-ideia.svg" alt="Diagrama da ideia: Juntando tudo" width="882"></p>
 
@@ -2182,159 +1615,17 @@ int main(void) {
 // Ganhou em 4 lançamentos.
 ```
 
-O A054 vai além: menu com `do...while`, aposta validada e uma banca de R$ 100.
-No fluxograma, as perguntas do primeiro lançamento acontecem **uma vez**; o
-laço começa em "soma = novo lançamento" e volta pelo Não de "soma == 7?":
+O A054 faz mais: tem menu com `do...while`, aposta validada e uma banca de
+R$ 100. No fluxograma, as perguntas do primeiro lançamento acontecem **uma
+vez**. O laço começa em "soma = novo lançamento" e volta pelo Não de
+"soma == 7?":
 
 <p align="center"><img src="material/0027-fluxograma.svg" alt="Fluxograma: Juntando tudo" width="719"></p>
 
-**Exemplo A053 · As 36 jogadas do primeiro lançamento, sem sortear**
+Mais exemplos para rodar:
 
-```c
-#include <stdio.h>
-
-int main(void) {
-    int natural = 0, craps = 0, ponto = 0;
-
-    // em vez de sortear, passa por TODAS as combinações dos dois dados
-    printf("d1\\d2  1  2  3  4  5  6\n");
-    for (int d1 = 1; d1 <= 6; d1++) {
-        printf("%5d", d1);
-        for (int d2 = 1; d2 <= 6; d2++) {
-            int soma = d1 + d2;
-            printf("%3d", soma);
-            switch (soma) {
-            case 7:
-            case 11:
-                natural++;  // ganha de cara
-                break;
-            case 2:
-            case 3:
-            case 12:
-                craps++;    // perde de cara
-                break;
-            default:
-                ponto++;    // o jogo continua
-            }
-        }
-        printf("\n");
-    }
-
-    int total = natural + craps + ponto;
-    printf("Ganha de cara (7 ou 11):    %2d de %d (%.1f%%)\n",
-           natural, total, 100.0 * natural / total);
-    printf("Perde de cara (2, 3 ou 12): %2d de %d (%.1f%%)\n",
-           craps, total, 100.0 * craps / total);
-    printf("Vira ponto:                 %2d de %d (%.1f%%)\n",
-           ponto, total, 100.0 * ponto / total);
-    return 0;
-}
-// Saída:
-// d1\d2  1  2  3  4  5  6
-//     1  2  3  4  5  6  7
-//     2  3  4  5  6  7  8
-//     3  4  5  6  7  8  9
-//     4  5  6  7  8  9 10
-//     5  6  7  8  9 10 11
-//     6  7  8  9 10 11 12
-// Ganha de cara (7 ou 11):     8 de 36 (22.2%)
-// Perde de cara (2, 3 ou 12):  4 de 36 (11.1%)
-// Vira ponto:                 24 de 36 (66.7%)
-```
-
-```bash
-gcc ~/LPEDC/material/A053.c -o ~/LPEDC/material/A053 && ~/LPEDC/material/A053
-```
-
-**Exemplo A054 · Craps com banca, apostas e menu**
-
-```c
-#include <stdio.h>
-#include <stdlib.h>
-
-int main(void) {
-    srand(4); // troque por srand(time(NULL)) para jogar de verdade
-
-    int banca = 100;
-    int opcao;
-    int rodadas = 0, vitorias = 0;
-
-    do {
-        printf("\nBanca: R$ %d | 1 Jogar | 0 Sair: ", banca);
-        if (scanf("%d", &opcao) != 1) {
-            opcao = 0;
-        }
-        if (opcao != 1) {
-            continue; // 0 (ou qualquer outra coisa) vai para o teste e sai
-        }
-
-        int aposta;
-        do { // validação: de 1 até o que tem na banca
-            printf("Aposta (1 a %d): ", banca);
-            if (scanf("%d", &aposta) != 1) {
-                return 1;
-            }
-        } while (aposta < 1 || aposta > banca);
-
-        // a rodada: o mesmo algoritmo do texto, sem os printf de cada lance
-        int soma = (1 + rand() % 6) + (1 + rand() % 6);
-        int lancamentos = 1;
-        int ponto = soma;
-        int situacao = 0;
-        if (soma == 7 || soma == 11) {
-            situacao = 1;
-        } else if (soma == 2 || soma == 3 || soma == 12) {
-            situacao = -1;
-        }
-        while (situacao == 0) {
-            soma = (1 + rand() % 6) + (1 + rand() % 6);
-            lancamentos++;
-            if (soma == ponto) {
-                situacao = 1;
-            } else if (soma == 7) {
-                situacao = -1;
-            }
-        }
-
-        rodadas++;
-        if (situacao == 1) {
-            banca += aposta;
-            vitorias++;
-            printf("Ganhou no %dº lançamento! +R$ %d\n", lancamentos, aposta);
-        } else {
-            banca -= aposta;
-            printf("Perdeu no %dº lançamento. -R$ %d\n", lancamentos, aposta);
-        }
-    } while (opcao != 0 && banca > 0);
-
-    if (banca == 0) {
-        printf("\nA banca quebrou.\n");
-    }
-    printf("Rodadas: %d | Vitórias: %d | Saiu com R$ %d\n", rodadas, vitorias, banca);
-    return 0;
-}
-// Saída (glibc, Linux), com as entradas 1, 20, 1, 50, 1, 500, 30 e 0:
-//
-// Banca: R$ 100 | 1 Jogar | 0 Sair: 1
-// Aposta (1 a 100): 20
-// Ganhou no 2º lançamento! +R$ 20
-//
-// Banca: R$ 120 | 1 Jogar | 0 Sair: 1
-// Aposta (1 a 120): 50
-// Ganhou no 4º lançamento! +R$ 50
-//
-// Banca: R$ 170 | 1 Jogar | 0 Sair: 1
-// Aposta (1 a 170): 500
-// Aposta (1 a 170): 30
-// Perdeu no 3º lançamento. -R$ 30
-//
-// Banca: R$ 140 | 1 Jogar | 0 Sair: 0
-// Rodadas: 3 | Vitórias: 2 | Saiu com R$ 140
-```
-
-```bash
-gcc ~/LPEDC/material/A054.c -o ~/LPEDC/material/A054 && ~/LPEDC/material/A054
-```
+- [`A053.c`](material/A053.c): As 36 jogadas do primeiro lançamento, sem sortear
+- [`A054.c`](material/A054.c): Craps com banca, apostas e menu
 
 ### Exercícios
 
@@ -3102,8 +2393,8 @@ com `break` no primeiro divisor encontrado.
 <details><summary>Resposta</summary>
 
 São **25** primos, de 2 a **97**. Para ficar rápido, o laço de dentro só
-precisa ir até a raiz do número: `for (d = 2; d * d <= n; d++)`. Se `n` tem
-um divisor maior que a raiz, tem também um menor, que já foi testado.
+precisa ir até a raiz do número: `for (d = 2; d * d <= n; d++)`. O motivo: se
+`n` tem um divisor maior que a raiz, tem também um menor, que já foi testado.
 
 </details>
 
@@ -3119,10 +2410,10 @@ dele, contando as posições numa variável.
 Primeiro acima de 1000: 1597 (posição 17)
 ```
 
-É um `while (b <= 1000)`: você sabe quando parar, mas não quantas voltas são.
-O truque é guardar os dois últimos: `prox = a + b; a = b; b = prox;`. A
-posição começa em 2 (os dois primeiros 1 já estão contados) e sobe a cada
-volta.
+É um `while (b <= 1000)`: você sabe quando parar, mas não sabe quantas voltas
+são. A ideia é guardar os dois últimos termos: `prox = a + b; a = b;
+b = prox;`. A posição começa em 2, porque os dois primeiros 1 já estão
+contados, e sobe a cada volta.
 
 </details>
 
@@ -3143,10 +2434,10 @@ do mais significativo para o menos. Teste com 200.
 
 <details><summary>Resposta</summary>
 
-200 → **11001000**. Um `for` com a potência começando em 128 e dividindo por
-2 a cada volta: se `n >= potencia`, mostra 1 e subtrai; senão, mostra 0. Pelo
-caminho do `% 2` os bits saem ao contrário (do último para o primeiro), e
-sem vetor não dá para guardar e inverter.
+200 → **11001000**. Use um `for` com a potência começando em 128 e dividindo
+por 2 a cada volta. Se `n >= potencia`, mostra 1 e subtrai. Senão, mostra 0.
+Com `% 2` os bits saem ao contrário (do último para o primeiro), e sem vetor
+não dá para guardar e inverter.
 
 </details>
 
@@ -3158,9 +2449,9 @@ Compare com `sqrt(2)`.
 <details><summary>Resposta</summary>
 
 **1.414213562** em **5** voltas (2 → 1,5 → 1,41667 → 1,41421569 →
-1,41421356...). O número de casas certas praticamente dobra a cada volta. É um
-`do...while` (calcula, depois compara com o anterior) e usa `fabs` de
-`<math.h>` para a diferença.
+1,41421356...). O número de casas certas quase dobra a cada volta. É um
+`do...while`, porque primeiro calcula e depois compara com o anterior. A
+diferença usa `fabs`, de `<math.h>`.
 
 </details>
 
@@ -3177,10 +2468,10 @@ Compare com `sqrt(2)`.
 
 <details><summary>Resposta</summary>
 
-São duas pirâmides: a de cima com `(n + 1) / 2` linhas, crescendo (como no
-exercício E143), e a de baixo com as linhas restantes, encolhendo. Em cada
-linha, primeiro os espaços, depois os asteriscos. Para `n = 9`, a linha do
-meio tem 9 asteriscos.
+São duas pirâmides. A de cima tem `(n + 1) / 2` linhas e cresce (como no
+exercício E143). A de baixo tem as linhas que sobram e diminui. Em cada
+linha, primeiro vêm os espaços e depois os asteriscos. Para `n = 9`, a linha
+do meio tem 9 asteriscos.
 
 </details>
 
@@ -3191,9 +2482,9 @@ vitórias e a média de lançamentos por rodada.
 <details><summary>Resposta</summary>
 
 Perto de **49,3%** de vitórias e **3,4** lançamentos por rodada (na glibc
-com semente 2026: 49,24% e 3,37). A conta exata dá 244/495, ou 49,29%. A casa
-ganha 1,4% de todo o dinheiro apostado, no longo prazo. A simulação é um laço
-de rodadas com o laço de relançamentos dentro: os contadores da rodada
+com semente 2026: 49,24% e 3,37). A conta exata dá 244/495, ou 49,29%. Com o
+tempo, a casa ganha 1,4% de todo o dinheiro apostado. A simulação é um laço
+de rodadas com o laço de relançamentos dentro. Os contadores da rodada
 recomeçam a cada volta de fora.
 
 </details>
@@ -3206,9 +2497,9 @@ são.
 
 São **11**: (3, 4, 5), (5, 12, 13), (6, 8, 10), (7, 24, 25), (8, 15, 17),
 (9, 12, 15), (10, 24, 26), (12, 16, 20), (15, 20, 25), (18, 24, 30) e (20, 21,
-29). Começando o laço de `b` em `a + 1` e o de `c` em `b + 1`, cada tripla
-aparece uma vez só. Dá para tirar o terceiro laço: calcule `c * c` e teste se
-é um quadrado perfeito.
+29). Comece o laço de `b` em `a + 1` e o de `c` em `b + 1`. Assim cada tripla
+aparece uma vez só. Dá para tirar o terceiro laço: calcule `c * c` e
+teste se é um quadrado perfeito.
 
 </details>
 
@@ -3221,10 +2512,11 @@ aparece quando você escreve todos os números de 1 a 1000, e mostre o total.
 Setes de 1 a 1000: 300
 ```
 
-Um laço de 1 a 1000 e, dentro, um `while` que desmonta uma **cópia** do número
-com `% 10` e `/ 10` (como o A040), contando os dígitos 7. Se você desmontar o
-próprio contador do `for`, o laço nunca termina. Para conferir: o 7 aparece
-100 vezes na casa das unidades, 100 na das dezenas e 100 na das centenas.
+Use um laço de 1 a 1000. Dentro dele, um `while` desmonta uma **cópia** do
+número com `% 10` e `/ 10` (como o A040) e conta os dígitos 7. Se você
+desmontar o próprio contador do `for`, o laço nunca termina. Para conferir: o
+7 aparece 100 vezes na casa das unidades, 100 na das dezenas e 100 na das
+centenas.
 
 </details>
 
@@ -3243,10 +2535,11 @@ Pior caso: 10 chutes (primeiro número assim: 2)
 Números que precisam de 10 chutes: 489
 ```
 
-O computador guarda o intervalo possível (`menor = 1`, `maior = 1000`), chuta
-sempre o meio, `(menor + maior) / 2`, e corta metade a cada resposta: com 1,
-`menor = chute + 1`; com 2, `maior = chute - 1`. No máximo 10 chutes, porque
-2¹⁰ = 1024 ≥ 1000. É a **busca binária**, que volta no assunto 0090.
+O computador guarda o intervalo possível (`menor = 1`, `maior = 1000`) e
+chuta sempre o meio, `(menor + maior) / 2`. Cada resposta corta metade do
+intervalo: com 1, `menor = chute + 1`; com 2, `maior = chute - 1`. São no
+máximo 10 chutes, porque 2¹⁰ = 1024 ≥ 1000. É a **busca binária**, que volta
+no assunto 0090.
 
 </details>
 
@@ -3263,8 +2556,8 @@ O gabarito oficial de 2025 não estava disponível quando este material foi mont
 
 ## Questões no estilo da prova
 
-Questões objetivas no formato da Prova do PPGI: uma alternativa certa. Faça o
-teste de mesa: uma linha por volta, com o valor de cada variável.
+Questões objetivas no formato da Prova do PPGI, com uma alternativa certa.
+Faça o teste de mesa: uma linha por volta, com o valor de cada variável.
 
 **1.** Quantas vezes o corpo do laço executa, e quanto vale `i` no fim?
 
@@ -3284,8 +2577,9 @@ while (i > 0) {
 
 <details><summary>Gabarito</summary>
 
-**(D).** `i` passa por 10, 7, 4 e 1, sempre positivo na pergunta: 4 voltas.
-Na última, 1 - 3 dá -2, e aí `i > 0` é falso. O `i` nunca vale 0. Veja 0020.
+**(D).** `i` passa por 10, 7, 4 e 1, sempre positivo na pergunta. São 4
+voltas. Na última, 1 - 3 dá -2, e aí `i > 0` é falso. O `i` nunca vale 0.
+Veja 0020.
 
 </details>
 
@@ -3304,7 +2598,7 @@ Na última, 1 - 3 dá -2, e aí `i > 0` é falso. O `i` nunca vale 0. Veja 0020.
 
 <details><summary>Gabarito</summary>
 
-**(A).** I é verdadeira: o teste fica no fim. II é falsa: condição omitida vale verdadeiro, e `for (;;)` é o laço infinito clássico. III é falsa: o `continue` só pula para a próxima volta. IV é verdadeira: o `break` sai do laço mais próximo. Veja 0021, 0022 e 0023.
+**(A).** I é verdadeira: o teste fica no fim. II é falsa: sem condição, ela vale verdadeiro, e `for (;;)` é o laço infinito mais usado. III é falsa: o `continue` só pula para a próxima volta. IV é verdadeira: o `break` sai do laço mais próximo. Veja 0021, 0022 e 0023.
 
 </details>
 
@@ -3325,8 +2619,8 @@ for (j = 0; j < 5; j++);
 <details><summary>Gabarito</summary>
 
 **(C).** O `;` logo depois do `for` é um **corpo vazio**: o laço só conta de
-0 até 5 e acaba. O `printf`, apesar do recuo, está fora do laço e roda uma vez,
-com `j` valendo 5 (o valor que fez a condição falhar). Veja 0022.
+0 até 5 e acaba. O `printf` tem recuo, mas está fora do laço e roda uma vez,
+com `j` valendo 5 (o valor que fez a condição dar falso). Veja 0022.
 
 </details>
 
@@ -3347,7 +2641,7 @@ for (int a = 0; a < 4; a++)
 
 <details><summary>Gabarito</summary>
 
-**(E).** O laço de dentro começa em `a`: roda 4, 3, 2 e 1 vezes, para `a`
+**(E).** O laço de dentro começa em `a`. Ele roda 4, 3, 2 e 1 vezes, para `a`
 igual a 0, 1, 2 e 3. A soma 4 + 3 + 2 + 1 é 10, ou `n (n + 1) / 2` com
 `n = 4`. O 16 seria com `b` começando sempre em 0. Veja 0024.
 
@@ -3373,8 +2667,8 @@ for (int k = 1; k <= 10; k++) {
 <details><summary>Gabarito</summary>
 
 **(B).** O `continue` pula os múltiplos de 3 (3 e 6) e vai para o `k++`. O
-`break` encerra o laço no `k = 8`. Somam 1 + 2 + 4 + 5 + 7 = 19. O 28 seria a
-soma de 1 a 7 sem o `continue`. Veja 0023.
+`break` encerra o laço no `k = 8`. A soma é 1 + 2 + 4 + 5 + 7 = 19. O 28
+seria a soma de 1 a 7 sem o `continue`. Veja 0023.
 
 </details>
 
@@ -3397,8 +2691,8 @@ escreva x
 <details><summary>Gabarito</summary>
 
 **(D).** `x` passa por 2, 4, 8, 16 e 32. O `repita ... até` testa no fim e
-**para** quando a condição fica verdadeira: só com 32 o `x > 20` vale. Em C,
-fica `do { x = x * 2; } while (!(x > 20));`. Veja 0021.
+**para** quando a condição fica verdadeira. Só com 32 o `x > 20` é verdade.
+Em C, fica `do { x = x * 2; } while (!(x > 20));`. Veja 0021.
 
 </details>
 
@@ -3422,7 +2716,7 @@ printf("| %d\n", k);
 **(A).** O `k++` compara o valor **antigo** e só depois soma 1. As
 comparações são 0 < 3, 1 < 3 e 2 < 3 (verdade), e dentro do corpo o `k` já
 vale 1, 2 e 3. A quarta comparação, 3 < 3, é falsa, mas o `k++` roda mesmo
-assim: `k` termina em 4. Veja 0020 e 0009.
+assim. Por isso `k` termina em 4. Veja 0020 e 0009.
 
 </details>
 
@@ -3443,7 +2737,7 @@ for (unsigned u = 3; u >= 0; u--)
 
 **(E).** Um `unsigned` nunca é negativo, então `u >= 0` é **sempre**
 verdade. Depois do 0, `u--` dá a volta para o maior `unsigned` (4294967295
-com 32 bits) e o laço segue. O `-Wextra` avisa: `comparison of unsigned
+com 32 bits) e o laço continua. O `-Wextra` avisa: `comparison of unsigned
 expression in '>= 0' is always true`. Veja 0022 e 0003.
 
 </details>
@@ -3463,7 +2757,7 @@ expression in '>= 0' is always true`. Veja 0022 e 0003.
 
 <details><summary>Gabarito</summary>
 
-**(B).** I e II são verdadeiras. III é falsa: o `;` compila e vira corpo vazio, e o `printf` seguinte roda uma vez só (veja a questão 3). IV é falsa: desde o C99, `i` morre no fim do `for`. Veja 0020, 0021, 0022 e 0024.
+**(B).** I e II são verdadeiras. III é falsa: o `;` compila e vira corpo vazio, e o `printf` seguinte roda uma vez só (veja a questão 3). IV é falsa: desde o C99, `i` deixa de existir no fim do `for`. Veja 0020, 0021, 0022 e 0024.
 
 </details>
 

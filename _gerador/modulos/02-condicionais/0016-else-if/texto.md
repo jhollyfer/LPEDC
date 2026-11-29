@@ -1,19 +1,20 @@
 ## 0016 · else if, if aninhado e o else pendurado
 
-O `if/else` do assunto 0015 escolhe entre dois caminhos. Muita regra, porém, tem
-mais de duas saídas: uma nota vira conceito A, B, C ou D; uma conta de luz
+O `if/else` do assunto 0015 escolhe entre dois caminhos. Mas muita regra tem
+mais de duas saídas. Uma nota vira conceito A, B, C ou D. Uma conta de luz
 cai numa de várias faixas de tarifa. Você precisa de um jeito de fazer
-várias perguntas em sequência e ficar com a primeira que der certo.
+várias perguntas, uma depois da outra, e ficar com a primeira que der Sim.
 
 Pense no radar de uma avenida com limite de 60 km/h. O Código de Trânsito
 divide o excesso em faixas: até 20% acima do limite, infração média; de
 20% a 50% acima, grave; acima de 50%, gravíssima. Com o limite de 60, as
 faixas terminam em 72 e 90 km/h. O agente olha a velocidade e procura a
-primeira faixa em que ela cabe, começando pela menor. Quatro caminhos, e só
-um vale.
+primeira faixa em que ela cabe, começando pela menor. São quatro caminhos,
+e só um vale.
 
-Para isso, o C encadeia perguntas com **`else if`**: cada `else` traz uma
-nova pergunta, e só um bloco da cadeia roda (DEITEL; DEITEL, 2011, cap. 3).
+Para isso, o C liga uma pergunta na outra com **`else if`**. Cada `else`
+traz uma nova pergunta, e só um bloco da cadeia roda (DEITEL; DEITEL, 2011,
+cap. 3).
 
 ```c
 if (velocidade <= 60) {
@@ -27,35 +28,39 @@ if (velocidade <= 60) {
 }
 ```
 
-O C testa as condições **de cima para baixo** e **para no primeiro Sim**:
-roda aquele bloco e pula todo o resto da cadeia, sem fazer os testes que
-faltam (BACKES, 2013, cap. 4). Isso tem uma consequência útil. Quando o
-programa chega em `velocidade <= 72`, já se sabe que a velocidade passou
-de 60, senão ele teria parado no primeiro teste. Por isso não é preciso
-escrever `velocidade > 60 && velocidade <= 72`: a parte de baixo da faixa
-já está garantida pelos testes anteriores. Com 80 km/h, o C pergunta
-"80 <= 60?", não; "80 <= 72?", não; "80 <= 90?", sim, e para ali.
+O C testa as condições **de cima para baixo** e **para no primeiro Sim**.
+Ele roda aquele bloco e pula todo o resto da cadeia, sem fazer os testes que
+faltam (BACKES, 2013, cap. 4). Isso ajuda você. Quando o programa chega em
+`velocidade <= 72`, a velocidade com certeza passou de 60. Se não tivesse
+passado, ele teria parado no primeiro teste. Por isso você não precisa
+escrever `velocidade > 60 && velocidade <= 72`: os testes anteriores já
+garantem o começo da faixa. Veja com 80 km/h:
 
-A mesma regra faz a **ordem importar**. Se o primeiro teste fosse
+1. Primeiro, o C pergunta "80 <= 60?". Não.
+2. Depois, pergunta "80 <= 72?". Não.
+3. Por fim, pergunta "80 <= 90?". Sim, e ele para ali.
+
+Pela mesma regra, a **ordem importa**. Se o primeiro teste fosse
 `velocidade <= 90`, os 65 km/h cairiam nele e virariam "grave", porque 65
-também é menor que 90. Percorra as faixas sempre num sentido só, da menor
+também é menor que 90. Teste as faixas sempre num sentido só, da menor
 para a maior ou o contrário (DEITEL; DEITEL, 2011, cap. 3). O `else` final
-é opcional e pega o que sobrou, o caso em que nenhuma pergunta deu Sim.
+é opcional. Ele pega o que sobrou, quer dizer, o caso em que nenhuma pergunta
+deu Sim.
 
-O `else if` é um caso particular de algo mais geral: o **`if` aninhado**,
-um `if` dentro do bloco de outro `if`. Ele serve quando a segunda pergunta
-só faz sentido depois de um Sim na primeira: "o usuário existe? Se existe,
-a senha confere?". Não adianta conferir a senha de quem não existe. E o
-`else if` nem é uma palavra-chave do C. Ele é um `else` cuja única
-instrução é um `if`, escrito na mesma linha para evitar uma escada de
-recuos (KERNIGHAN; RITCHIE, 1988, cap. 3).
+O `else if` é um caso particular de uma coisa mais geral: o **`if`
+aninhado**, que é um `if` dentro do bloco de outro `if`. Ele serve quando a
+segunda pergunta só faz sentido depois de um Sim na primeira: "o usuário
+existe? Se existe, a senha confere?". Não adianta conferir a senha de quem
+não existe. E o `else if` nem é uma palavra-chave do C. Ele é um `else` que
+tem uma instrução só, e essa instrução é um `if`. Os dois ficam na mesma
+linha para o código não virar uma escada de recuos (KERNIGHAN; RITCHIE,
+1988, cap. 3).
 
-Quando há `if` dentro de `if` sem chaves, surge uma dúvida: a qual `if`
-pertence um `else`? A regra do C é fixa e não olha para o recuo. Um `else`
-pertence ao `if` **mais próximo**, acima dele, que ainda não tem `else`
-(BACKES, 2013, cap. 4). Esse caso tem nome: o **else pendurado**. Com
-chaves em volta do `if` de dentro, a dúvida desaparece, porque o bloco
-fecha antes do `else`.
+Quando há `if` dentro de `if` sem chaves, aparece uma dúvida: de qual `if`
+é o `else`? A regra do C é fixa e não olha para o recuo. Um `else` pertence
+ao `if` **mais próximo**, acima dele, que ainda não tem `else` (BACKES,
+2013, cap. 4). Esse caso tem nome: o **else pendurado**. Com chaves em volta
+do `if` de dentro, a dúvida some, porque o bloco fecha antes do `else`.
 
 > [!WARNING]
 > **O `else` pendurado.** O recuo engana:
@@ -69,12 +74,13 @@ fecha antes do `else`.
 > ```
 >
 > O `else` é do segundo `if`: com 4 pessoas aparece "Restaurante vazio.". O
-> `-Wall` avisa; a cura são **chaves** em volta do `if` de dentro.
+> `-Wall` avisa. A solução são **chaves** em volta do `if` de dentro.
 
 {{exemplo}}
 
-O radar da avenida tem limite de 60 km/h e você passou a 80. As faixas saem
-do limite: 80 <= 60? Não. <= 72? Não. <= 90? Sim, e a busca para ali:
+O radar da avenida tem limite de 60 km/h e você passou a 80. As faixas são
+calculadas a partir do limite: 80 <= 60? Não. <= 72? Não. <= 90? Sim, e a
+busca para ali:
 
 {{ideia}}
 
@@ -102,7 +108,7 @@ int main(void) {
 // Infração grave: R$ 195.23
 ```
 
-O fluxograma é uma escada de losangos, cada um no Não do anterior; os de baixo
-do primeiro Sim não são visitados:
+O fluxograma é uma escada de losangos, cada um no Não do anterior. Os
+losangos que ficam abaixo do primeiro Sim não são visitados:
 
 {{fluxograma}}

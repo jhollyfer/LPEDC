@@ -1,10 +1,10 @@
 # Módulo 03 · Laços
 
-A terceira peça de todo algoritmo: a **repetição**. O módulo cobre `while`,
-`do...while`, `for`, `break` e `continue`, laços aninhados, os padrões de laço
-(contador, acumulador, maior/menor, flag e sentinela) e números aleatórios.
-Depende do módulo 01 (`scanf` e seu retorno) e do 02 (`if`, `switch`,
-ternário e `bool`); prepara o 04, de funções.
+Repetir é a terceira peça de todo algoritmo: a **repetição**. O módulo trata
+de `while`, `do...while`, `for`, `break` e `continue`, laços aninhados, os
+padrões de laço (contador, acumulador, maior/menor, flag e sentinela) e
+números aleatórios. Você precisa do módulo 01 (`scanf` e o retorno dele) e do
+02 (`if`, `switch`, ternário e `bool`). Este módulo prepara o 04, de funções.
 
 ## O que você vai aprender
 
@@ -18,16 +18,16 @@ ternário e `bool`); prepara o 04, de funções.
 
 ## Antes de começar
 
-Ainda não há funções (módulo 04) nem vetores (módulo 05): tudo cabe no `main`.
-Para não digitar a entrada a cada teste, mande-a pelo `printf` do terminal,
-um valor por linha:
+Ainda não há funções (módulo 04) nem vetores (módulo 05), então tudo fica no
+`main`. Para não digitar a entrada a cada teste, mande a entrada pelo `printf`
+do terminal, um valor por linha:
 
 ```bash
 gcc ~/LPEDC/material/A049.c -o ~/LPEDC/material/A049 && printf '28\n31\n36\n25\n30\n999\n' | ~/LPEDC/material/A049
 ```
 
 Se um programa travar num laço infinito, `Ctrl+C` encerra. Nos fluxogramas,
-toda repetição é uma seta que **volta**: conte quantas vezes você passa por
+toda repetição é uma seta que **volta**. Conte quantas vezes você passa por
 ela.
 
 {{indice}}
@@ -50,8 +50,8 @@ com `break` no primeiro divisor encontrado.
 <details><summary>Resposta</summary>
 
 São **25** primos, de 2 a **97**. Para ficar rápido, o laço de dentro só
-precisa ir até a raiz do número: `for (d = 2; d * d <= n; d++)`. Se `n` tem
-um divisor maior que a raiz, tem também um menor, que já foi testado.
+precisa ir até a raiz do número: `for (d = 2; d * d <= n; d++)`. O motivo: se
+`n` tem um divisor maior que a raiz, tem também um menor, que já foi testado.
 
 </details>
 
@@ -67,10 +67,10 @@ dele, contando as posições numa variável.
 Primeiro acima de 1000: 1597 (posição 17)
 ```
 
-É um `while (b <= 1000)`: você sabe quando parar, mas não quantas voltas são.
-O truque é guardar os dois últimos: `prox = a + b; a = b; b = prox;`. A
-posição começa em 2 (os dois primeiros 1 já estão contados) e sobe a cada
-volta.
+É um `while (b <= 1000)`: você sabe quando parar, mas não sabe quantas voltas
+são. A ideia é guardar os dois últimos termos: `prox = a + b; a = b;
+b = prox;`. A posição começa em 2, porque os dois primeiros 1 já estão
+contados, e sobe a cada volta.
 
 </details>
 
@@ -91,10 +91,10 @@ do mais significativo para o menos. Teste com 200.
 
 <details><summary>Resposta</summary>
 
-200 → **11001000**. Um `for` com a potência começando em 128 e dividindo por
-2 a cada volta: se `n >= potencia`, mostra 1 e subtrai; senão, mostra 0. Pelo
-caminho do `% 2` os bits saem ao contrário (do último para o primeiro), e
-sem vetor não dá para guardar e inverter.
+200 → **11001000**. Use um `for` com a potência começando em 128 e dividindo
+por 2 a cada volta. Se `n >= potencia`, mostra 1 e subtrai. Senão, mostra 0.
+Com `% 2` os bits saem ao contrário (do último para o primeiro), e sem vetor
+não dá para guardar e inverter.
 
 </details>
 
@@ -106,9 +106,9 @@ Compare com `sqrt(2)`.
 <details><summary>Resposta</summary>
 
 **1.414213562** em **5** voltas (2 → 1,5 → 1,41667 → 1,41421569 →
-1,41421356...). O número de casas certas praticamente dobra a cada volta. É um
-`do...while` (calcula, depois compara com o anterior) e usa `fabs` de
-`<math.h>` para a diferença.
+1,41421356...). O número de casas certas quase dobra a cada volta. É um
+`do...while`, porque primeiro calcula e depois compara com o anterior. A
+diferença usa `fabs`, de `<math.h>`.
 
 </details>
 
@@ -125,10 +125,10 @@ Compare com `sqrt(2)`.
 
 <details><summary>Resposta</summary>
 
-São duas pirâmides: a de cima com `(n + 1) / 2` linhas, crescendo (como no
-exercício E143), e a de baixo com as linhas restantes, encolhendo. Em cada
-linha, primeiro os espaços, depois os asteriscos. Para `n = 9`, a linha do
-meio tem 9 asteriscos.
+São duas pirâmides. A de cima tem `(n + 1) / 2` linhas e cresce (como no
+exercício E143). A de baixo tem as linhas que sobram e diminui. Em cada
+linha, primeiro vêm os espaços e depois os asteriscos. Para `n = 9`, a linha
+do meio tem 9 asteriscos.
 
 </details>
 
@@ -139,9 +139,9 @@ vitórias e a média de lançamentos por rodada.
 <details><summary>Resposta</summary>
 
 Perto de **49,3%** de vitórias e **3,4** lançamentos por rodada (na glibc
-com semente 2026: 49,24% e 3,37). A conta exata dá 244/495, ou 49,29%. A casa
-ganha 1,4% de todo o dinheiro apostado, no longo prazo. A simulação é um laço
-de rodadas com o laço de relançamentos dentro: os contadores da rodada
+com semente 2026: 49,24% e 3,37). A conta exata dá 244/495, ou 49,29%. Com o
+tempo, a casa ganha 1,4% de todo o dinheiro apostado. A simulação é um laço
+de rodadas com o laço de relançamentos dentro. Os contadores da rodada
 recomeçam a cada volta de fora.
 
 </details>
@@ -154,9 +154,9 @@ são.
 
 São **11**: (3, 4, 5), (5, 12, 13), (6, 8, 10), (7, 24, 25), (8, 15, 17),
 (9, 12, 15), (10, 24, 26), (12, 16, 20), (15, 20, 25), (18, 24, 30) e (20, 21,
-29). Começando o laço de `b` em `a + 1` e o de `c` em `b + 1`, cada tripla
-aparece uma vez só. Dá para tirar o terceiro laço: calcule `c * c` e teste se
-é um quadrado perfeito.
+29). Comece o laço de `b` em `a + 1` e o de `c` em `b + 1`. Assim cada tripla
+aparece uma vez só. Dá para tirar o terceiro laço: calcule `c * c` e
+teste se é um quadrado perfeito.
 
 </details>
 
@@ -169,10 +169,11 @@ aparece quando você escreve todos os números de 1 a 1000, e mostre o total.
 Setes de 1 a 1000: 300
 ```
 
-Um laço de 1 a 1000 e, dentro, um `while` que desmonta uma **cópia** do número
-com `% 10` e `/ 10` (como o A040), contando os dígitos 7. Se você desmontar o
-próprio contador do `for`, o laço nunca termina. Para conferir: o 7 aparece
-100 vezes na casa das unidades, 100 na das dezenas e 100 na das centenas.
+Use um laço de 1 a 1000. Dentro dele, um `while` desmonta uma **cópia** do
+número com `% 10` e `/ 10` (como o A040) e conta os dígitos 7. Se você
+desmontar o próprio contador do `for`, o laço nunca termina. Para conferir: o
+7 aparece 100 vezes na casa das unidades, 100 na das dezenas e 100 na das
+centenas.
 
 </details>
 
@@ -191,10 +192,11 @@ Pior caso: 10 chutes (primeiro número assim: 2)
 Números que precisam de 10 chutes: 489
 ```
 
-O computador guarda o intervalo possível (`menor = 1`, `maior = 1000`), chuta
-sempre o meio, `(menor + maior) / 2`, e corta metade a cada resposta: com 1,
-`menor = chute + 1`; com 2, `maior = chute - 1`. No máximo 10 chutes, porque
-2¹⁰ = 1024 ≥ 1000. É a **busca binária**, que volta no assunto 0090.
+O computador guarda o intervalo possível (`menor = 1`, `maior = 1000`) e
+chuta sempre o meio, `(menor + maior) / 2`. Cada resposta corta metade do
+intervalo: com 1, `menor = chute + 1`; com 2, `maior = chute - 1`. São no
+máximo 10 chutes, porque 2¹⁰ = 1024 ≥ 1000. É a **busca binária**, que volta
+no assunto 0090.
 
 </details>
 
@@ -212,8 +214,8 @@ O gabarito oficial de 2025 não estava disponível quando este material foi mont
 
 ## Questões no estilo da prova
 
-Questões objetivas no formato da Prova do PPGI: uma alternativa certa. Faça o
-teste de mesa: uma linha por volta, com o valor de cada variável.
+Questões objetivas no formato da Prova do PPGI, com uma alternativa certa.
+Faça o teste de mesa: uma linha por volta, com o valor de cada variável.
 
 **1.** Quantas vezes o corpo do laço executa, e quanto vale `i` no fim?
 
@@ -233,8 +235,9 @@ while (i > 0) {
 
 <details><summary>Gabarito</summary>
 
-**(D).** `i` passa por 10, 7, 4 e 1, sempre positivo na pergunta: 4 voltas.
-Na última, 1 - 3 dá -2, e aí `i > 0` é falso. O `i` nunca vale 0. Veja 0020.
+**(D).** `i` passa por 10, 7, 4 e 1, sempre positivo na pergunta. São 4
+voltas. Na última, 1 - 3 dá -2, e aí `i > 0` é falso. O `i` nunca vale 0.
+Veja 0020.
 
 </details>
 
@@ -253,7 +256,7 @@ Na última, 1 - 3 dá -2, e aí `i > 0` é falso. O `i` nunca vale 0. Veja 0020.
 
 <details><summary>Gabarito</summary>
 
-**(A).** I é verdadeira: o teste fica no fim. II é falsa: condição omitida vale verdadeiro, e `for (;;)` é o laço infinito clássico. III é falsa: o `continue` só pula para a próxima volta. IV é verdadeira: o `break` sai do laço mais próximo. Veja 0021, 0022 e 0023.
+**(A).** I é verdadeira: o teste fica no fim. II é falsa: sem condição, ela vale verdadeiro, e `for (;;)` é o laço infinito mais usado. III é falsa: o `continue` só pula para a próxima volta. IV é verdadeira: o `break` sai do laço mais próximo. Veja 0021, 0022 e 0023.
 
 </details>
 
@@ -274,8 +277,8 @@ for (j = 0; j < 5; j++);
 <details><summary>Gabarito</summary>
 
 **(C).** O `;` logo depois do `for` é um **corpo vazio**: o laço só conta de
-0 até 5 e acaba. O `printf`, apesar do recuo, está fora do laço e roda uma vez,
-com `j` valendo 5 (o valor que fez a condição falhar). Veja 0022.
+0 até 5 e acaba. O `printf` tem recuo, mas está fora do laço e roda uma vez,
+com `j` valendo 5 (o valor que fez a condição dar falso). Veja 0022.
 
 </details>
 
@@ -296,7 +299,7 @@ for (int a = 0; a < 4; a++)
 
 <details><summary>Gabarito</summary>
 
-**(E).** O laço de dentro começa em `a`: roda 4, 3, 2 e 1 vezes, para `a`
+**(E).** O laço de dentro começa em `a`. Ele roda 4, 3, 2 e 1 vezes, para `a`
 igual a 0, 1, 2 e 3. A soma 4 + 3 + 2 + 1 é 10, ou `n (n + 1) / 2` com
 `n = 4`. O 16 seria com `b` começando sempre em 0. Veja 0024.
 
@@ -322,8 +325,8 @@ for (int k = 1; k <= 10; k++) {
 <details><summary>Gabarito</summary>
 
 **(B).** O `continue` pula os múltiplos de 3 (3 e 6) e vai para o `k++`. O
-`break` encerra o laço no `k = 8`. Somam 1 + 2 + 4 + 5 + 7 = 19. O 28 seria a
-soma de 1 a 7 sem o `continue`. Veja 0023.
+`break` encerra o laço no `k = 8`. A soma é 1 + 2 + 4 + 5 + 7 = 19. O 28
+seria a soma de 1 a 7 sem o `continue`. Veja 0023.
 
 </details>
 
@@ -346,8 +349,8 @@ escreva x
 <details><summary>Gabarito</summary>
 
 **(D).** `x` passa por 2, 4, 8, 16 e 32. O `repita ... até` testa no fim e
-**para** quando a condição fica verdadeira: só com 32 o `x > 20` vale. Em C,
-fica `do { x = x * 2; } while (!(x > 20));`. Veja 0021.
+**para** quando a condição fica verdadeira. Só com 32 o `x > 20` é verdade.
+Em C, fica `do { x = x * 2; } while (!(x > 20));`. Veja 0021.
 
 </details>
 
@@ -371,7 +374,7 @@ printf("| %d\n", k);
 **(A).** O `k++` compara o valor **antigo** e só depois soma 1. As
 comparações são 0 < 3, 1 < 3 e 2 < 3 (verdade), e dentro do corpo o `k` já
 vale 1, 2 e 3. A quarta comparação, 3 < 3, é falsa, mas o `k++` roda mesmo
-assim: `k` termina em 4. Veja 0020 e 0009.
+assim. Por isso `k` termina em 4. Veja 0020 e 0009.
 
 </details>
 
@@ -392,7 +395,7 @@ for (unsigned u = 3; u >= 0; u--)
 
 **(E).** Um `unsigned` nunca é negativo, então `u >= 0` é **sempre**
 verdade. Depois do 0, `u--` dá a volta para o maior `unsigned` (4294967295
-com 32 bits) e o laço segue. O `-Wextra` avisa: `comparison of unsigned
+com 32 bits) e o laço continua. O `-Wextra` avisa: `comparison of unsigned
 expression in '>= 0' is always true`. Veja 0022 e 0003.
 
 </details>
@@ -412,7 +415,7 @@ expression in '>= 0' is always true`. Veja 0022 e 0003.
 
 <details><summary>Gabarito</summary>
 
-**(B).** I e II são verdadeiras. III é falsa: o `;` compila e vira corpo vazio, e o `printf` seguinte roda uma vez só (veja a questão 3). IV é falsa: desde o C99, `i` morre no fim do `for`. Veja 0020, 0021, 0022 e 0024.
+**(B).** I e II são verdadeiras. III é falsa: o `;` compila e vira corpo vazio, e o `printf` seguinte roda uma vez só (veja a questão 3). IV é falsa: desde o C99, `i` deixa de existir no fim do `for`. Veja 0020, 0021, 0022 e 0024.
 
 </details>
 

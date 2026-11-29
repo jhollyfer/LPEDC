@@ -1,15 +1,15 @@
 ## 0017 · Ternário: condição ? a : b
 
 Muitas decisões servem só para escolher um valor. O frete é zero ou
-R$ 19,90; a palavra é "item" ou "itens"; a nota mínima é 5 ou 6. Com
+R$ 19,90. A palavra é "item" ou "itens". A nota mínima é 5 ou 6. Com
 `if/else`, cada escolha dessas ocupa cinco linhas e repete o nome da
 variável nos dois blocos. Quando o programa tem várias delas, o código
-cresce sem dizer nada de novo.
+cresce sem fazer nada de novo.
 
 Pense no carrinho de uma loja on-line. Ele mostra "3 itens" ou "1 item",
-conforme a quantidade, e mostra o frete, que é zero para compras a partir
-de R$ 199. Nenhuma dessas decisões faz trabalho: cada uma só escolhe o que
-vai aparecer numa lacuna da tela.
+dependendo da quantidade. Ele também mostra o frete, que é zero para compras
+a partir de R$ 199. Nenhuma dessas decisões executa passos diferentes: cada
+uma só escolhe o que vai aparecer numa lacuna da tela.
 
 Para isso o C tem o **operador ternário**, o único da linguagem com três
 partes: uma condição, o valor para quando ela é verdadeira e o valor para
@@ -20,34 +20,34 @@ primeiro valor, e o `:` separa os dois valores.
 condição ? valor_se_verdade : valor_se_falso
 ```
 
-A diferença para o `if` está na natureza das duas coisas. O `if` é um
-comando: ele escolhe quais instruções rodam. O ternário é uma
-**expressão**: ele **devolve um valor**, como `2 + 3` devolve 5 (BACKES,
-2013, cap. 4). Por isso ele cabe em lugares em que um `if` não cabe: à
-direita de uma atribuição, dentro dos argumentos de um `printf`, no meio de
-uma conta.
+O `if` e o ternário são coisas de tipos diferentes. O `if` é um comando: ele
+escolhe quais instruções rodam. O ternário é uma **expressão**: ele
+**devolve um valor**, como `2 + 3` devolve 5 (BACKES, 2013, cap. 4). Por
+isso ele pode ficar em lugares em que um `if` não pode: à direita de uma
+atribuição, dentro dos argumentos de um `printf`, no meio de uma conta.
 
 ```c
 double frete = total >= 199 ? 0.0 : 19.90;   // escolhe um valor
 printf("%s\n", qtd == 1 ? "item" : "itens"); // escolhe um texto
 ```
 
-O C avalia primeiro a condição e depois **só um** dos lados, o escolhido. O
-outro nem é calculado, como no curto-circuito do assunto 0013. Isso torna seguro
-escrever `b != 0 ? a / b : 0`: quando `b` é zero, a divisão nunca acontece
-(KERNIGHAN; RITCHIE, 1988, cap. 2).
+O C calcula primeiro a condição e depois **só um** dos lados, o escolhido. O
+outro nem é calculado, como no curto-circuito do assunto 0013. Por isso é
+seguro escrever `b != 0 ? a / b : 0`: quando `b` é zero, a divisão nunca
+acontece (KERNIGHAN; RITCHIE, 1988, cap. 2).
 
 Como o ternário devolve um valor só, esse valor precisa ter um tipo só. Os
 dois lados são convertidos para um **tipo comum**, pelas regras de
-conversão do assunto 0008. Em `n > 0 ? n : 0.5`, com `n` inteiro, o resultado é
-`double` mesmo quando quem sai é o `n` (KERNIGHAN; RITCHIE, 1988, cap. 2).
-O mais simples é manter os dois lados do mesmo tipo.
+conversão do assunto 0008. Em `n > 0 ? n : 0.5`, com `n` inteiro, o
+resultado é `double` mesmo quando o valor escolhido é o `n` (KERNIGHAN;
+RITCHIE, 1988, cap. 2). O mais simples é deixar os dois lados com o mesmo
+tipo.
 
-Com o ternário, você já conhece quase todos os operadores do C, e vale ver
-a ordem completa. A tabela vai do mais forte ao mais fraco. Quando dois
-operadores da mesma linha aparecem juntos, quem decide é a
-**associatividade**, o sentido em que a conta é feita: `a - b - c` é
-`(a - b) - c`, da esquerda para a direita, e `a = b = c` é `a = (b = c)`,
+Com o ternário, você já conhece quase todos os operadores do C. A tabela
+abaixo mostra a ordem completa deles, do mais forte ao mais fraco. Quando
+dois operadores da mesma linha aparecem juntos, quem decide é a
+**associatividade**, quer dizer, o sentido em que a conta é feita. `a - b - c`
+é `(a - b) - c`, da esquerda para a direita. Já `a = b = c` é `a = (b = c)`,
 da direita para a esquerda (CPPREFERENCE, s.d.). A tabela completa, com os
 operadores de bits e de ponteiros, está no assunto 0170.
 
@@ -64,22 +64,23 @@ operadores de bits e de ponteiros, está no assunto 0170.
 | `?:` | direita → esquerda |
 | `=` `+=` `-=` `*=` `/=` `%=` | direita → esquerda |
 
-O `?:` ficou quase no fim, acima só da atribuição. Isso
-explica o erro do alerta abaixo. Use o ternário para escolher **um valor**
-entre dois, com uma condição curta. Se cada lado precisa fazer várias
-coisas, ou se você começa a pôr um ternário dentro de outro, volte ao
-`if/else`, que se lê com mais facilidade.
+O `?:` fica quase no fim, acima só da atribuição. É por isso que acontece o
+erro do alerta abaixo. Use o ternário para escolher **um valor** entre dois,
+com uma condição curta. Se cada lado precisa fazer várias coisas, ou se você
+começa a pôr um ternário dentro de outro, volte ao `if/else`, que é mais
+fácil de ler.
 
 > [!WARNING]
-> **O ternário tem precedência baixíssima.** `40 - estudante ? 20 : 0` é
+> **O ternário tem precedência muito baixa.** `40 - estudante ? 20 : 0` é
 > `(40 - estudante) ? 20 : 0`, que dá 20 para todo mundo. Escreva
-> `40 - (estudante ? 20 : 0)`: no meio de uma conta, ternário entre
+> `40 - (estudante ? 20 : 0)`. No meio de uma conta, ponha o ternário entre
 > parênteses.
 
 {{exemplo}}
 
-No carrinho da loja, o frete é zero a partir de R$ 199. Entram R$ 150, "chegou
-a 199?" é Não, e o ternário devolve 19.90 para a caixinha `frete`:
+No carrinho da loja, o frete é zero a partir de R$ 199. Entram R$ 150, a
+resposta de "chegou a 199?" é Não, e o ternário devolve 19.90 para a caixinha
+`frete`:
 
 {{ideia}}
 
@@ -104,6 +105,6 @@ int main(void) {
 ```
 
 O desenho é um `if/else` em que cada lado só guarda um valor na mesma
-variável; um ternário resolve isso em uma linha:
+variável. Um ternário faz isso em uma linha:
 
 {{fluxograma}}

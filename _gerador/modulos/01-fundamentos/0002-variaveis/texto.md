@@ -3,7 +3,7 @@
 O primeiro programa só mostrava texto fixo. Para fazer conta, o programa
 precisa guardar números em algum lugar enquanto trabalha: a idade de alguém,
 o preço de um produto, o total de uma compra. Esse lugar é a memória do
-computador, e a variável é a forma de usar um pedaço dela pelo nome.
+computador. A variável é o jeito de usar um pedaço da memória pelo nome.
 
 Pense na ficha de matrícula de uma academia. Ela tem campos com rótulo
 (idade, altura, peso, plano), e cada campo aceita um tipo de informação. Um
@@ -13,16 +13,17 @@ ficha: um lugar na memória com **nome**, **tipo** e **valor**, e esse valor
 pode mudar durante a execução (DEITEL; DEITEL, 2011, cap. 2).
 
 O nome é para você, que escreve e lê o código. A máquina usa outra coisa: o
-**endereço**, o número do primeiro byte que o valor ocupa na memória. Você
-vê o endereço de uma variável com `&`, e o `printf` o mostra com `%p`. Por
-enquanto o endereço é só curiosidade; no módulo 06 ele vira ferramenta.
+**endereço**, quer dizer, o número do primeiro byte que o valor ocupa na
+memória. Você vê o endereço de uma variável com `&`, e o `printf` mostra esse
+endereço com `%p`. Por enquanto o endereço é só curiosidade. No módulo 06 ele
+vira ferramenta.
 
 O **tipo** diz quantos bytes a variável ocupa e como ler esses bytes
 (BACKES, 2013). Ele vem antes do nome e não muda depois. Os mesmos quatro
 bytes podem ser lidos como um inteiro ou como um real, e o resultado é
-completamente diferente; o tipo é que decide. A tabela mostra os quatro
-tipos básicos, com os tamanhos de um PC de 64 bits (o padrão do C só garante
-mínimos, tema do assunto 0003):
+completamente diferente. Quem decide é o tipo. A tabela mostra os quatro
+tipos básicos, com os tamanhos de um PC de 64 bits. O padrão do C só garante
+tamanhos mínimos, e isso é tema do assunto 0003.
 
 | Tipo | Guarda | Tamanho típico | `printf` |
 | --- | --- | --- | --- |
@@ -33,8 +34,8 @@ mínimos, tema do assunto 0003):
 
 Esses são os **tipos primitivos**, também chamados de tipos simples: cada
 variável guarda um valor só. Vetores e structs juntam vários valores numa
-variável e são os tipos **compostos**, que aparecem nos módulos 05 e 08
-(CELES; CERQUEIRA; RANGEL, 2016). O `char` também guarda um número,
+variável. Eles são os tipos **compostos**, que aparecem nos módulos 05 e 08
+(CELES; CERQUEIRA; RANGEL, 2016). O `char` também guarda um número, só que
 pequeno: a letra `'B'` fica na memória como o código 66.
 
 Criar a variável é **declarar**: `int idade;` reserva quatro bytes e dá a
@@ -50,20 +51,20 @@ peso = 71.8;           // atribui: o 72.5 some
 ```
 
 **Atribuir** é guardar um valor novo, com `=`, numa variável que já existe.
-O valor antigo é apagado para sempre; não há histórico. Ler a variável, por
-outro lado, não muda nada: você pode mostrar `peso` mil vezes e ele continua
-71.8 (DEITEL; DEITEL, 2011, cap. 2).
+O valor antigo é apagado e não volta mais, porque a variável não guarda
+histórico. Já ler a variável não muda nada: você pode mostrar `peso` mil vezes
+e ele continua 71.8 (DEITEL; DEITEL, 2011, cap. 2).
 
-Para saber quanto cada tipo ocupa na sua máquina, existe o operador
+Para saber quanto cada tipo ocupa na sua máquina, use o operador
 **`sizeof`**. Ele dá o tamanho em bytes de um tipo ou de uma variável:
 `sizeof(double)` vale 8 num PC comum. O resultado tem um tipo próprio, e o
-`printf` o mostra com `%zu` (KERNIGHAN; RITCHIE, 1988, cap. 2).
+`printf` mostra esse resultado com `%zu` (KERNIGHAN; RITCHIE, 1988, cap. 2).
 
 O nome da variável segue regras. Ele usa letras, dígitos e `_`, não começa
 por dígito e não leva acento nem espaço. Palavras do próprio C, como `int`
-e `return`, são reservadas e não servem de nome. E maiúscula conta: `peso`
+e `return`, são reservadas e não servem de nome. Maiúscula conta: `peso`
 e `Peso` são duas variáveis diferentes (KERNIGHAN; RITCHIE, 1988, cap. 2).
-O curso usa `snake_case`, palavras em minúscula ligadas por `_`:
+O curso usa `snake_case`, que são palavras em minúscula ligadas por `_`:
 `peso_atual`, `valor_total`.
 
 > [!WARNING]
@@ -75,7 +76,7 @@ O curso usa `snake_case`, palavras em minúscula ligadas por `_`:
 {{exemplo}}
 
 A ficha de uma academia: idade, altura, peso e plano. Cada dado vira uma
-caixinha com tipo, tamanho e endereço; depois o peso recebe um valor novo:
+caixinha com tipo, tamanho e endereço. Depois o peso recebe um valor novo:
 
 {{ideia}}
 
@@ -108,6 +109,6 @@ int main(void) {
 // Bytes: 4, 4, 8, 1
 ```
 
-O caminho é sequência pura: criar as variáveis e depois trocar o peso.
+O caminho é uma sequência só: criar as variáveis e depois trocar o peso.
 
 {{fluxograma}}

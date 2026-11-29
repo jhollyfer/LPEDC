@@ -1,10 +1,10 @@
 ## 0011 · Juntando tudo
 
-Cada assunto do módulo ensinou uma peça isolada: variável, tipo, constante,
+Cada assunto do módulo ensinou uma peça separada: variável, tipo, constante,
 `printf`, `scanf`, aritmética, conversão, atribuição e `math.h`. Um problema
-de verdade pede todas ao mesmo tempo, e a dificuldade passa a ser outra:
-decidir por onde começar e em que ordem montar as peças. Ajuda ter um
-jeito fixo de organizar o raciocínio antes de escrever a primeira linha.
+de verdade pede todas ao mesmo tempo. Aí a dificuldade é outra: decidir por
+onde começar e em que ordem juntar as peças. Para isso, use sempre o mesmo
+roteiro antes de escrever a primeira linha.
 
 Pense na conta de luz de uma república. Todo mês alguém pega a fatura, faz
 a divisão no celular e manda no grupo quanto cada um deve. Antes de abrir a
@@ -13,38 +13,38 @@ leituras do relógio e quantos moram na casa), que conta fazer e o que
 mandar no grupo. O programa segue o mesmo roteiro.
 
 Esse roteiro tem nome: **entrada → processamento → saída**. Antes de
-codificar, separe o que o programa lê, o que ele calcula a partir disso e o
-que ele mostra no fim (LEAL, 2016). A entrada vira variáveis lidas com
-`scanf`; o processamento vira expressões e atribuições; a saída vira
-`printf`. Com essa separação feita no papel, cada parte do código tem um
-papel claro, e um erro fica mais fácil de achar: você sabe se procura na
-leitura, na conta ou na hora de mostrar.
+escrever o código, separe o que o programa lê, o que ele calcula com isso e
+o que ele mostra no fim (LEAL, 2016). A entrada vira variáveis lidas com
+`scanf`. O processamento vira expressões e atribuições. A saída vira
+`printf`. Com essa separação feita no papel, você sabe para que serve cada
+parte do código. Um erro também fica mais fácil de achar, porque você sabe
+se procura na leitura, na conta ou na hora de mostrar.
 
 Todos os programas deste módulo têm a mesma forma, chamada **estrutura
-sequencial**: os passos são sempre os mesmos e rodam sempre na mesma ordem,
-de cima para baixo, sem decidir nada e sem repetir nada (CARVALHO, 2010).
-Isso é também um limite. O programa da conta de luz não confere se a
-leitura atual é maior que a anterior, e não sabe repetir a conta para vários
-meses. Conferir é assunto do módulo 02, com as condicionais; repetir é do
-módulo 03, com os laços.
+sequencial**. Nela, os passos são sempre os mesmos e rodam sempre na mesma
+ordem, de cima para baixo. O programa não decide nada e não repete nada
+(CARVALHO, 2010). Isso também é um limite. O programa da conta de luz não
+confere se a leitura atual é maior que a anterior. Ele também não sabe
+repetir a conta para vários meses. Conferir é assunto do módulo 02, com as
+condicionais. Repetir é assunto do módulo 03, com os laços.
 
 O programa do exemplo junta as peças assim. A tarifa e a taxa fixa viram
 constantes com `#define` (assunto 0004), para mudar num lugar só. As leituras
 do relógio são `int` e o dinheiro é `double` (assunto 0002). O `scanf` leva
-`&` em cada variável, e o seu retorno fica guardado (assunto 0006). No
-processamento entram o `+=` (assunto 0009), um **cast** para a média por dia
-não virar divisão inteira (assunto 0008) e o `ceil` (assunto 0010) para
-arredondar o centavo para cima, já que ninguém quer pagar um centavo a menos
-e deixar a conta descoberta. Na saída, o `printf` usa largura e duas casas
-para alinhar as colunas (assunto 0005).
+`&` em cada variável, e o retorno dele fica guardado (assunto 0006). No
+processamento entram três coisas. O `+=` soma a taxa fixa (assunto 0009). Um
+**cast** não deixa a média por dia virar divisão inteira (assunto 0008). O
+`ceil` (assunto 0010) arredonda o centavo para cima, porque com um centavo a
+menos por pessoa faltaria dinheiro para pagar a conta. Na saída, o `printf`
+usa largura e duas casas para alinhar as colunas (assunto 0005).
 
-Para conferir se a fórmula está certa, existe o **teste de
-mesa**: você executa o programa no papel, uma linha de cada vez, e anota
-numa tabela o valor de cada variável depois de cada passo (CARVALHO, 2010).
-O teste de mesa obriga você a fazer a conta que o computador faria, com os
-tipos que ele usaria, e por isso pega a divisão inteira, o arredondamento
-no lugar errado e a variável que nunca recebeu valor. O exemplo abaixo traz
-um teste de mesa completo para você acompanhar.
+Para conferir se a fórmula está certa, faça o **teste de mesa**. Você
+executa o programa no papel, uma linha de cada vez, e anota numa tabela o
+valor de cada variável depois de cada passo (CARVALHO, 2010). No teste de
+mesa você faz a conta que o computador faria, com os tipos que ele usaria.
+Por isso ele pega a divisão inteira, o arredondamento no lugar errado e a
+variável que nunca recebeu valor. O exemplo abaixo traz um teste de mesa
+completo para você acompanhar.
 
 > [!WARNING]
 > Sem o cast, `consumo / DIAS` seria `257 / 30` entre dois `int` e daria 8.
@@ -54,8 +54,8 @@ um teste de mesa completo para você acompanhar.
 {{exemplo}}
 
 A conta de luz de uma república com três moradores. Entram as duas leituras
-do relógio e os moradores; o consumo é 257 kWh, a conta é R$ 229,24 e cada um
-paga R$ 76,42, com o centavo para cima:
+do relógio e o número de moradores. O consumo é 257 kWh, a conta é R$ 229,24
+e cada um paga R$ 76,42, com o centavo para cima:
 
 {{ideia}}
 
@@ -107,7 +107,7 @@ int main(void) {
 
 ### Passo a passo
 
-Teste de mesa com a entrada 45230, 45487 e 3; as colunas mostram as variáveis
+Teste de mesa com a entrada 45230, 45487 e 3. As colunas mostram as variáveis
 depois de cada instrução:
 
 | Instrução | consumo | total | por_dia | cada |
@@ -118,9 +118,9 @@ depois de cada instrução:
 | `por_dia = (double) consumo / DIAS` | 257 | 229.24 | 8.5666... | |
 | `cada = ceil(total / moradores * 100) / 100` | 257 | 229.24 | 8.5666... | 76.42 |
 
-Na última linha: 229,24 ÷ 3 = 76,4133...; vezes 100, 7641,33...; o `ceil`
-sobe para 7642; dividido por 100, 76,42. Três vezes 76,42 dá 229,26: sobram
-dois centavos, mas a conta fica paga.
+Na última linha: 229,24 ÷ 3 = 76,4133... Vezes 100, dá 7641,33... O `ceil`
+sobe para 7642. Dividido por 100, dá 76,42. Três vezes 76,42 dá 229,26:
+sobram dois centavos, mas a conta fica paga.
 
 Entrada, quatro contas e saída, sem nenhum losango:
 

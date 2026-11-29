@@ -16,11 +16,12 @@
 > - [ ] Enfrentar os desafios do módulo
 > - [ ] Chefão: resolver as questões de prova do módulo sem consultar
 
-Um **algoritmo** é uma sequência finita de passos sem ambiguidade; um programa
-é um algoritmo escrito em C. Este módulo cobre a **estrutura sequencial**:
-variáveis, tipos e limites, constantes, `printf`, `scanf`, aritmética,
-conversões e `math.h`, no modelo entrada → processamento → saída. É o ponto de
-partida e não depende de nenhum módulo; o 02 e o 03 constroem sobre ele.
+Um **algoritmo** é uma sequência finita de passos, cada um sem dupla
+interpretação. Um programa é um algoritmo escrito em C. Este módulo trata da
+**estrutura sequencial**: variáveis, tipos e limites, constantes, `printf`,
+`scanf`, aritmética, conversões e `math.h`, no modelo entrada → processamento
+→ saída. É o começo do curso e não depende de nenhum outro módulo. Os módulos
+02 e 03 usam o que você aprende aqui.
 
 ## O que você vai aprender
 
@@ -62,11 +63,12 @@ Confira com `gcc --version`. Para compilar e rodar um arquivo do curso:
 gcc ~/LPEDC/material/A001.c -o ~/LPEDC/material/A001 && ~/LPEDC/material/A001
 ```
 
-O `-o` dá o nome do executável. Acrescente antes dele as **flags de estudo**,
-`-std=c17 -Wall -Wextra -pedantic -g -fsanitize=address,undefined -lm`: padrão
-C17, todos os avisos, o **AddressSanitizer** (erros de memória), o detector de
-**comportamento indefinido** e a biblioteca matemática. Os avisos citados nos
-módulos aparecem com elas, e os exercícios devem compilar **sem nenhum aviso**.
+O `-o` dá o nome do executável. Ponha antes dele as **flags de estudo**:
+`-std=c17 -Wall -Wextra -pedantic -g -fsanitize=address,undefined -lm`. Elas
+pedem o padrão C17, todos os avisos, o **AddressSanitizer** (que pega erros de
+memória), o detector de **comportamento indefinido** e a biblioteca
+matemática. Os avisos citados nos módulos aparecem com essas flags. Os
+exercícios devem compilar **sem nenhum aviso**.
 
 Para testar sem digitar, use um cano (`|`): o que vem antes vira o teclado do
 programa.
@@ -77,7 +79,7 @@ gcc ~/LPEDC/material/A011.c -o ~/LPEDC/material/A011 && printf '3 4.99\n2\n' | ~
 
 Material antigo de C usa `void main`, `conio.h`, `getch()`,
 `system("pause")`, `fflush(stdin)` e `gets`. Nada disso é C padrão ou
-seguro; quando aparecer, o curso mostra a alternativa.
+seguro. Quando aparecer, o curso mostra o que usar no lugar.
 
 | # | Assunto |
 | --- | --- |
@@ -96,25 +98,26 @@ seguro; quando aparecer, o curso mostra a alternativa.
 ---
 
 > [!NOTE]
-> Cada assunto é um capítulo: **Conceito** (a explicação), **Exemplos de uso** (programas que compilam sozinhos: rode com o comando abaixo de cada um e compare com a saída no fim do código) e **Exercícios** (cada um é um arquivo em `material/` com o esqueleto, as dicas e o espaço para a resposta; resoluções em `_respostas/01-fundamentos/`).
+> Cada assunto tem três partes: **Conceito** (a explicação), **Exemplo** (um programa que compila sozinho: rode e compare com a saída no fim do código) e **Exercícios** (cada um é um arquivo em `material/` com o esqueleto e o espaço para a resposta; resoluções em `_respostas/01-fundamentos/`).
 
 ## 0001 · O primeiro programa
 
 ### Conceito
 
-O processador do computador só entende números: sequências de instruções
-em binário, cada uma muito simples. Escrever assim seria impossível para
-qualquer pessoa. Um programa em C é um texto que você consegue ler e
-escrever, e uma ferramenta, o **compilador**, traduz esse texto para a
-língua da máquina. O curso inteiro parte daqui: um arquivo `.c` que vira um
-executável e mostra alguma coisa na tela.
+O processador do computador só entende números. Cada instrução dele é uma
+sequência em binário e faz uma coisa muito simples. Ninguém consegue escrever
+um programa inteiro desse jeito. Por isso você escreve em C, que é um texto que
+dá para ler. Depois o **compilador**, quer dizer, o programa tradutor, passa
+esse texto para a língua da máquina. O curso inteiro parte daqui: um arquivo
+`.c` que vira um executável (o arquivo que o computador roda) e mostra alguma
+coisa na tela.
 
 Pense numa receita de bolo. Ela tem um título, uma lista do que você precisa
 ter à mão e os passos, que você segue de cima para baixo. Um programa em C
-tem as mesmas partes. Ele é um conjunto de **funções**, blocos de
-instruções com nome, e a execução sempre começa pela função **`main`**
-(KERNIGHAN; RITCHIE, 1988, cap. 1). O sistema operacional procura a `main`,
-entra nela e executa as instruções na ordem em que aparecem.
+tem as mesmas partes. Ele é um conjunto de **funções**. Uma função é um bloco
+de instruções com nome. O programa sempre começa a rodar pela função
+**`main`** (KERNIGHAN; RITCHIE, 1988, cap. 1). O sistema operacional procura a
+`main`, entra nela e executa as instruções na ordem em que aparecem.
 
 ```c
 #include <stdio.h>
@@ -126,30 +129,30 @@ int main(void) {
 ```
 
 Cada **instrução** é um comando completo e termina com ponto e vírgula. As
-**chaves** `{ }` agrupam várias instruções num **bloco**, que funciona como
-uma unidade: tudo o que está entre a `{` depois de `main(void)` e a `}` final
-pertence à `main` (DEITEL; DEITEL, 2011, cap. 2). A linha
-`int main(void)` diz duas coisas: a função não recebe nada de fora (`void`)
-e devolve um número inteiro (`int`) para quem a chamou.
+**chaves** `{ }` juntam várias instruções num **bloco**, que funciona como
+uma coisa só. Tudo o que está entre a `{` depois de `main(void)` e a `}` final
+pertence à `main` (DEITEL; DEITEL, 2011, cap. 2). A linha `int main(void)` diz
+duas coisas. O `void` diz que a função não recebe nada de fora. O `int` diz
+que ela devolve um número inteiro para quem a chamou.
 
 A primeira linha não é instrução. Tudo o que começa com `#` é uma ordem para
-o **pré-processador**, a primeira etapa da tradução, e por isso não leva
-`;`. O `#include <stdio.h>` manda colar ali o conteúdo do arquivo
-`stdio.h`, que declara as funções de entrada e saída, entre elas o `printf`
-(BACKES, 2013, cap. 1). Sem essa linha, o compilador não sabe que o
+o **pré-processador**, que é a primeira etapa da tradução. Por isso essa linha
+não leva `;`. O `#include <stdio.h>` manda colar ali o conteúdo do arquivo
+`stdio.h`. Esse arquivo declara as funções de entrada e saída, e o `printf` é
+uma delas (BACKES, 2013, cap. 1). Sem essa linha, o compilador não sabe que o
 `printf` existe nem como chamá-lo.
 
 O `printf("...\n")` mostra o texto entre aspas. O `\n` dentro das aspas é
 um caractere especial que pula para a linha de baixo. O `return 0` encerra
-a `main` e entrega o número 0 ao sistema, o código combinado para "terminou
-bem" (BACKES, 2013, cap. 1). Um valor diferente de zero avisa que algo deu
-errado.
+a `main` e entrega o número 0 ao sistema. O 0 é o código combinado para
+"terminou bem" (BACKES, 2013, cap. 1). Um valor diferente de zero avisa que
+algo deu errado.
 
-Também cabe no arquivo texto que não é para a máquina. O **comentário** é
+O arquivo também aceita texto que não é para a máquina. O **comentário** é
 ignorado pelo compilador e serve só para quem lê. O `//` comenta até o fim
-da linha; o par `/* ... */` comenta tudo o que fica entre eles, mesmo em
-várias linhas (DEITEL; DEITEL, 2011, cap. 2). E o C diferencia maiúsculas de
-minúsculas: `Main` e `Printf` são nomes que não existem.
+da linha. O par `/* ... */` comenta tudo o que fica entre eles, mesmo em
+várias linhas (DEITEL; DEITEL, 2011, cap. 2). O C também diferencia maiúsculas
+de minúsculas: `Main` e `Printf` são nomes que não existem.
 
 | Linha | Para que serve |
 | --- | --- |
@@ -160,24 +163,29 @@ minúsculas: `Main` e `Printf` são nomes que não existem.
 | `}` | fecha o bloco |
 
 Para o texto virar executável, o `gcc` passa por quatro etapas, uma depois
-da outra (GNU, s.d.). O **pré-processador** trata as linhas com `#` e cola
-o `stdio.h` no lugar do `#include`. O **compilador** confere a gramática e
-os tipos e traduz o C para **assembly**, as instruções do processador
-escritas como texto. O **montador** transforma o assembly em **código
-objeto** (`.o`), já em binário, mas incompleto: ele sabe que você chamou o
-`printf`, não onde o `printf` está. O **ligador** (*linker*) junta o `.o`
-com a **biblioteca padrão**, onde mora o código do `printf`, e grava o
-executável. Um comando faz tudo: `gcc padaria.c -o padaria`, e depois
+da outra (GNU, s.d.):
+
+1. Primeiro, o **pré-processador** trata as linhas com `#` e cola o `stdio.h`
+   no lugar do `#include`.
+2. Depois, o **compilador** confere a gramática e os tipos e traduz o C para
+   **assembly**, que são as instruções do processador escritas como texto.
+3. Depois, o **montador** transforma o assembly em **código objeto** (`.o`).
+   O `.o` já está em binário, mas incompleto: ele sabe que você chamou o
+   `printf`, mas não sabe onde o `printf` está.
+4. Por fim, o **ligador** (*linker*) junta o `.o` com a **biblioteca padrão**,
+   que é onde fica o código do `printf`, e grava o executável.
+
+Um comando só faz as quatro etapas: `gcc padaria.c -o padaria`. Depois,
 `./padaria` roda o resultado.
 
 Saber em que etapa o processo parou ajuda a consertar. Há três tipos de erro
 (DEITEL; DEITEL, 2011, cap. 2). O **erro de compilação** aparece quando o
-texto fere a gramática, como faltar um `;` ou escrever `Int` no lugar de
-`int`: o gcc mostra arquivo, linha e coluna e não gera executável. O **erro
+texto quebra a gramática do C, como faltar um `;` ou escrever `Int` no lugar
+de `int`. O gcc mostra arquivo, linha e coluna e não gera executável. O **erro
 de ligação** aparece quando a gramática está certa, mas a função não existe
-em lugar nenhum: com `prinft`, o ligador para com `undefined reference to
-'prinft'`. O **erro de execução** é o pior, porque o programa compila,
-roda e mostra um valor errado ou quebra no meio. O compilador não o vê; os
+em lugar nenhum. Com `prinft`, o ligador para com `undefined reference to
+'prinft'`. O **erro de execução** é o pior: o programa compila, roda e mostra
+um valor errado ou quebra no meio. O compilador não vê esse erro. Os
 **avisos** (*warnings*) do gcc com `-Wall` e o AddressSanitizer pegam parte
 deles.
 
@@ -187,7 +195,7 @@ deles.
 > gcc reclama (`expected ';' before ...`) na linha **seguinte**, onde ele
 > percebe a falta.
 
-### Exemplos de uso
+### Exemplo
 
 Um aviso de três linhas para o painel de LED de uma padaria. O `padaria.c`
 passa pelas quatro etapas até virar o executável:
@@ -210,89 +218,14 @@ int main(void) {
 // R$ 0,90 a unidade
 ```
 
-Cada etapa pode parar o processo; aqui todas passam:
+Cada etapa pode parar o processo. Aqui todas passam:
 
 <p align="center"><img src="material/0001-fluxograma.svg" alt="Fluxograma: O primeiro programa" width="581"></p>
 
-**Exemplo A001 · Quem separa as instruções é o ponto e vírgula**
+Mais exemplos para rodar:
 
-```c
-/*
-   Para o compilador, quebra de linha, espaço e recuo são só enfeite.
-   O que termina uma instrução é o ; e o que agrupa é o par de chaves.
-*/
-#include <stdio.h>
-
-int main(void) {
-    // duas instruções na mesma linha: o ; separa uma da outra
-    printf("Banca do Seu Zé\n"); printf("Frutas e verduras\n");
-
-    // uma instrução espalhada em três linhas: ela só acaba no ;
-    printf(
-        "Abacaxi: R$ 7,00\n"
-    );
-
-    printf("\n"); // um printf só com \n deixa uma linha em branco
-
-    printf("Banana: R$ 5,50 a dúzia\n"); /* comentário de bloco no fim */
-    printf(/* comentário até no meio */ "Laranja: R$ 4,00 o kg\n");
-    return 0;
-}
-// Saída:
-// Banca do Seu Zé
-// Frutas e verduras
-// Abacaxi: R$ 7,00
-//
-// Banana: R$ 5,50 a dúzia
-// Laranja: R$ 4,00 o kg
-//
-// O recuo de 4 espaços também é só para quem lê: apague todos e rode de
-// novo. A saída é a mesma. Agora apague o ; do primeiro printf e veja o gcc
-// reclamar do printf seguinte, que está na mesma linha.
-```
-
-```bash
-gcc ~/LPEDC/material/A001.c -o ~/LPEDC/material/A001 && ~/LPEDC/material/A001
-```
-
-**Exemplo A002 · Um printf, várias linhas (e vários printf, uma linha)**
-
-```c
-#include <stdio.h>
-
-/*
-   Comentário de bloco: pode ocupar várias linhas.
-   Bom para explicar o que o programa faz, no topo do arquivo.
-*/
-int main(void) {
-    // três printf montando UMA linha: sem \n, o cursor fica onde parou
-    printf("Cardápio: ");
-    printf("café, ");
-    printf("pão na chapa\n");
-
-    // um printf só montando TRÊS linhas: cada \n pula uma
-    printf("Café: R$ 4,50\nPão na chapa: R$ 6,00\nPingado: R$ 5,00\n");
-
-    // dois textos entre aspas lado a lado viram um só (útil para linhas longas)
-    printf("Aberto de segunda a sábado, "
-           "das 6h às 20h\n");
-
-    // printf("Esta linha nunca aparece: está comentada\n");
-    return 0;
-}
-// Saída:
-// Cardápio: café, pão na chapa
-// Café: R$ 4,50
-// Pão na chapa: R$ 6,00
-// Pingado: R$ 5,00
-// Aberto de segunda a sábado, das 6h às 20h
-//
-// Depois de rodar, digite "echo $?" no terminal: aparece 0, o valor do return.
-```
-
-```bash
-gcc ~/LPEDC/material/A002.c -o ~/LPEDC/material/A002 && ~/LPEDC/material/A002
-```
+- [`A001.c`](material/A001.c): Quem separa as instruções é o ponto e vírgula
+- [`A002.c`](material/A002.c): Um printf, várias linhas (e vários printf, uma linha)
 
 ### Exercícios
 
@@ -361,7 +294,7 @@ código: 2
 O primeiro programa só mostrava texto fixo. Para fazer conta, o programa
 precisa guardar números em algum lugar enquanto trabalha: a idade de alguém,
 o preço de um produto, o total de uma compra. Esse lugar é a memória do
-computador, e a variável é a forma de usar um pedaço dela pelo nome.
+computador. A variável é o jeito de usar um pedaço da memória pelo nome.
 
 Pense na ficha de matrícula de uma academia. Ela tem campos com rótulo
 (idade, altura, peso, plano), e cada campo aceita um tipo de informação. Um
@@ -371,16 +304,17 @@ ficha: um lugar na memória com **nome**, **tipo** e **valor**, e esse valor
 pode mudar durante a execução (DEITEL; DEITEL, 2011, cap. 2).
 
 O nome é para você, que escreve e lê o código. A máquina usa outra coisa: o
-**endereço**, o número do primeiro byte que o valor ocupa na memória. Você
-vê o endereço de uma variável com `&`, e o `printf` o mostra com `%p`. Por
-enquanto o endereço é só curiosidade; no módulo 06 ele vira ferramenta.
+**endereço**, quer dizer, o número do primeiro byte que o valor ocupa na
+memória. Você vê o endereço de uma variável com `&`, e o `printf` mostra esse
+endereço com `%p`. Por enquanto o endereço é só curiosidade. No módulo 06 ele
+vira ferramenta.
 
 O **tipo** diz quantos bytes a variável ocupa e como ler esses bytes
 (BACKES, 2013). Ele vem antes do nome e não muda depois. Os mesmos quatro
 bytes podem ser lidos como um inteiro ou como um real, e o resultado é
-completamente diferente; o tipo é que decide. A tabela mostra os quatro
-tipos básicos, com os tamanhos de um PC de 64 bits (o padrão do C só garante
-mínimos, tema do assunto 0003):
+completamente diferente. Quem decide é o tipo. A tabela mostra os quatro
+tipos básicos, com os tamanhos de um PC de 64 bits. O padrão do C só garante
+tamanhos mínimos, e isso é tema do assunto 0003.
 
 | Tipo | Guarda | Tamanho típico | `printf` |
 | --- | --- | --- | --- |
@@ -391,8 +325,8 @@ mínimos, tema do assunto 0003):
 
 Esses são os **tipos primitivos**, também chamados de tipos simples: cada
 variável guarda um valor só. Vetores e structs juntam vários valores numa
-variável e são os tipos **compostos**, que aparecem nos módulos 05 e 08
-(CELES; CERQUEIRA; RANGEL, 2016). O `char` também guarda um número,
+variável. Eles são os tipos **compostos**, que aparecem nos módulos 05 e 08
+(CELES; CERQUEIRA; RANGEL, 2016). O `char` também guarda um número, só que
 pequeno: a letra `'B'` fica na memória como o código 66.
 
 Criar a variável é **declarar**: `int idade;` reserva quatro bytes e dá a
@@ -408,20 +342,20 @@ peso = 71.8;           // atribui: o 72.5 some
 ```
 
 **Atribuir** é guardar um valor novo, com `=`, numa variável que já existe.
-O valor antigo é apagado para sempre; não há histórico. Ler a variável, por
-outro lado, não muda nada: você pode mostrar `peso` mil vezes e ele continua
-71.8 (DEITEL; DEITEL, 2011, cap. 2).
+O valor antigo é apagado e não volta mais, porque a variável não guarda
+histórico. Já ler a variável não muda nada: você pode mostrar `peso` mil vezes
+e ele continua 71.8 (DEITEL; DEITEL, 2011, cap. 2).
 
-Para saber quanto cada tipo ocupa na sua máquina, existe o operador
+Para saber quanto cada tipo ocupa na sua máquina, use o operador
 **`sizeof`**. Ele dá o tamanho em bytes de um tipo ou de uma variável:
 `sizeof(double)` vale 8 num PC comum. O resultado tem um tipo próprio, e o
-`printf` o mostra com `%zu` (KERNIGHAN; RITCHIE, 1988, cap. 2).
+`printf` mostra esse resultado com `%zu` (KERNIGHAN; RITCHIE, 1988, cap. 2).
 
 O nome da variável segue regras. Ele usa letras, dígitos e `_`, não começa
 por dígito e não leva acento nem espaço. Palavras do próprio C, como `int`
-e `return`, são reservadas e não servem de nome. E maiúscula conta: `peso`
+e `return`, são reservadas e não servem de nome. Maiúscula conta: `peso`
 e `Peso` são duas variáveis diferentes (KERNIGHAN; RITCHIE, 1988, cap. 2).
-O curso usa `snake_case`, palavras em minúscula ligadas por `_`:
+O curso usa `snake_case`, que são palavras em minúscula ligadas por `_`:
 `peso_atual`, `valor_total`.
 
 > [!WARNING]
@@ -430,10 +364,10 @@ O curso usa `snake_case`, palavras em minúscula ligadas por `_`:
 > e o gcc avisa `'total' is used uninitialized`. Inicialize sempre. E o
 > decimal do C é o **ponto**: `72,5` nem compila.
 
-### Exemplos de uso
+### Exemplo
 
 A ficha de uma academia: idade, altura, peso e plano. Cada dado vira uma
-caixinha com tipo, tamanho e endereço; depois o peso recebe um valor novo:
+caixinha com tipo, tamanho e endereço. Depois o peso recebe um valor novo:
 
 <p align="center"><img src="material/0002-ideia.svg" alt="Diagrama da ideia: Variáveis" width="858"></p>
 
@@ -466,84 +400,14 @@ int main(void) {
 // Bytes: 4, 4, 8, 1
 ```
 
-O caminho é sequência pura: criar as variáveis e depois trocar o peso.
+O caminho é uma sequência só: criar as variáveis e depois trocar o peso.
 
 <p align="center"><img src="material/0002-fluxograma.svg" alt="Fluxograma: Variáveis" width="1184"></p>
 
-**Exemplo A003 · A cópia que não acompanha e o float que arredonda**
+Mais exemplos para rodar:
 
-```c
-#include <stdio.h>
-
-int main(void) {
-    // = copia o VALOR: depois disso, as duas variáveis seguem separadas
-    int pao_manha = 40;
-    int pao_tarde = pao_manha;  // a tarde começa com uma cópia: 40
-    pao_manha = 25;             // mudar uma não mexe na outra
-    printf("Pães de manhã: %d, de tarde: %d\n", pao_manha, pao_tarde);
-
-    // várias variáveis do mesmo tipo numa linha, separadas por vírgula
-    char fila = 'C', caixa = '3';
-    printf("Fila %c, caixa %c\n", fila, caixa);
-
-    // o float guarda uns 7 dígitos; o double, uns 15
-    float premio_float = 12345678.9;
-    double premio_double = 12345678.9;
-    printf("Prêmio no float:  %.1f\n", premio_float);
-    printf("Prêmio no double: %.1f\n", premio_double);
-    return 0;
-}
-// Saída:
-// Pães de manhã: 25, de tarde: 40
-// Fila C, caixa 3
-// Prêmio no float:  12345679.0
-// Prêmio no double: 12345678.9
-//
-// O 12345678.9 tem 9 dígitos: o float não dá conta e guarda o valor mais
-// perto que ele consegue representar. Dinheiro e medidas: use double.
-```
-
-```bash
-gcc ~/LPEDC/material/A003.c -o ~/LPEDC/material/A003 && ~/LPEDC/material/A003
-```
-
-**Exemplo A004 · Onde moram as variáveis**
-
-```c
-#include <stdio.h>
-
-// Cada variável ocupa alguns bytes seguidos da memória. O endereço (&nome)
-// é o número do primeiro desses bytes. O %p mostra endereços em hexadecimal.
-int main(void) {
-    char plano = 'B';
-    int idade = 25;
-    double peso = 72.5;
-
-    printf("plano: %zu byte  em %p\n", sizeof plano, (void *)&plano);
-    printf("idade: %zu bytes em %p\n", sizeof idade, (void *)&idade);
-    printf("peso:  %zu bytes em %p\n", sizeof peso, (void *)&peso);
-
-    printf("int: %zu, float: %zu, double: %zu, char: %zu\n",
-           sizeof(int), sizeof(float), sizeof(double), sizeof(char));
-    return 0;
-}
-// Saída (os endereços mudam a cada execução):
-// plano: 1 byte  em 0x7f2e53c00020
-// idade: 4 bytes em 0x7f2e53c00030
-// peso:  8 bytes em 0x7f2e53c00040
-// int: 4, float: 4, double: 8, char: 1
-//
-// Com o rodar, o AddressSanitizer deixa uma folga entre as variáveis para
-// flagrar quem escreve fora do lugar. Sem ele, elas ficam coladas:
-//   gcc A004.c -o a && ./a
-//   plano: 1 byte  em 0x7ffccb532f1b
-//   idade: 4 bytes em 0x7ffccb532f1c     (logo depois do plano)
-//   peso:  8 bytes em 0x7ffccb532f20     (4 bytes depois da idade)
-```
-
-```bash
-gcc ~/LPEDC/material/A004.c -o ~/LPEDC/material/A004 && ~/LPEDC/material/A004
-```
+- [`A003.c`](material/A003.c): A cópia que não acompanha e o float que arredonda
+- [`A004.c`](material/A004.c): Onde moram as variáveis
 
 ### Exercícios
 
@@ -630,10 +494,10 @@ B
 
 ### Conceito
 
-Toda variável tem um tamanho fixo, e um tamanho fixo tem um teto. Se o
-número que você quer guardar não cabe, o C não aumenta a variável: ele
-guarda só o pedaço que cabe e segue em frente, muitas vezes sem avisar.
-Para escolher o tipo certo, você precisa saber como o número fica na
+Toda variável tem um tamanho fixo, e tamanho fixo quer dizer que existe um
+limite. Se o número que você quer guardar não cabe, o C não aumenta a
+variável. Ele guarda só o pedaço que cabe e segue em frente, muitas vezes sem
+avisar. Para escolher o tipo certo, você precisa saber como o número fica na
 memória e até onde cada tipo vai.
 
 Pense no odômetro de um carro antigo, com cinco rodinhas de 0 a 9. Ele mede
@@ -643,9 +507,9 @@ número novo. A memória do computador funciona do mesmo jeito, só que as
 rodinhas têm duas posições em vez de dez.
 
 Cada rodinha é um **bit**, uma chave que vale 0 ou 1. Oito bits formam um
-**byte**. Com `n` bits cabem 2ⁿ combinações diferentes, então um byte guarda
-256 valores, de 0 a 255 (FEOFILOFF, 2009, ap. C). Dois bytes guardam 65.536
-valores; quatro bytes, mais de 4 bilhões.
+**byte**. Com `n` bits cabem 2ⁿ combinações diferentes. Por isso um byte
+guarda 256 valores, de 0 a 255 (FEOFILOFF, 2009, ap. C). Dois bytes guardam
+65.536 valores. Quatro bytes guardam mais de 4 bilhões.
 
 O inteiro fica na memória em **binário**, a base 2. Na base 10, cada casa
 vale dez vezes a casa da direita (unidade, dezena, centena). Na base 2, cada
@@ -658,24 +522,26 @@ ler um binário, some as casas que têm 1: `00001101` é 8 + 4 + 1 = 13
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | vale | 128 | 64 | 32 | 16 | 8 | 4 | 2 | 1 |
 
-Escrever binário cansa, então se usa uma abreviação: o **hexadecimal**, a
-base 16. Os dígitos vão de 0 a 9 e depois de A (10) a F (15). Cada dígito
-hexa equivale a exatamente 4 bits, e um byte cabe em dois dígitos:
-`1111 1111` é `FF`. No C, um número em hexadecimal começa com `0x`, e
-`0xFF` vale 255 (DEITEL; DEITEL, 2011).
+Escrever em binário cansa, então existe uma forma abreviada: o
+**hexadecimal**, a base 16. Os dígitos vão de 0 a 9 e depois de A (10) a
+F (15). Cada dígito hexadecimal equivale a exatamente 4 bits. Por isso um byte
+cabe em dois dígitos: `1111 1111` é `FF`. No C, um número em hexadecimal
+começa com `0x`, e `0xFF` vale 255 (DEITEL; DEITEL, 2011).
 
-Faltam os negativos. O C guarda os inteiros com sinal em **complemento de dois**:
-o bit mais à esquerda pesa negativo. Num byte, ele vale -128 em vez de +128.
-Assim, `10000000` é -128 e `11111111` é -128 + 127 = -1 (FEOFILOFF, 2009,
-ap. C). Isso explica por que a faixa é assimétrica: há um negativo a mais,
--128 a 127. E mostra que o mesmo byte `0xFF` vale 255 num `unsigned char` e
--1 num `char`. Os bits são iguais; o tipo decide como lê-los.
+Faltam os negativos. O C guarda os inteiros com sinal em **complemento de
+dois**. Nesse formato, o bit mais à esquerda vale um número negativo. Num
+byte, ele vale -128 em vez de +128. Assim, `10000000` é -128 e `11111111` é
+-128 + 127 = -1 (FEOFILOFF, 2009, ap. C). É por isso que a faixa não é igual
+dos dois lados: ela vai de -128 a 127, com um negativo a mais. É por isso
+também que o mesmo byte `0xFF` vale 255 num `unsigned char` e -1 num `char`.
+Os bits são iguais. O tipo decide como ler esses bits.
 
-O tamanho do tipo decide a sua **faixa**, o menor e o maior valor que ele
-guarda. Os **modificadores** ajustam o `int`: `short` usa menos bytes,
-`long` e `long long` usam mais, e `unsigned` troca os negativos por mais
-positivos, quase o dobro (BACKES, 2013). Sem modificador o tipo tem sinal:
-`int` e `signed int` são o mesmo tipo. Num PC Linux de 64 bits:
+O tamanho do tipo decide a **faixa** dele, quer dizer, o menor e o maior
+valor que ele guarda. Os **modificadores** ajustam o `int`. O `short` usa
+menos bytes. O `long` e o `long long` usam mais. O `unsigned` troca os
+negativos por mais positivos, quase o dobro (BACKES, 2013). Sem modificador o
+tipo tem sinal: `int` e `signed int` são o mesmo tipo. Num PC Linux de 64
+bits:
 
 | Tipo (PC Linux 64 bits) | Bytes | Faixa |
 | --- | --- | --- |
@@ -690,16 +556,16 @@ Esses números valem para essa máquina, não para todas. O padrão do C só
 garante tamanhos **mínimos**: o `int` pode ter 2 bytes num
 microcontrolador, e o `long` tem 4 bytes no Windows. Por isso existem dois
 cabeçalhos (ISO/IEC, 2018). O **`<limits.h>`** traz os limites reais da
-máquina em que o programa compila, como `INT_MAX` e `USHRT_MAX`. O
+máquina em que o programa é compilado, como `INT_MAX` e `USHRT_MAX`. O
 **`<stdint.h>`** traz tipos com o tamanho exato no nome: `int8_t`,
 `uint16_t`, `int32_t`, `int64_t`.
 
 Passar do limite do tipo se chama **overflow**, ou estouro. Num tipo
 `unsigned`, o C garante o comportamento do odômetro: o valor dá a volta e
-recomeça do zero. Um `unsigned short` em 65.535 tem os 16 bits ligados;
-somar 1 pede um 17º bit, que não existe, e o resultado vira 0. Num tipo com
-sinal, o padrão não promete nada: o estouro é **comportamento indefinido**,
-e o programa pode fazer qualquer coisa (ISO/IEC, 2018).
+recomeça do zero. Um `unsigned short` em 65.535 tem os 16 bits ligados.
+Somar 1 pede um 17º bit, que não existe, e o resultado vira 0. Num tipo com
+sinal, o padrão não promete nada. O estouro é **comportamento indefinido**,
+quer dizer, o programa pode fazer qualquer coisa (ISO/IEC, 2018).
 
 > [!WARNING]
 > Estouro em tipo com sinal não dá a volta com garantia:
@@ -707,7 +573,7 @@ e o programa pode fazer qualquer coisa (ISO/IEC, 2018).
 > -2147483648, mas não conte com isso. Com as flags de estudo, o gcc acusa
 > `signed integer overflow`. Escolha um tipo que caiba.
 
-### Exemplos de uso
+### Exemplo
 
 A catraca de um estádio conta torcedores num `unsigned short` (16 bits). No
 65.536º torcedor, o bit de cima não cabe e o painel volta a zero:
@@ -737,92 +603,15 @@ int main(void) {
 // Público: 78838 (o int vai até 2147483647)
 ```
 
-Quem decide "cabe em 16 bits?" é o hardware; se não cabe, guarda só os 16
+Quem decide "cabe em 16 bits?" é o hardware. Se não cabe, ele guarda só os 16
 bits de baixo, sem avisar:
 
 <p align="center"><img src="material/0003-fluxograma.svg" alt="Fluxograma: Tipos e limites" width="430"></p>
 
-**Exemplo A005 · O mesmo byte lido de dois jeitos**
+Mais exemplos para rodar:
 
-```c
-#include <stdio.h>
-#include <stdint.h>
-
-int main(void) {
-    // o freezer marca -10 °C e guarda a temperatura num byte com sinal
-    int8_t freezer = -10;
-    printf("Freezer: %d °C\n", freezer);
-
-    // o painel recebe os MESMOS 8 bits, mas lê como byte sem sinal
-    uint8_t byte_no_cabo = freezer;
-    printf("No cabo: 0x%X, que sem sinal vale %d\n", byte_no_cabo, byte_no_cabo);
-
-    // a faixa de cada um: 256 combinações nos dois, deslocadas
-    printf("int8_t:  %d a %d\n", INT8_MIN, INT8_MAX);
-    printf("uint8_t: 0 a %d\n", UINT8_MAX);
-
-    // -10 e 246 completam juntos 256 (2 elevado a 8)
-    printf("%d + %d = %d\n", byte_no_cabo, 10, byte_no_cabo + 10);
-    return 0;
-}
-// Saída:
-// Freezer: -10 °C
-// No cabo: 0xF6, que sem sinal vale 246
-// int8_t:  -128 a 127
-// uint8_t: 0 a 255
-// 246 + 10 = 256
-//
-// Os bits são 1111 0110 nos dois casos. O tipo decide se o bit de cima
-// vale +128 (sem sinal: 246) ou -128 (com sinal: -128 + 118 = -10).
-```
-
-```bash
-gcc ~/LPEDC/material/A005.c -o ~/LPEDC/material/A005 && ~/LPEDC/material/A005
-```
-
-**Exemplo A006 · A tabela de tamanhos e limites desta máquina**
-
-```c
-#include <stdio.h>
-#include <limits.h>
-#include <stdint.h>
-
-// Cada tipo tem o seu código no printf: %d (int), %u (unsigned),
-// %ld (long), %lld (long long), %llu (unsigned long long).
-int main(void) {
-    printf("char:      %zu byte,  %d a %d\n", sizeof(char), CHAR_MIN, CHAR_MAX);
-    printf("u. char:   %zu byte,  0 a %d\n", sizeof(unsigned char), UCHAR_MAX);
-    printf("short:     %zu bytes, %d a %d\n", sizeof(short), SHRT_MIN, SHRT_MAX);
-    printf("int:       %zu bytes, %d a %d\n", sizeof(int), INT_MIN, INT_MAX);
-    printf("u. int:    %zu bytes, 0 a %u\n", sizeof(unsigned int), UINT_MAX);
-    printf("long:      %zu bytes, até %ld\n", sizeof(long), LONG_MAX);
-    printf("long long: %zu bytes, até %lld\n", sizeof(long long), LLONG_MAX);
-
-    // stdint.h: o número de bits está no nome do tipo
-    printf("int8_t: %zu, uint16_t: %zu, int32_t: %zu, int64_t: %zu bytes\n",
-           sizeof(int8_t), sizeof(uint16_t), sizeof(int32_t), sizeof(int64_t));
-    printf("uint64_t vai até %llu\n", (unsigned long long)UINT64_MAX);
-
-    // hexadecimal no código: 0x na frente; cada dígito vale 4 bits
-    printf("0xFF = %d, 0xFFFF = %d, 0x7FFFFFFF = %d\n", 0xFF, 0xFFFF, 0x7FFFFFFF);
-    return 0;
-}
-// Saída (num PC Linux de 64 bits):
-// char:      1 byte,  -128 a 127
-// u. char:   1 byte,  0 a 255
-// short:     2 bytes, -32768 a 32767
-// int:       4 bytes, -2147483648 a 2147483647
-// u. int:    4 bytes, 0 a 4294967295
-// long:      8 bytes, até 9223372036854775807
-// long long: 8 bytes, até 9223372036854775807
-// int8_t: 1, uint16_t: 2, int32_t: 4, int64_t: 8 bytes
-// uint64_t vai até 18446744073709551615
-// 0xFF = 255, 0xFFFF = 65535, 0x7FFFFFFF = 2147483647
-```
-
-```bash
-gcc ~/LPEDC/material/A006.c -o ~/LPEDC/material/A006 && ~/LPEDC/material/A006
-```
+- [`A005.c`](material/A005.c): O mesmo byte lido de dois jeitos
+- [`A006.c`](material/A006.c): A tabela de tamanhos e limites desta máquina
 
 ### Exercícios
 
@@ -903,29 +692,29 @@ int64_t vai até 9223372036854775807
 
 Imagine a tarifa do ônibus escrita à mão em dez lugares do sistema: no
 letreiro, no cálculo de ida e volta, no recibo, no relatório. Em janeiro ela
-sobe de R$ 4,40 para R$ 4,90, e alguém precisa caçar os dez lugares. Se
-esquecer um, o recibo mostra um preço e o relatório outro. O jeito certo é
-escrever o valor **uma vez só**, com um nome, e usar o nome no resto do
-código.
+sobe de R$ 4,40 para R$ 4,90, e alguém precisa achar os dez lugares. Se
+esquecer um, o recibo mostra um preço e o relatório mostra outro. O jeito
+certo é escrever o valor **uma vez só**, com um nome, e usar o nome no resto
+do código.
 
-Antes de dar nome a um valor, repare em como você o escreve. Todo valor
-escrito direto no código é um **literal**, e o jeito de escrever decide o
-tipo dele: `101` é `int`, `4.90` é `double` e `4.90f` é `float`
-(BACKES, 2013, cap. 2). Isso importa porque o tipo do literal entra nas
-contas. Sem nenhuma marca, todo número com ponto é `double`; o sufixo `f`
-pede um `float`.
+Antes de dar nome a um valor, veja como você escreve esse valor. Todo valor
+escrito direto no código é um **literal**. O jeito de escrever decide o tipo
+dele: `101` é `int`, `4.90` é `double` e `4.90f` é `float` (BACKES, 2013,
+cap. 2). Isso importa porque o tipo do literal entra nas contas. Sem nenhuma
+marca, todo número com ponto é `double`. O sufixo `f` pede um `float`.
 
 Os inteiros também aceitam marcas. Os sufixos `L`, `LL` e `U` pedem `long`,
-`long long` e `unsigned`, e o prefixo muda a base: `0x1F` é hexadecimal e
-vale 31; `017`, com zero à esquerda, é **octal**, base 8, e vale 15. Já
-`1.5e3` é notação científica, 1,5 × 10³ = 1500 (KERNIGHAN; RITCHIE, 1988,
-cap. 2). O zero à esquerda é uma armadilha: quem escreve `017` pensando em
-dezessete leva quinze.
+`long long` e `unsigned`. O prefixo muda a base. `0x1F` é hexadecimal e vale
+31. `017`, com zero à esquerda, é **octal**, quer dizer, base 8, e vale 15.
+Já `1.5e3` é notação científica: 1,5 × 10³ = 1500 (KERNIGHAN; RITCHIE, 1988,
+cap. 2). Cuidado com o zero à esquerda: quem escreve `017` pensando em
+dezessete guarda quinze.
 
-Aspas simples e duplas também não são a mesma coisa. `'A'` é um caractere,
-e no C ele vale o seu código numérico, 65. `"A"` é um texto: a letra
-seguida de um byte zero, que marca o fim do texto (DEITEL; DEITEL, 2011).
-Por isso `sizeof("A")` vale 2 e `sizeof('A')` vale 4, o tamanho de um `int`.
+Aspas simples e aspas duplas também não são a mesma coisa. `'A'` é um
+caractere, e no C ele vale o código numérico dele, 65. `"A"` é um texto: a
+letra seguida de um byte zero, que marca o fim do texto (DEITEL; DEITEL,
+2011). Por isso `sizeof("A")` vale 2, que são a letra e o byte zero. Já
+`sizeof('A')` vale 4, o tamanho de um `int`.
 
 | Literal | Tipo | Observação |
 | --- | --- | --- |
@@ -939,24 +728,24 @@ Por isso `sizeof("A")` vale 2 e `sizeof('A')` vale 4, o tamanho de um `int`.
 | `"A"` | texto | aspas duplas: `'A'` seguido do byte zero |
 
 O C tem dois jeitos de dar nome a um valor fixo. O primeiro é o
-**`#define`**, uma ordem para o pré-processador, a etapa que roda antes da
-compilação (assunto 0001). Ele faz um "localizar e substituir" no texto do código:
-com `#define TARIFA 4.90`, cada `TARIFA` vira `4.90`, e o compilador nem
-chega a ver o nome (BACKES, 2013, cap. 2). Como é só troca de texto, o
-`#define` não tem tipo e não ocupa memória. Por convenção o nome vai em
-MAIÚSCULAS, e a linha não leva `=` nem `;`.
+**`#define`**. Ele é uma ordem para o pré-processador, a etapa que roda antes
+da compilação (assunto 0001). O pré-processador faz um "localizar e
+substituir" no texto do código. Com `#define TARIFA 4.90`, cada `TARIFA` vira
+`4.90`, e o compilador nem chega a ver o nome (BACKES, 2013, cap. 2). Como é
+só troca de texto, o `#define` não tem tipo e não ocupa memória. Por
+convenção o nome vai em MAIÚSCULAS, e a linha não leva `=` nem `;`.
 
 O segundo é o **`const`**. Ele cria uma variável de verdade, com tipo,
 endereço e tamanho, mas **só de leitura**: `const int linha = 101;`. Você
-pode ver o endereço com `&linha`, e `sizeof linha` vale 4. Qualquer tentativa
-de mudar o valor depois é erro de compilação, e por isso o valor tem de vir
-na própria declaração (BACKES, 2013, cap. 2).
+pode ver o endereço com `&linha`, e `sizeof linha` vale 4. Tentar mudar o
+valor depois é erro de compilação. Por isso o valor tem de vir na própria
+declaração (BACKES, 2013, cap. 2).
 
-Por fim, dentro das aspas a barra invertida tem papel especial: ela inicia
-uma **sequência de escape**, um jeito de escrever um caractere que não dá
-para digitar direto no texto. O `\n` pula linha, o `\t` é uma tabulação, o
-`\"` põe aspas dentro do texto, o `\\` é a própria barra e o `\0` é o byte
-zero. O `%` não é escape; para mostrá-lo no `printf`, escreva `%%`
+Por fim, dentro das aspas a barra invertida tem um papel especial. Ela começa
+uma **sequência de escape**, que é um jeito de escrever um caractere que não
+dá para digitar direto no texto. O `\n` pula linha. O `\t` é uma tabulação. O
+`\"` põe aspas dentro do texto. O `\\` é a própria barra. O `\0` é o byte
+zero. O `%` não é escape: para mostrar um `%` no `printf`, escreva `%%`
 (DEITEL; DEITEL, 2011, cap. 9).
 
 > [!WARNING]
@@ -965,11 +754,11 @@ zero. O `%` não é escape; para mostrá-lo no `printf`, escreva `%%`
 > `#define TARIFA = 4.90`, vira `2 * = 4.90`. O erro aparece na linha em que
 > o nome é **usado**, não na do `#define`.
 
-### Exemplos de uso
+### Exemplo
 
-A tarifa do ônibus aparece em vários lugares do sistema e muda todo ano: fica
-escrita uma vez só, com nome. O pré-processador troca `TARIFA` e `EMPRESA`
-pelos valores; a `linha` é uma caixinha com cadeado:
+A tarifa do ônibus aparece em vários lugares do sistema e muda todo ano. Por
+isso ela fica escrita uma vez só, com nome. O pré-processador troca `TARIFA`
+e `EMPRESA` pelos valores. A `linha` é uma caixinha com cadeado:
 
 <p align="center"><img src="material/0004-ideia.svg" alt="Diagrama da ideia: Constantes" width="858"></p>
 
@@ -995,91 +784,15 @@ int main(void) {
 // Ida e volta: R$ 9.80
 ```
 
-A troca de texto acontece na compilação; o executável já nasce só com os
+A troca de texto acontece na compilação. O executável já sai só com os
 números:
 
 <p align="center"><img src="material/0004-fluxograma.svg" alt="Fluxograma: Constantes" width="1240"></p>
 
-**Exemplo A007 · Uma constante feita de outras**
+Mais exemplos para rodar:
 
-```c
-#include <stdio.h>
-
-#define TARIFA_CHEIA 4.90
-#define DESCONTO_ESTUDANTE 0.5                          // estudante paga meia
-#define TARIFA_MEIA (TARIFA_CHEIA * DESCONTO_ESTUDANTE) // um #define usando outros
-#define CIDADE "Belo Horizonte"
-
-int main(void) {
-    const double recarga = 50.00; // const: tem tipo, tamanho e endereço
-
-    printf("Ônibus de " CIDADE "\n"); // textos lado a lado viram um só
-    printf("Inteira: R$ %.2f\n", TARIFA_CHEIA);
-    printf("Meia:    R$ %.2f\n", TARIFA_MEIA);
-    printf("Recarga: R$ %.2f\n", recarga);
-
-    // o literal tem tamanho, decidido pelo jeito de escrever
-    printf("recarga: %zu bytes; 4.90: %zu; 4.90f: %zu\n",
-           sizeof recarga, sizeof 4.90, sizeof 4.90f);
-    return 0;
-}
-// Saída:
-// Ônibus de Belo Horizonte
-// Inteira: R$ 4.90
-// Meia:    R$ 2.45
-// Recarga: R$ 50.00
-// recarga: 8 bytes; 4.90: 8; 4.90f: 4
-//
-// Veja o que o compilador recebe: gcc -E A007.c | tail -14
-// A linha do printf vira "Ônibus de " "Belo Horizonte" "\n" e a meia vira
-// (4.90 * 0.5): os parênteses do #define TARIFA_MEIA vão junto.
-```
-
-```bash
-gcc ~/LPEDC/material/A007.c -o ~/LPEDC/material/A007 && ~/LPEDC/material/A007
-```
-
-**Exemplo A008 · Escapes e literais em várias bases**
-
-```c
-#include <stdio.h>
-
-int main(void) {
-    // \t: tabulação (pula para a próxima coluna de 8 em 8)
-    printf("Item\tQtd\n");
-    printf("Pão\t10\n");
-    printf("Leite\t2\n");
-
-    // \\ e \": a barra e as aspas dentro do texto
-    printf("Arquivo: C:\\fotos\\praia.jpg\n");
-    printf("Ela disse: \"Pix feito!\"\n");
-    printf("Desconto de 15%%\n"); // %% mostra um %
-
-    // o mesmo número escrito em três bases
-    printf("%d %d %d\n", 31, 0x1F, 037);
-
-    // um caractere é um número: o código na tabela ASCII
-    printf("%c = %d, %c = %d\n", 'A', 'A', '0', '0');
-
-    // notação científica: 1.5e3 é 1,5 x 10 elevado a 3
-    printf("%.1f\n", 1.5e3);
-    return 0;
-}
-// Saída (o \t alinha "Qtd", "10" e "2" na coluna 9):
-// Item    Qtd
-// Pão     10
-// Leite   2
-// Arquivo: C:\fotos\praia.jpg
-// Ela disse: "Pix feito!"
-// Desconto de 15%
-// 31 31 31
-// A = 65, 0 = 48
-// 1500.0
-```
-
-```bash
-gcc ~/LPEDC/material/A008.c -o ~/LPEDC/material/A008 && ~/LPEDC/material/A008
-```
+- [`A007.c`](material/A007.c): Uma constante feita de outras
+- [`A008.c`](material/A008.c): Escapes e literais em várias bases
 
 ### Exercícios
 
@@ -1172,13 +885,13 @@ a\n b
 ### Conceito
 
 Até aqui o programa calcula, mas quem usa só enxerga o que aparece na tela. O
-`printf` é a ponte entre a memória e o terminal: ele pega valores que estão em
-variáveis e os escreve como texto. A graça é que você não escreve o texto
-pronto. Você escreve um **molde** e diz o que vai em cada lacuna.
+`printf` liga a memória ao terminal: ele pega valores que estão em variáveis
+e escreve esses valores como texto. Você não escreve o texto pronto. Você
+escreve um **molde** e diz o que vai em cada lacuna.
 
 Pense num formulário de papel: "Nome: ______  Idade: ___". O formulário já
-traz o texto fixo e reserva os espaços; quem preenche só põe os dados. No
-`printf` o formulário é o primeiro argumento, a **string de formato**, e cada
+traz o texto fixo e deixa os espaços. Quem preenche só põe os dados. No
+`printf` o formulário é o primeiro argumento, a **string de formato**. Cada
 lacuna é um **especificador**, que começa com `%`. Os argumentos que vêm
 depois preenchem as lacunas **na ordem**: o primeiro valor vai no primeiro
 `%`, o segundo no segundo, e assim por diante (BACKES, 2013, cap. 2).
@@ -1188,12 +901,12 @@ printf("Idade: %d anos, altura: %.2f m\n", 34, 1.72);
 // Idade: 34 anos, altura: 1.72 m
 ```
 
-A letra depois do `%` diz **como ler** o valor. `%d` lê um inteiro e o mostra
-em decimal; `%f` lê um real; `%c`, um caractere; `%s`, um texto. Isso importa
-porque o `printf` não sabe o tipo das variáveis que você passou: ele só
-recebe bytes e confia no molde para interpretá-los. Um detalhe dessa
-passagem: todo `float` chega ao `printf` convertido em `double`, e é por isso
-que o mesmo `%f` serve para os dois (LINUX MAN-PAGES PROJECT, s.d.). A tabela reúne as
+A letra depois do `%` diz **como ler** o valor. `%d` lê um inteiro e mostra
+em decimal. `%f` lê um real. `%c` lê um caractere. `%s` lê um texto. Isso
+importa porque o `printf` não sabe o tipo das variáveis que você passou. Ele
+só recebe bytes e confia no molde para saber o que eles são. Um detalhe: todo
+`float` chega ao `printf` já convertido em `double`. É por isso que o mesmo
+`%f` serve para os dois (LINUX MAN-PAGES PROJECT, s.d.). A tabela junta as
 letras que você vai usar no curso:
 
 | Especificador | Mostra | Exemplo | Sai |
@@ -1210,43 +923,43 @@ letras que você vai usar no curso:
 | `%%` | o próprio `%` | `printf("10%%")` | `10%` |
 
 Só a letra já resolve a maior parte dos casos. Para alinhar colunas ou
-controlar casas decimais, cabem ajustes entre o `%` e a letra, sempre nesta
-ordem: `%[flags][largura][.precisão]letra` (LINUX MAN-PAGES PROJECT, s.d.). Vale ler um por
-vez.
+escolher as casas decimais, você põe ajustes entre o `%` e a letra, sempre
+nesta ordem: `%[flags][largura][.precisão]letra` (LINUX MAN-PAGES PROJECT,
+s.d.). Os próximos parágrafos explicam um ajuste por vez.
 
 A **largura** é o número **mínimo** de caracteres que o valor ocupa. Se o
 valor for menor, o `printf` completa com espaços à esquerda, e o número fica
 encostado à direita: `%6d` de 42 sai `    42` (quatro espaços e o 42). Se o
-valor for maior que a largura, ele sai inteiro; a largura nunca corta nada
+valor for maior que a largura, ele sai inteiro. A largura nunca corta nada
 (DEITEL; DEITEL, 2011, cap. 9). Um cuidado com acentos: a largura conta
-**bytes**, e no UTF-8 o `ã` ocupa dois. `"Feijão"` tem 6 letras e 7 bytes,
-então numa coluna `%-10s` ele parece uma casa mais curto que `"Arroz"`.
+**bytes**, e no UTF-8 o `ã` ocupa dois. `"Feijão"` tem 6 letras e 7 bytes.
+Por isso, numa coluna `%-10s`, ele parece uma casa mais curto que `"Arroz"`.
 
 As **flags** mudam o preenchimento. O `-` encosta o valor à esquerda e põe
-os espaços depois (`%-6d` sai `42    `); o `0` troca os espaços por zeros
-(`%06d` sai `000042`); o `+` mostra o sinal mesmo quando o número é positivo
+os espaços depois (`%-6d` sai `42    `). O `0` troca os espaços por zeros
+(`%06d` sai `000042`). O `+` mostra o sinal mesmo quando o número é positivo
 (DEITEL; DEITEL, 2011, cap. 9).
 
 A **precisão** vem depois de um ponto. Num real, ela é o número de casas
-decimais: `%.2f` de 3.14159 sai `3.14`. Num texto, é o máximo de caracteres:
-`%.3s` de `"Brasil"` sai `Bra`. A precisão **arredonda só na tela**: `%.2f`
-de 7.499 mostra `7.50`, mas a variável continua valendo 7.499 na memória
-(DEITEL; DEITEL, 2011, cap. 9). O cálculo seguinte usa o valor completo, não
-o que você viu.
+decimais: `%.2f` de 3.14159 sai `3.14`. Num texto, ela é o máximo de
+caracteres: `%.3s` de `"Brasil"` sai `Bra`. A precisão **arredonda só na
+tela**: `%.2f` de 7.499 mostra `7.50`, mas a variável continua valendo 7.499
+na memória (DEITEL; DEITEL, 2011, cap. 9). A conta seguinte usa o valor
+completo, não o que você viu.
 
 Por fim, o `printf` escreve na **saída padrão**, o `stdout`, que normalmente
 é o terminal. No módulo 09, o `fprintf` usa o mesmo molde para escrever num
-arquivo, então tudo o que você aprende aqui vale lá também
+arquivo. Então tudo o que você aprende aqui vale lá também
 (DEITEL; DEITEL, 2011, cap. 9).
 
 > [!WARNING]
 > O `printf` **confia** no formato. Se a letra não combina com o tipo do
 > valor, ele lê os bytes do jeito errado: `printf("%d", 9.90)` não mostra 9
 > nem 10, mostra lixo. O `-Wall` avisa (`format '%d' expects argument of type
-> 'int'`); nunca ignore. E no `printf` não vai `&`: ele quer o valor, não o
-> endereço.
+> 'int'`). Nunca ignore esse aviso. E no `printf` não vai `&`: ele quer o
+> valor, não o endereço.
 
-### Exemplos de uso
+### Exemplo
 
 O cupom do mercado sai com colunas alinhadas. Na linha do arroz, `%-10s`
 reserva 10 casas para o nome, `%3d` reserva 3 para a quantidade e `%9.2f`
@@ -1278,81 +991,10 @@ um número em cada linha:
 
 <p align="center"><img src="material/0005-fluxograma.svg" alt="Fluxograma: printf" width="1022"></p>
 
-**Exemplo A009 · O extrato que corta o nome comprido**
+Mais exemplos para rodar:
 
-```c
-#include <stdio.h>
-
-int main(void) {
-    // zeros à esquerda: o número da conta tem sempre 6 dígitos
-    printf("Conta %06d-%d\n", 4521, 7);
-
-    // %-14.14s: coluna de 14 casas e, se o texto for maior, corta em 14
-    // %+9.2f: sinal sempre, para entrada e saída ficarem claras
-    printf("%-14.14s %+9.2f\n", "Pix recebido de Mariana", 250.00);
-    printf("%-14.14s %+9.2f\n", "Mercado", -87.35);
-    printf("%-14.14s %+9.2f\n", "Conta de luz da casa", -142.10);
-    printf("%-14s %9.2f\n", "Saldo", 20.55);
-
-    // o mesmo valor com precisões diferentes: só a tela muda
-    double juros = 0.0875;
-    printf("Juros: %.1f%% ou %.3f%%\n", juros * 100, juros * 100);
-    return 0;
-}
-// Saída:
-// Conta 004521-7
-// Pix recebido d   +250.00
-// Mercado           -87.35
-// Conta de luz d   -142.10
-// Saldo              20.55
-// Juros: 8.8% ou 8.750%
-```
-
-```bash
-gcc ~/LPEDC/material/A009.c -o ~/LPEDC/material/A009 && ~/LPEDC/material/A009
-```
-
-**Exemplo A010 · O mesmo valor em vários formatos**
-
-```c
-#include <stdio.h>
-
-int main(void) {
-    int n = 255;
-    double preco = 3.14159;
-    char letra = 'A';
-
-    // inteiros: largura, alinhamento, zeros, sinal e outras bases
-    printf("[%d] [%6d] [%-6d] [%06d] [%+d]\n", n, n, n, n, n);
-    printf("hexa: %x %X %#x   octal: %o\n", n, n, n, n);
-
-    // reais: casas decimais, largura, científica e o "mais curto"
-    printf("[%f] [%.2f] [%8.3f] [%e] [%g]\n", preco, preco, preco, preco, preco);
-
-    // caractere e texto (com precisão, o texto é cortado)
-    printf("[%c] [%d] [%s] [%.4s] [%8s]\n", letra, letra, "Brasil", "Brasil", "Brasil");
-
-    // o endereço de uma variável e o próprio %
-    printf("n mora em %p; 100%% certo\n", (void *)&n);
-
-    // o printf devolve quantos bytes escreveu
-    int bytes = printf("Olá\n");
-    printf("O printf anterior escreveu %d bytes\n", bytes);
-    return 0;
-}
-// Saída (o endereço muda a cada execução):
-// [255] [   255] [255   ] [000255] [+255]
-// hexa: ff FF 0xff   octal: 377
-// [3.141590] [3.14] [   3.142] [3.141590e+00] [3.14159]
-// [A] [65] [Brasil] [Bras] [  Brasil]
-// n mora em 0x7f1c2a400020; 100% certo
-// Olá
-// O printf anterior escreveu 5 bytes
-```
-
-```bash
-gcc ~/LPEDC/material/A010.c -o ~/LPEDC/material/A010 && ~/LPEDC/material/A010
-```
+- [`A009.c`](material/A009.c): O extrato que corta o nome comprido
+- [`A010.c`](material/A010.c): O mesmo valor em vários formatos
 
 ### Exercícios
 
@@ -1420,35 +1062,36 @@ Teste também com vermelho 0, verde 8 e azul 15: a saída tem de ser
 
 ### Conceito
 
-Até aqui os programas só falavam: todo valor estava escrito no código. Um
-programa útil também precisa **ouvir**. No modelo entrada → processamento →
-saída, falta a entrada, e a forma mais simples de entrada é o teclado. Quem
-faz esse papel no C é o `scanf`, o espelho do `printf`.
+Até aqui os programas só mostravam coisas: todo valor estava escrito no
+código. Um programa útil também precisa **receber** dados. No modelo entrada
+→ processamento → saída, falta a entrada, e a entrada mais simples é o
+teclado. No C, quem lê o teclado é o `scanf`. Ele faz o caminho contrário do
+`printf`.
 
-Pense no app do banco quando você agenda um Pix. Ele pergunta o valor, você
-digita R$ 150,75; pergunta o dia, você digita 12. O app pega o que você
-digitou e guarda cada coisa no seu campo. O **`scanf`** faz o mesmo: o
-primeiro argumento, o formato, diz o que esperar, e os argumentos seguintes
+Pense no app do banco quando você agenda um Pix. Ele pergunta o valor, e você
+digita R$ 150,75. Ele pergunta o dia, e você digita 12. O app pega o que você
+digitou e guarda cada coisa no campo certo. O **`scanf`** faz o mesmo. O
+primeiro argumento, o formato, diz o que esperar. Os argumentos seguintes
 dizem **onde guardar** cada valor lido (BACKES, 2013, cap. 2).
 
 ```c
 scanf("%d", &dia);
 ```
 
-O `&` antes do nome é a peça nova. Ele dá o **endereço** da variável, o
-lugar exato da memória em que ela mora (assunto 0002). O `scanf` não quer o valor
-de `dia`, que ainda é lixo; quer saber em que bytes escrever o número
-digitado. Por isso o `&` vai em toda variável simples no `scanf` e nunca no
-`printf`, que só precisa do valor para mostrar (DEITEL; DEITEL, 2011,
-cap. 9).
+O `&` antes do nome é a novidade. Ele dá o **endereço** da variável, quer
+dizer, o lugar exato da memória em que ela fica (assunto 0002). O `scanf` não
+quer o valor de `dia`, que ainda é lixo. Ele quer saber em que bytes escrever
+o número digitado. Por isso o `&` vai em toda variável simples no `scanf`. No
+`printf` ele nunca vai, porque o `printf` só precisa do valor para mostrar
+(DEITEL; DEITEL, 2011, cap. 9).
 
-Os especificadores quase repetem os do `printf`, com uma diferença que pega
-muita gente: o `double` se lê com **`%lf`** e se mostra com `%f`. O motivo
-está no endereço. Com `%lf`, o `scanf` escreve 8 bytes, no formato de
-`double`; com `%f`, escreve só 4, no formato de `float`, e o `double` fica
-com um número sem sentido. No `printf` os dois servem porque ele recebe o
-valor, e todo `float` vira `double` no caminho; endereço não se converte
-(DEITEL; DEITEL, 2011).
+Os especificadores são quase os mesmos do `printf`, com uma diferença que
+pega muita gente: o `double` se lê com **`%lf`** e se mostra com `%f`. O
+motivo está no endereço. Com `%lf`, o `scanf` escreve 8 bytes, no formato de
+`double`. Com `%f`, ele escreve só 4, no formato de `float`, e o `double`
+fica com um número sem sentido. No `printf` os dois servem porque ele recebe
+o valor, e todo `float` vira `double` no caminho. Já um endereço não é
+convertido (DEITEL; DEITEL, 2011).
 
 | Tipo | Lê com | Mostra com |
 | --- | --- | --- |
@@ -1459,24 +1102,29 @@ valor, e todo `float` vira `double` no caminho; endereço não se converte
 
 O que você digita não vai direto para a variável. Os caracteres entram
 numa fila, o **buffer**, e só chegam ao programa quando você aperta Enter.
-O `scanf` tira da fila apenas o que o formato pede. O `%d` e o `%lf` pulam
+O `scanf` tira da fila só o que o formato pede. O `%d` e o `%lf` pulam
 espaços e Enters antes do número e param no primeiro caractere que não
-serve; o resto **fica na fila** para a próxima leitura, inclusive o `'\n'`
-do Enter (LINUX MAN-PAGES PROJECT, s.d.). Digitando `150.75`, Enter, `12`, Enter, o `%lf`
-tira `150.75`, o `%d` pula o `'\n'` que sobrou e tira o `12`, e o último
-`'\n'` continua lá. O `%c` não pula nada e leria esse `'\n'`; o espaço em
-`" %c"` manda pular os brancos antes.
+serve. O resto **fica na fila** para a próxima leitura, inclusive o `'\n'`
+do Enter (LINUX MAN-PAGES PROJECT, s.d.). Veja o que acontece quando você
+digita `150.75`, Enter, `12`, Enter:
+
+1. Primeiro, o `%lf` tira `150.75` da fila.
+2. Depois, o `%d` pula o `'\n'` que sobrou e tira o `12`.
+3. Por fim, o último `'\n'` continua na fila.
+
+O `%c` não pula nada, então ele leria esse `'\n'`. O espaço em `" %c"` manda
+pular os brancos antes de ler.
 
 O formato também pode ter caracteres comuns, e eles precisam aparecer na
 entrada exatamente como estão. Com `scanf("%d/%d/%d", &d, &m, &a)`, você
-digita `7/9/2026`, e o `scanf` lê um número, consome a barra, lê outro
+digita `7/9/2026`. O `scanf` lê um número, tira a barra da fila, lê outro
 número e assim por diante (BACKES, 2013, cap. 2).
 
 Por fim, o `scanf` **devolve** um número: quantos itens ele conseguiu
 guardar. Se tudo deu certo na data acima, devolve 3. Se o primeiro valor já
 falhou, como `doze` no lugar de `12`, devolve 0 e a variável fica como
 estava. Se a entrada acabou, devolve `EOF`, que vale -1 (DEITEL; DEITEL,
-2011, cap. 9). É assim que o programa descobre se a leitura funcionou; no
+2011, cap. 9). É assim que o programa descobre se a leitura funcionou. No
 módulo 02, o `if` vai usar esse número para decidir o que fazer.
 
 > [!WARNING]
@@ -1485,10 +1133,10 @@ módulo 02, o `if` vai usar esse número para decidir o que fazer.
 > gcc avisa (`expects argument of type 'int *'`). Ler `double` com `%f`
 > também compila e dá número errado.
 
-### Exemplos de uso
+### Exemplo
 
 Um Pix agendado: você digita `150.75`, Enter, `12`, Enter. O `%lf` tira
-`150.75` da fila, o `%d` pula o `'\n'` que sobrou e tira o `12`; o último
+`150.75` da fila. O `%d` pula o `'\n'` que sobrou e tira o `12`. O último
 `'\n'` fica na fila:
 
 <p align="center"><img src="material/0006-ideia.svg" alt="Diagrama da ideia: scanf" width="858"></p>
@@ -1521,84 +1169,10 @@ são paralelogramos de entrada, e a saída vem depois:
 
 <p align="center"><img src="material/0006-fluxograma.svg" alt="Fluxograma: scanf" width="1267"></p>
 
-**Exemplo A011 · Dois valores numa linha e a sobra que atrapalha**
+Mais exemplos para rodar:
 
-```c
-#include <stdio.h>
-
-int main(void) {
-    int quantidade = 0;
-    double preco = 0.0;
-    int parcelas = 1;
-
-    // um scanf, dois valores: o %lf pula o espaço entre eles
-    printf("Quantidade e preço (ex.: 3 4.99): ");
-    int lidos = scanf("%d%lf", &quantidade, &preco);
-    printf("Itens lidos: %d\n", lidos);
-
-    printf("Parcelas: ");
-    lidos = scanf("%d", &parcelas);
-    printf("Itens lidos: %d\n", lidos);
-
-    printf("%d unidade(s) de R$ %.2f em %d parcela(s)\n", quantidade, preco, parcelas);
-    return 0;
-}
-// Exemplo de execução:
-// Quantidade e preço (ex.: 3 4.99): 3 4.99
-// Itens lidos: 2
-// Parcelas: 2
-// Itens lidos: 1
-// 3 unidade(s) de R$ 4.99 em 2 parcela(s)
-//
-// Teste: printf '3 4.99\n2\n' | ~/LPEDC/rodar <este arquivo>
-//
-// Agora digite "3 4.99 reais" na primeira pergunta:
-//   printf '3 4.99 reais\n2\n' | ~/LPEDC/rodar <este arquivo>
-// O " reais" fica na fila. O %d das parcelas tropeça no 'r', devolve 0
-// ("Itens lidos: 0") e parcelas continua com 1. O 2 nem chega a ser lido.
-```
-
-```bash
-gcc ~/LPEDC/material/A011.c -o ~/LPEDC/material/A011 && ~/LPEDC/material/A011
-```
-
-**Exemplo A012 · A data da entrega e o tamanho da camiseta**
-
-```c
-#include <stdio.h>
-
-int main(void) {
-    int dia = 0, mes = 0, ano = 0;
-    char tamanho = '?';
-
-    // caracteres fixos no formato precisam ser digitados: aqui, as barras
-    printf("Data da entrega (dd/mm/aaaa): ");
-    int lidos = scanf("%d/%d/%d", &dia, &mes, &ano);
-    printf("Itens lidos: %d\n", lidos);
-
-    // o Enter da linha anterior ficou no buffer. O espaço antes do %c
-    // manda pular espaços e Enters; sem ele, o %c pegaria o '\n'
-    printf("Tamanho (P, M ou G): ");
-    scanf(" %c", &tamanho);
-
-    printf("Entrega em %02d/%02d/%d, camiseta %c\n", dia, mes, ano, tamanho);
-    return 0;
-}
-// Exemplo de execução:
-// Data da entrega (dd/mm/aaaa): 7/9/2026
-// Itens lidos: 3
-// Tamanho (P, M ou G): G
-// Entrega em 07/09/2026, camiseta G
-//
-// Teste: printf '7/9/2026\nG\n' | ~/LPEDC/rodar <este arquivo>
-// Agora digite a data com traços (7-9-2026): o scanf para no primeiro "-" e
-// lê só 1 item. O "-" fica no buffer, e o %c seguinte pega ele: a saída
-// vira "Entrega em 07/00/0, camiseta -".
-```
-
-```bash
-gcc ~/LPEDC/material/A012.c -o ~/LPEDC/material/A012 && ~/LPEDC/material/A012
-```
+- [`A011.c`](material/A011.c): Dois valores numa linha e a sobra que atrapalha
+- [`A012.c`](material/A012.c): A data da entrega e o tamanho da camiseta
 
 ### Exercícios
 
@@ -1690,21 +1264,21 @@ lidos=0 a=0 b=0
 
 ### Conceito
 
-Com a entrada (assunto 0006) e a saída (assunto 0005) prontas, falta o meio do modelo:
-o **processamento**, calcular o que vai sair a partir do que entrou. Quase
-todo cálculo começa nas quatro operações da escola, e o C as escreve de um
-jeito familiar. Familiar demais, porque uma delas, a divisão, não se
-comporta como na calculadora.
+A entrada (assunto 0006) e a saída (assunto 0005) estão prontas. Falta o meio
+do modelo: o **processamento**, quer dizer, calcular o que vai sair a partir
+do que entrou. Quase toda conta começa nas quatro operações da escola, e o C
+escreve essas operações de um jeito parecido. Mas atenção: a divisão não
+funciona como na calculadora.
 
 Pense em cinco amigos que pedem três pizzas de 8 fatias. São 24 fatias, e
 cada um pega uma por rodada. Quatro rodadas completas dão 20 fatias, e
 sobram 4 na caixa. Ninguém corta fatia ao meio. A divisão entre inteiros do
-C funciona assim: conta as rodadas completas e deixa a sobra de lado.
+C funciona assim: ela conta as rodadas completas e deixa a sobra de lado.
 
 Antes, dois nomes. Em `24 / 5`, o `/` é o **operador**, o símbolo da
-operação, e 24 e 5 são os **operandos**, os valores sobre os quais ele age.
+operação. O 24 e o 5 são os **operandos**, os valores que entram na operação.
 Operadores, operandos e parênteses formam uma **expressão**, e toda
-expressão tem um valor (DEITEL; DEITEL, 2011, cap. 2). `24 - 4` vale 20;
+expressão tem um valor (DEITEL; DEITEL, 2011, cap. 2). `24 - 4` vale 20, e
 `3 * 8` vale 24.
 
 | Operador | Faz | Exemplo | Resultado |
@@ -1714,12 +1288,12 @@ expressão tem um valor (DEITEL; DEITEL, 2011, cap. 2). `24 - 4` vale 20;
 | `/` | divisão | `24 / 5` | `4` (!) |
 | `%` | resto da divisão | `24 % 5` | `4` |
 
-A pegadinha está no `/`. Quando os **dois** operandos são inteiros, a
-divisão é **inteira**: o resultado é inteiro e a parte fracionária vai
-embora, sem arredondar. `7 / 2` dá 3, e `2 / 3` dá 0. Basta **um** lado
-ser real para a divisão ser real: `159.0 / 5` dá 31,8 (DEITEL; DEITEL,
-2011, cap. 2). O que decide é o tipo dos operandos, não a variável que vai
-receber o resultado.
+O cuidado é com o `/`. Quando os **dois** operandos são inteiros, a divisão
+é **inteira**: o resultado é inteiro e a parte depois da vírgula é jogada
+fora, sem arredondar. `7 / 2` dá 3, e `2 / 3` dá 0. Basta **um** lado ser
+real para a divisão ser real: `159.0 / 5` dá 31,8 (DEITEL; DEITEL, 2011,
+cap. 2). O que decide é o tipo dos operandos. A variável que vai receber o
+resultado não muda nada.
 
 ```c
 printf("%d %d\n", 24 / 5, 24 % 5);   // 4 4
@@ -1727,42 +1301,43 @@ printf("%.1f\n", 159.0 / 5);         // 31.8
 ```
 
 O **`%`**, chamado de módulo, devolve o resto da divisão inteira e só
-aceita inteiros. O `/` diz quantas vezes o 5 cabe no 24; o `%` diz o que
-sobrou. As duas respostas sempre se encaixam:
-`(a / b) * b + a % b == a` (DEITEL; DEITEL, 2011, cap. 2). O resto parece
-modesto, mas aparece em todo lugar. `2026 % 10` dá 6, o último dígito.
-`n % 2` dá 0 quando `n` é par e 1 quando é ímpar. E `segundos % 60` dá os
-segundos que sobram depois de contar os minutos.
+aceita inteiros. O `/` diz quantas vezes o 5 cabe no 24. O `%` diz o que
+sobrou. As duas respostas sempre fecham a conta:
+`(a / b) * b + a % b == a` (DEITEL; DEITEL, 2011, cap. 2). O resto tem muitos
+usos. `2026 % 10` dá 6, o último dígito. `n % 2` dá 0 quando `n` é par e 1
+quando é ímpar. E `segundos % 60` dá os segundos que sobram depois de contar
+os minutos.
 
-Com números negativos, o C segue uma regra fixa desde o C99: a divisão
-corta em direção ao zero, então `-7 / 2` dá -3, e o resto fica com o sinal
-do dividendo, o número da esquerda, então `-7 % 3` dá -1 (FEOFILOFF, 2009,
+Com números negativos, o C segue uma regra fixa desde o C99. A divisão corta
+em direção ao zero, então `-7 / 2` dá -3. O resto fica com o sinal do
+dividendo, que é o número da esquerda, então `-7 % 3` dá -1 (FEOFILOFF, 2009,
 ap. C). A igualdade do parágrafo anterior continua valendo: -3 × 2 + (-1)
 dá -7.
 
-Quando a expressão tem vários operadores, entra a **precedência**, a ordem
-em que eles agem. Ela é a da escola: `*`, `/` e `%` antes de `+` e `-`.
-No empate de precedência, a conta segue da esquerda para a direita, regra
-chamada **associatividade**: `100 / 10 / 2` é `(100 / 10) / 2`, que dá 5
-(BACKES, 2013, cap. 3). Em `2 + 3 * 4 % 5`, primeiro `3 * 4` dá 12, depois
-`12 % 5` dá 2 e por fim `2 + 2` dá 4. Parênteses mandam em tudo e deixam a
-intenção clara para quem lê.
+Quando a expressão tem vários operadores, vale a **precedência**, que é a
+ordem em que eles são calculados. Ela é a mesma da escola: `*`, `/` e `%`
+antes de `+` e `-`. Quando dois operadores têm a mesma precedência, a conta
+vai da esquerda para a direita. Essa regra se chama **associatividade**:
+`100 / 10 / 2` é `(100 / 10) / 2`, que dá 5 (BACKES, 2013, cap. 3). Em
+`2 + 3 * 4 % 5`, primeiro `3 * 4` dá 12, depois `12 % 5` dá 2 e por fim
+`2 + 2` dá 4. Os parênteses passam na frente de tudo e deixam claro para
+quem lê o que você quis calcular.
 
-Falta a potência, e o C não tem operador para ela. O `^` existe, mas faz
+Falta a potência. O C não tem operador para ela. O `^` existe, mas faz
 outra coisa (assunto 0065). Para elevar ao quadrado, multiplique, `x * x`,
 ou use a função `pow` do assunto 0010 (DEITEL; DEITEL, 2011, cap. 2).
 
 Por último, a divisão por zero. Com inteiros, ela derruba o programa na
 hora, com a mensagem `Floating point exception`. Com `double`, o programa
 continua e o resultado é `inf`, o infinito (ISO/IEC, 2018). Nos dois casos
-a conta está errada; confira o divisor antes de dividir.
+a conta está errada. Confira o divisor antes de dividir.
 
 > [!WARNING]
 > Com `int a = 7, b = 8;`, `double media = (a + b) / 2;` guarda **7.0**: a
 > divisão é entre dois `int` **antes** de ir para o `double`. Escreva
 > `(a + b) / 2.0`. E `a + b / 2` divide só o `b`.
 
-### Exemplos de uso
+### Exemplo
 
 Cinco amigos dividem três pizzas de 8 fatias e uma conta de R$ 159. O `/`
 conta as rodadas completas de fatias e o `%` as que sobram:
@@ -1795,87 +1370,15 @@ int main(void) {
 // Com inteiros: R$ 31
 ```
 
-Cada conta é um retângulo, e a ordem importa: `cada` e `sobra` dependem de
-`fatias`:
+Cada conta é um retângulo, e a ordem importa, porque `cada` e `sobra`
+dependem de `fatias`:
 
 <p align="center"><img src="material/0007-fluxograma.svg" alt="Fluxograma: Aritmética" width="1662"></p>
 
-**Exemplo A013 · O final da placa e o rodízio**
+Mais exemplos para rodar:
 
-```c
-#include <stdio.h>
-
-// No rodízio de São Paulo, o dia em que o carro não roda depende do último
-// dígito da placa (finais 7 e 8: quinta-feira). Quem separa dígitos é o par
-// / e %, com divisores 10, 100, 1000...
-int main(void) {
-    int placa = 4827;                 // a parte numérica de ABC-4827
-
-    int final = placa % 10;           // o resto por 10 é o último dígito: 7
-    int sem_final = placa / 10;       // a divisão por 10 corta o último: 482
-    int dois_primeiros = placa / 100; // 48
-    int dois_ultimos = placa % 100;   // 27
-
-    printf("Final da placa: %d\n", final);
-    printf("Sem o final: %d\n", sem_final);
-    printf("Metades: %d e %d\n", dois_primeiros, dois_ultimos);
-    printf("Final %% 2 = %d (0 é par, 1 é ímpar)\n", final % 2);
-
-    // a regra que amarra os dois: (a / b) * b + a % b devolve o a
-    printf("%d * 100 + %d = %d\n", dois_primeiros, dois_ultimos,
-           dois_primeiros * 100 + dois_ultimos);
-
-    // o dígito do meio: corta pela direita com /, isola com %
-    printf("Dígito das centenas: %d\n", placa / 100 % 10);
-    return 0;
-}
-// Saída:
-// Final da placa: 7
-// Sem o final: 482
-// Metades: 48 e 27
-// Final % 2 = 1 (0 é par, 1 é ímpar)
-// 48 * 100 + 27 = 4827
-// Dígito das centenas: 8
-```
-
-```bash
-gcc ~/LPEDC/material/A013.c -o ~/LPEDC/material/A013 && ~/LPEDC/material/A013
-```
-
-**Exemplo A014 · Quanto dura o podcast**
-
-```c
-#include <stdio.h>
-
-// O app mostra a duração em segundos. Divisão inteira e resto convertem
-// para horas, minutos e segundos, sem nenhum número real.
-int main(void) {
-    int total = 5000; // segundos
-
-    int horas = total / 3600;          // 1 (3600 segundos cabem 1 vez)
-    int resto = total % 3600;          // 1400 segundos que sobraram
-    int minutos = resto / 60;          // 23
-    int segundos = resto % 60;         // 20
-
-    printf("%d s = %dh %02dmin %02ds\n", total, horas, minutos, segundos);
-
-    // precedência: * / % antes de + -, da esquerda para a direita
-    printf("%d %d %d\n", 2 + 3 * 4, (2 + 3) * 4, 100 / 10 / 2);
-
-    // com negativos, a divisão corta em direção ao zero
-    // e o resto fica com o sinal de quem é dividido
-    printf("%d %d %d %d\n", 7 / 2, -7 / 2, 7 % 3, -7 % 3);
-    return 0;
-}
-// Saída:
-// 5000 s = 1h 23min 20s
-// 14 20 5
-// 3 -3 1 -1
-```
-
-```bash
-gcc ~/LPEDC/material/A014.c -o ~/LPEDC/material/A014 && ~/LPEDC/material/A014
-```
+- [`A013.c`](material/A013.c): O final da placa e o rodízio
+- [`A014.c`](material/A014.c): Quanto dura o podcast
 
 ### Exercícios
 
@@ -1950,37 +1453,38 @@ Ao contrário: 021
 ### Conceito
 
 No assunto 0007, `(a + b) / 2` perdeu os decimais porque os dois lados eram
-inteiros. Isso vai acontecer sempre que um cálculo misturar tipos ou
-guardar um resultado num tipo diferente. Para não ser pego de surpresa, você
-precisa saber quando o C converte um valor sozinho e como pedir a conversão
-quando ela não vem.
+inteiros. Isso acontece sempre que uma conta mistura tipos ou guarda o
+resultado num tipo diferente. Para não ter surpresa, você precisa saber duas
+coisas: quando o C converte um valor sozinho e como pedir a conversão quando
+ele não converte.
 
 Pense no carro. Você rodou 523 km e gastou 41 litros para encher o tanque.
 A calculadora diz que o consumo é 523 ÷ 41 ≈ 12,76 km por litro. O C, com
-dois `int`, responde 12. Ninguém errou a conta: o C fez exatamente o que os
+dois `int`, responde 12. A conta não está errada: o C fez exatamente o que os
 tipos pediam, uma divisão inteira.
 
-O ponto de partida é este: toda expressão tem um valor e um **tipo**.
-Quando os operandos têm o mesmo tipo, o resultado tem esse tipo, e por isso
-`int / int` dá `int` (DEITEL; DEITEL, 2011). Quando os tipos são
-diferentes, o C faz a **conversão automática**, também chamada de
-conversão implícita: o operando "menor" sobe para o tipo do "maior" antes
-da conta. A escada é `char` → `short` → `int` → `long` → `long long` →
-`float` → `double` (DEITEL; DEITEL, 2011). Em `523 / 41.0`, o 523 sobe
-para `double`, a conta vira `523.0 / 41.0` e dá 12,756...
+A base é esta: toda expressão tem um valor e um **tipo**. Quando os
+operandos têm o mesmo tipo, o resultado tem esse tipo. Por isso `int / int`
+dá `int` (DEITEL; DEITEL, 2011). Quando os tipos são diferentes, o C faz a
+**conversão automática**, também chamada de conversão implícita. Nela, o
+operando "menor" sobe para o tipo do "maior" antes da conta. A escada é
+`char` → `short` → `int` → `long` → `long long` → `float` → `double`
+(DEITEL; DEITEL, 2011). Em `523 / 41.0`, o 523 sobe para `double`, a conta
+vira `523.0 / 41.0` e dá 12,756...
 
 Na **atribuição**, a conversão segue outra regra: o valor vira o tipo da
-variável da **esquerda**, caiba ou não. `double d = 12;` guarda 12.0, sem
-problema. `int i = 12.76;` guarda 12, porque a parte fracionária é
-**cortada**, não arredondada; `-9.99` vira -9 (BACKES, 2013, cap. 2). E um
-valor grande demais para um tipo pequeno perde bits, como o odômetro do
-assunto 0003. Com as opções do curso, o compilador não avisa nenhum desses cortes.
+variável da **esquerda**, mesmo que não caiba. `double d = 12;` guarda 12.0,
+sem problema. `int i = 12.76;` guarda 12, porque a parte depois da vírgula é
+**cortada**, não arredondada. Do mesmo jeito, `-9.99` vira -9 (BACKES, 2013,
+cap. 2). Um valor grande demais para um tipo pequeno perde bits, como o
+odômetro do assunto 0003. Com as opções do curso, o compilador não avisa
+nenhum desses cortes.
 
-Quando a conversão automática não basta, você escolhe a sua com o **cast**,
-ou conversão explícita: o tipo entre parênteses na frente do valor,
-`(double) km`. O cast não muda a variável. Ele cria uma **cópia
-temporária** já convertida e a entrega para a conta; `km` continua `int`
-depois (DEITEL; DEITEL, 2011).
+Quando a conversão automática não resolve, você pede a conversão com o
+**cast**, ou conversão explícita. Você escreve o tipo entre parênteses na
+frente do valor: `(double) km`. O cast não muda a variável. Ele cria uma
+**cópia temporária** já convertida e entrega essa cópia para a conta. Depois
+disso, `km` continua `int` (DEITEL; DEITEL, 2011).
 
 ```c
 int km = 523, litros = 41;
@@ -1988,29 +1492,29 @@ printf("%d\n", km / litros);              // 12
 printf("%.2f\n", (double) km / litros);   // 12.76
 ```
 
-Repare na segunda linha. A precedência do cast é maior que a de `*` e `/`,
-então `(double) km / litros` converte só o `km`, e só depois divide
-(BACKES, 2013, cap. 3). Basta isso: com um lado `double`, a conversão
+Veja a segunda linha. A precedência do cast é maior que a de `*` e `/`.
+Por isso `(double) km / litros` primeiro converte só o `km` e depois divide
+(BACKES, 2013, cap. 3). Isso basta: com um lado `double`, a conversão
 automática sobe o `litros` e a divisão é real.
 
 Um `int` e um `double` de mesmo valor têm bits completamente diferentes na
-memória, e o processador faz trabalho de verdade para passar de um para o
-outro. Às vezes nem cabe. O `float` guarda inteiros exatos só até
+memória. O processador tem trabalho de verdade para passar de um para o
+outro. Às vezes o valor nem cabe. O `float` guarda inteiros exatos só até
 2²⁴ = 16.777.216: `float f = 16777217;` vira 16777216. O `double` vai
-até 2⁵³. E converter para `int` um `double` maior que o `int` aguenta é
+até 2⁵³. E converter para `int` um `double` maior que o maior `int` é
 comportamento indefinido (ISO/IEC, 2018).
 
 > [!WARNING]
 > O cast precisa chegar **antes** da divisão. Em `(double) (km / litros)`,
-> os parênteses mandam dividir primeiro: `523 / 41` dá 12 e o cast só o
-> transforma em 12.0. O mesmo vale para `double media = soma / n;` com dois
-> inteiros. Converta um operando: `(double) soma / n`.
+> os parênteses mandam dividir primeiro: `523 / 41` dá 12, e o cast só
+> transforma esse 12 em 12.0. O mesmo vale para `double media = soma / n;`
+> com dois inteiros. Converta um operando: `(double) soma / n`.
 
-### Exemplos de uso
+### Exemplo
 
-Um carro rodou 523 km com 41 litros. Pelo caminho de cima, os dois `int` se
-dividem, sai 12 e só então vira 12.0; pelo de baixo, o cast transforma 523 em
-523.0 antes da divisão:
+Um carro rodou 523 km com 41 litros. No caminho de cima, os dois `int` são
+divididos, sai 12 e só depois o 12 vira 12.0. No caminho de baixo, o cast
+transforma 523 em 523.0 antes da divisão:
 
 <p align="center"><img src="material/0008-ideia.svg" alt="Diagrama da ideia: Conversão e cast" width="858"></p>
 
@@ -2045,84 +1549,10 @@ cast, o exemplo segue pelo Sim:
 
 <p align="center"><img src="material/0008-fluxograma.svg" alt="Fluxograma: Conversão e cast" width="511"></p>
 
-**Exemplo A015 · O cast que corta de propósito**
+Mais exemplos para rodar:
 
-```c
-#include <stdio.h>
-
-int main(void) {
-    // quantos pacotes cheios de 2.5 kg saem de 18 kg de café?
-    double estoque = 18.0, pacote = 2.5;
-    int cheios = (int) (estoque / pacote);   // 7.2 vira 7: aqui cortar é o certo
-    double sobra = estoque - cheios * pacote; // int * double: a conta é real
-    printf("Pacotes cheios: %d\n", cheios);
-    printf("Sobram %.1f kg\n", sobra);
-
-    // horas decimais do ponto eletrônico para horas e minutos
-    double trabalhadas = 2.75;
-    int horas = (int) trabalhadas;                    // 2
-    int minutos = (int) ((trabalhadas - horas) * 60); // 0.75 * 60 = 45
-    printf("%.2f h = %d h %d min\n", trabalhadas, horas, minutos);
-
-    // o cast pega só o valor logo à direita dele
-    printf("(int) 2.75 * 60 = %d\n", (int) 2.75 * 60);     // 2 * 60
-    printf("(int) (2.75 * 60) = %d\n", (int) (2.75 * 60)); // 165.0 vira 165
-    return 0;
-}
-// Saída:
-// Pacotes cheios: 7
-// Sobram 0.5 kg
-// 2.75 h = 2 h 45 min
-// (int) 2.75 * 60 = 120
-// (int) (2.75 * 60) = 165
-```
-
-```bash
-gcc ~/LPEDC/material/A015.c -o ~/LPEDC/material/A015 && ~/LPEDC/material/A015
-```
-
-**Exemplo A016 · Conversões que acontecem sozinhas**
-
-```c
-#include <stdio.h>
-
-int main(void) {
-    // na atribuição, o valor vira o tipo da variável da esquerda
-    char letra = 65;          // int -> char: o código 65 é 'A'
-    int preco = 9.99;         // double -> int: corta para 9
-    int negativo = -9.99;     // corta em direção ao zero: -9
-    double metade = 7 / 2;    // a divisão inteira vem antes: 3.0
-    printf("%c %d %d %.1f\n", letra, preco, negativo, metade);
-
-    // numa conta, o tipo "menor" sobe para o "maior"
-    char minuscula = 'g';
-    printf("%c\n", minuscula - 32);    // char vira int: 103 - 32 = 71 = 'G'
-    printf("%.2f\n", 5 / 2 * 2.0);     // (5 / 2) é 2; 2 * 2.0 = 4.00
-    printf("%.2f\n", 5 * 2.0 / 2);     // 5 * 2.0 = 10.0; 10.0 / 2 = 5.00
-
-    // o cast é explícito e cria uma cópia temporária: a variável não muda
-    int gols = 7, jogos = 3;
-    printf("Média: %.2f gols; gols continua %d\n", (double) gols / jogos, gols);
-
-    // real em binário é aproximado
-    float grande = 16777217;           // o float não tem dígitos para tanto
-    printf("%.1f\n", grande);
-    printf("%.17f\n", 0.1 + 0.2);
-    return 0;
-}
-// Saída:
-// A 9 -9 3.0
-// G
-// 4.00
-// 5.00
-// Média: 2.33 gols; gols continua 7
-// 16777216.0
-// 0.30000000000000004
-```
-
-```bash
-gcc ~/LPEDC/material/A016.c -o ~/LPEDC/material/A016 && ~/LPEDC/material/A016
-```
+- [`A015.c`](material/A015.c): O cast que corta de propósito
+- [`A016.c`](material/A016.c): Conversões que acontecem sozinhas
 
 ### Exercícios
 
@@ -2187,29 +1617,29 @@ Somando e cortando: 7; cortando e somando: 6
 
 ### Conceito
 
-Muita conta de programa não começa do zero: ela parte de um valor que já
-existe e o atualiza. O saldo recebe uma recarga, o contador de viagens sobe
+Muita conta de programa não começa do zero. Ela pega um valor que já existe
+e atualiza esse valor. O saldo recebe uma recarga, o contador de viagens sobe
 um, o total da compra ganha mais um item. Para isso você precisa entender
-bem o que o `=` faz e conhecer os atalhos que o C oferece para essas
-atualizações.
+bem o que o `=` faz e conhecer os atalhos do C para essas atualizações.
 
 Pense no bilhete único com R$ 20,00. Você recarrega R$ 30,00 e ele passa a
-ter R$ 50,00. Você pega um ônibus de R$ 4,40 e ele fica com R$ 45,60. Em
-nenhum momento o saldo é recalculado do zero: cada valor novo sai do
-anterior, e o anterior desaparece do visor.
+ter R$ 50,00. Você pega um ônibus de R$ 4,40 e ele fica com R$ 45,60. O saldo
+nunca é calculado de novo desde o zero. Cada valor novo sai do anterior, e o
+anterior some do visor.
 
 No C, o **`=`** é a **atribuição**: guarde o valor da direita na variável da
 esquerda. Ele não é o "igual" da matemática, que afirma que dois lados são
-iguais (BACKES, 2013, cap. 3). Por isso `saldo = saldo + 30.00` faz sentido:
-o C calcula o lado direito com o valor antigo de `saldo` e depois escreve o
-resultado por cima. Do lado esquerdo só pode ficar algo que tenha endereço,
-uma variável. `30 = saldo` e `saldo + 1 = 5` não compilam, porque 30 e
-`saldo + 1` não são lugares da memória (BACKES, 2013, cap. 3).
+iguais (BACKES, 2013, cap. 3). Por isso `saldo = saldo + 30.00` faz sentido.
+Primeiro o C calcula o lado direito com o valor antigo de `saldo`. Depois
+ele escreve o resultado por cima. Do lado esquerdo só pode ficar algo que
+tenha endereço, quer dizer, uma variável. `30 = saldo` e `saldo + 1 = 5` não
+compilam, porque 30 e `saldo + 1` não são lugares da memória (BACKES, 2013,
+cap. 3).
 
 Atualizar uma variável é tão comum que o C tem **operadores compostos**
 para isso: `+=`, `-=`, `*=`, `/=` e `%=`. `saldo += 30.00` quer dizer
 `saldo = saldo + 30.00`, com o nome escrito uma vez só. Um detalhe: o
-composto age sobre **toda** a expressão da direita, como se ela estivesse
+operador composto usa **toda** a expressão da direita, como se ela estivesse
 entre parênteses. `x *= y + 1` é `x = x * (y + 1)`, e não `x * y + 1`
 (DEITEL; DEITEL, 2011, cap. 3).
 
@@ -2221,7 +1651,7 @@ entre parênteses. `x *= y + 1` é `x = x * (y + 1)`, e não `x * y + 1`
 | `x /= 3` | `x = x / 3` | 3 (divisão inteira!) |
 | `x %= 3` | `x = x % 3` | 1 |
 
-Somar ou tirar 1 é mais comum ainda, e ganhou operadores próprios: o
+Somar ou tirar 1 é mais comum ainda, e por isso tem operadores próprios: o
 **`++`** (incremento) e o **`--`** (decremento). Sozinhos na linha,
 `viagens++` e `++viagens` fazem a mesma coisa: `viagens` passa a valer um a
 mais (DEITEL; DEITEL, 2011, cap. 3).
@@ -2239,21 +1669,21 @@ int y = x++ * 2;   // y vale 10, x vale 6
 ```
 
 A própria atribuição também é uma expressão: ela vale o valor que acabou de
-guardar. E ela se resolve **da direita para a esquerda**. Em
-`a = b = c = 7`, o C faz primeiro `c = 7`, que vale 7; depois `b = 7`; por
-fim `a = 7` (DEITEL; DEITEL, 2011, cap. 3). É assim que uma linha zera três
-variáveis de uma vez.
+guardar. E ela é resolvida **da direita para a esquerda**. Em
+`a = b = c = 7`, o C faz primeiro `c = 7`, que vale 7. Depois faz `b = 7`.
+Por fim faz `a = 7` (DEITEL; DEITEL, 2011, cap. 3). É assim que uma linha só
+põe o mesmo valor em três variáveis.
 
-Esses atalhos voltam o tempo todo no módulo 03: o `+=` vira o acumulador de
-um laço, e o `++`, o contador.
+Você vai usar esses atalhos o tempo todo no módulo 03. O `+=` vira o
+acumulador de um laço, e o `++` vira o contador.
 
 > [!WARNING]
 > Nunca altere a mesma variável duas vezes na mesma expressão, nem altere e
-> leia ao mesmo tempo: `i = i++;` e `printf("%d %d", n++, n);` são
+> leia ao mesmo tempo. `i = i++;` e `printf("%d %d", n++, n);` são
 > **comportamento indefinido**: o padrão não define a ordem, e cada
 > compilador faz de um jeito. O `-Wall` avisa (`operation on 'i' may be undefined`).
 
-### Exemplos de uso
+### Exemplo
 
 Um bilhete único com R$ 20,00 recebe uma recarga e paga duas viagens. O saldo
 passa por quatro valores na mesma caixinha, e as viagens sobem de um em um:
@@ -2290,98 +1720,10 @@ esses passos viram laço, com `+=` e `++` como acumulador e contador:
 
 <p align="center"><img src="material/0009-fluxograma.svg" alt="Fluxograma: Atribuição, ++ e --" width="1570"></p>
 
-**Exemplo A017 · Vagas que descem, senhas que sobem (até de letra)**
+Mais exemplos para rodar:
 
-```c
-#include <stdio.h>
-
-int main(void) {
-    // -- conta para baixo: cada carro que entra ocupa uma vaga
-    int vagas = 3;
-    vagas--;                 // 2
-    vagas--;                 // 1
-    printf("Vagas livres: %d\n", vagas);
-
-    // ++ num char: o char é número, então ++ vai para a próxima letra
-    char fila = 'A';
-    int senha = 41;
-    printf("Chamando %c%02d\n", fila, senha);
-    senha++;
-    printf("Chamando %c%02d\n", fila, senha);
-    fila++;                  // 'A' (65) vira 'B' (66)
-    senha = 1;               // a fila nova recomeça do 1
-    printf("Chamando %c%02d\n", fila, senha);
-
-    // /= com int faz divisão inteira: a moeda ímpar some
-    int moedas = 25;
-    moedas /= 2;
-    printf("Cada irmão fica com %d moedas\n", moedas);
-
-    // -= com double: o desconto sai do valor que já está lá
-    double conta = 120.00;
-    conta -= 15.50;          // cupom
-    conta -= conta * 0.10;   // mais 10% sobre o que sobrou
-    printf("Conta final: R$ %.2f\n", conta);
-    return 0;
-}
-// Saída:
-// Vagas livres: 1
-// Chamando A41
-// Chamando A42
-// Chamando B01
-// Cada irmão fica com 12 moedas
-// Conta final: R$ 94.05
-```
-
-```bash
-gcc ~/LPEDC/material/A017.c -o ~/LPEDC/material/A017 && ~/LPEDC/material/A017
-```
-
-**Exemplo A018 · Pré, pós e o operador que vale para a conta inteira**
-
-```c
-#include <stdio.h>
-
-int main(void) {
-    // pós-incremento: a expressão vale o valor ANTIGO
-    int x = 5;
-    int y = x++;            // y = 5, x = 6
-    printf("x++ : y = %d, x = %d\n", y, x);
-
-    // pré-incremento: a expressão vale o valor NOVO
-    x = 5;
-    y = ++x;                // x = 6, y = 6
-    printf("++x : y = %d, x = %d\n", y, x);
-
-    // o operador composto age sobre TUDO o que está à direita
-    int pontos = 10, bonus = 3;
-    pontos *= bonus + 1;    // pontos = pontos * (bonus + 1) = 40
-    printf("pontos = %d\n", pontos);
-
-    // a atribuição também é uma expressão: vale o valor guardado
-    int a, b, c;
-    a = b = c = 7;          // c = 7, depois b = 7, depois a = 7
-    printf("a = %d, b = %d, c = %d\n", a, b, c);
-
-    // os mesmos operadores com double e com resto
-    double preco = 80.0;
-    preco *= 0.9;           // 10% de desconto: 72.00
-    int segundos = 135;
-    segundos %= 60;         // sobra 15
-    printf("preço = %.2f, segundos = %d\n", preco, segundos);
-    return 0;
-}
-// Saída:
-// x++ : y = 5, x = 6
-// ++x : y = 6, x = 6
-// pontos = 40
-// a = 7, b = 7, c = 7
-// preço = 72.00, segundos = 15
-```
-
-```bash
-gcc ~/LPEDC/material/A018.c -o ~/LPEDC/material/A018 && ~/LPEDC/material/A018
-```
+- [`A017.c`](material/A017.c): Vagas que descem, senhas que sobem (até de letra)
+- [`A018.c`](material/A018.c): Pré, pós e o operador que vale para a conta inteira
 
 ### Exercícios
 
@@ -2451,24 +1793,24 @@ Casa 5 x 2 Visitante
 
 ### Conceito
 
-O C tem operadores para as quatro operações e para o resto, e parou aí.
-Não há operador de potência, de raiz nem de arredondamento. Mesmo assim,
-muita conta do dia a dia precisa deles: a área de um círculo pede o raio ao
-quadrado, a distância entre dois pontos pede uma raiz, e saber quantas latas
-de tinta comprar pede arredondar para cima.
+O C tem operadores para as quatro operações e para o resto, e mais nenhum
+de conta. Não há operador de potência, de raiz nem de arredondamento. Mesmo
+assim, muita conta do dia a dia precisa deles. A área de um círculo pede o
+raio ao quadrado. A distância entre dois pontos pede uma raiz. Saber quantas
+latas de tinta comprar pede arredondar para cima.
 
 Pense na pizzaria: a grande, de 35 cm, custa R$ 59,90, e a média, de 25 cm,
-R$ 39,90. Duas médias dão mais pizza que uma grande? A intuição diz que
-não, mas a área cresce com o **quadrado** do raio. A conta mostra que duas
-médias somam 981,75 cm², um pouco mais que os 962,11 cm² da grande. Para
-fazer essa conta no C, você recorre a uma caixa de ferramentas pronta.
+R$ 39,90. Parece que duas médias dão menos pizza que uma grande. Mas a área
+cresce com o **quadrado** do raio. A conta mostra que duas médias somam
+981,75 cm², um pouco mais que os 962,11 cm² da grande. Para fazer essa conta
+no C, você usa funções que já vêm prontas.
 
-Essa caixa é a biblioteca de matemática, declarada no cabeçalho
-**`<math.h>`**. Ela traz funções prontas, e quase todas recebem e devolvem
-`double` (DEITEL; DEITEL, 2011, cap. 5). Uma **função** aqui é uma conta
-com nome: você escreve o nome, passa os valores entre parênteses e recebe o
-resultado no lugar da chamada. `pow(2, 10)` vale 1024, e você pode usar
-essa chamada dentro de qualquer expressão, como usaria um número.
+Essas funções estão na biblioteca de matemática, declarada no cabeçalho
+**`<math.h>`**. Quase todas recebem e devolvem `double` (DEITEL; DEITEL,
+2011, cap. 5). Uma **função** aqui é uma conta com nome. Você escreve o
+nome, passa os valores entre parênteses e recebe o resultado no lugar da
+chamada. `pow(2, 10)` vale 1024. Você pode usar essa chamada dentro de
+qualquer expressão, como usaria um número.
 
 | Função | Faz | Exemplo | Resultado |
 | --- | --- | --- | --- |
@@ -2481,41 +1823,42 @@ essa chamada dentro de qualquer expressão, como usaria um número.
 | `fmod(x, y)` | resto de divisão real | `fmod(7.5, 2)` | 1.5 |
 | `sin`, `cos`, `tan` | trigonometria, em **radianos** | `cos(0)` | 1 |
 
-O `math.h`, porém, só **declara** as funções: diz o nome, o que cada uma
+Mas o `math.h` só **declara** as funções: ele diz o nome, o que cada uma
 recebe e o que devolve. Por isso `sqrt(144)` funciona mesmo com um `int`: o
 compilador lê a declaração e converte o 144 para `double`. O código das
-funções mora em outro lugar, na biblioteca `libm`, e o ligador (assunto 0001) só a
-junta ao programa se você pedir com `-lm` no fim do comando do `gcc` (GNU,
-s.d.). Sem isso, a compilação para com `undefined reference to 'pow'`. As
-flags de estudo do curso já incluem o `-lm`.
+funções fica em outro lugar, na biblioteca `libm`. O ligador (assunto 0001)
+só junta a `libm` ao programa se você pedir com `-lm` no fim do comando do
+`gcc` (GNU, s.d.). Sem o `-lm`, a compilação para com
+`undefined reference to 'pow'`. As flags de estudo do curso já incluem o
+`-lm`.
 
-Os três arredondamentos parecem iguais com números positivos e divergem com
-os negativos. O `floor` sempre desce, rumo ao menos infinito:
-`floor(-2.3)` é -3. O `ceil` sempre sobe: `ceil(-2.7)` é -2. O `round` vai
-para o inteiro mais perto, e quando está bem no meio vai para longe do
-zero: `round(2.5)` é 3 e `round(-2.5)` é -3 (DEITEL; DEITEL, 2011,
-cap. 5). O cast do assunto 0008 é uma quarta coisa: ele **corta** a parte
-fracionária, e `(int) -2.7` dá -2. Para "quantas latas preciso comprar", o
-certo é o `ceil`: 2,78 latas viram 3.
+Os três arredondamentos dão o mesmo resultado em muitos números positivos e
+resultados diferentes nos negativos. O `floor` sempre desce, em direção ao
+menos infinito: `floor(-2.3)` é -3. O `ceil` sempre sobe: `ceil(-2.7)` é -2.
+O `round` vai para o inteiro mais perto. Quando o número está bem no meio,
+ele vai para longe do zero: `round(2.5)` é 3 e `round(-2.5)` é -3 (DEITEL;
+DEITEL, 2011, cap. 5). O cast do assunto 0008 é uma quarta coisa: ele
+**corta** a parte depois da vírgula, e `(int) -2.7` dá -2. Para "quantas
+latas preciso comprar", o certo é o `ceil`: 2,78 latas viram 3.
 
-Faltam dois detalhes que pegam desprevenido. O C padrão não define o
-número pi. O `M_PI`, que aparece em muito código por aí, é uma extensão e
-não existe com `-std=c17`; crie o seu com `#define PI 3.14159265358979`
-(ISO/IEC, 2018). E o valor absoluto de inteiros, `abs`, não fica no
-`math.h`, e sim no `<stdlib.h>`. Para números reais, a função é a `fabs`
+Faltam dois detalhes que costumam causar erro. O primeiro: o C padrão não
+define o número pi. O `M_PI`, que aparece em muito código, é uma extensão e
+não existe com `-std=c17`. Crie o seu com `#define PI 3.14159265358979`
+(ISO/IEC, 2018). O segundo: o valor absoluto de inteiros, `abs`, não fica no
+`math.h`. Ele fica no `<stdlib.h>`. Para números reais, a função é a `fabs`
 (BACKES, 2013). Usar `abs(-2.75)` dá 2, porque o valor é convertido para
-`int` antes; o `-Wextra` avisa.
+`int` antes. O `-Wextra` avisa.
 
 > [!WARNING]
 > `pow(27, 1/3)` dá **1**, não 3: `1/3` é divisão inteira e vale 0, e todo
-> número elevado a 0 é 1. Escreva `1.0 / 3`. Do mesmo modo, `ceil(7 / 2)`
+> número elevado a 0 é 1. Escreva `1.0 / 3`. Do mesmo jeito, `ceil(7 / 2)`
 > dá 3, não 4: o `ceil` recebe o 3 já cortado.
 
-### Exemplos de uso
+### Exemplo
 
-Duas pizzas médias de 25 cm dão mais pizza que uma grande de 35 cm? A área
-cresce com o quadrado do raio: o diâmetro vira raio, `pow` eleva ao quadrado
-e o resultado vezes pi dá a área:
+A dúvida é se duas pizzas médias de 25 cm dão mais pizza que uma grande de
+35 cm. A área cresce com o quadrado do raio. Primeiro o diâmetro vira raio,
+depois o `pow` eleva ao quadrado e por fim o resultado vezes pi dá a área:
 
 <p align="center"><img src="material/0010-ideia.svg" alt="Diagrama da ideia: math.h" width="858"></p>
 
@@ -2557,85 +1900,10 @@ como qualquer valor:
 
 <p align="center"><img src="material/0010-fluxograma.svg" alt="Fluxograma: math.h" width="1391"></p>
 
-**Exemplo A019 · A escada no muro e o posto na estrada**
+Mais exemplos para rodar:
 
-```c
-#include <stdio.h>
-#include <math.h>
-
-#define PI 3.14159265358979
-
-int main(void) {
-    // sin e cos trabalham em radianos: converta com graus * PI / 180
-    double escada = 5.0;            // metros
-    double graus = 60.0;            // ângulo da escada com o chão
-    double radianos = graus * PI / 180;
-    printf("Altura no muro: %.2f m\n", escada * sin(radianos));
-    printf("Pé da escada a %.2f m do muro\n", escada * cos(radianos));
-
-    // fmod: o resto de uma divisão entre reais (o % só aceita inteiros)
-    double km = 31.0, entre_postos = 7.5;
-    double desde_ultimo = fmod(km, entre_postos);   // 31 - 4 * 7.5 = 1.0
-    printf("Último posto há %.1f km; próximo em %.1f km\n",
-           desde_ultimo, entre_postos - desde_ultimo);
-
-    // fabs: a distância entre dois valores, não importa a ordem da conta
-    double tarde = 14.5, madrugada = -3.0;
-    printf("Variação no dia: %.1f graus\n", fabs(madrugada - tarde));
-    return 0;
-}
-// Saída:
-// Altura no muro: 4.33 m
-// Pé da escada a 2.50 m do muro
-// Último posto há 1.0 km; próximo em 6.5 km
-// Variação no dia: 17.5 graus
-```
-
-```bash
-gcc ~/LPEDC/material/A019.c -o ~/LPEDC/material/A019 -lm && ~/LPEDC/material/A019
-```
-
-**Exemplo A020 · Arredondar para cima, para baixo e para o mais perto**
-
-```c
-#include <stdio.h>
-#include <math.h>
-
-int main(void) {
-    printf("    x | floor |  ceil | round | (int)\n");
-    printf("%5.1f | %5.0f | %5.0f | %5.0f | %5d\n", 2.4, floor(2.4), ceil(2.4), round(2.4), (int) 2.4);
-    printf("%5.1f | %5.0f | %5.0f | %5.0f | %5d\n", 2.5, floor(2.5), ceil(2.5), round(2.5), (int) 2.5);
-    printf("%5.1f | %5.0f | %5.0f | %5.0f | %5d\n", -2.5, floor(-2.5), ceil(-2.5), round(-2.5), (int) -2.5);
-    printf("%5.1f | %5.0f | %5.0f | %5.0f | %5d\n", -2.6, floor(-2.6), ceil(-2.6), round(-2.6), (int) -2.6);
-
-    // ceil na vida real: quantas latas de tinta para 50 m², se uma cobre 18 m²?
-    double area = 50.0, por_lata = 18.0;
-    printf("Latas: %.2f -> compre %.0f\n", area / por_lata, ceil(area / por_lata));
-
-    // potência e raiz: pow também tira raiz com expoente fracionário
-    printf("pow(2, 10) = %.0f, sqrt(2) = %.4f, raiz cúbica de 27 = %.1f\n",
-           pow(2, 10), sqrt(2), pow(27, 1.0 / 3));
-
-    // arredondar para 2 casas de verdade (não só na tela)
-    double preco = 7.4567;
-    double preco_2casas = round(preco * 100) / 100;
-    printf("%.4f vira %.4f\n", preco, preco_2casas);
-    return 0;
-}
-// Saída:
-//     x | floor |  ceil | round | (int)
-//   2.4 |     2 |     3 |     2 |     2
-//   2.5 |     2 |     3 |     3 |     2
-//  -2.5 |    -3 |    -2 |    -3 |    -2
-//  -2.6 |    -3 |    -2 |    -3 |    -2
-// Latas: 2.78 -> compre 3
-// pow(2, 10) = 1024, sqrt(2) = 1.4142, raiz cúbica de 27 = 3.0
-// 7.4567 vira 7.4600
-```
-
-```bash
-gcc ~/LPEDC/material/A020.c -o ~/LPEDC/material/A020 -lm && ~/LPEDC/material/A020
-```
+- [`A019.c`](material/A019.c): A escada no muro e o posto na estrada
+- [`A020.c`](material/A020.c): Arredondar para cima, para baixo e para o mais perto
 
 ### Exercícios
 
@@ -2724,11 +1992,11 @@ gcc ~/LPEDC/material/E060.c -o ~/LPEDC/material/E060 -lm && ~/LPEDC/material/E06
 
 ### Conceito
 
-Cada assunto do módulo ensinou uma peça isolada: variável, tipo, constante,
+Cada assunto do módulo ensinou uma peça separada: variável, tipo, constante,
 `printf`, `scanf`, aritmética, conversão, atribuição e `math.h`. Um problema
-de verdade pede todas ao mesmo tempo, e a dificuldade passa a ser outra:
-decidir por onde começar e em que ordem montar as peças. Ajuda ter um
-jeito fixo de organizar o raciocínio antes de escrever a primeira linha.
+de verdade pede todas ao mesmo tempo. Aí a dificuldade é outra: decidir por
+onde começar e em que ordem juntar as peças. Para isso, use sempre o mesmo
+roteiro antes de escrever a primeira linha.
 
 Pense na conta de luz de uma república. Todo mês alguém pega a fatura, faz
 a divisão no celular e manda no grupo quanto cada um deve. Antes de abrir a
@@ -2737,49 +2005,49 @@ leituras do relógio e quantos moram na casa), que conta fazer e o que
 mandar no grupo. O programa segue o mesmo roteiro.
 
 Esse roteiro tem nome: **entrada → processamento → saída**. Antes de
-codificar, separe o que o programa lê, o que ele calcula a partir disso e o
-que ele mostra no fim (LEAL, 2016). A entrada vira variáveis lidas com
-`scanf`; o processamento vira expressões e atribuições; a saída vira
-`printf`. Com essa separação feita no papel, cada parte do código tem um
-papel claro, e um erro fica mais fácil de achar: você sabe se procura na
-leitura, na conta ou na hora de mostrar.
+escrever o código, separe o que o programa lê, o que ele calcula com isso e
+o que ele mostra no fim (LEAL, 2016). A entrada vira variáveis lidas com
+`scanf`. O processamento vira expressões e atribuições. A saída vira
+`printf`. Com essa separação feita no papel, você sabe para que serve cada
+parte do código. Um erro também fica mais fácil de achar, porque você sabe
+se procura na leitura, na conta ou na hora de mostrar.
 
 Todos os programas deste módulo têm a mesma forma, chamada **estrutura
-sequencial**: os passos são sempre os mesmos e rodam sempre na mesma ordem,
-de cima para baixo, sem decidir nada e sem repetir nada (CARVALHO, 2010).
-Isso é também um limite. O programa da conta de luz não confere se a
-leitura atual é maior que a anterior, e não sabe repetir a conta para vários
-meses. Conferir é assunto do módulo 02, com as condicionais; repetir é do
-módulo 03, com os laços.
+sequencial**. Nela, os passos são sempre os mesmos e rodam sempre na mesma
+ordem, de cima para baixo. O programa não decide nada e não repete nada
+(CARVALHO, 2010). Isso também é um limite. O programa da conta de luz não
+confere se a leitura atual é maior que a anterior. Ele também não sabe
+repetir a conta para vários meses. Conferir é assunto do módulo 02, com as
+condicionais. Repetir é assunto do módulo 03, com os laços.
 
 O programa do exemplo junta as peças assim. A tarifa e a taxa fixa viram
 constantes com `#define` (assunto 0004), para mudar num lugar só. As leituras
 do relógio são `int` e o dinheiro é `double` (assunto 0002). O `scanf` leva
-`&` em cada variável, e o seu retorno fica guardado (assunto 0006). No
-processamento entram o `+=` (assunto 0009), um **cast** para a média por dia
-não virar divisão inteira (assunto 0008) e o `ceil` (assunto 0010) para
-arredondar o centavo para cima, já que ninguém quer pagar um centavo a menos
-e deixar a conta descoberta. Na saída, o `printf` usa largura e duas casas
-para alinhar as colunas (assunto 0005).
+`&` em cada variável, e o retorno dele fica guardado (assunto 0006). No
+processamento entram três coisas. O `+=` soma a taxa fixa (assunto 0009). Um
+**cast** não deixa a média por dia virar divisão inteira (assunto 0008). O
+`ceil` (assunto 0010) arredonda o centavo para cima, porque com um centavo a
+menos por pessoa faltaria dinheiro para pagar a conta. Na saída, o `printf`
+usa largura e duas casas para alinhar as colunas (assunto 0005).
 
-Para conferir se a fórmula está certa, existe o **teste de
-mesa**: você executa o programa no papel, uma linha de cada vez, e anota
-numa tabela o valor de cada variável depois de cada passo (CARVALHO, 2010).
-O teste de mesa obriga você a fazer a conta que o computador faria, com os
-tipos que ele usaria, e por isso pega a divisão inteira, o arredondamento
-no lugar errado e a variável que nunca recebeu valor. O exemplo abaixo traz
-um teste de mesa completo para você acompanhar.
+Para conferir se a fórmula está certa, faça o **teste de mesa**. Você
+executa o programa no papel, uma linha de cada vez, e anota numa tabela o
+valor de cada variável depois de cada passo (CARVALHO, 2010). No teste de
+mesa você faz a conta que o computador faria, com os tipos que ele usaria.
+Por isso ele pega a divisão inteira, o arredondamento no lugar errado e a
+variável que nunca recebeu valor. O exemplo abaixo traz um teste de mesa
+completo para você acompanhar.
 
 > [!WARNING]
 > Sem o cast, `consumo / DIAS` seria `257 / 30` entre dois `int` e daria 8.
 > A ordem também importa: com o `ceil` antes do `* 100`, `ceil(76.4133)`
 > daria R$ 77. Faça o teste de mesa antes de confiar numa fórmula.
 
-### Exemplos de uso
+### Exemplo
 
 A conta de luz de uma república com três moradores. Entram as duas leituras
-do relógio e os moradores; o consumo é 257 kWh, a conta é R$ 229,24 e cada um
-paga R$ 76,42, com o centavo para cima:
+do relógio e o número de moradores. O consumo é 257 kWh, a conta é R$ 229,24
+e cada um paga R$ 76,42, com o centavo para cima:
 
 <p align="center"><img src="material/0011-ideia.svg" alt="Diagrama da ideia: Juntando tudo" width="858"></p>
 
@@ -2831,7 +2099,7 @@ int main(void) {
 
 #### Passo a passo
 
-Teste de mesa com a entrada 45230, 45487 e 3; as colunas mostram as variáveis
+Teste de mesa com a entrada 45230, 45487 e 3. As colunas mostram as variáveis
 depois de cada instrução:
 
 | Instrução | consumo | total | por_dia | cada |
@@ -2842,126 +2110,18 @@ depois de cada instrução:
 | `por_dia = (double) consumo / DIAS` | 257 | 229.24 | 8.5666... | |
 | `cada = ceil(total / moradores * 100) / 100` | 257 | 229.24 | 8.5666... | 76.42 |
 
-Na última linha: 229,24 ÷ 3 = 76,4133...; vezes 100, 7641,33...; o `ceil`
-sobe para 7642; dividido por 100, 76,42. Três vezes 76,42 dá 229,26: sobram
-dois centavos, mas a conta fica paga.
+Na última linha: 229,24 ÷ 3 = 76,4133... Vezes 100, dá 7641,33... O `ceil`
+sobe para 7642. Dividido por 100, dá 76,42. Três vezes 76,42 dá 229,26:
+sobram dois centavos, mas a conta fica paga.
 
 Entrada, quatro contas e saída, sem nenhum losango:
 
 <p align="center"><img src="material/0011-fluxograma.svg" alt="Fluxograma: Juntando tudo" width="1853"></p>
 
-**Exemplo A021 · Quantas caixas de piso comprar**
+Mais exemplos para rodar:
 
-```c
-#include <stdio.h>
-#include <math.h>
-
-#define PERDA 1.10          // 10% a mais para os recortes
-#define M2_POR_CAIXA 2.5    // cada caixa cobre 2,5 m²
-
-int main(void) {
-    double largura = 0, comprimento = 0, preco_caixa = 0;
-
-    // entrada: o retorno de cada scanf vai somando no total de leituras
-    printf("Largura do cômodo (m): ");
-    int leituras = scanf("%lf", &largura);
-    printf("Comprimento (m): ");
-    leituras += scanf("%lf", &comprimento);
-    printf("Preço da caixa (R$): ");
-    leituras += scanf("%lf", &preco_caixa);
-
-    // processamento
-    double area = largura * comprimento;
-    double area_compra = area;
-    area_compra *= PERDA;
-    int caixas = (int) ceil(area_compra / M2_POR_CAIXA); // caixa não vem pela metade
-    double total = caixas * preco_caixa;
-    double sobra = caixas * M2_POR_CAIXA - area_compra;
-
-    // saída: rótulos com acento direto no formato, porque a largura do %s
-    // conta bytes, e cada letra acentuada ocupa 2
-    printf("\nÁrea do cômodo:   %8.2f m²\n", area);
-    printf("Com 10%% de perda: %8.2f m²\n", area_compra);
-    printf("Caixas:           %8d\n", caixas);
-    printf("Sobra na última:  %8.2f m²\n", sobra);
-    printf("Total (R$):       %8.2f\n", total);
-    printf("(leituras certas: %d de 3)\n", leituras);
-    return 0;
-}
-// Exemplo de execução:
-// Largura do cômodo (m): 3.2
-// Comprimento (m): 4.5
-// Preço da caixa (R$): 89.90
-//
-// Área do cômodo:      14.40 m²
-// Com 10% de perda:    15.84 m²
-// Caixas:                  7
-// Sobra na última:      1.66 m²
-// Total (R$):         629.30
-// (leituras certas: 3 de 3)
-//
-// Teste: printf '3.2\n4.5\n89.90\n' | ~/LPEDC/rodar <este arquivo>
-// Com uma letra no preço, printf '3.2\n4.5\nabc\n' | ~/LPEDC/rodar <este arquivo>
-// mostra "(leituras certas: 2 de 3)" e o total sai 0.00: o preço ficou com
-// o valor inicial. No módulo 02, com o if, o programa vai poder parar ali.
-```
-
-```bash
-gcc ~/LPEDC/material/A021.c -o ~/LPEDC/material/A021 -lm && ~/LPEDC/material/A021
-```
-
-**Exemplo A022 · Rachando a gasolina da viagem**
-
-```c
-#include <stdio.h>
-#include <math.h>
-
-#define PRECO_LITRO 6.19
-
-int main(void) {
-    double distancia, consumo, pedagio;
-    int pessoas;
-
-    printf("Distância (km): ");
-    scanf("%lf", &distancia);
-    printf("Consumo do carro (km/l): ");
-    scanf("%lf", &consumo);
-    printf("Pedágios (R$): ");
-    scanf("%lf", &pedagio);
-    printf("Pessoas no carro: ");
-    scanf("%d", &pessoas);
-
-    double litros = distancia / consumo;
-    double gasolina = litros * PRECO_LITRO;
-    double total = gasolina + pedagio;
-    double cada = ceil(total / pessoas); // arredonda para o real de cima
-
-    // a 80 km/h, quanto tempo de estrada? em minutos inteiros
-    int minutos = (int) round(distancia / 80 * 60);
-
-    printf("\nLitros: %.1f\n", litros);
-    printf("Gasolina: R$ %.2f + pedágios R$ %.2f = R$ %.2f\n", gasolina, pedagio, total);
-    printf("Cada um manda um Pix de R$ %.0f\n", cada);
-    printf("Tempo a 80 km/h: %dh%02d\n", minutos / 60, minutos % 60);
-    return 0;
-}
-// Exemplo de execução:
-// Distância (km): 430
-// Consumo do carro (km/l): 12.5
-// Pedágios (R$): 47.80
-// Pessoas no carro: 4
-//
-// Litros: 34.4
-// Gasolina: R$ 212.94 + pedágios R$ 47.80 = R$ 260.74
-// Cada um manda um Pix de R$ 66
-// Tempo a 80 km/h: 5h23
-//
-// Teste: printf '430\n12.5\n47.80\n4\n' | ~/LPEDC/rodar <este arquivo>
-```
-
-```bash
-gcc ~/LPEDC/material/A022.c -o ~/LPEDC/material/A022 -lm && ~/LPEDC/material/A022
-```
+- [`A021.c`](material/A021.c): Quantas caixas de piso comprar
+- [`A022.c`](material/A022.c): Rachando a gasolina da viagem
 
 ### Exercícios
 
@@ -3608,8 +2768,9 @@ moedas de cada valor entregar, sempre da maior para a menor. Teste com 3.85.
 <details><summary>Resposta</summary>
 
 3 de R$ 1, 1 de R$ 0,50, 1 de R$ 0,25, 1 de R$ 0,10 e nenhuma de R$ 0,05: **6
-moedas**. O caminho: converta para centavos inteiros **arredondando**
-(`(int) round(troco * 100)`; sem o round, 19.99 * 100 dá 1998.99999... e o cast cortaria para 1998) e, para cada moeda,
+moedas**. Primeiro, converta o troco para centavos inteiros **arredondando**:
+`(int) round(troco * 100)`. Sem o round, 19.99 * 100 dá 1998.99999... e o cast
+cortaria para 1998. Depois, para cada moeda, faça
 `quantidade = centavos / moeda` e `centavos %= moeda`.
 
 </details>
@@ -3626,7 +2787,7 @@ Dia da semana: 1
 ```
 
 Com 1000 sai `Dia da semana: 5`: **segunda-feira** e **sexta-feira**.
-A conta inteira é `(6 + dias) % 7`. O `%` serve para tudo que "dá a volta",
+A conta toda é `(6 + dias) % 7`. O `%` serve para tudo que "dá a volta",
 como dias da semana e horas do relógio.
 
 </details>
@@ -3639,8 +2800,9 @@ o programa que desfaz. Teste com 2026.
 <details><summary>Resposta</summary>
 
 2, 0, 2, 6 viram 9, 7, 9, 3 e, com as trocas, **9397**. Para desfazer, troque
-as posições de volta e some 3 em cada dígito, com `% 10` (somar 7 e depois 3
-dá 10, que o `% 10` zera). Separe os dígitos com `/` e `%` como no E042.
+as posições de volta e some 3 em cada dígito, com `% 10`. Funciona porque
+somar 7 e depois 3 dá 10, e o `% 10` zera esse 10. Separe os dígitos com `/`
+e `%` como no E042.
 
 </details>
 
@@ -3650,10 +2812,10 @@ multiplicando um por um e use as flags de estudo para descobrir em que ponto est
 
 <details><summary>Resposta</summary>
 
-**12!** = 479.001.600 cabe no `int`; 13! = 6.227.020.800 passa de `INT_MAX`.
-No `long long`, **20!** = 2.432.902.008.176.640.000 cabe; 21! não. O detector
-de comportamento indefinido das flags de estudo acusa `signed integer overflow` na
-primeira multiplicação que estoura.
+**12!** = 479.001.600 cabe no `int`. Já 13! = 6.227.020.800 passa de
+`INT_MAX`. No `long long`, **20!** = 2.432.902.008.176.640.000 cabe, e 21! não
+cabe. O detector de comportamento indefinido das flags de estudo mostra
+`signed integer overflow` na primeira multiplicação que estoura.
 
 </details>
 
@@ -3670,7 +2832,8 @@ Precisa tirar na P3: 6.33
 ```
 
 Média = (3·P1 + 4·P2 + 3·P3) / 10. Isolando: P3 = (média·10 − 3·P1 − 4·P2) / 3
-= (60 − 15 − 26) / 3. Use `double` em tudo: com `int`, a divisão final daria 6.
+= (60 − 15 − 26) / 3. Use `double` em tudo, porque com `int` a divisão final
+daria 6.
 
 </details>
 
@@ -3687,8 +2850,8 @@ Saída (hh mm) e duração em minutos: 22 40 230
 Pouso em São Paulo: 03:30 (+1 dia)
 ```
 
-Em minutos: 22·60 + 40 = 1360; mais 230 de voo e 60 de fuso = 1650. Os dias
-são `1650 / 1440` = 1; o resto, `1650 % 1440` = 210 minutos, vira `210 / 60`
+Em minutos: 22·60 + 40 = 1360. Mais 230 de voo e 60 de fuso, dá 1650. Os dias
+são `1650 / 1440` = 1. O resto, `1650 % 1440` = 210 minutos, vira `210 / 60`
 horas e `210 % 60` minutos, mostrados com `%02d`. É a mesma técnica do E066.
 
 </details>
@@ -3720,9 +2883,10 @@ sizeof(1.0)  = 8
 Total: 19
 ```
 
-As armadilhas: `'a'` é `int` no C (4 bytes) e `"a"` tem o byte zero do fim (2
-bytes). O resultado de `sizeof` é do tipo `size_t`: mostre com `%zu`, e para
-o `"` dentro do `printf` use a sequência de escape `\"`.
+Os dois pontos que enganam: `'a'` é `int` no C (4 bytes), e `"a"` tem o byte
+zero do fim (2 bytes). O resultado de `sizeof` é do tipo `size_t`, então
+mostre com `%zu`. Para pôr o `"` dentro do `printf`, use a sequência de
+escape `\"`.
 
 </details>
 
@@ -3731,8 +2895,8 @@ Leia um valor e mostre no formato `mm:ss.mmm`. Teste com 754321.
 
 <details><summary>Resposta</summary>
 
-`754321 / 60000` = 12 minutos; `754321 % 60000` = 34321; `34321 / 1000` = 34
-segundos; `34321 % 1000` = 321. Com `printf("%02d:%02d.%03d\n", ...)` sai
+`754321 / 60000` = 12 minutos. `754321 % 60000` = 34321. `34321 / 1000` = 34
+segundos. `34321 % 1000` = 321. Com `printf("%02d:%02d.%03d\n", ...)` sai
 **12:34.321**. Sem o `%03d`, 5 milissegundos sairiam como `.5`, que parece
 meio segundo.
 
@@ -3763,7 +2927,7 @@ pontos = 2147483648
 ```
 
 O `unsigned short` dá a volta com garantia: 65540 − 65536 = 4. O `int` com
-sinal estoura, e isso é **comportamento indefinido**: costuma virar
+sinal estoura, e isso é **comportamento indefinido**. Costuma virar
 -2147483648, mas o padrão não garante nada.
 
 </details>
@@ -3798,8 +2962,8 @@ printf("%.1f\n", m);
 
 <details><summary>Gabarito</summary>
 
-**(B).** `a / b` é uma divisão entre dois `int`: dá 3, e só **depois** o 3
-vira `double` na atribuição. O `%.1f` mostra `3.0`. Para sair 3.5, um dos
+**(B).** `a / b` é uma divisão entre dois `int` e dá 3. Só **depois** o 3
+vira `double`, na atribuição. O `%.1f` mostra `3.0`. Para sair 3.5, um dos
 operandos tem que ser real antes da conta: `(double) a / b`. O (D) seria o
 `printf` com `%d`, que nem combina com `double`. Veja 0007 e 0008.
 
@@ -3815,9 +2979,9 @@ operandos tem que ser real antes da conta: `(double) a / b`. O (D) seria o
 
 <details><summary>Gabarito</summary>
 
-**(D).** `*` e `%` têm a mesma precedência e associam da esquerda para a
-direita: `3 * 2` é 6 e `6 % 4` é 2. Os dois `-` também vão da esquerda para a
-direita: `(10 - 4) - 2` é 4. Quem faz `4 - 3` primeiro chega em 9 ou em
+**(D).** `*` e `%` têm a mesma precedência e são calculados da esquerda para
+a direita: `3 * 2` é 6 e `6 % 4` é 2. Os dois `-` também vão da esquerda para
+a direita: `(10 - 4) - 2` é 4. Quem faz `4 - 3` primeiro chega em 9 ou em
 outros valores. Veja 0007.
 
 </details>
@@ -3834,9 +2998,10 @@ outros valores. Veja 0007.
 <details><summary>Gabarito</summary>
 
 **(A).** Desde o C99, a divisão inteira corta **em direção ao zero**: -3,5
-vira -3. O resto acompanha o sinal do dividendo e mantém a identidade
-`(a / b) * b + a % b == a`: `(-7 / 3) * 3 + (-7 % 3)` é `-6 + (-1)`. O par
-(-4, 2) seria o arredondamento para baixo da matemática. Veja 0007.
+vira -3. O resto fica com o sinal do dividendo, e a igualdade
+`(a / b) * b + a % b == a` continua valendo: `(-7 / 3) * 3 + (-7 % 3)` é
+`-6 + (-1)`. O par (-4, 2) seria o arredondamento para baixo da matemática.
+Veja 0007.
 
 </details>
 
@@ -3857,7 +3022,7 @@ printf("%d %d %d\n", x, y, z);
 
 <details><summary>Gabarito</summary>
 
-**(E).** O pós-incremento `x++` vale o valor **antigo** (5) e só depois `x`
+**(E).** O pós-incremento `x++` vale o valor **antigo** (5), e só depois `x`
 vira 6: `y = 5 + 2 = 7`. O pré-incremento `++x` aumenta primeiro (7) e vale o
 valor novo: `z = 7 * 2 = 14`. No fim, `x` é 7. Veja 0009.
 
@@ -3881,9 +3046,10 @@ printf("%d\n", c);
 <details><summary>Gabarito</summary>
 
 **(C).** Um `unsigned char` vai de 0 a 255. Para tipos **sem sinal**, o C
-garante a volta (aritmética módulo 256): 260 - 256 = 4. Comportamento
-indefinido é o estouro de um tipo **com sinal**, como o `int`. O (B) seria
-uma saturação, que o C não faz. Veja 0003.
+garante que o valor dá a volta (aritmética módulo 256): 260 - 256 = 4.
+Comportamento indefinido é o estouro de um tipo **com sinal**, como o `int`.
+O (B) seria uma saturação, quer dizer, parar no maior valor, e o C não faz
+isso. Veja 0003.
 
 </details>
 
@@ -3902,7 +3068,7 @@ uma saturação, que o C não faz. Veja 0003.
 
 <details><summary>Gabarito</summary>
 
-**(E).** I é verdadeira: `char` é a unidade de medida do `sizeof`. II é falsa: o padrão só exige mínimos (o `int` tem pelo menos 16 bits). III é verdadeira: `sizeof` é resolvido na compilação e não precisa de `#include`. IV é falsa: `unsigned` muda a faixa de valores, não o tamanho. Veja 0002 e 0003.
+**(E).** I é verdadeira: `char` é a unidade de medida do `sizeof`. II é falsa: o padrão só exige tamanhos mínimos (o `int` tem pelo menos 16 bits). III é verdadeira: o `sizeof` é resolvido na compilação e não precisa de `#include`. IV é falsa: `unsigned` muda a faixa de valores, não o tamanho. Veja 0002 e 0003.
 
 </details>
 
@@ -3921,7 +3087,7 @@ uma saturação, que o C não faz. Veja 0003.
 
 <details><summary>Gabarito</summary>
 
-**(D).** I é verdadeira: `x *= 2 + 3` é `x = x * (2 + 3)`. II é falsa: o C99 corta em direção ao zero e `-7 / 2` vale -3. III é verdadeira: o pós-incremento entrega o valor antigo. IV é verdadeira: o cast tem precedência maior que o `/`, então a divisão já é real. Veja 0007, 0008 e 0009.
+**(D).** I é verdadeira: `x *= 2 + 3` é `x = x * (2 + 3)`. II é falsa: o C99 corta em direção ao zero, e `-7 / 2` vale -3. III é verdadeira: o pós-incremento entrega o valor antigo. IV é verdadeira: o cast tem precedência maior que o `/`, então a divisão já é real. Veja 0007, 0008 e 0009.
 
 </details>
 
@@ -3935,10 +3101,10 @@ uma saturação, que o C não faz. Veja 0003.
 
 <details><summary>Gabarito</summary>
 
-**(C).** O cast tem precedência maior que a divisão: `(double) 7` vira 7.0
-**antes** do `/`, e real dividido por inteiro é divisão real. Em (A) e (B) a
-divisão inteira `7 / 2` acontece primeiro e o 3 vira 3.0 tarde demais. Em (D)
-e (E) os dois operandos são `int`. Veja 0008.
+**(C).** O cast tem precedência maior que a divisão. Por isso `(double) 7`
+vira 7.0 **antes** do `/`, e real dividido por inteiro é divisão real. Em (A)
+e (B) a divisão inteira `7 / 2` acontece primeiro, e o 3 só vira 3.0 depois.
+Em (D) e (E) os dois operandos são `int`. Veja 0008.
 
 </details>
 

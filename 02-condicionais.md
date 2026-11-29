@@ -16,10 +16,11 @@
 > - [ ] Enfrentar os desafios do módulo
 > - [ ] Chefão: resolver as questões de prova do módulo sem consultar
 
-A segunda peça de todo algoritmo: o programa **escolhe** um caminho. O módulo
-cobre relacionais e lógicos, `if`, `if/else`, `else if`, o ternário e o
-`switch`, com as pegadinhas que compilam e erram em silêncio. Depende do
-módulo 01 (variáveis, `scanf` e seu retorno, `%`, `math.h`) e prepara o 03.
+Decidir é a segunda peça de todo algoritmo: o programa **escolhe** um
+caminho. O módulo trata de relacionais e lógicos, `if`, `if/else`, `else if`,
+o ternário e o `switch`. Ele também mostra os erros que compilam e dão
+resultado errado sem aviso. Você precisa do módulo 01 (variáveis, `scanf` e o
+retorno dele, `%`, `math.h`). Este módulo prepara o 03.
 
 ## O que você vai aprender
 
@@ -36,12 +37,12 @@ módulo 01 (variáveis, `scanf` e seu retorno, `%`, `math.h`) e prepara o 03.
 
 Nos fluxogramas, o caminho verde mostra por onde o exemplo passou.
 
-Teste **cada caminho** e os **valores de fronteira**: se a regra é "a partir
-de R$ 200", teste 199,99, 200 e 200,01. A maioria dos erros de decisão é a
-troca de `>` por `>=`.
+Teste **cada caminho** e os **valores de fronteira**. Se a regra é "a partir
+de R$ 200", teste 199,99, 200 e 200,01. O erro de decisão mais comum é
+trocar `>` por `>=`.
 
-Os exercícios com teclado aceitam entrada por pipe, o que facilita testar
-vários casos:
+Os exercícios com teclado aceitam entrada por pipe. Assim fica mais fácil
+testar vários casos:
 
 ```bash
 gcc ~/LPEDC/material/A028.c -o ~/LPEDC/material/A028 && printf '12.90 8.50\n' | ~/LPEDC/material/A028
@@ -64,21 +65,22 @@ avisos; o enunciado avisa quando é o caso. Nos demais, **zero avisos**.
 ---
 
 > [!NOTE]
-> Cada assunto é um capítulo: **Conceito** (a explicação), **Exemplos de uso** (programas que compilam sozinhos: rode com o comando abaixo de cada um e compare com a saída no fim do código) e **Exercícios** (cada um é um arquivo em `material/` com o esqueleto, as dicas e o espaço para a resposta; resoluções em `_respostas/02-condicionais/`).
+> Cada assunto tem três partes: **Conceito** (a explicação), **Exemplo** (um programa que compila sozinho: rode e compare com a saída no fim do código) e **Exercícios** (cada um é um arquivo em `material/` com o esqueleto e o espaço para a resposta; resoluções em `_respostas/02-condicionais/`).
 
 ## 0012 · Relacionais e a verdade em C
 
 ### Conceito
 
 Os programas do módulo 01 seguiam sempre o mesmo caminho, de cima para
-baixo. Um programa que decide precisa, antes de tudo, de uma pergunta de sim
-ou não: a compra passou de R$ 200? A senha está certa? O saldo dá? Este
-módulo inteiro se apoia nessas perguntas, e elas começam numa comparação.
+baixo. Para decidir alguma coisa, o programa precisa primeiro de uma pergunta
+de sim ou não: a compra passou de R$ 200? A senha está certa? O saldo dá?
+Tudo neste módulo usa perguntas assim, e toda pergunta dessas começa numa
+comparação.
 
 Pense na tabela do campeonato no fim do domingo. O jogo terminou 2 x 1 para
 o mandante, e a tabela precisa saber três coisas: o mandante fez mais gols?
-Empatou? Fez menos? Cada resposta é sim ou não, e dela sai a pontuação: 3
-pontos pela vitória, 1 pelo empate, 0 pela derrota.
+Empatou? Fez menos? Cada resposta é sim ou não. Da resposta sai a pontuação:
+3 pontos pela vitória, 1 pelo empate, 0 pela derrota.
 
 Para fazer essas perguntas, o C tem seis **operadores relacionais**, que
 comparam dois valores: `>` (maior), `<` (menor), `>=` (maior ou igual),
@@ -94,53 +96,53 @@ comparam dois valores: `>` (maior), `<` (menor), `>=` (maior ou igual),
 | `==` | igual? (dois sinais!) | `2 == 1` vale 0 |
 | `!=` | diferente? | `2 != 1` vale 1 |
 
-Na última coluna, a resposta sai como um número. No C, uma
-comparação produz um `int` que vale **1** quando é verdade e **0** quando
-é mentira (KERNIGHAN; RITCHIE, 1988, cap. 2). Como é um número, dá
-para mostrar com `%d`, somar e multiplicar. A tabela do campeonato nem
-precisa decidir nada: os pontos do mandante são `3 * (gm > gv) + (gm == gv)`.
-Com 2 x 1, a conta dá 3 × 1 + 0 = 3.
+Na última coluna, a resposta aparece como um número. No C, uma comparação
+dá um `int` que vale **1** quando é verdade e **0** quando é mentira
+(KERNIGHAN; RITCHIE, 1988, cap. 2). Como é um número, você pode mostrar com
+`%d`, somar e multiplicar. A tabela do campeonato nem precisa decidir nada:
+os pontos do mandante são `3 * (gm > gv) + (gm == gv)`. Com 2 x 1, a conta
+dá 3 × 1 + 0 = 3.
 
 ```c
 int gm = 2, gv = 1;
 printf("%d %d %d\n", gm > gv, gm == gv, gm < gv);   // 1 0 0
 ```
 
-O caminho de volta também existe, e é ele que o `if` (assunto 0014) vai usar.
-Quando o C precisa saber se um valor é verdadeiro, ele segue uma regra
+O caminho contrário também existe, e é ele que o `if` (assunto 0014) vai
+usar. Quando o C precisa saber se um valor é verdadeiro, ele segue uma regra
 simples: **0 é falso, e qualquer outro valor é verdadeiro**. Valem como
 verdade 1, 42, -3 e até 0.5. Por isso `if (num)` é o mesmo que
 `if (num != 0)` (BACKES, 2013, cap. 3).
 
-Como a comparação vale número, uma comparação em cadeia não faz o que
-parece. Em `7 > 3 > 1`, o C resolve da esquerda para a direita: `7 > 3`
-vale 1, e depois `1 > 1` vale 0. A expressão inteira dá falso, apesar de 7
-ser maior que 3 e 3 maior que 1. Para juntar duas comparações, você precisa
+Como a comparação vale um número, uma comparação em cadeia não faz o que
+parece. Em `7 > 3 > 1`, o C calcula da esquerda para a direita. Primeiro
+`7 > 3` vale 1. Depois `1 > 1` vale 0. A expressão inteira dá falso, mesmo
+com 7 maior que 3 e 3 maior que 1. Para juntar duas comparações, você precisa
 do E lógico do assunto 0013.
 
 Para deixar claro que uma variável guarda sim ou não, o C99 criou o
 cabeçalho **`<stdbool.h>`**, com o tipo **`bool`** e os nomes **`true`**
-(vale 1) e **`false`** (vale 0). O `bool` é rígido: qualquer valor
-diferente de zero vira `true`, então `bool b = 42;` guarda 1 (BACKES,
+(vale 1) e **`false`** (vale 0). O `bool` só guarda 0 ou 1: qualquer valor
+diferente de zero vira `true`. Por isso `bool b = 42;` guarda 1 (BACKES,
 2013, cap. 3).
 
-Por fim, três erros de escrita aparecem muito. Os símbolos `=<`, `=>` e
-`<>` não existem: o sinal vem antes do `=`, e diferente se escreve `!=`.
-O `= =` com espaço no meio também não vale. E o `=` sozinho é
-**atribuição**, não comparação (DEITEL; DEITEL, 2011, cap. 2). Leia `=`
-como "recebe" e `==` como "é igual a"; o estrago dessa troca dentro de um
-`if` aparece no assunto 0015.
+Por fim, três erros de escrita aparecem muito. O primeiro: os símbolos `=<`,
+`=>` e `<>` não existem. O sinal vem antes do `=`, e diferente se escreve
+`!=`. O segundo: o `= =` com espaço no meio também não vale. O terceiro: o
+`=` sozinho é **atribuição**, não comparação (DEITEL; DEITEL, 2011, cap. 2).
+Leia `=` como "recebe" e `==` como "é igual a". O assunto 0015 mostra o que
+essa troca causa dentro de um `if`.
 
 > [!WARNING]
 > **Não compare `float` ou `double` com `==`.** `0.1 + 0.2 == 0.3` vale
-> **0**: 0,1 não tem representação exata em binário, e a soma dá
-> 0.30000000000000004. Pergunte se estão perto o bastante,
+> **0**. O motivo: 0,1 não tem representação exata em binário, e a soma dá
+> 0.30000000000000004. Pergunte se os dois estão perto o bastante,
 > `fabs(a - b) < 1e-9`, ou guarde dinheiro em **centavos** num `int`.
 
-### Exemplos de uso
+### Exemplo
 
-Fim de jogo, mandante 2 x 1 visitante. Os dois placares viram três perguntas,
-cada resposta é 0 ou 1, e a tabela usa esses números direto na conta dos
+Fim de jogo, mandante 2 x 1 visitante. Os dois placares viram três perguntas.
+Cada resposta é 0 ou 1, e a tabela usa esses números direto na conta dos
 pontos:
 
 <p align="center"><img src="material/0012-ideia.svg" alt="Diagrama da ideia: Relacionais e a verdade em C" width="858"></p>
@@ -171,89 +173,15 @@ int main(void) {
 // Pontos do mandante: 3
 ```
 
-O fluxograma não tem losango: comparar só **calcula** uma resposta e a guarda.
-Quem escolhe o caminho é o `if` (assunto 0014):
+O fluxograma não tem losango, porque comparar só **calcula** uma resposta e
+guarda essa resposta. Quem escolhe o caminho é o `if` (assunto 0014):
 
 <p align="center"><img src="material/0012-fluxograma.svg" alt="Fluxograma: Relacionais e a verdade em C" width="1510"></p>
 
-**Exemplo A023 · A nota no limite e a contagem sem if**
+Mais exemplos para rodar:
 
-```c
-#include <stdbool.h>
-#include <stdio.h>
-
-int main(void) {
-    double nota_ana = 7.0; // bem no limite da média
-    double nota_bia = 6.9;
-    double nota_caio = 8.5;
-
-    // > e >= só discordam num caso: quando os dois lados são iguais
-    printf("7.0 >  7? %d\n", nota_ana > 7);
-    printf("7.0 >= 7? %d\n", nota_ana >= 7);
-
-    bool ana = nota_ana >= 7;
-    bool bia = nota_bia >= 7;
-    bool caio = nota_caio >= 7;
-
-    // cada bool vale 0 ou 1: somar conta quantos passaram
-    int aprovados = ana + bia + caio;
-    printf("Aprovados: %d de 3\n", aprovados);
-    printf("Todos passaram? %d\n", aprovados == 3);
-    printf("Alguém ficou de fora? %d\n", aprovados != 3);
-    return 0;
-}
-// Saída:
-// 7.0 >  7? 0
-// 7.0 >= 7? 1
-// Aprovados: 2 de 3
-// Todos passaram? 0
-// Alguém ficou de fora? 1
-```
-
-```bash
-gcc ~/LPEDC/material/A023.c -o ~/LPEDC/material/A023 && ~/LPEDC/material/A023
-```
-
-**Exemplo A024 · Zero é falso, o resto é verdade**
-
-```c
-#include <math.h>
-#include <stdbool.h>
-#include <stdio.h>
-
-int main(void) {
-    int saldo = 250;
-    bool tem_saldo = saldo; // 250 não é zero: vira true (1)
-    bool zerado = 0;        // só o zero é falso
-    bool negativo = -3;     // negativo também é verdade
-
-    printf("tem_saldo = %d\n", tem_saldo);
-    printf("zerado = %d\n", zerado);
-    printf("negativo = %d\n", negativo);
-    printf("sizeof(bool) = %zu byte\n", sizeof(bool));
-
-    // char também é número: 'A' vale 65 e 'a' vale 97
-    printf("'A' < 'a'? %d\n", 'A' < 'a');
-
-    // número com vírgula: nunca compare com ==
-    double soma = 0.1 + 0.2;
-    printf("0.1 + 0.2 == 0.3? %d\n", soma == 0.3);
-    printf("perto o bastante? %d\n", fabs(soma - 0.3) < 1e-9);
-    return 0;
-}
-// Saída:
-// tem_saldo = 1
-// zerado = 0
-// negativo = 1
-// sizeof(bool) = 1 byte
-// 'A' < 'a'? 1
-// 0.1 + 0.2 == 0.3? 0
-// perto o bastante? 1
-```
-
-```bash
-gcc ~/LPEDC/material/A024.c -o ~/LPEDC/material/A024 -lm && ~/LPEDC/material/A024
-```
+- [`A023.c`](material/A023.c): A nota no limite e a contagem sem if
+- [`A024.c`](material/A024.c): Zero é falso, o resto é verdade
 
 ### Exercícios
 
@@ -328,27 +256,27 @@ A pagar: R$ 142.50
 
 ### Conceito
 
-Uma comparação sozinha responde uma pergunta. Muitas regras da vida real
-dependem de várias ao mesmo tempo: pode dirigir quem tem 18 anos **e** tem
-carteira; ganha frete grátis quem é assinante **ou** comprou acima de
+Uma comparação sozinha responde uma pergunta. Muitas regras do dia a dia
+dependem de várias ao mesmo tempo. Pode dirigir quem tem 18 anos **e** tem
+carteira. Ganha frete grátis quem é assinante **ou** comprou acima de
 R$ 100. Para juntar comparações numa resposta só, o C tem os operadores
 lógicos.
 
 Pense na bilheteria do cinema. Paga meia quem é estudante **ou** tem 60
 anos ou mais, **e** a sessão **não** é pré-estreia. São três respostas de
-sim ou não, ligadas pelas palavras E, OU e NÃO. A atendente não pensa nessas
-palavras, mas aplica cada uma delas toda vez que vende um ingresso.
+sim ou não, ligadas pelas palavras E, OU e NÃO. A atendente usa as três toda
+vez que vende um ingresso, mesmo sem pensar nelas.
 
 Os **operadores lógicos** do C são esses três (DEITEL; DEITEL, 2011, cap.
 4). O **E**, escrito `a && b`, é verdade só quando as duas partes são
-verdade. O **OU**, `a || b`, é verdade quando pelo menos uma parte é
-verdade. O **NÃO**, `!a`, inverte: `!1` vale 0 e `!0` vale 1. Como nas
-comparações do assunto 0012, o resultado é um `int` que vale 0 ou 1.
+verdade. O **OU**, escrito `a || b`, é verdade quando pelo menos uma parte é
+verdade. O **NÃO**, escrito `!a`, inverte: `!1` vale 0 e `!0` vale 1. Como
+nas comparações do assunto 0012, o resultado é um `int` que vale 0 ou 1.
 
-A **tabela-verdade** reúne todas as combinações possíveis de `a` e `b` e o
-resultado de cada operador. Vale a pena conferir uma linha de cada vez:
-com `a` falso e `b` verdadeiro, o E dá 0, porque falta uma parte, e o OU dá
-1, porque uma basta.
+A **tabela-verdade** mostra todas as combinações possíveis de `a` e `b` e o
+resultado de cada operador. Leia uma linha de cada vez. Por exemplo, com `a`
+falso e `b` verdadeiro, o E dá 0, porque falta uma parte. Já o OU dá 1,
+porque uma parte basta.
 
 | `a` | `b` | `a && b` | `a \|\| b` | `!a` |
 | --- | --- | --- | --- | --- |
@@ -358,47 +286,49 @@ com `a` falso e `b` verdadeiro, o E dá 0, porque falta uma parte, e o OU dá
 | 1 | 1 | 1 | 1 | 0 |
 
 O uso mais comum do E é o intervalo. Na matemática você escreve
-18 ≤ idade ≤ 65; no C, o intervalo é um E de duas comparações:
+18 ≤ idade ≤ 65. No C, o intervalo é um E de duas comparações:
 `idade >= 18 && idade <= 65` (BACKES, 2013, cap. 3). Escrever
-`18 <= idade <= 65` compila, mas faz outra coisa: compara o 0 ou 1 da
-primeira parte com 65, que é sempre menor. Com idade 67, o resultado é 1.
+`18 <= idade <= 65` compila, mas faz outra coisa. Primeiro o C calcula
+`18 <= idade`, que dá 0 ou 1. Depois ele compara esse 0 ou 1 com 65, e os
+dois são menores que 65. Por isso, com idade 67, o resultado é 1.
 
-Quando a expressão mistura vários operadores, vale a **precedência**, da
-mais forte para a mais fraca: o `!` (junto com o menos de `-x`), os
-aritméticos, os relacionais (`<`, `>`, `<=`, `>=`), a igualdade (`==`,
+Quando a expressão mistura vários operadores, vale a **precedência**. Da
+mais forte para a mais fraca, a ordem é: o `!` (junto com o menos de `-x`),
+os aritméticos, os relacionais (`<`, `>`, `<=`, `>=`), a igualdade (`==`,
 `!=`), o `&&` e, por último, o `||` (KERNIGHAN; RITCHIE, 1988, cap. 2).
-Por isso `x > 0 && x < 10` dispensa parênteses: as comparações acontecem
-antes do E. E `a || b && c` é lido como `a || (b && c)`. Na dúvida, ponha
-parênteses; eles também mostram a intenção para quem lê.
+Por isso `x > 0 && x < 10` não precisa de parênteses: as comparações são
+feitas antes do E. E `a || b && c` é lido como `a || (b && c)`. Na dúvida,
+ponha parênteses. Eles também deixam claro para quem lê o que você quis
+dizer.
 
-O C avalia `&&` e `||` da esquerda para a direita e **para assim que sabe a
+O C calcula `&&` e `||` da esquerda para a direita e **para assim que sabe a
 resposta**. Isso se chama **curto-circuito**, e o padrão garante esse
 comportamento (DEITEL; DEITEL, 2011, cap. 4). Em `a && b`, se `a` é falso,
 o resultado já é falso e o `b` nem é calculado. Em `a || b`, se `a` é
 verdade, o resultado já é verdade e o `b` é pulado. Isso protege contas
 perigosas: em `n != 0 && total / n > 3`, a divisão só acontece quando `n`
-não é zero. Também economiza trabalho; ponha à esquerda o teste mais barato
-ou o que mais dá falso.
+não é zero. Também poupa trabalho. Ponha à esquerda o teste mais rápido ou
+o que dá falso mais vezes.
 
 Às vezes você precisa negar uma condição inteira. As **leis de De Morgan**
-dizem como: o NÃO entra nos parênteses e troca E por OU. `!(a && b)` é o
-mesmo que `!a || !b`, e `!(a || b)` é o mesmo que `!a && !b` (DEITEL;
+dizem como fazer: o NÃO entra nos parênteses e troca E por OU. `!(a && b)` é
+o mesmo que `!a || !b`, e `!(a || b)` é o mesmo que `!a && !b` (DEITEL;
 DEITEL, 2011, cap. 4). Em palavras: "não é (estudante ou idoso)" é "não é
-estudante e não é idoso". A troca do E pelo OU é o ponto que mais se
-esquece.
+estudante e não é idoso". O erro mais comum é esquecer de trocar o E pelo
+OU.
 
 > [!WARNING]
-> **`&` não é `&&`.** O `&` é o E **bit a bit** (assunto 0065): sem
-> curto-circuito e com precedência **menor** que a do `==`. `if (x & 1 == 0)` vira
-> `x & (1 == 0)`, sempre 0. O certo é `(x & 1) == 0` ou `x % 2 == 0`. O
-> `-Wall` avisa: "suggest parentheses".
+> **`&` não é `&&`.** O `&` é o E **bit a bit** (assunto 0065). Ele não tem
+> curto-circuito e tem precedência **menor** que a do `==`. Por isso
+> `if (x & 1 == 0)` vira `x & (1 == 0)`, que é sempre 0. O certo é
+> `(x & 1) == 0` ou `x % 2 == 0`. O `-Wall` avisa: "suggest parentheses".
 
-### Exemplos de uso
+### Exemplo
 
 No cinema, paga meia quem é estudante **ou** tem 60 anos ou mais, **e** a
-sessão **não** é pré-estreia. Para uma pessoa de 67 anos, não estudante, numa
-sessão comum, o OU dá verdade pela idade, o NÃO dá verdade e o E fecha com
-meia-entrada:
+sessão **não** é pré-estreia. A pessoa do exemplo tem 67 anos, não é
+estudante e vai a uma sessão comum. O OU dá verdade por causa da idade. O
+NÃO dá verdade. Então o E dá verdade, e o ingresso é meia-entrada:
 
 <p align="center"><img src="material/0013-ideia.svg" alt="Diagrama da ideia: Lógicos: E, OU, NÃO" width="882"></p>
 
@@ -423,86 +353,16 @@ int main(void) {
 // Ingresso: R$ 20.00
 ```
 
-O C pergunta uma coisa de cada vez: como `estudante` é falso, olha a idade; se
-fosse verdade, pularia direto para a pré-estreia. É o curto-circuito
-desenhado:
+O C faz uma pergunta de cada vez. Como `estudante` é falso, ele olha a
+idade. Se `estudante` fosse verdade, ele pularia direto para a pré-estreia.
+O fluxograma mostra esse curto-circuito:
 
 <p align="center"><img src="material/0013-fluxograma.svg" alt="Fluxograma: Lógicos: E, OU, NÃO" width="418"></p>
 
-**Exemplo A025 · Dentro, fora e "só um dos dois"**
+Mais exemplos para rodar:
 
-```c
-#include <stdbool.h>
-#include <stdio.h>
-
-int main(void) {
-    int hora = 22;
-
-    // dentro da faixa: um E de duas comparações
-    bool comercial = hora >= 8 && hora < 18;
-    // fora da faixa: um OU. É o NÃO do de cima, aberto por De Morgan:
-    // !(hora >= 8 && hora < 18) vira hora < 8 || hora >= 18
-    bool fora = hora < 8 || hora >= 18;
-    printf("Horário comercial? %d\n", comercial);
-    printf("Fora do horário?   %d\n", fora);
-
-    // o C não tem um "OU exclusivo" lógico, mas com bool o != faz o papel:
-    // verdade quando exatamente um dos dois é verdade
-    bool cupom = true;
-    bool primeira_compra = true;
-    bool um_desconto_so = cupom != primeira_compra;
-    bool algum_desconto = cupom || primeira_compra;
-    printf("Algum desconto?    %d\n", algum_desconto);
-    printf("Só um desconto?    %d\n", um_desconto_so);
-    return 0;
-}
-// Saída:
-// Horário comercial? 0
-// Fora do horário?   1
-// Algum desconto?    1
-// Só um desconto?    0
-```
-
-```bash
-gcc ~/LPEDC/material/A025.c -o ~/LPEDC/material/A025 && ~/LPEDC/material/A025
-```
-
-**Exemplo A026 · O curto-circuito protege a divisão**
-
-```c
-#include <stdbool.h>
-#include <stdio.h>
-
-int main(void) {
-    int fatias = 24;
-    int convidados = 0; // ninguém confirmou ainda
-
-    // convidados != 0 deu falso: o && para ali e a divisão nem acontece
-    bool sobra = convidados != 0 && fatias / convidados > 3;
-    printf("Sobra pizza? %d\n", sobra);
-
-    // o lado direito do || só roda se o esquerdo for falso
-    int chamadas = 0;
-    bool muita = fatias > 10 || ++chamadas > 0;
-    printf("muita = %d, chamadas = %d\n", muita, chamadas);
-
-    // De Morgan: !(a || b) é o mesmo que !a && !b
-    bool chovendo = false;
-    bool frio = true;
-    printf("!(chovendo || frio) = %d\n", !(chovendo || frio));
-    printf("!chovendo && !frio  = %d\n", !chovendo && !frio);
-    return 0;
-}
-// Saída:
-// Sobra pizza? 0
-// muita = 1, chamadas = 0
-// !(chovendo || frio) = 0
-// !chovendo && !frio  = 0
-```
-
-```bash
-gcc ~/LPEDC/material/A026.c -o ~/LPEDC/material/A026 && ~/LPEDC/material/A026
-```
+- [`A025.c`](material/A025.c): Dentro, fora e "só um dos dois"
+- [`A026.c`](material/A026.c): O curto-circuito protege a divisão
 
 ### Exercícios
 
@@ -582,22 +442,23 @@ Alerta? 1
 
 ### Conceito
 
-Com as comparações (assunto 0012) e os operadores lógicos (assunto 0013), o programa já
-sabe fazer perguntas e calcular a resposta, mas ainda não sabe agir
-diferente conforme ela. Todo programa até aqui executava as mesmas linhas,
-sempre. O `if` é o primeiro comando que muda o caminho: ele deixa um trecho
-rodar só quando uma condição é verdadeira.
+Com as comparações (assunto 0012) e os operadores lógicos (assunto 0013), o
+programa já sabe fazer perguntas e calcular a resposta. Mas ele ainda não
+sabe fazer coisas diferentes para cada resposta. Todo programa até aqui
+executava as mesmas linhas, sempre. O `if` é o primeiro comando que muda o
+caminho: ele deixa um trecho rodar só quando uma condição é verdadeira.
 
 Pense no caixa do mercado com a placa: compras a partir de R$ 200 ganham
 10% de desconto. A operadora soma tudo e olha o total. Se passou de
 R$ 200, ela faz um passo a mais e aplica o desconto. Se não passou, não faz
-nada de especial e segue para o pagamento. O passo extra depende da
-resposta; o resto acontece de qualquer jeito.
+nada de especial e segue para o pagamento. O passo a mais depende da
+resposta. O resto acontece de qualquer jeito.
 
 Esse "só se" é o **`if`**, a **seleção simples**. Quando a condição é
-verdadeira, o programa executa o bloco do `if`; quando é falsa, pula o
-bloco inteiro e continua na linha seguinte. É um passo extra ou nada
-(DEITEL; DEITEL, 2011, cap. 3). Não há "senão" aqui; ele chega no assunto 0015.
+verdadeira, o programa executa o bloco do `if`. Quando é falsa, ele pula o
+bloco inteiro e continua na linha seguinte. É um passo a mais ou nada
+(DEITEL; DEITEL, 2011, cap. 3). Aqui não há "senão". Ele aparece no assunto
+0015.
 
 ```c
 if (condição) {
@@ -607,18 +468,18 @@ if (condição) {
 ```
 
 A **condição** vem entre parênteses e pode ser qualquer expressão que dê um
-número. Pode ser uma comparação, como `total >= 200`; uma combinação lógica,
-como `idade >= 18 && tem_cnh`; ou uma variável sozinha. Vale a regra do
-assunto 0012: **zero é falso, o resto é verdade** (BACKES, 2013, cap. 4). Assim,
-`if (saldo)` equivale a `if (saldo != 0)`, e `if (!saldo)` equivale a
-`if (saldo == 0)`. As duas formas funcionam; a segunda deixa a pergunta
-mais explícita.
+número. Pode ser uma comparação, como `total >= 200`. Pode ser uma combinação
+lógica, como `idade >= 18 && tem_cnh`. Pode ser uma variável sozinha. Vale a
+regra do assunto 0012: **zero é falso, o resto é verdade** (BACKES, 2013,
+cap. 4). Assim, `if (saldo)` é o mesmo que `if (saldo != 0)`, e
+`if (!saldo)` é o mesmo que `if (saldo == 0)`. As duas formas funcionam. A
+forma com a comparação escrita deixa a pergunta mais clara.
 
 O **bloco** é o trecho entre chaves, e ele aceita quantas instruções você
 quiser. Tudo o que está entre a `{` e a `}` roda junto, ou nada roda. Sem
 chaves, o `if` controla **uma** instrução só: a primeira que vem depois
 dele (BACKES, 2013, cap. 4). A linha seguinte já está fora do `if`, mesmo
-que pareça dentro.
+que pareça estar dentro.
 
 ```c
 if (total >= 200)
@@ -626,29 +487,30 @@ if (total >= 200)
 printf("Pronto\n");        // NÃO depende, apesar de qualquer recuo
 ```
 
-O que engana é o **recuo**, os espaços no começo da linha. Ele existe só
-para quem lê; o compilador o ignora por completo. Se você acrescentar uma
-segunda linha recuada debaixo de um `if` sem chaves, ela parece fazer parte
-do `if`, mas roda sempre. Por isso o curso usa **chaves sempre**, mesmo
-quando o bloco tem uma linha só (KERNIGHAN; RITCHIE, 1988, cap. 3). Com as
-chaves, acrescentar uma linha depois não muda o sentido do código.
+O que engana é o **recuo**, quer dizer, os espaços no começo da linha. Ele
+serve só para quem lê. O compilador ignora o recuo por completo. Se você
+puser uma segunda linha recuada debaixo de um `if` sem chaves, ela parece
+fazer parte do `if`, mas roda sempre. Por isso o curso usa **chaves sempre**,
+mesmo quando o bloco tem uma linha só (KERNIGHAN; RITCHIE, 1988, cap. 3).
+Com as chaves, pôr mais uma linha depois não muda o sentido do código.
 
-Um último detalhe sobre a condição: ela é avaliada uma vez, no momento em
-que o programa chega ao `if`. Se `total` mudar depois, o `if` não volta
-atrás. No exemplo do mercado, o desconto multiplica o total por 0,9 dentro
-do bloco, e a linha que mostra o valor final, fora do bloco, enxerga o
-total já atualizado ou o original, conforme o caminho tomado.
+Um último detalhe sobre a condição: ela é calculada uma vez só, no momento
+em que o programa chega ao `if`. Se `total` mudar depois, o `if` não é
+testado de novo. No exemplo do mercado, o desconto multiplica o total por 0,9
+dentro do bloco. A linha que mostra o valor final fica fora do bloco. Ela
+mostra o total com desconto se o programa passou pelo bloco, e o total
+original se não passou.
 
 > [!WARNING]
-> **O `;` depois do `if` mata a condição.** Em `if (total >= 200);`, o `;`
-> é uma **instrução vazia** e vira o corpo; o bloco seguinte roda
+> **O `;` depois do `if` anula a condição.** Em `if (total >= 200);`, o `;`
+> é uma **instrução vazia** e vira o corpo do `if`. O bloco seguinte roda
 > **sempre**, e todo mundo ganha desconto. O `-Wextra` avisa ("suggest
 > braces around empty body"). No fim da linha do `if` nunca vai `;`.
 
-### Exemplos de uso
+### Exemplo
 
 No mercado, compras a partir de R$ 200 ganham 10% de desconto. Entram
-R$ 230, a resposta é Sim e o valor final é R$ 207; com Não, a seta cinza iria
+R$ 230, a resposta é Sim e o valor final é R$ 207. Com Não, a seta cinza iria
 direto ao final (`%%` mostra um `%` no `printf`):
 
 <p align="center"><img src="material/0014-ideia.svg" alt="Diagrama da ideia: if" width="870"></p>
@@ -673,79 +535,15 @@ int main(void) {
 // A pagar: R$ 207.00
 ```
 
-A saída Não do losango não faz nada: vai direto ao "Mostrar", onde o Sim chega
-depois do desconto:
+A saída Não do losango não faz nada. Ela vai direto ao "Mostrar", que é
+aonde o Sim também chega depois do desconto:
 
 <p align="center"><img src="material/0014-fluxograma.svg" alt="Fluxograma: if" width="367"></p>
 
-**Exemplo A027 · Avisos independentes no painel do carro**
+Mais exemplos para rodar:
 
-```c
-#include <stdbool.h>
-#include <stdio.h>
-
-// Três if seguidos, sem else: cada pergunta é feita, não importa o que as
-// outras responderam. Pode acender nenhum aviso, um, dois ou os três.
-int main(void) {
-    int combustivel = 12; // porcentagem do tanque
-    bool porta_aberta = true;
-    int km_revisao = 0;   // quilômetros até a próxima revisão
-
-    if (combustivel < 15) {
-        printf("Aviso: tanque na reserva (%d%%).\n", combustivel);
-    }
-    if (porta_aberta) { // a variável sozinha: verdade se não for zero
-        printf("Aviso: porta aberta.\n");
-    }
-    if (!km_revisao) {  // o mesmo que km_revisao == 0
-        printf("Aviso: hora da revisão.\n");
-    }
-    printf("Boa viagem!\n");
-    return 0;
-}
-// Saída:
-// Aviso: tanque na reserva (12%).
-// Aviso: porta aberta.
-// Aviso: hora da revisão.
-// Boa viagem!
-```
-
-```bash
-gcc ~/LPEDC/material/A027.c -o ~/LPEDC/material/A027 && ~/LPEDC/material/A027
-```
-
-**Exemplo A028 · Dois preços em ordem**
-
-```c
-#include <stdio.h>
-
-// Um if com um bloco de três instruções: a troca só acontece se precisar.
-int main(void) {
-    double preco1, preco2;
-
-    printf("Dois preços: ");
-    if (scanf("%lf %lf", &preco1, &preco2) != 2) { // leu os dois números?
-        printf("Entrada inválida\n");
-        return 1;
-    }
-
-    if (preco1 > preco2) {
-        double aux = preco1; // guarda o primeiro antes de perder
-        preco1 = preco2;
-        preco2 = aux;
-    }
-    printf("Mais barato: R$ %.2f\n", preco1);
-    printf("Mais caro:   R$ %.2f\n", preco2);
-    return 0;
-}
-// Dois preços: 12.90 8.50
-// Mais barato: R$ 8.50
-// Mais caro:   R$ 12.90
-```
-
-```bash
-gcc ~/LPEDC/material/A028.c -o ~/LPEDC/material/A028 && ~/LPEDC/material/A028
-```
+- [`A027.c`](material/A027.c): Avisos independentes no painel do carro
+- [`A028.c`](material/A028.c): Dois preços em ordem
 
 ### Exercícios
 
@@ -816,11 +614,11 @@ Conta: R$ 94.60
 
 ### Conceito
 
-O `if` do assunto 0014 fazia um passo a mais ou nada. Muitas situações, porém, têm
-dois desfechos, e um deles **sempre** acontece: o aluno passa ou fica de
-recuperação, o pagamento é aprovado ou recusado. Com um `if` só, você teria
-de escrever a pergunta duas vezes, uma afirmando e outra negando. O C
-oferece um jeito direto de dizer "se não, faça isto".
+O `if` do assunto 0014 fazia um passo a mais ou nada. Mas muitas situações
+têm dois resultados, e um deles **sempre** acontece: o aluno passa ou fica
+de recuperação, o pagamento é aprovado ou recusado. Com um `if` só, você
+teria de escrever a pergunta duas vezes, uma afirmando e outra negando. O C
+tem um jeito direto de dizer "se não, faça isto".
 
 Pense na catraca do metrô. Você encosta o cartão, e ela faz uma pergunta:
 há saldo para a tarifa de R$ 5,00? Se há, ela libera a passagem e
@@ -829,9 +627,9 @@ saída, e as duas nunca acontecem juntas.
 
 Esse segundo caminho é o **`else`**, "senão" em inglês. Junto com o `if`,
 ele forma a **seleção dupla**: exatamente um dos dois blocos roda, nunca os
-dois e nunca nenhum (DEITEL; DEITEL, 2011, cap. 3). Com a condição
-verdadeira, roda o bloco do `if`; com ela falsa, roda o bloco do `else`.
-Depois, os dois caminhos se reencontram na linha seguinte.
+dois e nunca nenhum (DEITEL; DEITEL, 2011, cap. 3). Se a condição é
+verdadeira, roda o bloco do `if`. Se é falsa, roda o bloco do `else`.
+Depois, os dois caminhos se juntam de novo na linha seguinte.
 
 ```c
 if (condição) {
@@ -841,39 +639,40 @@ if (condição) {
 }
 ```
 
-O `else` **não tem condição**. Ele significa "todo o resto", tudo o que não
-satisfez o `if`. Por isso `else (saldo < 5)` é erro de compilação: se você
-precisa de outra pergunta, ela vira um novo `if`, tema do assunto 0016 (BACKES,
-2013, cap. 4).
+O `else` **não tem condição**. Ele quer dizer "todo o resto", tudo o que não
+passou no teste do `if`. Por isso `else (saldo < 5)` é erro de compilação.
+Se você precisa de outra pergunta, ela vira um novo `if`, tema do assunto
+0016 (BACKES, 2013, cap. 4).
 
 As regras de chaves do assunto 0014 continuam valendo. Sem chaves, o `else`
 controla uma instrução só, e o curso usa chaves sempre. O `;` depois do
-`if`, que lá compilava e errava em silêncio, agora costuma ser pego:
-em `if (c); { ... } else { ... }`, o `;` encerra o `if`, o bloco fica solto
-e o `else` aparece sem nenhum `if` antes dele. O compilador recusa (DEITEL;
-DEITEL, 2011, cap. 3).
+`if`, que lá compilava e dava resultado errado sem aviso, aqui costuma ser
+pego. Em `if (c); { ... } else { ... }`, o `;` encerra o `if`, o bloco fica
+solto e o `else` aparece sem nenhum `if` antes dele. O compilador recusa
+(DEITEL; DEITEL, 2011, cap. 3).
 
-Agora a pegadinha mais famosa do C, que o compilador **não** recusa: o `=`
-no lugar do `==`. No assunto 0009 você viu que a atribuição é uma
-expressão e vale o valor que acabou de guardar. Então `if (saldo = 0)`
-não compara nada: ele **guarda 0** em `saldo` e depois testa esse 0, que é
-falso (DEITEL; DEITEL, 2011, cap. 4). O saldo some e o `else` roda sempre.
-Do mesmo jeito, `if (opcao = 1)` guarda 1 e é sempre verdade, qualquer que
-fosse a opção digitada.
+O erro mais famoso do C é um que o compilador **não** recusa: o `=` no lugar
+do `==`. No assunto 0009 você viu que a atribuição é uma expressão e vale o
+valor que acabou de guardar. Então `if (saldo = 0)` não compara nada.
+Primeiro ele **guarda 0** em `saldo`. Depois testa esse 0, que é falso
+(DEITEL; DEITEL, 2011, cap. 4). O saldo some e o `else` roda sempre. Do
+mesmo jeito, `if (opcao = 1)` guarda 1 e é sempre verdade, seja qual for a
+opção digitada.
 
-Na execução, nada denuncia o erro; o único alerta vem do compilador.
-Com `-Wall`, o gcc acusa "suggest parentheses around assignment
+Quando o programa roda, nada mostra o erro. O único alerta vem do
+compilador. Com `-Wall`, o gcc mostra "suggest parentheses around assignment
 used as truth value" na linha do `if` (GNU, s.d.). Trate todo aviso como
-erro: código bom compila com zero avisos. Há também um truque de escrita:
-pôr a constante à esquerda, `if (0 == saldo)`. Se faltar um `=`, a linha
-vira `0 = saldo`, que não compila, porque 0 não é um lugar da memória.
+erro: código bom compila com zero avisos. Há também um jeito de escrever
+que protege: pôr a constante à esquerda, `if (0 == saldo)`. Se faltar um
+`=`, a linha vira `0 = saldo`, que não compila, porque 0 não é um lugar da
+memória.
 
 > [!WARNING]
-> **`=` no lugar de `==`** compila e erra em silêncio: com
+> **`=` no lugar de `==`** compila e dá resultado errado sem aviso. Com
 > `if (saldo = 0)`, o saldo vira zero e o `else` roda sempre. Compile com
 > `-Wall` ou escreva a constante à esquerda, `if (0 == saldo)`.
 
-### Exemplos de uso
+### Exemplo
 
 Na catraca do metrô, o cartão tem R$ 3,50 e a tarifa é R$ 5,00. A resposta é
 Não, e o caminho de baixo é o que vale:
@@ -901,71 +700,14 @@ int main(void) {
 // Faltam R$ 1.50
 ```
 
-Cada lado do losango tem seu bloco, e os dois se reencontram no Fim:
+Cada lado do losango tem seu bloco, e os dois se juntam de novo no Fim:
 
 <p align="center"><img src="material/0015-fluxograma.svg" alt="Fluxograma: if/else e o = no lugar do ==" width="626"></p>
 
-**Exemplo A029 · O estacionamento e a constante à esquerda**
+Mais exemplos para rodar:
 
-```c
-#include <stdio.h>
-
-int main(void) {
-    int horas = 5;
-    int vagas_livres = 0;
-    double valor;
-
-    // os dois caminhos guardam o resultado na mesma variável
-    if (horas <= 3) {
-        valor = 12.0;                      // preço fechado até 3 horas
-    } else {
-        valor = 12.0 + (horas - 3) * 4.0;  // R$ 4 por hora a mais
-    }
-    printf("%d horas: R$ %.2f\n", horas, valor); // roda depois de qualquer lado
-
-    // constante à esquerda: se esquecer um =, "0 = vagas_livres" nem compila
-    if (0 == vagas_livres) {
-        printf("Placa na entrada: LOTADO\n");
-    } else {
-        printf("Placa na entrada: %d vagas\n", vagas_livres);
-    }
-    return 0;
-}
-// Saída:
-// 5 horas: R$ 20.00
-// Placa na entrada: LOTADO
-```
-
-```bash
-gcc ~/LPEDC/material/A029.c -o ~/LPEDC/material/A029 && ~/LPEDC/material/A029
-```
-
-**Exemplo A030 · Par ou ímpar no palitinho**
-
-```c
-#include <stdio.h>
-
-int main(void) {
-    int dedos_ana = 3;  // Ana pediu par
-    int dedos_beto = 4; // Beto pediu ímpar
-    int soma = dedos_ana + dedos_beto;
-
-    printf("Soma: %d\n", soma);
-    if (soma % 2 == 0) { // resto 0 na divisão por 2: par
-        printf("Deu par. Ana ganhou!\n");
-    } else {             // sem condição: é todo o resto
-        printf("Deu ímpar. Beto ganhou!\n");
-    }
-    return 0;
-}
-// Saída:
-// Soma: 7
-// Deu ímpar. Beto ganhou!
-```
-
-```bash
-gcc ~/LPEDC/material/A030.c -o ~/LPEDC/material/A030 && ~/LPEDC/material/A030
-```
+- [`A029.c`](material/A029.c): O estacionamento e a constante à esquerda
+- [`A030.c`](material/A030.c): Par ou ímpar no palitinho
 
 ### Exercícios
 
@@ -1045,20 +787,21 @@ gcc ~/LPEDC/material/E090.c -o ~/LPEDC/material/E090 -lm && ~/LPEDC/material/E09
 
 ### Conceito
 
-O `if/else` do assunto 0015 escolhe entre dois caminhos. Muita regra, porém, tem
-mais de duas saídas: uma nota vira conceito A, B, C ou D; uma conta de luz
+O `if/else` do assunto 0015 escolhe entre dois caminhos. Mas muita regra tem
+mais de duas saídas. Uma nota vira conceito A, B, C ou D. Uma conta de luz
 cai numa de várias faixas de tarifa. Você precisa de um jeito de fazer
-várias perguntas em sequência e ficar com a primeira que der certo.
+várias perguntas, uma depois da outra, e ficar com a primeira que der Sim.
 
 Pense no radar de uma avenida com limite de 60 km/h. O Código de Trânsito
 divide o excesso em faixas: até 20% acima do limite, infração média; de
 20% a 50% acima, grave; acima de 50%, gravíssima. Com o limite de 60, as
 faixas terminam em 72 e 90 km/h. O agente olha a velocidade e procura a
-primeira faixa em que ela cabe, começando pela menor. Quatro caminhos, e só
-um vale.
+primeira faixa em que ela cabe, começando pela menor. São quatro caminhos,
+e só um vale.
 
-Para isso, o C encadeia perguntas com **`else if`**: cada `else` traz uma
-nova pergunta, e só um bloco da cadeia roda (DEITEL; DEITEL, 2011, cap. 3).
+Para isso, o C liga uma pergunta na outra com **`else if`**. Cada `else`
+traz uma nova pergunta, e só um bloco da cadeia roda (DEITEL; DEITEL, 2011,
+cap. 3).
 
 ```c
 if (velocidade <= 60) {
@@ -1072,35 +815,39 @@ if (velocidade <= 60) {
 }
 ```
 
-O C testa as condições **de cima para baixo** e **para no primeiro Sim**:
-roda aquele bloco e pula todo o resto da cadeia, sem fazer os testes que
-faltam (BACKES, 2013, cap. 4). Isso tem uma consequência útil. Quando o
-programa chega em `velocidade <= 72`, já se sabe que a velocidade passou
-de 60, senão ele teria parado no primeiro teste. Por isso não é preciso
-escrever `velocidade > 60 && velocidade <= 72`: a parte de baixo da faixa
-já está garantida pelos testes anteriores. Com 80 km/h, o C pergunta
-"80 <= 60?", não; "80 <= 72?", não; "80 <= 90?", sim, e para ali.
+O C testa as condições **de cima para baixo** e **para no primeiro Sim**.
+Ele roda aquele bloco e pula todo o resto da cadeia, sem fazer os testes que
+faltam (BACKES, 2013, cap. 4). Isso ajuda você. Quando o programa chega em
+`velocidade <= 72`, a velocidade com certeza passou de 60. Se não tivesse
+passado, ele teria parado no primeiro teste. Por isso você não precisa
+escrever `velocidade > 60 && velocidade <= 72`: os testes anteriores já
+garantem o começo da faixa. Veja com 80 km/h:
 
-A mesma regra faz a **ordem importar**. Se o primeiro teste fosse
+1. Primeiro, o C pergunta "80 <= 60?". Não.
+2. Depois, pergunta "80 <= 72?". Não.
+3. Por fim, pergunta "80 <= 90?". Sim, e ele para ali.
+
+Pela mesma regra, a **ordem importa**. Se o primeiro teste fosse
 `velocidade <= 90`, os 65 km/h cairiam nele e virariam "grave", porque 65
-também é menor que 90. Percorra as faixas sempre num sentido só, da menor
+também é menor que 90. Teste as faixas sempre num sentido só, da menor
 para a maior ou o contrário (DEITEL; DEITEL, 2011, cap. 3). O `else` final
-é opcional e pega o que sobrou, o caso em que nenhuma pergunta deu Sim.
+é opcional. Ele pega o que sobrou, quer dizer, o caso em que nenhuma pergunta
+deu Sim.
 
-O `else if` é um caso particular de algo mais geral: o **`if` aninhado**,
-um `if` dentro do bloco de outro `if`. Ele serve quando a segunda pergunta
-só faz sentido depois de um Sim na primeira: "o usuário existe? Se existe,
-a senha confere?". Não adianta conferir a senha de quem não existe. E o
-`else if` nem é uma palavra-chave do C. Ele é um `else` cuja única
-instrução é um `if`, escrito na mesma linha para evitar uma escada de
-recuos (KERNIGHAN; RITCHIE, 1988, cap. 3).
+O `else if` é um caso particular de uma coisa mais geral: o **`if`
+aninhado**, que é um `if` dentro do bloco de outro `if`. Ele serve quando a
+segunda pergunta só faz sentido depois de um Sim na primeira: "o usuário
+existe? Se existe, a senha confere?". Não adianta conferir a senha de quem
+não existe. E o `else if` nem é uma palavra-chave do C. Ele é um `else` que
+tem uma instrução só, e essa instrução é um `if`. Os dois ficam na mesma
+linha para o código não virar uma escada de recuos (KERNIGHAN; RITCHIE,
+1988, cap. 3).
 
-Quando há `if` dentro de `if` sem chaves, surge uma dúvida: a qual `if`
-pertence um `else`? A regra do C é fixa e não olha para o recuo. Um `else`
-pertence ao `if` **mais próximo**, acima dele, que ainda não tem `else`
-(BACKES, 2013, cap. 4). Esse caso tem nome: o **else pendurado**. Com
-chaves em volta do `if` de dentro, a dúvida desaparece, porque o bloco
-fecha antes do `else`.
+Quando há `if` dentro de `if` sem chaves, aparece uma dúvida: de qual `if`
+é o `else`? A regra do C é fixa e não olha para o recuo. Um `else` pertence
+ao `if` **mais próximo**, acima dele, que ainda não tem `else` (BACKES,
+2013, cap. 4). Esse caso tem nome: o **else pendurado**. Com chaves em volta
+do `if` de dentro, a dúvida some, porque o bloco fecha antes do `else`.
 
 > [!WARNING]
 > **O `else` pendurado.** O recuo engana:
@@ -1114,12 +861,13 @@ fecha antes do `else`.
 > ```
 >
 > O `else` é do segundo `if`: com 4 pessoas aparece "Restaurante vazio.". O
-> `-Wall` avisa; a cura são **chaves** em volta do `if` de dentro.
+> `-Wall` avisa. A solução são **chaves** em volta do `if` de dentro.
 
-### Exemplos de uso
+### Exemplo
 
-O radar da avenida tem limite de 60 km/h e você passou a 80. As faixas saem
-do limite: 80 <= 60? Não. <= 72? Não. <= 90? Sim, e a busca para ali:
+O radar da avenida tem limite de 60 km/h e você passou a 80. As faixas são
+calculadas a partir do limite: 80 <= 60? Não. <= 72? Não. <= 90? Sim, e a
+busca para ali:
 
 <p align="center"><img src="material/0016-ideia.svg" alt="Diagrama da ideia: else if, if aninhado e o else pendurado" width="858"></p>
 
@@ -1147,84 +895,15 @@ int main(void) {
 // Infração grave: R$ 195.23
 ```
 
-O fluxograma é uma escada de losangos, cada um no Não do anterior; os de baixo
-do primeiro Sim não são visitados:
+O fluxograma é uma escada de losangos, cada um no Não do anterior. Os
+losangos que ficam abaixo do primeiro Sim não são visitados:
 
 <p align="center"><img src="material/0016-fluxograma.svg" alt="Fluxograma: else if, if aninhado e o else pendurado" width="998"></p>
 
-**Exemplo A031 · FizzBuzz e a ordem que importa**
+Mais exemplos para rodar:
 
-```c
-#include <stdio.h>
-
-// Aqui as condições não são faixas: um número pode cumprir várias ao mesmo
-// tempo. Como o else if para no primeiro Sim, a mais exigente vem primeiro.
-int main(void) {
-    int n = 15; // divisível por 3 e por 5
-
-    printf("Ordem certa:  ");
-    if (n % 3 == 0 && n % 5 == 0) {
-        printf("FizzBuzz\n");
-    } else if (n % 3 == 0) {
-        printf("Fizz\n");
-    } else if (n % 5 == 0) {
-        printf("Buzz\n");
-    } else {
-        printf("%d\n", n);
-    }
-
-    printf("Ordem errada: ");
-    if (n % 3 == 0) { // 15 já para aqui: o FizzBuzz nunca é testado
-        printf("Fizz\n");
-    } else if (n % 5 == 0) {
-        printf("Buzz\n");
-    } else if (n % 3 == 0 && n % 5 == 0) {
-        printf("FizzBuzz\n");
-    } else {
-        printf("%d\n", n);
-    }
-    return 0;
-}
-// Saída:
-// Ordem certa:  FizzBuzz
-// Ordem errada: Fizz
-```
-
-```bash
-gcc ~/LPEDC/material/A031.c -o ~/LPEDC/material/A031 && ~/LPEDC/material/A031
-```
-
-**Exemplo A032 · Login com if aninhado**
-
-```c
-#include <stdbool.h>
-#include <stdio.h>
-
-// A pergunta da senha só faz sentido se o usuário existir: um if dentro do
-// outro. As chaves deixam claro de qual if é cada else.
-int main(void) {
-    bool usuario_existe = true;
-    int senha_certa = 4821;
-    int senha_digitada = 4812; // dois dígitos trocados
-
-    if (usuario_existe) {
-        if (senha_digitada == senha_certa) {
-            printf("Bem-vindo!\n");
-        } else {
-            printf("Senha errada.\n");
-        }
-    } else {
-        printf("Usuário não encontrado.\n");
-    }
-    return 0;
-}
-// Saída:
-// Senha errada.
-```
-
-```bash
-gcc ~/LPEDC/material/A032.c -o ~/LPEDC/material/A032 && ~/LPEDC/material/A032
-```
+- [`A031.c`](material/A031.c): FizzBuzz e a ordem que importa
+- [`A032.c`](material/A032.c): Login com if aninhado
 
 ### Exercícios
 
@@ -1328,15 +1007,15 @@ Triângulo isósceles.
 ### Conceito
 
 Muitas decisões servem só para escolher um valor. O frete é zero ou
-R$ 19,90; a palavra é "item" ou "itens"; a nota mínima é 5 ou 6. Com
+R$ 19,90. A palavra é "item" ou "itens". A nota mínima é 5 ou 6. Com
 `if/else`, cada escolha dessas ocupa cinco linhas e repete o nome da
 variável nos dois blocos. Quando o programa tem várias delas, o código
-cresce sem dizer nada de novo.
+cresce sem fazer nada de novo.
 
 Pense no carrinho de uma loja on-line. Ele mostra "3 itens" ou "1 item",
-conforme a quantidade, e mostra o frete, que é zero para compras a partir
-de R$ 199. Nenhuma dessas decisões faz trabalho: cada uma só escolhe o que
-vai aparecer numa lacuna da tela.
+dependendo da quantidade. Ele também mostra o frete, que é zero para compras
+a partir de R$ 199. Nenhuma dessas decisões executa passos diferentes: cada
+uma só escolhe o que vai aparecer numa lacuna da tela.
 
 Para isso o C tem o **operador ternário**, o único da linguagem com três
 partes: uma condição, o valor para quando ela é verdadeira e o valor para
@@ -1347,34 +1026,34 @@ primeiro valor, e o `:` separa os dois valores.
 condição ? valor_se_verdade : valor_se_falso
 ```
 
-A diferença para o `if` está na natureza das duas coisas. O `if` é um
-comando: ele escolhe quais instruções rodam. O ternário é uma
-**expressão**: ele **devolve um valor**, como `2 + 3` devolve 5 (BACKES,
-2013, cap. 4). Por isso ele cabe em lugares em que um `if` não cabe: à
-direita de uma atribuição, dentro dos argumentos de um `printf`, no meio de
-uma conta.
+O `if` e o ternário são coisas de tipos diferentes. O `if` é um comando: ele
+escolhe quais instruções rodam. O ternário é uma **expressão**: ele
+**devolve um valor**, como `2 + 3` devolve 5 (BACKES, 2013, cap. 4). Por
+isso ele pode ficar em lugares em que um `if` não pode: à direita de uma
+atribuição, dentro dos argumentos de um `printf`, no meio de uma conta.
 
 ```c
 double frete = total >= 199 ? 0.0 : 19.90;   // escolhe um valor
 printf("%s\n", qtd == 1 ? "item" : "itens"); // escolhe um texto
 ```
 
-O C avalia primeiro a condição e depois **só um** dos lados, o escolhido. O
-outro nem é calculado, como no curto-circuito do assunto 0013. Isso torna seguro
-escrever `b != 0 ? a / b : 0`: quando `b` é zero, a divisão nunca acontece
-(KERNIGHAN; RITCHIE, 1988, cap. 2).
+O C calcula primeiro a condição e depois **só um** dos lados, o escolhido. O
+outro nem é calculado, como no curto-circuito do assunto 0013. Por isso é
+seguro escrever `b != 0 ? a / b : 0`: quando `b` é zero, a divisão nunca
+acontece (KERNIGHAN; RITCHIE, 1988, cap. 2).
 
 Como o ternário devolve um valor só, esse valor precisa ter um tipo só. Os
 dois lados são convertidos para um **tipo comum**, pelas regras de
-conversão do assunto 0008. Em `n > 0 ? n : 0.5`, com `n` inteiro, o resultado é
-`double` mesmo quando quem sai é o `n` (KERNIGHAN; RITCHIE, 1988, cap. 2).
-O mais simples é manter os dois lados do mesmo tipo.
+conversão do assunto 0008. Em `n > 0 ? n : 0.5`, com `n` inteiro, o
+resultado é `double` mesmo quando o valor escolhido é o `n` (KERNIGHAN;
+RITCHIE, 1988, cap. 2). O mais simples é deixar os dois lados com o mesmo
+tipo.
 
-Com o ternário, você já conhece quase todos os operadores do C, e vale ver
-a ordem completa. A tabela vai do mais forte ao mais fraco. Quando dois
-operadores da mesma linha aparecem juntos, quem decide é a
-**associatividade**, o sentido em que a conta é feita: `a - b - c` é
-`(a - b) - c`, da esquerda para a direita, e `a = b = c` é `a = (b = c)`,
+Com o ternário, você já conhece quase todos os operadores do C. A tabela
+abaixo mostra a ordem completa deles, do mais forte ao mais fraco. Quando
+dois operadores da mesma linha aparecem juntos, quem decide é a
+**associatividade**, quer dizer, o sentido em que a conta é feita. `a - b - c`
+é `(a - b) - c`, da esquerda para a direita. Já `a = b = c` é `a = (b = c)`,
 da direita para a esquerda (CPPREFERENCE, s.d.). A tabela completa, com os
 operadores de bits e de ponteiros, está no assunto 0170.
 
@@ -1391,22 +1070,23 @@ operadores de bits e de ponteiros, está no assunto 0170.
 | `?:` | direita → esquerda |
 | `=` `+=` `-=` `*=` `/=` `%=` | direita → esquerda |
 
-O `?:` ficou quase no fim, acima só da atribuição. Isso
-explica o erro do alerta abaixo. Use o ternário para escolher **um valor**
-entre dois, com uma condição curta. Se cada lado precisa fazer várias
-coisas, ou se você começa a pôr um ternário dentro de outro, volte ao
-`if/else`, que se lê com mais facilidade.
+O `?:` fica quase no fim, acima só da atribuição. É por isso que acontece o
+erro do alerta abaixo. Use o ternário para escolher **um valor** entre dois,
+com uma condição curta. Se cada lado precisa fazer várias coisas, ou se você
+começa a pôr um ternário dentro de outro, volte ao `if/else`, que é mais
+fácil de ler.
 
 > [!WARNING]
-> **O ternário tem precedência baixíssima.** `40 - estudante ? 20 : 0` é
+> **O ternário tem precedência muito baixa.** `40 - estudante ? 20 : 0` é
 > `(40 - estudante) ? 20 : 0`, que dá 20 para todo mundo. Escreva
-> `40 - (estudante ? 20 : 0)`: no meio de uma conta, ternário entre
+> `40 - (estudante ? 20 : 0)`. No meio de uma conta, ponha o ternário entre
 > parênteses.
 
-### Exemplos de uso
+### Exemplo
 
-No carrinho da loja, o frete é zero a partir de R$ 199. Entram R$ 150, "chegou
-a 199?" é Não, e o ternário devolve 19.90 para a caixinha `frete`:
+No carrinho da loja, o frete é zero a partir de R$ 199. Entram R$ 150, a
+resposta de "chegou a 199?" é Não, e o ternário devolve 19.90 para a caixinha
+`frete`:
 
 <p align="center"><img src="material/0017-ideia.svg" alt="Diagrama da ideia: Ternário: condição ? a : b" width="858"></p>
 
@@ -1431,78 +1111,14 @@ int main(void) {
 ```
 
 O desenho é um `if/else` em que cada lado só guarda um valor na mesma
-variável; um ternário resolve isso em uma linha:
+variável. Um ternário faz isso em uma linha:
 
 <p align="center"><img src="material/0017-fluxograma.svg" alt="Fluxograma: Ternário: condição ? a : b" width="377"></p>
 
-**Exemplo A033 · O ternário que protege a divisão**
+Mais exemplos para rodar:
 
-```c
-#include <stdio.h>
-
-int main(void) {
-    int vendido = 0; // o food truck ainda não abriu
-    int dias = 0;
-
-    // só um dos lados é calculado: com dias == 0, a divisão nem acontece
-    double media = dias != 0 ? (double) vendido / dias : 0.0;
-    printf("Média por dia: R$ %.2f\n", media);
-    printf("Situação: %s\n", dias != 0 ? "funcionando" : "ainda não abriu");
-
-    // os dois lados viram um tipo comum: int com double dá double
-    int pedidos = 3;
-    printf("Fator: %.1f\n", pedidos > 0 ? pedidos : 0.5); // sai 3.0, não 3
-
-    // no meio de uma conta, o ternário vai entre parênteses
-    double taxa = 5.0 + (pedidos > 2 ? 2.5 : 0.0);
-    printf("Taxa de entrega: R$ %.2f\n", taxa);
-    return 0;
-}
-// Saída:
-// Média por dia: R$ 0.00
-// Situação: ainda não abriu
-// Fator: 3.0
-// Taxa de entrega: R$ 7.50
-```
-
-```bash
-gcc ~/LPEDC/material/A033.c -o ~/LPEDC/material/A033 && ~/LPEDC/material/A033
-```
-
-**Exemplo A034 · Maior, distância do zero e verdade em texto**
-
-```c
-#include <stdbool.h>
-#include <stdio.h>
-
-int main(void) {
-    int preco_a = 14;
-    int preco_b = 31;
-    int temperatura = -3;
-    bool chuva = true;
-
-    int maior = preco_a > preco_b ? preco_a : preco_b;
-    int distancia = temperatura < 0 ? -temperatura : temperatura;
-
-    printf("Maior preço: R$ %d\n", maior);
-    printf("Distância do zero: %d graus\n", distancia);
-    printf("Vai chover? %s\n", chuva ? "true" : "false"); // texto no lugar de 1 ou 0
-
-    // ternário dentro de ternário: funciona, mas já começa a pesar
-    printf("Temperatura %s\n",
-           temperatura > 0 ? "positiva" : temperatura < 0 ? "negativa" : "zero");
-    return 0;
-}
-// Saída:
-// Maior preço: R$ 31
-// Distância do zero: 3 graus
-// Vai chover? true
-// Temperatura negativa
-```
-
-```bash
-gcc ~/LPEDC/material/A034.c -o ~/LPEDC/material/A034 && ~/LPEDC/material/A034
-```
+- [`A033.c`](material/A033.c): O ternário que protege a divisão
+- [`A034.c`](material/A034.c): Maior, distância do zero e verdade em texto
 
 ### Exercícios
 
@@ -1584,22 +1200,22 @@ Saída esperada:
 
 ### Conceito
 
-O `else if` do assunto 0016 resolve faixas: até 60, até 72, até 90. Há um outro
-tipo de escolha, mais simples, em que você só quer saber **qual valor
-exato** chegou. A opção 1, 2 ou 3 de um menu; a letra S ou N de uma
+O `else if` do assunto 0016 resolve faixas: até 60, até 72, até 90. Existe
+outro tipo de escolha, mais simples, em que você só quer saber **qual valor
+exato** chegou: a opção 1, 2 ou 3 de um menu, ou a letra S ou N de uma
 resposta. Dá para fazer com `else if`, repetindo `codigo == 1`,
-`codigo == 2`, `codigo == 3`, mas o C tem um comando feito para isso.
+`codigo == 2`, `codigo == 3`. Mas o C tem um comando feito para isso.
 
 Pense na lanchonete com cardápio numerado: 1 é X-Burger, 2 é X-Salada, 3 é
 Misto quente. Você diz "um 2". O atendente não testa se o seu número é
-maior ou menor que alguma coisa; ele vai direto à linha 2 do cardápio.
+maior ou menor que alguma coisa. Ele vai direto à linha 2 do cardápio.
 
 Esse "vá direto ao valor igual" é o **`switch`**, chamado de **seleção
 múltipla**. Ele calcula a expressão entre parênteses uma vez só e **pula
-direto** para o `case` que tem o mesmo valor. Se nenhum `case` casar, o
-programa vai para o **`default`**, que pega todo o resto (DEITEL; DEITEL,
-2011, cap. 4). O `default` é opcional, mas é nele que você trata o valor
-inválido, como um código 7 que não existe no cardápio.
+direto** para o `case` que tem o mesmo valor. Se nenhum `case` tiver esse
+valor, o programa vai para o **`default`**, que pega todo o resto (DEITEL;
+DEITEL, 2011, cap. 4). O `default` é opcional, mas é nele que você trata o
+valor inválido, como um código 7 que não existe no cardápio.
 
 ```c
 switch (codigo) {
@@ -1614,46 +1230,45 @@ default:
 }
 ```
 
-Em troca dessa rapidez, as regras são mais rígidas que as do `if`. A
-expressão do `switch` tem de ser **inteira**: `int`, `char` (que é um
-número, assunto 0002) ou parecido. Um `double` ou um texto não compilam (DEITEL;
-DEITEL, 2011, cap. 4). Cada `case` leva uma **constante**, um valor
-conhecido já na hora de compilar, como `case 2:` ou `case 'S':`. Por isso
-`case x:`, com uma variável, e `case > 10:`, com uma comparação, não
-valem, e dois `case` não podem ter o mesmo valor (KERNIGHAN; RITCHIE,
-1988, cap. 3).
+O `switch` é rápido, mas tem regras mais rígidas que as do `if`. A expressão
+do `switch` tem de ser **inteira**: `int`, `char` (que é um número, assunto
+0002) ou parecido. Um `double` ou um texto não compilam (DEITEL; DEITEL,
+2011, cap. 4). Cada `case` leva uma **constante**, quer dizer, um valor que
+já é conhecido na hora de compilar, como `case 2:` ou `case 'S':`. Por isso
+`case x:`, com uma variável, e `case > 10:`, com uma comparação, não valem.
+Dois `case` também não podem ter o mesmo valor (KERNIGHAN; RITCHIE, 1988,
+cap. 3).
 
-Essas restrições têm um motivo. Como os valores dos `case` são conhecidos
-antes de o programa rodar, o compilador pode montar uma **tabela de
-saltos**, uma lista de endereços indexada pelo valor. Com valores próximos,
-como 1, 2 e 3, o programa vai ao `case` certo num passo só, sem comparar
-um por um como numa escada de `else if`.
+Essas regras têm um motivo. Os valores dos `case` são conhecidos antes de o
+programa rodar. Por isso o compilador pode montar uma **tabela de saltos**,
+que é uma lista de endereços em que o valor diz a posição. Com valores
+próximos, como 1, 2 e 3, o programa vai ao `case` certo num passo só. Ele
+não precisa comparar um por um, como numa escada de `else if`.
 
-Agora a parte que mais surpreende. O `case` não é um bloco: é só um
-**rótulo**, uma marca que diz por onde entrar. Depois de entrar, o C
-executa **tudo para baixo**, atravessando os `case` seguintes, até
+Agora a parte que mais causa erro. O `case` não é um bloco. Ele é só um
+**rótulo**, quer dizer, uma marca que diz por onde entrar. Depois de entrar,
+o C executa **tudo para baixo** e passa pelos `case` seguintes, até
 encontrar um **`break`** ou chegar ao fim do `switch` (BACKES, 2013,
-cap. 4). Esse atravessar tem nome, **fall-through**, "cair através". O
-`break` é a ordem de sair do `switch` naquele ponto; por isso ele aparece
-no fim de quase todo `case`.
+cap. 4). Esse passar direto tem nome: **fall-through**, "cair através". O
+`break` é a ordem de sair do `switch` naquele ponto. Por isso ele aparece no
+fim de quase todo `case`.
 
-Às vezes o fall-through é o que você quer. Vários `case`
-empilhados, sem nada entre eles, dividem o mesmo trecho: `case 'S':
-case 's':` aceita a resposta em maiúscula e em minúscula. Se o
-fall-through for de propósito e houver código no meio do caminho, avise
-quem lê com o comentário `// fall through`, que o gcc reconhece e não
-reclama (GNU, s.d.).
+Às vezes o fall-through é o que você quer. Vários `case` seguidos, sem nada
+entre eles, usam o mesmo trecho: `case 'S': case 's':` aceita a resposta em
+maiúscula e em minúscula. Se o fall-through for de propósito e houver código
+no meio do caminho, avise quem lê com o comentário `// fall through`. O gcc
+reconhece esse comentário e não reclama (GNU, s.d.).
 
 > [!WARNING]
-> **Esquecer o `break`.** Sem o do `case 2`, pedir X-Salada mostra também
-> "Misto quente" e o preço vira **9.00**: o `case 3` também rodou e
-> sobrescreveu o preço. O compilador não vê erro; o `-Wextra` avisa ("this
-> statement may fall through").
+> **Esquecer o `break`.** Sem o `break` do `case 2`, pedir X-Salada mostra
+> também "Misto quente" e o preço vira **9.00**, porque o `case 3` também
+> rodou e escreveu por cima do preço. O compilador não vê erro. O `-Wextra`
+> avisa ("this statement may fall through").
 
-### Exemplos de uso
+### Exemplo
 
-Na lanchonete, 1 é X-Burger, 2 é X-Salada, 3 é Misto quente. O código 2
-entra, o `switch` pula direto para o `case 2`, sem testar o 1 nem o 3, e o
+Na lanchonete, 1 é X-Burger, 2 é X-Salada, 3 é Misto quente. Entra o código
+2. O `switch` pula direto para o `case 2`, sem testar o 1 nem o 3, e o
 `break` sai antes do `case 3`:
 
 <p align="center"><img src="material/0018-ideia.svg" alt="Diagrama da ideia: switch, case, break e fall-through" width="882"></p>
@@ -1691,112 +1306,14 @@ int main(void) {
 ```
 
 O losango do `switch` tem **várias** saídas, uma por `case` e uma para o
-`default`; as setas levam o valor no lugar de Sim e Não:
+`default`. As setas levam o valor no lugar de Sim e Não:
 
 <p align="center"><img src="material/0018-fluxograma.svg" alt="Fluxograma: switch, case, break e fall-through" width="965"></p>
 
-**Exemplo A035 · Faixas de nota com a divisão inteira**
+Mais exemplos para rodar:
 
-```c
-#include <stdio.h>
-
-// O switch só compara com valores exatos. Para usar faixas, transforme a
-// faixa num número: 87 / 10 dá 8 na divisão inteira.
-int main(void) {
-    int nota = 87; // de 0 a 100
-    char conceito;
-
-    switch (nota / 10) {
-    case 10: // 100 também é A
-    case 9:
-        conceito = 'A';
-        break;
-    case 8:
-        conceito = 'B';
-        break;
-    case 7:
-        conceito = 'C';
-        break;
-    default: // de 0 a 69
-        conceito = 'D';
-    }
-    printf("Nota %d: conceito %c\n", nota, conceito);
-
-    // char também é número: dá para fazer switch numa letra
-    switch (conceito) {
-    case 'A':
-    case 'B':
-        printf("Parabéns!\n");
-        break;
-    case 'C':
-        printf("Passou raspando.\n");
-        break;
-    default:
-        printf("Vai para a recuperação.\n");
-    }
-    return 0;
-}
-// Saída:
-// Nota 87: conceito B
-// Parabéns!
-```
-
-```bash
-gcc ~/LPEDC/material/A035.c -o ~/LPEDC/material/A035 && ~/LPEDC/material/A035
-```
-
-**Exemplo A036 · Quantos dias tem o mês**
-
-```c
-#include <stdbool.h>
-#include <stdio.h>
-
-// Vários case empilhados dividem o mesmo código: é o fall-through do bem.
-int main(void) {
-    int mes = 2;
-    int ano = 2024;
-    int dias;
-
-    switch (mes) {
-    case 1:
-    case 3:
-    case 5:
-    case 7:
-    case 8:
-    case 10:
-    case 12:
-        dias = 31;
-        break;
-    case 4:
-    case 6:
-    case 9:
-    case 11:
-        dias = 30;
-        break;
-    case 2: { // as chaves abrem um bloco: em C17, um rótulo não pode vir
-              // colado numa declaração
-        bool bissexto = (ano % 4 == 0 && ano % 100 != 0) || ano % 400 == 0;
-        dias = bissexto ? 29 : 28;
-        break;
-    }
-    default:
-        dias = 0; // mês que não existe
-    }
-
-    if (dias == 0) {
-        printf("Mês inválido.\n");
-    } else {
-        printf("O mês %d de %d tem %d dias.\n", mes, ano, dias);
-    }
-    return 0;
-}
-// Saída:
-// O mês 2 de 2024 tem 29 dias.
-```
-
-```bash
-gcc ~/LPEDC/material/A036.c -o ~/LPEDC/material/A036 && ~/LPEDC/material/A036
-```
+- [`A035.c`](material/A035.c): Faixas de nota com a divisão inteira
+- [`A036.c`](material/A036.c): Quantos dias tem o mês
 
 ### Exercícios
 
@@ -1878,28 +1395,29 @@ Opção inválida.
 
 ### Conceito
 
-O módulo apresentou as ferramentas de decisão do C: comparações, operadores
+O módulo mostrou as ferramentas de decisão do C: comparações, operadores
 lógicos, `if` e `if/else`, `else if`, ternário e `switch`. Num programa de
-verdade elas aparecem juntas, e a pergunta deixa de ser "como se escreve" e
-passa a ser "qual delas serve aqui". Escolher bem deixa o código curto e
-fácil de conferir; escolher mal produz escadas de `if` que ninguém consegue
-seguir.
+verdade elas aparecem juntas. Aí você já sabe como escrever cada uma, e o que
+falta é saber qual delas usar em cada caso. Com a ferramenta certa, o código
+fica curto e fácil de conferir. Com a errada, ele vira uma escada de `if`
+difícil de seguir.
 
-Pense de novo na conta de luz do assunto 0011, agora com as regras de verdade. O
-valor depende do consumo e da **bandeira** do mês, verde, amarela ou
-vermelha. Famílias de baixa renda têm a **tarifa social**, um desconto. A
-taxa de iluminação muda com o consumo, e um carimbo diz se o consumo foi
-baixo, médio ou alto. Cada uma dessas regras é uma decisão diferente, e
-cada uma tem a sua forma.
+Pense de novo na conta de luz do assunto 0011, agora com as regras de
+verdade. O valor depende do consumo e da **bandeira** do mês, que é verde,
+amarela ou vermelha. Famílias de baixa renda têm a **tarifa social**, um
+desconto. A taxa de iluminação muda com o consumo, e um carimbo diz se o
+consumo foi baixo, médio ou alto. Cada uma dessas regras é uma decisão
+diferente e pede uma ferramenta diferente.
 
-A forma da pergunta indica a ferramenta (DEITEL; DEITEL, 2011, cap. 4). Se
-a resposta é um entre poucos **valores exatos**, como a letra da bandeira,
-o `switch` (assunto 0018) pula direto para ela. Se a regra exige **duas
-condições ao mesmo tempo**, como ter tarifa social e consumir até 220 kWh, é
-um `if` com `&&` (assunto 0013), um passo a mais ou nada. Se a decisão só
-**escolhe um valor** entre dois, como R$ 15 ou R$ 5 de iluminação, o ternário
-(assunto 0017) resolve numa linha. E se o valor cai em **faixas**, como baixo,
-médio e alto, o `else if` (assunto 0016) testa em ordem. A tabela resume:
+O tipo da pergunta diz qual ferramenta usar (DEITEL; DEITEL, 2011, cap. 4).
+Se a resposta é um entre poucos **valores exatos**, como a letra da
+bandeira, o `switch` (assunto 0018) pula direto para ela. Se a regra pede
+**duas condições ao mesmo tempo**, como ter tarifa social e consumir até 220
+kWh, use um `if` com `&&` (assunto 0013), que faz um passo a mais ou nada. Se
+a decisão só **escolhe um valor** entre dois, como R$ 15 ou R$ 5 de
+iluminação, o ternário (assunto 0017) resolve numa linha. Se o valor cai em
+**faixas**, como baixo, médio e alto, o `else if` (assunto 0016) testa em
+ordem. A tabela resume:
 
 | Decisão | Ferramenta | Por quê |
 | --- | --- | --- |
@@ -1910,33 +1428,33 @@ médio e alto, o `else if` (assunto 0016) testa em ordem. A tabela resume:
 | a leitura deu certo e o consumo não é negativo? | `if` com `\|\|` | barra a entrada ruim logo no começo |
 
 A última linha da tabela trata de outra coisa: a entrada. Um programa que
-lê do teclado precisa desconfiar de quem digita. O `scanf` devolve
-**quantos valores leu** (assunto 0006); se ele pediu um número e veio "abc",
-devolve 0, e a variável continua com lixo (BACKES, 2013, cap. 2). Por isso
-a primeira decisão do programa é conferir a leitura: `scanf(...) != 1` ou
-um consumo negativo indicam entrada ruim.
+lê do teclado não pode confiar no que a pessoa digita. O `scanf` devolve
+**quantos valores leu** (assunto 0006). Se ele pediu um número e veio "abc",
+ele devolve 0, e a variável continua com lixo (BACKES, 2013, cap. 2). Por
+isso a primeira decisão do programa é conferir a leitura: `scanf(...) != 1`
+ou um consumo negativo querem dizer entrada ruim.
 
-O jeito de reagir a essa entrada ruim tem nome: **cláusula de guarda**.
-Você trata o caso ruim primeiro, mostra um aviso e encerra o programa com
-`return 1`. O número 1 é um código de erro que o terminal enxerga; depois
-de rodar, `echo $?` o mostra. A vantagem aparece no resto do código: como o
-caso ruim já saiu, tudo o que vem depois fica reto, sem um `else` gigante
-envolvendo o programa inteiro.
+O jeito de tratar essa entrada ruim tem nome: **cláusula de guarda**. Você
+trata o caso ruim primeiro, mostra um aviso e encerra o programa com
+`return 1`. O número 1 é um código de erro que o terminal recebe. Depois de
+rodar o programa, o comando `echo $?` mostra esse código. A vantagem está no
+resto do código. Como o caso ruim já saiu, tudo o que vem depois segue em
+linha reta, sem um `else` enorme em volta do programa inteiro.
 
-As tarifas do exemplo são simplificadas para a conta caber de cabeça. A
-energia custa R$ 0,80 por kWh. A bandeira amarela soma R$ 0,02 por kWh, e
-a vermelha, R$ 0,05; a verde não soma nada. O desconto social é de 40% e
-vale sobre a energia e a bandeira, mas não sobre a iluminação.
+As tarifas do exemplo são simplificadas para você conseguir fazer a conta de
+cabeça. A energia custa R$ 0,80 por kWh. A bandeira amarela soma R$ 0,02 por
+kWh, e a vermelha soma R$ 0,05. A verde não soma nada. O desconto social é
+de 40% e vale sobre a energia e a bandeira, mas não sobre a iluminação.
 
 > [!WARNING]
-> **A ordem dos passos é parte da regra.** O desconto entra antes de somar a
-> iluminação. Teste um caso que passe por todos os ramos: 150 kWh, verde,
+> **A ordem dos passos faz parte da regra.** O desconto entra antes de somar
+> a iluminação. Teste um caso que passe por todos os ramos: 150 kWh, verde,
 > social dá 120 + 0 - 48 + 15 = **R$ 87.00**.
 
-### Exemplos de uso
+### Exemplo
 
-A conta de luz do módulo 01 volta com decisões. Com 230 kWh, bandeira amarela
-e sem tarifa social, cada decisão do módulo entra uma vez:
+A conta de luz do módulo 01 volta, agora com decisões. Com 230 kWh, bandeira
+amarela e sem tarifa social, cada decisão do módulo aparece uma vez:
 
 <p align="center"><img src="material/0019-ideia.svg" alt="Diagrama da ideia: Juntando tudo: a conta de luz" width="876"></p>
 
@@ -2026,108 +1544,10 @@ com um único desvio opcional para o desconto:
 
 <p align="center"><img src="material/0019-fluxograma.svg" alt="Fluxograma: Juntando tudo: a conta de luz" width="534"></p>
 
-**Exemplo A037 · A situação no fim do semestre**
+Mais exemplos para rodar:
 
-```c
-#include <stdbool.h>
-#include <stdio.h>
-
-int main(void) {
-    double nota1 = 6.5;
-    double nota2 = 8.0;
-    int frequencia = 80; // porcentagem de presença
-
-    // guarda: dado impossível sai logo
-    if (nota1 < 0 || nota1 > 10 || nota2 < 0 || nota2 > 10 ||
-        frequencia < 0 || frequencia > 100) {
-        printf("Dados inválidos.\n");
-        return 1;
-    }
-
-    double media = (nota1 + nota2) / 2;
-    bool presente = frequencia >= 75;
-    printf("Média: %.2f\n", media);
-    printf("Frequência: %d%% (%s)\n", frequencia, presente ? "ok" : "abaixo de 75%");
-
-    if (!presente) { // a falta reprova antes de olhar a nota
-        printf("Reprovado por falta.\n");
-    } else if (media >= 7) {
-        printf("Aprovado.\n");
-    } else if (media >= 4) {
-        printf("Recuperação: precisa de %.2f na prova final.\n", 10 - media);
-    } else {
-        printf("Reprovado por nota.\n");
-    }
-
-    switch ((int) media) { // o cast corta as casas: 7.25 vira 7
-    case 10:
-    case 9:
-        printf("Menção: excelente\n");
-        break;
-    case 8:
-    case 7:
-        printf("Menção: bom\n");
-        break;
-    default:
-        printf("Menção: precisa melhorar\n");
-    }
-    return 0;
-}
-// Saída:
-// Média: 7.25
-// Frequência: 80% (ok)
-// Aprovado.
-// Menção: bom
-```
-
-```bash
-gcc ~/LPEDC/material/A037.c -o ~/LPEDC/material/A037 && ~/LPEDC/material/A037
-```
-
-**Exemplo A038 · Pedra, papel e tesoura**
-
-```c
-#include <stdbool.h>
-#include <stdio.h>
-
-// P = pedra, A = papel, T = tesoura. Pedra quebra tesoura, tesoura corta
-// papel, papel embrulha pedra.
-int main(void) {
-    char j1 = 'P';
-    char j2 = 'T';
-
-    bool valida1 = j1 == 'P' || j1 == 'A' || j1 == 'T';
-    bool valida2 = j2 == 'P' || j2 == 'A' || j2 == 'T';
-    if (!valida1 || !valida2) { // guarda: jogada que não existe
-        printf("Jogada inválida.\n");
-        return 1;
-    }
-
-    printf("Jogador 1: %s\n", j1 == 'P' ? "pedra" : j1 == 'A' ? "papel" : "tesoura");
-    printf("Jogador 2: %s\n", j2 == 'P' ? "pedra" : j2 == 'A' ? "papel" : "tesoura");
-
-    bool vence1 = (j1 == 'P' && j2 == 'T') ||
-                  (j1 == 'T' && j2 == 'A') ||
-                  (j1 == 'A' && j2 == 'P');
-
-    if (j1 == j2) {
-        printf("Empate!\n");
-    } else if (vence1) {
-        printf("Jogador 1 venceu!\n");
-    } else {
-        printf("Jogador 2 venceu!\n");
-    }
-    return 0;
-}
-// Saída:
-// Jogador 1: pedra
-// Jogador 2: tesoura
-// Jogador 1 venceu!
-```
-
-```bash
-gcc ~/LPEDC/material/A038.c -o ~/LPEDC/material/A038 && ~/LPEDC/material/A038
-```
+- [`A037.c`](material/A037.c): A situação no fim do semestre
+- [`A038.c`](material/A038.c): Pedra, papel e tesoura
 
 ### Exercícios
 
@@ -2812,10 +2232,10 @@ Direto: maior 9, menor 2, 6 comparações
 Em pares: maior 9, menor 2, 4 comparações
 ```
 
-O jeito direto (`maior = a`, depois um `if` para cada outro número, e o mesmo
-para o menor) faz 6 comparações. A versão de 4 compara em pares (a com b, c
-com d): o maior de cada par disputa o maior e o menor de cada par disputa o
-menor. Zere `comparacoes` antes da segunda versão.
+O jeito direto faz 6 comparações: `maior = a`, depois um `if` para cada outro
+número, e o mesmo para o menor. A versão de 4 compara em pares (a com b, c
+com d). Depois, o maior de cada par disputa o maior, e o menor de cada par
+disputa o menor. Zere `comparacoes` antes da segunda versão.
 
 </details>
 
@@ -2824,9 +2244,13 @@ crescente. Use trocas com uma variável auxiliar, como no A028.
 
 <details><summary>Resposta</summary>
 
-Com 8, 3, 5 → **3 5 8**. Bastam três `if` com troca, nesta ordem: se `a > b`,
-troca a e b; se `b > c`, troca b e c; se `a > b` de novo, troca a e b. Depois
-disso `a <= b <= c`. Teste também com números repetidos (5, 5, 1).
+Com 8, 3, 5 → **3 5 8**. Bastam três `if` com troca, nesta ordem:
+
+1. Se `a > b`, troca a e b.
+2. Se `b > c`, troca b e c.
+3. Se `a > b` de novo, troca a e b.
+
+Depois disso `a <= b <= c`. Teste também com números repetidos (5, 5, 1).
 
 </details>
 
@@ -2839,8 +2263,8 @@ raízes reais".
 
 0 2 -8 → "não é do 2º grau", x = **4.00**; 1 -6 9 → raiz única **3.00**;
 1 -3 -4 → **4.00** e **-1.00**; 1 0 1 → sem raízes reais. Cuidado com o
-`delta == 0` em `double`: com coeficientes inteiros ele funciona, mas com
-valores quebrados prefira `fabs(delta) < 1e-9`.
+`delta == 0` em `double`. Com coeficientes inteiros ele funciona. Com
+valores quebrados, use `fabs(delta) < 1e-9`.
 
 </details>
 
@@ -2850,9 +2274,9 @@ conceito: 90 a 100 é A, 80 a 89 é B, 70 a 79 é C, 60 a 69 é D e abaixo de 60
 
 <details><summary>Resposta</summary>
 
-O truque é `switch (nota / 10)`: a divisão inteira transforma 87 em 8. Os
-casos ficam `case 10: case 9:` → A (fall-through empilhado: 100 / 10 é 10),
-`case 8:` → B, `case 7:` → C, `case 6:` → D e `default:` → F. 100 → A,
+A solução é `switch (nota / 10)`: a divisão inteira transforma 87 em 8. Os
+casos ficam `case 10: case 9:` → A (dois `case` seguidos, porque 100 / 10 é
+10), `case 8:` → B, `case 7:` → C, `case 6:` → D e `default:` → F. 100 → A,
 87 → B, 60 → D, 59 → F.
 
 </details>
@@ -2872,10 +2296,10 @@ ternário: Boa tarde
 ```
 
 4 → Boa noite; 5 → Bom dia; 18 → Boa noite, nas duas linhas. "Boa
-noite" cobre duas faixas separadas (0 a 4 e 18 a 23): com `else if`
+noite" vale para duas faixas separadas (0 a 4 e 18 a 23). Com `else if`
 começando por `hora >= 5 && hora < 12`, ela cai no `else`. O
 ternário encadeado fica `cond1 ? "Bom dia" : cond2 ? "Boa tarde" : "Boa
-noite"`: compacto, mas só vale quando cabe numa linha curta.
+noite"`. Ele é curto, mas só use quando couber numa linha pequena.
 
 </details>
 
@@ -2886,8 +2310,8 @@ do outro. Valide as horas (0 a 23) e os minutos (0 a 59).
 <details><summary>Resposta</summary>
 
 Converta tudo para minutos desde a meia-noite: `h * 60 + m`. 08:45 e 10:20 →
-525 e 620: o primeiro é mais cedo, **95 minutos** de diferença. Comparar
-horas e minutos separados também funciona, mas exige uma condição composta
+525 e 620: o primeiro é mais cedo, com **95 minutos** de diferença. Comparar
+horas e minutos separados também funciona, mas pede uma condição composta
 (`h1 < h2 || (h1 == h2 && m1 < m2)`).
 
 </details>
@@ -2900,8 +2324,8 @@ que imprima as duas versões para alguns valores e prove que batem.
 
 `!(nota < 5 || faltas > 15)` vira `nota >= 5 && faltas <= 15`, e
 `!(trancou != 0)` vira `trancou == 0`. Resultado:
-`nota >= 5 && faltas <= 15 && trancou == 0`. Em português: aprovado é quem
-tem nota, frequência e não trancou.
+`nota >= 5 && faltas <= 15 && trancou == 0`. Em português: é aprovado quem
+tem nota, tem frequência e não trancou.
 
 </details>
 
@@ -2922,10 +2346,10 @@ printf("C\n");
 
 <details><summary>Resposta</summary>
 
-Sem chaves, o `else` é do `if (y > 0)`: (b) mostraria só "C". Colocando
-chaves em volta do `if (y > 0) printf("A ");`, o `else` passa para o
-`if (x > 0)`: (a) "C", (b) "B C", (c) "A C". As três condições pedem a mesma
-versão.
+Sem chaves, o `else` é do `if (y > 0)`, e (b) mostraria só "C". Ponha
+chaves em volta do `if (y > 0) printf("A ");`. Aí o `else` passa para o
+`if (x > 0)`: (a) "C", (b) "B C", (c) "A C". Os três casos se resolvem com a
+mesma versão.
 
 </details>
 
@@ -2938,8 +2362,8 @@ soma.
 
 `case 7: case 11:` → vence; `case 2: case 3: case 12:` → perde;
 `default:` → "Ponto: %d". 3 e 4 → soma 7, vence; 1 e 1 → 2, perde; 4 e 6 →
-10, ponto 10. Valide antes os dados (1 a 6) com uma guarda: valor 0 ou 7 não
-existe num dado.
+10, ponto 10. Antes, valide os dados (1 a 6) com uma guarda, porque valor 0
+ou 7 não existe num dado.
 
 </details>
 
@@ -2949,10 +2373,10 @@ signo começa num dia de um mês e termina no mês seguinte (Áries: 21/03 a
 
 <details><summary>Resposta</summary>
 
-Um `switch (mes)` com um `if` dentro de cada `case`: em abril, por exemplo,
-`dia <= 19` é Áries, senão Touro. 25/04 → **Touro**; 10/04 → **Áries**. São
-12 `case`, cada um com um ternário ou `if/else`. Valide a data antes (o E111
-já faz isso).
+Use um `switch (mes)` com um `if` dentro de cada `case`. Em abril, por
+exemplo, `dia <= 19` é Áries, senão é Touro. 25/04 → **Touro**; 10/04 →
+**Áries**. São 12 `case`, cada um com um ternário ou `if/else`. Valide a
+data antes (o E111 já faz isso).
 
 </details>
 
@@ -2971,8 +2395,8 @@ O gabarito oficial de 2025 não estava disponível quando este material foi mont
 ## Questões no estilo da prova
 
 Questões objetivas no formato da Prova do PPGI, com uma alternativa certa.
-Resolva no papel antes do gabarito. Vários trechos fazem o `-Wall` reclamar de
-propósito: é a pegadinha.
+Resolva no papel antes do gabarito. Vários trechos fazem o `-Wall` reclamar
+de propósito, porque o erro é justamente o que a questão cobra.
 
 **1.** Qual a saída?
 
@@ -2990,9 +2414,10 @@ printf("%d %d %d\n", x, y, z);
 
 <details><summary>Gabarito</summary>
 
-**(C).** `x++` vale o valor antigo de `x`, 0 (falso), e `x` vira 1. Como o
-lado esquerdo do `&&` deu falso, o **curto-circuito** pula o lado direito: o
-`y++` nunca roda. O resultado do `&&` é 0. Veja 0013 (e o 0009 para o `x++`).
+**(C).** `x++` vale o valor antigo de `x`, que é 0 (falso), e `x` vira 1.
+Como o lado esquerdo do `&&` deu falso, o **curto-circuito** pula o lado
+direito, e o `y++` nunca roda. O resultado do `&&` é 0. Veja 0013 (e o 0009
+para o `x++`).
 
 </details>
 
@@ -3016,9 +2441,9 @@ default: t += 10;
 
 <details><summary>Gabarito</summary>
 
-**(E).** O `switch` pula direto para o `case 2` (o `case 1` não roda) e, sem
-`break`, **cai** no `case 3`: 2 + 3 = 5. O `break` do `case 3` sai antes do
-`default`. Veja 0018.
+**(E).** O `switch` pula direto para o `case 2`, e o `case 1` não roda. Sem
+`break`, a execução **cai** no `case 3`: 2 + 3 = 5. O `break` do `case 3` sai
+antes do `default`. Veja 0018.
 
 </details>
 
@@ -3040,10 +2465,11 @@ printf("Z\n");
 
 <details><summary>Gabarito</summary>
 
-**(B).** É o **else pendurado**: o `else` pertence ao `if` mais próximo que
-ainda não tem `else`, o `if (b > 2)`, não importa o recuo. Como `a > 10` é
-falso, o `if` de fora pula tudo, inclusive o `else`. Só o `Z` aparece. O gcc
-avisa: `suggest explicit braces to avoid ambiguous 'else'`. Veja 0016.
+**(B).** É o **else pendurado**. O `else` pertence ao `if` mais próximo que
+ainda não tem `else`, que é o `if (b > 2)`. O recuo não importa. Como
+`a > 10` é falso, o `if` de fora pula tudo, inclusive o `else`. Só o `Z`
+aparece. O gcc avisa: `suggest explicit braces to avoid ambiguous 'else'`.
+Veja 0016.
 
 </details>
 
@@ -3063,9 +2489,10 @@ printf(" %d\n", n);
 
 <details><summary>Gabarito</summary>
 
-**(A).** `n = 5` é uma **atribuição**, não uma comparação: guarda 5 em `n` e
-vale 5, que é diferente de zero, logo verdadeiro. Compila (com aviso
-`suggest parentheses around assignment used as truth value`). Veja 0015.
+**(A).** `n = 5` é uma **atribuição**, não uma comparação. Ela guarda 5 em
+`n` e vale 5. Como 5 é diferente de zero, a condição é verdadeira. O trecho
+compila, com o aviso
+`suggest parentheses around assignment used as truth value`. Veja 0015.
 
 </details>
 
@@ -3079,8 +2506,8 @@ vale 5, que é diferente de zero, logo verdadeiro. Compila (com aviso
 
 <details><summary>Gabarito</summary>
 
-**(D).** O C lê da esquerda para a direita: `10 < k` vale 1 (verdade), e
-depois `1 < 12` também vale 1. O intervalo se escreve com um E:
+**(D).** O C lê da esquerda para a direita. Primeiro `10 < k` vale 1
+(verdade). Depois `1 < 12` também vale 1. Um intervalo se escreve com um E:
 `k > 10 && k < 12`, que daria 0. Veja 0012 e 0013.
 
 </details>
@@ -3100,7 +2527,7 @@ depois `1 < 12` também vale 1. O intervalo se escreve com um E:
 
 <details><summary>Gabarito</summary>
 
-**(B).** I e IV são verdadeiras: é a queda entre `case`s, e os rótulos são constantes inteiras que não se repetem. II é falsa: o `switch` só aceita expressão inteira (`char` entra porque é inteiro). III é falsa: o `default` pode estar em qualquer posição, e o `switch` pula para ele quando nenhum `case` bate. Veja 0018.
+**(B).** I e IV são verdadeiras: sem `break` a execução cai no `case` seguinte, e os rótulos são constantes inteiras que não se repetem. II é falsa: o `switch` só aceita expressão inteira (`char` entra porque é inteiro). III é falsa: o `default` pode estar em qualquer posição, e o `switch` pula para ele quando nenhum `case` tem o valor. Veja 0018.
 
 </details>
 
@@ -3119,7 +2546,7 @@ depois `1 < 12` também vale 1. O intervalo se escreve com um E:
 
 <details><summary>Gabarito</summary>
 
-**(C).** I é verdadeira (De Morgan: nega cada comparação e troca `&&` por `||`). II é verdadeira: o curto-circuito pula o lado direito quando o esquerdo já decide. III é falsa: `2 & 4` é 0, e `2 && 4` é 1. IV é falsa: a atribuição dentro do `if` compila, só gera aviso. Veja 0013, 0015 e 0065.
+**(C).** I é verdadeira (De Morgan: nega cada comparação e troca `&&` por `||`). II é verdadeira: o curto-circuito pula o lado direito quando o esquerdo já decide. III é falsa: `2 & 4` é 0, e `2 && 4` é 1. IV é falsa: a atribuição dentro do `if` compila e só gera aviso. Veja 0013, 0015 e 0065.
 
 </details>
 
@@ -3139,8 +2566,9 @@ printf("%d %d\n", p & s, p && s);
 <details><summary>Gabarito</summary>
 
 **(E).** `&` é o E **bit a bit**: `010 & 100` não tem nenhum bit ligado em
-comum, dá 0. `&&` é o E **lógico**: 2 e 4 são diferentes de zero, os dois
-são verdade, dá 1. O 6 seria o `|` bit a bit. Veja 0013 (o aviso) e 0065.
+comum, então dá 0. `&&` é o E **lógico**: 2 e 4 são diferentes de zero, os
+dois são verdade, então dá 1. O 6 seria o `|` bit a bit. Veja 0013 (o aviso)
+e 0065.
 
 </details>
 
@@ -3164,8 +2592,9 @@ case 'c': printf("C");
 <details><summary>Gabarito</summary>
 
 **(D).** Nenhum `case` vale `'b'`, então o `switch` pula para o `default`,
-**onde quer que ele esteja**. Sem `break`, cai no `case 'a'`, mostra `A` e o
-`break` sai. `char` é número, então vale no `switch`. Veja 0018.
+**em qualquer posição que ele esteja**. Sem `break`, a execução cai no
+`case 'a'`, mostra `A` e o `break` sai. `char` é número, então pode ir no
+`switch`. Veja 0018.
 
 </details>
 
@@ -3185,8 +2614,8 @@ if (f == 0.1) printf("igual\n"); else printf("diferente\n");
 <details><summary>Gabarito</summary>
 
 **(A).** O 0.1 não tem representação exata em binário. O `0.1f` guarda a
-aproximação de 24 bits; o `0.1` (sem `f`) é um `double`, com 53 bits. O
-`float` é convertido para `double` sim, mas a aproximação dele continua
+aproximação de 24 bits. O `0.1` (sem `f`) é um `double`, com 53 bits. O
+`float` é convertido para `double`, sim, mas a aproximação dele continua
 diferente da do `double`. Compare reais com uma tolerância:
 `fabs(f - 0.1) < 1e-6`. Veja 0012.
 

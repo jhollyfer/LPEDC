@@ -14,10 +14,10 @@ while (parcela <= 6) {        // pergunta
 }
 ```
 
-O começo está antes do laço, a pergunta no cabeçalho e o passo lá no fim do
-corpo. Num corpo longo, o `parcela++` some de vista, e esquecer dele dá laço
-infinito. O **`for`** junta as três peças numa linha só, o cabeçalho, e deixa
-o corpo livre para o trabalho (BACKES, 2013, cap. 5):
+O começo está antes do laço, a pergunta está no cabeçalho e o passo está no
+fim do corpo. Num corpo longo, é fácil não ver o `parcela++`, e esquecer dele
+dá laço infinito. O **`for`** junta as três peças numa linha só, o cabeçalho.
+Assim o corpo fica só com o trabalho de cada volta (BACKES, 2013, cap. 5):
 
 ```c
 for (int parcela = 1; parcela <= 6; parcela++) {
@@ -25,37 +25,43 @@ for (int parcela = 1; parcela <= 6; parcela++) {
 }
 ```
 
-Pense na catraca do ônibus com contador. Ela começa zerada uma vez, no início
-do dia; antes de cada passageiro, confere se ainda cabe gente; o passageiro
-passa; e só depois que ele passou o número sobe. O `for` roda nessa mesma
-ordem, que não é a ordem em que você lê a linha (CARVALHO, 2010). O **início**
-(`int parcela = 1`) roda **uma vez**, antes de tudo. A **condição**
-(`parcela <= 6`) é testada antes de cada volta; se der falso, o laço acaba. Se
-der verdadeiro, roda o **corpo**. Por fim roda o **passo** (`parcela++`), e o
-fluxo volta para a condição. O passo é a última parte do cabeçalho, mas só
-acontece depois do corpo.
+Pense na catraca do ônibus com contador. Ela é zerada uma vez, no início do
+dia. Antes de cada passageiro, confere se ainda cabe gente. O passageiro
+passa. Só depois que ele passou o número sobe. O `for` roda nessa mesma
+ordem, que não é a ordem em que você lê a linha (CARVALHO, 2010):
 
-O `for` é o `while` de cima reorganizado; o compilador trata os dois do mesmo
-jeito (KERNIGHAN; RITCHIE, 1988, cap. 3). A escolha é de leitura. Use `for`
-quando há um contador com começo, fim e passo conhecidos, como o carnê. Use
-`while` quando só se sabe a condição de parada, como o cofrinho do assunto
-0020, em que o número de meses é a resposta.
+1. O **início** (`int parcela = 1`) roda **uma vez**, antes de tudo.
+2. A **condição** (`parcela <= 6`) é testada antes de cada volta. Se der
+   falso, o laço acaba.
+3. Se der verdadeiro, roda o **corpo**.
+4. Por fim roda o **passo** (`parcela++`), e o programa volta para a
+   condição.
+
+O passo é a última parte do cabeçalho, mas só acontece depois do corpo.
+
+O `for` é o `while` de cima escrito de outro jeito. O compilador trata os
+dois do mesmo jeito (KERNIGHAN; RITCHIE, 1988, cap. 3). Você escolhe pelo que
+fica mais fácil de ler. Use `for` quando há um contador com começo, fim e
+passo conhecidos, como o carnê. Use `while` quando você só sabe a condição de
+parada, como no cofrinho do assunto 0020, em que o número de meses é a
+resposta.
 
 O cabeçalho aceita várias formas (BACKES, 2013, cap. 5). A variável declarada
-no início, como o `int parcela`, só existe dentro do laço; isso vale do padrão
-C99 em diante e evita que o contador vaze para o resto do programa. O passo
-pode ser qualquer conta: `c += 10`, `s--`, `x *= 3`. O contador pode ser
-`char`, porque em C um caractere é um número. A vírgula permite controlar duas
-variáveis ao mesmo tempo: `for (int i = 1, j = 9; i < j; i++, j--)`. O exemplo
-A044 mostra essas variações. Qualquer parte do cabeçalho pode ficar vazia, mas
-os dois `;` são obrigatórios: `for (;;)` não tem condição, roda para sempre e
-é um laço infinito escrito de propósito.
+no início, como o `int parcela`, só existe dentro do laço. Isso vale do padrão
+C99 em diante e impede que o contador seja usado por engano no resto do
+programa. O passo pode ser qualquer conta: `c += 10`, `s--`, `x *= 3`. O
+contador pode ser `char`, porque em C um caractere é um número. Com a vírgula
+você controla duas variáveis ao mesmo tempo:
+`for (int i = 1, j = 9; i < j; i++, j--)`. O exemplo A044 mostra essas
+variações. Qualquer parte do cabeçalho pode ficar vazia, mas os dois `;` são
+obrigatórios. `for (;;)` não tem condição e roda para sempre: é um laço
+infinito escrito de propósito.
 
 Para saber quantas voltas um `for` dá sem rodar o programa, olhe o primeiro e
 o último valor que passam pela condição (DEITEL; DEITEL, 2011, cap. 4). Em
-`for (i = a; i < b; i++)`, o contador vai de `a` até `b - 1`, o que dá
-`b - a` voltas. Com `<=`, ele chega até o próprio `b` e dá `b - a + 1`. O
-carnê, de 1 a 6 com `<=`, dá 6 voltas.
+`for (i = a; i < b; i++)`, o contador vai de `a` até `b - 1`, e isso dá
+`b - a` voltas. Com `<=`, ele chega até o próprio `b` e dá `b - a + 1`
+voltas. O carnê, de 1 a 6 com `<=`, dá 6 voltas.
 
 > [!WARNING]
 > O erro mais comum é o **erro por um** (*off-by-one*): uma volta a mais ou a
@@ -67,8 +73,8 @@ carnê, de 1 a 6 com `<=`, dá 6 voltas.
 {{exemplo}}
 
 Uma TV de R$ 1.800 em 6 parcelas. O carnê começa com `parcela = 1` uma vez
-só, pergunta "parcela <= 6?", roda o corpo, dá o passo e volta à pergunta; na
-sétima, a resposta é Não:
+só. Depois pergunta "parcela <= 6?", roda o corpo, dá o passo e volta à
+pergunta. Na sétima pergunta, a resposta é Não:
 
 {{ideia}}
 
@@ -99,7 +105,7 @@ int main(void) {
 // Carnê quitado!
 ```
 
-O fluxograma é igual ao de um `while`: o passo `parcela++` fica no fim do
+O fluxograma é igual ao de um `while`. O passo `parcela++` fica no fim do
 corpo, e a seta sai dele de volta ao losango:
 
 {{fluxograma}}

@@ -1,9 +1,10 @@
 # Módulo 02 · Decisões
 
-A segunda peça de todo algoritmo: o programa **escolhe** um caminho. O módulo
-cobre relacionais e lógicos, `if`, `if/else`, `else if`, o ternário e o
-`switch`, com as pegadinhas que compilam e erram em silêncio. Depende do
-módulo 01 (variáveis, `scanf` e seu retorno, `%`, `math.h`) e prepara o 03.
+Decidir é a segunda peça de todo algoritmo: o programa **escolhe** um
+caminho. O módulo trata de relacionais e lógicos, `if`, `if/else`, `else if`,
+o ternário e o `switch`. Ele também mostra os erros que compilam e dão
+resultado errado sem aviso. Você precisa do módulo 01 (variáveis, `scanf` e o
+retorno dele, `%`, `math.h`). Este módulo prepara o 03.
 
 ## O que você vai aprender
 
@@ -20,12 +21,12 @@ módulo 01 (variáveis, `scanf` e seu retorno, `%`, `math.h`) e prepara o 03.
 
 Nos fluxogramas, o caminho verde mostra por onde o exemplo passou.
 
-Teste **cada caminho** e os **valores de fronteira**: se a regra é "a partir
-de R$ 200", teste 199,99, 200 e 200,01. A maioria dos erros de decisão é a
-troca de `>` por `>=`.
+Teste **cada caminho** e os **valores de fronteira**. Se a regra é "a partir
+de R$ 200", teste 199,99, 200 e 200,01. O erro de decisão mais comum é
+trocar `>` por `>=`.
 
-Os exercícios com teclado aceitam entrada por pipe, o que facilita testar
-vários casos:
+Os exercícios com teclado aceitam entrada por pipe. Assim fica mais fácil
+testar vários casos:
 
 ```bash
 gcc ~/LPEDC/material/A028.c -o ~/LPEDC/material/A028 && printf '12.90 8.50\n' | ~/LPEDC/material/A028
@@ -61,10 +62,10 @@ Direto: maior 9, menor 2, 6 comparações
 Em pares: maior 9, menor 2, 4 comparações
 ```
 
-O jeito direto (`maior = a`, depois um `if` para cada outro número, e o mesmo
-para o menor) faz 6 comparações. A versão de 4 compara em pares (a com b, c
-com d): o maior de cada par disputa o maior e o menor de cada par disputa o
-menor. Zere `comparacoes` antes da segunda versão.
+O jeito direto faz 6 comparações: `maior = a`, depois um `if` para cada outro
+número, e o mesmo para o menor. A versão de 4 compara em pares (a com b, c
+com d). Depois, o maior de cada par disputa o maior, e o menor de cada par
+disputa o menor. Zere `comparacoes` antes da segunda versão.
 
 </details>
 
@@ -73,9 +74,13 @@ crescente. Use trocas com uma variável auxiliar, como no A028.
 
 <details><summary>Resposta</summary>
 
-Com 8, 3, 5 → **3 5 8**. Bastam três `if` com troca, nesta ordem: se `a > b`,
-troca a e b; se `b > c`, troca b e c; se `a > b` de novo, troca a e b. Depois
-disso `a <= b <= c`. Teste também com números repetidos (5, 5, 1).
+Com 8, 3, 5 → **3 5 8**. Bastam três `if` com troca, nesta ordem:
+
+1. Se `a > b`, troca a e b.
+2. Se `b > c`, troca b e c.
+3. Se `a > b` de novo, troca a e b.
+
+Depois disso `a <= b <= c`. Teste também com números repetidos (5, 5, 1).
 
 </details>
 
@@ -88,8 +93,8 @@ raízes reais".
 
 0 2 -8 → "não é do 2º grau", x = **4.00**; 1 -6 9 → raiz única **3.00**;
 1 -3 -4 → **4.00** e **-1.00**; 1 0 1 → sem raízes reais. Cuidado com o
-`delta == 0` em `double`: com coeficientes inteiros ele funciona, mas com
-valores quebrados prefira `fabs(delta) < 1e-9`.
+`delta == 0` em `double`. Com coeficientes inteiros ele funciona. Com
+valores quebrados, use `fabs(delta) < 1e-9`.
 
 </details>
 
@@ -99,9 +104,9 @@ conceito: 90 a 100 é A, 80 a 89 é B, 70 a 79 é C, 60 a 69 é D e abaixo de 60
 
 <details><summary>Resposta</summary>
 
-O truque é `switch (nota / 10)`: a divisão inteira transforma 87 em 8. Os
-casos ficam `case 10: case 9:` → A (fall-through empilhado: 100 / 10 é 10),
-`case 8:` → B, `case 7:` → C, `case 6:` → D e `default:` → F. 100 → A,
+A solução é `switch (nota / 10)`: a divisão inteira transforma 87 em 8. Os
+casos ficam `case 10: case 9:` → A (dois `case` seguidos, porque 100 / 10 é
+10), `case 8:` → B, `case 7:` → C, `case 6:` → D e `default:` → F. 100 → A,
 87 → B, 60 → D, 59 → F.
 
 </details>
@@ -121,10 +126,10 @@ ternário: Boa tarde
 ```
 
 4 → Boa noite; 5 → Bom dia; 18 → Boa noite, nas duas linhas. "Boa
-noite" cobre duas faixas separadas (0 a 4 e 18 a 23): com `else if`
+noite" vale para duas faixas separadas (0 a 4 e 18 a 23). Com `else if`
 começando por `hora >= 5 && hora < 12`, ela cai no `else`. O
 ternário encadeado fica `cond1 ? "Bom dia" : cond2 ? "Boa tarde" : "Boa
-noite"`: compacto, mas só vale quando cabe numa linha curta.
+noite"`. Ele é curto, mas só use quando couber numa linha pequena.
 
 </details>
 
@@ -135,8 +140,8 @@ do outro. Valide as horas (0 a 23) e os minutos (0 a 59).
 <details><summary>Resposta</summary>
 
 Converta tudo para minutos desde a meia-noite: `h * 60 + m`. 08:45 e 10:20 →
-525 e 620: o primeiro é mais cedo, **95 minutos** de diferença. Comparar
-horas e minutos separados também funciona, mas exige uma condição composta
+525 e 620: o primeiro é mais cedo, com **95 minutos** de diferença. Comparar
+horas e minutos separados também funciona, mas pede uma condição composta
 (`h1 < h2 || (h1 == h2 && m1 < m2)`).
 
 </details>
@@ -149,8 +154,8 @@ que imprima as duas versões para alguns valores e prove que batem.
 
 `!(nota < 5 || faltas > 15)` vira `nota >= 5 && faltas <= 15`, e
 `!(trancou != 0)` vira `trancou == 0`. Resultado:
-`nota >= 5 && faltas <= 15 && trancou == 0`. Em português: aprovado é quem
-tem nota, frequência e não trancou.
+`nota >= 5 && faltas <= 15 && trancou == 0`. Em português: é aprovado quem
+tem nota, tem frequência e não trancou.
 
 </details>
 
@@ -171,10 +176,10 @@ printf("C\n");
 
 <details><summary>Resposta</summary>
 
-Sem chaves, o `else` é do `if (y > 0)`: (b) mostraria só "C". Colocando
-chaves em volta do `if (y > 0) printf("A ");`, o `else` passa para o
-`if (x > 0)`: (a) "C", (b) "B C", (c) "A C". As três condições pedem a mesma
-versão.
+Sem chaves, o `else` é do `if (y > 0)`, e (b) mostraria só "C". Ponha
+chaves em volta do `if (y > 0) printf("A ");`. Aí o `else` passa para o
+`if (x > 0)`: (a) "C", (b) "B C", (c) "A C". Os três casos se resolvem com a
+mesma versão.
 
 </details>
 
@@ -187,8 +192,8 @@ soma.
 
 `case 7: case 11:` → vence; `case 2: case 3: case 12:` → perde;
 `default:` → "Ponto: %d". 3 e 4 → soma 7, vence; 1 e 1 → 2, perde; 4 e 6 →
-10, ponto 10. Valide antes os dados (1 a 6) com uma guarda: valor 0 ou 7 não
-existe num dado.
+10, ponto 10. Antes, valide os dados (1 a 6) com uma guarda, porque valor 0
+ou 7 não existe num dado.
 
 </details>
 
@@ -198,10 +203,10 @@ signo começa num dia de um mês e termina no mês seguinte (Áries: 21/03 a
 
 <details><summary>Resposta</summary>
 
-Um `switch (mes)` com um `if` dentro de cada `case`: em abril, por exemplo,
-`dia <= 19` é Áries, senão Touro. 25/04 → **Touro**; 10/04 → **Áries**. São
-12 `case`, cada um com um ternário ou `if/else`. Valide a data antes (o E111
-já faz isso).
+Use um `switch (mes)` com um `if` dentro de cada `case`. Em abril, por
+exemplo, `dia <= 19` é Áries, senão é Touro. 25/04 → **Touro**; 10/04 →
+**Áries**. São 12 `case`, cada um com um ternário ou `if/else`. Valide a
+data antes (o E111 já faz isso).
 
 </details>
 
@@ -221,8 +226,8 @@ O gabarito oficial de 2025 não estava disponível quando este material foi mont
 ## Questões no estilo da prova
 
 Questões objetivas no formato da Prova do PPGI, com uma alternativa certa.
-Resolva no papel antes do gabarito. Vários trechos fazem o `-Wall` reclamar de
-propósito: é a pegadinha.
+Resolva no papel antes do gabarito. Vários trechos fazem o `-Wall` reclamar
+de propósito, porque o erro é justamente o que a questão cobra.
 
 **1.** Qual a saída?
 
@@ -240,9 +245,10 @@ printf("%d %d %d\n", x, y, z);
 
 <details><summary>Gabarito</summary>
 
-**(C).** `x++` vale o valor antigo de `x`, 0 (falso), e `x` vira 1. Como o
-lado esquerdo do `&&` deu falso, o **curto-circuito** pula o lado direito: o
-`y++` nunca roda. O resultado do `&&` é 0. Veja 0013 (e o 0009 para o `x++`).
+**(C).** `x++` vale o valor antigo de `x`, que é 0 (falso), e `x` vira 1.
+Como o lado esquerdo do `&&` deu falso, o **curto-circuito** pula o lado
+direito, e o `y++` nunca roda. O resultado do `&&` é 0. Veja 0013 (e o 0009
+para o `x++`).
 
 </details>
 
@@ -266,9 +272,9 @@ default: t += 10;
 
 <details><summary>Gabarito</summary>
 
-**(E).** O `switch` pula direto para o `case 2` (o `case 1` não roda) e, sem
-`break`, **cai** no `case 3`: 2 + 3 = 5. O `break` do `case 3` sai antes do
-`default`. Veja 0018.
+**(E).** O `switch` pula direto para o `case 2`, e o `case 1` não roda. Sem
+`break`, a execução **cai** no `case 3`: 2 + 3 = 5. O `break` do `case 3` sai
+antes do `default`. Veja 0018.
 
 </details>
 
@@ -290,10 +296,11 @@ printf("Z\n");
 
 <details><summary>Gabarito</summary>
 
-**(B).** É o **else pendurado**: o `else` pertence ao `if` mais próximo que
-ainda não tem `else`, o `if (b > 2)`, não importa o recuo. Como `a > 10` é
-falso, o `if` de fora pula tudo, inclusive o `else`. Só o `Z` aparece. O gcc
-avisa: `suggest explicit braces to avoid ambiguous 'else'`. Veja 0016.
+**(B).** É o **else pendurado**. O `else` pertence ao `if` mais próximo que
+ainda não tem `else`, que é o `if (b > 2)`. O recuo não importa. Como
+`a > 10` é falso, o `if` de fora pula tudo, inclusive o `else`. Só o `Z`
+aparece. O gcc avisa: `suggest explicit braces to avoid ambiguous 'else'`.
+Veja 0016.
 
 </details>
 
@@ -313,9 +320,10 @@ printf(" %d\n", n);
 
 <details><summary>Gabarito</summary>
 
-**(A).** `n = 5` é uma **atribuição**, não uma comparação: guarda 5 em `n` e
-vale 5, que é diferente de zero, logo verdadeiro. Compila (com aviso
-`suggest parentheses around assignment used as truth value`). Veja 0015.
+**(A).** `n = 5` é uma **atribuição**, não uma comparação. Ela guarda 5 em
+`n` e vale 5. Como 5 é diferente de zero, a condição é verdadeira. O trecho
+compila, com o aviso
+`suggest parentheses around assignment used as truth value`. Veja 0015.
 
 </details>
 
@@ -329,8 +337,8 @@ vale 5, que é diferente de zero, logo verdadeiro. Compila (com aviso
 
 <details><summary>Gabarito</summary>
 
-**(D).** O C lê da esquerda para a direita: `10 < k` vale 1 (verdade), e
-depois `1 < 12` também vale 1. O intervalo se escreve com um E:
+**(D).** O C lê da esquerda para a direita. Primeiro `10 < k` vale 1
+(verdade). Depois `1 < 12` também vale 1. Um intervalo se escreve com um E:
 `k > 10 && k < 12`, que daria 0. Veja 0012 e 0013.
 
 </details>
@@ -350,7 +358,7 @@ depois `1 < 12` também vale 1. O intervalo se escreve com um E:
 
 <details><summary>Gabarito</summary>
 
-**(B).** I e IV são verdadeiras: é a queda entre `case`s, e os rótulos são constantes inteiras que não se repetem. II é falsa: o `switch` só aceita expressão inteira (`char` entra porque é inteiro). III é falsa: o `default` pode estar em qualquer posição, e o `switch` pula para ele quando nenhum `case` bate. Veja 0018.
+**(B).** I e IV são verdadeiras: sem `break` a execução cai no `case` seguinte, e os rótulos são constantes inteiras que não se repetem. II é falsa: o `switch` só aceita expressão inteira (`char` entra porque é inteiro). III é falsa: o `default` pode estar em qualquer posição, e o `switch` pula para ele quando nenhum `case` tem o valor. Veja 0018.
 
 </details>
 
@@ -369,7 +377,7 @@ depois `1 < 12` também vale 1. O intervalo se escreve com um E:
 
 <details><summary>Gabarito</summary>
 
-**(C).** I é verdadeira (De Morgan: nega cada comparação e troca `&&` por `||`). II é verdadeira: o curto-circuito pula o lado direito quando o esquerdo já decide. III é falsa: `2 & 4` é 0, e `2 && 4` é 1. IV é falsa: a atribuição dentro do `if` compila, só gera aviso. Veja 0013, 0015 e 0065.
+**(C).** I é verdadeira (De Morgan: nega cada comparação e troca `&&` por `||`). II é verdadeira: o curto-circuito pula o lado direito quando o esquerdo já decide. III é falsa: `2 & 4` é 0, e `2 && 4` é 1. IV é falsa: a atribuição dentro do `if` compila e só gera aviso. Veja 0013, 0015 e 0065.
 
 </details>
 
@@ -389,8 +397,9 @@ printf("%d %d\n", p & s, p && s);
 <details><summary>Gabarito</summary>
 
 **(E).** `&` é o E **bit a bit**: `010 & 100` não tem nenhum bit ligado em
-comum, dá 0. `&&` é o E **lógico**: 2 e 4 são diferentes de zero, os dois
-são verdade, dá 1. O 6 seria o `|` bit a bit. Veja 0013 (o aviso) e 0065.
+comum, então dá 0. `&&` é o E **lógico**: 2 e 4 são diferentes de zero, os
+dois são verdade, então dá 1. O 6 seria o `|` bit a bit. Veja 0013 (o aviso)
+e 0065.
 
 </details>
 
@@ -414,8 +423,9 @@ case 'c': printf("C");
 <details><summary>Gabarito</summary>
 
 **(D).** Nenhum `case` vale `'b'`, então o `switch` pula para o `default`,
-**onde quer que ele esteja**. Sem `break`, cai no `case 'a'`, mostra `A` e o
-`break` sai. `char` é número, então vale no `switch`. Veja 0018.
+**em qualquer posição que ele esteja**. Sem `break`, a execução cai no
+`case 'a'`, mostra `A` e o `break` sai. `char` é número, então pode ir no
+`switch`. Veja 0018.
 
 </details>
 
@@ -435,8 +445,8 @@ if (f == 0.1) printf("igual\n"); else printf("diferente\n");
 <details><summary>Gabarito</summary>
 
 **(A).** O 0.1 não tem representação exata em binário. O `0.1f` guarda a
-aproximação de 24 bits; o `0.1` (sem `f`) é um `double`, com 53 bits. O
-`float` é convertido para `double` sim, mas a aproximação dele continua
+aproximação de 24 bits. O `0.1` (sem `f`) é um `double`, com 53 bits. O
+`float` é convertido para `double`, sim, mas a aproximação dele continua
 diferente da do `double`. Compare reais com uma tolerância:
 `fabs(f - 0.1) < 1e-6`. Veja 0012.
 
