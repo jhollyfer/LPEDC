@@ -7,9 +7,22 @@
 
 | Atualizado | Fase atual | Progresso | Status |
 |---|---|---|---|
-| 2026-11-28 | 10 · Passada de texto (concluída) | 37/37 tarefas | 17 provas e 330 questões no quiz |
+| 2026-11-29 | 11 · Guia prático e site em Tailwind (concluída) | 40/40 tarefas | 17 provas e 330 questões no quiz |
 
 ## Parou em
+
+O curso passou a ser um guia prático (fase 11, `DECISIONS.md` #16). Cada assunto sai com
+`### Conceito`, `### Exemplo` e `### Exercícios`; os programas A não aparecem mais com código na
+página, só como links para `material/`. Os 189 conceitos foram reescritos em linguagem simples,
+com o detalhe técnico mantido: frases curtas, palavras do dia a dia, passos em lista numerada. O
+dono pediu para aplicar em tudo e ir ajustando; ele ainda não leu o resultado.
+
+O site usa Tailwind CSS pelo Play CDN, com a marcação dos componentes do Flowbite e Inter em tudo
+(`DECISIONS.md` #17). O CSS próprio saiu (`conteudo/curso.css` foi apagado); o tema fica num
+`@theme` dentro do `index.html`. O `flowbite.min.js` não é carregado: o que abre e fecha é
+`<details>` nativo. Sem rede a página abre sem estilo. Para testar sem acesso ao jsdelivr:
+`LPEDC_CDN_LOCAL=<pasta com node_modules de @tailwindcss/browser e flowbite> node quiz-navegador.mjs`.
+O dono autorizou enviar direto para a `main`; a branch `claude/tender-meitner-191q2q` anda junto.
 
 Todo o texto passou por uma revisão de linguagem (fase 10): as 218 fontes dos módulos, os guias da
 raiz, `PROVAS.md`, `SIMULADOS.md` e os textos de interface do `index.html`. A revisão tirou vício,

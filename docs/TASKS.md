@@ -4,7 +4,7 @@
 
 > Atualiza no mesmo commit em que a tarefa começa ou termina.
 
-**Resumo:** 37 tarefas feitas · 1 substituída · 0 em andamento · 0 a fazer · atualizado 2026-11-28
+**Resumo:** 40 tarefas feitas · 1 substituída · 0 em andamento · 0 a fazer · atualizado 2026-11-29
 
 Status: `A fazer` · `Em andamento` · `Feita` · `Bloqueada` (com motivo nas notas).
 Prioridade: `Alta` · `Média` · `Baixa`.
@@ -98,6 +98,14 @@ Provas recebidas: 11 cadernos de 2016 a 2023 em `_fontes/provas-ppgi.md`; só a 
 |---|---|---|---|---|
 | 10.1 | Passada de texto em todos os `.md` e no `index.html`: vícios de linguagem, repetição, linguagem simples e termos uniformes | Alta | Feita | cada fonte lida inteira por agente, um relatório por grupo de módulos; `conferir-texto.py` contra `e123e13` e `quiz.mjs --check` com 0 problema; os erros técnicos vistos e não corrigidos estão em `MEMORY.md` |
 | 10.2 | Corrigir os erros técnicos apontados na 10.1, mantendo o que é texto da banca | Alta | Feita | cerca de 90 itens em 29 módulos e no `PROVAS.md`; código alterado em 0115, 0122 e A216, compilado com as flags de estudo; pendências sem fonte em `MEMORY.md` |
+
+## Fase 11 · Guia prático e site em Tailwind (3/3)
+
+| # | Tarefa | Prioridade | Status | Notas |
+|---|---|---|---|---|
+| 11.1 | Site em Tailwind CSS (Play CDN) com componentes Flowbite e fonte Inter | Alta | Feita | `DECISIONS.md` #17; `quiz-navegador.mjs` com 0 problema nas 330 questões, servindo o CDN de uma cópia local (`LPEDC_CDN_LOCAL`) |
+| 11.2 | Guia no lugar de livro: um exemplo por assunto, programas A por link, textos do site e do README | Alta | Feita | `DECISIONS.md` #16; mudança no `gerar.mjs` |
+| 11.3 | Conceitos dos 189 assuntos em linguagem simples, com o detalhe técnico mantido | Alta | Feita | aplicado em tudo a pedido do dono, sem piloto; `conferir-texto.py` com 0 problema nos 29 módulos |
 
 ---
 
