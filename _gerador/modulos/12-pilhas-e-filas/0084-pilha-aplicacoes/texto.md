@@ -2,48 +2,53 @@
 
 Você esquece de fechar um colchete no editor de código e ele sublinha o lugar
 exato do erro. Para isso, o editor precisa saber, a cada `)`, `]` ou `}`, qual
-abertura ele está fechando. A pilha resolve esse problema e mais um, que
-aparece em toda calculadora: fazer contas sem depender de parênteses. São as
-duas aplicações clássicas da pilha.
+abertura ele está fechando. A pilha resolve esse problema. Ela resolve também
+outro, que aparece em toda calculadora: fazer contas sem depender de
+parênteses. São as duas aplicações clássicas da pilha.
 
-Comece pelo jeito ingênuo. Com um só tipo de parêntese, um contador basta:
-soma 1 em cada `(`, tira 1 em cada `)` e, no fim, o contador tem de valer
-zero sem nunca ter ficado negativo. Com três tipos (`()`, `[]` e `{}`), o
-contador falha. Em `( [ ) ]` as contas fecham, mas o `)` chegou quando quem
+Comece pelo jeito mais simples. Com um só tipo de parêntese, um contador
+basta: some 1 em cada `(` e tire 1 em cada `)`. No fim, o contador tem de
+valer zero sem nunca ter ficado negativo. Com três tipos (`()`, `[]` e `{}`),
+o contador falha. Em `( [ ) ]` as contas fecham, mas o `)` chegou quando quem
 esperava fechamento era o `[` (TENENBAUM; LANGSAM; AUGENSTEIN, 1995, cap. 2).
 Falta lembrar a **ordem** das aberturas, e não só quantas são.
 
 A regra que resolve é esta: todo fechamento casa com a abertura **mais
-recente** que ainda está pendente. "A mais recente pendente" é o
-topo de uma pilha, porque a última abertura empilhada é a primeira que pede
-fechamento (FEOFILOFF, 2009). Pense em caixas dentro de caixas: você só fecha
-a caixa de fora depois de fechar a de dentro.
+recente** que ainda está pendente, quer dizer, que ainda não foi fechada. "A
+mais recente pendente" é o topo de uma pilha, porque a última abertura
+empilhada é a primeira que pede fechamento (FEOFILOFF, 2009). Pense em caixas
+dentro de caixas: você só fecha a caixa de fora depois de fechar a de dentro.
 
-O algoritmo percorre a string uma vez. Se o caractere abre (`(`, `[` ou `{`),
-você **empilha**. Se fecha, você **desempilha** e confere se o par combina; se
-a pilha estava vazia ou o par não combina, a expressão tem erro. Qualquer
-outro caractere é ignorado. Quando a string acaba, a pilha tem de estar
-**vazia**: se sobrou abertura, faltou fechar alguma coisa (FEOFILOFF, 2009).
-Em `{ x = v[(i + 1)] }`, os três primeiros delimitadores entram na pilha; o
-`)` encontra `(` no topo, o `]` encontra `[` e o `}` encontra `{`.
+O algoritmo passa pela string uma vez, caractere por caractere:
+
+1. Se o caractere abre (`(`, `[` ou `{`), você **empilha**.
+2. Se fecha, você **desempilha** e confere se o par combina. Se a pilha
+   estava vazia ou o par não combina, a expressão tem erro.
+3. Qualquer outro caractere é ignorado.
+4. Quando a string acaba, a pilha tem de estar **vazia**. Se sobrou abertura,
+   faltou fechar alguma coisa (FEOFILOFF, 2009).
+
+Em `{ x = v[(i + 1)] }`, os três primeiros delimitadores entram na pilha.
+Depois o `)` encontra `(` no topo, o `]` encontra `[` e o `}` encontra `{`.
 
 A segunda aplicação é a conta. O jeito de escrever que você aprendeu na
 escola é a **notação infixa**: o operador fica no meio dos operandos, como em
 `(35 + 25) * 3 / 4`. Ela precisa de parênteses e de regras de precedência
 para dizer o que vem primeiro. Na **notação pós-fixa**, também chamada de
-polonesa reversa, o operador vem **depois** dos dois operandos: a mesma conta
+polonesa reversa, o operador vem **depois** dos dois operandos. A mesma conta
 fica `35 25 + 3 * 4 /` (TENENBAUM; LANGSAM; AUGENSTEIN, 1995, cap. 2). A
 calculadora HP 12C funciona assim. A ordem da escrita já é a ordem das
-contas, e nenhum parêntese é necessário.
+contas, e você não precisa de nenhum parêntese.
 
-Avaliar a pós-fixa exige uma pilha de números. Leu um número, **empilha**.
-Leu um operador, **desempilha dois** números, faz a conta e **empilha o
-resultado**. No fim sobra um só número na pilha, e ele é o resultado
-(KERNIGHAN; RITCHIE, 1989, seção 4.3). Se faltar operando para um operador, ou
-se sobrar mais de um número no fim, a expressão está mal escrita. A conta do
-exemplo é a do bar: três rodadas de petisco (R$ 35) e bebida (R$ 25),
-divididas entre 4 amigos. A pilha recebe 35 e 25, fica com 60 no `+`, com 180
-no `*` e termina com 45 no `/`; o Passo a passo mostra cada leitura.
+Para calcular a pós-fixa, você usa uma pilha de números. Se leu um número,
+**empilhe**. Se leu um operador, **desempilhe dois** números, faça a conta e
+**empilhe o resultado**. No fim sobra um só número na pilha, e ele é o
+resultado (KERNIGHAN; RITCHIE, 1989, seção 4.3). Se faltar operando para um
+operador, ou se sobrar mais de um número no fim, a expressão está mal
+escrita. A conta do exemplo é a do bar: três rodadas de petisco (R$ 35) e
+bebida (R$ 25), divididas entre 4 amigos. A pilha recebe 35 e 25, fica com 60
+no `+`, com 180 no `*` e termina com 45 no `/`. O Passo a passo mostra cada
+leitura.
 
 As duas aplicações custam o mesmo. Cada caractere é lido uma vez, então o
 tempo é O(n) para uma string de n caracteres. A pilha nunca passa de n itens
@@ -58,7 +63,7 @@ tempo é O(n) para uma string de n caracteres. A pilha nunca passa de n itens
 {{exemplo}}
 
 Em `{ x = v[(i + 1)] }` sobram os delimitadores `{ [ ( ) ] }`. Os três
-primeiros são empilhados; o `)` encontra `(` no topo e casa, depois `]` casa
+primeiros são empilhados. O `)` encontra `(` no topo e casa. Depois `]` casa
 com `[` e `}` com `{`:
 
 {{ideia}}
@@ -120,8 +125,8 @@ int main(void) {
 // { [ (                com erro
 ```
 
-O laço tem duas saídas antecipadas para o erro; "pilha vazia?" só é testada
-no fim da string:
+O laço tem duas saídas antecipadas para o erro. A pergunta "pilha vazia?" só
+é feita no fim da string:
 
 {{fluxograma}}
 

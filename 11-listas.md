@@ -16,10 +16,10 @@
 > - [ ] Enfrentar os desafios do módulo
 > - [ ] Chefão: resolver as questões de prova do módulo sem consultar
 
-O vetor que dobra quando enche e a **lista encadeada**, feita de nós e
-ponteiros: busca, remoção, inserção em ordem, lista dupla e circular. Depende
-dos módulos 06 (ponteiros), 07 (`malloc`), 08 (structs) e do TAD (assunto 0074); é a
-base do módulo 12.
+Este módulo traz o vetor que dobra quando enche e a **lista encadeada**, feita
+de nós e ponteiros: busca, remoção, inserção em ordem, lista dupla e circular.
+Você precisa dos módulos 06 (ponteiros), 07 (`malloc`), 08 (structs) e do TAD
+(assunto 0074). O módulo 12 é construído em cima deste.
 
 ## O que você vai aprender
 
@@ -28,7 +28,7 @@ base do módulo 12.
 - criar **nós** com struct autorreferenciada, inserir no início, percorrer e
   liberar uma **lista encadeada**
 - **buscar** e **remover** com o par `ant`/`p`, e por que remover o primeiro
-  nó é caso especial (e como eliminá-lo)
+  nó é caso especial (e como acabar com esse caso)
 - manter uma **lista ordenada** inserindo no lugar certo
 - usar a **lista dupla** para andar nos dois sentidos e remover em O(1)
 - usar a **lista circular** para rodízios
@@ -45,11 +45,12 @@ gcc ~/LPEDC/material/A151.c ~/LPEDC/material/0076-lista.c -o ~/LPEDC/material/A1
 
 Nos exercícios, não repita o nome de uma função do `lista.c` (como
 `lista_imprime`): o ligador reclama. Nos desenhos, vermelho marca o nó que
-sai. Desenhe os nós e as setas antes de codar.
+sai. Desenhe os nós e as setas antes de escrever o código.
 
-Nos exercícios de "ache o bug", o erro vem **de propósito**. Às vezes só o
-AddressSanitizer pega, ao rodar: leia o relatório inteiro, com o tipo do erro
-(`heap-use-after-free`, `heap-buffer-overflow`, `memory leaks`) e a linha.
+Nos exercícios de "ache o bug", o erro está lá **de propósito**. Às vezes só o
+AddressSanitizer pega o erro, quando o programa roda. Leia o relatório
+inteiro, com o tipo do erro (`heap-use-after-free`, `heap-buffer-overflow`,
+`memory leaks`) e a linha.
 
 | # | Assunto |
 | --- | --- |
@@ -64,7 +65,7 @@ AddressSanitizer pega, ao rodar: leia o relatório inteiro, com o tipo do erro
 ---
 
 > [!NOTE]
-> Cada assunto é um capítulo: **Conceito** (a explicação), **Exemplos de uso** (programas que compilam sozinhos: rode com o comando abaixo de cada um e compare com a saída no fim do código) e **Exercícios** (cada um é um arquivo em `material/` com o esqueleto, as dicas e o espaço para a resposta; resoluções em `_respostas/11-listas/`).
+> Cada assunto tem três partes: **Conceito** (a explicação), **Exemplo** (um programa que compila sozinho: rode e compare com a saída no fim do código) e **Exercícios** (cada um é um arquivo em `material/` com o esqueleto e o espaço para a resposta; resoluções em `_respostas/11-listas/`).
 
 ## 0075 · Vetor dinâmico
 
@@ -72,49 +73,51 @@ AddressSanitizer pega, ao rodar: leia o relatório inteiro, com o tipo do erro
 
 Você anota as despesas de uma viagem e não sabe quantas serão. Um
 `int despesas[100]` desperdiça memória se forem 5 e estoura se forem 101. O
-vetor de tamanho fixo obriga você a adivinhar o tamanho antes de começar: se
-sobra espaço, ele fica parado; se falta, não há um jeito barato de crescer
-(CELES; RANGEL, 2002). Este assunto abre o módulo de listas com a solução
-mais simples.
+vetor de tamanho fixo obriga você a adivinhar o tamanho antes de começar. Se
+sobra espaço, ele fica parado. Se falta, não há um jeito barato de crescer
+(CELES; RANGEL, 2002). O vetor dinâmico é a solução mais simples para isso, e
+é com ele que o módulo de listas começa.
 
 Pense numa estante de livros. Enquanto há prateleira livre, o livro novo vai
 no fim. Quando a estante enche, você compra uma com o dobro do tamanho, passa
 os livros para ela na mesma ordem e se desfaz da velha. A **lista
 sequencial**, também chamada **lista em vetor**, funciona assim: ela guarda
 os itens lado a lado num vetor, na ordem da lista (ZIVIANI, 2010, cap. 3).
-Quando o vetor mora no heap e cresce sob demanda, ele é um **vetor
+Quando o vetor fica no heap e cresce só quando precisa, ele é um **vetor
 dinâmico**.
 
 Três campos controlam a lista (FEOFILOFF, 2009, cap. 3). `itens` é o
-endereço do vetor no heap. `tam` diz quantos itens estão em uso, e `cap`
-quantos cabem. A diferença `cap - tam` é a folga. Enquanto `tam < cap`,
-inserir no fim é só escrever em `itens[tam]` e somar 1 a `tam`: os itens
-ocupam as posições 0 a `tam - 1`, e a primeira vaga é `tam`.
+endereço do vetor no heap. `tam` diz quantos itens estão em uso. `cap` diz
+quantos cabem. A diferença `cap - tam` é a folga. Os itens ocupam as posições
+0 a `tam - 1`, então a primeira vaga é a posição `tam`. Por isso, enquanto
+`tam < cap`, inserir no fim é só escrever em `itens[tam]` e somar 1 a `tam`.
 
-Quando `tam == cap`, a estante encheu. A função `realloc`, vista no assunto
-0055, pede um bloco maior, copia os itens para ele e libera o antigo. Se não
-houver memória, ela devolve `NULL` e não mexe no bloco antigo, que continua
-válido (CPPREFERENCE, s.d.). Por isso o resultado vai primeiro para uma
-variável auxiliar, e só depois de conferido substitui `itens`.
+Quando `tam == cap`, a estante encheu. A função `realloc`, do assunto 0055,
+faz três coisas: pede um bloco maior, copia os itens para ele e libera o
+antigo. Se não houver memória, ela devolve `NULL` e não mexe no bloco antigo,
+que continua válido (CPPREFERENCE, s.d.). Por isso você guarda o resultado
+primeiro numa variável auxiliar. Só depois de conferir que não é `NULL` você
+o copia para `itens`.
 
-Falta decidir quanto crescer a cada vez. De um em um parece econômico, mas cada
-item novo copia todos os anteriores: 1 + 2 + 3 + ... + n, cerca de n²/2
-cópias para n itens. **Dobrar a capacidade** muda a conta. As cópias
-acontecem só quando a lista chega a 1, 2, 4, 8... itens, e somam
-1 + 2 + 4 + ... + n, menos de 2n. Dividido pelas n inserções, dá um custo
+Falta decidir quanto crescer a cada vez. Crescer de um em um parece
+econômico, mas cada item novo copia todos os anteriores: 1 + 2 + 3 + ... + n,
+cerca de n²/2 cópias para n itens. **Dobrar a capacidade** muda a conta. As
+cópias acontecem só quando a lista chega a 1, 2, 4, 8... itens, e somam
+1 + 2 + 4 + ... + n, menos de 2n. Dividindo pelas n inserções, dá um custo
 constante por inserção, O(1) em média. Esse custo médio sobre uma sequência
 de operações se chama **custo amortizado**: uma inserção ou outra sai cara,
-mas a soma toda fica barata (CORMEN et al., 2024).
+mas a soma de todas fica barata (CORMEN et al., 2024).
 
-Com a lista começando com espaço para 2, as duas primeiras despesas entram
-direto. A terceira encontra a lista cheia, a capacidade dobra para 4 e ela
-entra. A quinta dobra de novo, para 8, copia as quatro e deixa três vagas.
+Veja com a lista começando com espaço para 2. As duas primeiras despesas
+entram direto. A terceira encontra a lista cheia: a capacidade dobra para 4 e
+ela entra. A quinta dobra de novo, para 8, copia as quatro e deixa três
+vagas.
 
-Ler a posição `i` continua O(1), como em qualquer vetor: `itens[i]` sai de
-uma conta de endereço. Já inserir ou remover no **meio** tem um preço:
-todos os itens seguintes precisam andar uma casa para abrir ou fechar o
-espaço. No pior caso, mexer na posição 0, são n deslocamentos, O(n). A
-tabela reúne os custos:
+Ler a posição `i` continua O(1), como em qualquer vetor, porque `itens[i]`
+sai de uma conta de endereço. Inserir ou remover no **meio** custa mais.
+Todos os itens que vêm depois precisam andar uma casa para abrir ou fechar o
+espaço. No pior caso, que é mexer na posição 0, são n deslocamentos: O(n). A
+tabela junta os custos:
 
 | Operação | Custo |
 | --- | --- |
@@ -122,27 +125,27 @@ tabela reúne os custos:
 | inserir no fim | O(1) amortizado |
 | inserir ou remover no meio | O(n): desloca os seguintes |
 
-A lista é montada como um **TAD**, no molde do assunto 0074: `lista.h` diz
-**o que** a lista faz (criar, inserir, pegar, liberar), e `lista.c` diz
+A lista é montada como um **TAD**, no molde do assunto 0074. O `lista.h` diz
+**o que** a lista faz (criar, inserir, pegar, liberar). O `lista.c` diz
 **como**, com a `struct lista` escondida do cliente (CELES; CERQUEIRA;
 RANGEL, 2016). O `lista_libera` faz dois `free`: primeiro o do vetor de
-itens, depois o da struct, porque depois de liberar a struct não dá mais para
-ler o campo `itens`.
+itens, depois o da struct. A ordem é essa porque, depois de liberar a struct,
+você não pode mais ler o campo `itens`.
 
 > [!WARNING]
 > Nunca escreva `l->itens = realloc(l->itens, ...)`: se vier `NULL`, o bloco
 > antigo se perde. E um `int *p = &itens[0]` guardado antes de inserir pode
 > apontar para o bloco que o `realloc` liberou. Guarde o índice.
 
-### Exemplos de uso
+### Exemplo
 
 As despesas de uma viagem, numa lista que começa com espaço para 2. A 3ª
-dobra para 4; a 5ª (R$ 27) dobra para 8, copia os quatro valores e deixa
+dobra para 4. A 5ª (R$ 27) dobra para 8, copia os quatro valores e deixa
 três vagas:
 
 <p align="center"><img src="material/0075-ideia.svg" alt="Diagrama da ideia: Vetor dinâmico" width="858"></p>
 
-A peça central do `lista.c` garante espaço antes de cada inserção:
+A função principal do `lista.c` garante espaço antes de cada inserção:
 
 ```c
 struct lista {
@@ -214,104 +217,10 @@ dobra e só então o valor entra em `itens[4]`:
 
 <p align="center"><img src="material/0075-fluxograma.svg" alt="Fluxograma: Vetor dinâmico" width="510"></p>
 
-**Exemplo A149 · Quantas vezes o vetor mudou de casa**
+Mais exemplos para rodar:
 
-```c
-#include <stdio.h>
-#include "0075-lista.h"
-
-int main(void) {
-    // capacidade 0 não existe: lista_cria corrige para 1
-    Lista *passos = lista_cria(0);
-    if (passos == NULL) return 1;
-    printf("criou: tam %d, cap %d\n", lista_tamanho(passos), lista_capacidade(passos));
-
-    // 20 dias de passos no app da academia (em milhares)
-    int crescimentos = 0;
-    for (int dia = 1; dia <= 20; dia++) {
-        int cap_antes = lista_capacidade(passos);
-        if (!lista_insere_fim(passos, 5 + dia % 4)) break;
-        if (lista_capacidade(passos) != cap_antes) { // houve realloc
-            crescimentos++;
-            printf("dia %2d: cap %2d -> %2d\n", dia, cap_antes, lista_capacidade(passos));
-        }
-    }
-
-    int tam = lista_tamanho(passos);
-    int cap = lista_capacidade(passos);
-    printf("%d itens, cap %d, %d vagas livres\n", tam, cap, cap - tam);
-    printf("realloc: %d vezes\n", crescimentos);
-
-    // posição fora da lista: lista_pega recusa e não mexe na variável
-    int valor = -1;
-    if (!lista_pega(passos, 20, &valor)) {
-        printf("posição 20 não existe; valor continua %d\n", valor);
-    }
-
-    lista_libera(passos);
-    return 0;
-}
-// Saída:
-// criou: tam 0, cap 1
-// dia  2: cap  1 ->  2
-// dia  3: cap  2 ->  4
-// dia  5: cap  4 ->  8
-// dia  9: cap  8 -> 16
-// dia 17: cap 16 -> 32
-// 20 itens, cap 32, 12 vagas livres
-// realloc: 5 vezes
-// posição 20 não existe; valor continua -1
-```
-
-```bash
-gcc ~/LPEDC/material/A149.c ~/LPEDC/material/0075-lista.c -o ~/LPEDC/material/A149 && ~/LPEDC/material/A149
-```
-
-**Exemplo A150 · Inserir e remover no meio: todo mundo se mexe**
-
-```c
-#include <stdio.h>
-#include "0075-lista.h"
-
-int main(void) {
-    Lista *viagem = lista_cria(4);
-    if (viagem == NULL) return 1;
-    lista_insere_fim(viagem, 12);
-    lista_insere_fim(viagem, 35);
-    lista_insere_fim(viagem, 8);
-    lista_insere_fim(viagem, 50);
-    lista_imprime(viagem);
-
-    // esqueceu o pedágio de R$ 19, que foi a segunda despesa
-    lista_insere_em(viagem, 1, 19); // 35, 8 e 50 andam uma casa para a direita
-    lista_imprime(viagem);
-
-    // o R$ 8 foi reembolsado: sai da lista
-    int tirado;
-    if (lista_remove_em(viagem, 3, &tirado)) { // 50 anda uma casa para a esquerda
-        printf("removeu R$ %d\n", tirado);
-    }
-    lista_imprime(viagem);
-
-    // posição que não existe: a lista recusa em vez de estragar a memória
-    if (!lista_insere_em(viagem, 9, 100)) {
-        printf("posição 9 não existe (tamanho %d)\n", lista_tamanho(viagem));
-    }
-
-    lista_libera(viagem);
-    return 0;
-}
-// Saída:
-// [12, 35, 8, 50]
-// [12, 19, 35, 8, 50]
-// removeu R$ 8
-// [12, 19, 35, 50]
-// posição 9 não existe (tamanho 4)
-```
-
-```bash
-gcc ~/LPEDC/material/A150.c ~/LPEDC/material/0075-lista.c -o ~/LPEDC/material/A150 && ~/LPEDC/material/A150
-```
+- [`A149.c`](material/A149.c): Quantas vezes o vetor mudou de casa
+- [`A150.c`](material/A150.c): Inserir e remover no meio: todo mundo se mexe
 
 ### Exercícios
 
@@ -434,20 +343,19 @@ gcc ~/LPEDC/material/E450.c ~/LPEDC/material/0075-lista.c -o ~/LPEDC/material/E4
 No extrato do Pix, cada transferência nova aparece no topo, e as antigas
 descem. No vetor dinâmico do assunto 0075, pôr um item na posição 0 obriga
 todos os outros a andarem uma casa, O(n) a cada Pix. E quando o vetor enche,
-o `realloc` copia tudo. A lista encadeada troca o vetor por peças soltas, e
-inserir na frente passa a custar sempre o mesmo, com 4 itens ou com 4
-milhões.
+o `realloc` copia tudo. A lista encadeada troca o vetor por peças soltas. Com
+ela, inserir na frente custa sempre o mesmo, com 4 itens ou com 4 milhões.
 
 Pense numa caça ao tesouro. Cada pista está num lugar diferente da cidade e
-traz o endereço da próxima; a última diz "fim". Ninguém precisa que as pistas
-fiquem lado a lado, só que cada uma saiba onde está a seguinte. Uma **lista
+traz o endereço da próxima. A última diz "fim". As pistas não precisam ficar
+lado a lado. Basta cada uma saber onde está a seguinte. Uma **lista
 encadeada**, que o Cormen chama de **lista ligada**, guarda cada item num
 pedaço separado de memória, o **nó**. Cada nó traz o valor e o endereço do
 próximo nó, e o último aponta para `NULL` (FEOFILOFF, 2009, cap. 4).
 
-A lista inteira é representada pelo endereço do primeiro nó, o **início**
-(no Cormen, `L.head`). Com ele você chega a todos os outros, seguindo as
-setas. A lista vazia é `inicio == NULL`: não há primeiro nó
+Para representar a lista inteira, basta o endereço do primeiro nó, o
+**início** (no Cormen, `L.head`). Com ele você chega a todos os outros,
+seguindo as setas. A lista vazia é `inicio == NULL`: não há primeiro nó
 (CORMEN et al., 2024, cap. 10).
 
 O nó é uma struct com um detalhe novo: um dos campos aponta para outro nó do
@@ -461,46 +369,53 @@ typedef struct no {
 ```
 
 Uma struct não pode conter a si mesma, porque teria tamanho infinito: o nó
-teria um nó dentro, que teria outro, e assim por diante. Mas pode conter um
-**ponteiro** para a própria struct, porque um ponteiro tem tamanho fixo, 8
-bytes em 64 bits, aponte para o que apontar (KERNIGHAN; RITCHIE, 1989). Por
-isso o campo é `struct no *prox`, com o nome completo da struct: dentro das
+teria um nó dentro, que teria outro, e assim por diante. Mas ela pode conter
+um **ponteiro** para a própria struct. Um ponteiro tem tamanho fixo, 8 bytes
+em 64 bits, não importa para o que aponte (KERNIGHAN; RITCHIE, 1989). Por
+isso o campo é `struct no *prox`, com o nome completo da struct. Dentro das
 chaves, o apelido `No` ainda não existe.
 
-Cada nó vem de um `malloc` separado e cai onde o heap tiver espaço. Os
-endereços ficam fora de ordem, e a ordem da lista está só nas setas. A
-consequência é que não existe `lista[2]`: para chegar ao terceiro nó, você
-parte do início e segue duas setas (CELES; RANGEL, 2002). Ler a posição `i`,
-que no vetor era O(1), aqui custa O(i).
+Cada nó é criado por um `malloc` próprio. Por isso os nós ficam espalhados
+pela memória, em qualquer ordem. O que diz quem vem depois de quem são só as
+setas. Então não dá para escrever `lista[2]`: para chegar ao terceiro nó,
+você começa no primeiro e segue duas setas (CELES; RANGEL, 2002). No vetor,
+ler a posição `i` custa O(1), porque é uma conta de endereço. Na lista custa
+O(i), porque você precisa passar por todos os nós que vêm antes.
 
-Três operações formam a base. **Inserir no início** cria o nó com `malloc`,
-põe o valor, aponta o `prox` dele para o antigo início e devolve o novo nó,
-que passa a ser o início. São sempre os mesmos passos, sem andar pela lista:
-O(1) (CELES; RANGEL, 2002). Quem chama precisa guardar o retorno, com
+Três operações formam a base. A primeira é **inserir no início**:
+
+1. Crie o nó com `malloc`.
+2. Ponha o valor nele.
+3. Aponte o `prox` dele para o antigo início.
+4. Devolva o novo nó, que passa a ser o início.
+
+São sempre os mesmos passos, sem andar pela lista, então o custo é O(1)
+(CELES; RANGEL, 2002). Quem chama precisa guardar o retorno, com
 `inicio = lista_insere_inicio(inicio, 20);`.
 
-**Percorrer** usa um ponteiro auxiliar `p` que começa no início e anda de nó
-em nó: `for (p = inicio; p != NULL; p = p->prox)`. Esse é o "for de lista",
-que você vai escrever em quase toda função do módulo. A cada volta, `p->valor`
-é o valor do nó atual; quando `p` vira `NULL`, a lista acabou (FEOFILOFF,
-2009, cap. 4).
+A segunda é **percorrer**, quer dizer, passar por todos os nós. Você usa um
+ponteiro auxiliar `p` que começa no início e anda de nó em nó:
+`for (p = inicio; p != NULL; p = p->prox)`. Esse é o "for de lista", que você
+vai escrever em quase toda função do módulo. A cada volta, `p->valor` é o
+valor do nó atual. Quando `p` vira `NULL`, a lista acabou (FEOFILOFF, 2009,
+cap. 4).
 
-**Liberar** pede um `free` por nó, porque cada nó veio de um `malloc`. O
-cuidado está na ordem: guarde `p->prox` numa variável **antes** de chamar
-`free(p)`, porque depois do `free` o nó não existe mais e ler o campo dele é
-ler memória devolvida (CELES; RANGEL, 2002).
+A terceira é **liberar**. Cada nó veio de um `malloc`, então você precisa de
+um `free` por nó. O cuidado está na ordem: guarde `p->prox` numa variável
+**antes** de chamar `free(p)`. Depois do `free` o nó não existe mais, e ler
+o campo dele é ler memória que já foi devolvida (CELES; RANGEL, 2002).
 
-Inserir no **fim** é outra história. Guardando só o início, é preciso andar
-até o último nó, O(n). Guardando também um ponteiro para o último, vira O(1);
-os assuntos 0079 e 0086 fazem isso. O nó ocupa 16 bytes em 64 bits: 4 do
-`int`, 4 de preenchimento para alinhar o ponteiro e 8 do ponteiro.
+Inserir no **fim** custa mais. Se você guarda só o início, precisa andar até
+o último nó, O(n). Se guarda também um ponteiro para o último, inserir no fim
+vira O(1). Os assuntos 0079 e 0086 fazem isso. O nó ocupa 16 bytes em 64
+bits: 4 do `int`, 4 de preenchimento para alinhar o ponteiro e 8 do ponteiro.
 
 > [!WARNING]
 > `lista_insere_inicio(inicio, 20);` sem o `inicio =` na frente compila sem
 > aviso e está errado: o novo início se perde e o nó vira vazamento. No
 > `libera`, o erro comum é ler `p->prox` depois de `free(p)`.
 
-### Exemplos de uso
+### Exemplo
 
 Chegam quatro Pix: R$ 20, 45, 10 e 80, e o 80 aparece primeiro no extrato.
 Embaixo, a lista no heap, com endereços fora de ordem:
@@ -553,104 +468,15 @@ int main(void) {
 // 4 Pix, total R$ 155
 ```
 
-O laço pergunta "ainda tem nó?" antes de cada passo; o `p` vai do 80 ao 20,
+O laço pergunta "ainda tem nó?" antes de cada passo. O `p` vai do 80 ao 20,
 vira `NULL` e o laço para com total R$ 155:
 
 <p align="center"><img src="material/0076-fluxograma.svg" alt="Fluxograma: Lista encadeada" width="543"></p>
 
-**Exemplo A151 · Andando pelas setas: o terceiro nó e a lista vazia**
+Mais exemplos para rodar:
 
-```c
-#include <stdio.h>
-#include "0076-lista.h"
-
-int main(void) {
-    // temperaturas da semana em Cuiabá, lidas de segunda a domingo
-    int temps[] = {31, 34, 29, 36, 33, 28, 35};
-    No *semana = NULL;
-    for (int i = 0; i < 7; i++) {
-        semana = lista_insere_inicio(semana, temps[i]);
-    }
-    lista_imprime(semana); // domingo na frente: a ordem saiu invertida
-
-    // não existe semana[2]: para chegar no 3º nó, siga duas setas
-    No *p = semana;
-    for (int passo = 0; passo < 2 && p != NULL; passo++) {
-        p = p->prox;
-    }
-    if (p != NULL) printf("3º nó: %d (sexta-feira)\n", p->valor);
-
-    // percorrer também serve para procurar o maior
-    int maior = semana->valor;
-    for (No *q = semana->prox; q != NULL; q = q->prox) {
-        if (q->valor > maior) maior = q->valor;
-    }
-    printf("maior: %d\n", maior);
-
-    // a lista vazia não é caso especial: o laço só não roda nenhuma vez
-    No *vazia = NULL;
-    printf("vazia tem %d nós: ", lista_tamanho(vazia));
-    lista_imprime(vazia);
-    lista_libera(vazia); // não faz nada, e não quebra
-
-    lista_libera(semana);
-    return 0;
-}
-// Saída:
-// 35 -> 28 -> 33 -> 36 -> 29 -> 34 -> 31 -> NULL
-// 3º nó: 33 (sexta-feira)
-// maior: 36
-// vazia tem 0 nós: NULL
-```
-
-```bash
-gcc ~/LPEDC/material/A151.c ~/LPEDC/material/0076-lista.c -o ~/LPEDC/material/A151 && ~/LPEDC/material/A151
-```
-
-**Exemplo A152 · Inserir no fim com um ponteiro para o último**
-
-```c
-#include <stdio.h>
-#include <stdlib.h>
-#include "0076-lista.h"
-
-// põe "valor" depois do último nó; *inicio e *fim mudam quando precisa
-static void insere_no_fim(No **inicio, No **fim, int valor) {
-    No *novo = malloc(sizeof(No));
-    if (novo == NULL) exit(1);
-    novo->valor = valor;
-    novo->prox = NULL;     // ele vai ser o último
-    if (*inicio == NULL) { // lista vazia: é o primeiro e o último
-        *inicio = novo;
-    } else {
-        (*fim)->prox = novo; // o antigo último aponta para ele
-    }
-    *fim = novo;
-}
-
-int main(void) {
-    No *inicio = NULL;
-    No *fim = NULL;
-
-    insere_no_fim(&inicio, &fim, 20);
-    insere_no_fim(&inicio, &fim, 45);
-    insere_no_fim(&inicio, &fim, 10);
-    insere_no_fim(&inicio, &fim, 80);
-
-    lista_imprime(inicio); // agora na ordem de chegada
-    printf("primeiro: %d, último: %d\n", inicio->valor, fim->valor);
-
-    lista_libera(inicio);
-    return 0;
-}
-// Saída:
-// 20 -> 45 -> 10 -> 80 -> NULL
-// primeiro: 20, último: 80
-```
-
-```bash
-gcc ~/LPEDC/material/A152.c ~/LPEDC/material/0076-lista.c -o ~/LPEDC/material/A152 && ~/LPEDC/material/A152
-```
+- [`A151.c`](material/A151.c): Andando pelas setas: o terceiro nó e a lista vazia
+- [`A152.c`](material/A152.c): Inserir no fim com um ponteiro para o último
 
 ### Exercícios
 
@@ -749,20 +575,21 @@ gcc ~/LPEDC/material/E456.c ~/LPEDC/material/0076-lista.c -o ~/LPEDC/material/E4
 
 ### Conceito
 
-O assunto 0076 sabe criar, percorrer e liberar uma lista encadeada. Falta
-achar um item e tirá-lo do meio sem desmontar o resto. No vetor, remover do
-meio obrigava a deslocar os seguintes. Na lista, ninguém se move: basta
-trocar uma seta. O trabalho está em descobrir **qual** seta trocar.
+Com o assunto 0076 você já cria, percorre e libera uma lista encadeada. Falta
+achar um item e tirar esse item do meio sem desmontar o resto. No vetor,
+remover do meio obrigava a deslocar os seguintes. Na lista, ninguém se move:
+basta trocar uma seta. O trabalho está em descobrir **qual** seta trocar.
 
 Na barbearia, as senhas esperam numa lista: 31, 17, 42, 8. O cliente da senha
-42 desiste e vai embora. Os outros não mudam de cadeira; só o 17 passa a ter
-o 8 como próximo a ser chamado. É o que a remoção numa lista
-encadeada faz.
+42 desiste e vai embora. Os outros não mudam de cadeira. Só o 17 passa a ter
+o 8 como próximo a ser chamado. É isso que a remoção numa lista encadeada
+faz.
 
-**Buscar** é percorrer a lista até achar o valor, comparando nó por nó, e
-custa O(n) no pior caso. A função de busca devolve o **endereço do nó** que
-tem o valor, ou `NULL` se a lista acabou sem achar. Com o endereço em mãos,
-você lê o valor ou o altera direto no nó (FEOFILOFF, 2009, cap. 4):
+**Buscar** é passar pela lista comparando nó por nó, até achar o valor. Custa
+O(n) no pior caso, porque o valor pode estar no último nó ou nem estar na
+lista. A função de busca devolve o **endereço do nó** que tem o valor, ou
+`NULL` se a lista acabou sem achar. Com o endereço na mão, você lê o valor ou
+muda o valor direto no nó (FEOFILOFF, 2009, cap. 4):
 
 ```c
 No *p = inicio;
@@ -772,19 +599,20 @@ while (p != NULL && p->valor != valor) { // o teste do NULL vem primeiro
 // aqui p é o nó com o valor, ou NULL se não achou
 ```
 
-**Remover** o nó `p` exige que o nó **anterior** passe a apontar para o nó
-seguinte, pulando o `p`. O problema é que a lista simples só tem setas para
-a frente: parado no `p`, você não tem como voltar ao anterior. A saída é
-percorrer com **dois ponteiros**, `ant` e `p`, em que `ant` anda sempre um
-passo atrás. Antes de avançar `p`, você faz `ant = p`; assim, quando `p`
-para no nó procurado, `ant` está no nó de antes (CELES; RANGEL, 2002).
+Para **remover** o nó `p`, o nó **anterior** precisa passar a apontar para o
+nó seguinte, pulando o `p`. O problema é que a lista simples só tem setas
+para a frente. Parado no `p`, você não tem como voltar ao anterior. A saída é
+andar com **dois ponteiros**, `ant` e `p`, com `ant` sempre um passo atrás.
+Antes de avançar `p`, você faz `ant = p`. Assim, quando `p` para no nó
+procurado, `ant` está no nó de antes (CELES; RANGEL, 2002).
 
-Achado o nó, há dois casos, e a diferença está em `ant` (CELES; RANGEL,
-2002). Se `ant` ainda vale `NULL`, o laço nem andou: o nó é o **primeiro** da
-lista, e quem precisa mudar é o próprio início, que passa a ser `p->prox`. Se
-`ant` não é `NULL`, o nó está no meio ou no fim, e `ant->prox = p->prox` faz
-o anterior pular o `p`. Nos dois casos, o `free(p)` vem **depois** de religar,
-porque é preciso ler `p->prox` antes de devolver o nó.
+Depois de achar o nó, há dois casos, e o que decide é o valor de `ant`
+(CELES; RANGEL, 2002). Se `ant` ainda vale `NULL`, o laço nem andou. O nó é o
+**primeiro** da lista, e quem precisa mudar é o próprio início, que passa a
+ser `p->prox`. Se `ant` não é `NULL`, o nó está no meio ou no fim, e
+`ant->prox = p->prox` faz o anterior pular o `p`. Nos dois casos, o `free(p)`
+vem **depois** de religar, porque você precisa ler `p->prox` antes de devolver
+o nó.
 
 O primeiro caso traz uma complicação. Remover o primeiro nó muda a variável
 `inicio` de quem chamou, e a função recebe só uma cópia dela. A inserção do
@@ -793,21 +621,22 @@ estilo comum: recebe o **endereço** do início, `No **inicio`, como no
 assunto 0049, e escreve `*inicio = p->prox` para mudar a variável do `main`
 (FEOFILOFF, 2009, cap. 4). Quem chama passa `&fila`.
 
-O caso especial do primeiro nó existe porque o primeiro é o único sem
-anterior. Um truque o elimina: pôr no começo um **nó-cabeça**, um nó de
-mentira que não guarda dado nenhum e nunca sai. Com ele, todo nó de verdade
-tem um anterior, e a remoção vira um caso só. O Cormen usa a mesma ideia com
-o nome de **sentinela**, `L.nil` (CORMEN et al., 2024, cap. 10). O exemplo
-A154 mostra o nó-cabeça, e o assunto 0174 volta à sentinela.
+O caso especial do primeiro nó existe porque ele é o único que não tem
+anterior. Um truque acaba com esse caso: pôr no começo um **nó-cabeça**, um
+nó de mentira que não guarda dado nenhum e nunca sai da lista. Com ele, todo
+nó de verdade tem um anterior, e a remoção vira um caso só. O Cormen usa a
+mesma ideia com o nome de **sentinela**, `L.nil` (CORMEN et al., 2024,
+cap. 10). O exemplo A154 mostra o nó-cabeça, e o assunto 0174 volta à
+sentinela.
 
-Há ainda um terceiro jeito, sem `ant`. Um ponteiro `No **pp` que aponta para
-"quem aponta para o nó atual" começa em `inicio` e anda com
-`pp = &(*pp)->prox`. Achado o nó, `No *p = *pp; *pp = p->prox; free(p);`
+Há ainda um terceiro jeito, sem `ant`. Você usa um ponteiro `No **pp` que
+aponta para "quem aponta para o nó atual". Ele começa em `inicio` e anda com
+`pp = &(*pp)->prox`. Quando acha o nó, `No *p = *pp; *pp = p->prox; free(p);`
 resolve o primeiro nó e os do meio com o mesmo código, sem `if`.
 
-Quanto ao custo, religar as setas é O(1), não importa o tamanho da lista. O
-que custa é achar o nó, O(n) no pior caso (FEOFILOFF, 2009, cap. 4). Se você
-já tem o anterior em mãos, remover sai de graça.
+Sobre o custo: religar as setas é O(1), com qualquer tamanho de lista. O que
+custa é achar o nó, O(n) no pior caso (FEOFILOFF, 2009, cap. 4). Se você já
+tem o anterior na mão, remover custa O(1).
 
 > [!WARNING]
 > A ordem do `&&` importa. Em `while (p->valor != valor && p != NULL)`, o
@@ -815,10 +644,10 @@ já tem o anterior em mãos, remover sai de graça.
 > lista. Com `p != NULL` primeiro, o curto-circuito (assunto 0013) evita a
 > leitura.
 
-### Exemplos de uso
+### Exemplo
 
-Na barbearia, as senhas 31, 17, 42 e 8 esperam numa lista. O 42 desiste: o
-laço para com `p` no 42 e `ant` no 17, a seta do 17 passa a apontar para o 8
+Na barbearia, as senhas 31, 17, 42 e 8 esperam numa lista. O 42 desiste. O
+laço para com `p` no 42 e `ant` no 17. A seta do 17 passa a apontar para o 8
 e o nó do 42 volta para o heap:
 
 <p align="center"><img src="material/0077-ideia.svg" alt="Diagrama da ideia: Busca e remoção" width="858"></p>
@@ -895,125 +724,14 @@ int main(void) {
 ```
 
 Na saída do 42, `ant` é o 17 (não `NULL`) e o caminho vai por `ant->prox =
-p->prox`; na saída do 31, iria por `início = p->prox`:
+p->prox`. Na saída do 31, iria por `início = p->prox`:
 
 <p align="center"><img src="material/0077-fluxograma.svg" alt="Fluxograma: Busca e remoção" width="733"></p>
 
-**Exemplo A153 · Buscar por condição e tirar o último**
+Mais exemplos para rodar:
 
-```c
-#include <stdio.h>
-#include "0077-lista.h"
-
-// variação da busca: em vez de "igual a", o primeiro nó "acima de" limite
-static No *busca_acima(No *inicio, int limite) {
-    No *p = inicio;
-    while (p != NULL && p->valor <= limite) {
-        p = p->prox;
-    }
-    return p; // o nó, ou NULL se ninguém passou do limite
-}
-
-int main(void) {
-    // contas do mês, em reais
-    No *contas = NULL;
-    contas = lista_insere_inicio(contas, 480);
-    contas = lista_insere_inicio(contas, 99);
-    contas = lista_insere_inicio(contas, 135);
-    contas = lista_insere_inicio(contas, 62);
-    lista_imprime(contas);
-
-    No *cara = busca_acima(contas, 100);
-    if (cara != NULL) printf("primeira acima de R$ 100: %d\n", cara->valor);
-    if (busca_acima(contas, 500) == NULL) printf("nenhuma acima de R$ 500\n");
-
-    // tirar o ÚLTIMO: o anterior dele (99) passa a apontar para NULL
-    lista_remove(&contas, 480);
-    lista_imprime(contas);
-
-    // tirar até sobrar um nó e depois o único: o início vira NULL
-    lista_remove(&contas, 135);
-    lista_remove(&contas, 62);
-    lista_imprime(contas);
-    lista_remove(&contas, 99);
-    lista_imprime(contas);
-
-    // na lista vazia, buscar e remover só devolvem "não achei"
-    if (lista_busca(contas, 62) == NULL && !lista_remove(&contas, 62)) {
-        printf("lista vazia: nada para buscar nem tirar\n");
-    }
-
-    lista_libera(contas);
-    return 0;
-}
-// Saída:
-// 62 -> 135 -> 99 -> 480 -> NULL
-// primeira acima de R$ 100: 135
-// nenhuma acima de R$ 500
-// 62 -> 135 -> 99 -> NULL
-// 99 -> NULL
-// NULL
-// lista vazia: nada para buscar nem tirar
-```
-
-```bash
-gcc ~/LPEDC/material/A153.c ~/LPEDC/material/0077-lista.c -o ~/LPEDC/material/A153 && ~/LPEDC/material/A153
-```
-
-**Exemplo A154 · Nó-cabeça: a remoção sem caso especial**
-
-```c
-#include <stdio.h>
-#include <stdlib.h>
-#include "0077-lista.h"
-
-// Com um nó-cabeça (um nó "de mentira" no começo, cujo valor ninguém lê),
-// todo nó de verdade tem um anterior. O primeiro não é mais especial.
-
-static void cab_insere(No *cabeca, int valor) {
-    No *novo = malloc(sizeof(No));
-    if (novo == NULL) exit(1);
-    novo->valor = valor;
-    novo->prox = cabeca->prox; // entra logo depois da cabeça
-    cabeca->prox = novo;
-}
-
-static int cab_remove(No *cabeca, int valor) {
-    No *ant = cabeca;          // nunca é NULL
-    No *p = cabeca->prox;
-    while (p != NULL && p->valor != valor) {
-        ant = p;
-        p = p->prox;
-    }
-    if (p == NULL) return 0;
-    ant->prox = p->prox;       // um caso só: vale até para o primeiro
-    free(p);
-    return 1;
-}
-
-int main(void) {
-    No cabeca = {0, NULL};     // a cabeça pode até morar na pilha
-    cab_insere(&cabeca, 8);
-    cab_insere(&cabeca, 42);
-    cab_insere(&cabeca, 17);
-    cab_insere(&cabeca, 31);
-    lista_imprime(cabeca.prox); // a lista de verdade começa depois da cabeça
-
-    cab_remove(&cabeca, 31);    // o primeiro: nenhum if especial
-    cab_remove(&cabeca, 8);     // o último
-    lista_imprime(cabeca.prox);
-
-    lista_libera(cabeca.prox);  // a cabeça não veio do malloc: não leva free
-    return 0;
-}
-// Saída:
-// 31 -> 17 -> 42 -> 8 -> NULL
-// 17 -> 42 -> NULL
-```
-
-```bash
-gcc ~/LPEDC/material/A154.c ~/LPEDC/material/0077-lista.c -o ~/LPEDC/material/A154 && ~/LPEDC/material/A154
-```
+- [`A153.c`](material/A153.c): Buscar por condição e tirar o último
+- [`A154.c`](material/A154.c): Nó-cabeça: a remoção sem caso especial
 
 ### Exercícios
 
@@ -1127,24 +845,25 @@ ordem de horário, a qualquer momento do dia. Juntar tudo e ordenar no fim
 não serve, porque a agenda é consultada o tempo todo. O jeito é cada marcação
 entrar já no lugar certo.
 
-É o que você faz com cartas na mão durante um jogo: cada carta nova vai
+É o que você faz com cartas na mão durante um jogo. Cada carta nova vai
 direto para a posição dela, entre a menor e a maior que ela, e a mão continua
 arrumada. Uma **lista ordenada** mantém os nós em ordem a cada inserção, em
 vez de reordenar tudo depois (CELES; RANGEL, 2002). Numa lista encadeada,
-isso é barato na hora de encaixar: nenhum nó se move, só duas setas mudam.
+encaixar o nó é barato: nenhum nó se move, só duas setas mudam.
 
-A **inserção ordenada** reaproveita o par `ant`/`p` do assunto 0077. Os dois
+A **inserção ordenada** usa de novo o par `ant`/`p` do assunto 0077. Os dois
 andam pela lista enquanto os valores encontrados forem menores que o novo.
 Quando o laço para, `p` é o primeiro nó com valor maior ou igual ao novo, ou
-`NULL` se a lista acabou, e `ant` é o nó logo antes dele (FEOFILOFF, 2009,
-cap. 4). O novo nó entra **entre** `ant` e `p`. Na agenda com 09:00, 14:30 e
-16:00, a ligação das 10:15 faz o laço passar pelo 09:00 e parar no 14:30,
-porque `14:30 < 10:15` é falso: `ant` fica no 09:00, `p` no 14:30.
+`NULL` se a lista acabou. E `ant` é o nó logo antes dele (FEOFILOFF, 2009,
+cap. 4). O novo nó entra **entre** `ant` e `p`. Veja na agenda com 09:00,
+14:30 e 16:00. A ligação das 10:15 faz o laço passar pelo 09:00 e parar no
+14:30, porque `14:30 < 10:15` é falso. Então `ant` fica no 09:00 e `p` no
+14:30.
 
 Para encaixar o novo, religue duas setas, nesta ordem: primeiro
 `novo->prox = p`, depois `ant->prox = novo` (CELES; RANGEL, 2002). A ordem
-importa. O novo nó aponta para o seguinte enquanto o anterior ainda segura a
-lista inteira; só então o anterior passa a apontar para o novo.
+importa. Primeiro o novo nó aponta para o seguinte, enquanto o anterior ainda
+segura a lista inteira. Só depois o anterior passa a apontar para o novo.
 
 ```c
 while (p != NULL && p->valor < valor) { // anda enquanto os de lá são menores
@@ -1159,29 +878,29 @@ ant->prox = novo;        // o anterior passa a apontar para o novo
 return inicio;
 ```
 
-Dois extremos merecem atenção. Se o novo é menor que todos, o laço nem anda e
-`ant` continua `NULL`: não há anterior, e o novo vira o início. O fim, ao
-contrário, não é caso especial. Se o novo é maior que todos, `p` chega a
-`NULL`, e `novo->prox = p` grava `NULL` no novo, que vira o último do jeito
-certo (CELES; RANGEL, 2002).
+Preste atenção nos dois extremos. Se o novo é menor que todos, o laço nem
+anda e `ant` continua `NULL`. Não há anterior, e o novo vira o início. Já o
+fim não é caso especial. Se o novo é maior que todos, `p` chega a `NULL`, e
+`novo->prox = p` grava `NULL` no novo. Ele vira o último do jeito certo
+(CELES; RANGEL, 2002).
 
 A ordem também ajuda a **busca**. Numa lista sem ordem, para concluir que um
-valor não está lá, você olha todos os nós. Numa lista ordenada, dá para
+valor não está lá, você olha todos os nós. Numa lista ordenada, você pode
 desistir assim que passar do valor procurado (FEOFILOFF, 2009, cap. 4).
-Procurando 11:00, a busca para no 14:30: dali em diante, só há horários
+Procurando 11:00, a busca para no 14:30, porque dali em diante só há horários
 maiores.
 
-O critério da ordem mora todo na comparação do `while`. Trocando
+O critério da ordem fica todo na comparação do `while`. Se você trocar
 `p->valor < valor` por `strcmp(p->nome, nome) < 0`, a mesma inserção ordena
 por nome em ordem alfabética. A comparação também decide o que acontece com
-valores repetidos: com `<`, o repetido entra **antes** dos iguais; com `<=`,
-**depois** deles.
+valores repetidos. Com `<`, o repetido entra **antes** dos iguais. Com `<=`,
+entra **depois** deles.
 
-Quanto ao custo, cada inserção anda até o lugar certo, O(n) no pior caso, e
-montar uma lista com n itens custa O(n²). A busca, mesmo com parada
-antecipada, continua O(n): sem acesso direto ao meio, não dá para fazer busca
-binária (ZIVIANI, 2010, cap. 3). O vetor ordenado tem o perfil oposto, e a
-tabela compara os dois:
+Sobre o custo: cada inserção anda até o lugar certo, O(n) no pior caso, e
+montar uma lista com n itens custa O(n²). A busca, mesmo parando antes,
+continua O(n). A lista não tem acesso direto ao meio, por isso não dá para
+fazer busca binária nela (ZIVIANI, 2010, cap. 3). O vetor ordenado é o
+contrário: busca rápida e inserção lenta. A tabela compara os dois:
 
 | Estrutura ordenada | Busca | Inserção |
 | --- | --- | --- |
@@ -1193,10 +912,10 @@ tabela compara os dois:
 > `ant->prox = novo` sem o `if` derruba o programa. Teste início, meio e fim,
 > e também um valor repetido.
 
-### Exemplos de uso
+### Exemplo
 
 A agenda de uma clínica tem 09:00, 14:30 e 16:00 quando chega a ligação das
-10:15. O laço passa pelo 09:00 e para no 14:30; o novo aponta para o 14:30 e
+10:15. O laço passa pelo 09:00 e para no 14:30. O novo aponta para o 14:30 e
 o 09:00 aponta para ele:
 
 <p align="center"><img src="material/0078-ideia.svg" alt="Diagrama da ideia: Lista ordenada" width="858"></p>
@@ -1257,128 +976,14 @@ int main(void) {
 ```
 
 Para as 10:15, o laço roda uma vez, `ant` é o 09:00 e o caminho termina em
-`ant->prox = novo`; para as 9:00, `ant == NULL` e o novo vira o início:
+`ant->prox = novo`. Para as 9:00, `ant == NULL` e o novo vira o início:
 
 <p align="center"><img src="material/0078-fluxograma.svg" alt="Fluxograma: Lista ordenada" width="575"></p>
 
-**Exemplo A155 · Tabela do campeonato: maior primeiro**
+Mais exemplos para rodar:
 
-```c
-#include <stdio.h>
-#include <stdlib.h>
-#include "0078-lista.h"
-
-// mesma inserção ordenada, com o critério virado: anda enquanto os de lá
-// têm MAIS pontos. Em caso de empate, quem chega fica atrás (>=)
-static No *insere_decrescente(No *inicio, int pontos) {
-    No *novo = malloc(sizeof(No));
-    if (novo == NULL) exit(1);
-    novo->valor = pontos;
-    No *ant = NULL;
-    No *p = inicio;
-    while (p != NULL && p->valor >= pontos) {
-        ant = p;
-        p = p->prox;
-    }
-    novo->prox = p;
-    if (ant == NULL) return novo;
-    ant->prox = novo;
-    return inicio;
-}
-
-int main(void) {
-    No *tabela = NULL;
-    tabela = insere_decrescente(tabela, 40); // lista vazia
-    tabela = insere_decrescente(tabela, 52); // maior de todos: vira o início
-    tabela = insere_decrescente(tabela, 31); // menor de todos: vai para o fim
-    tabela = insere_decrescente(tabela, 45); // cai no meio
-    lista_imprime(tabela);
-
-    tabela = insere_decrescente(tabela, 40); // empate: entra DEPOIS do outro 40
-    lista_imprime(tabela);
-
-    // líder e lanterna saem de graça das pontas
-    No *ultimo = tabela;
-    while (ultimo->prox != NULL) ultimo = ultimo->prox;
-    printf("líder: %d pontos, lanterna: %d pontos\n", tabela->valor, ultimo->valor);
-
-    // as funções do lista.h supõem ordem CRESCENTE: não use a busca
-    // ordenada aqui, ela desistiria logo no 52
-    if (lista_busca_ordenada(tabela, 45) == NULL) {
-        printf("busca crescente numa lista decrescente: não achou o 45\n");
-    }
-
-    lista_libera(tabela);
-    return 0;
-}
-// Saída:
-// 52 -> 45 -> 40 -> 31 -> NULL
-// 52 -> 45 -> 40 -> 40 -> 31 -> NULL
-// líder: 52 pontos, lanterna: 31 pontos
-// busca crescente numa lista decrescente: não achou o 45
-```
-
-```bash
-gcc ~/LPEDC/material/A155.c ~/LPEDC/material/0078-lista.c -o ~/LPEDC/material/A155 && ~/LPEDC/material/A155
-```
-
-**Exemplo A156 · A chamada da turma em ordem alfabética**
-
-```c
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-
-// mesma ideia com strings: o critério de ordem vira strcmp
-typedef struct aluno {
-    char nome[20];
-    struct aluno *prox;
-} Aluno;
-
-static Aluno *insere_nome(Aluno *inicio, const char *nome) {
-    Aluno *novo = malloc(sizeof(Aluno));
-    if (novo == NULL) exit(1);
-    snprintf(novo->nome, sizeof novo->nome, "%s", nome);
-    Aluno *ant = NULL;
-    Aluno *p = inicio;
-    while (p != NULL && strcmp(p->nome, nome) < 0) { // p vem antes no alfabeto
-        ant = p;
-        p = p->prox;
-    }
-    novo->prox = p;
-    if (ant == NULL) return novo;
-    ant->prox = novo;
-    return inicio;
-}
-
-int main(void) {
-    const char *matriculas[] = {"Renata", "Caio", "Yara", "Bruna", "Igor"};
-    Aluno *turma = NULL;
-    for (int i = 0; i < 5; i++) turma = insere_nome(turma, matriculas[i]);
-
-    int numero = 1;
-    for (Aluno *p = turma; p != NULL; p = p->prox) {
-        printf("%d. %s\n", numero++, p->nome);
-    }
-
-    while (turma != NULL) { // libera
-        Aluno *seguinte = turma->prox;
-        free(turma);
-        turma = seguinte;
-    }
-    return 0;
-}
-// Saída:
-// 1. Bruna
-// 2. Caio
-// 3. Igor
-// 4. Renata
-// 5. Yara
-```
-
-```bash
-gcc ~/LPEDC/material/A156.c ~/LPEDC/material/0078-lista.c -o ~/LPEDC/material/A156 && ~/LPEDC/material/A156
-```
+- [`A155.c`](material/A155.c): Tabela do campeonato: maior primeiro
+- [`A156.c`](material/A156.c): A chamada da turma em ordem alfabética
 
 ### Exercícios
 
@@ -1471,26 +1076,27 @@ gcc ~/LPEDC/material/E468.c ~/LPEDC/material/0078-lista.c -o ~/LPEDC/material/E4
 
 ### Conceito
 
-A lista simples dos assuntos anteriores só anda para a frente. Isso cobra
-dois preços (CELES; RANGEL, 2002). Para mostrar os itens de trás para frente,
-não há caminho de volta. E para remover um nó que você já tem em mãos, ainda
-é preciso achar o anterior dele, percorrendo a lista desde o início, O(n),
-porque só o anterior pode ser religado.
+A lista simples dos assuntos anteriores só anda para a frente. Isso traz dois
+problemas (CELES; RANGEL, 2002). O primeiro: não há caminho de volta para
+mostrar os itens de trás para a frente. O segundo: para remover um nó que
+você já tem na mão, você ainda precisa achar o anterior dele, porque é a seta
+do anterior que muda. E achar o anterior é passar pela lista desde o início,
+O(n).
 
 No pátio da ferrovia, o terceiro vagão de um trem de minério está com o
 freio travado. O manobrista solta os dois engates dele e liga o segundo vagão
-direto ao quarto. Ele não volta à locomotiva para descobrir quem vem antes:
-cada vagão está preso ao da frente e ao de trás, e ele vê os dois. A **lista
+direto ao quarto. Ele não volta à locomotiva para descobrir quem vem antes.
+Cada vagão está preso ao da frente e ao de trás, e ele vê os dois. A **lista
 duplamente encadeada** (no Cormen, **duplamente ligada**, com os campos
 `next` e `prev`) faz o mesmo: cada nó guarda o próximo, `prox`, e também o
 anterior, `ant` (CORMEN et al., 2024, cap. 10).
 
-Com a seta a mais, três coisas ficam possíveis (TENENBAUM; LANGSAM;
-AUGENSTEIN, 1995, cap. 4). Você anda nos **dois sentidos**: de trás para a
-frente é o "for de lista" de sempre, começando no último nó e andando com
+Com a seta a mais, você ganha três coisas (TENENBAUM; LANGSAM; AUGENSTEIN,
+1995, cap. 4). Você anda nos **dois sentidos**: para ir de trás para a
+frente, use o "for de lista" de sempre, começando no último nó e andando com
 `p = p->ant`. Você remove um nó conhecendo **só ele**, em O(1), porque o
-anterior está em `p->ant`. E, guardando um ponteiro para o **último** nó,
-inserir no fim também vira O(1), sem percorrer nada.
+anterior está em `p->ant`. E, se guardar um ponteiro para o **último** nó,
+inserir no fim também vira O(1), sem passar por nó nenhum.
 
 A lista desta pasta junta essas peças numa struct com as duas pontas e o
 tamanho:
@@ -1509,19 +1115,20 @@ typedef struct {
 } Lista;
 ```
 
-Agora a lista não é mais só um ponteiro para o primeiro nó. A
-struct `Lista` carrega o `inicio`, o `fim` e quantos nós existem, e as
-funções recebem `Lista *` para poder atualizar os três.
+Agora a lista não é mais só um ponteiro para o primeiro nó. A struct `Lista`
+guarda o `inicio`, o `fim` e quantos nós existem. As funções recebem
+`Lista *` para poder atualizar os três.
 
 As setas de ida e as de volta precisam concordar. Para todo nó `p` que não é
 o último, vale `p->prox->ant == p`: o anterior do meu próximo sou eu. Essa
-regra é o invariante da lista dupla, e ela tem uma consequência prática: as
-setas mudam sempre **aos pares**. Toda operação que mexe na seta de ida de um
-nó precisa mexer na seta de volta correspondente (FEOFILOFF, 2009, cap. 4).
+regra é o invariante da lista dupla. Na prática, ela quer dizer que as setas
+mudam sempre **aos pares**. Toda operação que mexe na seta de ida de um nó
+precisa mexer também na seta de volta que faz par com ela (FEOFILOFF, 2009,
+cap. 4).
 
-Remover um nó `p` mostra isso. Chegam duas setas em `p`: a do anterior, que
+Remover um nó `p` mostra isso. Duas setas chegam em `p`: a do anterior, que
 aponta para ele pela frente, e a do seguinte, que aponta para ele por trás.
-As duas precisam ser desviadas, e cada uma tem o seu caso de borda (CELES;
+Você precisa desviar as duas, e cada uma tem o seu caso de borda (CELES;
 RANGEL, 2002):
 
 ```c
@@ -1532,22 +1139,22 @@ else p->prox->ant = p->ant;               // o seguinte pula o p para trás
 free(p);
 ```
 
-Se `p` é o primeiro, não há anterior para religar, e quem muda é o
-`inicio`. Se `p` é o último, não há seguinte, e quem muda é o `fim`. Um nó
-do meio passa pelos dois `else`. Um nó sozinho na lista passa pelos dois
-`if`, e a lista fica vazia, com `inicio` e `fim` em `NULL`.
+Se `p` é o primeiro, não há anterior para religar, e quem muda é o `inicio`.
+Se `p` é o último, não há seguinte, e quem muda é o `fim`. Um nó do meio
+passa pelos dois `else`. Um nó sozinho na lista passa pelos dois `if`, e a
+lista fica vazia, com `inicio` e `fim` em `NULL`.
 
-A seta a mais tem um preço em memória. Em 64 bits, `sizeof(No)` passa de 16
-para 24 bytes: 4 do `int`, 4 de preenchimento e dois ponteiros de 8. São 50%
-a mais por nó, o custo de poder voltar e de remover em O(1).
+A seta a mais gasta memória. Em 64 bits, `sizeof(No)` passa de 16 para 24
+bytes: 4 do `int`, 4 de preenchimento e dois ponteiros de 8. São 50% a mais
+por nó. É o preço de poder voltar e de remover em O(1).
 
 > [!WARNING]
 > Com uma seta faltando, a lista dupla **parece certa**: se a inserção
 > esquecer o `ant`, só a volta sai errada. Imprima **nos dois sentidos**. Na
-> remoção, `p->ant->prox` no primeiro nó acessa `NULL`, e esquecer o `fim` o
-> deixa apontando para memória liberada.
+> remoção, `p->ant->prox` no primeiro nó acessa `NULL`. E se você esquecer de
+> atualizar o `fim`, ele fica apontando para memória liberada.
 
-### Exemplos de uso
+### Exemplo
 
 Um trem de minério tem vagões de 98, 105, 87 e 110 toneladas, e o de 87 está
 com o freio travado. Com `p` nele, o 105 passa a apontar para o 110, e o 110
@@ -1605,114 +1212,15 @@ int main(void) {
 // do fim:        110 <-> 105 <-> 98
 ```
 
-Duas perguntas, uma por ponta. O vagão de 87 passa pelos dois Não; o primeiro
-vagão daria Sim na primeira, o último na segunda:
+São duas perguntas, uma por ponta. O vagão de 87 passa pelos dois Não. O
+primeiro vagão daria Sim na primeira, e o último daria Sim na segunda:
 
 <p align="center"><img src="material/0079-fluxograma.svg" alt="Fluxograma: Lista dupla" width="502"></p>
 
-**Exemplo A157 · Mexendo nas duas pontas: a fila do pronto-socorro**
+Mais exemplos para rodar:
 
-```c
-#include <stdio.h>
-#include "0079-lista.h"
-
-static void mostra(const Lista *l) {
-    printf("(%d) ", l->tamanho);
-    lista_imprime(l);
-}
-
-int main(void) {
-    Lista fila;
-    lista_inicia(&fila);
-
-    // fichas de atendimento: normais entram atrás, urgente entra na frente
-    lista_insere_fim(&fila, 31);
-    lista_insere_fim(&fila, 32);
-    lista_insere_fim(&fila, 33);
-    lista_insere_inicio(&fila, 90); // caso urgente: passa na frente
-    mostra(&fila);
-
-    // atender o primeiro: remover o início é O(1)
-    printf("atende %d\n", fila.inicio->valor);
-    lista_remove_no(&fila, fila.inicio);
-
-    // o último desistiu: com o ponteiro fim, tirar o último também é O(1)
-    printf("desistiu %d\n", fila.fim->valor);
-    lista_remove_no(&fila, fila.fim);
-    mostra(&fila);
-
-    // esvaziando pela frente: no fim, as DUAS pontas voltam a NULL
-    while (fila.inicio != NULL) lista_remove_no(&fila, fila.inicio);
-    printf("vazia: inicio %s, fim %s, tamanho %d\n",
-           fila.inicio == NULL ? "NULL" : "?",
-           fila.fim == NULL ? "NULL" : "?", fila.tamanho);
-
-    // e a lista vazia continua pronta para uso
-    lista_insere_inicio(&fila, 34);
-    printf("um só: início e fim são o mesmo nó? %s\n",
-           fila.inicio == fila.fim ? "sim" : "não");
-
-    lista_libera(&fila);
-    return 0;
-}
-// Saída:
-// (4) 90 <-> 31 <-> 32 <-> 33
-// atende 90
-// desistiu 33
-// (2) 31 <-> 32
-// vazia: inicio NULL, fim NULL, tamanho 0
-// um só: início e fim são o mesmo nó? sim
-```
-
-```bash
-gcc ~/LPEDC/material/A157.c ~/LPEDC/material/0079-lista.c -o ~/LPEDC/material/A157 && ~/LPEDC/material/A157
-```
-
-**Exemplo A158 · O controle remoto: canal seguinte e canal anterior**
-
-```c
-#include <stdio.h>
-#include "0079-lista.h"
-
-int main(void) {
-    Lista canais;
-    lista_inicia(&canais);
-    int numeros[] = {2, 4, 5, 7, 11, 13};
-    for (int i = 0; i < 6; i++) lista_insere_fim(&canais, numeros[i]);
-
-    No *atual = canais.inicio;           // a TV liga no primeiro canal
-    const char *apertos = ">>><<>>>>>";  // > próximo, < anterior
-
-    printf("liga no %d\n", atual->valor);
-    for (int i = 0; apertos[i] != '\0'; i++) {
-        if (apertos[i] == '>' && atual->prox != NULL) {
-            atual = atual->prox;         // anda para frente (no 13, fica)
-        } else if (apertos[i] == '<' && atual->ant != NULL) {
-            atual = atual->ant;          // anda para trás: só na lista dupla
-        }
-        printf("%c canal %d\n", apertos[i], atual->valor);
-    }
-
-    lista_libera(&canais);
-    return 0;
-}
-// Saída:
-// liga no 2
-// > canal 4
-// > canal 5
-// > canal 7
-// < canal 5
-// < canal 4
-// > canal 5
-// > canal 7
-// > canal 11
-// > canal 13
-// > canal 13
-```
-
-```bash
-gcc ~/LPEDC/material/A158.c ~/LPEDC/material/0079-lista.c -o ~/LPEDC/material/A158 && ~/LPEDC/material/A158
-```
+- [`A157.c`](material/A157.c): Mexendo nas duas pontas: a fila do pronto-socorro
+- [`A158.c`](material/A158.c): O controle remoto: canal seguinte e canal anterior
 
 ### Exercícios
 
@@ -1819,36 +1327,36 @@ gcc ~/LPEDC/material/E474.c ~/LPEDC/material/0079-lista.c -o ~/LPEDC/material/E4
 Algumas tarefas não têm fim, só "o próximo". O garçom do rodízio serve as
 mesas 3, 7, 12 e 15 e, depois da última, volta à 3. No jogo de tabuleiro, a
 vez passa de jogador em jogador e, depois do último, volta ao primeiro. Numa
-lista encadeada comum, o último nó aponta para `NULL`, e o programa teria de
+lista encadeada comum, o último nó aponta para `NULL`. O programa teria de
 perceber o fim e pular de volta ao início a cada volta.
 
 Pense numa roda de ciranda: cada pessoa segura a mão da seguinte, e a última
 segura a mão da primeira. Não há ponta solta. Uma **lista circular** é uma
 lista encadeada em que o último nó aponta para o **primeiro**, e não para
-`NULL`, e os nós formam um anel (FEOFILOFF, 2009, cap. 4). Ela serve para
+`NULL`. Os nós formam um anel (FEOFILOFF, 2009, cap. 4). Ela serve para
 rodízios em geral, como a vez dos jogadores ou a divisão do tempo da CPU entre
 os programas que estão rodando (TENENBAUM; LANGSAM; AUGENSTEIN, 1995,
 cap. 4).
 
-Numa lista circular, convém guardar o ponteiro para o **último** nó, e não
-para o primeiro. Parece estranho, mas o primeiro está a uma seta de
-distância: é `ultimo->prox`. Com o último em mãos, você alcança as duas
-pontas sem percorrer nada, e inserir no início **e** no fim custa O(1)
-(TENENBAUM; LANGSAM; AUGENSTEIN, 1995, cap. 4). Inserir no início é encaixar
-o novo nó entre o último e o primeiro. Inserir no fim é a mesma coisa, com
-um passo a mais: depois de encaixar, declare o novo nó como o último. No
-anel, início e fim são vizinhos, e só o ponteiro `ultimo` diz quem é quem.
+Numa lista circular, guarde o ponteiro para o **último** nó, e não para o
+primeiro. Parece estranho, mas o primeiro está a uma seta de distância: é
+`ultimo->prox`. Com o último na mão, você chega às duas pontas sem passar por
+nó nenhum. Por isso inserir no início **e** no fim custa O(1) (TENENBAUM;
+LANGSAM; AUGENSTEIN, 1995, cap. 4). Inserir no início é encaixar o novo nó
+entre o último e o primeiro. Inserir no fim é a mesma coisa, com um passo a
+mais: depois de encaixar, você diz que o novo nó é o último. No anel, início
+e fim são vizinhos, e só o ponteiro `ultimo` diz quem é quem.
 
-Se a lista guardasse o primeiro, inserir no início exigiria mudar a seta do
-último para o novo primeiro, e achar o último custa percorrer o anel inteiro,
-O(n).
+Se a lista guardasse o primeiro, inserir no início obrigaria a mudar a seta
+do último para o novo primeiro. E para achar o último você teria de dar a
+volta no anel inteiro, O(n).
 
-Percorrer pede um cuidado novo. Não existe `NULL` para parar o laço; ele para
-ao **voltar ao ponto de partida**. Só que o laço começa no ponto
-de partida, e um `while (p != primeiro)` testaria a condição antes de andar e
-não rodaria nem uma vez. O laço certo é o **do-while** (assunto 0021), que
-executa o corpo antes de testar. A lista vazia, `ultimo == NULL`, não tem
-primeiro, e é tratada antes do laço (CELES; RANGEL, 2002):
+Percorrer a lista circular pede um cuidado novo. Não existe `NULL` para parar
+o laço. Ele para quando **volta ao ponto de partida**. Só que o laço começa
+no ponto de partida. Um `while (p != primeiro)` testaria a condição antes de
+andar e não rodaria nem uma vez. O laço certo é o **do-while** (assunto
+0021), que roda o corpo antes de testar. A lista vazia, `ultimo == NULL`, não
+tem primeiro, então você trata esse caso antes do laço (CELES; RANGEL, 2002):
 
 ```c
 if (ultimo != NULL) {
@@ -1860,10 +1368,10 @@ if (ultimo != NULL) {
 }
 ```
 
-Duas operações saem quase de graça. **Girar** a roda, fazendo o primeiro
-virar o último, é só `ultimo = ultimo->prox`: nenhum nó muda, só o ponteiro de
-referência anda uma casa. **Juntar** duas listas circulares numa só é trocar
-dois ponteiros, as setas que fecham cada anel, também O(1).
+Duas operações ficam muito baratas. **Girar** a roda, fazendo o primeiro
+virar o último, é só `ultimo = ultimo->prox`. Nenhum nó muda, só o ponteiro
+de referência anda uma casa. **Juntar** duas listas circulares numa só é
+trocar dois ponteiros, as setas que fecham cada anel. Também custa O(1).
 
 A lista dupla também pode ser circular: o último aponta para o primeiro pela
 frente, e o primeiro aponta para o último por trás. É a forma que o Cormen
@@ -1871,17 +1379,17 @@ usa, com um nó **sentinela** que fica entre o fim e o começo e nunca guarda
 dado (CORMEN et al., 2024, cap. 10). O assunto 0174 volta a ela.
 
 Um problema clássico usa o anel: o **problema de Josephus**. Pessoas em roda
-eliminam uma a cada k passos, até sobrar uma. Na lista circular, isso vira
-andar k nós, remover o nó, e repetir até restar um nó que aponta para si
-mesmo (FEOFILOFF, 2009, cap. 4).
+eliminam uma a cada k passos, até sobrar uma. Na lista circular, você anda k
+nós, remove o nó e repete, até sobrar um nó que aponta para ele mesmo
+(FEOFILOFF, 2009, cap. 4).
 
 > [!WARNING]
 > Na lista circular, `p` **nunca** vira `NULL`: um laço `p != NULL` não
 > termina. No `libera`, **corte o círculo** antes (`ultimo->prox = NULL`) e
-> trate como lista comum: sem isso, o seguinte do último é o primeiro, já
-> liberado.
+> trate como lista comum. Sem o corte, o seguinte do último é o primeiro, que
+> já foi liberado.
 
-### Exemplos de uso
+### Exemplo
 
 O garçom do rodízio serve as mesas 3, 7, 12 e 15 e, na última, volta à 3. O
 ponteiro da lista fica na mesa 15, e a 3 é `ultimo->prox`:
@@ -1940,109 +1448,15 @@ int main(void) {
 ```
 
 O `lista_imprime` testa a lista vazia, põe `p` na mesa 3 e pergunta "já
-voltei ao primeiro?": com 4 mesas, Não três vezes e Sim na quarta:
+voltei ao primeiro?". Com 4 mesas, a resposta é Não três vezes e Sim na
+quarta:
 
 <p align="center"><img src="material/0080-fluxograma.svg" alt="Fluxograma: Lista circular" width="602"></p>
 
-**Exemplo A159 · A playlist no repetir: um nó só, as duas pontas e o meio**
+Mais exemplos para rodar:
 
-```c
-#include <stdio.h>
-#include "0080-lista.h"
-
-int main(void) {
-    No *playlist = NULL; // ponteiro para a ÚLTIMA faixa
-    lista_imprime(playlist);
-
-    // uma faixa só: ela é a primeira e a última, e aponta para si mesma
-    playlist = lista_insere_fim(playlist, 4);
-    lista_imprime(playlist);
-    printf("aponta para si mesma? %s\n", playlist->prox == playlist ? "sim" : "não");
-
-    // com o ponteiro no último, as duas pontas custam O(1)
-    playlist = lista_insere_fim(playlist, 9);
-    playlist = lista_insere_fim(playlist, 2);
-    playlist = lista_insere_inicio(playlist, 7); // entra antes da primeira
-    lista_imprime(playlist);
-    printf("primeira: %d, última: %d\n", playlist->prox->valor, playlist->valor);
-
-    // dá para dar uma volta completa a partir de QUALQUER faixa
-    No *comeco = playlist->prox;
-    while (comeco->valor != 9) comeco = comeco->prox;
-    printf("tocando a partir da 9:");
-    No *p = comeco;
-    do {
-        printf(" %d", p->valor);
-        p = p->prox;
-    } while (p != comeco);
-    printf("\n");
-
-    // tirar a última: o ponteiro da lista recua para a penúltima
-    lista_remove(&playlist, 2);
-    lista_imprime(playlist);
-    printf("%d faixas\n", lista_tamanho(playlist));
-
-    lista_libera(playlist);
-    return 0;
-}
-// Saída:
-// (vazia)
-// 4 -> (volta ao 4)
-// aponta para si mesma? sim
-// 7 -> 4 -> 9 -> 2 -> (volta ao 7)
-// primeira: 7, última: 2
-// tocando a partir da 9: 9 2 7 4
-// 7 -> 4 -> 9 -> (volta ao 7)
-// 3 faixas
-```
-
-```bash
-gcc ~/LPEDC/material/A159.c ~/LPEDC/material/0080-lista.c -o ~/LPEDC/material/A159 && ~/LPEDC/material/A159
-```
-
-**Exemplo A160 · Batata quente: quem sobra na roda?**
-
-```c
-#include <stdio.h>
-#include <stdlib.h>
-#include "0080-lista.h"
-
-// 8 crianças em roda, numeradas de 1 a 8. A batata começa na 1 e passa de
-// mão em mão; a 3ª criança a pegar a batata sai da roda, e a contagem
-// recomeça na seguinte. Quem sobra? (o problema de Josephus)
-int main(void) {
-    int n = 8, passo = 3;
-    No *roda = NULL;
-    for (int i = 1; i <= n; i++) roda = lista_insere_fim(roda, i);
-    lista_imprime(roda);
-
-    No *ant = roda;          // o último: anterior do primeiro
-    No *p = roda->prox;      // a batata começa na criança 1
-    printf("saem:");
-    while (p->prox != p) {   // enquanto houver mais de uma criança
-        for (int i = 1; i < passo; i++) {
-            ant = p;
-            p = p->prox;
-        }
-        printf(" %d", p->valor);
-        ant->prox = p->prox; // tira p da roda
-        free(p);
-        p = ant->prox;       // a contagem recomeça na seguinte
-    }
-    printf("\nsobrou a criança %d\n", p->valor);
-
-    lista_libera(p);         // um nó só, que aponta para si mesmo
-    return 0;
-}
-// Saída:
-// 1 -> 2 -> 3 -> 4 -> 5 -> 6 -> 7 -> 8 -> (volta ao 1)
-// saem: 3 6 1 5 2 8 4
-// sobrou a criança 7
-```
-
-```bash
-gcc ~/LPEDC/material/A160.c ~/LPEDC/material/0080-lista.c -o ~/LPEDC/material/A160 && ~/LPEDC/material/A160
-```
+- [`A159.c`](material/A159.c): A playlist no repetir: um nó só, as duas pontas e o meio
+- [`A160.c`](material/A160.c): Batata quente: quem sobra na roda?
 
 ### Exercícios
 
@@ -2142,35 +1556,35 @@ gcc ~/LPEDC/material/E479.c ~/LPEDC/material/0080-lista.c -o ~/LPEDC/material/E4
 
 Abra um player de música. Você pula faixas para a frente e para trás, tira
 uma da fila, liga o "repetir tudo" e, depois da última, a primeira volta a
-tocar. Ao fechar o app, a playlist continua lá na próxima vez. Por trás
-dessas ações estão quase todas as peças deste módulo, e montar o player é o
-jeito de vê-las trabalhando juntas.
+tocar. Quando você fecha o app, a playlist continua lá na próxima vez. Essas
+ações usam quase todas as peças deste módulo. Montar o player é o jeito de
+ver as peças trabalhando juntas.
 
 A playlist é uma fila de músicas com um marcador na que está tocando, como
-o dedo que acompanha a lista de um cardápio. O programa a organiza como um
-**TAD**, no molde do assunto 0074, dividido em `playlist.h` e `playlist.c`.
-Quem usa o TAD vê só a struct `Musica`, com título, artista e duração em
-segundos, e as operações: adicionar, remover, próxima, anterior, salvar. Os
-nós ficam escondidos no `.c` (CELES; CERQUEIRA; RANGEL, 2016).
+o dedo que acompanha a lista de um cardápio. O programa organiza a playlist
+como um **TAD**, no molde do assunto 0074, dividido em `playlist.h` e
+`playlist.c`. Quem usa o TAD vê só a struct `Musica`, com título, artista e
+duração em segundos, e as operações: adicionar, remover, próxima, anterior,
+salvar. Os nós ficam escondidos no `.c` (CELES; CERQUEIRA; RANGEL, 2016).
 
 Dentro do `.c`, cada nó se chama `Faixa` e guarda uma `Musica` e duas setas,
-`ant` e `prox`: é a lista dupla do assunto 0079. A `struct playlist` guarda
+`ant` e `prox`. É a lista dupla do assunto 0079. A `struct playlist` guarda
 as duas pontas, `inicio` e `fim`, o `tamanho`, um `bool repetir` e um campo
 novo, `atual`, que aponta para a faixa que toca agora (CELES; RANGEL, 2002).
 Esse `atual` é um **cursor**: um ponteiro que marca uma posição da lista e
-anda por ela conforme o usuário pede.
+anda por ela quando o usuário pede.
 
-Cada operação reaproveita um assunto. **Adicionar** é a inserção no fim da
-lista dupla, O(1) graças ao ponteiro `fim`. **Remover pelo título** é a busca
-do assunto 0077, comparando com `strcmp`, seguida da remoção dupla, que
-desvia as duas setas que chegam no nó. Há um cuidado a mais: se a faixa
-removida era a atual, o cursor não pode ficar apontando para memória
-liberada. Ele vai para a faixa seguinte, ou para a anterior se a removida
-era a última.
+Cada operação usa um assunto que você já viu. **Adicionar** é a inserção no
+fim da lista dupla, O(1) por causa do ponteiro `fim`. **Remover pelo título**
+tem dois passos. Primeiro vem a busca do assunto 0077, comparando com
+`strcmp`. Depois vem a remoção dupla, que desvia as duas setas que chegam no
+nó. Há um cuidado a mais: se a faixa removida era a atual, o cursor não pode
+ficar apontando para memória liberada. Ele vai para a faixa seguinte, ou
+para a anterior se a removida era a última.
 
 **Próxima** e **anterior** movem o cursor por `prox` e `ant`. Com o
 "repetir" ligado, elas dão a volta nas pontas, como numa lista circular
-(assunto 0080). A volta inteira mora numa função só:
+(assunto 0080). A volta inteira fica numa função só:
 
 ```c
 const Musica *playlist_proxima(Playlist *p) {
@@ -2182,42 +1596,44 @@ const Musica *playlist_proxima(Playlist *p) {
 }
 ```
 
-A lista **não** é circular: o `prox` do último continua `NULL`. A
-volta é uma decisão da função, que olha o `repetir`. A vantagem é que
-imprimir, liberar e salvar continuam com o "for de lista" de sempre, sem o
-risco de laço infinito do anel.
+A lista **não** é circular: o `prox` do último continua `NULL`. A volta é
+uma decisão da função, que olha o `repetir`. A vantagem é que imprimir,
+liberar e salvar continuam com o "for de lista" de sempre, sem o risco de
+laço infinito do anel.
 
 **Salvar** e **carregar** usam o arquivo texto do módulo 09, com uma música
 por linha no formato `titulo;artista;segundos`. Carregar lê cada linha com
 `fgets` e separa os campos com `sscanf`, que é o `scanf` lendo de uma string.
 
-Por fim, **para cada** permite ao cliente fazer algo com cada música, como
-contar as mais longas, sem ver os nós. A função recebe um ponteiro para
-função, que ela chama uma vez por música, e um `void *` com os dados extras
-dessa função, como nos assuntos 0050 e 0051 (KERNIGHAN; RITCHIE, 1989).
+Por fim, **para cada** deixa o cliente fazer algo com cada música, como
+contar as mais longas, sem ver os nós. A função recebe duas coisas: um
+ponteiro para função, que ela chama uma vez por música, e um `void *` com os
+dados extras dessa função, como nos assuntos 0050 e 0051 (KERNIGHAN; RITCHIE,
+1989).
 
-Os tamanhos mostram o preço da organização. A `Musica` tem 40 + 30 bytes de
-texto, 2 de preenchimento e 4 do `int`, 76 bytes. A `Faixa` soma mais 4 de
-preenchimento e dois ponteiros, e `sizeof(Faixa)` dá 96. O `const Musica *`
-que `playlist_proxima` devolve aponta para **dentro** de uma faixa, e fica
-solto se essa faixa for removida depois.
+Os tamanhos mostram quanto essa organização gasta de memória. A `Musica` tem
+40 + 30 bytes de texto, 2 de preenchimento e 4 do `int`, 76 bytes. A `Faixa`
+soma mais 4 de preenchimento e dois ponteiros, e `sizeof(Faixa)` dá 96. O
+`const Musica *` que `playlist_proxima` devolve aponta para **dentro** de uma
+faixa. Se essa faixa for removida depois, o ponteiro passa a apontar para
+memória liberada.
 
 > [!WARNING]
 > `playlist_proxima(p)->titulo` acessa `NULL` quando a função devolve
-> `NULL`, o que ocorre na última música com repetir desligado: guarde o
+> `NULL`, o que acontece na última música com repetir desligado: guarde o
 > ponteiro e teste antes de usar. Copie texto com
 > `snprintf(destino, sizeof destino, "%s", origem)`, que corta em vez de
 > estourar o vetor como o `strcpy`.
 
-### Exemplos de uso
+### Exemplo
 
-Uma playlist de cinco músicas, 20:01 no total. Pulando duas, toca a terceira;
-a "Asa Branca" sai, a playlist chega à última e, com repetir ligado, volta
+Uma playlist de cinco músicas, 20:01 no total. Pulando duas, toca a terceira.
+A "Asa Branca" sai, a playlist chega à última e, com repetir ligado, volta
 para "Aquarela":
 
 <p align="center"><img src="material/0081-ideia.svg" alt="Diagrama da ideia: Juntando tudo" width="933"></p>
 
-O "repetir" mora numa função:
+O "repetir" fica numa função:
 
 ```c
 const Musica *playlist_proxima(Playlist *p) {
@@ -2273,120 +1689,15 @@ int main(void) {
 // anterior: Tempo Perdido
 ```
 
-Em "Tempo Perdido" não há próxima: com repetir desligado a função devolve
-`NULL`; ligado, o `atual` volta ao início:
+Em "Tempo Perdido" não há próxima. Com repetir desligado, a função devolve
+`NULL`. Com repetir ligado, o `atual` volta ao início:
 
 <p align="center"><img src="material/0081-fluxograma.svg" alt="Fluxograma: Juntando tudo" width="669"></p>
 
-**Exemplo A161 · A trilha do trajeto até o trabalho**
+Mais exemplos para rodar:
 
-```c
-#include <stdio.h>
-#include "0081-playlist.h"
-
-int main(void) {
-    // uma playlist vazia não toca nada, e não quebra
-    Playlist *trajeto = playlist_cria();
-    if (trajeto == NULL) return 1;
-    if (playlist_atual(trajeto) == NULL && playlist_proxima(trajeto) == NULL) {
-        printf("playlist vazia: nada tocando\n");
-    }
-
-    playlist_adiciona(trajeto, "Trem das Onze", "Adoniran Barbosa", 190);
-    playlist_adiciona(trajeto, "Detalhes", "Roberto Carlos", 268);
-    playlist_adiciona(trajeto, "O Bêbado e a Equilibrista", "Elis Regina", 228);
-    playlist_adiciona(trajeto, "Sina", "Djavan", 233);
-    playlist_repetir(trajeto, true); // o ônibus demora mais que a playlist
-
-    // 20 minutos de ônibus: toca música atrás de música até chegar
-    int trajeto_s = 20 * 60;
-    int relogio = 0; // em segundos, desde que entrou no ônibus
-    const Musica *m = playlist_atual(trajeto);
-    while (relogio + m->segundos <= trajeto_s) {
-        printf("%2d:%02d %s\n", relogio / 60, relogio % 60, m->titulo);
-        relogio += m->segundos;
-        m = playlist_proxima(trajeto); // com repetir, nunca é NULL
-    }
-    int ouviu = trajeto_s - relogio;
-    printf("%2d:%02d %s (chegou no ponto depois de %d s)\n",
-           relogio / 60, relogio % 60, m->titulo, ouviu);
-
-    // amanhã continua de onde parou: a playlist lembra a música atual
-    printf("amanhã começa em: %s\n", playlist_atual(trajeto)->titulo);
-
-    playlist_libera(trajeto);
-    return 0;
-}
-// Saída:
-// playlist vazia: nada tocando
-//  0:00 Trem das Onze
-//  3:10 Detalhes
-//  7:38 O Bêbado e a Equilibrista
-// 11:26 Sina
-// 15:19 Trem das Onze
-// 18:29 Detalhes (chegou no ponto depois de 91 s)
-// amanhã começa em: Detalhes
-```
-
-```bash
-gcc ~/LPEDC/material/A161.c ~/LPEDC/material/0081-playlist.c -o ~/LPEDC/material/A161 && ~/LPEDC/material/A161
-```
-
-**Exemplo A162 · Salvar a playlist no arquivo e carregar de volta**
-
-```c
-#include <stdio.h>
-#include "0081-playlist.h"
-
-// callback para playlist_para_cada: conta as músicas com mais de 4 minutos
-static void conta_longas(const Musica *m, void *extra) {
-    int *contador = extra; // o void * volta a ser o que era: um int *
-    if (m->segundos > 240) (*contador)++;
-}
-
-int main(void) {
-    Playlist *original = playlist_cria();
-    if (original == NULL) return 1;
-    playlist_adiciona(original, "Aquarela", "Toquinho", 252);
-    playlist_adiciona(original, "Mas Que Nada", "Jorge Ben", 182);
-    playlist_adiciona(original, "Tempo Perdido", "Legião Urbana", 302);
-
-    if (!playlist_salva(original, "playlist.txt")) {
-        printf("não consegui gravar\n");
-        playlist_libera(original);
-        return 1;
-    }
-    playlist_libera(original); // a playlist some da memória; o arquivo fica
-
-    Playlist *lida = playlist_carrega("playlist.txt");
-    if (lida == NULL) return 1;
-    printf("carregou %d músicas:\n", playlist_tamanho(lida));
-    playlist_imprime(lida);
-
-    int longas = 0;
-    playlist_para_cada(lida, conta_longas, &longas);
-    printf("%d com mais de 4 minutos\n", longas);
-
-    playlist_libera(lida);
-    remove("playlist.txt"); // apaga o arquivo de teste
-    return 0;
-}
-// Conteúdo de playlist.txt enquanto existe:
-// Aquarela;Toquinho;252
-// Mas Que Nada;Jorge Ben;182
-// Tempo Perdido;Legião Urbana;302
-//
-// Saída:
-// carregou 3 músicas:
-// > 1. Aquarela - Toquinho (4:12)
-//   2. Mas Que Nada - Jorge Ben (3:02)
-//   3. Tempo Perdido - Legião Urbana (5:02)
-// 2 com mais de 4 minutos
-```
-
-```bash
-gcc ~/LPEDC/material/A162.c ~/LPEDC/material/0081-playlist.c -o ~/LPEDC/material/A162 && ~/LPEDC/material/A162
-```
+- [`A161.c`](material/A161.c): A trilha do trajeto até o trabalho
+- [`A162.c`](material/A162.c): Salvar a playlist no arquivo e carregar de volta
 
 ### Exercícios
 
@@ -3310,7 +2621,7 @@ Não nulos: 6 de 15
 ## Desafios do módulo
 
 Problemas para fazer num arquivo seu, misturando os assuntos do módulo. Use
-o gcc com as flags de estudo em todos: resposta certa com vazamento não vale.
+o gcc com as flags de estudo em todos. Resposta certa com vazamento não vale.
 
 **1. Lista com ciclo.** Um bug deixou o `prox` do último nó apontando para
 um nó do meio, e agora percorrer a lista nunca termina. Escreva
@@ -3319,12 +2630,12 @@ modificar a lista.
 
 <details><summary>Resposta</summary>
 
-Lebre e tartaruga (algoritmo de Floyd): a tartaruga anda 1 nó por vez e a
-lebre anda 2. Se a lebre chegar em `NULL`, não há ciclo. Se houver, a lebre
-dá a volta e alcança a tartaruga: `lebre == tartaruga` em algum momento.
-O(n) de tempo, O(1) de memória. Bônus: depois do encontro, volte a tartaruga
-para o início e ande os dois de 1 em 1; eles se encontram no primeiro nó do
-ciclo.
+Use a lebre e a tartaruga (algoritmo de Floyd): a tartaruga anda 1 nó por vez
+e a lebre anda 2. Se a lebre chegar em `NULL`, não há ciclo. Se houver ciclo,
+a lebre dá a volta e alcança a tartaruga: `lebre == tartaruga` em algum
+momento. Custa O(n) de tempo e O(1) de memória. Bônus: depois do encontro,
+volte a tartaruga para o início e ande os dois de 1 em 1. Eles se encontram
+no primeiro nó do ciclo.
 
 </details>
 
@@ -3334,10 +2645,10 @@ ache o 3º nó contando do fim, percorrendo a lista uma vez só. Em
 
 <details><summary>Resposta</summary>
 
-Dois ponteiros com distância fixa: adiante o primeiro 3 nós; depois ande os
-dois juntos até o primeiro virar `NULL`. O segundo está no 3º a partir do
-fim. Trate a lista com menos de 3 nós (o primeiro vira `NULL` antes de
-completar os 3 passos).
+Use dois ponteiros com distância fixa. Primeiro adiante o primeiro ponteiro
+3 nós. Depois ande os dois juntos até o primeiro virar `NULL`. Nesse ponto o
+segundo está no 3º a partir do fim. Trate a lista com menos de 3 nós (o
+primeiro vira `NULL` antes de completar os 3 passos).
 
 </details>
 
@@ -3347,10 +2658,10 @@ Para `1 3 4 7 9` e `2 3 7 8 9`, o resultado é `3 7 9`.
 
 <details><summary>Resposta</summary>
 
-Um ponteiro em cada lista, como na intercalação do E466: se os valores são
-iguais, copie para a resposta e ande os dois; senão ande só o do menor.
-O(n + m), sem nenhum laço aninhado. Inserir no fim com um ponteiro para o
-último mantém a ordem.
+Use um ponteiro em cada lista, como na intercalação do E466. Se os valores
+são iguais, copie para a resposta e ande os dois. Senão, ande só o do menor.
+Custa O(n + m), sem nenhum laço dentro de outro. Para manter a ordem, insira
+no fim da resposta, com um ponteiro para o último nó.
 
 </details>
 
@@ -3360,11 +2671,11 @@ lista com **um dígito por nó, do menos significativo para o mais**.
 
 <details><summary>Resposta</summary>
 
-**111111111011111111100**. Com os dígitos de trás para frente, a soma anda
-nas duas listas do começo, igual à conta armada: dígito = (a + b + vai_um) %
-10, vai_um = (a + b + vai_um) / 10. No fim, se sobrar vai-um, crie mais um
-nó. Para imprimir, use recursão (como no E454) ou uma lista dupla e ande do
-fim para o começo.
+**111111111011111111100**. Como os dígitos estão de trás para a frente, a
+soma anda nas duas listas a partir do começo, igual à conta armada: dígito =
+(a + b + vai_um) % 10, vai_um = (a + b + vai_um) / 10. No fim, se sobrar
+vai-um, crie mais um nó. Para imprimir, use recursão (como no E454) ou uma
+lista dupla, andando do fim para o começo.
 
 </details>
 
@@ -3386,10 +2697,10 @@ digitou v5:  v1 v2 v3 [v5]
 refez 1:     v1 v2 v3 [v5]
 ```
 
-Dica: no `digita`, libere todos os nós depois do cursor, faça
-`cursor->prox = NULL` e `fim = cursor`, e só então insira no fim. É o
-comportamento de todo editor: depois de editar, o "refazer" some. Esquecer os
-`free` desses nós é vazamento, e o gcc com as flags de estudo acusa.
+Dica: no `digita`, primeiro libere todos os nós depois do cursor. Depois faça
+`cursor->prox = NULL` e `fim = cursor`. Só então insira no fim. Todo editor
+funciona assim: depois de editar, o "refazer" some. Se você esquecer os
+`free` desses nós, há vazamento, e o gcc com as flags de estudo acusa.
 
 </details>
 
@@ -3411,11 +2722,12 @@ D -> D A C
 B -> B D A
 ```
 
-Dica: duas funções auxiliares resolvem tudo: `desliga(p)` tira o nó da lista
-sem liberar (cuidando de `inicio` e `fim`) e `poe_na_frente(p)` insere no
-início. Página encontrada: desliga e põe na frente. Página nova: se cheia,
-desliga e libera o `fim`; depois cria o nó e põe na frente. Achar ainda é
-O(n); com uma tabela hash (módulo 15) apontando para os nós, tudo vira O(1).
+Dica: duas funções auxiliares resolvem tudo. A `desliga(p)` tira o nó da
+lista sem liberar (cuidando de `inicio` e `fim`). A `poe_na_frente(p)` insere
+no início. Se a página já está na lista, desligue o nó e ponha na frente. Se
+a página é nova e a lista está cheia, desligue e libere o `fim`. Depois crie
+o nó e ponha na frente. Achar a página ainda é O(n). Com uma tabela hash
+(módulo 15) apontando para os nós, tudo vira O(1).
 
 </details>
 
@@ -3426,11 +2738,11 @@ sentidos. Quantos `if` sobram na inserção e na remoção?
 
 <details><summary>Resposta</summary>
 
-**Nenhum.** Todo nó real tem anterior e seguinte de verdade (às vezes a
-sentinela), então remover é sempre `p->ant->prox = p->prox; p->prox->ant =
+**Nenhum.** Todo nó real tem anterior e seguinte de verdade (às vezes é a
+sentinela). Por isso remover é sempre `p->ant->prox = p->prox; p->prox->ant =
 p->ant;` e inserir depois de `q` é sempre as mesmas quatro atribuições.
-Inserir no início é inserir depois da sentinela; no fim, depois de
-`sentinela->ant`. Percorrer vai de `s->prox` até voltar a `s`.
+Inserir no início é inserir depois da sentinela. Inserir no fim é inserir
+depois de `sentinela->ant`. Para percorrer, vá de `s->prox` até voltar a `s`.
 
 </details>
 
@@ -3440,8 +2752,8 @@ bloco incompleto também é invertido).
 
 <details><summary>Resposta</summary>
 
-Aplique a inversão do E456 em pedaços: inverta 3 nós, guardando o primeiro
-do bloco (que vira o último) e o início do resto. Ligue o fim do bloco
+Aplique a inversão do E456 em pedaços. Inverta 3 nós, guardando o primeiro
+do bloco (que vira o último) e o início do resto. Depois ligue o fim do bloco
 invertido ao resultado da inversão do resto. Com recursão fica curto:
 `inverte_k(inicio)` inverte os 3 primeiros e faz
 `primeiro_do_bloco->prox = inverte_k(resto)`.
@@ -3456,9 +2768,10 @@ metade recursivamente e intercale. Teste com `5 1 4 2 8 3 7 6`.
 
 Para dividir, use a lebre e a tartaruga (E462): quando a lebre chega ao fim,
 corte depois da tartaruga (`meio = tartaruga->prox; tartaruga->prox =
-NULL`). Caso base: lista com 0 ou 1 nó. Junte com a intercalação do E466.
-Resultado `1 2 3 4 5 6 7 8`. Na lista, o merge sort não precisa de vetor
-auxiliar: só religa nós. É o assunto 0094, um módulo adiantado.
+NULL`). O caso base é a lista com 0 ou 1 nó. Junte as metades com a
+intercalação do E466. O resultado é `1 2 3 4 5 6 7 8`. Na lista, o merge sort
+não precisa de vetor auxiliar, porque só religa nós. É o assunto 0094, um
+módulo adiantado.
 
 </details>
 
@@ -3477,12 +2790,12 @@ sobrevivente pela formula: pessoa 7
 simulacao: saem 3 6 1 5 2 8 4, sobra a pessoa 7
 ```
 
-Dica: a fórmula é um laço `for (m = 2; m <= n; m++) j = (j + k) % m;`,
-O(n) e sem memória, e a pessoa é `j + 1`. A simulação começa com `ant` no
-último nó e `p` no primeiro e anda `k - 1` passos antes de cada remoção. A
-fórmula só diz quem sobra; a lista dá a **ordem** de eliminação e aguenta
-variações que a fórmula não cobre (passo diferente para cada pessoa, alguém
-entrando no meio).
+Dica: a fórmula é um laço `for (m = 2; m <= n; m++) j = (j + k) % m;`. Ele
+custa O(n), não usa memória extra, e a pessoa é `j + 1`. A simulação começa
+com `ant` no último nó e `p` no primeiro, e anda `k - 1` passos antes de cada
+remoção. A fórmula só diz quem sobra. A lista dá a **ordem** de eliminação e
+aceita variações que a fórmula não cobre (passo diferente para cada pessoa,
+alguém entrando no meio).
 
 </details>
 
@@ -3564,7 +2877,7 @@ Marque a alternativa correta dentre as afirmações abaixo:
 
 <details><summary>Gabarito</summary>
 
-**B.** O insere está certo; o remove dá free no novo início (*prim) e depois faz *prim = aux, apontando para nó já removido. Assunto 0076.
+**B.** O insere está certo. O remove dá free no novo início (*prim) e depois faz *prim = aux, que aponta para um nó já removido. Assunto 0076.
 
 </details>
 
@@ -3634,7 +2947,7 @@ III. É tipicamente utilizada como estrutura de dados básica na implementação
 
 <details><summary>Gabarito</summary>
 
-**A.** Busca em lista é O(n) contra O(log n) no vetor; lista não ordena melhor que heapsort; endereçamento aberto usa vetor. Assunto 0076.
+**A.** A busca em lista é O(n), contra O(log n) no vetor ordenado. Lista não ordena melhor que o heapsort. E o endereçamento aberto usa vetor. Assunto 0076.
 
 </details>
 
@@ -3696,7 +3009,7 @@ int busca(No *prim, int chave) {
 
 <details><summary>Gabarito</summary>
 
-**B.** Só a versão II percorre sem malloc e sem erro; I vaza memória e tem `aux>prox`, III e IV têm laço errado. Assunto 0076.
+**B.** Só a versão II percorre a lista sem malloc e sem erro. A I vaza memória e tem `aux>prox`. A III e a IV têm o laço errado. Assunto 0076.
 
 </details>
 
@@ -3728,7 +3041,7 @@ Marque a alternativa CORRETA dentre as afirmações abaixo:
 
 <details><summary>Gabarito</summary>
 
-**E.** É a letra oficial. `aux[x]` é uma struct, e comparar struct com `NULL` não compila, o que levaria à B. Mesmo que compilasse, a função anda pela lista como se fosse vetor e devolve `x` no lugar de `cont`, então A, C e D são falsas. Assunto 0076.
+**E.** É a letra oficial. `aux[x]` é uma struct, e comparar struct com `NULL` não compila, o que levaria à B. Mesmo que compilasse, a função anda pela lista como se ela fosse um vetor e devolve `x` no lugar de `cont`. Por isso A, C e D são falsas. Assunto 0076.
 
 </details>
 
@@ -3746,7 +3059,7 @@ Marque a alternativa CORRETA:
 
 <details><summary>Gabarito</summary>
 
-**A.** Ponteiros para início e fim dão acesso rápido às extremidades; as outras são falsas ou truncadas. Assunto 0076.
+**A.** Ponteiros para o início e para o fim dão acesso rápido às duas pontas. As outras são falsas ou estão cortadas. Assunto 0076.
 
 </details>
 
@@ -3870,7 +3183,7 @@ Lista circular encadeada é uma das estruturas de dados dinâmicas básicas. Uma
 
 <details><summary>Gabarito</summary>
 
-**A.** Na circular não há nulo: é preciso marcar o ponto de parada quando o elemento não existe. Assunto 0080.
+**A.** Na lista circular não há nulo. Você precisa marcar o ponto de parada para o caso de o elemento não existir. Assunto 0080.
 
 </details>
 
@@ -3937,7 +3250,7 @@ public void function(int data)
 
 <details><summary>Gabarito</summary>
 
-**B.** É a letra oficial: a banca lê o trecho como uma busca em lista circular que imprime `fail` quando não acha o elemento. Como está escrito, o `break` faz o laço rodar no máximo uma vez e `flag` vira 1 quando o primeiro nó examinado não é o procurado, então a busca não é coerente e a E também se defende. Assunto 0080.
+**B.** É a letra oficial: a banca lê o trecho como uma busca em lista circular que imprime `fail` quando não acha o elemento. Do jeito que está escrito, o `break` faz o laço rodar no máximo uma vez, e `flag` vira 1 quando o primeiro nó examinado não é o procurado. A busca não funciona direito, então a E também pode ser defendida. Assunto 0080.
 
 </details>
 
@@ -4025,7 +3338,7 @@ IV. Exclusão do último nó da lista encadeada\
 
 <details><summary>Gabarito</summary>
 
-**E.** Com ponteiros de início e fim e elo anterior, as quatro operações são O(1). Assunto 0079.
+**E.** Com os ponteiros de início e fim e a seta para o anterior em cada nó, as quatro operações são O(1). Assunto 0079.
 
 </details>
 

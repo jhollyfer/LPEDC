@@ -6,28 +6,27 @@ refrigerante. O app nunca desfaz a pizza antes do pudim, porque ele só mexe
 no item mais recente. Para guardar dados com essa regra, você precisa de uma
 estrutura que lembre a ordem de chegada e só entregue o último.
 
-A imagem é uma pilha de pratos na pia. Você põe um prato em cima dos outros e,
-para lavar, tira o de cima; o prato do fundo só aparece quando todos os de
+Pense numa pilha de pratos na pia. Você põe um prato em cima dos outros e,
+para lavar, tira o de cima. O prato do fundo só aparece quando todos os de
 cima saíram. Essa estrutura é a **pilha** (*stack*): uma sequência que só
-deixa mexer numa ponta, o **topo**, e por isso o último a entrar é o primeiro
-a sair. A sigla é **LIFO**, do inglês *last in, first out* (FEOFILOFF, 2009).
+deixa mexer numa ponta, o **topo**. Por isso o último a entrar é o primeiro a
+sair. A sigla é **LIFO**, do inglês *last in, first out* (FEOFILOFF, 2009).
 A pilha de chamadas do assunto 0031 segue a mesma regra: a função chamada por
 último é a primeira a terminar.
 
-Quatro operações dão conta de tudo. **Empilhar** (*push*) põe um item no
-topo. **Desempilhar** (*pop*) tira o item do topo e devolve o valor dele.
-**Olhar o topo** (*peek*) lê o topo sem tirar nada. E a pergunta **está
-vazia?** diz se ainda resta algum item. No Cormen elas se chamam PUSH, POP e
-STACK-EMPTY (CORMEN et al., 2024, cap. 10). Não existe operação
-para ler o terceiro item de baixo para cima: se a pilha deixasse, deixaria de
-ser pilha.
+A pilha tem quatro operações. **Empilhar** (*push*) põe um item no topo.
+**Desempilhar** (*pop*) tira o item do topo e devolve o valor dele. **Olhar o
+topo** (*peek*) lê o topo sem tirar nada. E a pergunta **está vazia?** diz se
+ainda há algum item. No Cormen elas se chamam PUSH, POP e STACK-EMPTY
+(CORMEN et al., 2024, cap. 10). Não existe operação para ler o terceiro item
+de baixo para cima. Se a pilha deixasse fazer isso, não seria mais pilha.
 
 O C não traz pilha pronta. Você monta uma como **TAD**, o tipo abstrato de
 dados do assunto 0074: o `pilha.h` diz **o que** a pilha faz e o `pilha.c`
-decide **como** faz. Quem usa só inclui o `.h` e nunca enxerga os campos. Como
-a função de desempilhar precisa devolver duas informações (o valor e se deu
-certo), o valor sai por um ponteiro e o retorno `bool` avisa o sucesso
-(CELES; RANGEL, 2002):
+decide **como** faz. Quem usa só inclui o `.h` e nunca enxerga os campos. A
+função de desempilhar precisa devolver duas informações: o valor e se deu
+certo. Por isso o valor sai por um ponteiro, e o retorno `bool` avisa se deu
+certo (CELES; RANGEL, 2002):
 
 ```c
 typedef struct pilha Pilha; // tipo opaco: os campos ficam no pilha.c
@@ -43,23 +42,24 @@ bool pilha_topo(const Pilha *p, int *valor); // peek: olha o topo sem tirar
 
 Duas coisas podem dar errado. Tirar de uma pilha vazia é **underflow**
 (estouro para baixo): não há item para devolver. Empilhar numa pilha cheia é
-**overflow** (estouro para cima), e ele só acontece porque esta versão guarda
-os itens num vetor de tamanho fixo (TENENBAUM; LANGSAM; AUGENSTEIN, 1995,
-cap. 2). As duas funções testam o caso antes de agir e devolvem `false`, em
-vez de ler ou escrever fora do vetor.
+**overflow** (estouro para cima). O overflow só acontece porque esta versão
+guarda os itens num vetor de tamanho fixo (TENENBAUM; LANGSAM; AUGENSTEIN,
+1995, cap. 2). As duas funções testam o caso antes de agir e devolvem
+`false`, em vez de ler ou escrever fora do vetor.
 
 Por dentro, a pilha em vetor usa um contador `n`, que guarda quantos itens
-existem. O fundo fica em `itens[0]`, o topo em `itens[n - 1]`, e `n` aponta a
-próxima vaga livre (FEOFILOFF, 2009). Com pizza, refrigerante e pudim
-empilhados, `n` vale 3 e o pudim está em `itens[2]`. Empilhar escreve em
-`itens[n]` e soma 1 em `n`; desempilhar subtrai 1 de `n` e lê `itens[n]`. O
-Cormen conta posições a partir de 1, então nele a pilha vazia tem `S.top`
-igual a 0 (CORMEN et al., 2024, cap. 10).
+existem. O fundo fica em `itens[0]` e o topo em `itens[n - 1]`. Então `n` é
+também o índice da próxima vaga livre (FEOFILOFF, 2009). Com pizza,
+refrigerante e pudim empilhados, `n` vale 3 e o pudim está em `itens[2]`.
+Para empilhar, escreva em `itens[n]` e depois some 1 em `n`. Para
+desempilhar, primeiro subtraia 1 de `n` e depois leia `itens[n]`. O Cormen
+conta posições a partir de 1, então nele a pilha vazia tem `S.top` igual a 0
+(CORMEN et al., 2024, cap. 10).
 
-Desempilhar não apaga nada. O pudim continua escrito em `itens[2]`; ele só
+Desempilhar não apaga nada. O pudim continua escrito em `itens[2]`. Ele só
 saiu da pilha porque `n` voltou a 2, e o próximo `push` escreve por cima.
 Por isso as duas operações custam **O(1)**: cada uma faz um teste, uma
-atribuição e uma conta, não importa quantos itens a pilha tenha (CELES;
+atribuição e uma conta, com qualquer número de itens na pilha (CELES;
 RANGEL, 2002).
 
 > [!WARNING]

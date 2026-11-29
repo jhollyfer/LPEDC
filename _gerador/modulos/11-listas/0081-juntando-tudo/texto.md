@@ -2,35 +2,35 @@
 
 Abra um player de música. Você pula faixas para a frente e para trás, tira
 uma da fila, liga o "repetir tudo" e, depois da última, a primeira volta a
-tocar. Ao fechar o app, a playlist continua lá na próxima vez. Por trás
-dessas ações estão quase todas as peças deste módulo, e montar o player é o
-jeito de vê-las trabalhando juntas.
+tocar. Quando você fecha o app, a playlist continua lá na próxima vez. Essas
+ações usam quase todas as peças deste módulo. Montar o player é o jeito de
+ver as peças trabalhando juntas.
 
 A playlist é uma fila de músicas com um marcador na que está tocando, como
-o dedo que acompanha a lista de um cardápio. O programa a organiza como um
-**TAD**, no molde do assunto 0074, dividido em `playlist.h` e `playlist.c`.
-Quem usa o TAD vê só a struct `Musica`, com título, artista e duração em
-segundos, e as operações: adicionar, remover, próxima, anterior, salvar. Os
-nós ficam escondidos no `.c` (CELES; CERQUEIRA; RANGEL, 2016).
+o dedo que acompanha a lista de um cardápio. O programa organiza a playlist
+como um **TAD**, no molde do assunto 0074, dividido em `playlist.h` e
+`playlist.c`. Quem usa o TAD vê só a struct `Musica`, com título, artista e
+duração em segundos, e as operações: adicionar, remover, próxima, anterior,
+salvar. Os nós ficam escondidos no `.c` (CELES; CERQUEIRA; RANGEL, 2016).
 
 Dentro do `.c`, cada nó se chama `Faixa` e guarda uma `Musica` e duas setas,
-`ant` e `prox`: é a lista dupla do assunto 0079. A `struct playlist` guarda
+`ant` e `prox`. É a lista dupla do assunto 0079. A `struct playlist` guarda
 as duas pontas, `inicio` e `fim`, o `tamanho`, um `bool repetir` e um campo
 novo, `atual`, que aponta para a faixa que toca agora (CELES; RANGEL, 2002).
 Esse `atual` é um **cursor**: um ponteiro que marca uma posição da lista e
-anda por ela conforme o usuário pede.
+anda por ela quando o usuário pede.
 
-Cada operação reaproveita um assunto. **Adicionar** é a inserção no fim da
-lista dupla, O(1) graças ao ponteiro `fim`. **Remover pelo título** é a busca
-do assunto 0077, comparando com `strcmp`, seguida da remoção dupla, que
-desvia as duas setas que chegam no nó. Há um cuidado a mais: se a faixa
-removida era a atual, o cursor não pode ficar apontando para memória
-liberada. Ele vai para a faixa seguinte, ou para a anterior se a removida
-era a última.
+Cada operação usa um assunto que você já viu. **Adicionar** é a inserção no
+fim da lista dupla, O(1) por causa do ponteiro `fim`. **Remover pelo título**
+tem dois passos. Primeiro vem a busca do assunto 0077, comparando com
+`strcmp`. Depois vem a remoção dupla, que desvia as duas setas que chegam no
+nó. Há um cuidado a mais: se a faixa removida era a atual, o cursor não pode
+ficar apontando para memória liberada. Ele vai para a faixa seguinte, ou
+para a anterior se a removida era a última.
 
 **Próxima** e **anterior** movem o cursor por `prox` e `ant`. Com o
 "repetir" ligado, elas dão a volta nas pontas, como numa lista circular
-(assunto 0080). A volta inteira mora numa função só:
+(assunto 0080). A volta inteira fica numa função só:
 
 ```c
 const Musica *playlist_proxima(Playlist *p) {
@@ -42,42 +42,44 @@ const Musica *playlist_proxima(Playlist *p) {
 }
 ```
 
-A lista **não** é circular: o `prox` do último continua `NULL`. A
-volta é uma decisão da função, que olha o `repetir`. A vantagem é que
-imprimir, liberar e salvar continuam com o "for de lista" de sempre, sem o
-risco de laço infinito do anel.
+A lista **não** é circular: o `prox` do último continua `NULL`. A volta é
+uma decisão da função, que olha o `repetir`. A vantagem é que imprimir,
+liberar e salvar continuam com o "for de lista" de sempre, sem o risco de
+laço infinito do anel.
 
 **Salvar** e **carregar** usam o arquivo texto do módulo 09, com uma música
 por linha no formato `titulo;artista;segundos`. Carregar lê cada linha com
 `fgets` e separa os campos com `sscanf`, que é o `scanf` lendo de uma string.
 
-Por fim, **para cada** permite ao cliente fazer algo com cada música, como
-contar as mais longas, sem ver os nós. A função recebe um ponteiro para
-função, que ela chama uma vez por música, e um `void *` com os dados extras
-dessa função, como nos assuntos 0050 e 0051 (KERNIGHAN; RITCHIE, 1989).
+Por fim, **para cada** deixa o cliente fazer algo com cada música, como
+contar as mais longas, sem ver os nós. A função recebe duas coisas: um
+ponteiro para função, que ela chama uma vez por música, e um `void *` com os
+dados extras dessa função, como nos assuntos 0050 e 0051 (KERNIGHAN; RITCHIE,
+1989).
 
-Os tamanhos mostram o preço da organização. A `Musica` tem 40 + 30 bytes de
-texto, 2 de preenchimento e 4 do `int`, 76 bytes. A `Faixa` soma mais 4 de
-preenchimento e dois ponteiros, e `sizeof(Faixa)` dá 96. O `const Musica *`
-que `playlist_proxima` devolve aponta para **dentro** de uma faixa, e fica
-solto se essa faixa for removida depois.
+Os tamanhos mostram quanto essa organização gasta de memória. A `Musica` tem
+40 + 30 bytes de texto, 2 de preenchimento e 4 do `int`, 76 bytes. A `Faixa`
+soma mais 4 de preenchimento e dois ponteiros, e `sizeof(Faixa)` dá 96. O
+`const Musica *` que `playlist_proxima` devolve aponta para **dentro** de uma
+faixa. Se essa faixa for removida depois, o ponteiro passa a apontar para
+memória liberada.
 
 > [!WARNING]
 > `playlist_proxima(p)->titulo` acessa `NULL` quando a função devolve
-> `NULL`, o que ocorre na última música com repetir desligado: guarde o
+> `NULL`, o que acontece na última música com repetir desligado: guarde o
 > ponteiro e teste antes de usar. Copie texto com
 > `snprintf(destino, sizeof destino, "%s", origem)`, que corta em vez de
 > estourar o vetor como o `strcpy`.
 
 {{exemplo}}
 
-Uma playlist de cinco músicas, 20:01 no total. Pulando duas, toca a terceira;
-a "Asa Branca" sai, a playlist chega à última e, com repetir ligado, volta
+Uma playlist de cinco músicas, 20:01 no total. Pulando duas, toca a terceira.
+A "Asa Branca" sai, a playlist chega à última e, com repetir ligado, volta
 para "Aquarela":
 
 {{ideia}}
 
-O "repetir" mora numa função:
+O "repetir" fica numa função:
 
 ```c
 const Musica *playlist_proxima(Playlist *p) {
@@ -133,7 +135,7 @@ int main(void) {
 // anterior: Tempo Perdido
 ```
 
-Em "Tempo Perdido" não há próxima: com repetir desligado a função devolve
-`NULL`; ligado, o `atual` volta ao início:
+Em "Tempo Perdido" não há próxima. Com repetir desligado, a função devolve
+`NULL`. Com repetir ligado, o `atual` volta ao início:
 
 {{fluxograma}}

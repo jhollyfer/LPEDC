@@ -16,24 +16,24 @@
 > - [ ] Enfrentar os desafios do módulo
 > - [ ] Chefão: resolver as questões de prova do módulo sem consultar
 
-Três ideias que atravessam o resto do curso: **medir o custo** contando passos
-e resumindo o crescimento na notação O, **provar que está certo** com
-invariantes de laço e **esconder os detalhes** num tipo abstrato de dado.
-Depende de funções, vetores, ponteiros, `malloc` e `struct` (módulos 04 a 08);
-prepara os módulos 11 a 16.
+Três ideias que você vai usar no resto do curso. **Medir o custo**: contar
+passos e resumir o crescimento na notação O. **Provar que está certo**, com
+invariantes de laço. **Esconder os detalhes** num tipo abstrato de dado. Você
+precisa de funções, vetores, ponteiros, `malloc` e `struct` (módulos 04 a 08).
+Este módulo prepara os módulos 11 a 16.
 
 ## O que você vai aprender
 
 - medir a **eficiência** contando passos: melhor, pior e caso médio
 - ler e escrever a **notação O**: O(1), O(log n), O(n), O(n log n) e O(n²), e por que constantes somem
-- enunciar **invariantes de laço** e usá-los para provar um laço (e achar bugs)
+- escrever **invariantes de laço** e usar cada um para provar que um laço está certo (e achar bugs)
 - montar um **tipo abstrato de dado** com interface (`.h`), implementação (`.c`) e tipo opaco: o padrão dos próximos módulos
 
 ## Antes de começar
 
 Mude o n, troque os dados e quebre um invariante de propósito para ver o
 `assert` disparar. Nos desenhos de custo, verde é o que continua leve e
-vermelho, o que explodiu. Os contadores medem passos, não segundos.
+vermelho é o que explodiu. Os contadores medem passos, não segundos.
 
 - `<assert.h>`: `assert(condicao)` para o programa se a condição for falsa.
 - **arquivos de apoio**: no assunto 0074, a pasta tem `contador.h`, `contador.c`,
@@ -54,54 +54,58 @@ gcc ~/LPEDC/material/A147.c ~/LPEDC/material/0074-conta.c ~/LPEDC/material/0074-
 ---
 
 > [!NOTE]
-> Cada assunto é um capítulo: **Conceito** (a explicação), **Exemplos de uso** (programas que compilam sozinhos: rode com o comando abaixo de cada um e compare com a saída no fim do código) e **Exercícios** (cada um é um arquivo em `material/` com o esqueleto, as dicas e o espaço para a resposta; resoluções em `_respostas/10-analise/`).
+> Cada assunto tem três partes: **Conceito** (a explicação), **Exemplo** (um programa que compila sozinho: rode e compare com a saída no fim do código) e **Exercícios** (cada um é um arquivo em `material/` com o esqueleto e o espaço para a resposta; resoluções em `_respostas/10-analise/`).
 
 ## 0071 · Eficiência: contar passos
 
 ### Conceito
 
-Até aqui a pergunta sobre um programa era "ele está **certo**?". A partir de
-agora entra outra: "ele é **rápido** o bastante?". Dois programas certos
-podem resolver o mesmo problema, um em um instante e o outro em horas. Para
-escolher entre eles, você precisa de um jeito de medir o custo que não dependa
-da sorte nem do computador.
+Até aqui a pergunta sobre um programa era "ele está **certo**?". Agora entra
+outra: "ele é **rápido** o bastante?". Dois programas certos podem resolver o
+mesmo problema. Um termina em um instante e o outro leva horas. Para escolher
+entre eles, você precisa medir o custo de um jeito que não dependa da sorte
+nem do computador.
 
 Sexta à noite, padaria cheia. Você entrega a comanda 70 e a atendente procura
-no bolo de comandas, uma por uma. Se a sua for a primeira, você sai na hora;
-se for a última, espera o bolo inteiro. Com 8 comandas, tanto faz. Com 800,
+no bolo de comandas, uma por uma. Se a sua for a primeira, você sai na hora.
+Se for a última, espera o bolo inteiro. Com 8 comandas, tanto faz. Com 800,
 faz diferença. O que pesa aqui é quantas comandas ela olha, e não a
 velocidade das mãos dela.
 
-Com programas é igual. Medir em segundos não funciona, porque o mesmo código
-leva 2 ms num notebook, 9 ms num Raspberry Pi e 40 ms num computador ocupado
-com outras tarefas. O que não muda de máquina é **quantos passos** o
-algoritmo dá. A **eficiência** de um algoritmo se avalia por essa contagem de
-passos, e não pelo relógio (FEOFILOFF, 2009).
+Com programas é igual. Medir em segundos não funciona. O mesmo código leva
+2 ms num notebook, 9 ms num Raspberry Pi e 40 ms num computador ocupado com
+outras tarefas. O que não muda de uma máquina para outra é **quantos passos**
+o algoritmo dá. A **eficiência** de um algoritmo, quer dizer, o quanto ele
+gasta para resolver o problema, se mede por essa contagem de passos, e não
+pelo relógio (FEOFILOFF, 2009).
 
-Contar cada instrução seria trabalhoso e pouco útil. Em vez disso, escolha a
-**operação dominante**, aquela que se repete mais e resume o trabalho, e conte
-quantas vezes ela acontece em função de n, o tamanho da entrada. Numa busca
-num vetor, a operação dominante é a comparação `v[i] == alvo`. O `i++` e o
-`i < n` acontecem junto com ela, uma vez por volta, e contá-los mudaria o
-total por um fator fixo, não a ideia de custo (FEOFILOFF, 2009).
+Contar cada instrução dá muito trabalho e ajuda pouco. Em vez disso, escolha
+a **operação dominante**: a operação que mais se repete e que resume o
+trabalho do algoritmo. Depois conte quantas vezes ela acontece em função de
+n, o tamanho da entrada. Numa busca num vetor, a operação dominante é a
+comparação `v[i] == alvo`. O `i++` e o `i < n` acontecem junto com ela, uma
+vez por volta. Contar os dois só multiplicaria o total por um número fixo,
+sem mudar a ideia de custo (FEOFILOFF, 2009).
 
-A contagem depende de qual entrada chega, e não só do tamanho. No bolo de 8
-comandas, procurar a que está em cima custa 1 comparação; procurar a de baixo,
-ou uma que nem está lá, custa 8. Daí saem três casos (ZIVIANI, 2010, cap. 1).
-O **melhor caso** é a entrada mais favorável, e custa 1 passo. O **pior
-caso** é a mais desfavorável, e custa n passos. O **caso médio** é a média
-sobre todas as posições possíveis: se a comanda está no bolo e qualquer
-posição é igualmente provável, a busca faz em média (n + 1) / 2 comparações.
+A contagem depende do tamanho da entrada e também de qual entrada chega. No
+bolo de 8 comandas, procurar a que está em cima custa 1 comparação. Procurar
+a de baixo, ou uma que nem está lá, custa 8. Por isso existem três casos
+(ZIVIANI, 2010, cap. 1). O **melhor caso** é a entrada que dá menos trabalho,
+e custa 1 passo. O **pior caso** é a entrada que dá mais trabalho, e custa n
+passos. O **caso médio** é a média sobre todas as posições possíveis. Se a
+comanda está no bolo e pode estar em qualquer posição com a mesma chance, a
+busca faz em média (n + 1) / 2 comparações.
 
-Escrita como fórmula de n, a contagem se chama **função de custo**; o
-Ziviani usa o nome **função de complexidade**. Para a busca, f(n) = n no
-pior caso (ZIVIANI, 2010, cap. 1). Contar passos dá a **complexidade
-temporal**, que fala de tempo. Contar quanta memória extra o algoritmo usa dá
-a **complexidade espacial**, tema do assunto 0168 (ZIVIANI, 2010, cap. 1).
+Quando você escreve a contagem como uma fórmula de n, ela se chama **função
+de custo**. O Ziviani usa o nome **função de complexidade**. Para a busca,
+f(n) = n no pior caso (ZIVIANI, 2010, cap. 1). Contar passos dá a
+**complexidade temporal**, que fala de tempo. Contar quanta memória extra o
+algoritmo usa dá a **complexidade espacial**, que fica no assunto 0168
+(ZIVIANI, 2010, cap. 1).
 
-Entre os três casos, a análise costuma olhar o pior. Só ele permite fazer uma
-promessa: "esta busca nunca passa de n comparações, qualquer que seja a
-entrada". O melhor caso é uma situação particular e não garante nada, como
+Dos três casos, a análise costuma olhar o pior. Só com ele você pode
+prometer algo: "esta busca nunca passa de n comparações, com qualquer
+entrada". O melhor caso é uma situação particular e não garante nada. É como
 dizer que uma avenida nunca tem trânsito porque às 4 da manhã ela estava
 livre (CELES; RANGEL, 2002). A tabela mostra como os casos crescem com n:
 
@@ -111,32 +115,33 @@ livre (CELES; RANGEL, 2002). A tabela mostra como os casos crescem com n:
 | 800 | 1 | 400,5 | 800 |
 | 80.000 | 1 | 40.000,5 | 80.000 |
 
-Multiplicou n por 100, o pior caso também multiplicou por 100. O assunto
-0072 parte dessa observação.
+Quando n foi multiplicado por 100, o pior caso também foi multiplicado por
+100. O assunto 0072 parte dessa observação.
 
-Para estudar o custo na prática, use um **contador**: uma variável somada a
-cada execução da operação dominante, e mostrada no fim. Medir com `clock()`
-engana quando a entrada é pequena, porque o ruído do sistema passa do tempo
-medido. E com a otimização `-O2`, o `gcc` pode apagar um laço cujo resultado
-ninguém usa. O contador, impresso no `printf`, mantém o laço vivo e dá o
-mesmo número em qualquer máquina.
+Para estudar o custo na prática, use um **contador**: uma variável que você
+soma toda vez que a operação dominante roda e mostra no fim. Medir com
+`clock()` engana quando a entrada é pequena, porque o ruído do sistema fica
+maior que o tempo medido. Além disso, com a otimização `-O2`, o `gcc` pode
+apagar um laço se ninguém usa o resultado dele. O contador, impresso no
+`printf`, obriga o laço a rodar e dá o mesmo número em qualquer máquina.
 
 > [!WARNING]
-> Contar a coisa errada engana. Com o `passos++` **depois** do `if` que dá
-> `return`, a comparação que acertou fica fora e achar na primeira posição
-> aparece com 0 passos. Sem zerar o contador entre buscas, ele acumula.
-> Confira o caso mais simples à mão: achar na primeira posição custa 1.
+> Contar a coisa errada engana. Se o `passos++` fica **depois** do `if` que dá
+> `return`, a comparação que acertou não é contada, e achar na primeira
+> posição aparece com 0 passos. Se você não zera o contador entre uma busca e
+> outra, ele acumula. Confira o caso mais simples à mão: achar na primeira
+> posição custa 1.
 
-### Exemplos de uso
+### Exemplo
 
 Na padaria, a moça procura sua comanda no bolo, uma por uma. A comanda 70 está
 na posição 6: a busca erra as 6 primeiras e acerta na 7ª comparação. A 41 sai
-em 1 passo; a 99, que não está no bolo, custa as 8:
+em 1 passo. A 99, que não está no bolo, custa as 8:
 
 <p align="center"><img src="material/0071-ideia.svg" alt="Diagrama da ideia: Eficiência: contar passos" width="858"></p>
 
-O contador é uma variável global somada a cada comparação, só para estudar o
-custo.
+O contador é uma variável global. Ela soma 1 a cada comparação e existe só
+para você estudar o custo.
 
 ```c
 #include <stdio.h>
@@ -176,135 +181,10 @@ volta pelo losango de baixo soma um passo:
 
 <p align="center"><img src="material/0071-fluxograma.svg" alt="Fluxograma: Eficiência: contar passos" width="869"></p>
 
-**Exemplo A141 · Contar tudo: a busca com sentinela**
+Mais exemplos para rodar:
 
-```c
-#include <stdio.h>
-
-// Na catraca da academia, a busca compara duas coisas a cada volta: "acabou
-// a lista?" (i < n) e "é esta matrícula?". Contando as DUAS, dá para ver o
-// truque da sentinela: pôr a própria matrícula procurada no fim da lista
-// garante que a busca sempre acha, e o teste i < n some do laço.
-
-int comparacoes = 0; // conta toda comparação, de qualquer tipo
-
-int busca_comum(const int v[], int n, int alvo) {
-    int i = 0;
-    while (1) {
-        comparacoes++; // i < n
-        if (!(i < n)) {
-            return -1;
-        }
-        comparacoes++; // v[i] == alvo
-        if (v[i] == alvo) {
-            return i;
-        }
-        i++;
-    }
-}
-
-// v precisa ter uma posição livre em v[n] para a sentinela.
-int busca_sentinela(int v[], int n, int alvo) {
-    v[n] = alvo; // a sentinela: a busca vai parar aqui, no pior caso
-    int i = 0;
-    while (1) {
-        comparacoes++; // v[i] == alvo (o único teste do laço)
-        if (v[i] == alvo) {
-            break;
-        }
-        i++;
-    }
-    return i < n ? i : -1; // um teste só, fora do laço
-}
-
-int main(void) {
-    int matriculas[9] = {3021, 1187, 4410, 2595, 3978, 1203, 4862, 2240}; // 8 + 1 livre
-    int alvos[3] = {3021, 4862, 9999};
-
-    printf("%8s %6s %7s %10s\n", "alvo", "pos", "comum", "sentinela");
-    for (int k = 0; k < 3; k++) {
-        comparacoes = 0;
-        int pos = busca_comum(matriculas, 8, alvos[k]);
-        int c1 = comparacoes;
-
-        comparacoes = 0;
-        busca_sentinela(matriculas, 8, alvos[k]);
-        int c2 = comparacoes + 1; // + o teste i < n do return
-
-        printf("%8d %6d %7d %10d\n", alvos[k], pos, c1, c2);
-    }
-    return 0;
-}
-// Saída:
-//     alvo    pos   comum  sentinela
-//     3021      0       2          2
-//     4862      6      14          8
-//     9999     -1      17         10
-//
-// Pior caso: 2n + 1 contra n + 2. As duas continuam crescendo junto com n,
-// mas a sentinela corta quase metade das comparações.
-```
-
-```bash
-gcc ~/LPEDC/material/A141.c -o ~/LPEDC/material/A141 && ~/LPEDC/material/A141
-```
-
-**Exemplo A142 · Três tarefas, três ritmos**
-
-```c
-#include <stdio.h>
-
-// O grupo do condomínio tem n moradores. Três tarefas, contadas passo a passo:
-//   aviso:      o síndico manda UMA mensagem no grupo
-//   convite:    o síndico manda uma mensagem para cada morador
-//   cumprimento: cada par de moradores troca um "bom dia"
-
-long tarefa_aviso(int n) {
-    (void)n;          // não importa quantos moradores existem
-    long passos = 0;
-    passos++;         // uma mensagem só
-    return passos;
-}
-
-long tarefa_convite(int n) {
-    long passos = 0;
-    for (int i = 0; i < n; i++) {
-        passos++;     // uma mensagem por morador
-    }
-    return passos;
-}
-
-long tarefa_cumprimento(int n) {
-    long passos = 0;
-    for (int i = 0; i < n; i++) {
-        for (int j = i + 1; j < n; j++) {
-            passos++; // o par (i, j) se cumprimenta
-        }
-    }
-    return passos;
-}
-
-int main(void) {
-    int tamanhos[3] = {10, 100, 1000};
-
-    printf("%6s %7s %9s %12s\n", "n", "aviso", "convite", "cumprimento");
-    for (int k = 0; k < 3; k++) {
-        int n = tamanhos[k];
-        printf("%6d %7ld %9ld %12ld\n", n, tarefa_aviso(n), tarefa_convite(n),
-               tarefa_cumprimento(n));
-    }
-    return 0;
-}
-// Saída:
-//      n   aviso   convite  cumprimento
-//     10       1        10           45
-//    100       1       100         4950
-//   1000       1      1000       499500
-```
-
-```bash
-gcc ~/LPEDC/material/A142.c -o ~/LPEDC/material/A142 && ~/LPEDC/material/A142
-```
+- [`A141.c`](material/A141.c): Contar tudo: a busca com sentinela
+- [`A142.c`](material/A142.c): Três tarefas, três ritmos
 
 ### Exercícios
 
@@ -407,58 +287,60 @@ n = 25: 242785 chamadas, razão 1.618
 
 ### Conceito
 
-Você fez o app da hamburgueria. Com 8 pedidos por noite, voou; com 64, tudo
-bem; na Black Friday, com 1024, uma tela travou. O código não mudou. Mudou o
+Você fez o app da hamburgueria. Com 8 pedidos por noite, voou. Com 64, tudo
+bem. Na Black Friday, com 1024, uma tela travou. O código não mudou. Mudou o
 **n**, o número de pedidos, e cada parte do programa reagiu de um jeito. O
-assunto 0071 ensinou a contar passos para um n. Agora a pergunta é outra:
-**como essa contagem cresce quando n cresce?**
+assunto 0071 ensinou a contar passos para um n. Aqui você aprende a dizer
+**como essa contagem cresce quando n cresce**.
 
-Pense em duas contas de luz. Uma cobra R$ 10 fixos mais R$ 1 por kWh; a outra,
-R$ 0 fixos mais R$ 0,01 por kWh ao quadrado. Num mês de pouco consumo, a
+Pense em duas contas de luz. Uma cobra R$ 10 fixos mais R$ 1 por kWh. A outra
+cobra R$ 0 fixos mais R$ 0,01 por kWh ao quadrado. Num mês de pouco consumo, a
 segunda sai mais barata. Mas o que decide qual é cara de verdade é o formato
 da conta quando o consumo sobe, e não o valor fixo. A **notação O** (lê-se
-"ó grande") descreve esse formato: ela diz como a contagem de passos cresce
+"ó grande") descreve esse formato. Ela diz como a contagem de passos cresce
 quando n cresce, numa expressão curta como O(n) ou O(n²) (CORMEN et al.,
 2024, cap. 3).
 
-Para chegar a essa expressão, a notação descarta de propósito duas coisas. A
-primeira são as **constantes multiplicativas**: 3n e 100n são ambos O(n). A
-constante depende da máquina e de detalhes do código; o formato do
-crescimento, não. Se n dobra, 3n e 100n dobram do mesmo jeito (CELES;
-RANGEL, 2002).
+Para chegar a essa expressão, a notação joga fora duas coisas de propósito. A
+primeira são as **constantes multiplicativas**, quer dizer, os números fixos
+que multiplicam n: 3n e 100n são os dois O(n). A constante depende da máquina
+e de detalhes do código. O formato do crescimento não depende. Se n dobra, 3n
+e 100n dobram do mesmo jeito (CELES; RANGEL, 2002).
 
-A segunda são os **termos menores**. Em n² + 50n + 7, o n² manda quando n
-cresce: com n = 1000, ele vale 1.000.000, o 50n vale 50.000 e o 7 quase
-nada. A soma fica perto de n², e a classe é O(n²) (ZIVIANI, 2010, cap. 1).
+A segunda são os **termos menores**, as parcelas da soma que crescem mais
+devagar. Em n² + 50n + 7, o n² manda quando n cresce. Com n = 1000, ele vale
+1.000.000, o 50n vale 50.000 e o 7 quase nada. A soma fica perto de n², e a
+classe é O(n²) (ZIVIANI, 2010, cap. 1).
 
-A definição formal, no nome do Cormen, diz exatamente quando isso vale: f(n)
-é **O(g(n))** se existem uma constante c > 0 e um ponto de partida n₀ tais
-que 0 ≤ f(n) ≤ c · g(n) para todo n ≥ n₀ (CORMEN et al., 2024, cap. 3). Leia
-assim: a partir de algum tamanho, f nunca passa de um múltiplo de g. É um
-**teto**. Para n² + 50n + 7, c = 2 e n₀ = 51 funcionam, porque a partir daí
+A definição formal, com os nomes do Cormen, diz exatamente quando isso vale:
+f(n) é **O(g(n))** se existem uma constante c > 0 e um ponto de partida n₀
+tais que 0 ≤ f(n) ≤ c · g(n) para todo n ≥ n₀ (CORMEN et al., 2024, cap. 3).
+Leia assim: a partir de algum tamanho, f nunca passa de um múltiplo de g. É um
+**teto**. Para n² + 50n + 7, c = 2 e n₀ = 51 funcionam, porque daí em diante
 50n + 7 fica abaixo de n². Os valores pequenos de n, antes de n₀, não contam.
 
 O O tem dois parentes. **Ω** (ômega) é o piso: f(n) ≥ c · g(n) a partir de
-n₀, ou seja, f cresce pelo menos tanto quanto g. **Θ** (teta) é teto e piso
-juntos, o crescimento exato: n² + 50n + 7 é Θ(n²). O assunto 0166 trata os
-três com cuidado (CORMEN et al., 2024, cap. 3).
+n₀. Quer dizer que f cresce pelo menos tanto quanto g. **Θ** (teta) é teto e
+piso juntos, o crescimento exato: n² + 50n + 7 é Θ(n²). O assunto 0166
+explica os três com cuidado (CORMEN et al., 2024, cap. 3).
 
-Para ler a classe de um código, olhe os laços (FEOFILOFF, 2009). Um laço que
-anda de 1 em 1 até n é O(n). Dois laços aninhados, cada um até n, dão n
-vezes n passos, O(n²). Um laço que **divide** n por 2 a cada volta é
-O(log n): de 1024 até 1 são só 10 cortes, porque 2¹⁰ = 1024. A base do
-logaritmo não importa, porque trocar log₂ por log₁₀ só multiplica por uma
-constante, e a notação já descarta constantes.
+Para descobrir a classe de um código, olhe os laços (FEOFILOFF, 2009). Um laço
+que anda de 1 em 1 até n é O(n). Dois laços, um dentro do outro, cada um até
+n, dão n vezes n passos: O(n²). Um laço que **divide** n por 2 a cada volta é
+O(log n). De 1024 até 1 são só 10 cortes, porque 2¹⁰ = 1024. A base do
+logaritmo não importa: trocar log₂ por log₁₀ só multiplica por uma constante,
+e a notação já joga constantes fora.
 
-A estrutura de dados também decide a classe. `v[i]` num vetor é O(1), porque
-o vetor ocupa memória contínua e o endereço sai de uma conta só:
+A estrutura de dados também decide a classe. `v[i]` num vetor é O(1). O vetor
+ocupa um trecho contínuo da memória, então o endereço sai de uma conta só:
 `endereço de v + i * sizeof(int)`. Numa lista encadeada, que aparece no
-módulo 11, não existe essa conta: chegar ao elemento i exige seguir i
-ponteiros, um depois do outro, e custa O(n) (CELES; CERQUEIRA; RANGEL, 2016).
+módulo 11, essa conta não existe. Para chegar ao elemento i você precisa
+seguir i ponteiros, um depois do outro, e isso custa O(n) (CELES; CERQUEIRA;
+RANGEL, 2016).
 
-As cinco classes que você vai encontrar no curso, da melhor para a pior. A
-terceira coluna é o teste mais prático: o que acontece com o custo quando o
-n dobra.
+A tabela traz as cinco classes que você vai encontrar no curso, da melhor
+para a pior. A terceira coluna é o teste mais prático: o que acontece com o
+custo quando o n dobra.
 
 | classe | nome | n dobra, o custo... | exemplo |
 | --- | --- | --- | --- |
@@ -469,15 +351,15 @@ n dobra.
 | O(n²) | quadrática | **quadruplica** | comparar todos os pares |
 
 > [!WARNING]
-> O(n) não é "sempre mais rápido" que O(n²): a notação fala do crescimento,
+> O(n) não é "sempre mais rápido" que O(n²). A notação fala do crescimento,
 > não do tempo para um n específico. Um algoritmo de 100n passos perde de um
-> de n² até n = 100. E um laço O(n) que chama a cada volta uma função O(n) dá
-> **O(n²)**, como o `strlen(s)` na condição do `for`.
+> de n² até n = 100. E um laço O(n) que chama, a cada volta, uma função O(n) dá
+> **O(n²)**. É o que acontece com o `strlen(s)` na condição do `for`.
 
-### Exemplos de uso
+### Exemplo
 
 O app da hamburgueria faz cinco perguntas sobre os mesmos pedidos, com 8, 64 e
-1024 pedidos. Em verde, o que continua leve em 1024; em vermelho, o que
+1024 pedidos. Em verde, o que continua leve em 1024. Em vermelho, o que
 explodiu:
 
 <p align="center"><img src="material/0072-ideia.svg" alt="Diagrama da ideia: Notação O: como o custo cresce" width="858"></p>
@@ -548,116 +430,17 @@ int main(void) {
 //   1024     1     10   1024    10240   523776
 ```
 
-Comparar todos os pares dá n(n − 1)/2, cerca de n²/2: continua O(n²). De 64
-para 1024, n cresceu 16 vezes, a última coluna 260 vezes e a do log ganhou 4
-passos. O fluxograma mostra o laço do O(log n) com n = 1024: "n > 1?" responde
-Sim só 10 vezes:
+Comparar todos os pares dá n(n − 1)/2, cerca de n²/2, e isso continua O(n²).
+De 64 para 1024, n cresceu 16 vezes. A última coluna cresceu 260 vezes e a do
+log ganhou 4 passos. O fluxograma mostra o laço do O(log n) com n = 1024:
+"n > 1?" responde Sim só 10 vezes:
 
 <p align="center"><img src="material/0072-fluxograma.svg" alt="Fluxograma: Notação O: como o custo cresce" width="531"></p>
 
-**Exemplo A143 · A base do log não importa**
+Mais exemplos para rodar:
 
-```c
-#include <stdio.h>
-
-// Dois jeitos de "encolher" n até sobrar 1:
-//   torneio mata-mata: metade dos times cai a cada rodada  -> divide por 2
-//   apagar dígitos:    o número perde um dígito por vez     -> divide por 10
-// Os dois são O(log n). A conta de baixo mostra por quê: a razão entre eles
-// não cresce com n, fica perto de uma constante (log₂ 10 ≈ 3,32).
-
-int cortes(long long n, int divisor) {
-    int passos = 0;
-    while (n > 1) {
-        n = n / divisor;
-        passos++;
-    }
-    return passos;
-}
-
-int main(void) {
-    long long tamanhos[4] = {1000, 1000000, 1000000000, 1000000000000};
-
-    printf("%14s %8s %9s %7s\n", "n", "por 2", "por 10", "razão");
-    for (int k = 0; k < 4; k++) {
-        long long n = tamanhos[k];
-        int c2 = cortes(n, 2);
-        int c10 = cortes(n, 10);
-        printf("%14lld %8d %9d %7.2f\n", n, c2, c10, (double)c2 / c10);
-    }
-    return 0;
-}
-// Saída:
-//              n    por 2    por 10  razão
-//           1000        9         3    3.00
-//        1000000       19         6    3.17
-//     1000000000       29         9    3.22
-//  1000000000000       39        12    3.25
-//
-// n cresceu um bilhão de vezes e as duas colunas só ganharam uns poucos
-// passos. A razão se aproxima de 3,32: trocar a base só multiplica por uma
-// constante, e a notação O ignora constantes. Por isso se escreve só O(log n).
-```
-
-```bash
-gcc ~/LPEDC/material/A143.c -o ~/LPEDC/material/A143 && ~/LPEDC/material/A143
-```
-
-**Exemplo A144 · A constante grande perde no fim**
-
-```c
-#include <stdio.h>
-
-// Duas bibliotecas de cálculo de frete para n pedidos:
-//   A: faz 100 contas fixas por pedido          -> 100n passos, O(n)
-//   B: compara cada pedido com cada pedido      -> n² passos,   O(n²)
-// Para n pequeno, B ganha. Depois de um ponto, A ganha para sempre.
-
-long biblioteca_a(int n) {
-    long passos = 0;
-    for (int i = 0; i < n; i++) {
-        for (int k = 0; k < 100; k++) {
-            passos++;
-        }
-    }
-    return passos;
-}
-
-long biblioteca_b(int n) {
-    long passos = 0;
-    for (int i = 0; i < n; i++) {
-        for (int j = 0; j < n; j++) {
-            passos++;
-        }
-    }
-    return passos;
-}
-
-int main(void) {
-    int tamanhos[5] = {10, 50, 100, 200, 1000};
-
-    printf("%5s %8s %8s  %s\n", "n", "A: 100n", "B: n^2", "mais rápida");
-    for (int k = 0; k < 5; k++) {
-        int n = tamanhos[k];
-        long a = biblioteca_a(n);
-        long b = biblioteca_b(n);
-        const char *vence = a < b ? "A" : (b < a ? "B" : "empate");
-        printf("%5d %8ld %8ld  %s\n", n, a, b, vence);
-    }
-    return 0;
-}
-// Saída:
-//     n  A: 100n   B: n^2  mais rápida
-//    10     1000      100  B
-//    50     5000     2500  B
-//   100    10000    10000  empate
-//   200    20000    40000  A
-//  1000   100000  1000000  A
-```
-
-```bash
-gcc ~/LPEDC/material/A144.c -o ~/LPEDC/material/A144 && ~/LPEDC/material/A144
-```
+- [`A143.c`](material/A143.c): A base do log não importa
+- [`A144.c`](material/A144.c): A constante grande perde no fim
 
 ### Exercícios
 
@@ -772,28 +555,30 @@ gcc ~/LPEDC/material/E431.c -o ~/LPEDC/material/E431 -lm && ~/LPEDC/material/E43
 
 Você escreveu um laço que acha o maior Pix do dia e testou com três vetores.
 Funcionou nos três. Isso prova que ele acerta **naqueles** três vetores, e
-mais nada. Para ter certeza de que acerta com qualquer entrada, inclusive as
-que você não pensou em testar, é preciso um argumento, e não mais testes.
+mais nada. Para ter certeza de que ele acerta com qualquer entrada, até as
+que você não pensou em testar, mais testes não bastam. Você precisa de um
+argumento.
 
-Pense no caixa da lanchonete. No fim do expediente, troco inicial mais vendas
-tem de bater com o dinheiro da gaveta. Essa conta não vale só no fim: depois
-de **cada** cliente, "gaveta = troco + vendas até agora" continua verdadeira.
-Se em algum momento não bater, você sabe que o erro foi naquele cliente. Um
-laço bem escrito tem uma frase desse tipo. O **invariante de laço** é uma
-relação entre as variáveis que vale **no começo de cada iteração**, logo antes
-do teste do laço. Ele serve para explicar o que o laço faz e para provar que
-o laço está certo (FEOFILOFF, 2009).
+Pense no caixa da lanchonete. No fim do expediente, o troco inicial mais as
+vendas tem de bater com o dinheiro da gaveta. Essa conta não vale só no fim.
+Depois de **cada** cliente, "gaveta = troco + vendas até agora" continua
+verdadeira. Se em algum momento não bater, você sabe que o erro foi naquele
+cliente. Um laço bem escrito tem uma frase desse tipo. O **invariante de
+laço** é uma relação entre as variáveis que vale **no começo de cada
+iteração**, quer dizer, no começo de cada volta, logo antes do teste do laço.
+Ele serve para explicar o que o laço faz e para provar que o laço está certo
+(FEOFILOFF, 2009).
 
 Para escrever invariantes sobre vetores, use a notação `v[0..i-1]`: os
-elementos de índice 0 até i − 1. Quando i vale 0, o trecho é vazio. Com ela,
-o invariante de "achar o maior" fica: **`maior` é um máximo de
+elementos de índice 0 até i − 1. Quando i vale 0, o trecho é vazio. Com essa
+notação, o invariante de "achar o maior" fica: **`maior` é um máximo de
 `v[0..i-1]`** (FEOFILOFF, 2009). A frase diz o que o laço já sabe sobre a
-parte que viu, e não como ele anda. No começo da volta com i = 4, os quatro
-primeiros Pix já foram vistos, e `maior` guarda o maior deles.
+parte que viu. Ela não diz como o laço anda. No começo da volta com i = 4, os
+quatro primeiros Pix já foram vistos, e `maior` guarda o maior deles.
 
-Mostrar que um laço está certo com o invariante tem quatro passos, no mesmo
-espírito de uma prova por indução, que vale para o primeiro caso e passa de
-um caso ao seguinte (CORMEN et al., 2024, cap. 2):
+Para mostrar com o invariante que um laço está certo, você segue quatro
+passos. A ideia é a mesma de uma prova por indução: vale para o primeiro caso
+e passa de um caso para o seguinte (CORMEN et al., 2024, cap. 2):
 
 1. **Início**: o invariante vale antes da primeira volta.
 2. **Manutenção**: se vale no começo de uma volta, vale no começo da seguinte.
@@ -801,31 +586,33 @@ um caso ao seguinte (CORMEN et al., 2024, cap. 2):
    resultado.
 4. **Parada**: uma quantidade inteira, a **variante**, diminui a cada volta.
 
-No laço do maior, com `maior = v[0]` e i = 1, o **início** vale: um elemento
-sozinho é o máximo dele mesmo. Na **manutenção**, se `maior` é o máximo de
-`v[0..i-1]`, a volta compara com `v[i]` e fica com o maior dos dois; agora
-`maior` é o máximo de `v[0..i]`, e o `i++` devolve a frase à forma original.
-No **término**, o teste `i < n` falha com i == n, e o invariante passa a dizer
-"`maior` é um máximo de `v[0..n-1]`", o vetor inteiro: é a resposta.
+Veja os três primeiros no laço do maior. Com `maior = v[0]` e i = 1, o
+**início** vale: um elemento sozinho é o máximo dele mesmo. Na **manutenção**,
+suponha que `maior` é o máximo de `v[0..i-1]`. A volta compara `maior` com
+`v[i]` e fica com o maior dos dois. Agora `maior` é o máximo de `v[0..i]`, e
+o `i++` faz a frase voltar à forma original. No **término**, o teste `i < n`
+falha com i == n. Nesse ponto o invariante diz "`maior` é um máximo de
+`v[0..n-1]`", que é o vetor inteiro. Essa é a resposta.
 
 Os três primeiros passos mostram que, **se** o laço acabar, a resposta está
 certa. O quarto mostra que ele acaba. A **variante** é uma quantidade inteira
-que diminui a cada volta e não pode diminuir para sempre. No laço do maior,
-é n − i: começa em n − 1, perde 1 por volta e chega a 0, e aí o laço para.
+que diminui a cada volta e não pode diminuir para sempre. No laço do maior, a
+variante é n − i. Ela começa em n − 1, perde 1 por volta e chega a 0. Aí o
+laço para.
 
 O mesmo raciocínio melhora a documentação. O comentário de uma função é um
-**contrato**: diz o que ela faz, e não como. "Recebe n ≥ 1 e v; devolve o
-valor de **um** elemento máximo de `v[0..n-1]`" cobre todos os parâmetros,
-diz a restrição (n ≥ 1, porque com o vetor vazio não há máximo) e usa "um"
-porque pode haver empate (FEOFILOFF, 2009). Quem chama a função lê só isso e
-sabe o que esperar.
+**contrato**: diz o que ela faz, e não como faz. Veja este: "Recebe n ≥ 1 e
+v; devolve o valor de **um** elemento máximo de `v[0..n-1]`". Ele fala de
+todos os parâmetros. Ele diz a restrição, n ≥ 1, porque um vetor vazio não tem
+máximo. E usa "um" porque pode haver empate (FEOFILOFF, 2009). Quem chama a
+função lê só isso e sabe o que esperar.
 
 Para conferir um invariante enquanto o programa roda, use o `assert(cond)`,
 de `<assert.h>`. Se `cond` for falsa, ele mostra o arquivo, a linha e a
-condição, e encerra o programa na hora. Compilado com `-DNDEBUG`, o `assert`
-vira nada, e nem a condição é calculada (CPPREFERENCE, s.d.). Por isso você
-pode pôr dentro dele uma conferência lenta, só para teste, que não custa
-nada na versão final.
+condição, e encerra o programa na hora. Se você compilar com `-DNDEBUG`, o
+`assert` vira nada, e nem a condição é calculada (CPPREFERENCE, s.d.). Por
+isso você pode pôr dentro dele uma conferência lenta, só para teste. Na
+versão final ela não custa nada.
 
 > [!WARNING]
 > O erro clássico é o **início**: `int maior = 0;` passa nos testes com
@@ -834,7 +621,7 @@ nada na versão final.
 > o programa precisa fazer, como `assert(fp = fopen(...))`: com `-DNDEBUG`,
 > some.
 
-### Exemplos de uso
+### Exemplo
 
 Os Pix do dia foram 120, 45, 300, 80, 210 e 95. No começo da volta com i = 4, a
 parte verde já foi vista e `maior` (300) é o maior dela:
@@ -842,7 +629,7 @@ parte verde já foi vista e `maior` (300) é o maior dela:
 <p align="center"><img src="material/0073-ideia.svg" alt="Diagrama da ideia: Invariantes de laço e corretude" width="893"></p>
 
 O `assert` transforma o invariante em código. A `eh_maximo` é lenta de
-propósito: confere o invariante pelo caminho ingênuo, só para testar.
+propósito: ela confere o invariante pelo caminho mais simples, só para testar.
 
 ```c
 #include <assert.h>
@@ -909,129 +696,20 @@ Os quatro passos neste laço, com o teste de mesa:
 | 5ª | 5 | ..., 210 | 300 | sim |
 | teste falha | 6 | o vetor todo | 300 | sim, e i == n: é a resposta (**término**) |
 
-**Manutenção**: cada linha sai da anterior do mesmo jeito: a volta compara
-`maior` com `v[i]`, fica com o maior dos dois, e o `i++` devolve o invariante
-à forma original. **Parada**: n − i diminui 1 por volta e o laço acaba em 0.
+**Manutenção**: cada linha sai da anterior do mesmo jeito. A volta compara
+`maior` com `v[i]` e fica com o maior dos dois. Depois o `i++` faz o
+invariante voltar à forma original. **Parada**: n − i diminui 1 por volta e o
+laço acaba em 0.
 
 No fluxograma, o invariante fica na seta que volta ao losango "i < 6?". Toda
 vez que o caminho passa ali, a frase é verdadeira:
 
 <p align="center"><img src="material/0073-fluxograma.svg" alt="Fluxograma: Invariantes de laço e corretude" width="593"></p>
 
-**Exemplo A145 · Dois invariantes no mesmo extrato**
+Mais exemplos para rodar:
 
-```c
-#include <assert.h>
-#include <stdio.h>
-
-// O extrato do mês: saldo inicial e os movimentos (+ entrada, - saída).
-// O laço mantém DUAS frases verdadeiras ao mesmo tempo, no começo de cada
-// volta:
-//   saldo  == inicial + soma de mov[0..i-1]
-//   minimo == o menor saldo visto até agora (o inicial e os saldos depois
-//             de cada movimento de mov[0..i-1])
-// As funções abaixo recalculam tudo do zero, só para conferir.
-
-int soma_ate(const int v[], int i) {
-    int s = 0;
-    for (int k = 0; k < i; k++) {
-        s += v[k];
-    }
-    return s;
-}
-
-int menor_saldo_ate(int inicial, const int v[], int i) {
-    int saldo = inicial, menor = inicial;
-    for (int k = 0; k < i; k++) {
-        saldo += v[k];
-        if (saldo < menor) {
-            menor = saldo;
-        }
-    }
-    return menor;
-}
-
-int main(void) {
-    int inicial = 200;
-    int mov[5] = {150, -320, -80, 500, -60};
-    int n = 5;
-
-    int saldo = inicial;
-    int minimo = inicial; // i = 0: só o saldo inicial foi visto
-    for (int i = 0; i < n; i++) {
-        assert(saldo == inicial + soma_ate(mov, i));
-        assert(minimo == menor_saldo_ate(inicial, mov, i));
-        printf("antes do movimento %d: saldo %4d, mínimo %4d\n", i, saldo, minimo);
-
-        saldo += mov[i];
-        if (saldo < minimo) {
-            minimo = saldo;
-        }
-    }
-    // término: i == n, as duas frases falam do extrato inteiro
-    assert(saldo == inicial + soma_ate(mov, n));
-    assert(minimo == menor_saldo_ate(inicial, mov, n));
-
-    printf("Saldo final: R$ %d\n", saldo);
-    printf("Pior momento do mês: R$ %d\n", minimo);
-    return 0;
-}
-// Saída:
-// antes do movimento 0: saldo  200, mínimo  200
-// antes do movimento 1: saldo  350, mínimo  200
-// antes do movimento 2: saldo   30, mínimo   30
-// antes do movimento 3: saldo  -50, mínimo  -50
-// antes do movimento 4: saldo  450, mínimo  -50
-// Saldo final: R$ 390
-// Pior momento do mês: R$ -50
-//
-// Repare no início: com i = 0 o pedaço mov[0..-1] está vazio, então o saldo
-// é o inicial e o mínimo também. Começar com minimo = 0 quebraria a segunda
-// frase logo antes da primeira volta.
-```
-
-```bash
-gcc ~/LPEDC/material/A145.c -o ~/LPEDC/material/A145 && ~/LPEDC/material/A145
-```
-
-**Exemplo A146 · Fichas e troco: o invariante da divisão**
-
-```c
-#include <assert.h>
-#include <stdio.h>
-
-// Com R$ 47, quantas fichas de R$ 5 dá para comprar, e quanto sobra?
-// É a divisão inteira 47 / 5, feita só com subtrações.
-//
-// Invariante (vale no começo de cada volta): valor == q * ficha + r e r >= 0
-// Variante (garante que o laço termina): r diminui a cada volta.
-int main(void) {
-    int valor = 47, ficha = 5;
-    int q = 0;     // fichas compradas
-    int r = valor; // dinheiro que sobrou
-
-    while (r >= ficha) {
-        assert(valor == q * ficha + r && r >= 0);
-        r = r - ficha;
-        q = q + 1;
-    }
-    // invariante + saída do laço (r < ficha): q é o quociente e r o resto
-    assert(valor == q * ficha + r && r >= 0 && r < ficha);
-
-    printf("%d = %d * %d + %d\n", valor, q, ficha, r);
-    printf("Fichas: %d, troco: R$ %d\n", q, r);
-    printf("Confere com / e %%: %d e %d\n", valor / ficha, valor % ficha);
-    return 0;
-}
-// Saída:
-// 47 = 9 * 5 + 2
-// Fichas: 9, troco: R$ 2
-// Confere com / e %: 9 e 2
-```
-
-```bash
-gcc ~/LPEDC/material/A146.c -o ~/LPEDC/material/A146 && ~/LPEDC/material/A146
-```
+- [`A145.c`](material/A145.c): Dois invariantes no mesmo extrato
+- [`A146.c`](material/A146.c): Fichas e troco: o invariante da divisão
 
 ### Exercícios
 
@@ -1137,25 +815,25 @@ gcc ~/LPEDC/material/E437.c -o ~/LPEDC/material/E437 -lm && ~/LPEDC/material/E43
 
 ### Conceito
 
-Os módulos seguintes constroem listas, pilhas, filas, árvores. Cada uma tem
-dados guardados de um jeito e funções que mexem neles. Se o `main` puder
-mexer direto nos campos, qualquer descuido estraga a estrutura, e qualquer
-mudança no jeito de guardar obriga a reescrever todo programa que a usa. Falta
-uma parede entre quem usa a estrutura e quem a constrói.
+Os módulos seguintes constroem listas, pilhas, filas e árvores. Cada uma tem
+dados guardados de um jeito e funções que mexem neles. Se o `main` puder mexer
+direto nos campos, qualquer descuido estraga a estrutura. E qualquer mudança
+no jeito de guardar obriga você a reescrever todo programa que usa a
+estrutura. Falta uma parede entre quem usa a estrutura e quem a constrói.
 
 Na entrada do estacionamento do shopping há um painel: "VAGAS LIVRES: 3". A
 cancela só abre se houver vaga. Você não sabe se o sistema usa sensor, câmera
 ou planilha, e nem precisa saber. Você usa três "botões": entrar, sair e ver
-quantas vagas sobram. Um **tipo abstrato de dado** (TAD) leva essa ideia ao
-código. É um tipo definido pelas **operações** que oferece, e não pelo modo
-como guarda os dados. Quem usa o tipo, o **cliente**, conhece só as
-operações; quem implementa pode trocar tudo por dentro, desde que as
-operações cumpram o prometido (CELES; RANGEL, 2002).
+quantas vagas sobram. Um **tipo abstrato de dado** (TAD) leva essa ideia para
+o código. É um tipo definido pelas **operações** que oferece, e não pelo modo
+como guarda os dados. Quem usa o tipo se chama **cliente** e conhece só as
+operações. Quem implementa pode trocar tudo por dentro, desde que as
+operações continuem fazendo o que prometeram (CELES; RANGEL, 2002).
 
 No C, essa divisão é física e fica em dois arquivos (CELES; RANGEL, 2002). O
-primeiro é a **interface**, `contador.h`: o contrato. Ele declara o tipo e os
-protótipos das funções, cada um com um comentário dizendo o que entra, o que
-sai e o que pode dar errado. O cliente inclui esse arquivo e não vê mais
+primeiro é a **interface**, `contador.h`. Ela é o contrato. Declara o tipo e
+os protótipos das funções, cada um com um comentário que diz o que entra, o
+que sai e o que pode dar errado. O cliente inclui esse arquivo e não vê mais
 nada:
 
 ```c
@@ -1166,32 +844,32 @@ bool contador_incrementa(Contador *c);
 ```
 
 O segundo é a **implementação**, `contador.c`. Ele define a `struct` com os
-campos e escreve o corpo das funções. Ele também inclui o próprio `.h`, para o
-compilador conferir que cada função bate com o protótipo prometido. O cliente
-nunca inclui o `.c`; ele só é compilado junto (CELES; RANGEL, 2002).
+campos e escreve o corpo das funções. Ele também inclui o próprio `.h`. Assim
+o compilador confere se cada função bate com o protótipo prometido. O cliente
+nunca inclui o `.c`. O `.c` só é compilado junto (CELES; RANGEL, 2002).
 
-Repare na primeira linha do trecho acima. O `.h` diz que existe uma
-`struct contador`, mas não diz quais campos ela tem. Para o cliente, ela é
-um **tipo incompleto**: dá para ter um ponteiro `Contador *`, mas não uma
-variável `Contador`, nem `sizeof(Contador)`, nem `vagas->valor`, porque o
-compilador não sabe o tamanho nem os campos. Esse é o **tipo opaco**, e é ele
-que fecha a porta. Como o cliente não consegue criar a struct, todo TAD opaco
-oferece uma `contador_cria`, que faz o `malloc` lá dentro e devolve o
-ponteiro, e uma `contador_libera`, que faz o `free` (CELES; CERQUEIRA;
-RANGEL, 2016).
+Olhe a primeira linha do trecho acima. O `.h` diz que existe uma
+`struct contador`, mas não diz quais campos ela tem. Para o cliente, ela é um
+**tipo incompleto**. Ele pode ter um ponteiro `Contador *`. Não pode ter uma
+variável `Contador`, nem usar `sizeof(Contador)`, nem escrever `vagas->valor`,
+porque o compilador não sabe o tamanho nem os campos. Esse é o **tipo opaco**,
+e é ele que fecha a porta. Como o cliente não consegue criar a struct, todo
+TAD opaco oferece duas funções: uma `contador_cria`, que faz o `malloc` lá
+dentro e devolve o ponteiro, e uma `contador_libera`, que faz o `free`
+(CELES; CERQUEIRA; RANGEL, 2016).
 
-A porta fechada é o que permite ao TAD cumprir um **invariante**, como no
+Com a porta fechada, o TAD consegue cumprir um **invariante**, como no
 assunto 0073. O contador promete `0 <= valor <= limite` o tempo todo. A
-promessa só vale porque ninguém de fora escreve `vagas->valor = 99`: toda
+promessa só vale porque ninguém de fora escreve `vagas->valor = 99`. Toda
 mudança passa por `contador_incrementa` e `contador_decrementa`, que recusam a
 operação em vez de quebrar a regra.
 
 O `#include` só cola o texto do `.h` no começo do arquivo do cliente. O
-cliente vira um `.o` sem saber o tamanho da struct, e não precisa: ponteiro
-tem sempre o mesmo tamanho. Só o `contador.o` conhece os campos, e o
-**ligador** (*linker*) junta os dois `.o` no executável. Por isso mudar a
-struct exige recompilar só o `contador.c` (KERNIGHAN; RITCHIE, 1989,
-seção 4.5). Essa é a **compilação separada**.
+cliente vira um `.o` sem saber o tamanho da struct. Ele não precisa saber,
+porque ponteiro tem sempre o mesmo tamanho. Só o `contador.o` conhece os
+campos. Depois o **ligador** (*linker*) junta os dois `.o` no executável. Por
+isso, quando a struct muda, você só precisa recompilar o `contador.c`
+(KERNIGHAN; RITCHIE, 1989, seção 4.5). Essa é a **compilação separada**.
 
 Toda estrutura dos módulos 11 a 16 segue o mesmo molde. Para um TAD `x`:
 
@@ -1202,28 +880,29 @@ Toda estrutura dos módulos 11 a 16 segue o mesmo molde. Para um TAD `x`:
    colado duas vezes, `typedef struct x X;` e protótipos com prefixo `x_`,
    cada um com seu contrato.
 3. **`x.c`**: inclui o próprio `"x.h"` e define a `struct x` com o invariante
-   comentado; funções auxiliares internas são `static`, invisíveis fora dele.
+   comentado. As funções auxiliares internas são `static`, quer dizer, não
+   aparecem fora dele.
 4. **Nomes**: `x_cria` (devolve `NULL` se faltar memória), `x_libera` (aceita
-   `NULL`) e verbos no presente: `x_insere`, `x_remove`. Leitura recebe
-   `const X *`.
-5. **Erros**: operação que pode falhar devolve `bool`, com o valor por
+   `NULL`) e verbos no presente: `x_insere`, `x_remove`. Função que só lê
+   recebe `const X *`.
+5. **Erros**: operação que pode falhar devolve `bool` e entrega o valor por
    ponteiro (`bool pilha_desempilha(Pilha *p, int *valor)`). O TAD não
-   imprime erro; o cliente decide o que mostrar.
+   imprime erro. O cliente decide o que mostrar.
 6. **Cliente**: `#include "x.h"` com aspas, guarda só `X *`, confere o `NULL`
    do `_cria` e chama `_libera` no fim.
 
 > [!WARNING]
 > `vagas->valor = 0;` ou `Contador c;` no cliente dá erro de **compilação**
 > (`invalid use of incomplete typedef`): é o tipo opaco funcionando. Não mova
-> a `struct` para o `.h`; se falta uma operação, acrescente uma função. E
+> a `struct` para o `.h`. Se falta uma operação, acrescente uma função. E
 > esquecer o `contador.c` ao compilar à mão dá `undefined reference`, erro do
 > **ligador**.
 
-### Exemplos de uso
+### Exemplo
 
 O estacionamento do shopping tem 3 vagas e o painel só abre a cancela se houver
 vaga. O cliente (o arquivo do `main`) tem só um ponteiro para um bloco no heap
-que não consegue abrir:
+que ele não consegue abrir:
 
 <p align="center"><img src="material/0074-ideia.svg" alt="Diagrama da ideia: TAD: interface (.h) e implementação (.c)" width="870"></p>
 
@@ -1353,109 +1032,10 @@ O cliente fala com o TAD só pelas funções. Quem decide "lotado" é o
 
 <p align="center"><img src="material/0074-fluxograma.svg" alt="Fluxograma: TAD: interface (.h) e implementação (.c)" width="679"></p>
 
-**Exemplo A147 · Duas salas, dois contadores**
+Mais exemplos para rodar:
 
-```c
-#include <stdio.h>
-
-#include "0074-contador.h" // só a interface: a struct está escondida em contador.c
-
-// Na academia, a sala de spinning e a piscina têm lotações diferentes. Cada
-// contador_cria devolve um objeto separado no heap: mexer num não muda o
-// outro. E o TAD recusa o que quebraria a promessa 0 <= valor <= limite.
-int main(void) {
-    Contador *invalido = contador_cria(0); // limite 0: o contrato pede >= 1
-    printf("Sala com 0 lugares: %s\n", invalido == NULL ? "recusada (NULL)" : "criada");
-
-    Contador *spinning = contador_cria(3);
-    Contador *piscina = contador_cria(2);
-    if (spinning == NULL || piscina == NULL) {
-        printf("Sem memória\n");
-        contador_libera(spinning); // aceita NULL
-        contador_libera(piscina);
-        return 1;
-    }
-
-    // 4 alunos para o spinning, 1 para a piscina
-    for (int i = 0; i < 4; i++) {
-        contador_incrementa(spinning);
-    }
-    contador_incrementa(piscina);
-    printf("Spinning %d/%d | Piscina %d/%d\n", contador_valor(spinning),
-           contador_limite(spinning), contador_valor(piscina), contador_limite(piscina));
-
-    // fim da aula: todo mundo sai do spinning, e um a mais tenta sair
-    int saidas = 0;
-    while (contador_decrementa(spinning)) {
-        saidas++;
-    }
-    printf("Saíram %d do spinning; sair da sala vazia: %s\n", saidas,
-           contador_decrementa(spinning) ? "ok" : "negado");
-    printf("Spinning %d/%d | Piscina %d/%d\n", contador_valor(spinning),
-           contador_limite(spinning), contador_valor(piscina), contador_limite(piscina));
-
-    contador_libera(spinning);
-    contador_libera(piscina);
-    return 0;
-}
-// Saída:
-// Sala com 0 lugares: recusada (NULL)
-// Spinning 3/3 | Piscina 1/2
-// Saíram 3 do spinning; sair da sala vazia: negado
-// Spinning 0/3 | Piscina 1/2
-//
-// Compilando à mão, sem o rodar: gcc A147.c contador.c -o a147
-```
-
-```bash
-gcc ~/LPEDC/material/A147.c ~/LPEDC/material/0074-conta.c ~/LPEDC/material/0074-contador.c -o ~/LPEDC/material/A147 && ~/LPEDC/material/A147
-```
-
-**Exemplo A148 · A conta que nunca fica negativa**
-
-```c
-#include <stdbool.h>
-#include <stdio.h>
-
-#include "0074-conta.h"
-
-// Mostra o resultado de uma operação e o saldo em reais.
-void mostra(const Conta *c, const char *operacao, bool deu_certo) {
-    int s = conta_saldo(c);
-    printf("%-6s saldo R$ %3d,%02d  (%s)\n", deu_certo ? "ok" : "negado", s / 100,
-           s % 100, operacao);
-}
-
-int main(void) {
-    Conta *ana = conta_cria("Ana Souza");
-    if (ana == NULL) {
-        printf("Sem memória\n");
-        return 1;
-    }
-    printf("Conta de %s\n", conta_titular(ana));
-
-    mostra(ana, "depósito 150,00", conta_deposita(ana, 15000));
-    mostra(ana, "saque 49,90", conta_saca(ana, 4990));
-    mostra(ana, "saque 200,00", conta_saca(ana, 20000)); // não cobre: negado
-    mostra(ana, "depósito -10,00", conta_deposita(ana, -1000)); // inválido
-    mostra(ana, "saque 100,10", conta_saca(ana, 10010)); // zera certinho
-
-    // ana->saldo = 1000000;  // não compila: o cliente não vê os campos
-    conta_libera(ana);
-    return 0;
-}
-// Saída:
-// Conta de Ana Souza
-// ok     saldo R$ 150,00  (depósito 150,00)
-// ok     saldo R$ 100,10  (saque 49,90)
-// negado saldo R$ 100,10  (saque 200,00)
-// negado saldo R$ 100,10  (depósito -10,00)
-// ok     saldo R$   0,00  (saque 100,10)
-```
-
-```bash
-gcc ~/LPEDC/material/A148.c ~/LPEDC/material/0074-conta.c ~/LPEDC/material/0074-contador.c -o ~/LPEDC/material/A148 && ~/LPEDC/material/A148
-```
+- [`A147.c`](material/A147.c): Duas salas, dois contadores
+- [`A148.c`](material/A148.c): A conta que nunca fica negativa
 
 ### Exercícios
 
@@ -2385,9 +1965,9 @@ ingenuo: Bia Davi Edu (30 comparacoes)
 ordenado: Bia Davi Edu (6 comparacoes)
 ```
 
-Dica: no segundo jeito, `while (i < n && j < m)`; se o `strcmp` der 0,
-imprima e avance os dois; se der negativo, avance `i`; senão, `j`. O
-ingênuo faz sempre **n · m** comparações, O(n · m); o ordenado faz no máximo
+Dica: no segundo jeito, use `while (i < n && j < m)`. Se o `strcmp` der 0,
+imprima e avance os dois. Se der negativo, avance `i`. Senão, avance `j`. O
+ingênuo faz sempre **n · m** comparações, O(n · m). O ordenado faz no máximo
 **n + m**, porque cada comparação avança pelo menos um índice: O(n + m).
 
 </details>
@@ -2408,9 +1988,9 @@ n = 4000: 7998000 passos (razao 4.00)
 previsao para 4 milhoes de linhas: 32 s
 ```
 
-Dica: guarde a contagem anterior numa variável e divida em `double`. Dobrou
-n, os passos (e o tempo) multiplicaram por 4: é **O(n²)**, a regra do dobro
-do E430. Daí 8 × 4 = 32 s.
+Dica: guarde a contagem anterior numa variável e divida em `double`. Quando n
+dobrou, os passos (e o tempo) foram multiplicados por 4. Isso é **O(n²)**, a
+regra do dobro do E430. Por isso 8 × 4 = 32 s.
 
 </details>
 
@@ -2428,9 +2008,9 @@ sequencial: 1000000 comparacoes (achou: -1)
 ```
 
 Dica: a binária usa `ini <= fim` e `meio = ini + (fim - ini) / 2`, e faz
-`(*comp)++` no começo de cada volta. Ela corta pela metade a cada volta e
-2²⁰ = 1.048.576 ≥ 1.000.000, por isso **20**: a tabela de O(log n) contra
-O(n) do assunto 0072, com números de verdade.
+`(*comp)++` no começo de cada volta. Ela corta o vetor pela metade a cada
+volta, e 2²⁰ = 1.048.576 ≥ 1.000.000. Por isso são **20** comparações. É a
+tabela de O(log n) contra O(n) do assunto 0072, com números de verdade.
 
 </details>
 
@@ -2448,9 +2028,9 @@ O(n log n): 12.5 s (log2) e 12.5 s (log10)
 ```
 
 Dica: o tempo novo é `t1 * f(n2) / f(n1)`, com `f(n) = n * n` ou
-`f(n) = n * log(n)`. O O(n²) multiplica por 10² = 100; o O(n log n), por
-10 × 5/4 = 12,5. As duas bases dão o mesmo resultado porque a base do log se
-cancela na divisão.
+`f(n) = n * log(n)`. O O(n²) multiplica por 10² = 100. O O(n log n)
+multiplica por 10 × 5/4 = 12,5. As duas bases dão o mesmo resultado porque a
+base do log se cancela na divisão.
 
 </details>
 
@@ -2464,7 +2044,7 @@ Com `m` começando em n e `soma` em 0, o invariante é
 **soma + (soma dos dígitos de m) == soma dos dígitos de n**. Cada volta passa
 o último dígito de `m` para `soma`, então a igualdade continua valendo. Quando
 `m` chega a 0, a soma dos dígitos de `m` é 0 e `soma` é a resposta. A variante
-é `m`, que cai a cada volta. Para 4096: 4 + 0 + 9 + 6 = **19**.
+é `m`, que diminui a cada volta. Para 4096: 4 + 0 + 9 + 6 = **19**.
 
 </details>
 
@@ -2485,8 +2065,8 @@ volta 4: r = 1594323, b = 43046721, e = 0, r * b^e == 3^13? sim
 3^13 = 1594323 em 4 voltas
 ```
 
-Dica: a potência ingênua (`r *= b` `e` vezes) serve só para conferir; ela é
-O(e). O expoente passa por 13, 6, 3, 1 e 0: cai pela metade a cada volta,
+Dica: a potência ingênua (`r *= b` `e` vezes) serve só para conferir, e é
+O(e). O expoente passa por 13, 6, 3, 1 e 0. Ele cai pela metade a cada volta,
 então o laço rápido é O(log e). Quando `e` chega a 0, `bᵉ` é 1 e o
 invariante diz que `r` é a resposta.
 
@@ -2517,10 +2097,10 @@ tirou a senha 4
 esperando: 1
 ```
 
-Dica: como as senhas saem em sequência, o `.c` nem precisa de vetor: a struct
-guarda a próxima senha a tirar e a próxima a chamar, e quem espera é a
-diferença entre as duas. Nada no `.h` revela isso, então trocar por uma fila
-de verdade (módulo 12) não muda uma linha do `main`.
+Dica: como as senhas saem em sequência, o `.c` nem precisa de vetor. A struct
+guarda a próxima senha a tirar e a próxima a chamar. O número de pessoas
+esperando é a diferença entre as duas. Nada no `.h` mostra isso. Por isso
+trocar por uma fila de verdade (módulo 12) não muda uma linha do `main`.
 
 </details>
 
@@ -2539,11 +2119,11 @@ versao 1: valor 1000, 2000 passos
 versao 2: valor 1000, 501500 passos
 ```
 
-Dica: zere `passos` antes de cada simulação. As duas cumprem o contrato
-(devolvem o mesmo valor), mas a consulta da versão 1 é O(1) e a da versão 2 é
-O(n): o cliente passa de O(n) para O(n²) sem mudar uma linha (1000 +
-1 + 2 + ... + 1000 = 501500). Por isso boas bibliotecas documentam o custo
-junto com o contrato.
+Dica: zere `passos` antes de cada simulação. As duas cumprem o contrato,
+porque devolvem o mesmo valor. Mas a consulta da versão 1 é O(1) e a da
+versão 2 é O(n). Com isso o cliente passa de O(n) para O(n²) sem mudar uma
+linha (1000 + 1 + 2 + ... + 1000 = 501500). Por isso boas bibliotecas
+documentam o custo junto com o contrato.
 
 </details>
 
@@ -2563,9 +2143,9 @@ sem par, n = 1000: 499500 comparacoes
 ```
 
 Dica: o `j` começa em `i + 1` e o `return` sai dos dois laços de uma vez.
-Sem par, todos os n(n − 1)/2 pares são testados: o pior caso é **O(n²)**, e
-essa é a classe que se informa. O `return` antecipado melhora a média, não a
-garantia.
+Quando não há par, a função testa todos os n(n − 1)/2 pares. O pior caso é
+**O(n²)**, e é essa classe que você informa. O `return` antecipado melhora a
+média, não a garantia.
 
 </details>
 
@@ -2577,10 +2157,10 @@ Implemente com contador e confira para n = 10.
 
 <details><summary>Resposta</summary>
 
-Para n = 10: o jeito separado faz **18** comparações; o de pares, **13**
-(1 para o primeiro par e 3 para cada um dos outros 4 pares: 3n/2 − 2). As duas
-são O(n): a notação O não enxerga a diferença, o contador enxerga. Como no
-assunto 0071, a constante importa quando n é fixo.
+Para n = 10, o jeito separado faz **18** comparações e o de pares faz **13**
+(1 para o primeiro par e 3 para cada um dos outros 4 pares: 3n/2 − 2). Os dois
+jeitos são O(n). A notação O não enxerga a diferença, mas o contador enxerga.
+Como no assunto 0071, a constante importa quando n é fixo.
 
 </details>
 
@@ -2618,9 +2198,9 @@ e "nunca": quase sempre derrubam a afirmação.
 <details><summary>Gabarito</summary>
 
 **(B)**. Θ é teto e piso ao mesmo tempo. Como f cresce como n², o teto n³ é
-folgado (C é verdadeira) e o piso n é folgado (D é verdadeira), mas n³ nunca
-serve de piso: f não é Ω(n³), logo não é Θ(n³). Só n² é teto e piso juntos
-(A e E). Veja 0072.
+folgado (C é verdadeira) e o piso n é folgado (D é verdadeira). Mas n³ nunca
+serve de piso: f não é Ω(n³), por isso não é Θ(n³). Só n² é teto e piso
+juntos (A e E). Veja 0072.
 
 </details>
 
@@ -2640,10 +2220,10 @@ IV. A busca binária é, com certeza, mais rápida que a sequencial para qualque
 <details><summary>Gabarito</summary>
 
 **(E)**. I é verdadeira: se a chave está na posição 0, a sequencial para no
-primeiro exame. II é falsa: o que a binária exige é o vetor **ordenado**, não
+primeiro exame. II é falsa: a binária precisa do vetor **ordenado**, não de
 um tamanho especial. III é verdadeira (para n = 1000, são 10 exames no pior
-caso). IV é falsa por causa do "com certeza": se a chave está na posição 0, a
-sequencial acha em 1 comparação, e a binária só chega lá depois de dividir o
+caso). IV é falsa por causa do "com certeza". Se a chave está na posição 0, a
+sequencial acha em 1 comparação. A binária só chega lá depois de dividir o
 vetor várias vezes (perto de log₂ n). Veja os assuntos 0071 e 0072 (e o 0090
 para a busca binária).
 
@@ -2691,10 +2271,10 @@ for (int i = 1; i <= n; i *= 3)
 
 <details><summary>Gabarito</summary>
 
-**(D)**. `i` assume 1, 3, 9, 27 e 81 (o 243 já passa de `n`), e a cada valor
+**(D)**. `i` vale 1, 3, 9, 27 e 81 (o 243 já passa de `n`). Para cada valor,
 o laço de dentro roda `i` vezes: 1 + 3 + 9 + 27 + 81 = 121. É uma soma
-geométrica, dominada pelo último termo, então o custo é Θ(n). A (C) esquece
-o 1 da primeira volta. Veja 0071 e 0072.
+geométrica: o último termo pesa mais que todos os outros juntos, então o
+custo é Θ(n). A (C) esquece o 1 da primeira volta. Veja 0071 e 0072.
 
 </details>
 
@@ -2717,8 +2297,8 @@ não importando o que o laço faz ao terminar.
 
 **(A)**. I e II são as etapas de início, manutenção e término da prova por
 invariante. III é falsa: o invariante `i >= 0` vale em quase todo laço e não
-prova nada. Ele só serve se, no término, junto com a condição de parada,
-levar ao resultado que a função promete. Veja 0073.
+prova nada. Um invariante só serve se, no término, ele e a condição de parada
+juntos levam ao resultado que a função promete. Veja 0073.
 
 </details>
 
@@ -2749,9 +2329,9 @@ int maior(int v[], int n) {
 vetor de `n` posições vai de 0 a `n - 1`). O comportamento é indefinido: com o
 vetor `{3, 9, 4}` e `n = 3`, o AddressSanitizer acusa `heap-buffer-overflow`
 ao ler a quarta posição. A (A) está errada porque `m = v[0]` já faz o
-invariante valer com `i = 1`; começar em 0 quebraria o caso de vetor só de
-negativos. B só repete uma comparação, e E confunde o sentido do `>`. O
-laço correto é `i < n`. Veja 0073 e 0054.
+invariante valer com `i = 1`. Começar com `m` em 0 daria resposta errada num
+vetor só de negativos. A (B) só repete uma comparação, e a (E) confunde o
+sentido do `>`. O laço correto é `i < n`. Veja 0073 e 0054.
 
 </details>
 
@@ -2794,8 +2374,8 @@ tempo ele leva, aproximadamente, para n = 10000?
 
 <details><summary>Gabarito</summary>
 
-**(E)**. O tamanho foi multiplicado por 5, e o custo, que cresce com n²,
-é multiplicado por 5² = 25: 2 s × 25 = 50 s. A (A) seria o raciocínio de um
+**(E)**. O tamanho foi multiplicado por 5. O custo cresce com n², então é
+multiplicado por 5² = 25: 2 s × 25 = 50 s. A (A) seria a conta de um
 algoritmo linear. A (C) esquece de multiplicar pelos 2 s originais. Veja o
 assunto 0072.
 
@@ -2821,8 +2401,8 @@ seu custo, depende da implementação escolhida.
 
 <details><summary>Gabarito</summary>
 
-**(D)**. I, II e IV descrevem o TAD como o curso o usa. III é falsa: com o
-tipo opaco o compilador só conhece o nome, e `p->topo` dá erro de "tipo
+**(D)**. I, II e IV descrevem o TAD do jeito que o curso usa. III é falsa:
+com o tipo opaco o compilador só conhece o nome, e `p->topo` dá erro de "tipo
 incompleto". É isso que protege o invariante da estrutura. Veja o assunto
 0074.
 
@@ -2840,10 +2420,10 @@ número médio de comparações é:
 
 <details><summary>Gabarito</summary>
 
-**(A)**. Achar a chave na posição k custa k comparações, com k de 1 a 100,
-todas igualmente prováveis. A média é (1 + 2 + ... + 100) / 100 = (n + 1) / 2
-= 50,5. O pior caso (100, alternativa E) e o melhor (1) são os
-extremos; a média fica no meio. Veja 0071.
+**(A)**. Achar a chave na posição k custa k comparações, com k de 1 a 100, e
+todas as posições têm a mesma chance. A média é (1 + 2 + ... + 100) / 100 =
+(n + 1) / 2 = 50,5. O pior caso (100, alternativa E) e o melhor (1) são os
+extremos, e a média fica no meio. Veja 0071.
 
 </details>
 

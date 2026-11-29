@@ -1,9 +1,9 @@
 # Módulo 12 · Pilhas e filas
 
-A **pilha** (LIFO) e a **fila** (FIFO), cada uma em vetor e em lista
-encadeada, sempre como **TAD**: o mesmo `.h`, o `.c` trocado por baixo. Depende
-dos módulos 06, 07, 08 e 11 e do TAD (assunto 0074); prepara o 13 (recursão) e o 16
-(busca em largura e em profundidade).
+Este módulo traz a **pilha** (LIFO) e a **fila** (FIFO), cada uma em vetor e
+em lista encadeada. As duas são sempre um **TAD**: o `.h` fica igual e só o
+`.c` muda. Você precisa dos módulos 06, 07, 08 e 11 e do TAD (assunto 0074).
+O módulo prepara o 13 (recursão) e o 16 (busca em largura e em profundidade).
 
 ## O que você vai aprender
 
@@ -12,7 +12,7 @@ dos módulos 06, 07, 08 e 11 e do TAD (assunto 0074); prepara o 13 (recursão) e
 - **parênteses balanceados** e **notação pós-fixa**
 - a **fila** (FIFO) e a **fila circular**, com o `%` dando a volta
 - a **fila encadeada** com ponteiros de início e fim, e os bugs das bordas
-- o **deque**, que usa as duas pontas, e a pegadinha do resto negativo
+- o **deque**, que usa as duas pontas, e o erro do resto negativo
 - uma calculadora que junta tudo: infixa, pós-fixa, resultado
 
 ## Antes de começar
@@ -27,7 +27,7 @@ gcc ~/LPEDC/material/A163.c ~/LPEDC/material/0082-pilha.c -o ~/LPEDC/material/A1
 
 Num exercício, **não** crie funções com os nomes do TAD (`pilha_cria`,
 `fila_insere`...): o ligador acusa definição duplicada. Nos diagramas, verde
-marca o item que sai e cinza a gaveta que virou vaga.
+marca o item que sai e cinza marca a gaveta que virou vaga.
 
 {{indice}}
 
@@ -58,10 +58,10 @@ sequência de `E` (empilha) e `D` (desempilha) usada. Teste com (a) 3 2 1 5 4;
 (d) 5 4 3 2 1: possivel com EEEEEDDDDD
 ```
 
-Para cada número da saída, empilhe os que ainda não entraram até ele aparecer
-no topo e desempilhe. Se o topo é outro número e não sobrou nada para
-empilhar, a saída é impossível. Em (b), depois de saírem 4, 5 e 3, o 2 está em
-cima do 1 e teria que sair antes dele.
+Para cada número da saída, empilhe os que ainda não entraram, até ele
+aparecer no topo. Depois desempilhe. Se o topo é outro número e não sobrou
+nada para empilhar, a saída é impossível. Em (b), depois de saírem 4, 5 e 3,
+o 2 está em cima do 1 e teria que sair antes dele.
 
 </details>
 
@@ -72,8 +72,8 @@ também com `<ul><li>a</li><li>b</li></ul>`.
 <details><summary>Resposta</summary>
 
 Certo, errado, certo. É o verificador do assunto 0084 com palavras no lugar de
-caracteres: ao ler `<nome>`, empilhe o nome (numa pilha de strings
-encadeada, como a do E495); ao ler `</nome>`, desempilhe e compare com
+caracteres. Ao ler `<nome>`, empilhe o nome (numa pilha de strings
+encadeada, como a do E495). Ao ler `</nome>`, desempilhe e compare com
 `strcmp`. No fim, a pilha precisa estar vazia.
 
 </details>
@@ -92,9 +92,9 @@ casos.
 alternando 1000 vezes: 2000 empilhas (soma 500500)
 ```
 
-O contador dá 2000 nos dois casos porque cada item é empilhado duas vezes na
-vida: uma na pilha de entrada e outra na de saída. Uma retirada pode custar
-caro quando a pilha de saída está vazia, mas na média cada operação sai por
+O contador dá 2000 nos dois casos porque cada item é empilhado duas vezes ao
+todo: uma na pilha de entrada e outra na de saída. Uma retirada pode custar
+caro quando a pilha de saída está vazia. Mas, na média, cada operação custa
 O(1).
 
 </details>
@@ -106,11 +106,12 @@ fila já ter dado a volta).
 
 <details><summary>Resposta</summary>
 
-A pegadinha: depois do `realloc`, os itens que deram a volta ficam no lugar
-errado. Com capacidade 4, início 2 e itens nas gavetas 2, 3, 0, 1, dobrar
-para 8 deixa as gavetas 4 a 7 vazias **no meio** da fila. A saída mais simples
-é copiar os `n` itens, na ordem da fila, para um vetor novo a partir da
-gaveta 0 e zerar o `inicio`. A ordem de saída tem que continuar 3 4 5 ... 10.
+O cuidado é este: depois do `realloc`, os itens que deram a volta ficam no
+lugar errado. Com capacidade 4, início 2 e itens nas gavetas 2, 3, 0, 1,
+dobrar para 8 deixa as gavetas 4 a 7 vazias **no meio** da fila. A saída mais
+simples é copiar os `n` itens, na ordem da fila, para um vetor novo a partir
+da gaveta 0. Depois ponha 0 no `inicio`. A ordem de saída tem que continuar
+3 4 5 ... 10.
 
 </details>
 
@@ -133,9 +134,9 @@ Simule minuto a minuto, com um contador de "minutos restantes" por caixa.
 <details><summary>Resposta</summary>
 
 Use uma pilha de **strings** (vetores de char num nó encadeado, ou um vetor
-de `char[64]`). Número: empilha o texto. Operador: desempilha b e a e empilha
-`"(" a " op " b ")"`, montado com `snprintf`. O resultado da expressão vale
-14.
+de `char[64]`). Se leu um número, empilhe o texto. Se leu um operador,
+desempilhe b e a e empilhe `"(" a " op " b ")"`, montado com `snprintf`. O
+resultado da expressão vale 14.
 
 </details>
 
@@ -157,9 +158,9 @@ impossivel: 4 2 3 1
 2 de 24 ordens sao impossiveis
 ```
 
-Para o 4 sair primeiro, os quatro já entraram e o deque ficou 1 2 3. Daí só
-dá para tirar das pontas, 1 ou 3: o 2 está no meio e não pode ser o próximo.
-As duas ordens impossíveis são as que começam com 4 2.
+Para o 4 sair primeiro, os quatro já entraram e o deque ficou 1 2 3. Nesse
+ponto só dá para tirar das pontas, 1 ou 3. O 2 está no meio e não pode ser o
+próximo. As duas ordens impossíveis são as que começam com 4 2.
 
 </details>
 
@@ -168,10 +169,10 @@ pilha para dizer se o número 1234321 é palíndromo. E 123321? E 120?
 
 <details><summary>Resposta</summary>
 
-Sim, sim e não. Tire os dígitos com `% 10` e `/ 10`, colocando cada um na
-fila e na pilha. A fila devolve os dígitos do último para o primeiro (porque
-o `% 10` começa pelas unidades) e a pilha devolve na ordem original; se as
-duas sequências baterem, é palíndromo. 120 dá 0 2 1 contra 1 2 0.
+Sim, sim e não. Tire os dígitos com `% 10` e `/ 10` e ponha cada um na fila e
+na pilha. A fila devolve os dígitos do último para o primeiro, porque o
+`% 10` começa pelas unidades. A pilha devolve na ordem original. Se as duas
+sequências forem iguais, o número é palíndromo. 120 dá 0 2 1 contra 1 2 0.
 
 </details>
 
@@ -183,9 +184,10 @@ Qual é o custo?
 <details><summary>Resposta</summary>
 
 Gire a fila uma volta completa: retire cada item e insira de novo no fim,
-exceto o x, que é descartado. A ordem dos outros se mantém e o custo é
-**O(n)**. Com acesso aos nós seria O(n) também (precisa achar o x), mas sem
-o malloc e o free de cada volta. A fila não foi feita para remover do meio.
+menos o x, que você descarta. A ordem dos outros continua a mesma e o custo é
+**O(n)**. Com acesso aos nós também seria O(n), porque você precisa achar o
+x, mas sem o malloc e o free de cada item. A fila não foi feita para remover
+do meio.
 
 </details>
 
@@ -195,10 +197,10 @@ calcule `A + B * C` e `(A + B) * C`.
 
 <details><summary>Resposta</summary>
 
-**23** e **35**. Na conversão, letra é tratada como número (vai direto para
-a fila), mas guardada com outro código, por exemplo `1000 + (letra - 'A')`.
-Na avaliação, um código `>= 1000` empilha `val[codigo - 1000]`. As
-pós-fixas ficam `A B C * +` e `A B + C *`.
+**23** e **35**. Na conversão, trate a letra como número: ela vai direto para
+a fila. Mas guarde a letra com outro código, por exemplo
+`1000 + (letra - 'A')`. Na avaliação, um código `>= 1000` empilha
+`val[codigo - 1000]`. As pós-fixas ficam `A B C * +` e `A B + C *`.
 
 </details>
 
@@ -335,7 +337,7 @@ void funcaoI(No **prim, int chave) {
 
 <details><summary>Gabarito</summary>
 
-**B.** A função I altera uma cópia de `prim`; a II usa `No **` e empilha certo. Assunto 0083.
+**B.** A função I muda só uma cópia de `prim`. A II usa `No **` e empilha certo. Assunto 0083.
 
 </details>
 
@@ -404,7 +406,7 @@ Dadas as considerações, pode-se dizer sobre as funções funcaoI e funcaoII qu
 
 <details><summary>Gabarito</summary>
 
-**E.** A funcaoII (`No **`) insere no início: serve para lista e pilha, mas a fila insere no fim. Assunto 0086.
+**E.** A funcaoII (`No **`) insere no início. Isso serve para lista e para pilha, mas a fila insere no fim. Assunto 0086.
 
 </details>
 
@@ -427,7 +429,7 @@ Verifica-se que:
 
 <details><summary>Gabarito</summary>
 
-**E.** I, II e IV verdadeiras; III falsa (acesso por índice contra encadeamento). Assunto 0082.
+**E.** I, II e IV são verdadeiras. III é falsa (acesso por índice contra encadeamento). Assunto 0082.
 
 </details>
 
@@ -443,7 +445,7 @@ Dois vetores, v1 e v2, capazes de armazenar N inteiros cada um, estão ordenados
 
 <details><summary>Gabarito</summary>
 
-**A.** A árvore binária de busca em ordem dá v1 e v2 crescentes. Empilhar e desempilhar inverte; alternando começando por v1, v1[i] fica com a posição 2i e v2[i] com a 2i+1 da sequência decrescente: v1[i] ≥ v2[i]. Assunto 0082.
+**A.** A árvore binária de busca percorrida em ordem dá v1 e v2 crescentes. Empilhar e desempilhar inverte a ordem. Alternando a partir de v1, v1[i] fica com a posição 2i e v2[i] com a 2i+1 da sequência decrescente. Por isso v1[i] ≥ v2[i]. Assunto 0082.
 
 </details>
 

@@ -1,22 +1,22 @@
 ## 0088 · Juntando tudo: a calculadora de expressões
 
-No bar do assunto 0084 você escreveu `35 25 + 3 * 4 /` em pós-fixa e a pilha deu 45.
-Só que ninguém digita assim. A pessoa digita `(35 + 25) * 3 / 4` e quer ver
-45. Para fechar o caminho, o programa precisa traduzir a notação infixa da
-escola para a pós-fixa e só então fazer a conta. Este assunto junta tudo o
-que o módulo construiu: uma **fila** e duas **pilhas** trabalhando em duas
-etapas (TENENBAUM; LANGSAM; AUGENSTEIN, 1995, cap. 2).
+No bar do assunto 0084 você escreveu `35 25 + 3 * 4 /` em pós-fixa e a pilha
+deu 45. Só que ninguém digita assim. A pessoa digita `(35 + 25) * 3 / 4` e
+quer ver 45. Para isso, o programa precisa traduzir a notação infixa da
+escola para a pós-fixa e só então fazer a conta. A calculadora usa tudo o que
+o módulo construiu: uma **fila** e duas **pilhas** trabalhando em duas etapas
+(TENENBAUM; LANGSAM; AUGENSTEIN, 1995, cap. 2).
 
 A primeira etapa **converte** a infixa em pós-fixa. O algoritmo se chama
 **pátio de manobras** (*shunting-yard*) e foi criado por Dijkstra para um
-tradutor de Algol (DIJKSTRA, 1961). O nome vem da ferrovia: os vagões de
-número seguem direto pelo trilho principal até a fila de saída, e os vagões
-de operador esperam num desvio, que é uma pilha, até que nenhum operador mais
+tradutor de Algol (DIJKSTRA, 1961). O nome vem da ferrovia. Os vagões de
+número seguem direto pelo trilho principal até a fila de saída. Os vagões de
+operador esperam num desvio, que é uma pilha, até que nenhum operador mais
 forte precise passar na frente deles.
 
-As regras olham um símbolo de cada vez. A precedência é a força do operador:
-`*` e `/` são mais fortes que `+` e `-`, e por isso fazem a conta antes. A
-tabela resume o que fazer com cada tipo de símbolo (FEOFILOFF, 2009):
+As regras olham um símbolo de cada vez. A **precedência** é a força do
+operador: `*` e `/` são mais fortes que `+` e `-`, e por isso fazem a conta
+antes. A tabela diz o que fazer com cada tipo de símbolo (FEOFILOFF, 2009):
 
 | Símbolo lido | O que fazer |
 | --- | --- |
@@ -30,30 +30,30 @@ Com `(35 + 25) * 3 / 4`, a fila de saída termina como `35 25 + 3 * 4 /`. O
 `+` ficou preso entre os parênteses e saiu no `)`. O `*` saiu quando chegou o
 `/`, porque os dois têm a mesma força e o `*` estava antes.
 
-A segunda etapa **avalia** a pós-fixa como no assunto 0084. Os itens saem
-da fila na ordem em que entraram (FIFO) e passam por uma **pilha de
-valores**: número empilha, operador desempilha dois, calcula e empilha o
-resultado (KERNIGHAN; RITCHIE, 1989, seção 4.3). Quando chega o `/`, a pilha
-tem 180 e 4, e a última conta dá 45.
+A segunda etapa **avalia** a pós-fixa, quer dizer, faz a conta, como no
+assunto 0084. Os itens saem da fila na ordem em que entraram (FIFO) e passam
+por uma **pilha de valores**. Número é empilhado. Operador desempilha dois
+números, calcula e empilha o resultado (KERNIGHAN; RITCHIE, 1989, seção 4.3).
+Quando chega o `/`, a pilha tem 180 e 4, e a última conta dá 45.
 
-No meio fica uma fila, e não uma string, porque a etapa 1 produz itens e a
-etapa 2 os consome na mesma ordem em que foram produzidos. Esse é o padrão
-**produtor e consumidor**, e a fila é a estrutura natural para ele. A fila
-também guarda o 35 como um número inteiro, e a avaliação não precisa juntar
-os dígitos de novo.
+Entre as duas etapas fica uma fila, e não uma string. O motivo é que a etapa
+1 produz itens e a etapa 2 usa esses itens na mesma ordem em que foram
+produzidos. Esse é o padrão **produtor e consumidor**, e a fila é a estrutura
+certa para ele. A fila também guarda o 35 como um número inteiro. Assim a
+avaliação não precisa juntar os dígitos de novo.
 
-Resta um detalhe de C. A fila e a pilha do curso só guardam `int`, e a fila
-de saída mistura números e operadores. Como os números da calculadora são
-sempre `>= 0`, os operadores viram **códigos negativos** num `enum` (assunto
+Falta um detalhe de C. A fila e a pilha do curso só guardam `int`, e a fila
+de saída mistura números e operadores. Os números da calculadora são sempre
+`>= 0`. Então os operadores viram **códigos negativos** num `enum` (assunto
 0063): `SOMA = -1`, `SUB = -2` e assim por diante. Na avaliação, `t >= 0` é
 número e `t < 0` é operador. A alternativa seria uma `struct` com uma
 etiqueta que diz o tipo do item. O nome dos tipos não atrapalha: `No` e
 `NoFila` podiam até ser iguais em arquivos separados, porque tipo não tem
-ligação. O conflito só aparece entre **funções** de mesmo nome, e por isso
-cada TAD prefixa as suas com `pilha_` ou `fila_`.
+ligação. O conflito só aparece entre **funções** de mesmo nome. Por isso cada
+TAD põe um prefixo nas suas, `pilha_` ou `fila_`.
 
-A calculadora inteira é **O(n)** para uma expressão de n símbolos: cada
-símbolo entra e sai da fila uma vez, e de cada pilha no máximo uma vez.
+A calculadora inteira é **O(n)** para uma expressão de n símbolos, porque
+cada símbolo entra e sai da fila uma vez, e de cada pilha no máximo uma vez.
 
 > [!WARNING]
 > O "maior **ou igual**" muda o resultado. Só com "maior", `8 - 3 - 2` vira
@@ -63,13 +63,14 @@ símbolo entra e sai da fila uma vez, e de cada pilha no máximo uma vez.
 {{exemplo}}
 
 A conta do bar, digitada como `(35 + 25) * 3 / 4`. A fila de saída fica
-`35 25 + 3 * 4 /`; quando chega o `/`, a pilha de valores tem 180 e 4, e a
+`35 25 + 3 * 4 /`. Quando chega o `/`, a pilha de valores tem 180 e 4, e a
 última conta dá 45:
 
 {{ideia}}
 
-A pasta tem o `pilha.c` do assunto 0083 e o `fila.c` do assunto 0086, cada um com o seu `.h`; o
-comando do exemplo compila os dois `.c` junto com o programa:
+A pasta tem o `pilha.c` do assunto 0083 e o `fila.c` do assunto 0086, cada um
+com o seu `.h`. O comando do exemplo compila os dois `.c` junto com o
+programa:
 
 ```c
 #include <stdbool.h>
@@ -181,7 +182,7 @@ int main(void) {
 // Resultado: 12
 ```
 
-As perguntas de erro só aparecem na avaliação, que é quando a falta de operando
-e a divisão por zero se revelam:
+As perguntas de erro só aparecem na avaliação. É nela que a falta de operando
+e a divisão por zero aparecem:
 
 {{fluxograma}}

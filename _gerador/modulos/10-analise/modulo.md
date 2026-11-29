@@ -1,23 +1,23 @@
 # Módulo 10 · Pensar como cientista da computação
 
-Três ideias que atravessam o resto do curso: **medir o custo** contando passos
-e resumindo o crescimento na notação O, **provar que está certo** com
-invariantes de laço e **esconder os detalhes** num tipo abstrato de dado.
-Depende de funções, vetores, ponteiros, `malloc` e `struct` (módulos 04 a 08);
-prepara os módulos 11 a 16.
+Três ideias que você vai usar no resto do curso. **Medir o custo**: contar
+passos e resumir o crescimento na notação O. **Provar que está certo**, com
+invariantes de laço. **Esconder os detalhes** num tipo abstrato de dado. Você
+precisa de funções, vetores, ponteiros, `malloc` e `struct` (módulos 04 a 08).
+Este módulo prepara os módulos 11 a 16.
 
 ## O que você vai aprender
 
 - medir a **eficiência** contando passos: melhor, pior e caso médio
 - ler e escrever a **notação O**: O(1), O(log n), O(n), O(n log n) e O(n²), e por que constantes somem
-- enunciar **invariantes de laço** e usá-los para provar um laço (e achar bugs)
+- escrever **invariantes de laço** e usar cada um para provar que um laço está certo (e achar bugs)
 - montar um **tipo abstrato de dado** com interface (`.h`), implementação (`.c`) e tipo opaco: o padrão dos próximos módulos
 
 ## Antes de começar
 
 Mude o n, troque os dados e quebre um invariante de propósito para ver o
 `assert` disparar. Nos desenhos de custo, verde é o que continua leve e
-vermelho, o que explodiu. Os contadores medem passos, não segundos.
+vermelho é o que explodiu. Os contadores medem passos, não segundos.
 
 - `<assert.h>`: `assert(condicao)` para o programa se a condição for falsa.
 - **arquivos de apoio**: no assunto 0074, a pasta tem `contador.h`, `contador.c`,
@@ -56,9 +56,9 @@ ingenuo: Bia Davi Edu (30 comparacoes)
 ordenado: Bia Davi Edu (6 comparacoes)
 ```
 
-Dica: no segundo jeito, `while (i < n && j < m)`; se o `strcmp` der 0,
-imprima e avance os dois; se der negativo, avance `i`; senão, `j`. O
-ingênuo faz sempre **n · m** comparações, O(n · m); o ordenado faz no máximo
+Dica: no segundo jeito, use `while (i < n && j < m)`. Se o `strcmp` der 0,
+imprima e avance os dois. Se der negativo, avance `i`. Senão, avance `j`. O
+ingênuo faz sempre **n · m** comparações, O(n · m). O ordenado faz no máximo
 **n + m**, porque cada comparação avança pelo menos um índice: O(n + m).
 
 </details>
@@ -79,9 +79,9 @@ n = 4000: 7998000 passos (razao 4.00)
 previsao para 4 milhoes de linhas: 32 s
 ```
 
-Dica: guarde a contagem anterior numa variável e divida em `double`. Dobrou
-n, os passos (e o tempo) multiplicaram por 4: é **O(n²)**, a regra do dobro
-do E430. Daí 8 × 4 = 32 s.
+Dica: guarde a contagem anterior numa variável e divida em `double`. Quando n
+dobrou, os passos (e o tempo) foram multiplicados por 4. Isso é **O(n²)**, a
+regra do dobro do E430. Por isso 8 × 4 = 32 s.
 
 </details>
 
@@ -99,9 +99,9 @@ sequencial: 1000000 comparacoes (achou: -1)
 ```
 
 Dica: a binária usa `ini <= fim` e `meio = ini + (fim - ini) / 2`, e faz
-`(*comp)++` no começo de cada volta. Ela corta pela metade a cada volta e
-2²⁰ = 1.048.576 ≥ 1.000.000, por isso **20**: a tabela de O(log n) contra
-O(n) do assunto 0072, com números de verdade.
+`(*comp)++` no começo de cada volta. Ela corta o vetor pela metade a cada
+volta, e 2²⁰ = 1.048.576 ≥ 1.000.000. Por isso são **20** comparações. É a
+tabela de O(log n) contra O(n) do assunto 0072, com números de verdade.
 
 </details>
 
@@ -119,9 +119,9 @@ O(n log n): 12.5 s (log2) e 12.5 s (log10)
 ```
 
 Dica: o tempo novo é `t1 * f(n2) / f(n1)`, com `f(n) = n * n` ou
-`f(n) = n * log(n)`. O O(n²) multiplica por 10² = 100; o O(n log n), por
-10 × 5/4 = 12,5. As duas bases dão o mesmo resultado porque a base do log se
-cancela na divisão.
+`f(n) = n * log(n)`. O O(n²) multiplica por 10² = 100. O O(n log n)
+multiplica por 10 × 5/4 = 12,5. As duas bases dão o mesmo resultado porque a
+base do log se cancela na divisão.
 
 </details>
 
@@ -135,7 +135,7 @@ Com `m` começando em n e `soma` em 0, o invariante é
 **soma + (soma dos dígitos de m) == soma dos dígitos de n**. Cada volta passa
 o último dígito de `m` para `soma`, então a igualdade continua valendo. Quando
 `m` chega a 0, a soma dos dígitos de `m` é 0 e `soma` é a resposta. A variante
-é `m`, que cai a cada volta. Para 4096: 4 + 0 + 9 + 6 = **19**.
+é `m`, que diminui a cada volta. Para 4096: 4 + 0 + 9 + 6 = **19**.
 
 </details>
 
@@ -156,8 +156,8 @@ volta 4: r = 1594323, b = 43046721, e = 0, r * b^e == 3^13? sim
 3^13 = 1594323 em 4 voltas
 ```
 
-Dica: a potência ingênua (`r *= b` `e` vezes) serve só para conferir; ela é
-O(e). O expoente passa por 13, 6, 3, 1 e 0: cai pela metade a cada volta,
+Dica: a potência ingênua (`r *= b` `e` vezes) serve só para conferir, e é
+O(e). O expoente passa por 13, 6, 3, 1 e 0. Ele cai pela metade a cada volta,
 então o laço rápido é O(log e). Quando `e` chega a 0, `bᵉ` é 1 e o
 invariante diz que `r` é a resposta.
 
@@ -188,10 +188,10 @@ tirou a senha 4
 esperando: 1
 ```
 
-Dica: como as senhas saem em sequência, o `.c` nem precisa de vetor: a struct
-guarda a próxima senha a tirar e a próxima a chamar, e quem espera é a
-diferença entre as duas. Nada no `.h` revela isso, então trocar por uma fila
-de verdade (módulo 12) não muda uma linha do `main`.
+Dica: como as senhas saem em sequência, o `.c` nem precisa de vetor. A struct
+guarda a próxima senha a tirar e a próxima a chamar. O número de pessoas
+esperando é a diferença entre as duas. Nada no `.h` mostra isso. Por isso
+trocar por uma fila de verdade (módulo 12) não muda uma linha do `main`.
 
 </details>
 
@@ -210,11 +210,11 @@ versao 1: valor 1000, 2000 passos
 versao 2: valor 1000, 501500 passos
 ```
 
-Dica: zere `passos` antes de cada simulação. As duas cumprem o contrato
-(devolvem o mesmo valor), mas a consulta da versão 1 é O(1) e a da versão 2 é
-O(n): o cliente passa de O(n) para O(n²) sem mudar uma linha (1000 +
-1 + 2 + ... + 1000 = 501500). Por isso boas bibliotecas documentam o custo
-junto com o contrato.
+Dica: zere `passos` antes de cada simulação. As duas cumprem o contrato,
+porque devolvem o mesmo valor. Mas a consulta da versão 1 é O(1) e a da
+versão 2 é O(n). Com isso o cliente passa de O(n) para O(n²) sem mudar uma
+linha (1000 + 1 + 2 + ... + 1000 = 501500). Por isso boas bibliotecas
+documentam o custo junto com o contrato.
 
 </details>
 
@@ -234,9 +234,9 @@ sem par, n = 1000: 499500 comparacoes
 ```
 
 Dica: o `j` começa em `i + 1` e o `return` sai dos dois laços de uma vez.
-Sem par, todos os n(n − 1)/2 pares são testados: o pior caso é **O(n²)**, e
-essa é a classe que se informa. O `return` antecipado melhora a média, não a
-garantia.
+Quando não há par, a função testa todos os n(n − 1)/2 pares. O pior caso é
+**O(n²)**, e é essa classe que você informa. O `return` antecipado melhora a
+média, não a garantia.
 
 </details>
 
@@ -248,10 +248,10 @@ Implemente com contador e confira para n = 10.
 
 <details><summary>Resposta</summary>
 
-Para n = 10: o jeito separado faz **18** comparações; o de pares, **13**
-(1 para o primeiro par e 3 para cada um dos outros 4 pares: 3n/2 − 2). As duas
-são O(n): a notação O não enxerga a diferença, o contador enxerga. Como no
-assunto 0071, a constante importa quando n é fixo.
+Para n = 10, o jeito separado faz **18** comparações e o de pares faz **13**
+(1 para o primeiro par e 3 para cada um dos outros 4 pares: 3n/2 − 2). Os dois
+jeitos são O(n). A notação O não enxerga a diferença, mas o contador enxerga.
+Como no assunto 0071, a constante importa quando n é fixo.
 
 </details>
 
@@ -290,9 +290,9 @@ e "nunca": quase sempre derrubam a afirmação.
 <details><summary>Gabarito</summary>
 
 **(B)**. Θ é teto e piso ao mesmo tempo. Como f cresce como n², o teto n³ é
-folgado (C é verdadeira) e o piso n é folgado (D é verdadeira), mas n³ nunca
-serve de piso: f não é Ω(n³), logo não é Θ(n³). Só n² é teto e piso juntos
-(A e E). Veja 0072.
+folgado (C é verdadeira) e o piso n é folgado (D é verdadeira). Mas n³ nunca
+serve de piso: f não é Ω(n³), por isso não é Θ(n³). Só n² é teto e piso
+juntos (A e E). Veja 0072.
 
 </details>
 
@@ -312,10 +312,10 @@ IV. A busca binária é, com certeza, mais rápida que a sequencial para qualque
 <details><summary>Gabarito</summary>
 
 **(E)**. I é verdadeira: se a chave está na posição 0, a sequencial para no
-primeiro exame. II é falsa: o que a binária exige é o vetor **ordenado**, não
+primeiro exame. II é falsa: a binária precisa do vetor **ordenado**, não de
 um tamanho especial. III é verdadeira (para n = 1000, são 10 exames no pior
-caso). IV é falsa por causa do "com certeza": se a chave está na posição 0, a
-sequencial acha em 1 comparação, e a binária só chega lá depois de dividir o
+caso). IV é falsa por causa do "com certeza". Se a chave está na posição 0, a
+sequencial acha em 1 comparação. A binária só chega lá depois de dividir o
 vetor várias vezes (perto de log₂ n). Veja os assuntos 0071 e 0072 (e o 0090
 para a busca binária).
 
@@ -363,10 +363,10 @@ for (int i = 1; i <= n; i *= 3)
 
 <details><summary>Gabarito</summary>
 
-**(D)**. `i` assume 1, 3, 9, 27 e 81 (o 243 já passa de `n`), e a cada valor
+**(D)**. `i` vale 1, 3, 9, 27 e 81 (o 243 já passa de `n`). Para cada valor,
 o laço de dentro roda `i` vezes: 1 + 3 + 9 + 27 + 81 = 121. É uma soma
-geométrica, dominada pelo último termo, então o custo é Θ(n). A (C) esquece
-o 1 da primeira volta. Veja 0071 e 0072.
+geométrica: o último termo pesa mais que todos os outros juntos, então o
+custo é Θ(n). A (C) esquece o 1 da primeira volta. Veja 0071 e 0072.
 
 </details>
 
@@ -389,8 +389,8 @@ não importando o que o laço faz ao terminar.
 
 **(A)**. I e II são as etapas de início, manutenção e término da prova por
 invariante. III é falsa: o invariante `i >= 0` vale em quase todo laço e não
-prova nada. Ele só serve se, no término, junto com a condição de parada,
-levar ao resultado que a função promete. Veja 0073.
+prova nada. Um invariante só serve se, no término, ele e a condição de parada
+juntos levam ao resultado que a função promete. Veja 0073.
 
 </details>
 
@@ -421,9 +421,9 @@ int maior(int v[], int n) {
 vetor de `n` posições vai de 0 a `n - 1`). O comportamento é indefinido: com o
 vetor `{3, 9, 4}` e `n = 3`, o AddressSanitizer acusa `heap-buffer-overflow`
 ao ler a quarta posição. A (A) está errada porque `m = v[0]` já faz o
-invariante valer com `i = 1`; começar em 0 quebraria o caso de vetor só de
-negativos. B só repete uma comparação, e E confunde o sentido do `>`. O
-laço correto é `i < n`. Veja 0073 e 0054.
+invariante valer com `i = 1`. Começar com `m` em 0 daria resposta errada num
+vetor só de negativos. A (B) só repete uma comparação, e a (E) confunde o
+sentido do `>`. O laço correto é `i < n`. Veja 0073 e 0054.
 
 </details>
 
@@ -466,8 +466,8 @@ tempo ele leva, aproximadamente, para n = 10000?
 
 <details><summary>Gabarito</summary>
 
-**(E)**. O tamanho foi multiplicado por 5, e o custo, que cresce com n²,
-é multiplicado por 5² = 25: 2 s × 25 = 50 s. A (A) seria o raciocínio de um
+**(E)**. O tamanho foi multiplicado por 5. O custo cresce com n², então é
+multiplicado por 5² = 25: 2 s × 25 = 50 s. A (A) seria a conta de um
 algoritmo linear. A (C) esquece de multiplicar pelos 2 s originais. Veja o
 assunto 0072.
 
@@ -493,8 +493,8 @@ seu custo, depende da implementação escolhida.
 
 <details><summary>Gabarito</summary>
 
-**(D)**. I, II e IV descrevem o TAD como o curso o usa. III é falsa: com o
-tipo opaco o compilador só conhece o nome, e `p->topo` dá erro de "tipo
+**(D)**. I, II e IV descrevem o TAD do jeito que o curso usa. III é falsa:
+com o tipo opaco o compilador só conhece o nome, e `p->topo` dá erro de "tipo
 incompleto". É isso que protege o invariante da estrutura. Veja o assunto
 0074.
 
@@ -512,10 +512,10 @@ número médio de comparações é:
 
 <details><summary>Gabarito</summary>
 
-**(A)**. Achar a chave na posição k custa k comparações, com k de 1 a 100,
-todas igualmente prováveis. A média é (1 + 2 + ... + 100) / 100 = (n + 1) / 2
-= 50,5. O pior caso (100, alternativa E) e o melhor (1) são os
-extremos; a média fica no meio. Veja 0071.
+**(A)**. Achar a chave na posição k custa k comparações, com k de 1 a 100, e
+todas as posições têm a mesma chance. A média é (1 + 2 + ... + 100) / 100 =
+(n + 1) / 2 = 50,5. O pior caso (100, alternativa E) e o melhor (1) são os
+extremos, e a média fica no meio. Veja 0071.
 
 </details>
 

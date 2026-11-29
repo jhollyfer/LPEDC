@@ -3,20 +3,19 @@
 No extrato do Pix, cada transferência nova aparece no topo, e as antigas
 descem. No vetor dinâmico do assunto 0075, pôr um item na posição 0 obriga
 todos os outros a andarem uma casa, O(n) a cada Pix. E quando o vetor enche,
-o `realloc` copia tudo. A lista encadeada troca o vetor por peças soltas, e
-inserir na frente passa a custar sempre o mesmo, com 4 itens ou com 4
-milhões.
+o `realloc` copia tudo. A lista encadeada troca o vetor por peças soltas. Com
+ela, inserir na frente custa sempre o mesmo, com 4 itens ou com 4 milhões.
 
 Pense numa caça ao tesouro. Cada pista está num lugar diferente da cidade e
-traz o endereço da próxima; a última diz "fim". Ninguém precisa que as pistas
-fiquem lado a lado, só que cada uma saiba onde está a seguinte. Uma **lista
+traz o endereço da próxima. A última diz "fim". As pistas não precisam ficar
+lado a lado. Basta cada uma saber onde está a seguinte. Uma **lista
 encadeada**, que o Cormen chama de **lista ligada**, guarda cada item num
 pedaço separado de memória, o **nó**. Cada nó traz o valor e o endereço do
 próximo nó, e o último aponta para `NULL` (FEOFILOFF, 2009, cap. 4).
 
-A lista inteira é representada pelo endereço do primeiro nó, o **início**
-(no Cormen, `L.head`). Com ele você chega a todos os outros, seguindo as
-setas. A lista vazia é `inicio == NULL`: não há primeiro nó
+Para representar a lista inteira, basta o endereço do primeiro nó, o
+**início** (no Cormen, `L.head`). Com ele você chega a todos os outros,
+seguindo as setas. A lista vazia é `inicio == NULL`: não há primeiro nó
 (CORMEN et al., 2024, cap. 10).
 
 O nó é uma struct com um detalhe novo: um dos campos aponta para outro nó do
@@ -30,39 +29,46 @@ typedef struct no {
 ```
 
 Uma struct não pode conter a si mesma, porque teria tamanho infinito: o nó
-teria um nó dentro, que teria outro, e assim por diante. Mas pode conter um
-**ponteiro** para a própria struct, porque um ponteiro tem tamanho fixo, 8
-bytes em 64 bits, aponte para o que apontar (KERNIGHAN; RITCHIE, 1989). Por
-isso o campo é `struct no *prox`, com o nome completo da struct: dentro das
+teria um nó dentro, que teria outro, e assim por diante. Mas ela pode conter
+um **ponteiro** para a própria struct. Um ponteiro tem tamanho fixo, 8 bytes
+em 64 bits, não importa para o que aponte (KERNIGHAN; RITCHIE, 1989). Por
+isso o campo é `struct no *prox`, com o nome completo da struct. Dentro das
 chaves, o apelido `No` ainda não existe.
 
-Cada nó vem de um `malloc` separado e cai onde o heap tiver espaço. Os
-endereços ficam fora de ordem, e a ordem da lista está só nas setas. A
-consequência é que não existe `lista[2]`: para chegar ao terceiro nó, você
-parte do início e segue duas setas (CELES; RANGEL, 2002). Ler a posição `i`,
-que no vetor era O(1), aqui custa O(i).
+Cada nó é criado por um `malloc` próprio. Por isso os nós ficam espalhados
+pela memória, em qualquer ordem. O que diz quem vem depois de quem são só as
+setas. Então não dá para escrever `lista[2]`: para chegar ao terceiro nó,
+você começa no primeiro e segue duas setas (CELES; RANGEL, 2002). No vetor,
+ler a posição `i` custa O(1), porque é uma conta de endereço. Na lista custa
+O(i), porque você precisa passar por todos os nós que vêm antes.
 
-Três operações formam a base. **Inserir no início** cria o nó com `malloc`,
-põe o valor, aponta o `prox` dele para o antigo início e devolve o novo nó,
-que passa a ser o início. São sempre os mesmos passos, sem andar pela lista:
-O(1) (CELES; RANGEL, 2002). Quem chama precisa guardar o retorno, com
+Três operações formam a base. A primeira é **inserir no início**:
+
+1. Crie o nó com `malloc`.
+2. Ponha o valor nele.
+3. Aponte o `prox` dele para o antigo início.
+4. Devolva o novo nó, que passa a ser o início.
+
+São sempre os mesmos passos, sem andar pela lista, então o custo é O(1)
+(CELES; RANGEL, 2002). Quem chama precisa guardar o retorno, com
 `inicio = lista_insere_inicio(inicio, 20);`.
 
-**Percorrer** usa um ponteiro auxiliar `p` que começa no início e anda de nó
-em nó: `for (p = inicio; p != NULL; p = p->prox)`. Esse é o "for de lista",
-que você vai escrever em quase toda função do módulo. A cada volta, `p->valor`
-é o valor do nó atual; quando `p` vira `NULL`, a lista acabou (FEOFILOFF,
-2009, cap. 4).
+A segunda é **percorrer**, quer dizer, passar por todos os nós. Você usa um
+ponteiro auxiliar `p` que começa no início e anda de nó em nó:
+`for (p = inicio; p != NULL; p = p->prox)`. Esse é o "for de lista", que você
+vai escrever em quase toda função do módulo. A cada volta, `p->valor` é o
+valor do nó atual. Quando `p` vira `NULL`, a lista acabou (FEOFILOFF, 2009,
+cap. 4).
 
-**Liberar** pede um `free` por nó, porque cada nó veio de um `malloc`. O
-cuidado está na ordem: guarde `p->prox` numa variável **antes** de chamar
-`free(p)`, porque depois do `free` o nó não existe mais e ler o campo dele é
-ler memória devolvida (CELES; RANGEL, 2002).
+A terceira é **liberar**. Cada nó veio de um `malloc`, então você precisa de
+um `free` por nó. O cuidado está na ordem: guarde `p->prox` numa variável
+**antes** de chamar `free(p)`. Depois do `free` o nó não existe mais, e ler
+o campo dele é ler memória que já foi devolvida (CELES; RANGEL, 2002).
 
-Inserir no **fim** é outra história. Guardando só o início, é preciso andar
-até o último nó, O(n). Guardando também um ponteiro para o último, vira O(1);
-os assuntos 0079 e 0086 fazem isso. O nó ocupa 16 bytes em 64 bits: 4 do
-`int`, 4 de preenchimento para alinhar o ponteiro e 8 do ponteiro.
+Inserir no **fim** custa mais. Se você guarda só o início, precisa andar até
+o último nó, O(n). Se guarda também um ponteiro para o último, inserir no fim
+vira O(1). Os assuntos 0079 e 0086 fazem isso. O nó ocupa 16 bytes em 64
+bits: 4 do `int`, 4 de preenchimento para alinhar o ponteiro e 8 do ponteiro.
 
 > [!WARNING]
 > `lista_insere_inicio(inicio, 20);` sem o `inicio =` na frente compila sem
@@ -122,7 +128,7 @@ int main(void) {
 // 4 Pix, total R$ 155
 ```
 
-O laço pergunta "ainda tem nó?" antes de cada passo; o `p` vai do 80 ao 20,
+O laço pergunta "ainda tem nó?" antes de cada passo. O `p` vai do 80 ao 20,
 vira `NULL` e o laço para com total R$ 155:
 
 {{fluxograma}}

@@ -1,21 +1,21 @@
 ## 0085 · Fila
 
-A pilha atende o mais recente primeiro, e isso é justo para o "desfazer", mas
-seria um desastre na lotérica. Lá você pega a senha 35 e espera; quem chegou
-antes é atendido antes, e a senha 40, recém-saída da maquininha, espera todo
-mundo da frente. Para guardar dados nessa ordem, você precisa de outra
-estrutura: uma que entregue o item mais **antigo**.
+A pilha atende o mais recente primeiro. Isso é justo para o "desfazer", mas
+seria um desastre na lotérica. Lá você pega a senha 35 e espera. Quem chegou
+antes é atendido antes, e a senha 40, que acabou de sair da maquininha,
+espera todo mundo da frente. Para guardar dados nessa ordem, você precisa de
+outra estrutura: uma que entregue o item mais **antigo**.
 
 Essa estrutura é a **fila** (*queue*). O item novo entra pelo **fim** e o
 próximo a sair está no **início**, como na fila do banco. O primeiro a entrar
-é o primeiro a sair: a sigla é **FIFO**, do inglês *first in, first out*, o
+é o primeiro a sair. A sigla é **FIFO**, do inglês *first in, first out*, o
 contrário do LIFO da pilha (FEOFILOFF, 2009). No Cormen, inserir se chama
 ENQUEUE e retirar se chama DEQUEUE (CORMEN et al., 2024, cap. 10).
 
-Como TAD, a fila tem a mesma cara da pilha do assunto 0082: inserir no fim, retirar
-do início, olhar quem é o próximo sem tirar e perguntar se está vazia (CELES;
-RANGEL, 2002). O valor retirado sai por ponteiro, e o `bool` diz se a
-operação deu certo:
+Como TAD, a fila se parece com a pilha do assunto 0082. As operações são
+inserir no fim, retirar do início, olhar quem é o próximo sem tirar e
+perguntar se está vazia (CELES; RANGEL, 2002). O valor retirado sai por
+ponteiro, e o `bool` diz se a operação deu certo:
 
 ```c
 typedef struct fila Fila; // tipo opaco: os campos ficam no fila.c
@@ -29,35 +29,35 @@ bool fila_retira(Fila *f, int *valor);          // sai do início: false se vazi
 bool fila_primeiro(const Fila *f, int *valor);  // olha quem é o próximo, sem tirar
 ```
 
-Guardar a fila num vetor parece simples e esconde um problema. A pilha mexe
-numa ponta só; a fila mexe nas duas. Se o início fica sempre em `itens[0]`,
+Guardar a fila num vetor parece simples, mas tem um problema. A pilha mexe
+numa ponta só, e a fila mexe nas duas. Se o início fica sempre em `itens[0]`,
 cada retirada obriga a empurrar todos os itens uma casa para a frente, e isso
 custa O(n). Se você não empurra e só avança o índice do início, a fila anda
-para a direita e bate no fim do vetor com as primeiras gavetas vazias
-(TENENBAUM; LANGSAM; AUGENSTEIN, 1995, cap. 4).
+para a direita. Ela bate no fim do vetor enquanto as primeiras gavetas estão
+vazias (TENENBAUM; LANGSAM; AUGENSTEIN, 1995, cap. 4).
 
 A saída é a **fila circular**: quando o índice passa da última gaveta, ele
 volta à gaveta 0, como os ponteiros de um relógio voltam ao 12. Você guarda o
 **início** (a gaveta do próximo a sair) e o número de itens `n`. A próxima
-vaga é `(inicio + n) % CAPACIDADE`: o resto da divisão faz a volta sozinho
+vaga é `(inicio + n) % CAPACIDADE`. O resto da divisão faz a volta sozinho
 (CELES; RANGEL, 2002). Com 8 gavetas, depois da 7 vem `(7 + 1) % 8 = 0`.
-Retirar lê `itens[inicio]` e avança o início da mesma forma, com
+Para retirar, leia `itens[inicio]` e avance o início do mesmo jeito, com
 `(inicio + 1) % CAPACIDADE`.
 
-Guardar `n`, em vez de um índice de fim, tem motivo. Com só `inicio` e `fim`, a
-fila vazia e a fila cheia ficam com a mesma cara: nas duas, `inicio == fim`.
+Há um motivo para guardar `n` em vez de um índice de fim. Com só `inicio` e
+`fim`, a fila vazia e a fila cheia ficam iguais: nas duas, `inicio == fim`.
 Há duas saídas. A primeira é guardar `n`, como este curso faz. A segunda é
-**sacrificar uma gaveta** e declarar a fila cheia quando
-`(fim + 1) % CAPACIDADE == inicio`, de modo que cabem 7 itens em 8 gavetas.
-O Cormen usa a segunda, com `Q.head` e `Q.tail` (a próxima vaga): num vetor
-de n posições, a fila guarda no máximo n − 1 itens (CORMEN et al., 2024,
+**sacrificar uma gaveta**: você diz que a fila está cheia quando
+`(fim + 1) % CAPACIDADE == inicio`, e então cabem 7 itens em 8 gavetas. O
+Cormen usa a segunda, com `Q.head` e `Q.tail` (a próxima vaga): num vetor de
+n posições, a fila guarda no máximo n − 1 itens (CORMEN et al., 2024,
 cap. 10).
 
 Inserir e retirar custam **O(1)**: uma conta de resto, uma atribuição e um
-ajuste de contador. Como na pilha, retirar não apaga nada; o valor fica na
+ajuste de contador. Como na pilha, retirar não apaga nada. O valor fica na
 gaveta até alguém escrever por cima (FEOFILOFF, 2009). Um detalhe de
-desempenho: com capacidade potência de 2, `i % 8` dá o mesmo que `i & 7`, e o
-compilador costuma fazer essa troca sozinho.
+desempenho: quando a capacidade é potência de 2, `i % 8` dá o mesmo que
+`i & 7`, e o compilador costuma fazer essa troca sozinho.
 
 > [!WARNING]
 > O tamanho como `fim - inicio` dá negativo depois da volta: com início 4 e
@@ -151,6 +151,7 @@ int main(void) {
 // Na fila (6): 35 36 37 38 39 40
 ```
 
-A senha 39 entra com `inicio = 4` e `n = 4`: o `%` a manda para a gaveta 0:
+A senha 39 entra com `inicio = 4` e `n = 4`. O `%` manda essa senha para a
+gaveta 0:
 
 {{fluxograma}}

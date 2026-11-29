@@ -6,24 +6,25 @@ ordem de horário, a qualquer momento do dia. Juntar tudo e ordenar no fim
 não serve, porque a agenda é consultada o tempo todo. O jeito é cada marcação
 entrar já no lugar certo.
 
-É o que você faz com cartas na mão durante um jogo: cada carta nova vai
+É o que você faz com cartas na mão durante um jogo. Cada carta nova vai
 direto para a posição dela, entre a menor e a maior que ela, e a mão continua
 arrumada. Uma **lista ordenada** mantém os nós em ordem a cada inserção, em
 vez de reordenar tudo depois (CELES; RANGEL, 2002). Numa lista encadeada,
-isso é barato na hora de encaixar: nenhum nó se move, só duas setas mudam.
+encaixar o nó é barato: nenhum nó se move, só duas setas mudam.
 
-A **inserção ordenada** reaproveita o par `ant`/`p` do assunto 0077. Os dois
+A **inserção ordenada** usa de novo o par `ant`/`p` do assunto 0077. Os dois
 andam pela lista enquanto os valores encontrados forem menores que o novo.
 Quando o laço para, `p` é o primeiro nó com valor maior ou igual ao novo, ou
-`NULL` se a lista acabou, e `ant` é o nó logo antes dele (FEOFILOFF, 2009,
-cap. 4). O novo nó entra **entre** `ant` e `p`. Na agenda com 09:00, 14:30 e
-16:00, a ligação das 10:15 faz o laço passar pelo 09:00 e parar no 14:30,
-porque `14:30 < 10:15` é falso: `ant` fica no 09:00, `p` no 14:30.
+`NULL` se a lista acabou. E `ant` é o nó logo antes dele (FEOFILOFF, 2009,
+cap. 4). O novo nó entra **entre** `ant` e `p`. Veja na agenda com 09:00,
+14:30 e 16:00. A ligação das 10:15 faz o laço passar pelo 09:00 e parar no
+14:30, porque `14:30 < 10:15` é falso. Então `ant` fica no 09:00 e `p` no
+14:30.
 
 Para encaixar o novo, religue duas setas, nesta ordem: primeiro
 `novo->prox = p`, depois `ant->prox = novo` (CELES; RANGEL, 2002). A ordem
-importa. O novo nó aponta para o seguinte enquanto o anterior ainda segura a
-lista inteira; só então o anterior passa a apontar para o novo.
+importa. Primeiro o novo nó aponta para o seguinte, enquanto o anterior ainda
+segura a lista inteira. Só depois o anterior passa a apontar para o novo.
 
 ```c
 while (p != NULL && p->valor < valor) { // anda enquanto os de lá são menores
@@ -38,29 +39,29 @@ ant->prox = novo;        // o anterior passa a apontar para o novo
 return inicio;
 ```
 
-Dois extremos merecem atenção. Se o novo é menor que todos, o laço nem anda e
-`ant` continua `NULL`: não há anterior, e o novo vira o início. O fim, ao
-contrário, não é caso especial. Se o novo é maior que todos, `p` chega a
-`NULL`, e `novo->prox = p` grava `NULL` no novo, que vira o último do jeito
-certo (CELES; RANGEL, 2002).
+Preste atenção nos dois extremos. Se o novo é menor que todos, o laço nem
+anda e `ant` continua `NULL`. Não há anterior, e o novo vira o início. Já o
+fim não é caso especial. Se o novo é maior que todos, `p` chega a `NULL`, e
+`novo->prox = p` grava `NULL` no novo. Ele vira o último do jeito certo
+(CELES; RANGEL, 2002).
 
 A ordem também ajuda a **busca**. Numa lista sem ordem, para concluir que um
-valor não está lá, você olha todos os nós. Numa lista ordenada, dá para
+valor não está lá, você olha todos os nós. Numa lista ordenada, você pode
 desistir assim que passar do valor procurado (FEOFILOFF, 2009, cap. 4).
-Procurando 11:00, a busca para no 14:30: dali em diante, só há horários
+Procurando 11:00, a busca para no 14:30, porque dali em diante só há horários
 maiores.
 
-O critério da ordem mora todo na comparação do `while`. Trocando
+O critério da ordem fica todo na comparação do `while`. Se você trocar
 `p->valor < valor` por `strcmp(p->nome, nome) < 0`, a mesma inserção ordena
 por nome em ordem alfabética. A comparação também decide o que acontece com
-valores repetidos: com `<`, o repetido entra **antes** dos iguais; com `<=`,
-**depois** deles.
+valores repetidos. Com `<`, o repetido entra **antes** dos iguais. Com `<=`,
+entra **depois** deles.
 
-Quanto ao custo, cada inserção anda até o lugar certo, O(n) no pior caso, e
-montar uma lista com n itens custa O(n²). A busca, mesmo com parada
-antecipada, continua O(n): sem acesso direto ao meio, não dá para fazer busca
-binária (ZIVIANI, 2010, cap. 3). O vetor ordenado tem o perfil oposto, e a
-tabela compara os dois:
+Sobre o custo: cada inserção anda até o lugar certo, O(n) no pior caso, e
+montar uma lista com n itens custa O(n²). A busca, mesmo parando antes,
+continua O(n). A lista não tem acesso direto ao meio, por isso não dá para
+fazer busca binária nela (ZIVIANI, 2010, cap. 3). O vetor ordenado é o
+contrário: busca rápida e inserção lenta. A tabela compara os dois:
 
 | Estrutura ordenada | Busca | Inserção |
 | --- | --- | --- |
@@ -75,7 +76,7 @@ tabela compara os dois:
 {{exemplo}}
 
 A agenda de uma clínica tem 09:00, 14:30 e 16:00 quando chega a ligação das
-10:15. O laço passa pelo 09:00 e para no 14:30; o novo aponta para o 14:30 e
+10:15. O laço passa pelo 09:00 e para no 14:30. O novo aponta para o 14:30 e
 o 09:00 aponta para ele:
 
 {{ideia}}
@@ -136,6 +137,6 @@ int main(void) {
 ```
 
 Para as 10:15, o laço roda uma vez, `ant` é o 09:00 e o caminho termina em
-`ant->prox = novo`; para as 9:00, `ant == NULL` e o novo vira o início:
+`ant->prox = novo`. Para as 9:00, `ant == NULL` e o novo vira o início:
 
 {{fluxograma}}

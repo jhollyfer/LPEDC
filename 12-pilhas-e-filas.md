@@ -16,10 +16,10 @@
 > - [ ] Enfrentar os desafios do módulo
 > - [ ] Chefão: resolver as questões de prova do módulo sem consultar
 
-A **pilha** (LIFO) e a **fila** (FIFO), cada uma em vetor e em lista
-encadeada, sempre como **TAD**: o mesmo `.h`, o `.c` trocado por baixo. Depende
-dos módulos 06, 07, 08 e 11 e do TAD (assunto 0074); prepara o 13 (recursão) e o 16
-(busca em largura e em profundidade).
+Este módulo traz a **pilha** (LIFO) e a **fila** (FIFO), cada uma em vetor e
+em lista encadeada. As duas são sempre um **TAD**: o `.h` fica igual e só o
+`.c` muda. Você precisa dos módulos 06, 07, 08 e 11 e do TAD (assunto 0074).
+O módulo prepara o 13 (recursão) e o 16 (busca em largura e em profundidade).
 
 ## O que você vai aprender
 
@@ -28,7 +28,7 @@ dos módulos 06, 07, 08 e 11 e do TAD (assunto 0074); prepara o 13 (recursão) e
 - **parênteses balanceados** e **notação pós-fixa**
 - a **fila** (FIFO) e a **fila circular**, com o `%` dando a volta
 - a **fila encadeada** com ponteiros de início e fim, e os bugs das bordas
-- o **deque**, que usa as duas pontas, e a pegadinha do resto negativo
+- o **deque**, que usa as duas pontas, e o erro do resto negativo
 - uma calculadora que junta tudo: infixa, pós-fixa, resultado
 
 ## Antes de começar
@@ -43,7 +43,7 @@ gcc ~/LPEDC/material/A163.c ~/LPEDC/material/0082-pilha.c -o ~/LPEDC/material/A1
 
 Num exercício, **não** crie funções com os nomes do TAD (`pilha_cria`,
 `fila_insere`...): o ligador acusa definição duplicada. Nos diagramas, verde
-marca o item que sai e cinza a gaveta que virou vaga.
+marca o item que sai e cinza marca a gaveta que virou vaga.
 
 | # | Assunto |
 | --- | --- |
@@ -58,7 +58,7 @@ marca o item que sai e cinza a gaveta que virou vaga.
 ---
 
 > [!NOTE]
-> Cada assunto é um capítulo: **Conceito** (a explicação), **Exemplos de uso** (programas que compilam sozinhos: rode com o comando abaixo de cada um e compare com a saída no fim do código) e **Exercícios** (cada um é um arquivo em `material/` com o esqueleto, as dicas e o espaço para a resposta; resoluções em `_respostas/12-pilhas-e-filas/`).
+> Cada assunto tem três partes: **Conceito** (a explicação), **Exemplo** (um programa que compila sozinho: rode e compare com a saída no fim do código) e **Exercícios** (cada um é um arquivo em `material/` com o esqueleto e o espaço para a resposta; resoluções em `_respostas/12-pilhas-e-filas/`).
 
 ## 0082 · Pilha
 
@@ -70,28 +70,27 @@ refrigerante. O app nunca desfaz a pizza antes do pudim, porque ele só mexe
 no item mais recente. Para guardar dados com essa regra, você precisa de uma
 estrutura que lembre a ordem de chegada e só entregue o último.
 
-A imagem é uma pilha de pratos na pia. Você põe um prato em cima dos outros e,
-para lavar, tira o de cima; o prato do fundo só aparece quando todos os de
+Pense numa pilha de pratos na pia. Você põe um prato em cima dos outros e,
+para lavar, tira o de cima. O prato do fundo só aparece quando todos os de
 cima saíram. Essa estrutura é a **pilha** (*stack*): uma sequência que só
-deixa mexer numa ponta, o **topo**, e por isso o último a entrar é o primeiro
-a sair. A sigla é **LIFO**, do inglês *last in, first out* (FEOFILOFF, 2009).
+deixa mexer numa ponta, o **topo**. Por isso o último a entrar é o primeiro a
+sair. A sigla é **LIFO**, do inglês *last in, first out* (FEOFILOFF, 2009).
 A pilha de chamadas do assunto 0031 segue a mesma regra: a função chamada por
 último é a primeira a terminar.
 
-Quatro operações dão conta de tudo. **Empilhar** (*push*) põe um item no
-topo. **Desempilhar** (*pop*) tira o item do topo e devolve o valor dele.
-**Olhar o topo** (*peek*) lê o topo sem tirar nada. E a pergunta **está
-vazia?** diz se ainda resta algum item. No Cormen elas se chamam PUSH, POP e
-STACK-EMPTY (CORMEN et al., 2024, cap. 10). Não existe operação
-para ler o terceiro item de baixo para cima: se a pilha deixasse, deixaria de
-ser pilha.
+A pilha tem quatro operações. **Empilhar** (*push*) põe um item no topo.
+**Desempilhar** (*pop*) tira o item do topo e devolve o valor dele. **Olhar o
+topo** (*peek*) lê o topo sem tirar nada. E a pergunta **está vazia?** diz se
+ainda há algum item. No Cormen elas se chamam PUSH, POP e STACK-EMPTY
+(CORMEN et al., 2024, cap. 10). Não existe operação para ler o terceiro item
+de baixo para cima. Se a pilha deixasse fazer isso, não seria mais pilha.
 
 O C não traz pilha pronta. Você monta uma como **TAD**, o tipo abstrato de
 dados do assunto 0074: o `pilha.h` diz **o que** a pilha faz e o `pilha.c`
-decide **como** faz. Quem usa só inclui o `.h` e nunca enxerga os campos. Como
-a função de desempilhar precisa devolver duas informações (o valor e se deu
-certo), o valor sai por um ponteiro e o retorno `bool` avisa o sucesso
-(CELES; RANGEL, 2002):
+decide **como** faz. Quem usa só inclui o `.h` e nunca enxerga os campos. A
+função de desempilhar precisa devolver duas informações: o valor e se deu
+certo. Por isso o valor sai por um ponteiro, e o retorno `bool` avisa se deu
+certo (CELES; RANGEL, 2002):
 
 ```c
 typedef struct pilha Pilha; // tipo opaco: os campos ficam no pilha.c
@@ -107,23 +106,24 @@ bool pilha_topo(const Pilha *p, int *valor); // peek: olha o topo sem tirar
 
 Duas coisas podem dar errado. Tirar de uma pilha vazia é **underflow**
 (estouro para baixo): não há item para devolver. Empilhar numa pilha cheia é
-**overflow** (estouro para cima), e ele só acontece porque esta versão guarda
-os itens num vetor de tamanho fixo (TENENBAUM; LANGSAM; AUGENSTEIN, 1995,
-cap. 2). As duas funções testam o caso antes de agir e devolvem `false`, em
-vez de ler ou escrever fora do vetor.
+**overflow** (estouro para cima). O overflow só acontece porque esta versão
+guarda os itens num vetor de tamanho fixo (TENENBAUM; LANGSAM; AUGENSTEIN,
+1995, cap. 2). As duas funções testam o caso antes de agir e devolvem
+`false`, em vez de ler ou escrever fora do vetor.
 
 Por dentro, a pilha em vetor usa um contador `n`, que guarda quantos itens
-existem. O fundo fica em `itens[0]`, o topo em `itens[n - 1]`, e `n` aponta a
-próxima vaga livre (FEOFILOFF, 2009). Com pizza, refrigerante e pudim
-empilhados, `n` vale 3 e o pudim está em `itens[2]`. Empilhar escreve em
-`itens[n]` e soma 1 em `n`; desempilhar subtrai 1 de `n` e lê `itens[n]`. O
-Cormen conta posições a partir de 1, então nele a pilha vazia tem `S.top`
-igual a 0 (CORMEN et al., 2024, cap. 10).
+existem. O fundo fica em `itens[0]` e o topo em `itens[n - 1]`. Então `n` é
+também o índice da próxima vaga livre (FEOFILOFF, 2009). Com pizza,
+refrigerante e pudim empilhados, `n` vale 3 e o pudim está em `itens[2]`.
+Para empilhar, escreva em `itens[n]` e depois some 1 em `n`. Para
+desempilhar, primeiro subtraia 1 de `n` e depois leia `itens[n]`. O Cormen
+conta posições a partir de 1, então nele a pilha vazia tem `S.top` igual a 0
+(CORMEN et al., 2024, cap. 10).
 
-Desempilhar não apaga nada. O pudim continua escrito em `itens[2]`; ele só
+Desempilhar não apaga nada. O pudim continua escrito em `itens[2]`. Ele só
 saiu da pilha porque `n` voltou a 2, e o próximo `push` escreve por cima.
 Por isso as duas operações custam **O(1)**: cada uma faz um teste, uma
-atribuição e uma conta, não importa quantos itens a pilha tenha (CELES;
+atribuição e uma conta, com qualquer número de itens na pilha (CELES;
 RANGEL, 2002).
 
 > [!WARNING]
@@ -131,7 +131,7 @@ RANGEL, 2002).
 > Aqui `n` é a próxima vaga: empilha em `itens[n]` e depois `n++`; desempilha
 > com `n--` e depois lê. Muito livro usa `topo = -1`: não misture convenções.
 
-### Exemplos de uso
+### Exemplo
 
 No app de delivery, os preços entram em centavos (2590, 800 e 1200) nas
 gavetas 0, 1 e 2, com `n` igual a 3. O "desfazer" tira o 1200, o último:
@@ -204,98 +204,10 @@ O desfazer testa se a pilha está vazia antes de diminuir `n`:
 
 <p align="center"><img src="material/0082-fluxograma.svg" alt="Fluxograma: Pilha" width="506"></p>
 
-**Exemplo A163 · As bordas da pilha: cheia e vazia**
+Mais exemplos para rodar:
 
-```c
-#include <stdio.h>
-#include "0082-pilha.h"
-
-int main(void) {
-    Pilha *cadeiras = pilha_cria(); // o depósito do salão empilha até 100
-    if (cadeiras == NULL) {
-        return 1;
-    }
-
-    // chegam 103 cadeiras numeradas: as 3 últimas não cabem (overflow)
-    int recusadas = 0;
-    for (int c = 1; c <= 103; c++) {
-        if (!pilha_empilha(cadeiras, c)) {
-            recusadas++;
-        }
-    }
-    int topo = 0;
-    pilha_topo(cadeiras, &topo);
-    printf("Empilhadas: %d, recusadas: %d, no topo: %d\n", pilha_tamanho(cadeiras), recusadas, topo);
-
-    // a festa usa todas: esvazia a pilha
-    int cadeira = 0;
-    int retiradas = 0;
-    while (pilha_desempilha(cadeiras, &cadeira)) {
-        retiradas++;
-    }
-    printf("Retiradas: %d, a última foi a %d\n", retiradas, cadeira);
-
-    // mais uma retirada com a pilha vazia (underflow): devolve false e
-    // não mexe na variável. O -1 serve de marcador para provar isso.
-    cadeira = -1;
-    if (!pilha_desempilha(cadeiras, &cadeira)) {
-        printf("Pilha vazia: nada saiu, cadeira continua %d\n", cadeira);
-    }
-    if (!pilha_topo(cadeiras, &topo)) {
-        printf("Topo também falha: vazia? %d\n", pilha_vazia(cadeiras));
-    }
-
-    pilha_libera(cadeiras);
-    return 0;
-}
-// Saída:
-// Empilhadas: 100, recusadas: 3, no topo: 100
-// Retiradas: 100, a última foi a 1
-// Pilha vazia: nada saiu, cadeira continua -1
-// Topo também falha: vazia? 1
-```
-
-```bash
-gcc ~/LPEDC/material/A163.c ~/LPEDC/material/0082-pilha.c -o ~/LPEDC/material/A163 && ~/LPEDC/material/A163
-```
-
-**Exemplo A164 · Decimal para binário: a pilha inverte a ordem**
-
-```c
-#include <stdio.h>
-#include "0082-pilha.h"
-
-int main(void) {
-    Pilha *restos = pilha_cria();
-    if (restos == NULL) {
-        return 1;
-    }
-
-    int n = 13;
-    printf("%d em binário: ", n);
-    // os restos da divisão por 2 saem do bit menos significativo para o mais
-    // significativo: 1, 0, 1, 1. A pilha devolve na ordem certa: 1, 1, 0, 1.
-    while (n > 0) {
-        pilha_empilha(restos, n % 2);
-        n = n / 2;
-    }
-
-    int bit;
-    while (pilha_desempilha(restos, &bit)) { // false quando a pilha esvazia
-        printf("%d", bit);
-    }
-    printf("\n");
-
-    pilha_libera(restos);
-    return 0;
-}
-// Saída:
-// 13 em binário: 1101
-```
-
-```bash
-gcc ~/LPEDC/material/A164.c ~/LPEDC/material/0082-pilha.c -o ~/LPEDC/material/A164 && ~/LPEDC/material/A164
-```
+- [`A163.c`](material/A163.c): As bordas da pilha: cheia e vazia
+- [`A164.c`](material/A164.c): Decimal para binário: a pilha inverte a ordem
 
 ### Exercícios
 
@@ -394,53 +306,59 @@ gcc ~/LPEDC/material/E492.c ~/LPEDC/material/0082-pilha.c -o ~/LPEDC/material/E4
 
 ### Conceito
 
-A pilha do assunto 0082 mora num vetor de 100 posições. Isso basta para um pedido de
-delivery, mas não para o Ctrl+Z de uma planilha: ninguém sabe quantas edições
-a pessoa vai fazer antes de desfazer. Com teto fixo, a edição 101 dá overflow
-e o histórico se perde. O que falta é uma pilha que cresça enquanto houver
-memória.
+A pilha do assunto 0082 fica num vetor de 100 posições. Isso basta para um
+pedido de delivery, mas não para o Ctrl+Z de uma planilha: ninguém sabe
+quantas edições a pessoa vai fazer antes de desfazer. Com limite fixo, a
+edição 101 dá overflow e o histórico se perde. Você precisa de uma pilha que
+cresça enquanto houver memória.
 
 A saída é a lista encadeada do módulo 11. Em vez de gavetas lado a lado, cada
 item fica num **nó**, um bloco alocado com `malloc` que guarda o valor e o
 endereço do nó seguinte. A **pilha encadeada** é uma pilha montada sobre essa
-lista: ela só "enche" quando o `malloc` não consegue mais memória e devolve
+lista. Ela só "enche" quando o `malloc` não consegue mais memória e devolve
 `NULL` (CELES; RANGEL, 2002). Pense numa corrente de clipes: você engata um
 clipe novo na ponta e a corrente cresce um elo, sem precisar reservar espaço
 antes.
 
-A primeira escolha é em que ponta da lista fica o topo. Fica no **começo**.
-Inserir ou remover o primeiro nó custa O(1), porque só o ponteiro de entrada
-muda. Remover o último exigiria achar o **penúltimo** para que ele passasse a
-apontar para `NULL`, e numa lista simples isso obriga a percorrer todos os
-nós, O(n) (FEOFILOFF, 2009). Como a pilha só mexe numa ponta, você escolhe a
-ponta barata.
+A primeira escolha é em que ponta da lista fica o topo. Ele fica no
+**começo**. Inserir ou remover o primeiro nó custa O(1), porque só o ponteiro
+de entrada muda. Remover o último custa mais. Você teria de achar o
+**penúltimo**, para que ele passasse a apontar para `NULL`. Numa lista
+simples, isso obriga a passar por todos os nós, O(n) (FEOFILOFF, 2009). Como
+a pilha só mexe numa ponta, você escolhe a ponta barata.
 
-**Empilhar**, então, é inserir no início. O nó novo recebe o valor, passa a
-apontar para o antigo topo, e o topo passa a ser o nó novo (DEITEL; DEITEL,
-2011, cap. 12). A ordem dessas duas atribuições é tudo: primeiro o nó novo
-segura o resto da pilha, depois a pilha passa a começar nele.
+**Empilhar**, então, é inserir no início. Primeiro o nó novo recebe o valor.
+Depois ele passa a apontar para o antigo topo. Por fim, o topo passa a ser o
+nó novo (DEITEL; DEITEL, 2011, cap. 12). A ordem das duas últimas atribuições
+não pode ser trocada: primeiro o nó novo segura o resto da pilha, depois a
+pilha passa a começar nele.
 
 ```c
 novo->prox = p->topo; // 1º: o novo segura o resto da pilha
 p->topo = novo;       // 2º: a pilha passa a começar no novo
 ```
 
-**Desempilhar** é remover do início. Você guarda o endereço do nó do topo,
-copia o valor dele, avança o topo para o nó de baixo e só então libera o nó
-velho com `free`. A pilha está **vazia** quando `topo == NULL`, e esse é o
-teste de underflow desta versão (DEITEL; DEITEL, 2011, cap. 12).
+**Desempilhar** é remover do início, em quatro passos:
 
-O melhor da troca é que quem usa a pilha não percebe nada. O `pilha.h` é
-idêntico ao do assunto 0082; só o `pilha.c` muda. O programa do delivery compila e
-roda sem alterar uma linha, porque ele conhece as operações e não os campos
-(CELES; RANGEL, 2002). É para isso que serve o tipo opaco do TAD: trocar a
-implementação sem mexer em quem usa.
+1. Guarde o endereço do nó do topo.
+2. Copie o valor dele.
+3. Avance o topo para o nó de baixo.
+4. Só então libere o nó velho com `free`.
 
-Não ter teto tem preço em espaço. Num sistema de 64 bits, cada nó ocupa 16
-bytes: 4 do `int`, 4 de preenchimento para alinhar o ponteiro e 8 do próprio
-ponteiro, como você viu no assunto 0076. No vetor, o mesmo item ocupa 4 bytes. A
-pilha encadeada gasta quatro vezes mais memória por item e, em troca, nunca
-recusa um `push` enquanto houver memória livre.
+A pilha está **vazia** quando `topo == NULL`, e esse é o teste de underflow
+desta versão (DEITEL; DEITEL, 2011, cap. 12).
+
+Quem usa a pilha não percebe a troca. O `pilha.h` é idêntico ao do assunto
+0082, e só o `pilha.c` muda. O programa do delivery compila e roda sem mudar
+uma linha, porque ele conhece as operações e não os campos (CELES; RANGEL,
+2002). É para isso que serve o tipo opaco do TAD: trocar a implementação sem
+mexer em quem usa.
+
+Não ter limite custa espaço. Num sistema de 64 bits, cada nó ocupa 16 bytes:
+4 do `int`, 4 de preenchimento para alinhar o ponteiro e 8 do próprio
+ponteiro, como você viu no assunto 0076. No vetor, o mesmo item ocupa 4
+bytes. A pilha encadeada gasta quatro vezes mais memória por item. Em troca,
+nunca recusa um `push` enquanto houver memória livre.
 
 > [!WARNING]
 > Trocar a ordem destrói a pilha: com `p->topo = novo` antes de
@@ -448,11 +366,11 @@ recusa um `push` enquanto houver memória livre.
 > No desempilhar, ler `velho->valor` **depois** do `free` é
 > `heap-use-after-free`.
 
-### Exemplos de uso
+### Exemplo
 
 Na planilha, a célula B2 foi de R$ 1500 para 1800, 2100 e 2500. Antes de cada
-edição, o valor antigo vai para a pilha; o 2100 fica no primeiro nó e o
-primeiro Ctrl+Z o devolve:
+edição, o valor antigo vai para a pilha. O 2100 fica no primeiro nó, e o
+primeiro Ctrl+Z devolve esse valor:
 
 <p align="center"><img src="material/0083-ideia.svg" alt="Diagrama da ideia: Pilha encadeada" width="890"></p>
 
@@ -534,119 +452,15 @@ int main(void) {
 // Ainda dá para desfazer 1 vez(es)
 ```
 
-Ao empilhar o 2100, o novo nó aponta primeiro para o topo antigo; só depois o
+Ao empilhar o 2100, o novo nó aponta primeiro para o topo antigo. Só depois o
 topo muda:
 
 <p align="center"><img src="material/0083-fluxograma.svg" alt="Fluxograma: Pilha encadeada" width="469"></p>
 
-**Exemplo A165 · Desfazer e refazer com duas pilhas**
+Mais exemplos para rodar:
 
-```c
-#include <stdio.h>
-#include "0083-pilha.h"
-
-// esvazia uma pilha: uma edição nova apaga o que dava para refazer
-void esvazia(Pilha *p) {
-    int lixo;
-    while (pilha_desempilha(p, &lixo)) {
-    }
-}
-
-int main(void) {
-    Pilha *desfazer = pilha_cria();
-    if (desfazer == NULL) {
-        return 1;
-    }
-    Pilha *refazer = pilha_cria();
-    if (refazer == NULL) {
-        pilha_libera(desfazer);
-        return 1;
-    }
-
-    int temp = 22; // ar-condicionado da sala, em graus
-    int ajustes[] = {20, 18, 24};
-    for (int i = 0; i < 3; i++) {
-        pilha_empilha(desfazer, temp); // guarda o valor antigo
-        esvazia(refazer);
-        temp = ajustes[i];
-    }
-    printf("Ajustado para %d\n", temp); // desfazer: topo -> 18 -> 20 -> 22
-
-    for (int i = 0; i < 2; i++) { // Ctrl+Z duas vezes
-        pilha_empilha(refazer, temp); // o atual vai para o refazer
-        pilha_desempilha(desfazer, &temp);
-        printf("Desfez: %d\n", temp);
-    }
-
-    pilha_empilha(desfazer, temp); // Ctrl+Y: o caminho inverso
-    pilha_desempilha(refazer, &temp);
-    printf("Refez: %d\n", temp);
-    printf("Dá para refazer mais %d vez(es)\n", pilha_tamanho(refazer));
-
-    pilha_empilha(desfazer, temp); // edição nova: o refazer perde o sentido
-    esvazia(refazer);
-    temp = 21;
-    printf("Ajustado para %d; refazer agora tem %d\n", temp, pilha_tamanho(refazer));
-    printf("Desfazer guarda %d valores\n", pilha_tamanho(desfazer));
-
-    pilha_libera(desfazer);
-    pilha_libera(refazer);
-    return 0;
-}
-// Saída:
-// Ajustado para 24
-// Desfez: 18
-// Desfez: 20
-// Refez: 18
-// Dá para refazer mais 1 vez(es)
-// Ajustado para 21; refazer agora tem 0
-// Desfazer guarda 3 valores
-```
-
-```bash
-gcc ~/LPEDC/material/A165.c ~/LPEDC/material/0083-pilha.c -o ~/LPEDC/material/A165 && ~/LPEDC/material/A165
-```
-
-**Exemplo A166 · Sem teto: 100 mil itens na pilha encadeada**
-
-```c
-#include <stdio.h>
-#include "0083-pilha.h"
-
-// A pilha do vetor (0082) recusaria o 101º item. Esta só para quando acabar a
-// memória. O código é o mesmo do cliente da 0082: só o pilha.c mudou.
-int main(void) {
-    Pilha *p = pilha_cria();
-    if (p == NULL) {
-        return 1;
-    }
-
-    int recusados = 0;
-    for (int i = 1; i <= 100000; i++) {
-        if (!pilha_empilha(p, i)) {
-            recusados++;
-        }
-    }
-    printf("Empilhados: %d, recusados: %d\n", pilha_tamanho(p), recusados);
-
-    int topo;
-    if (pilha_topo(p, &topo)) {
-        printf("No topo: %d\n", topo);
-    }
-
-    // pilha_libera percorre os 100 mil nós; sem ela, o AddressSanitizer
-    // acusaria 100 mil vazamentos de 16 bytes
-    pilha_libera(p);
-    return 0;
-}
-// Saída:
-// Empilhados: 100000, recusados: 0
-// No topo: 100000
-```
-
-```bash
-gcc ~/LPEDC/material/A166.c ~/LPEDC/material/0083-pilha.c -o ~/LPEDC/material/A166 && ~/LPEDC/material/A166
-```
+- [`A165.c`](material/A165.c): Desfazer e refazer com duas pilhas
+- [`A166.c`](material/A166.c): Sem teto: 100 mil itens na pilha encadeada
 
 ### Exercícios
 
@@ -743,48 +557,53 @@ gcc ~/LPEDC/material/E497.c ~/LPEDC/material/0083-pilha.c -o ~/LPEDC/material/E4
 
 Você esquece de fechar um colchete no editor de código e ele sublinha o lugar
 exato do erro. Para isso, o editor precisa saber, a cada `)`, `]` ou `}`, qual
-abertura ele está fechando. A pilha resolve esse problema e mais um, que
-aparece em toda calculadora: fazer contas sem depender de parênteses. São as
-duas aplicações clássicas da pilha.
+abertura ele está fechando. A pilha resolve esse problema. Ela resolve também
+outro, que aparece em toda calculadora: fazer contas sem depender de
+parênteses. São as duas aplicações clássicas da pilha.
 
-Comece pelo jeito ingênuo. Com um só tipo de parêntese, um contador basta:
-soma 1 em cada `(`, tira 1 em cada `)` e, no fim, o contador tem de valer
-zero sem nunca ter ficado negativo. Com três tipos (`()`, `[]` e `{}`), o
-contador falha. Em `( [ ) ]` as contas fecham, mas o `)` chegou quando quem
+Comece pelo jeito mais simples. Com um só tipo de parêntese, um contador
+basta: some 1 em cada `(` e tire 1 em cada `)`. No fim, o contador tem de
+valer zero sem nunca ter ficado negativo. Com três tipos (`()`, `[]` e `{}`),
+o contador falha. Em `( [ ) ]` as contas fecham, mas o `)` chegou quando quem
 esperava fechamento era o `[` (TENENBAUM; LANGSAM; AUGENSTEIN, 1995, cap. 2).
 Falta lembrar a **ordem** das aberturas, e não só quantas são.
 
 A regra que resolve é esta: todo fechamento casa com a abertura **mais
-recente** que ainda está pendente. "A mais recente pendente" é o
-topo de uma pilha, porque a última abertura empilhada é a primeira que pede
-fechamento (FEOFILOFF, 2009). Pense em caixas dentro de caixas: você só fecha
-a caixa de fora depois de fechar a de dentro.
+recente** que ainda está pendente, quer dizer, que ainda não foi fechada. "A
+mais recente pendente" é o topo de uma pilha, porque a última abertura
+empilhada é a primeira que pede fechamento (FEOFILOFF, 2009). Pense em caixas
+dentro de caixas: você só fecha a caixa de fora depois de fechar a de dentro.
 
-O algoritmo percorre a string uma vez. Se o caractere abre (`(`, `[` ou `{`),
-você **empilha**. Se fecha, você **desempilha** e confere se o par combina; se
-a pilha estava vazia ou o par não combina, a expressão tem erro. Qualquer
-outro caractere é ignorado. Quando a string acaba, a pilha tem de estar
-**vazia**: se sobrou abertura, faltou fechar alguma coisa (FEOFILOFF, 2009).
-Em `{ x = v[(i + 1)] }`, os três primeiros delimitadores entram na pilha; o
-`)` encontra `(` no topo, o `]` encontra `[` e o `}` encontra `{`.
+O algoritmo passa pela string uma vez, caractere por caractere:
+
+1. Se o caractere abre (`(`, `[` ou `{`), você **empilha**.
+2. Se fecha, você **desempilha** e confere se o par combina. Se a pilha
+   estava vazia ou o par não combina, a expressão tem erro.
+3. Qualquer outro caractere é ignorado.
+4. Quando a string acaba, a pilha tem de estar **vazia**. Se sobrou abertura,
+   faltou fechar alguma coisa (FEOFILOFF, 2009).
+
+Em `{ x = v[(i + 1)] }`, os três primeiros delimitadores entram na pilha.
+Depois o `)` encontra `(` no topo, o `]` encontra `[` e o `}` encontra `{`.
 
 A segunda aplicação é a conta. O jeito de escrever que você aprendeu na
 escola é a **notação infixa**: o operador fica no meio dos operandos, como em
 `(35 + 25) * 3 / 4`. Ela precisa de parênteses e de regras de precedência
 para dizer o que vem primeiro. Na **notação pós-fixa**, também chamada de
-polonesa reversa, o operador vem **depois** dos dois operandos: a mesma conta
+polonesa reversa, o operador vem **depois** dos dois operandos. A mesma conta
 fica `35 25 + 3 * 4 /` (TENENBAUM; LANGSAM; AUGENSTEIN, 1995, cap. 2). A
 calculadora HP 12C funciona assim. A ordem da escrita já é a ordem das
-contas, e nenhum parêntese é necessário.
+contas, e você não precisa de nenhum parêntese.
 
-Avaliar a pós-fixa exige uma pilha de números. Leu um número, **empilha**.
-Leu um operador, **desempilha dois** números, faz a conta e **empilha o
-resultado**. No fim sobra um só número na pilha, e ele é o resultado
-(KERNIGHAN; RITCHIE, 1989, seção 4.3). Se faltar operando para um operador, ou
-se sobrar mais de um número no fim, a expressão está mal escrita. A conta do
-exemplo é a do bar: três rodadas de petisco (R$ 35) e bebida (R$ 25),
-divididas entre 4 amigos. A pilha recebe 35 e 25, fica com 60 no `+`, com 180
-no `*` e termina com 45 no `/`; o Passo a passo mostra cada leitura.
+Para calcular a pós-fixa, você usa uma pilha de números. Se leu um número,
+**empilhe**. Se leu um operador, **desempilhe dois** números, faça a conta e
+**empilhe o resultado**. No fim sobra um só número na pilha, e ele é o
+resultado (KERNIGHAN; RITCHIE, 1989, seção 4.3). Se faltar operando para um
+operador, ou se sobrar mais de um número no fim, a expressão está mal
+escrita. A conta do exemplo é a do bar: três rodadas de petisco (R$ 35) e
+bebida (R$ 25), divididas entre 4 amigos. A pilha recebe 35 e 25, fica com 60
+no `+`, com 180 no `*` e termina com 45 no `/`. O Passo a passo mostra cada
+leitura.
 
 As duas aplicações custam o mesmo. Cada caractere é lido uma vez, então o
 tempo é O(n) para uma string de n caracteres. A pilha nunca passa de n itens
@@ -796,10 +615,10 @@ tempo é O(n) para uma string de n caracteres. A pilha nunca passa de n itens
 > em que a inversão aparece. Nos parênteses, esquecer o teste final de pilha
 > vazia faz `{ [ (` passar como balanceada.
 
-### Exemplos de uso
+### Exemplo
 
 Em `{ x = v[(i + 1)] }` sobram os delimitadores `{ [ ( ) ] }`. Os três
-primeiros são empilhados; o `)` encontra `(` no topo e casa, depois `]` casa
+primeiros são empilhados. O `)` encontra `(` no topo e casa. Depois `]` casa
 com `[` e `}` com `{`:
 
 <p align="center"><img src="material/0084-ideia.svg" alt="Diagrama da ideia: Pilha na prática: parênteses e notação pós-fixa" width="858"></p>
@@ -861,8 +680,8 @@ int main(void) {
 // { [ (                com erro
 ```
 
-O laço tem duas saídas antecipadas para o erro; "pilha vazia?" só é testada
-no fim da string:
+O laço tem duas saídas antecipadas para o erro. A pergunta "pilha vazia?" só
+é feita no fim da string:
 
 <p align="center"><img src="material/0084-fluxograma.svg" alt="Fluxograma: Pilha na prática: parênteses e notação pós-fixa" width="796"></p>
 
@@ -883,149 +702,10 @@ A conta do bar, `(35 + 25) * 3 / 4`, dividida por 4 amigos, vira
 
 Cada um paga R$ 45. O A168 faz essa tabela em C.
 
-**Exemplo A167 · Parênteses dentro de aspas não contam**
+Mais exemplos para rodar:
 
-```c
-#include <stdbool.h>
-#include <stdio.h>
-#include "0084-pilha.h"
-
-char abertura_de(char fecha) {
-    return fecha == ')' ? '(' : fecha == ']' ? '[' : '{';
-}
-
-// Confere uma linha de código C. Com pula_aspas, o que está entre "..." ou
-// '...' é texto, não código: um ')' dentro de aspas não fecha nada.
-bool balanceada(const char *s, bool pula_aspas) {
-    Pilha *p = pilha_cria();
-    if (p == NULL) {
-        return false;
-    }
-    bool ok = true;
-    char aspa = '\0'; // '\0' = fora de aspas; senão, a aspa que abriu
-    for (int i = 0; s[i] != '\0' && ok; i++) {
-        char c = s[i];
-        if (aspa != '\0') {
-            if (c == '\\' && s[i + 1] != '\0') {
-                i++; // \" ou \' não fecham a aspa: pula o caractere seguinte
-            } else if (c == aspa) {
-                aspa = '\0'; // fechou o texto
-            }
-        } else if (pula_aspas && (c == '"' || c == '\'')) {
-            aspa = c; // começou um texto
-        } else if (c == '(' || c == '[' || c == '{') {
-            pilha_empilha(p, c);
-        } else if (c == ')' || c == ']' || c == '}') {
-            int topo;
-            if (!pilha_desempilha(p, &topo) || topo != abertura_de(c)) {
-                ok = false;
-            }
-        }
-    }
-    if (!pilha_vazia(p) || aspa != '\0') {
-        ok = false; // sobrou abertura, ou uma aspa ficou aberta
-    }
-    pilha_libera(p);
-    return ok;
-}
-
-int main(void) {
-    const char *linhas[] = {
-        "if (c == ')') { n++; }",
-        "printf(\"[%d]\\n\", v[i]);",
-        "puts(\"sorriso :)\");",
-        "v[(i + 1] = 0;",
-    };
-    printf("%-28s %-10s %s\n", "linha", "simples", "pulando aspas");
-    for (int i = 0; i < 4; i++) {
-        printf("%-28s %-10s %s\n", linhas[i],
-               balanceada(linhas[i], false) ? "ok" : "erro",
-               balanceada(linhas[i], true) ? "ok" : "erro");
-    }
-    return 0;
-}
-// Saída:
-// linha                        simples    pulando aspas
-// if (c == ')') { n++; }       erro       ok
-// printf("[%d]\n", v[i]);      ok         ok
-// puts("sorriso :)");          erro       ok
-// v[(i + 1] = 0;               erro       erro
-```
-
-```bash
-gcc ~/LPEDC/material/A167.c ~/LPEDC/material/0084-pilha.c -o ~/LPEDC/material/A167 && ~/LPEDC/material/A167
-```
-
-**Exemplo A168 · A conta do bar em notação pós-fixa**
-
-```c
-#include <stdbool.h>
-#include <stdio.h>
-#include "0084-pilha.h"
-
-// Avalia uma expressão pós-fixa com inteiros não negativos separados por
-// espaço e os operadores + - * /. Devolve false se a expressão for inválida.
-bool avalia(const char *expr, int *resultado) {
-    Pilha *p = pilha_cria();
-    if (p == NULL) {
-        return false;
-    }
-    bool ok = true;
-    for (int i = 0; expr[i] != '\0' && ok; i++) {
-        char c = expr[i];
-        if (c >= '0' && c <= '9') {
-            int numero = 0;
-            while (expr[i] >= '0' && expr[i] <= '9') { // junta os dígitos: "35" -> 35
-                numero = numero * 10 + (expr[i] - '0');
-                i++;
-            }
-            i--; // o for vai somar 1 de novo
-            pilha_empilha(p, numero);
-        } else if (c == '+' || c == '-' || c == '*' || c == '/') {
-            int a, b;
-            // o primeiro a sair é o operando da DIREITA
-            if (!pilha_desempilha(p, &b) || !pilha_desempilha(p, &a) || (c == '/' && b == 0)) {
-                ok = false;
-            } else if (c == '+') {
-                pilha_empilha(p, a + b);
-            } else if (c == '-') {
-                pilha_empilha(p, a - b);
-            } else if (c == '*') {
-                pilha_empilha(p, a * b);
-            } else {
-                pilha_empilha(p, a / b);
-            }
-        }
-    }
-    // no fim tem que sobrar exatamente um número: o resultado
-    if (ok && (!pilha_desempilha(p, resultado) || !pilha_vazia(p))) {
-        ok = false;
-    }
-    pilha_libera(p);
-    return ok;
-}
-
-int main(void) {
-    // (35 + 25) * 3 / 4: três rodadas de petisco (R$ 35) e bebida (R$ 25),
-    // divididas entre 4 amigos
-    const char *expr = "35 25 + 3 * 4 /";
-    int total;
-    if (avalia(expr, &total)) {
-        printf("%s = %d\n", expr, total);
-    }
-    if (!avalia("35 +", &total)) {
-        printf("35 + : expressão inválida\n");
-    }
-    return 0;
-}
-// Saída:
-// 35 25 + 3 * 4 / = 45
-// 35 + : expressão inválida
-```
-
-```bash
-gcc ~/LPEDC/material/A168.c ~/LPEDC/material/0084-pilha.c -o ~/LPEDC/material/A168 && ~/LPEDC/material/A168
-```
+- [`A167.c`](material/A167.c): Parênteses dentro de aspas não contam
+- [`A168.c`](material/A168.c): A conta do bar em notação pós-fixa
 
 ### Exercícios
 
@@ -1119,22 +799,22 @@ gcc ~/LPEDC/material/E503.c ~/LPEDC/material/0084-pilha.c -o ~/LPEDC/material/E5
 
 ### Conceito
 
-A pilha atende o mais recente primeiro, e isso é justo para o "desfazer", mas
-seria um desastre na lotérica. Lá você pega a senha 35 e espera; quem chegou
-antes é atendido antes, e a senha 40, recém-saída da maquininha, espera todo
-mundo da frente. Para guardar dados nessa ordem, você precisa de outra
-estrutura: uma que entregue o item mais **antigo**.
+A pilha atende o mais recente primeiro. Isso é justo para o "desfazer", mas
+seria um desastre na lotérica. Lá você pega a senha 35 e espera. Quem chegou
+antes é atendido antes, e a senha 40, que acabou de sair da maquininha,
+espera todo mundo da frente. Para guardar dados nessa ordem, você precisa de
+outra estrutura: uma que entregue o item mais **antigo**.
 
 Essa estrutura é a **fila** (*queue*). O item novo entra pelo **fim** e o
 próximo a sair está no **início**, como na fila do banco. O primeiro a entrar
-é o primeiro a sair: a sigla é **FIFO**, do inglês *first in, first out*, o
+é o primeiro a sair. A sigla é **FIFO**, do inglês *first in, first out*, o
 contrário do LIFO da pilha (FEOFILOFF, 2009). No Cormen, inserir se chama
 ENQUEUE e retirar se chama DEQUEUE (CORMEN et al., 2024, cap. 10).
 
-Como TAD, a fila tem a mesma cara da pilha do assunto 0082: inserir no fim, retirar
-do início, olhar quem é o próximo sem tirar e perguntar se está vazia (CELES;
-RANGEL, 2002). O valor retirado sai por ponteiro, e o `bool` diz se a
-operação deu certo:
+Como TAD, a fila se parece com a pilha do assunto 0082. As operações são
+inserir no fim, retirar do início, olhar quem é o próximo sem tirar e
+perguntar se está vazia (CELES; RANGEL, 2002). O valor retirado sai por
+ponteiro, e o `bool` diz se a operação deu certo:
 
 ```c
 typedef struct fila Fila; // tipo opaco: os campos ficam no fila.c
@@ -1148,42 +828,42 @@ bool fila_retira(Fila *f, int *valor);          // sai do início: false se vazi
 bool fila_primeiro(const Fila *f, int *valor);  // olha quem é o próximo, sem tirar
 ```
 
-Guardar a fila num vetor parece simples e esconde um problema. A pilha mexe
-numa ponta só; a fila mexe nas duas. Se o início fica sempre em `itens[0]`,
+Guardar a fila num vetor parece simples, mas tem um problema. A pilha mexe
+numa ponta só, e a fila mexe nas duas. Se o início fica sempre em `itens[0]`,
 cada retirada obriga a empurrar todos os itens uma casa para a frente, e isso
 custa O(n). Se você não empurra e só avança o índice do início, a fila anda
-para a direita e bate no fim do vetor com as primeiras gavetas vazias
-(TENENBAUM; LANGSAM; AUGENSTEIN, 1995, cap. 4).
+para a direita. Ela bate no fim do vetor enquanto as primeiras gavetas estão
+vazias (TENENBAUM; LANGSAM; AUGENSTEIN, 1995, cap. 4).
 
 A saída é a **fila circular**: quando o índice passa da última gaveta, ele
 volta à gaveta 0, como os ponteiros de um relógio voltam ao 12. Você guarda o
 **início** (a gaveta do próximo a sair) e o número de itens `n`. A próxima
-vaga é `(inicio + n) % CAPACIDADE`: o resto da divisão faz a volta sozinho
+vaga é `(inicio + n) % CAPACIDADE`. O resto da divisão faz a volta sozinho
 (CELES; RANGEL, 2002). Com 8 gavetas, depois da 7 vem `(7 + 1) % 8 = 0`.
-Retirar lê `itens[inicio]` e avança o início da mesma forma, com
+Para retirar, leia `itens[inicio]` e avance o início do mesmo jeito, com
 `(inicio + 1) % CAPACIDADE`.
 
-Guardar `n`, em vez de um índice de fim, tem motivo. Com só `inicio` e `fim`, a
-fila vazia e a fila cheia ficam com a mesma cara: nas duas, `inicio == fim`.
+Há um motivo para guardar `n` em vez de um índice de fim. Com só `inicio` e
+`fim`, a fila vazia e a fila cheia ficam iguais: nas duas, `inicio == fim`.
 Há duas saídas. A primeira é guardar `n`, como este curso faz. A segunda é
-**sacrificar uma gaveta** e declarar a fila cheia quando
-`(fim + 1) % CAPACIDADE == inicio`, de modo que cabem 7 itens em 8 gavetas.
-O Cormen usa a segunda, com `Q.head` e `Q.tail` (a próxima vaga): num vetor
-de n posições, a fila guarda no máximo n − 1 itens (CORMEN et al., 2024,
+**sacrificar uma gaveta**: você diz que a fila está cheia quando
+`(fim + 1) % CAPACIDADE == inicio`, e então cabem 7 itens em 8 gavetas. O
+Cormen usa a segunda, com `Q.head` e `Q.tail` (a próxima vaga): num vetor de
+n posições, a fila guarda no máximo n − 1 itens (CORMEN et al., 2024,
 cap. 10).
 
 Inserir e retirar custam **O(1)**: uma conta de resto, uma atribuição e um
-ajuste de contador. Como na pilha, retirar não apaga nada; o valor fica na
+ajuste de contador. Como na pilha, retirar não apaga nada. O valor fica na
 gaveta até alguém escrever por cima (FEOFILOFF, 2009). Um detalhe de
-desempenho: com capacidade potência de 2, `i % 8` dá o mesmo que `i & 7`, e o
-compilador costuma fazer essa troca sozinho.
+desempenho: quando a capacidade é potência de 2, `i % 8` dá o mesmo que
+`i & 7`, e o compilador costuma fazer essa troca sozinho.
 
 > [!WARNING]
 > O tamanho como `fim - inicio` dá negativo depois da volta: com início 4 e
 > fim 2, dá -2. Use o contador `n` ou `(fim - inicio + CAPACIDADE) %
 > CAPACIDADE`.
 
-### Exemplos de uso
+### Exemplo
 
 Na lotérica, o painel guarda 8 senhas. Chegam as senhas 31 a 36 (gavetas 0 a
 5) e o caixa atende 4. Chegam 37 a 40: o 37 e o 38 ocupam as gavetas 6 e 7, e
@@ -1270,110 +950,15 @@ int main(void) {
 // Na fila (6): 35 36 37 38 39 40
 ```
 
-A senha 39 entra com `inicio = 4` e `n = 4`: o `%` a manda para a gaveta 0:
+A senha 39 entra com `inicio = 4` e `n = 4`. O `%` manda essa senha para a
+gaveta 0:
 
 <p align="center"><img src="material/0085-fluxograma.svg" alt="Fluxograma: Fila" width="522"></p>
 
-**Exemplo A169 · Só as 8 últimas corridas: a mais antiga dá lugar**
+Mais exemplos para rodar:
 
-```c
-#include <stdio.h>
-#include "0085-fila.h"
-
-int main(void) {
-    Fila *historico = fila_cria(); // o app mostra as 8 corridas mais recentes
-    if (historico == NULL) {
-        return 1;
-    }
-
-    int corridas[] = {18, 25, 12, 40, 9, 31, 22, 15, 27, 33, 11}; // em R$
-    int total = sizeof corridas / sizeof corridas[0];
-
-    for (int i = 0; i < total; i++) {
-        // cheia? em vez de recusar a nova, descarta a mais antiga (o início)
-        if (!fila_insere(historico, corridas[i])) {
-            int velha;
-            fila_retira(historico, &velha);
-            fila_insere(historico, corridas[i]);
-            printf("Corrida de R$ %d saiu do histórico para entrar a de R$ %d\n", velha, corridas[i]);
-        }
-    }
-
-    // percorre sem perder ninguém: retira, mostra e devolve ao fim
-    int soma = 0;
-    printf("Histórico (%d):", fila_tamanho(historico));
-    for (int i = 0; i < fila_tamanho(historico); i++) {
-        int valor;
-        fila_retira(historico, &valor);
-        printf(" %d", valor);
-        soma += valor;
-        fila_insere(historico, valor);
-    }
-    printf("\nGasto nas últimas 8: R$ %d\n", soma);
-
-    fila_libera(historico);
-    return 0;
-}
-// Saída:
-// Corrida de R$ 18 saiu do histórico para entrar a de R$ 27
-// Corrida de R$ 25 saiu do histórico para entrar a de R$ 33
-// Corrida de R$ 12 saiu do histórico para entrar a de R$ 11
-// Histórico (8): 40 9 31 22 15 27 33 11
-// Gasto nas últimas 8: R$ 188
-```
-
-```bash
-gcc ~/LPEDC/material/A169.c ~/LPEDC/material/0085-fila.c -o ~/LPEDC/material/A169 && ~/LPEDC/material/A169
-```
-
-**Exemplo A170 · Painel cheio: a fila circular reaproveita as vagas**
-
-```c
-#include <stdio.h>
-#include "0085-fila.h"
-
-int main(void) {
-    Fila *f = fila_cria();
-    if (f == NULL) {
-        return 1;
-    }
-
-    // 9 senhas para um painel de 8: a última é recusada
-    for (int s = 1; s <= 9; s++) {
-        if (!fila_insere(f, s)) {
-            printf("Senha %d recusada: painel cheio\n", s);
-        }
-    }
-
-    // 3 atendimentos liberam as posições 0, 1 e 2 do vetor...
-    int s;
-    for (int i = 0; i < 3; i++) {
-        fila_retira(f, &s);
-    }
-
-    // ...e as próximas senhas entram nelas, sem mover ninguém
-    for (s = 9; s <= 11; s++) {
-        if (fila_insere(f, s)) {
-            printf("Senha %d entrou\n", s);
-        }
-    }
-
-    fila_primeiro(f, &s);
-    printf("Próxima a ser chamada: %d (de %d na fila)\n", s, fila_tamanho(f));
-    fila_libera(f);
-    return 0;
-}
-// Saída:
-// Senha 9 recusada: painel cheio
-// Senha 9 entrou
-// Senha 10 entrou
-// Senha 11 entrou
-// Próxima a ser chamada: 4 (de 8 na fila)
-```
-
-```bash
-gcc ~/LPEDC/material/A170.c ~/LPEDC/material/0085-fila.c -o ~/LPEDC/material/A170 && ~/LPEDC/material/A170
-```
+- [`A169.c`](material/A169.c): Só as 8 últimas corridas: a mais antiga dá lugar
+- [`A170.c`](material/A170.c): Painel cheio: a fila circular reaproveita as vagas
 
 ### Exercícios
 
@@ -1471,41 +1056,41 @@ gcc ~/LPEDC/material/E509.c ~/LPEDC/material/0085-fila.c -o ~/LPEDC/material/E50
 ### Conceito
 
 Sexta à noite, a cozinha da pizzaria recebe os pedidos do app numa fila. O
-painel de 8 lugares do assunto 0085 lotou às 20h, e o nono pedido foi recusado com
-overflow. É o mesmo problema que a pilha teve no assunto 0082, e a solução é a mesma:
-trocar o vetor por nós alocados com `malloc`.
+painel de 8 lugares do assunto 0085 lotou às 20h, e o nono pedido foi
+recusado com overflow. É o mesmo problema que a pilha teve no assunto 0082, e
+a solução é a mesma: trocar o vetor por nós alocados com `malloc`.
 
-A **fila encadeada** é uma fila montada sobre uma lista encadeada: cada pedido
-fica num nó com o valor e o endereço do próximo, e a fila só recusa um item
-quando a memória acaba (CELES; RANGEL, 2002). A diferença para a pilha
+A **fila encadeada** é uma fila montada sobre uma lista encadeada. Cada
+pedido fica num nó com o valor e o endereço do próximo, e a fila só recusa um
+item quando a memória acaba (CELES; RANGEL, 2002). A diferença para a pilha
 encadeada está nas pontas. A pilha mexe numa ponta só, e por isso um ponteiro
 bastava. A fila retira de uma ponta e insere na outra, então precisa de dois.
 
-O primeiro ponteiro é o **início**, que aponta o próximo a sair. Retirar dele
-é fácil: você avança com `inicio = inicio->prox` e libera o nó velho, em
-O(1). O segundo é o **fim**, que aponta o último que entrou. Sem ele, inserir
-exigiria andar a lista toda até achar o último nó, O(n). Com ele, basta
-pendurar o nó novo atrás do último e mover o fim: `fim->prox = novo; fim =
-novo`, também O(1) (DEITEL; DEITEL, 2011, cap. 12). Na fila vazia, os dois
-ponteiros valem `NULL` (FEOFILOFF, 2009).
+O primeiro ponteiro é o **início**, que aponta para o próximo a sair. Retirar
+dele é fácil: você avança com `inicio = inicio->prox` e libera o nó velho, em
+O(1). O segundo é o **fim**, que aponta para o último que entrou. Sem ele,
+para inserir você teria de andar a lista toda até achar o último nó, O(n).
+Com ele, basta pendurar o nó novo atrás do último e mover o fim:
+`fim->prox = novo; fim = novo`, também O(1) (DEITEL; DEITEL, 2011, cap. 12).
+Na fila vazia, os dois ponteiros valem `NULL` (FEOFILOFF, 2009).
 
-A escolha das pontas não é arbitrária. A fila **sai pelo início e entra pelo
-fim**, e o contrário não funcionaria bem. Numa lista simples, cada nó conhece
-o seguinte, mas não o anterior. Remover o último obrigaria a achar o
-penúltimo para fazê-lo apontar para `NULL`, e achar o penúltimo é percorrer a
-lista (CELES; RANGEL, 2002). Já inserir depois do último e remover o primeiro
-não pedem conhecer ninguém para trás.
+A escolha das pontas tem motivo. A fila **sai pelo início e entra pelo fim**,
+e o contrário não funcionaria bem. Numa lista simples, cada nó conhece o
+seguinte, mas não o anterior. Para remover o último, você teria de achar o
+penúltimo e fazer esse nó apontar para `NULL`. E achar o penúltimo é passar
+pela lista inteira (CELES; RANGEL, 2002). Já inserir depois do último e
+remover o primeiro não exigem conhecer nenhum nó de trás.
 
 Os cuidados ficam nas bordas, quando a fila passa de vazia para um item ou de
-um item para vazia. Inserir na fila vazia precisa atualizar também o
-`inicio`, porque o nó novo é ao mesmo tempo o primeiro e o último. Retirar o
-último item precisa zerar também o `fim`, porque o nó para o qual ele
-apontava acabou de ser liberado (CELES; RANGEL, 2002). Os dois casos são
-testes de uma linha, e esquecer qualquer um deles quebra a fila.
+um item para vazia. Ao inserir na fila vazia, você precisa atualizar também o
+`inicio`, porque o nó novo é ao mesmo tempo o primeiro e o último. Ao retirar
+o último item, você precisa pôr `NULL` também no `fim`, porque o nó para o
+qual ele apontava acabou de ser liberado (CELES; RANGEL, 2002). Cada caso é
+um teste de uma linha, e esquecer qualquer um dos dois quebra a fila.
 
-Quem usa a fila de novo não percebe a troca. O `fila.h` é o mesmo do assunto 0085, e
-só o `fila.c` muda. O que muda é o custo de cada operação: a fila circular só
-escreve numa gaveta, enquanto a encadeada chama `malloc` a cada inserção e
+De novo, quem usa a fila não percebe a troca. O `fila.h` é o mesmo do assunto
+0085, e só o `fila.c` muda. O que muda é o custo de cada operação. A fila
+circular só escreve numa gaveta. A encadeada chama `malloc` a cada inserção e
 `free` a cada retirada, e essas chamadas são bem mais caras. Você troca
 velocidade por não ter limite de tamanho.
 
@@ -1515,11 +1100,11 @@ velocidade por não ter limite de tamanho.
 > (`heap-use-after-free`). Inserir na fila vazia sem atualizar o `inicio`
 > deixa a fila "vazia" para sempre.
 
-### Exemplos de uso
+### Exemplo
 
 Na pizzaria, chegam os pedidos 501, 502 e 503. A cozinha pega o 501: o início
-anda para o 502 e o nó do 501 é liberado. Chega o 504, pendurado depois do
-503, e o fim passa a apontar para ele:
+anda para o 502 e o nó do 501 é liberado. Chega o 504, que é pendurado depois
+do 503, e o fim passa a apontar para ele:
 
 <p align="center"><img src="material/0086-ideia.svg" alt="Diagrama da ideia: Fila encadeada" width="858"></p>
 
@@ -1605,120 +1190,10 @@ Na entrada do 504 a fila não estava vazia: o caminho passa por
 
 <p align="center"><img src="material/0086-fluxograma.svg" alt="Fluxograma: Fila encadeada" width="597"></p>
 
-**Exemplo A171 · Pedágio na sexta: a fila cresce, esvazia e recomeça**
+Mais exemplos para rodar:
 
-```c
-#include <stdio.h>
-#include "0086-fila.h"
-
-// a cabine libera todos os carros que estão na fila
-int libera_todos(Fila *f) {
-    int passaram = 0;
-    int placa;
-    while (fila_retira(f, &placa)) {
-        passaram++;
-    }
-    return passaram;
-}
-
-int main(void) {
-    Fila *cabine = fila_cria();
-    if (cabine == NULL) {
-        return 1;
-    }
-
-    // 18h: chegam 12 carros. O painel de 8 do 0085 recusaria 4; aqui cabem todos
-    for (int placa = 1001; placa <= 1012; placa++) {
-        if (!fila_insere(cabine, placa)) {
-            printf("Faltou memória para o carro %d\n", placa);
-        }
-    }
-    int primeiro;
-    fila_primeiro(cabine, &primeiro);
-    printf("Na fila: %d carros, o primeiro é o %d\n", fila_tamanho(cabine), primeiro);
-
-    int passaram = libera_todos(cabine); // antes do printf: a ordem dos argumentos não é garantida
-    printf("Passaram: %d; vazia? %d\n", passaram, fila_vazia(cabine));
-
-    // 19h: a fila tinha esvaziado. O fila_retira zerou o fim lá dentro, então
-    // o próximo carro vira início e fim ao mesmo tempo, sem tocar no nó liberado
-    fila_insere(cabine, 2001);
-    fila_insere(cabine, 2002);
-    fila_primeiro(cabine, &primeiro);
-    printf("Recomeçou: %d carros, o primeiro é o %d\n", fila_tamanho(cabine), primeiro);
-
-    fila_libera(cabine); // libera os 2 nós que sobraram
-    return 0;
-}
-// Saída:
-// Na fila: 12 carros, o primeiro é o 1001
-// Passaram: 12; vazia? 1
-// Recomeçou: 2 carros, o primeiro é o 2001
-```
-
-```bash
-gcc ~/LPEDC/material/A171.c ~/LPEDC/material/0086-fila.c -o ~/LPEDC/material/A171 && ~/LPEDC/material/A171
-```
-
-**Exemplo A172 · Simulando o caixa do mercado**
-
-```c
-#include <stdio.h>
-#include "0086-fila.h"
-
-#define CLIENTES 5
-
-int main(void) {
-    int chegada[CLIENTES] = {0, 1, 2, 5, 6}; // minuto em que cada um chega
-    int duracao[CLIENTES] = {3, 2, 4, 1, 2}; // minutos de atendimento
-
-    Fila *fila = fila_cria(); // guarda o número de cada cliente
-    if (fila == NULL) {
-        return 1;
-    }
-
-    int proximo = 0;  // próximo cliente a chegar
-    int restante = 0; // minutos que faltam para o caixa ficar livre
-    int atendidos = 0, espera_total = 0, maior_fila = 0;
-
-    for (int minuto = 0; atendidos < CLIENTES; minuto++) {
-        while (proximo < CLIENTES && chegada[proximo] == minuto) {
-            fila_insere(fila, proximo); // chegou: vai para o fim da fila
-            proximo++;
-        }
-        if (restante == 0 && !fila_vazia(fila)) { // caixa livre: chama o próximo
-            int c;
-            fila_retira(fila, &c);
-            int espera = minuto - chegada[c];
-            printf("Minuto %2d: cliente %d no caixa (esperou %d)\n", minuto, c + 1, espera);
-            espera_total += espera;
-            restante = duracao[c];
-            atendidos++;
-        }
-        if (fila_tamanho(fila) > maior_fila) {
-            maior_fila = fila_tamanho(fila);
-        }
-        if (restante > 0) {
-            restante--; // passa um minuto de atendimento
-        }
-    }
-    printf("Espera média: %.1f min; maior fila: %d\n", (double)espera_total / CLIENTES, maior_fila);
-
-    fila_libera(fila);
-    return 0;
-}
-// Saída:
-// Minuto  0: cliente 1 no caixa (esperou 0)
-// Minuto  3: cliente 2 no caixa (esperou 2)
-// Minuto  5: cliente 3 no caixa (esperou 3)
-// Minuto  9: cliente 4 no caixa (esperou 4)
-// Minuto 10: cliente 5 no caixa (esperou 4)
-// Espera média: 2.6 min; maior fila: 2
-```
-
-```bash
-gcc ~/LPEDC/material/A172.c ~/LPEDC/material/0086-fila.c -o ~/LPEDC/material/A172 && ~/LPEDC/material/A172
-```
+- [`A171.c`](material/A171.c): Pedágio na sexta: a fila cresce, esvazia e recomeça
+- [`A172.c`](material/A172.c): Simulando o caixa do mercado
 
 ### Exercícios
 
@@ -1816,44 +1291,45 @@ gcc ~/LPEDC/material/E515.c ~/LPEDC/material/0086-fila.c -o ~/LPEDC/material/E51
 
 No app de música, a fila de reprodução tem as faixas 5, 8 e 3. Você toca em
 "tocar em seguida" e a faixa 11 vai para a **frente**. Depois se arrepende e
-tira a última faixa adicionada, pelo **fim**. A pilha só mexe numa ponta, a
-fila insere numa e retira na outra, e nenhuma das duas faz isso. Falta uma
-estrutura que aceite as duas operações nas duas pontas.
+tira a última faixa adicionada, pelo **fim**. A pilha só mexe numa ponta. A
+fila insere numa e retira na outra. Nenhuma das duas faz o que o app precisa.
+Falta uma estrutura que aceite as duas operações nas duas pontas.
 
 Essa estrutura é o **deque**, do inglês *double-ended queue* (pronuncia-se
-"deck"), também chamado de **fila dupla**: uma sequência que deixa inserir e
-retirar tanto pela frente quanto pelo fundo (CELES; RANGEL, 2002). Pense numa
-fila de embarque com porta nas duas pontas: a pessoa com prioridade entra
-pela frente, e quem desiste sai por trás.
+"deck"), também chamado de **fila dupla**. É uma sequência que deixa inserir
+e retirar tanto pela frente quanto pelo fundo (CELES; RANGEL, 2002). Pense
+numa fila de embarque com porta nas duas pontas: a pessoa com prioridade
+entra pela frente, e quem desiste sai por trás.
 
 As operações são quatro. `deque_insere_inicio` e `deque_retira_inicio` mexem
-na frente; `deque_insere_fim` e `deque_retira_fim` mexem no fundo (CELES;
+na frente. `deque_insere_fim` e `deque_retira_fim` mexem no fundo (CELES;
 RANGEL, 2002). Com elas, o deque imita as estruturas anteriores. Se você só
 insere e retira pelo fim, ele se comporta como **pilha**. Se insere pelo fim
 e retira pelo início, ele se comporta como **fila** (TENENBAUM; LANGSAM;
 AUGENSTEIN, 1995, cap. 4). Quando o item que sai é o de maior prioridade, e
-não o de uma ponta, a estrutura passa a ser outra, a fila de prioridade, que
-o assunto 0102 monta com heap.
+não o de uma ponta, a estrutura é outra: a fila de prioridade, que o assunto
+0102 monta com heap.
 
-A versão em vetor reaproveita a fila circular do assunto 0085. A única novidade é que
-o `inicio` agora anda também para **trás**. Para inserir na frente, ele recua
-uma gaveta e o valor entra ali; se o início estava na gaveta 0, ele dá a
-volta e vai para a última. Inserir no fim e retirar do início são iguais aos
-da fila. Retirar do fim é o mais simples de todos: o último item fica em
-`(inicio + n - 1) % CAPACIDADE`, e basta ler ali e diminuir `n` (CELES;
-RANGEL, 2002). As quatro operações custam **O(1)**, enquanto num vetor comum
-inserir no início obrigaria a empurrar tudo, O(n).
+A versão em vetor usa a fila circular do assunto 0085. A única novidade é que
+o `inicio` agora anda também para **trás**. Para inserir na frente, o início
+recua uma gaveta e o valor entra ali. Se o início estava na gaveta 0, ele dá
+a volta e vai para a última. Inserir no fim e retirar do início são iguais
+aos da fila. Retirar do fim é o mais simples de todos: o último item fica em
+`(inicio + n - 1) % CAPACIDADE`, então basta ler ali e diminuir `n` (CELES;
+RANGEL, 2002). As quatro operações custam **O(1)**. Num vetor comum, inserir
+no início obrigaria a empurrar todos os itens, O(n).
 
 A conta de recuar uma gaveta fica numa função auxiliar marcada com `static`.
 Numa função escrita fora de qualquer bloco, `static` não cria variável
-estática: ele tira a função da **ligação externa**, e ela fica **privada** do
-arquivo (KERNIGHAN; RITCHIE, 1989). O `deque.c` pode usá-la, mas nenhum outro
-arquivo enxerga o nome, e o TAD continua expondo só o que está no `.h`.
+estática. Ele tira a função da **ligação externa**, quer dizer, o nome dela
+deixa de valer para os outros arquivos. A função fica **privada** do arquivo
+(KERNIGHAN; RITCHIE, 1989). O `deque.c` pode usar a função, mas nenhum outro
+arquivo enxerga o nome, e o TAD continua mostrando só o que está no `.h`.
 
-Se você quiser o deque encadeado, a lista simples não basta. Retirar do fim
-exige que o último nó conheça o penúltimo, para que o penúltimo passe a ser o
-fim. Isso pede a lista **duplamente encadeada** do assunto 0079, em que cada
-nó aponta para o próximo e para o anterior (CELES; RANGEL, 2002).
+Se você quiser o deque encadeado, a lista simples não basta. Para retirar do
+fim, o último nó precisa conhecer o penúltimo, porque o penúltimo passa a ser
+o fim. Isso pede a lista **duplamente encadeada** do assunto 0079, em que
+cada nó aponta para o próximo e para o anterior (CELES; RANGEL, 2002).
 
 > [!WARNING]
 > Em C, o resto de negativo é **negativo**: `-1 % 8` vale `-1`, não 7. Assim
@@ -1861,7 +1337,7 @@ nó aponta para o próximo e para o anterior (CELES; RANGEL, 2002).
 > capacidade antes: `(inicio - 1 + CAPACIDADE) % CAPACIDADE`
 > (CPPREFERENCE, s.d.).
 
-### Exemplos de uso
+### Exemplo
 
 No app de música, as faixas 5, 8 e 3 entram pelo fim, nas gavetas 0, 1 e 2.
 A 11 entra pela frente ("tocar em seguida"): o início recua da gaveta 0 e dá
@@ -1940,106 +1416,15 @@ int main(void) {
 // Ainda na fila: 5 8
 ```
 
-Na entrada da faixa 11, o caminho difere do da fila só no recuo do início com
-`anterior`, que soma 8 antes do `%`:
+Na entrada da faixa 11, o caminho só é diferente do da fila no recuo do
+início com `anterior`, que soma 8 antes do `%`:
 
 <p align="center"><img src="material/0087-fluxograma.svg" alt="Fluxograma: Deque" width="535"></p>
 
-**Exemplo A173 · Desfazer com limite: o deque esquece o mais antigo**
+Mais exemplos para rodar:
 
-```c
-#include <stdio.h>
-#include "0087-deque.h"
-
-#define LIMITE 5 // o editor de fotos só lembra os 5 últimos passos
-
-int main(void) {
-    Deque *historico = deque_cria();
-    if (historico == NULL) {
-        return 1;
-    }
-
-    int brilho = 50;
-    int ajustes[] = {55, 60, 65, 70, 75, 80, 85};
-    for (int i = 0; i < 7; i++) {
-        if (deque_tamanho(historico) == LIMITE) {
-            int esquecido;
-            deque_retira_inicio(historico, &esquecido); // o mais antigo sai pela frente
-            printf("Esqueceu o brilho %d\n", esquecido);
-        }
-        deque_insere_fim(historico, brilho); // o valor antigo entra pelo fundo
-        brilho = ajustes[i];
-    }
-    printf("Brilho atual: %d\n", brilho);
-
-    // desfazer usa o fundo como uma pilha: o mais recente sai primeiro
-    printf("Desfazendo:");
-    while (deque_retira_fim(historico, &brilho)) {
-        printf(" %d", brilho);
-    }
-    printf("\nNão dá para desfazer mais: o brilho fica em %d\n", brilho);
-
-    deque_libera(historico);
-    return 0;
-}
-// Saída:
-// Esqueceu o brilho 50
-// Esqueceu o brilho 55
-// Brilho atual: 85
-// Desfazendo: 80 75 70 65 60
-// Não dá para desfazer mais: o brilho fica em 60
-```
-
-```bash
-gcc ~/LPEDC/material/A173.c ~/LPEDC/material/0087-deque.c -o ~/LPEDC/material/A173 && ~/LPEDC/material/A173
-```
-
-**Exemplo A174 · Palíndromo com deque: compara as duas pontas**
-
-```c
-#include <stdbool.h>
-#include <stdio.h>
-#include "0087-deque.h"
-
-bool palindromo(const char *palavra) {
-    Deque *d = deque_cria();
-    if (d == NULL) {
-        return false;
-    }
-    for (int i = 0; palavra[i] != '\0'; i++) {
-        deque_insere_fim(d, palavra[i]); // até 8 letras: a capacidade do deque.c
-    }
-    bool ok = true;
-    // tira uma letra de cada ponta enquanto sobrarem pelo menos duas
-    while (deque_tamanho(d) > 1 && ok) {
-        int frente, tras;
-        deque_retira_inicio(d, &frente);
-        deque_retira_fim(d, &tras);
-        if (frente != tras) {
-            ok = false;
-        }
-    }
-    deque_libera(d);
-    return ok;
-}
-
-int main(void) {
-    const char *palavras[] = {"RADAR", "REVIVER", "PRATO", "OSSO"};
-    for (int i = 0; i < 4; i++) {
-        printf("%-8s %s\n", palavras[i], palindromo(palavras[i]) ? "é palíndromo" : "não é");
-    }
-    return 0;
-}
-// Saída:
-// RADAR    é palíndromo
-// REVIVER  é palíndromo
-// PRATO    não é
-// OSSO     é palíndromo
-```
-
-```bash
-gcc ~/LPEDC/material/A174.c ~/LPEDC/material/0087-deque.c -o ~/LPEDC/material/A174 && ~/LPEDC/material/A174
-```
+- [`A173.c`](material/A173.c): Desfazer com limite: o deque esquece o mais antigo
+- [`A174.c`](material/A174.c): Palíndromo com deque: compara as duas pontas
 
 ### Exercícios
 
@@ -2128,23 +1513,23 @@ gcc ~/LPEDC/material/E521.c ~/LPEDC/material/0087-deque.c -o ~/LPEDC/material/E5
 
 ### Conceito
 
-No bar do assunto 0084 você escreveu `35 25 + 3 * 4 /` em pós-fixa e a pilha deu 45.
-Só que ninguém digita assim. A pessoa digita `(35 + 25) * 3 / 4` e quer ver
-45. Para fechar o caminho, o programa precisa traduzir a notação infixa da
-escola para a pós-fixa e só então fazer a conta. Este assunto junta tudo o
-que o módulo construiu: uma **fila** e duas **pilhas** trabalhando em duas
-etapas (TENENBAUM; LANGSAM; AUGENSTEIN, 1995, cap. 2).
+No bar do assunto 0084 você escreveu `35 25 + 3 * 4 /` em pós-fixa e a pilha
+deu 45. Só que ninguém digita assim. A pessoa digita `(35 + 25) * 3 / 4` e
+quer ver 45. Para isso, o programa precisa traduzir a notação infixa da
+escola para a pós-fixa e só então fazer a conta. A calculadora usa tudo o que
+o módulo construiu: uma **fila** e duas **pilhas** trabalhando em duas etapas
+(TENENBAUM; LANGSAM; AUGENSTEIN, 1995, cap. 2).
 
 A primeira etapa **converte** a infixa em pós-fixa. O algoritmo se chama
 **pátio de manobras** (*shunting-yard*) e foi criado por Dijkstra para um
-tradutor de Algol (DIJKSTRA, 1961). O nome vem da ferrovia: os vagões de
-número seguem direto pelo trilho principal até a fila de saída, e os vagões
-de operador esperam num desvio, que é uma pilha, até que nenhum operador mais
+tradutor de Algol (DIJKSTRA, 1961). O nome vem da ferrovia. Os vagões de
+número seguem direto pelo trilho principal até a fila de saída. Os vagões de
+operador esperam num desvio, que é uma pilha, até que nenhum operador mais
 forte precise passar na frente deles.
 
-As regras olham um símbolo de cada vez. A precedência é a força do operador:
-`*` e `/` são mais fortes que `+` e `-`, e por isso fazem a conta antes. A
-tabela resume o que fazer com cada tipo de símbolo (FEOFILOFF, 2009):
+As regras olham um símbolo de cada vez. A **precedência** é a força do
+operador: `*` e `/` são mais fortes que `+` e `-`, e por isso fazem a conta
+antes. A tabela diz o que fazer com cada tipo de símbolo (FEOFILOFF, 2009):
 
 | Símbolo lido | O que fazer |
 | --- | --- |
@@ -2158,46 +1543,47 @@ Com `(35 + 25) * 3 / 4`, a fila de saída termina como `35 25 + 3 * 4 /`. O
 `+` ficou preso entre os parênteses e saiu no `)`. O `*` saiu quando chegou o
 `/`, porque os dois têm a mesma força e o `*` estava antes.
 
-A segunda etapa **avalia** a pós-fixa como no assunto 0084. Os itens saem
-da fila na ordem em que entraram (FIFO) e passam por uma **pilha de
-valores**: número empilha, operador desempilha dois, calcula e empilha o
-resultado (KERNIGHAN; RITCHIE, 1989, seção 4.3). Quando chega o `/`, a pilha
-tem 180 e 4, e a última conta dá 45.
+A segunda etapa **avalia** a pós-fixa, quer dizer, faz a conta, como no
+assunto 0084. Os itens saem da fila na ordem em que entraram (FIFO) e passam
+por uma **pilha de valores**. Número é empilhado. Operador desempilha dois
+números, calcula e empilha o resultado (KERNIGHAN; RITCHIE, 1989, seção 4.3).
+Quando chega o `/`, a pilha tem 180 e 4, e a última conta dá 45.
 
-No meio fica uma fila, e não uma string, porque a etapa 1 produz itens e a
-etapa 2 os consome na mesma ordem em que foram produzidos. Esse é o padrão
-**produtor e consumidor**, e a fila é a estrutura natural para ele. A fila
-também guarda o 35 como um número inteiro, e a avaliação não precisa juntar
-os dígitos de novo.
+Entre as duas etapas fica uma fila, e não uma string. O motivo é que a etapa
+1 produz itens e a etapa 2 usa esses itens na mesma ordem em que foram
+produzidos. Esse é o padrão **produtor e consumidor**, e a fila é a estrutura
+certa para ele. A fila também guarda o 35 como um número inteiro. Assim a
+avaliação não precisa juntar os dígitos de novo.
 
-Resta um detalhe de C. A fila e a pilha do curso só guardam `int`, e a fila
-de saída mistura números e operadores. Como os números da calculadora são
-sempre `>= 0`, os operadores viram **códigos negativos** num `enum` (assunto
+Falta um detalhe de C. A fila e a pilha do curso só guardam `int`, e a fila
+de saída mistura números e operadores. Os números da calculadora são sempre
+`>= 0`. Então os operadores viram **códigos negativos** num `enum` (assunto
 0063): `SOMA = -1`, `SUB = -2` e assim por diante. Na avaliação, `t >= 0` é
 número e `t < 0` é operador. A alternativa seria uma `struct` com uma
 etiqueta que diz o tipo do item. O nome dos tipos não atrapalha: `No` e
 `NoFila` podiam até ser iguais em arquivos separados, porque tipo não tem
-ligação. O conflito só aparece entre **funções** de mesmo nome, e por isso
-cada TAD prefixa as suas com `pilha_` ou `fila_`.
+ligação. O conflito só aparece entre **funções** de mesmo nome. Por isso cada
+TAD põe um prefixo nas suas, `pilha_` ou `fila_`.
 
-A calculadora inteira é **O(n)** para uma expressão de n símbolos: cada
-símbolo entra e sai da fila uma vez, e de cada pilha no máximo uma vez.
+A calculadora inteira é **O(n)** para uma expressão de n símbolos, porque
+cada símbolo entra e sai da fila uma vez, e de cada pilha no máximo uma vez.
 
 > [!WARNING]
 > O "maior **ou igual**" muda o resultado. Só com "maior", `8 - 3 - 2` vira
 > `8 3 2 - -`, que dá 7; o certo é `(8 - 3) - 2 = 3`. Mesma precedência
 > associa **à esquerda**: o que já está na pilha sai antes do novo.
 
-### Exemplos de uso
+### Exemplo
 
 A conta do bar, digitada como `(35 + 25) * 3 / 4`. A fila de saída fica
-`35 25 + 3 * 4 /`; quando chega o `/`, a pilha de valores tem 180 e 4, e a
+`35 25 + 3 * 4 /`. Quando chega o `/`, a pilha de valores tem 180 e 4, e a
 última conta dá 45:
 
 <p align="center"><img src="material/0088-ideia.svg" alt="Diagrama da ideia: Juntando tudo: a calculadora de expressões" width="862"></p>
 
-A pasta tem o `pilha.c` do assunto 0083 e o `fila.c` do assunto 0086, cada um com o seu `.h`; o
-comando do exemplo compila os dois `.c` junto com o programa:
+A pasta tem o `pilha.c` do assunto 0083 e o `fila.c` do assunto 0086, cada um
+com o seu `.h`. O comando do exemplo compila os dois `.c` junto com o
+programa:
 
 ```c
 #include <stdbool.h>
@@ -2309,196 +1695,15 @@ int main(void) {
 // Resultado: 12
 ```
 
-As perguntas de erro só aparecem na avaliação, que é quando a falta de operando
-e a divisão por zero se revelam:
+As perguntas de erro só aparecem na avaliação. É nela que a falta de operando
+e a divisão por zero aparecem:
 
 <p align="center"><img src="material/0088-fluxograma.svg" alt="Fluxograma: Juntando tudo: a calculadora de expressões" width="612"></p>
 
-**Exemplo A175 · A calculadora que explica o erro**
+Mais exemplos para rodar:
 
-```c
-#include <stdio.h>
-#include "0088-fila.h"
-#include "0088-pilha.h"
-
-enum { SOMA = -1, SUB = -2, MULT = -3, DIV = -4, ABRE = -5 };
-
-// códigos de erro: cada etapa descobre os seus
-enum { OK, FECHA_SEM_ABRIR, FALTOU_FECHAR, FALTA_OPERANDO, DIV_ZERO, SOBROU_NUMERO, SEM_MEMORIA };
-
-const char *mensagem[] = {
-    "ok", "')' sem '(' antes", "'(' sem ')' depois",
-    "falta operando", "divisão por zero", "sobrou número", "faltou memória",
-};
-
-int precedencia(int op) {
-    return (op == MULT || op == DIV) ? 2 : (op == SOMA || op == SUB) ? 1 : 0;
-}
-
-// Etapa 1. Os erros de parêntese só aparecem aqui: na fila pós-fixa não
-// existe parêntese nenhum, e um ABRE perdido lá dentro viraria lixo na conta.
-int converte(const char *s, Fila *saida) {
-    Pilha *ops = pilha_cria();
-    if (ops == NULL) {
-        return SEM_MEMORIA;
-    }
-    int erro = OK;
-    int topo;
-    for (int i = 0; s[i] != '\0' && erro == OK; i++) {
-        char c = s[i];
-        if (c >= '0' && c <= '9') {
-            int numero = 0;
-            for (; s[i] >= '0' && s[i] <= '9'; i++) {
-                numero = numero * 10 + (s[i] - '0');
-            }
-            i--;
-            fila_insere(saida, numero);
-        } else if (c == '(') {
-            pilha_empilha(ops, ABRE);
-        } else if (c == ')') {
-            topo = 0; // se a pilha já estiver vazia, topo não pode ficar com lixo
-            while (pilha_desempilha(ops, &topo) && topo != ABRE) {
-                fila_insere(saida, topo);
-            }
-            if (topo != ABRE) {
-                erro = FECHA_SEM_ABRIR; // a pilha acabou antes de achar o '('
-            }
-        } else if (c == '+' || c == '-' || c == '*' || c == '/') {
-            int op = c == '+' ? SOMA : c == '-' ? SUB : c == '*' ? MULT : DIV;
-            while (pilha_topo(ops, &topo) && precedencia(topo) >= precedencia(op)) {
-                pilha_desempilha(ops, &topo);
-                fila_insere(saida, topo);
-            }
-            pilha_empilha(ops, op);
-        }
-    }
-    while (erro == OK && pilha_desempilha(ops, &topo)) {
-        if (topo == ABRE) {
-            erro = FALTOU_FECHAR; // sobrou um '(' que ninguém fechou
-        } else {
-            fila_insere(saida, topo);
-        }
-    }
-    pilha_libera(ops);
-    return erro;
-}
-
-// Etapa 2. Aqui aparecem os erros de conta.
-int avalia(Fila *posfixa, int *resultado) {
-    Pilha *val = pilha_cria();
-    if (val == NULL) {
-        return SEM_MEMORIA;
-    }
-    int erro = OK;
-    int t, a, b;
-    while (erro == OK && fila_retira(posfixa, &t)) {
-        if (t >= 0) {
-            pilha_empilha(val, t);
-        } else if (!pilha_desempilha(val, &b) || !pilha_desempilha(val, &a)) {
-            erro = FALTA_OPERANDO;
-        } else if (t == DIV && b == 0) {
-            erro = DIV_ZERO;
-        } else {
-            pilha_empilha(val, t == SOMA ? a + b : t == SUB ? a - b : t == MULT ? a * b : a / b);
-        }
-    }
-    if (erro == OK && (!pilha_desempilha(val, resultado) || !pilha_vazia(val))) {
-        erro = pilha_vazia(val) ? FALTA_OPERANDO : SOBROU_NUMERO;
-    }
-    pilha_libera(val);
-    return erro;
-}
-
-int main(void) {
-    const char *contas[] = {"(10 + 2) * 3", "10 / (5 - 5)", "4 * (2 + 3", "4 + 2) * 3", "7 * + 2", "(8) 9"};
-    for (int i = 0; i < 6; i++) {
-        Fila *posfixa = fila_cria();
-        if (posfixa == NULL) {
-            return 1;
-        }
-        int r = 0;
-        int erro = converte(contas[i], posfixa);
-        if (erro == OK) {
-            erro = avalia(posfixa, &r);
-        }
-        if (erro == OK) {
-            printf("%-14s = %d\n", contas[i], r);
-        } else {
-            printf("%-14s erro: %s\n", contas[i], mensagem[erro]);
-        }
-        fila_libera(posfixa); // libera também o que sobrou na fila depois de um erro
-    }
-    return 0;
-}
-// Saída:
-// (10 + 2) * 3   = 36
-// 10 / (5 - 5)   erro: divisão por zero
-// 4 * (2 + 3     erro: '(' sem ')' depois
-// 4 + 2) * 3     erro: ')' sem '(' antes
-// 7 * + 2        erro: falta operando
-// (8) 9          erro: sobrou número
-```
-
-```bash
-gcc ~/LPEDC/material/A175.c ~/LPEDC/material/0088-fila.c ~/LPEDC/material/0088-pilha.c -o ~/LPEDC/material/A175 && ~/LPEDC/material/A175
-```
-
-**Exemplo A176 · Palíndromo com uma fila e uma pilha**
-
-```c
-#include <ctype.h>
-#include <stdbool.h>
-#include <stdio.h>
-#include "0088-fila.h"
-#include "0088-pilha.h"
-
-// A fila devolve as letras na ordem em que entraram; a pilha, ao contrário.
-// Se as duas sequências forem iguais, a frase é um palíndromo.
-bool palindromo(const char *frase) {
-    Fila *f = fila_cria();
-    Pilha *p = pilha_cria();
-    bool ok = f != NULL && p != NULL;
-    for (int i = 0; ok && frase[i] != '\0'; i++) {
-        unsigned char c = (unsigned char)frase[i];
-        if (isalpha(c)) { // ignora espaços e pontuação
-            int letra = toupper(c);
-            fila_insere(f, letra);
-            pilha_empilha(p, letra);
-        }
-    }
-    int da_fila, da_pilha;
-    while (ok && fila_retira(f, &da_fila) && pilha_desempilha(p, &da_pilha)) {
-        if (da_fila != da_pilha) {
-            ok = false;
-        }
-    }
-    if (f != NULL) {
-        fila_libera(f);
-    }
-    if (p != NULL) {
-        pilha_libera(p);
-    }
-    return ok;
-}
-
-int main(void) {
-    // sem acentos de propósito: em UTF-8, "ô" ocupa 2 bytes e isalpha não o
-    // reconhece como letra
-    const char *frases[] = {"Socorram-me, subi no onibus em Marrocos", "A base do teto desaba", "Pilha e fila"};
-    for (int i = 0; i < 3; i++) {
-        printf("%s: %s\n", frases[i], palindromo(frases[i]) ? "sim" : "não");
-    }
-    return 0;
-}
-// Saída:
-// Socorram-me, subi no onibus em Marrocos: sim
-// A base do teto desaba: sim
-// Pilha e fila: não
-```
-
-```bash
-gcc ~/LPEDC/material/A176.c ~/LPEDC/material/0088-fila.c ~/LPEDC/material/0088-pilha.c -o ~/LPEDC/material/A176 && ~/LPEDC/material/A176
-```
+- [`A175.c`](material/A175.c): A calculadora que explica o erro
+- [`A176.c`](material/A176.c): Palíndromo com uma fila e uma pilha
 
 ### Exercícios
 
@@ -3408,10 +2613,10 @@ sequência de `E` (empilha) e `D` (desempilha) usada. Teste com (a) 3 2 1 5 4;
 (d) 5 4 3 2 1: possivel com EEEEEDDDDD
 ```
 
-Para cada número da saída, empilhe os que ainda não entraram até ele aparecer
-no topo e desempilhe. Se o topo é outro número e não sobrou nada para
-empilhar, a saída é impossível. Em (b), depois de saírem 4, 5 e 3, o 2 está em
-cima do 1 e teria que sair antes dele.
+Para cada número da saída, empilhe os que ainda não entraram, até ele
+aparecer no topo. Depois desempilhe. Se o topo é outro número e não sobrou
+nada para empilhar, a saída é impossível. Em (b), depois de saírem 4, 5 e 3,
+o 2 está em cima do 1 e teria que sair antes dele.
 
 </details>
 
@@ -3422,8 +2627,8 @@ também com `<ul><li>a</li><li>b</li></ul>`.
 <details><summary>Resposta</summary>
 
 Certo, errado, certo. É o verificador do assunto 0084 com palavras no lugar de
-caracteres: ao ler `<nome>`, empilhe o nome (numa pilha de strings
-encadeada, como a do E495); ao ler `</nome>`, desempilhe e compare com
+caracteres. Ao ler `<nome>`, empilhe o nome (numa pilha de strings
+encadeada, como a do E495). Ao ler `</nome>`, desempilhe e compare com
 `strcmp`. No fim, a pilha precisa estar vazia.
 
 </details>
@@ -3442,9 +2647,9 @@ casos.
 alternando 1000 vezes: 2000 empilhas (soma 500500)
 ```
 
-O contador dá 2000 nos dois casos porque cada item é empilhado duas vezes na
-vida: uma na pilha de entrada e outra na de saída. Uma retirada pode custar
-caro quando a pilha de saída está vazia, mas na média cada operação sai por
+O contador dá 2000 nos dois casos porque cada item é empilhado duas vezes ao
+todo: uma na pilha de entrada e outra na de saída. Uma retirada pode custar
+caro quando a pilha de saída está vazia. Mas, na média, cada operação custa
 O(1).
 
 </details>
@@ -3456,11 +2661,12 @@ fila já ter dado a volta).
 
 <details><summary>Resposta</summary>
 
-A pegadinha: depois do `realloc`, os itens que deram a volta ficam no lugar
-errado. Com capacidade 4, início 2 e itens nas gavetas 2, 3, 0, 1, dobrar
-para 8 deixa as gavetas 4 a 7 vazias **no meio** da fila. A saída mais simples
-é copiar os `n` itens, na ordem da fila, para um vetor novo a partir da
-gaveta 0 e zerar o `inicio`. A ordem de saída tem que continuar 3 4 5 ... 10.
+O cuidado é este: depois do `realloc`, os itens que deram a volta ficam no
+lugar errado. Com capacidade 4, início 2 e itens nas gavetas 2, 3, 0, 1,
+dobrar para 8 deixa as gavetas 4 a 7 vazias **no meio** da fila. A saída mais
+simples é copiar os `n` itens, na ordem da fila, para um vetor novo a partir
+da gaveta 0. Depois ponha 0 no `inicio`. A ordem de saída tem que continuar
+3 4 5 ... 10.
 
 </details>
 
@@ -3483,9 +2689,9 @@ Simule minuto a minuto, com um contador de "minutos restantes" por caixa.
 <details><summary>Resposta</summary>
 
 Use uma pilha de **strings** (vetores de char num nó encadeado, ou um vetor
-de `char[64]`). Número: empilha o texto. Operador: desempilha b e a e empilha
-`"(" a " op " b ")"`, montado com `snprintf`. O resultado da expressão vale
-14.
+de `char[64]`). Se leu um número, empilhe o texto. Se leu um operador,
+desempilhe b e a e empilhe `"(" a " op " b ")"`, montado com `snprintf`. O
+resultado da expressão vale 14.
 
 </details>
 
@@ -3507,9 +2713,9 @@ impossivel: 4 2 3 1
 2 de 24 ordens sao impossiveis
 ```
 
-Para o 4 sair primeiro, os quatro já entraram e o deque ficou 1 2 3. Daí só
-dá para tirar das pontas, 1 ou 3: o 2 está no meio e não pode ser o próximo.
-As duas ordens impossíveis são as que começam com 4 2.
+Para o 4 sair primeiro, os quatro já entraram e o deque ficou 1 2 3. Nesse
+ponto só dá para tirar das pontas, 1 ou 3. O 2 está no meio e não pode ser o
+próximo. As duas ordens impossíveis são as que começam com 4 2.
 
 </details>
 
@@ -3518,10 +2724,10 @@ pilha para dizer se o número 1234321 é palíndromo. E 123321? E 120?
 
 <details><summary>Resposta</summary>
 
-Sim, sim e não. Tire os dígitos com `% 10` e `/ 10`, colocando cada um na
-fila e na pilha. A fila devolve os dígitos do último para o primeiro (porque
-o `% 10` começa pelas unidades) e a pilha devolve na ordem original; se as
-duas sequências baterem, é palíndromo. 120 dá 0 2 1 contra 1 2 0.
+Sim, sim e não. Tire os dígitos com `% 10` e `/ 10` e ponha cada um na fila e
+na pilha. A fila devolve os dígitos do último para o primeiro, porque o
+`% 10` começa pelas unidades. A pilha devolve na ordem original. Se as duas
+sequências forem iguais, o número é palíndromo. 120 dá 0 2 1 contra 1 2 0.
 
 </details>
 
@@ -3533,9 +2739,10 @@ Qual é o custo?
 <details><summary>Resposta</summary>
 
 Gire a fila uma volta completa: retire cada item e insira de novo no fim,
-exceto o x, que é descartado. A ordem dos outros se mantém e o custo é
-**O(n)**. Com acesso aos nós seria O(n) também (precisa achar o x), mas sem
-o malloc e o free de cada volta. A fila não foi feita para remover do meio.
+menos o x, que você descarta. A ordem dos outros continua a mesma e o custo é
+**O(n)**. Com acesso aos nós também seria O(n), porque você precisa achar o
+x, mas sem o malloc e o free de cada item. A fila não foi feita para remover
+do meio.
 
 </details>
 
@@ -3545,10 +2752,10 @@ calcule `A + B * C` e `(A + B) * C`.
 
 <details><summary>Resposta</summary>
 
-**23** e **35**. Na conversão, letra é tratada como número (vai direto para
-a fila), mas guardada com outro código, por exemplo `1000 + (letra - 'A')`.
-Na avaliação, um código `>= 1000` empilha `val[codigo - 1000]`. As
-pós-fixas ficam `A B C * +` e `A B + C *`.
+**23** e **35**. Na conversão, trate a letra como número: ela vai direto para
+a fila. Mas guarde a letra com outro código, por exemplo
+`1000 + (letra - 'A')`. Na avaliação, um código `>= 1000` empilha
+`val[codigo - 1000]`. As pós-fixas ficam `A B C * +` e `A B + C *`.
 
 </details>
 
@@ -3684,7 +2891,7 @@ void funcaoI(No **prim, int chave) {
 
 <details><summary>Gabarito</summary>
 
-**B.** A função I altera uma cópia de `prim`; a II usa `No **` e empilha certo. Assunto 0083.
+**B.** A função I muda só uma cópia de `prim`. A II usa `No **` e empilha certo. Assunto 0083.
 
 </details>
 
@@ -3753,7 +2960,7 @@ Dadas as considerações, pode-se dizer sobre as funções funcaoI e funcaoII qu
 
 <details><summary>Gabarito</summary>
 
-**E.** A funcaoII (`No **`) insere no início: serve para lista e pilha, mas a fila insere no fim. Assunto 0086.
+**E.** A funcaoII (`No **`) insere no início. Isso serve para lista e para pilha, mas a fila insere no fim. Assunto 0086.
 
 </details>
 
@@ -3776,7 +2983,7 @@ Verifica-se que:
 
 <details><summary>Gabarito</summary>
 
-**E.** I, II e IV verdadeiras; III falsa (acesso por índice contra encadeamento). Assunto 0082.
+**E.** I, II e IV são verdadeiras. III é falsa (acesso por índice contra encadeamento). Assunto 0082.
 
 </details>
 
@@ -3792,7 +2999,7 @@ Dois vetores, v1 e v2, capazes de armazenar N inteiros cada um, estão ordenados
 
 <details><summary>Gabarito</summary>
 
-**A.** A árvore binária de busca em ordem dá v1 e v2 crescentes. Empilhar e desempilhar inverte; alternando começando por v1, v1[i] fica com a posição 2i e v2[i] com a 2i+1 da sequência decrescente: v1[i] ≥ v2[i]. Assunto 0082.
+**A.** A árvore binária de busca percorrida em ordem dá v1 e v2 crescentes. Empilhar e desempilhar inverte a ordem. Alternando a partir de v1, v1[i] fica com a posição 2i e v2[i] com a 2i+1 da sequência decrescente. Por isso v1[i] ≥ v2[i]. Assunto 0082.
 
 </details>
 

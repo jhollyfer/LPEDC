@@ -1,52 +1,58 @@
 ## 0083 · Pilha encadeada
 
-A pilha do assunto 0082 mora num vetor de 100 posições. Isso basta para um pedido de
-delivery, mas não para o Ctrl+Z de uma planilha: ninguém sabe quantas edições
-a pessoa vai fazer antes de desfazer. Com teto fixo, a edição 101 dá overflow
-e o histórico se perde. O que falta é uma pilha que cresça enquanto houver
-memória.
+A pilha do assunto 0082 fica num vetor de 100 posições. Isso basta para um
+pedido de delivery, mas não para o Ctrl+Z de uma planilha: ninguém sabe
+quantas edições a pessoa vai fazer antes de desfazer. Com limite fixo, a
+edição 101 dá overflow e o histórico se perde. Você precisa de uma pilha que
+cresça enquanto houver memória.
 
 A saída é a lista encadeada do módulo 11. Em vez de gavetas lado a lado, cada
 item fica num **nó**, um bloco alocado com `malloc` que guarda o valor e o
 endereço do nó seguinte. A **pilha encadeada** é uma pilha montada sobre essa
-lista: ela só "enche" quando o `malloc` não consegue mais memória e devolve
+lista. Ela só "enche" quando o `malloc` não consegue mais memória e devolve
 `NULL` (CELES; RANGEL, 2002). Pense numa corrente de clipes: você engata um
 clipe novo na ponta e a corrente cresce um elo, sem precisar reservar espaço
 antes.
 
-A primeira escolha é em que ponta da lista fica o topo. Fica no **começo**.
-Inserir ou remover o primeiro nó custa O(1), porque só o ponteiro de entrada
-muda. Remover o último exigiria achar o **penúltimo** para que ele passasse a
-apontar para `NULL`, e numa lista simples isso obriga a percorrer todos os
-nós, O(n) (FEOFILOFF, 2009). Como a pilha só mexe numa ponta, você escolhe a
-ponta barata.
+A primeira escolha é em que ponta da lista fica o topo. Ele fica no
+**começo**. Inserir ou remover o primeiro nó custa O(1), porque só o ponteiro
+de entrada muda. Remover o último custa mais. Você teria de achar o
+**penúltimo**, para que ele passasse a apontar para `NULL`. Numa lista
+simples, isso obriga a passar por todos os nós, O(n) (FEOFILOFF, 2009). Como
+a pilha só mexe numa ponta, você escolhe a ponta barata.
 
-**Empilhar**, então, é inserir no início. O nó novo recebe o valor, passa a
-apontar para o antigo topo, e o topo passa a ser o nó novo (DEITEL; DEITEL,
-2011, cap. 12). A ordem dessas duas atribuições é tudo: primeiro o nó novo
-segura o resto da pilha, depois a pilha passa a começar nele.
+**Empilhar**, então, é inserir no início. Primeiro o nó novo recebe o valor.
+Depois ele passa a apontar para o antigo topo. Por fim, o topo passa a ser o
+nó novo (DEITEL; DEITEL, 2011, cap. 12). A ordem das duas últimas atribuições
+não pode ser trocada: primeiro o nó novo segura o resto da pilha, depois a
+pilha passa a começar nele.
 
 ```c
 novo->prox = p->topo; // 1º: o novo segura o resto da pilha
 p->topo = novo;       // 2º: a pilha passa a começar no novo
 ```
 
-**Desempilhar** é remover do início. Você guarda o endereço do nó do topo,
-copia o valor dele, avança o topo para o nó de baixo e só então libera o nó
-velho com `free`. A pilha está **vazia** quando `topo == NULL`, e esse é o
-teste de underflow desta versão (DEITEL; DEITEL, 2011, cap. 12).
+**Desempilhar** é remover do início, em quatro passos:
 
-O melhor da troca é que quem usa a pilha não percebe nada. O `pilha.h` é
-idêntico ao do assunto 0082; só o `pilha.c` muda. O programa do delivery compila e
-roda sem alterar uma linha, porque ele conhece as operações e não os campos
-(CELES; RANGEL, 2002). É para isso que serve o tipo opaco do TAD: trocar a
-implementação sem mexer em quem usa.
+1. Guarde o endereço do nó do topo.
+2. Copie o valor dele.
+3. Avance o topo para o nó de baixo.
+4. Só então libere o nó velho com `free`.
 
-Não ter teto tem preço em espaço. Num sistema de 64 bits, cada nó ocupa 16
-bytes: 4 do `int`, 4 de preenchimento para alinhar o ponteiro e 8 do próprio
-ponteiro, como você viu no assunto 0076. No vetor, o mesmo item ocupa 4 bytes. A
-pilha encadeada gasta quatro vezes mais memória por item e, em troca, nunca
-recusa um `push` enquanto houver memória livre.
+A pilha está **vazia** quando `topo == NULL`, e esse é o teste de underflow
+desta versão (DEITEL; DEITEL, 2011, cap. 12).
+
+Quem usa a pilha não percebe a troca. O `pilha.h` é idêntico ao do assunto
+0082, e só o `pilha.c` muda. O programa do delivery compila e roda sem mudar
+uma linha, porque ele conhece as operações e não os campos (CELES; RANGEL,
+2002). É para isso que serve o tipo opaco do TAD: trocar a implementação sem
+mexer em quem usa.
+
+Não ter limite custa espaço. Num sistema de 64 bits, cada nó ocupa 16 bytes:
+4 do `int`, 4 de preenchimento para alinhar o ponteiro e 8 do próprio
+ponteiro, como você viu no assunto 0076. No vetor, o mesmo item ocupa 4
+bytes. A pilha encadeada gasta quatro vezes mais memória por item. Em troca,
+nunca recusa um `push` enquanto houver memória livre.
 
 > [!WARNING]
 > Trocar a ordem destrói a pilha: com `p->topo = novo` antes de
@@ -57,8 +63,8 @@ recusa um `push` enquanto houver memória livre.
 {{exemplo}}
 
 Na planilha, a célula B2 foi de R$ 1500 para 1800, 2100 e 2500. Antes de cada
-edição, o valor antigo vai para a pilha; o 2100 fica no primeiro nó e o
-primeiro Ctrl+Z o devolve:
+edição, o valor antigo vai para a pilha. O 2100 fica no primeiro nó, e o
+primeiro Ctrl+Z devolve esse valor:
 
 {{ideia}}
 
@@ -140,7 +146,7 @@ int main(void) {
 // Ainda dá para desfazer 1 vez(es)
 ```
 
-Ao empilhar o 2100, o novo nó aponta primeiro para o topo antigo; só depois o
+Ao empilhar o 2100, o novo nó aponta primeiro para o topo antigo. Só depois o
 topo muda:
 
 {{fluxograma}}

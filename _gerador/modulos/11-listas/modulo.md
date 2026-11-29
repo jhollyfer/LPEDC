@@ -1,9 +1,9 @@
 # Módulo 11 · Listas
 
-O vetor que dobra quando enche e a **lista encadeada**, feita de nós e
-ponteiros: busca, remoção, inserção em ordem, lista dupla e circular. Depende
-dos módulos 06 (ponteiros), 07 (`malloc`), 08 (structs) e do TAD (assunto 0074); é a
-base do módulo 12.
+Este módulo traz o vetor que dobra quando enche e a **lista encadeada**, feita
+de nós e ponteiros: busca, remoção, inserção em ordem, lista dupla e circular.
+Você precisa dos módulos 06 (ponteiros), 07 (`malloc`), 08 (structs) e do TAD
+(assunto 0074). O módulo 12 é construído em cima deste.
 
 ## O que você vai aprender
 
@@ -12,7 +12,7 @@ base do módulo 12.
 - criar **nós** com struct autorreferenciada, inserir no início, percorrer e
   liberar uma **lista encadeada**
 - **buscar** e **remover** com o par `ant`/`p`, e por que remover o primeiro
-  nó é caso especial (e como eliminá-lo)
+  nó é caso especial (e como acabar com esse caso)
 - manter uma **lista ordenada** inserindo no lugar certo
 - usar a **lista dupla** para andar nos dois sentidos e remover em O(1)
 - usar a **lista circular** para rodízios
@@ -29,11 +29,12 @@ gcc ~/LPEDC/material/A151.c ~/LPEDC/material/0076-lista.c -o ~/LPEDC/material/A1
 
 Nos exercícios, não repita o nome de uma função do `lista.c` (como
 `lista_imprime`): o ligador reclama. Nos desenhos, vermelho marca o nó que
-sai. Desenhe os nós e as setas antes de codar.
+sai. Desenhe os nós e as setas antes de escrever o código.
 
-Nos exercícios de "ache o bug", o erro vem **de propósito**. Às vezes só o
-AddressSanitizer pega, ao rodar: leia o relatório inteiro, com o tipo do erro
-(`heap-use-after-free`, `heap-buffer-overflow`, `memory leaks`) e a linha.
+Nos exercícios de "ache o bug", o erro está lá **de propósito**. Às vezes só o
+AddressSanitizer pega o erro, quando o programa roda. Leia o relatório
+inteiro, com o tipo do erro (`heap-use-after-free`, `heap-buffer-overflow`,
+`memory leaks`) e a linha.
 
 {{indice}}
 
@@ -46,7 +47,7 @@ AddressSanitizer pega, ao rodar: leia o relatório inteiro, com o tipo do erro
 ## Desafios do módulo
 
 Problemas para fazer num arquivo seu, misturando os assuntos do módulo. Use
-o gcc com as flags de estudo em todos: resposta certa com vazamento não vale.
+o gcc com as flags de estudo em todos. Resposta certa com vazamento não vale.
 
 **1. Lista com ciclo.** Um bug deixou o `prox` do último nó apontando para
 um nó do meio, e agora percorrer a lista nunca termina. Escreva
@@ -55,12 +56,12 @@ modificar a lista.
 
 <details><summary>Resposta</summary>
 
-Lebre e tartaruga (algoritmo de Floyd): a tartaruga anda 1 nó por vez e a
-lebre anda 2. Se a lebre chegar em `NULL`, não há ciclo. Se houver, a lebre
-dá a volta e alcança a tartaruga: `lebre == tartaruga` em algum momento.
-O(n) de tempo, O(1) de memória. Bônus: depois do encontro, volte a tartaruga
-para o início e ande os dois de 1 em 1; eles se encontram no primeiro nó do
-ciclo.
+Use a lebre e a tartaruga (algoritmo de Floyd): a tartaruga anda 1 nó por vez
+e a lebre anda 2. Se a lebre chegar em `NULL`, não há ciclo. Se houver ciclo,
+a lebre dá a volta e alcança a tartaruga: `lebre == tartaruga` em algum
+momento. Custa O(n) de tempo e O(1) de memória. Bônus: depois do encontro,
+volte a tartaruga para o início e ande os dois de 1 em 1. Eles se encontram
+no primeiro nó do ciclo.
 
 </details>
 
@@ -70,10 +71,10 @@ ache o 3º nó contando do fim, percorrendo a lista uma vez só. Em
 
 <details><summary>Resposta</summary>
 
-Dois ponteiros com distância fixa: adiante o primeiro 3 nós; depois ande os
-dois juntos até o primeiro virar `NULL`. O segundo está no 3º a partir do
-fim. Trate a lista com menos de 3 nós (o primeiro vira `NULL` antes de
-completar os 3 passos).
+Use dois ponteiros com distância fixa. Primeiro adiante o primeiro ponteiro
+3 nós. Depois ande os dois juntos até o primeiro virar `NULL`. Nesse ponto o
+segundo está no 3º a partir do fim. Trate a lista com menos de 3 nós (o
+primeiro vira `NULL` antes de completar os 3 passos).
 
 </details>
 
@@ -83,10 +84,10 @@ Para `1 3 4 7 9` e `2 3 7 8 9`, o resultado é `3 7 9`.
 
 <details><summary>Resposta</summary>
 
-Um ponteiro em cada lista, como na intercalação do E466: se os valores são
-iguais, copie para a resposta e ande os dois; senão ande só o do menor.
-O(n + m), sem nenhum laço aninhado. Inserir no fim com um ponteiro para o
-último mantém a ordem.
+Use um ponteiro em cada lista, como na intercalação do E466. Se os valores
+são iguais, copie para a resposta e ande os dois. Senão, ande só o do menor.
+Custa O(n + m), sem nenhum laço dentro de outro. Para manter a ordem, insira
+no fim da resposta, com um ponteiro para o último nó.
 
 </details>
 
@@ -96,11 +97,11 @@ lista com **um dígito por nó, do menos significativo para o mais**.
 
 <details><summary>Resposta</summary>
 
-**111111111011111111100**. Com os dígitos de trás para frente, a soma anda
-nas duas listas do começo, igual à conta armada: dígito = (a + b + vai_um) %
-10, vai_um = (a + b + vai_um) / 10. No fim, se sobrar vai-um, crie mais um
-nó. Para imprimir, use recursão (como no E454) ou uma lista dupla e ande do
-fim para o começo.
+**111111111011111111100**. Como os dígitos estão de trás para a frente, a
+soma anda nas duas listas a partir do começo, igual à conta armada: dígito =
+(a + b + vai_um) % 10, vai_um = (a + b + vai_um) / 10. No fim, se sobrar
+vai-um, crie mais um nó. Para imprimir, use recursão (como no E454) ou uma
+lista dupla, andando do fim para o começo.
 
 </details>
 
@@ -122,10 +123,10 @@ digitou v5:  v1 v2 v3 [v5]
 refez 1:     v1 v2 v3 [v5]
 ```
 
-Dica: no `digita`, libere todos os nós depois do cursor, faça
-`cursor->prox = NULL` e `fim = cursor`, e só então insira no fim. É o
-comportamento de todo editor: depois de editar, o "refazer" some. Esquecer os
-`free` desses nós é vazamento, e o gcc com as flags de estudo acusa.
+Dica: no `digita`, primeiro libere todos os nós depois do cursor. Depois faça
+`cursor->prox = NULL` e `fim = cursor`. Só então insira no fim. Todo editor
+funciona assim: depois de editar, o "refazer" some. Se você esquecer os
+`free` desses nós, há vazamento, e o gcc com as flags de estudo acusa.
 
 </details>
 
@@ -147,11 +148,12 @@ D -> D A C
 B -> B D A
 ```
 
-Dica: duas funções auxiliares resolvem tudo: `desliga(p)` tira o nó da lista
-sem liberar (cuidando de `inicio` e `fim`) e `poe_na_frente(p)` insere no
-início. Página encontrada: desliga e põe na frente. Página nova: se cheia,
-desliga e libera o `fim`; depois cria o nó e põe na frente. Achar ainda é
-O(n); com uma tabela hash (módulo 15) apontando para os nós, tudo vira O(1).
+Dica: duas funções auxiliares resolvem tudo. A `desliga(p)` tira o nó da
+lista sem liberar (cuidando de `inicio` e `fim`). A `poe_na_frente(p)` insere
+no início. Se a página já está na lista, desligue o nó e ponha na frente. Se
+a página é nova e a lista está cheia, desligue e libere o `fim`. Depois crie
+o nó e ponha na frente. Achar a página ainda é O(n). Com uma tabela hash
+(módulo 15) apontando para os nós, tudo vira O(1).
 
 </details>
 
@@ -162,11 +164,11 @@ sentidos. Quantos `if` sobram na inserção e na remoção?
 
 <details><summary>Resposta</summary>
 
-**Nenhum.** Todo nó real tem anterior e seguinte de verdade (às vezes a
-sentinela), então remover é sempre `p->ant->prox = p->prox; p->prox->ant =
+**Nenhum.** Todo nó real tem anterior e seguinte de verdade (às vezes é a
+sentinela). Por isso remover é sempre `p->ant->prox = p->prox; p->prox->ant =
 p->ant;` e inserir depois de `q` é sempre as mesmas quatro atribuições.
-Inserir no início é inserir depois da sentinela; no fim, depois de
-`sentinela->ant`. Percorrer vai de `s->prox` até voltar a `s`.
+Inserir no início é inserir depois da sentinela. Inserir no fim é inserir
+depois de `sentinela->ant`. Para percorrer, vá de `s->prox` até voltar a `s`.
 
 </details>
 
@@ -176,8 +178,8 @@ bloco incompleto também é invertido).
 
 <details><summary>Resposta</summary>
 
-Aplique a inversão do E456 em pedaços: inverta 3 nós, guardando o primeiro
-do bloco (que vira o último) e o início do resto. Ligue o fim do bloco
+Aplique a inversão do E456 em pedaços. Inverta 3 nós, guardando o primeiro
+do bloco (que vira o último) e o início do resto. Depois ligue o fim do bloco
 invertido ao resultado da inversão do resto. Com recursão fica curto:
 `inverte_k(inicio)` inverte os 3 primeiros e faz
 `primeiro_do_bloco->prox = inverte_k(resto)`.
@@ -192,9 +194,10 @@ metade recursivamente e intercale. Teste com `5 1 4 2 8 3 7 6`.
 
 Para dividir, use a lebre e a tartaruga (E462): quando a lebre chega ao fim,
 corte depois da tartaruga (`meio = tartaruga->prox; tartaruga->prox =
-NULL`). Caso base: lista com 0 ou 1 nó. Junte com a intercalação do E466.
-Resultado `1 2 3 4 5 6 7 8`. Na lista, o merge sort não precisa de vetor
-auxiliar: só religa nós. É o assunto 0094, um módulo adiantado.
+NULL`). O caso base é a lista com 0 ou 1 nó. Junte as metades com a
+intercalação do E466. O resultado é `1 2 3 4 5 6 7 8`. Na lista, o merge sort
+não precisa de vetor auxiliar, porque só religa nós. É o assunto 0094, um
+módulo adiantado.
 
 </details>
 
@@ -213,12 +216,12 @@ sobrevivente pela formula: pessoa 7
 simulacao: saem 3 6 1 5 2 8 4, sobra a pessoa 7
 ```
 
-Dica: a fórmula é um laço `for (m = 2; m <= n; m++) j = (j + k) % m;`,
-O(n) e sem memória, e a pessoa é `j + 1`. A simulação começa com `ant` no
-último nó e `p` no primeiro e anda `k - 1` passos antes de cada remoção. A
-fórmula só diz quem sobra; a lista dá a **ordem** de eliminação e aguenta
-variações que a fórmula não cobre (passo diferente para cada pessoa, alguém
-entrando no meio).
+Dica: a fórmula é um laço `for (m = 2; m <= n; m++) j = (j + k) % m;`. Ele
+custa O(n), não usa memória extra, e a pessoa é `j + 1`. A simulação começa
+com `ant` no último nó e `p` no primeiro, e anda `k - 1` passos antes de cada
+remoção. A fórmula só diz quem sobra. A lista dá a **ordem** de eliminação e
+aceita variações que a fórmula não cobre (passo diferente para cada pessoa,
+alguém entrando no meio).
 
 </details>
 
@@ -301,7 +304,7 @@ Marque a alternativa correta dentre as afirmações abaixo:
 
 <details><summary>Gabarito</summary>
 
-**B.** O insere está certo; o remove dá free no novo início (*prim) e depois faz *prim = aux, apontando para nó já removido. Assunto 0076.
+**B.** O insere está certo. O remove dá free no novo início (*prim) e depois faz *prim = aux, que aponta para um nó já removido. Assunto 0076.
 
 </details>
 
@@ -371,7 +374,7 @@ III. É tipicamente utilizada como estrutura de dados básica na implementação
 
 <details><summary>Gabarito</summary>
 
-**A.** Busca em lista é O(n) contra O(log n) no vetor; lista não ordena melhor que heapsort; endereçamento aberto usa vetor. Assunto 0076.
+**A.** A busca em lista é O(n), contra O(log n) no vetor ordenado. Lista não ordena melhor que o heapsort. E o endereçamento aberto usa vetor. Assunto 0076.
 
 </details>
 
@@ -433,7 +436,7 @@ int busca(No *prim, int chave) {
 
 <details><summary>Gabarito</summary>
 
-**B.** Só a versão II percorre sem malloc e sem erro; I vaza memória e tem `aux>prox`, III e IV têm laço errado. Assunto 0076.
+**B.** Só a versão II percorre a lista sem malloc e sem erro. A I vaza memória e tem `aux>prox`. A III e a IV têm o laço errado. Assunto 0076.
 
 </details>
 
@@ -465,7 +468,7 @@ Marque a alternativa CORRETA dentre as afirmações abaixo:
 
 <details><summary>Gabarito</summary>
 
-**E.** É a letra oficial. `aux[x]` é uma struct, e comparar struct com `NULL` não compila, o que levaria à B. Mesmo que compilasse, a função anda pela lista como se fosse vetor e devolve `x` no lugar de `cont`, então A, C e D são falsas. Assunto 0076.
+**E.** É a letra oficial. `aux[x]` é uma struct, e comparar struct com `NULL` não compila, o que levaria à B. Mesmo que compilasse, a função anda pela lista como se ela fosse um vetor e devolve `x` no lugar de `cont`. Por isso A, C e D são falsas. Assunto 0076.
 
 </details>
 
@@ -483,7 +486,7 @@ Marque a alternativa CORRETA:
 
 <details><summary>Gabarito</summary>
 
-**A.** Ponteiros para início e fim dão acesso rápido às extremidades; as outras são falsas ou truncadas. Assunto 0076.
+**A.** Ponteiros para o início e para o fim dão acesso rápido às duas pontas. As outras são falsas ou estão cortadas. Assunto 0076.
 
 </details>
 
@@ -607,7 +610,7 @@ Lista circular encadeada é uma das estruturas de dados dinâmicas básicas. Uma
 
 <details><summary>Gabarito</summary>
 
-**A.** Na circular não há nulo: é preciso marcar o ponto de parada quando o elemento não existe. Assunto 0080.
+**A.** Na lista circular não há nulo. Você precisa marcar o ponto de parada para o caso de o elemento não existir. Assunto 0080.
 
 </details>
 
@@ -674,7 +677,7 @@ public void function(int data)
 
 <details><summary>Gabarito</summary>
 
-**B.** É a letra oficial: a banca lê o trecho como uma busca em lista circular que imprime `fail` quando não acha o elemento. Como está escrito, o `break` faz o laço rodar no máximo uma vez e `flag` vira 1 quando o primeiro nó examinado não é o procurado, então a busca não é coerente e a E também se defende. Assunto 0080.
+**B.** É a letra oficial: a banca lê o trecho como uma busca em lista circular que imprime `fail` quando não acha o elemento. Do jeito que está escrito, o `break` faz o laço rodar no máximo uma vez, e `flag` vira 1 quando o primeiro nó examinado não é o procurado. A busca não funciona direito, então a E também pode ser defendida. Assunto 0080.
 
 </details>
 
@@ -762,7 +765,7 @@ IV. Exclusão do último nó da lista encadeada\
 
 <details><summary>Gabarito</summary>
 
-**E.** Com ponteiros de início e fim e elo anterior, as quatro operações são O(1). Assunto 0079.
+**E.** Com os ponteiros de início e fim e a seta para o anterior em cada nó, as quatro operações são O(1). Assunto 0079.
 
 </details>
 
