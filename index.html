@@ -66,6 +66,9 @@
   --color-neutral-quaternary: var(--lp-border);
   --color-neutral-quaternary-medium: var(--lp-control);
   --color-code: var(--lp-code);
+  --color-dark: var(--lp-dark);
+  --color-dark-backdrop: #000000;
+  --color-fg-yellow: var(--lp-estrela);
   --color-papel: var(--lp-papel);
 
   /* marca e estados */
@@ -80,6 +83,7 @@
   --color-success-subtle: var(--lp-positive-border);
   --color-danger-soft: var(--lp-negative-bg);
   --color-danger: var(--lp-negative);
+  --color-danger-strong: var(--lp-negative-ink);
   --color-danger-subtle: var(--lp-negative-border);
   --color-warning-soft: var(--lp-warning-bg);
   --color-warning: var(--lp-warning);
@@ -106,6 +110,7 @@
   --lp-warning: #b45309; --lp-warning-ink: #92400e;
   --lp-warning-bg: #fffbeb; --lp-warning-border: #f1dca3;
   --lp-neutral-pill: #f3f3f3; --lp-code: #f3f3f1; --lp-papel: #fffcf6;
+  --lp-dark: #1f201d; --lp-estrela: #d99a06;
   color-scheme: light;
 
   @variant dark {
@@ -122,6 +127,7 @@
     --lp-warning: #f0b860; --lp-warning-ink: #f0b860;
     --lp-warning-bg: #2a2214; --lp-warning-border: #57461f;
     --lp-neutral-pill: #222222; --lp-code: #0b0b0b; --lp-papel: #111111;
+    --lp-dark: #333333; --lp-estrela: #f0b860;
     color-scheme: dark;
   }
 }
@@ -139,7 +145,7 @@
 /* Texto do guia: o Marked devolve HTML sem classes, então a tipografia do Flowbite
    (títulos, listas, tabelas, citações e alertas) fica aqui, uma vez só. */
 @layer components {
-  .curso-leitura { @apply text-[1.0625rem] leading-[1.7] text-heading wrap-anywhere; }
+  .curso-leitura { @apply leading-[1.7] text-heading wrap-anywhere; font-size: calc(1.0625rem * var(--lp-escala, 1)); }
   .curso-leitura :is(h1, h2) { @apply leading-[1.15] font-semibold; }
   .curso-leitura h1 { @apply mb-6 text-[clamp(1.875rem,5vw,2.75rem)] tracking-[-0.025em]; }
   .curso-leitura h2 { @apply mt-[1.6em] mb-[0.5em] text-[clamp(1.375rem,3vw,1.75rem)] tracking-[-0.02em]; }
@@ -185,43 +191,151 @@
   .curso-grupo small { @apply block text-sm text-body; }
 }
 
+/* Fora das camadas, para valer sobre os utilitários.
+   Tooltip e Popover fechados saem do fluxo: invisíveis, mas posicionados pelo Popper, eles esticavam a página. */
+[role="tooltip"].invisible { display: none; }
+/* o código deixa livre o canto do botão de copiar (Clipboard) */
+.codigo pre, .curso-codigo pre { padding-inline-end: 2.75rem; }
+
 @media (prefers-reduced-motion: reduce) {
   *, ::before, ::after { transition-duration: 0s !important; scroll-behavior: auto !important; }
 }
 </style>
 </head>
 <body class="bg-neutral-primary font-sans text-[15px] leading-[1.55] text-heading sm:text-base">
-<div class="coluna mx-auto max-w-[1132px] px-4">
-  <!-- Navbar do Flowbite: marca à esquerda, links e chaves à direita -->
+<!-- Banner do Flowbite: o aviso do dia, que some até amanhã quando dispensado -->
+<div class="hidden border-b border-default bg-neutral-secondary-soft" id="banner-prova" tabindex="-1" role="region" aria-label="Aviso do dia">
+  <div class="mx-auto flex max-w-[1132px] items-center justify-between gap-3 px-4 py-2">
+    <p class="flex min-w-0 items-center gap-2.5 text-sm text-body">
+      <span class="grid h-6 w-6 flex-none place-items-center rounded-full bg-brand-soft text-fg-brand-strong"><svg class="h-3.5 w-3.5" aria-hidden="true" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 10h16M8 14h8m-4-7V4M7 7V4m10 3V4M5 20h14a1 1 0 0 0 1-1V7a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1Z"/></svg></span>
+      <span id="banner-texto"></span>
+    </p>
+    <button class="inline-flex h-8 w-8 flex-none cursor-pointer items-center justify-center rounded-full text-body transition-colors hover:bg-neutral-tertiary hover:text-heading focus:ring-4 focus:ring-neutral-tertiary focus:outline-none" id="banner-fechar" type="button" data-dismiss-target="#banner-prova" aria-label="Dispensar o aviso de hoje"><svg class="h-4 w-4" aria-hidden="true" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18 17.94 6M18 18 6.06 6"/></svg></button>
+  </div>
+</div>
+<div class="coluna mx-auto max-w-[1132px] px-4 max-sm:pb-16">
+  <!-- Navbar do Flowbite: marca à esquerda, links e chaves à direita; no celular os links descem para a barra de baixo -->
   <header class="cabeca group/cabeca">
     <nav class="flex flex-wrap items-center justify-between gap-x-3 gap-y-2 pt-6" aria-label="Principal">
       <a class="marca flex items-center gap-2.5 text-[15px] font-semibold whitespace-nowrap" href="#" id="inicio" aria-label="Início do quiz">
         <svg class="block" width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect class="fill-brand" width="28" height="28" rx="14"/><path d="M14 7v14M14 11l-5 5M14 11l5 5" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
-        <span>LPEDC <small class="hidden text-[13px] font-normal text-body sm:inline">· provas PPGI</small></span>
+        <span>LPEDC <small class="text-[13px] font-normal text-body">· provas PPGI</small></span>
       </a>
       <div class="flex items-center gap-1.5 sm:gap-3">
-        <a class="chave link-curso inline-flex items-center rounded-full border border-default-medium bg-neutral-primary px-2.5 py-2 text-sm leading-5 font-medium whitespace-nowrap text-heading shadow-xs transition-colors hover:bg-neutral-secondary-medium focus:ring-4 focus:ring-neutral-tertiary focus:outline-none aria-[current]:border-brand aria-[current]:text-fg-brand sm:px-4" href="#conteudo" hidden>Curso</a>
-        <a class="chave inline-flex items-center rounded-full border border-default-medium bg-neutral-primary px-2.5 py-2 text-sm leading-5 font-medium whitespace-nowrap text-heading shadow-xs transition-colors hover:bg-neutral-secondary-medium focus:ring-4 focus:ring-neutral-tertiary focus:outline-none sm:px-4" id="link-trilha" href="#trilha">Trilha</a>
+        <a class="chave link-curso inline-flex items-center rounded-full border border-default-medium bg-neutral-primary px-4 py-2 text-sm leading-5 font-medium whitespace-nowrap text-heading shadow-xs transition-colors hover:bg-neutral-secondary-medium focus:ring-4 focus:ring-neutral-tertiary focus:outline-none aria-[current]:border-brand aria-[current]:text-fg-brand max-sm:hidden" href="#conteudo" hidden>Guia</a>
+        <a class="chave inline-flex items-center rounded-full border border-default-medium bg-neutral-primary px-4 py-2 text-sm leading-5 font-medium whitespace-nowrap text-heading shadow-xs transition-colors hover:bg-neutral-secondary-medium focus:ring-4 focus:ring-neutral-tertiary focus:outline-none max-sm:hidden" id="link-trilha" href="#trilha">Trilha</a>
         <!-- Toggle do Flowbite num <button aria-pressed>: um <input> roubaria os atalhos de teclado -->
-        <button class="chave group/chave inline-flex cursor-pointer items-center gap-2 rounded-full py-2 text-sm leading-5 font-medium whitespace-nowrap text-heading group-has-[.link-curso[aria-current]]/cabeca:hidden" id="modo-prova" type="button" aria-pressed="false" title="Modo prova: o conceito começa fechado"><span class="bola relative h-5 w-9 flex-none rounded-full bg-neutral-quaternary-medium transition-colors group-aria-pressed/chave:bg-brand after:absolute after:start-[2px] after:top-[2px] after:h-4 after:w-4 after:rounded-full after:bg-white after:transition-transform after:content-[''] group-aria-pressed/chave:after:translate-x-full"></span><span class="hidden sm:inline">Modo prova</span><span class="sm:hidden">Prova</span></button>
-        <button class="chave inline-flex cursor-pointer items-center gap-2 rounded-full border border-default-medium bg-neutral-primary px-2.5 py-2 text-sm leading-5 font-medium whitespace-nowrap text-heading shadow-xs transition-colors hover:bg-neutral-secondary-medium focus:ring-4 focus:ring-neutral-tertiary focus:outline-none sm:px-4" id="tema" type="button" aria-label="Trocar tema claro ou escuro"><svg class="my-0.5 sm:hidden" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5a6.5 6.5 0 1 0 0 13z" fill="currentColor"/><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><span class="hidden sm:inline">Tema</span></button>
+        <button class="chave group/chave inline-flex cursor-pointer items-center gap-2 rounded-full py-2 text-sm leading-5 font-medium whitespace-nowrap text-heading group-has-[.link-curso[aria-current]]/cabeca:hidden" id="modo-prova" type="button" aria-pressed="false" data-tooltip-target="dica-modo-prova" data-tooltip-placement="bottom"><span class="bola relative h-5 w-9 flex-none rounded-full bg-neutral-quaternary-medium transition-colors group-aria-pressed/chave:bg-brand after:absolute after:start-[2px] after:top-[2px] after:h-4 after:w-4 after:rounded-full after:bg-white after:transition-transform after:content-[''] group-aria-pressed/chave:after:translate-x-full"></span><span>Modo prova</span></button>
+        <button class="chave inline-flex h-[38px] w-[38px] cursor-pointer items-center justify-center rounded-full border border-default-medium bg-neutral-primary text-heading shadow-xs transition-colors hover:bg-neutral-secondary-medium focus:ring-4 focus:ring-neutral-tertiary focus:outline-none max-sm:hidden" id="abrir-atalhos" type="button" data-modal-toggle="modal-atalhos" data-tooltip-target="dica-atalhos" data-tooltip-placement="bottom" aria-label="Atalhos de teclado"><svg class="h-4 w-4" aria-hidden="true" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 9h.01M11 9h.01M15 9h.01M7 12h.01M11 12h.01M15 12h.01M8 15h8M5 5h14a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Z"/></svg></button>
+        <!-- Dropdown do Flowbite com Radio: Claro, Escuro ou Sistema -->
+        <button class="chave inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-default-medium bg-neutral-primary px-4 py-2 text-sm leading-5 font-medium whitespace-nowrap text-heading shadow-xs transition-colors hover:bg-neutral-secondary-medium focus:ring-4 focus:ring-neutral-tertiary focus:outline-none max-sm:hidden" id="tema" type="button" data-dropdown-toggle="menu-tema" data-dropdown-placement="bottom-end" aria-haspopup="true">Tema<svg class="h-4 w-4 text-body" aria-hidden="true" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m19 9-7 7-7-7"/></svg></button>
       </div>
     </nav>
+    <div class="tooltip invisible absolute z-50 inline-block max-w-64 rounded-base bg-dark px-3 py-2 text-xs font-medium text-white opacity-0 shadow-xs transition-opacity duration-300" id="dica-modo-prova" role="tooltip">O conceito começa fechado, como na prova</div>
+    <div class="tooltip invisible absolute z-50 inline-block max-w-64 rounded-base bg-dark px-3 py-2 text-xs font-medium text-white opacity-0 shadow-xs transition-opacity duration-300" id="dica-atalhos" role="tooltip">Atalhos de teclado</div>
+    <div class="menu-tema z-50 hidden w-60 rounded-base border border-default-medium bg-neutral-primary-soft shadow-lg" id="menu-tema" data-tema-menu="tema"></div>
   </header>
-  <main class="pt-7 pb-24 sm:pt-12" id="app" aria-live="polite"></main>
-  <main class="pt-7 pb-24 md:grid md:grid-cols-[225px_minmax(0,1fr)] md:items-start md:gap-[clamp(24px,4vw,56px)] md:pt-9" id="curso" hidden>
-    <!-- Sidebar do Flowbite; no celular o mesmo <details> fecha como um accordion -->
-    <details class="livro-sumario group/sumario mb-6 rounded-base border border-default text-sm md:sticky md:top-4 md:mb-0 md:max-h-[calc(100vh-2rem)] md:overflow-y-auto md:rounded-none md:border-0">
-      <summary class="flex cursor-pointer list-none items-center justify-between gap-3 px-4 py-3 font-medium md:hidden [&::-webkit-details-marker]:hidden">Sumário do guia<svg class="h-4 w-4 flex-none text-body transition-transform group-open/sumario:rotate-180" aria-hidden="true" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m19 9-7 7-7-7"/></svg></summary>
-      <nav class="grid gap-1 border-t border-default px-2 py-3 md:border-0 md:p-0" aria-label="Sumário do guia"></nav>
-    </details>
+  <main class="pt-7 pb-12 sm:pt-12" id="app" aria-live="polite"></main>
+  <main class="pt-7 pb-12 md:grid md:grid-cols-[225px_minmax(0,1fr)] md:items-start md:gap-[clamp(24px,4vw,56px)] md:pt-9" id="curso" hidden>
+    <!-- Sidebar do Flowbite: ao lado no desktop; no celular é um Drawer que entra pela esquerda -->
+    <aside class="livro-sumario fixed top-0 left-0 z-40 h-dvh w-[19rem] max-w-[86vw] -translate-x-full overflow-y-auto bg-neutral-primary p-4 text-sm md:sticky md:top-4 md:z-auto md:h-auto md:max-h-[calc(100vh-2rem)] md:w-auto md:max-w-none md:translate-x-0 md:bg-transparent md:p-0 md:pe-1" id="sumario-guia" tabindex="-1" aria-label="Sumário do guia">
+      <div class="mb-3 flex items-center justify-between md:hidden">
+        <h2 class="text-base font-semibold" id="sumario-titulo">Sumário do guia</h2>
+        <button class="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full text-body transition-colors hover:bg-neutral-tertiary hover:text-heading focus:ring-4 focus:ring-neutral-tertiary focus:outline-none" type="button" data-drawer-target="sumario-guia" data-drawer-hide="sumario-guia" aria-controls="sumario-guia" aria-label="Fechar o sumário"><svg class="h-4 w-4" aria-hidden="true" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18 17.94 6M18 18 6.06 6"/></svg></button>
+      </div>
+      <!-- Search input do Flowbite: filtra módulos e assuntos do sumário -->
+      <form class="livro-busca relative mb-3" role="search">
+        <label class="sr-only" for="busca-guia">Filtrar assuntos do guia</label>
+        <div class="pointer-events-none absolute inset-y-0 start-0 flex items-center ps-3 text-body"><svg class="h-4 w-4" aria-hidden="true" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-width="2" d="m21 21-3.5-3.5M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0Z"/></svg></div>
+        <input class="block w-full rounded-full border border-default-medium bg-neutral-secondary-medium py-2 ps-9 pe-3 text-sm text-heading shadow-xs placeholder:text-body focus:border-brand focus:ring-2 focus:ring-brand-medium focus:outline-none" id="busca-guia" type="search" placeholder="Filtrar assuntos" autocomplete="off">
+      </form>
+      <p class="livro-busca-vazia px-2 py-1.5 text-body" hidden>Nenhum assunto com esse nome.</p>
+      <nav class="grid gap-1" aria-label="Sumário do guia"></nav>
+    </aside>
     <div class="livro-miolo min-w-0">
-      <nav class="livro-caminho mb-3" aria-label="Localização no guia"></nav>
+      <div class="mb-3 flex items-center gap-3">
+        <button class="inline-flex flex-none cursor-pointer items-center gap-1.5 rounded-full border border-default-medium bg-neutral-primary px-3 py-1.5 text-sm leading-5 font-medium text-heading shadow-xs transition-colors hover:bg-neutral-secondary-medium focus:ring-4 focus:ring-neutral-tertiary focus:outline-none md:hidden" type="button" data-drawer-show="sumario-guia" aria-controls="sumario-guia"><svg class="h-4 w-4" aria-hidden="true" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-width="2" d="M5 7h14M5 12h14M5 17h10"/></svg>Sumário</button>
+        <nav class="livro-caminho min-w-0" aria-label="Localização no guia"></nav>
+      </div>
       <article class="curso-leitura rounded-base border border-default bg-papel p-[clamp(18px,4.5vw,54px)]"></article>
       <nav class="livro-paginacao mt-5 grid grid-cols-2 gap-3 wrap-anywhere" aria-label="Assuntos anterior e seguinte" hidden></nav>
     </div>
+    <!-- Speed dial do Flowbite: topo, sumário e próximo assunto, acima da barra de baixo no celular -->
+    <div class="livro-dial group fixed end-4 bottom-20 z-20 sm:end-6 sm:bottom-6" data-dial-init>
+      <div class="mb-3 hidden flex-col items-center gap-2" id="dial-guia">
+        <a class="livro-dial-proximo flex h-11 w-11 items-center justify-center rounded-full border border-default-medium bg-neutral-primary-soft text-heading shadow-xs transition-colors hover:bg-neutral-secondary-medium focus:ring-4 focus:ring-neutral-tertiary focus:outline-none" href="#conteudo" data-tooltip-target="dica-dial-proximo" data-tooltip-placement="left" aria-label="Próximo assunto"><svg class="h-5 w-5" aria-hidden="true" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 12H5m14 0-4 4m4-4-4-4"/></svg></a>
+        <button class="flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-default-medium bg-neutral-primary-soft text-heading shadow-xs transition-colors hover:bg-neutral-secondary-medium focus:ring-4 focus:ring-neutral-tertiary focus:outline-none md:hidden" type="button" data-drawer-show="sumario-guia" aria-controls="sumario-guia" data-tooltip-target="dica-dial-sumario" data-tooltip-placement="left" aria-label="Abrir o sumário"><svg class="h-5 w-5" aria-hidden="true" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-width="2" d="M5 7h14M5 12h14M5 17h10"/></svg></button>
+        <button class="livro-dial-topo flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-default-medium bg-neutral-primary-soft text-heading shadow-xs transition-colors hover:bg-neutral-secondary-medium focus:ring-4 focus:ring-neutral-tertiary focus:outline-none" type="button" data-tooltip-target="dica-dial-topo" data-tooltip-placement="left" aria-label="Voltar ao topo"><svg class="h-5 w-5" aria-hidden="true" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v13m0-13 4 4m-4-4-4 4"/></svg></button>
+      </div>
+      <button class="flex h-12 w-12 cursor-pointer items-center justify-center rounded-full bg-brand text-white shadow-lg transition-colors hover:bg-brand-strong focus:ring-4 focus:ring-brand-medium focus:outline-none" type="button" data-dial-toggle="dial-guia" data-dial-trigger="click" aria-controls="dial-guia" aria-expanded="false"><svg class="h-5 w-5 transition-transform group-has-[[aria-expanded=true]]:rotate-45" aria-hidden="true" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14m-7 7V5"/></svg><span class="sr-only">Ações do guia</span></button>
+      <div class="tooltip invisible absolute z-50 inline-block rounded-base bg-dark px-3 py-2 text-xs font-medium whitespace-nowrap text-white opacity-0 shadow-xs transition-opacity duration-300" id="dica-dial-proximo" role="tooltip">Próximo assunto</div>
+      <div class="tooltip invisible absolute z-50 inline-block rounded-base bg-dark px-3 py-2 text-xs font-medium whitespace-nowrap text-white opacity-0 shadow-xs transition-opacity duration-300" id="dica-dial-sumario" role="tooltip">Abrir o sumário</div>
+      <div class="tooltip invisible absolute z-50 inline-block rounded-base bg-dark px-3 py-2 text-xs font-medium whitespace-nowrap text-white opacity-0 shadow-xs transition-opacity duration-300" id="dica-dial-topo" role="tooltip">Voltar ao topo</div>
+    </div>
   </main>
+  <!-- Footer do Flowbite: uma linha com os links do projeto -->
+  <footer class="rodape border-t border-default pt-6 pb-10 text-sm text-body [#curso:not([hidden])~&]:pb-24">
+    <div class="flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
+      <span>LPEDC · guia para a prova de conhecimentos do PPGI/UFAM</span>
+      <ul class="flex flex-wrap items-center gap-x-5 gap-y-2 font-medium">
+        <li><a class="hover:underline" href="https://github.com/jhollyfer/LPEDC" target="_blank" rel="noopener">Repositório</a></li>
+        <li><a class="hover:underline" href="#conteudo/PROVAS">Provas comentadas</a></li>
+        <li><a class="hover:underline" href="#conteudo/SIMULADOS">Simulados</a></li>
+        <li><a class="hover:underline" href="#conteudo/PPGI">Guia do PPGI</a></li>
+        <li><a class="hover:underline" href="https://openfontlicense.org" target="_blank" rel="noopener">Fonte dos desenhos: Excalifont, licença SIL OFL</a></li>
+      </ul>
+    </div>
+  </footer>
 </div>
+
+<!-- Bottom navigation do Flowbite, só no celular -->
+<nav class="barra-baixo fixed start-0 bottom-0 z-30 w-full border-t border-default bg-neutral-primary-soft pb-[env(safe-area-inset-bottom)] sm:hidden" aria-label="Seções">
+  <div class="mx-auto grid h-16 max-w-lg grid-cols-4 text-xs font-medium text-body">
+    <a class="inline-flex flex-col items-center justify-center gap-1 transition-colors hover:bg-neutral-secondary-medium aria-[current]:text-fg-brand" href="#" data-secao="quiz"><svg class="h-5 w-5" aria-hidden="true" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.529 9.988a2.502 2.502 0 1 1 5 .191A2.441 2.441 0 0 1 12 12.582V14m-.01 3.008H12M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/></svg>Quiz</a>
+    <a class="inline-flex flex-col items-center justify-center gap-1 transition-colors hover:bg-neutral-secondary-medium aria-[current]:text-fg-brand" href="#trilha" data-secao="trilha"><svg class="h-5 w-5" aria-hidden="true" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 20h4v-5h4v-5h4V5h4"/></svg>Trilha</a>
+    <a class="inline-flex flex-col items-center justify-center gap-1 transition-colors hover:bg-neutral-secondary-medium aria-[current]:text-fg-brand" href="#conteudo" data-secao="guia"><svg class="h-5 w-5" aria-hidden="true" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.03v13m0-13c-2.819-.831-4.715-1.076-8.029-1.023A.99.99 0 0 0 3 6v11c0 .563.466 1.014 1.03 1.007 3.122-.043 5.018.212 7.97 1.023m0-13c2.819-.831 4.715-1.076 8.029-1.023A.99.99 0 0 1 21 6v11c0 .563-.466 1.014-1.03 1.007-3.122-.043-5.018.212-7.97 1.023"/></svg>Guia</a>
+    <button class="inline-flex cursor-pointer flex-col items-center justify-center gap-1 transition-colors hover:bg-neutral-secondary-medium" id="tema-baixo" type="button" data-dropdown-toggle="menu-tema-baixo" data-dropdown-placement="top-end" aria-haspopup="true"><svg class="h-5 w-5" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3.5a8.5 8.5 0 1 0 0 17z" fill="currentColor"/><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/></svg>Tema</button>
+  </div>
+</nav>
+<div class="menu-tema z-50 hidden w-60 rounded-base border border-default-medium bg-neutral-primary-soft shadow-lg" id="menu-tema-baixo" data-tema-menu="tema-baixo"></div>
+
+<!-- Modal do Flowbite: confirmar antes de apagar as respostas -->
+<div class="fixed inset-0 z-50 hidden h-full max-h-full w-full overflow-x-hidden overflow-y-auto p-4" id="modal-zerar" tabindex="-1" aria-hidden="true" aria-labelledby="modal-zerar-titulo">
+  <div class="relative max-h-full w-full max-w-md">
+    <div class="relative rounded-card border border-default bg-neutral-primary-soft p-5 shadow-lg sm:p-6">
+      <h3 class="pe-8 text-lg font-semibold" id="modal-zerar-titulo">Zerar o progresso?</h3>
+      <button class="absolute end-3 top-3 inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full text-body transition-colors hover:bg-neutral-tertiary hover:text-heading focus:ring-4 focus:ring-neutral-tertiary focus:outline-none" type="button" data-modal-hide="modal-zerar" aria-label="Fechar"><svg class="h-4 w-4" aria-hidden="true" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18 17.94 6M18 18 6.06 6"/></svg></button>
+      <p class="mt-2 text-sm text-body">Apaga todas as respostas salvas neste navegador. O que você marcou na trilha continua.</p>
+      <div class="mt-5 flex flex-wrap gap-2.5">
+        <button class="inline-flex cursor-pointer items-center justify-center rounded-full border border-transparent bg-danger px-4 py-2 text-sm leading-5 font-medium text-white shadow-xs transition-colors hover:bg-danger-strong focus:ring-4 focus:ring-danger-subtle focus:outline-none" id="confirmar-zerar" type="button" data-modal-target="modal-zerar" data-modal-hide="modal-zerar">Sim, zerar</button>
+        <button class="inline-flex cursor-pointer items-center justify-center rounded-full border border-default-medium bg-neutral-primary px-4 py-2 text-sm leading-5 font-medium text-heading shadow-xs transition-colors hover:bg-neutral-secondary-medium focus:ring-4 focus:ring-neutral-tertiary focus:outline-none" type="button" data-modal-hide="modal-zerar">Cancelar</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal do Flowbite com os atalhos em KBD; abre pelo botão do topo e pela tecla ? -->
+<div class="fixed inset-0 z-50 hidden h-full max-h-full w-full overflow-x-hidden overflow-y-auto p-4" id="modal-atalhos" tabindex="-1" aria-hidden="true" aria-labelledby="modal-atalhos-titulo">
+  <div class="relative max-h-full w-full max-w-md">
+    <div class="relative rounded-card border border-default bg-neutral-primary-soft p-5 shadow-lg sm:p-6">
+      <h3 class="pe-8 text-lg font-semibold" id="modal-atalhos-titulo">Atalhos de teclado</h3>
+      <button class="absolute end-3 top-3 inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full text-body transition-colors hover:bg-neutral-tertiary hover:text-heading focus:ring-4 focus:ring-neutral-tertiary focus:outline-none" type="button" data-modal-target="modal-atalhos" data-modal-hide="modal-atalhos" aria-label="Fechar"><svg class="h-4 w-4" aria-hidden="true" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18 17.94 6M18 18 6.06 6"/></svg></button>
+      <p class="mt-2 text-sm text-body">Valem na tela da questão, fora de campos de texto.</p>
+      <dl class="mt-4 divide-y divide-default text-sm">
+        <div class="flex items-center justify-between gap-4 py-2.5"><dt>Responder</dt><dd class="flex-none text-body"><kbd>A</kbd> a <kbd>E</kbd> ou <kbd>1</kbd> a <kbd>5</kbd></dd></div>
+        <div class="flex items-center justify-between gap-4 py-2.5"><dt>Abrir ou fechar o conceito</dt><dd class="flex-none"><kbd>H</kbd></dd></div>
+        <div class="flex items-center justify-between gap-4 py-2.5"><dt>Questão anterior e próxima</dt><dd class="flex-none"><kbd>←</kbd> <kbd>→</kbd></dd></div>
+        <div class="flex items-center justify-between gap-4 py-2.5"><dt>Abrir esta lista</dt><dd class="flex-none"><kbd>?</kbd></dd></div>
+        <div class="flex items-center justify-between gap-4 py-2.5"><dt>Fechar janela, menu ou sumário</dt><dd class="flex-none"><kbd>Esc</kbd></dd></div>
+      </dl>
+    </div>
+  </div>
+</div>
+
+<!-- Toasts do Flowbite: o retorno de cada ação aparece aqui e some sozinho -->
+<div class="pointer-events-none fixed inset-x-4 top-4 z-50 flex flex-col items-center gap-2 sm:inset-x-auto sm:start-5 sm:top-auto sm:bottom-5 sm:items-start" id="toasts" aria-live="polite"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/flowbite@4.0.2/dist/flowbite.min.js"></script>
 
 <script src="quiz/questoes.js?v=1298195a"></script>
 <script>
@@ -254,8 +368,6 @@ const valeNota = (q) => /^[A-E]$/.test(q.gabarito ?? '')
 const BOTAO_BASE = 'inline-flex cursor-pointer items-center justify-center gap-2 rounded-full border px-4 py-2 text-sm leading-5 font-medium shadow-xs transition-colors focus:ring-4 focus:outline-none disabled:cursor-default disabled:opacity-45'
 const BOTAO = `botao principal ${BOTAO_BASE} border-transparent bg-brand text-white not-disabled:hover:bg-brand-strong focus:ring-brand-medium`
 const BOTAO_ALT = `botao ${BOTAO_BASE} border-default-medium bg-neutral-primary text-heading not-disabled:hover:bg-neutral-secondary-medium focus:ring-neutral-tertiary`
-// Toggle: o trilho e a bolinha dentro de um <button aria-pressed class="group/chave">
-const TOGGLE = "bola relative h-5 w-9 flex-none rounded-full bg-neutral-quaternary-medium transition-colors group-aria-pressed/chave:bg-brand after:absolute after:start-[2px] after:top-[2px] after:h-4 after:w-4 after:rounded-full after:bg-white after:transition-transform after:content-[''] group-aria-pressed/chave:after:translate-x-full"
 // Card: cinza claro, sem borda; o que vai dentro é lista com linha, não outra caixa
 const CARTAO = 'painel rounded-card bg-neutral-secondary-soft p-4 sm:p-5'
 const CARTAO_TITULO = 'mb-3.5 flex flex-wrap items-baseline gap-x-2 gap-y-3 text-sm font-semibold'
@@ -290,8 +402,19 @@ const REF = 'ref inline-flex items-baseline gap-1.5 text-[13px] font-medium text
 const RESUMIDO = 'cursor-pointer text-[13px] font-medium text-body'
 const DESENHO = 'mt-2.5 block h-auto w-full rounded-[8px] border border-default bg-white'
 const SETA_BAIXO = '<svg class="h-4 w-4 flex-none text-body transition-transform group-open/item:rotate-180" aria-hidden="true" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m19 9-7 7-7-7"/></svg>'
+// a seta do Accordion: o Flowbite tira e põe rotate-180 em [data-accordion-icon] (aberta aponta para cima)
+const SETA_ACORDEAO = '<svg class="h-4 w-4 flex-none rotate-180 text-body transition-transform" data-accordion-icon aria-hidden="true" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m5 15 7-7 7 7"/></svg>'
+// Button group: botões colados, o primeiro e o último com a ponta redonda
+const GRUPO = 'inline-flex cursor-pointer items-center justify-center gap-2 border px-4 py-2 text-sm leading-5 font-medium transition-colors first:rounded-s-full last:rounded-e-full not-first:-ms-px focus:z-10 focus:ring-4 focus:outline-none disabled:cursor-default'
+const GRUPO_NEUTRO = 'border-default-medium bg-neutral-primary text-heading not-disabled:hover:bg-neutral-secondary-medium focus:ring-neutral-tertiary disabled:text-fg-disabled aria-pressed:z-[1] aria-pressed:border-brand aria-pressed:bg-brand-softer aria-pressed:text-fg-brand-strong'
+const GRUPO_MARCA = 'border-brand bg-brand text-white hover:bg-brand-strong focus:ring-brand-medium'
 const SETA_ESQ = '<svg class="h-4 w-4 flex-none" aria-hidden="true" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14M5 12l4-4m-4 4 4 4"/></svg>'
 const SETA_DIR = '<svg class="h-4 w-4 flex-none" aria-hidden="true" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 12H5m14 0-4 4m4-4-4-4"/></svg>'
+// Indicators: o ponto de estado de uma questão
+const PONTO = {
+  certa: '<span class="h-2.5 w-2.5 flex-none rounded-full bg-success" aria-hidden="true"></span>',
+  errada: '<span class="h-2.5 w-2.5 flex-none rounded-full bg-danger" aria-hidden="true"></span>',
+}
 const ICONE_ALERTA = '<svg class="mt-1 h-4 w-4 flex-none" aria-hidden="true" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 11h2v5m-2 0h4m-2.592-8.5h.01M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/></svg>'
 
 // ---------- trilha: escada de conceitos ----------
@@ -315,15 +438,104 @@ const gravar = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)) } ca
 let respostas = ler(CHAVE, {})
 let modoProva = ler('lpedc-modo-prova', false)
 
-// ---------- tema e modo prova ----------
+// ---------- Flowbite: liga os componentes depois de cada render ----------
+// As telas trocam por innerHTML, então os data-* novos precisam de initFlowbite() de novo. Antes
+// disso fecham-se modal e drawer abertos e saem do registro as instâncias de elementos que já
+// não estão na página. Sem o flowbite.min.js (CDN fora do ar) nada disso roda e a página segue.
+function ligarFlowbite() {
+  const registro = window.FlowbiteInstances
+  if (!registro || !window.initFlowbite) return
+  for (const tipo of ['Modal', 'Drawer', 'Dropdown']) for (const i of Object.values(registro.getInstances(tipo))) if (i.isVisible()) i.hide()
+  for (const lista of Object.values(registro.getAllInstances())) {
+    for (const [id, i] of Object.entries(lista)) {
+      const el = i._targetEl ?? i._accordionEl ?? i._tabsEl ?? i._parentEl
+      if (!el || el.isConnected) continue
+      try { i.destroy() } catch { /* instância de elemento que já saiu da página */ }
+      delete lista[id]
+    }
+  }
+  window.initFlowbite()
+  // o Popper de cada tooltip e popover nasce escutando a rolagem; hide() desliga até o primeiro uso
+  for (const tipo of ['Tooltip', 'Popover']) for (const i of Object.values(registro.getInstances(tipo))) i.hide()
+  document.dispatchEvent(new Event('lpedc:ligado'))
+}
+window.addEventListener('load', ligarFlowbite)
+const instancia = (tipo, id) => (window.FlowbiteInstances?.instanceExists(tipo, id) ? window.FlowbiteInstances.getInstance(tipo, id) : null)
+// teclado: atalho não dispara dentro de campo, nem com modal, menu ou sumário aberto
+const ocupado = (e) => Boolean(e.target.closest?.('input, textarea, select, [contenteditable]'))
+  || Boolean(document.querySelector('[aria-modal="true"], .menu-tema.block, [drawer-backdrop]'))
+
+// Tooltip: o balão fica ao lado do gatilho, com um id que não se repete
+let nDica = 0
+const TOOLTIP = 'tooltip invisible absolute z-50 inline-block max-w-64 rounded-base bg-dark px-3 py-2 text-xs font-medium text-white opacity-0 shadow-xs transition-opacity duration-300'
+const dica = (texto) => {
+  const id = `dica-${++nDica}`
+  return { alvo: `data-tooltip-target="${id}"`, balao: `<div class="${TOOLTIP}" id="${id}" role="tooltip">${texto}</div>` }
+}
+
+// Toast: retorno curto de uma ação; some sozinho e pode ser fechado
+const ICONE_FECHAR = '<svg class="h-4 w-4" aria-hidden="true" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18 17.94 6M18 18 6.06 6"/></svg>'
+const TOAST_TOM = {
+  certo: ['bg-success-soft text-fg-success-strong', 'M5 11.917 9.724 16.5 19 7.5'],
+  aviso: ['bg-warning-soft text-fg-warning', 'M12 13V8m0 8h.01M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z'],
+}
+let nToast = 0
+function toast(texto, tom = 'certo') {
+  const [cor, tracado] = TOAST_TOM[tom] ?? TOAST_TOM.certo
+  const id = `toast-${++nToast}`
+  const caixa = document.createElement('div')
+  caixa.id = id
+  caixa.className = 'toast pointer-events-auto flex w-full max-w-xs items-center gap-3 rounded-base border border-default bg-neutral-primary-soft p-3 text-sm text-heading shadow-lg'
+  caixa.setAttribute('role', 'status')
+  caixa.innerHTML = `<span class="grid h-7 w-7 flex-none place-items-center rounded-full ${cor}"><svg class="h-4 w-4" aria-hidden="true" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="${tracado}"/></svg></span><span class="min-w-0 flex-1"></span><button class="inline-flex h-7 w-7 flex-none cursor-pointer items-center justify-center rounded-full text-body transition-colors hover:bg-neutral-tertiary hover:text-heading" type="button" data-dismiss-target="#${id}" aria-label="Fechar">${ICONE_FECHAR}</button>`
+  caixa.children[1].textContent = texto
+  const regiao = document.getElementById('toasts')
+  while (regiao.childElementCount >= 3) regiao.firstElementChild.remove()
+  regiao.append(caixa)
+  const sumir = () => caixa.remove()
+  const fechar = caixa.lastElementChild
+  // Dismiss do Flowbite apaga com transição; sem ele o toast só sai
+  if (window.Dismiss) new window.Dismiss(caixa, fechar, { transition: 'transition-opacity', duration: 300, timing: 'ease-out', onHide: () => setTimeout(sumir, 300) })
+  else fechar.onclick = sumir
+  setTimeout(() => (window.Dismiss && caixa.isConnected ? fechar.click() : sumir()), 3500)
+}
+// o leitor do guia (conteudo/curso.js) usa estas três; botaoCopiar é declarada mais abaixo, junto do md()
+window.LPEDC = { ligar: ligarFlowbite, toast, botaoCopiar: (id) => botaoCopiar(id) }
+
+// ---------- tema, tamanho do texto e modo prova ----------
 const raiz = document.documentElement
 const temaSalvo = ler('lpedc-tema', null)
 if (temaSalvo) raiz.dataset.theme = temaSalvo
-document.getElementById('tema').onclick = () => {
-  const escuroAgora = raiz.dataset.theme === 'dark' || (!raiz.dataset.theme && matchMedia('(prefers-color-scheme: dark)').matches)
-  raiz.dataset.theme = escuroAgora ? 'light' : 'dark'
-  gravar('lpedc-tema', raiz.dataset.theme)
+let escala = Math.min(130, Math.max(90, Number(ler('lpedc-texto', 100)) || 100))
+const aplicarEscala = () => raiz.style.setProperty('--lp-escala', String(escala / 100))
+aplicarEscala()
+// o mesmo menu serve ao botão do topo e ao da barra de baixo: Radio para o tema, Range para o texto do guia
+for (const menu of document.querySelectorAll('[data-tema-menu]')) {
+  const nome = menu.dataset.temaMenu
+  const opcao = (valor, rotulo) => `<li><label class="flex cursor-pointer items-center gap-2.5 rounded-sm px-2 py-2 text-heading hover:bg-neutral-tertiary"><input class="h-4 w-4 accent-brand" type="radio" name="${nome}" value="${valor}" data-tema>${rotulo}</label></li>`
+  menu.innerHTML = `<ul class="p-2 text-sm font-medium" aria-label="Tema">${opcao('light', 'Claro')}${opcao('dark', 'Escuro')}${opcao('', 'Sistema')}</ul>
+    <div class="border-t border-default px-4 pt-3 pb-4"><label class="mb-2 flex justify-between text-sm font-medium" for="texto-${nome}">Texto do guia <output class="font-normal text-body tabular-nums" data-escala-valor></output></label><input class="block w-full cursor-pointer accent-brand" id="texto-${nome}" type="range" min="90" max="130" step="5" data-escala></div>`
 }
+const pintarTema = () => {
+  document.querySelectorAll('input[data-tema]').forEach((r) => { r.checked = r.value === (raiz.dataset.theme ?? '') })
+  document.querySelectorAll('input[data-escala]').forEach((r) => { r.value = escala })
+  document.querySelectorAll('[data-escala-valor]').forEach((o) => { o.textContent = `${escala}%` })
+}
+pintarTema()
+document.addEventListener('change', (e) => {
+  if (!e.target.matches('input[data-tema]')) return
+  if (e.target.value) raiz.dataset.theme = e.target.value
+  else delete raiz.dataset.theme
+  gravar('lpedc-tema', e.target.value || null)
+  pintarTema()
+})
+document.addEventListener('input', (e) => {
+  if (!e.target.matches('input[data-escala]')) return
+  escala = Number(e.target.value)
+  gravar('lpedc-texto', escala)
+  aplicarEscala()
+  pintarTema()
+})
 const botaoProva = document.getElementById('modo-prova')
 const pintarModo = () => botaoProva.setAttribute('aria-pressed', String(modoProva))
 pintarModo()
@@ -335,13 +547,35 @@ botaoProva.onclick = () => {
   if (d && !d.dataset.respondida) d.open = !modoProva
 }
 
+// ---------- banner do dia e barra de baixo ----------
+const hoje = () => new Date().toLocaleDateString('sv')
+function avisoDoDia() {
+  const falta = DIA_DA_PROVA - new Date()
+  const dias = Math.ceil(falta / 86400000)
+  if (falta < -86400000) return `A prova do PPGI foi em ${DIA_DA_PROVA.toLocaleDateString('pt-BR')}. O quiz segue aberto para revisar.`
+  if (dias <= 0) return 'Hoje é a prova do PPGI. Boa prova.'
+  return dias === 1 ? 'Falta 1 dia para a prova do PPGI.' : `Faltam ${dias} dias para a prova do PPGI.`
+}
+document.getElementById('banner-texto').textContent = avisoDoDia()
+document.getElementById('banner-fechar').addEventListener('click', () => gravar('lpedc-banner', hoje()))
+function pintarCasca() {
+  const h = location.hash.slice(1)
+  const secao = h === 'conteudo' || h.startsWith('conteudo/') || h.startsWith('conteudo#') ? 'guia' : h === 'trilha' || h.startsWith('trilha/') ? 'trilha' : 'quiz'
+  document.querySelectorAll('[data-secao]').forEach((a) => {
+    if (a.dataset.secao === secao) a.setAttribute('aria-current', 'page')
+    else a.removeAttribute('aria-current')
+  })
+  // na tela inicial o título já diz quantos dias faltam; o banner leva o aviso às outras telas
+  document.getElementById('banner-prova').classList.toggle('hidden', !h || ler('lpedc-banner', '') === hoje())
+}
+
 // ---------- assuntos do curso ----------
 const linkParaCurso = (a) => `#conteudo/${encodeURI(a.modulo.replace(/\.md$/, ''))}#${encodeURIComponent(a.ancora)}`
 // "antes" é o rótulo cinza que vem na frente do link ("Estude: ", "Assunto completo: ")
 const linkAssunto = (num, antes = '') => {
   const a = ASSUNTOS[num]
   if (!a) return `<span class="${REF}"><span class="n tabular-nums">${esc(num)}</span></span>`
-  return `<a class="${REF} hover:underline ${antes ? 'whitespace-normal' : 'whitespace-nowrap'}" href="${linkParaCurso(a)}" target="_blank" rel="noopener">${antes ? `<span class="font-normal text-body">${antes}</span>` : ''}<span class="n tabular-nums">${esc(num)}</span> ${esc(a.titulo)}</a>`
+  return `<a class="${REF} hover:underline ${antes ? 'whitespace-normal' : 'whitespace-nowrap'}" href="${linkParaCurso(a)}" target="_blank" rel="noopener" data-assunto="${esc(num)}">${antes ? `<span class="font-normal text-body">${antes}</span>` : ''}<span class="n tabular-nums">${esc(num)}</span> ${esc(a.titulo)}</a>`
 }
 
 // ---------- mini-markdown: parágrafo, lista, código, tabela, `inline`, **negrito**, [NNNN] ----------
@@ -362,7 +596,22 @@ const emLinha = (s) => esc(s)
   .replace(/`([^`]+)`/g, '<code>$1</code>')
   .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
   .replace(/\[(\d{4})\]/g, (_, n) => linkAssunto(n))
-function md(texto) {
+// Clipboard do Flowbite: o botão copia o código cru guardado num <code> escondido (o visível tem as cores)
+let nCodigo = 0
+const ICONE_COPIAR = '<svg class="h-4 w-4 group-[.copiado]:hidden" aria-hidden="true" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linejoin="round" stroke-width="2" d="M9 8v3a1 1 0 0 1-1 1H5m11 4h2a1 1 0 0 0 1-1V5a1 1 0 0 0-1-1h-7a1 1 0 0 0-1 1v1m4 3v10a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-7.13a1 1 0 0 1 .24-.65L7.7 8.35A1 1 0 0 1 8.46 8H13a1 1 0 0 1 1 1Z"/></svg><svg class="hidden h-4 w-4 text-fg-success group-[.copiado]:block" aria-hidden="true" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 11.917 9.724 16.5 19 7.5"/></svg>'
+const COPIAR = 'copiar group absolute end-1.5 top-1.5 inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-sm border border-default bg-neutral-primary-soft text-body transition-colors hover:text-heading focus:ring-4 focus:ring-neutral-tertiary focus:outline-none'
+const botaoCopiar = (id) => `<button class="${COPIAR}" type="button" data-copy-to-clipboard-target="${id}" data-copy-to-clipboard-content-type="innerHTML" data-copy-to-clipboard-html-entities="true" aria-label="Copiar o código">${ICONE_COPIAR}</button>`
+document.addEventListener('click', (e) => {
+  const botao = e.target.closest('[data-copy-to-clipboard-target]')
+  if (!botao) return
+  // sem o Flowbite a cópia é feita aqui
+  if (!window.initFlowbite) navigator.clipboard?.writeText(document.getElementById(botao.dataset.copyToClipboardTarget)?.textContent ?? '')
+  botao.classList.add('copiado')
+  setTimeout(() => botao.classList.remove('copiado'), 2000)
+  toast('Código copiado')
+})
+const mdComCopia = (texto) => md(texto, true)
+function md(texto, copiar = false) {
   if (!texto) return ''
   // cerca de código colada no texto ("**Exemplo:** ```c") vai para a própria linha
   const linhas = String(texto).replace(/\r/g, '').replace(/([^\n])[ \t]*(```)/g, '$1\n$2').replace(/(```)[ \t]*([^\n`\w][^\n]*)/g, '$1\n$2').split('\n')
@@ -375,7 +624,9 @@ function md(texto) {
       fecharPar()
       const corpo = []
       for (i++; i < linhas.length && !/^```/.test(linhas[i].trim()); i++) corpo.push(linhas[i])
-      out.push(`<pre class="mb-3 max-w-full overflow-x-auto rounded-base bg-code px-4 py-3.5 text-sm leading-normal"><code>${realcar(corpo.join('\n'))}</code></pre>`)
+      const pre = `<pre class="mb-3 max-w-full overflow-x-auto rounded-base bg-code px-4 py-3.5 text-sm leading-normal"><code>${realcar(corpo.join('\n'))}</code></pre>`
+      const id = `codigo-${++nCodigo}`
+      out.push(copiar ? `<div class="codigo relative">${pre}<code class="hidden" id="${id}">${esc(corpo.join('\n'))}</code>${botaoCopiar(id)}</div>` : pre)
       continue
     }
     if (/^\s*[-*] /.test(l)) {
@@ -429,13 +680,22 @@ function embaralhar(v) {
   return a
 }
 function iniciar(titulo, ids) {
-  if (!ids.length) { alert('Nenhuma questão nesse filtro.'); return }
+  if (!ids.length) { toast('Nenhuma questão nesse filtro.', 'aviso'); return }
   rodada = { titulo, ids, i: 0 }
   location.hash = `q/${ids[0]}`
 }
 
 // ---------- início ----------
 let filtroTopicos = new Set(ler('lpedc-topicos', []).filter((t) => t in TOPICOS))
+// o formulário de embaralhar: quantas questões (0 é todas) e se entram só as que ainda não foram feitas
+const sorteio = { quantas: 0, novas: false, ...ler('lpedc-embaralhar', {}) }
+function zerarProgresso() {
+  respostas = {}
+  gravar(CHAVE, respostas)
+  toast('Progresso zerado')
+  if (!location.hash.slice(1)) telaInicial()
+}
+document.getElementById('confirmar-zerar').addEventListener('click', zerarProgresso)
 
 function telaInicial() {
   rodada = null
@@ -447,10 +707,10 @@ function telaInicial() {
   const naoVistas = QUESTOES.filter((q) => !respostas[q.id])
   const dias = Math.max(0, Math.ceil((DIA_DA_PROVA - new Date()) / 86400000))
   const comFiltro = (lista) => lista.filter((q) => !filtroTopicos.size || q.topicos.some((t) => filtroTopicos.has(t)))
-  const filtradas = comFiltro(QUESTOES)
   let saudacao = `Faltam ${dias} dias para a prova do PPGI.`
   if (dias === 1) saudacao = 'Falta 1 dia para a prova do PPGI.'
   if (dias === 0) saudacao = 'Hoje é a prova do PPGI. Boa prova.'
+  if (DIA_DA_PROVA - new Date() < -86400000) saudacao = 'Revise com as provas do PPGI.'
 
   const topicoLinha = ([n, nome]) => {
     const qs = contam.filter((q) => q.topicos.includes(Number(n)))
@@ -463,11 +723,18 @@ function telaInicial() {
     </button>`
   }
   const contador = (rotulo, valor, legenda) => `<div class="contador ct col-span-6 flex flex-col rounded-card bg-neutral-secondary-soft px-4 py-3.5 sm:min-h-32 sm:px-5 sm:py-4 lg:col-span-3"><span class="rotulo text-sm text-body">${rotulo}</span><span class="valor mt-1.5 text-[28px] leading-[1.15] tabular-nums sm:text-[32px]">${valor}</span><span class="legenda mt-1.5 text-[13px] text-body sm:mt-auto">${legenda}</span></div>`
-  const erroLinha = (q) => `<li><a class="${LINHA} flex justify-between gap-3 text-sm" href="#q/${q.id}"><span>Edital ${esc(q.edital)} · questão ${doisDigitos(q.numero)}</span><span class="meta text-body tabular-nums">marcou ${esc(respostas[q.id].escolha)}, era ${esc(q.gabarito)}</span></a></li>`
+  const erroLinha = (q) => `<li><a class="${LINHA} flex justify-between gap-3 text-sm" href="#q/${q.id}"><span class="flex items-center gap-2.5">${PONTO.errada}Edital ${esc(q.edital)} · questão ${doisDigitos(q.numero)}</span><span class="meta text-body tabular-nums">marcou ${esc(respostas[q.id].escolha)}, era ${esc(q.gabarito)}</span></a></li>`
+  const sorteaveis = () => comFiltro(sorteio.novas ? naoVistas : QUESTOES)
+  const quantasSaem = () => (sorteio.quantas ? Math.min(sorteio.quantas, sorteaveis().length) : sorteaveis().length)
+  const opcaoQuantas = (n, rotulo) => `<option value="${n}" ${sorteio.quantas === n ? 'selected' : ''}>${rotulo}</option>`
 
   app.innerHTML = `
-    <h1 class="${TITULO}">${saudacao}</h1>
-    <p class="${LINHA_CINZA}">${QUESTOES.length} questões das 17 provas de 2016 a 2026, com gabarito oficial. Leia o conceito, responda e veja o porquê de cada alternativa.</p>
+    <!-- Jumbotron do Flowbite: título, uma linha e os dois caminhos de estudo -->
+    <section class="abertura">
+      <h1 class="${TITULO}">${saudacao}</h1>
+      <p class="${LINHA_CINZA}">${QUESTOES.length} questões das 17 provas de 2016 a 2026, com gabarito oficial. Leia o conceito, responda e veja o porquê de cada alternativa.</p>
+      <div class="mt-6 flex flex-wrap gap-2.5"><a class="${BOTAO}" href="#trilha">Seguir a trilha${SETA_DIR}</a><a class="${BOTAO_ALT}" href="#conteudo">Abrir o guia</a></div>
+    </section>
 
     <section class="grade mt-12 grid grid-cols-12 items-start gap-4" aria-label="Seu andamento">
       ${contador('Respondidas', `${feitas.length} <small class="text-base text-body">de ${contam.length}</small>`, `${contam.length - feitas.length} ainda por fazer`)}
@@ -476,7 +743,14 @@ function telaInicial() {
       ${contador('Anuladas e sem nota', QUESTOES.length - contam.length, 'valem pela explicação')}
 
       <section class="${CARTAO} col-span-12 lg:col-span-9" aria-labelledby="t-provas">
-        <h2 class="${CARTAO_TITULO}" id="t-provas">Provas <span class="${CARTAO_CONTA}">${PROVAS.length}</span><span class="${CARTAO_ACAO}"><button class="${BOTAO} w-full sm:w-auto" id="todas">Todas embaralhadas${filtroTopicos.size ? ` · ${filtradas.length}` : ''}</button></span></h2>
+        <h2 class="${CARTAO_TITULO}" id="t-provas">Provas <span class="${CARTAO_CONTA}">${PROVAS.length}</span></h2>
+        <!-- Forms do Flowbite (Select e Checkbox): quantas questões embaralhar e de onde elas saem -->
+        <form class="embaralhar mb-2 flex flex-wrap items-center gap-x-4 gap-y-3 border-b border-default px-3 pb-4 text-sm" id="embaralhar">
+          <label class="sr-only" for="quantas">Quantas questões embaralhar</label>
+          <select class="cursor-pointer rounded-full border border-default-medium bg-neutral-primary py-2 ps-3 pe-2 text-sm text-heading shadow-xs focus:border-brand" id="quantas">${opcaoQuantas(10, '10 questões')}${opcaoQuantas(20, '20 questões')}${opcaoQuantas(40, '40 questões')}${opcaoQuantas(0, 'Todas as questões')}</select>
+          <label class="inline-flex cursor-pointer items-center gap-2"><input class="h-4 w-4 accent-brand" id="so-novas" type="checkbox" ${sorteio.novas ? 'checked' : ''}>Só as que não fiz <span class="text-body tabular-nums">· ${comFiltro(naoVistas).length}</span></label>
+          <button class="${BOTAO} w-full sm:ms-auto sm:w-auto" id="todas" type="submit">Embaralhar · ${quantasSaem()}</button>
+        </form>
         <ul class="linhas ${LINHAS}">
           ${PROVAS.map((p) => {
             const qs = QUESTOES.filter((q) => q.slug === p.slug)
@@ -510,12 +784,22 @@ function telaInicial() {
         <p class="${TEXTO_CARTAO}">Antes de responder, leia o painel <strong>Antes de responder</strong>: o que a questão cobra, os conceitos com o assunto do curso onde cada um é ensinado e um exemplo com outros dados.</p>
         <p class="${TEXTO_CARTAO}">Depois, cada alternativa mostra por que está certa ou errada. Para treinar como na prova, ligue o <strong>Modo prova</strong>: o conceito começa fechado.</p>
         <p class="${TEXTO_CARTAO}">Não sabe por onde começar? A <a class="underline decoration-default-medium underline-offset-[3px] hover:decoration-current" href="#trilha"><strong>trilha</strong></a> põe os 189 conceitos do curso numa escada: cada degrau usa só o que veio antes.</p>
-        <div class="acoes mt-1 flex flex-wrap gap-2.5"><button class="${BOTAO_ALT}" id="novas" ${naoVistas.length ? '' : 'disabled'}>Só as que não fiz · ${naoVistas.length}</button><button class="${BOTAO_ALT}" id="zerar" ${Object.keys(respostas).length ? '' : 'disabled'}>Zerar progresso</button></div>
+        <div class="acoes mt-1 flex flex-wrap gap-2.5"><button class="${BOTAO_ALT}" id="zerar" type="button" data-modal-target="modal-zerar" data-modal-toggle="modal-zerar" ${Object.keys(respostas).length ? '' : 'disabled'}>Zerar progresso</button></div>
       </section>
     </section>
   `
-  app.querySelector('#todas').onclick = () => iniciar('Todas embaralhadas', embaralhar(filtradas).map((q) => q.id))
-  app.querySelector('#novas').onclick = () => iniciar('Só as que não fiz', embaralhar(comFiltro(naoVistas)).map((q) => q.id))
+  const form = app.querySelector('#embaralhar')
+  form.onchange = () => {
+    sorteio.quantas = Number(form.querySelector('#quantas').value)
+    sorteio.novas = form.querySelector('#so-novas').checked
+    gravar('lpedc-embaralhar', sorteio)
+    form.querySelector('#todas').textContent = `Embaralhar · ${quantasSaem()}`
+  }
+  form.onsubmit = (e) => {
+    e.preventDefault()
+    const titulo = sorteio.novas ? 'Só as que não fiz' : sorteio.quantas && sorteio.quantas < sorteaveis().length ? `${sorteio.quantas} embaralhadas` : 'Todas embaralhadas'
+    iniciar(titulo, embaralhar(sorteaveis()).slice(0, quantasSaem()).map((q) => q.id))
+  }
   const be = app.querySelector('#erros')
   if (be) be.onclick = () => iniciar('As que errei', embaralhar(erradas).map((q) => q.id))
   app.querySelectorAll('.linha-prova').forEach((b) => {
@@ -533,12 +817,11 @@ function telaInicial() {
       telaInicial()
     }
   })
+  // sem o Flowbite não há modal: a confirmação volta a ser a do navegador
   app.querySelector('#zerar').onclick = () => {
-    if (!confirm('Apagar todas as suas respostas salvas neste navegador?')) return
-    respostas = {}
-    gravar(CHAVE, respostas)
-    telaInicial()
+    if (!window.initFlowbite && confirm('Apagar todas as suas respostas salvas neste navegador?')) zerarProgresso()
   }
+  ligarFlowbite()
   window.scrollTo(0, 0)
 }
 
@@ -554,6 +837,10 @@ function linhaNaTrilha(nums) {
   return `<p class="na-trilha mt-2.5 text-[13px] text-body">Na trilha: <a class="${LINK}" href="#trilha/${ultimo}">degrau ${posTrilha.get(ultimo) + 1} de ${TRILHA.length}</a>${bases.length ? ` · base ainda não marcada: ${bases.map((b) => `<a class="${LINK}" href="#trilha/${b}">${esc(b)}</a>`).join(', ')}` : ''}</p>`
 }
 
+const normal = (s) => String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '')
+let buscaTrilha = ''
+const ICONE_LUPA = '<svg class="h-4 w-4" aria-hidden="true" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-width="2" d="m21 21-3.5-3.5M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0Z"/></svg>'
+
 function telaTrilha(alvo) {
   rodada = null
   const app = document.getElementById('app')
@@ -567,56 +854,108 @@ function telaTrilha(alvo) {
     const qs = questoesPorAssunto.get(d.num) ?? []
     const faltam = (d.requer ?? []).filter((r) => !dominados.has(r))
     const feito = dominados.has(d.num)
-    const classes = ['degrau scroll-mt-4', feito ? 'feito' : '', !feito && faltam.length ? 'falta-base' : '', proximo?.num === d.num ? 'proximo bg-brand-softer shadow-[inset_3px_0_0_var(--color-brand)]' : ''].join(' ')
+    const ehProximo = proximo?.num === d.num
+    const classes = ['degrau relative ms-5 scroll-mt-4 rounded-base', feito ? 'feito' : '', !feito && faltam.length ? 'falta-base' : '', ehProximo ? 'proximo bg-brand-softer' : ''].join(' ')
     const apagado = feito || faltam.length ? 'text-body' : ''
     let estado = qs.length ? `cai em ${qs.length} ${qs.length === 1 ? 'questão' : 'questões'}` : (caiNaProva.has(d.num) ? 'base' : '')
     if (feito) estado = 'dominei'
     const peso = qs.length >= 8 ? 'alta' : qs.length >= 3 ? 'media' : ''
-    const aberto = alvo ? alvo === d.num : proximo?.num === d.num
+    const aberto = alvo ? alvo === d.num : ehProximo
     const cor = feito ? 'certo' : peso === 'alta' ? 'marca' : peso === 'media' ? 'medio' : 'neutro'
     const rot = 'rot mb-1 block text-[13px] text-body'
-    // Accordion do Flowbite sobre <details>: abre e fecha sem script
-    return `<li class="${classes}" id="d-${d.num}"><details class="group/item" ${aberto ? 'open' : ''}>
-      <summary class="grid cursor-pointer list-none grid-cols-[1fr_auto] items-center gap-x-3 gap-y-1 px-4 py-3 transition-colors hover:bg-neutral-secondary-medium sm:grid-cols-[88px_1fr_auto] [&::-webkit-details-marker]:hidden"><span class="pos col-span-full text-[13px] whitespace-nowrap text-body tabular-nums sm:col-span-1">degrau ${i + 1}</span><span class="tit font-medium ${apagado}"><span class="n me-1.5 font-normal text-body tabular-nums">${esc(d.num)}</span>${esc(a.titulo)}</span><span class="flex items-center gap-2">${estado ? `<span class="estado-d ${feito ? '' : peso} ${BADGE} ${BADGE_COR[cor]}">${estado}</span>` : ''}${SETA_BAIXO}</span></summary>
-      <div class="corpo-d px-4 pb-4 text-[15px] sm:ps-[116px]">
+    // Indicator na linha do tempo: verde é dominado, a cor da marca é o próximo
+    const ponto = feito ? 'bg-success' : ehProximo ? 'bg-brand' : 'bg-neutral-quaternary-medium'
+    let explica = 'Não é citado nas provas, mas é base de um assunto que cai'
+    if (qs.length) explica = `Peso ${peso === 'alta' ? 'alto' : peso === 'media' ? 'médio' : 'baixo'}: citado em ${qs.length} das ${QUESTOES.length} questões`
+    if (feito) explica = 'Você marcou este assunto como dominado'
+    const t = estado ? dica(explica) : null
+    // Accordion do Flowbite: o botão abre o corpo do degrau; vários podem ficar abertos (data-accordion="open")
+    return `<li class="${classes}" id="d-${d.num}" data-busca="${esc(normal(`${d.num} ${a.titulo}`))}">
+      <span class="absolute -start-[27px] top-[18px] h-3 w-3 rounded-full ring-4 ring-neutral-primary ${ponto}" aria-hidden="true"></span>
+      <h3><button class="grid w-full cursor-pointer grid-cols-[1fr_auto] items-center gap-x-3 gap-y-1 rounded-base px-3 py-3 text-left transition-colors hover:bg-neutral-secondary-medium sm:grid-cols-[88px_1fr_auto]" type="button" data-accordion-target="#corpo-${d.num}" aria-expanded="${Boolean(aberto)}" aria-controls="corpo-${d.num}"><span class="pos col-span-full text-[13px] font-normal whitespace-nowrap text-body tabular-nums sm:col-span-1">degrau ${i + 1}</span><span class="tit font-medium ${apagado}"><span class="n me-1.5 font-normal text-body tabular-nums">${esc(d.num)}</span>${esc(a.titulo)}</span><span class="flex items-center gap-2">${estado ? `<span class="estado-d ${feito ? '' : peso} ${BADGE} ${BADGE_COR[cor]}" ${t.alvo}>${estado}</span>` : ''}${SETA_ACORDEAO}</span></button></h3>
+      ${t ? t.balao : ''}
+      <div class="corpo-d ${aberto ? '' : 'hidden'} px-3 pb-4 text-[15px] sm:ps-[112px]" id="corpo-${d.num}">
         <p class="mb-2.5">${emLinha(d.porque ?? '')}</p>
         ${(d.requer ?? []).length ? `<span class="${rot}">Precisa de${faltam.length ? ` · faltam ${faltam.length}` : ''}</span><div class="base-links mb-3 flex flex-wrap gap-x-3.5 gap-y-1.5">${d.requer.map((r) => `<button data-ir="${r}" class="cursor-pointer text-left text-[13px] font-medium hover:underline ${dominados.has(r) ? 'feito text-body line-through' : 'text-fg-brand'}">${esc(r)} · ${esc(ASSUNTOS[r]?.titulo ?? '')}</button>`).join('')}</div>` : `<span class="${rot}">Ponto de partida: não depende de nada antes.</span>`}
         <span class="${rot}">Saia sabendo</span>
         <ul class="mb-3 list-disc ps-[18px]">${(d.saia ?? []).map((t) => `<li class="mb-1">${emLinha(t)}</li>`).join('')}</ul>
         ${a.ideia ? `<details class="desenho mt-2"><summary class="${RESUMIDO}">Ver o desenho do assunto</summary><img class="${DESENHO} max-w-[560px]" src="material/${d.num}-ideia.svg" alt="Diagrama da ideia: ${esc(a.titulo)}" loading="lazy"></details>` : ''}
         <div class="acoes mt-3 flex flex-wrap gap-2.5">
-          <a class="${BOTAO_ALT}" href="${linkParaCurso(a)}" target="_blank" rel="noopener">Estudar no curso</a>
+          <a class="${BOTAO_ALT}" href="${linkParaCurso(a)}" target="_blank" rel="noopener">Estudar no guia</a>
           ${qs.length ? `<button class="${BOTAO_ALT}" data-treinar="${d.num}">Treinar ${qs.length} ${qs.length === 1 ? 'questão' : 'questões'}</button>` : ''}
           <button class="${feito ? BOTAO_ALT : BOTAO}" data-dominei="${d.num}" aria-pressed="${feito}">${feito ? 'Desmarcar' : 'Dominei'}</button>
         </div>
       </div>
-    </details></li>`
+    </li>`
   }
+  const maisCaem = [...questoesPorAssunto.entries()].filter(([n]) => posTrilha.has(n)).sort((a, b) => b[1].length - a[1].length).slice(0, 12)
   app.innerHTML = `
     <h1 class="${TITULO}">Você dominou ${feitos} de ${visiveis.length} conceitos${soProva ? ' que a prova cobra' : ''}.</h1>
-    <p class="${LINHA_CINZA}">${soProva ? 'Aqui ficam só os assuntos que caem nas provas e as bases que eles exigem, na ordem em que um depende do outro.' : 'O curso inteiro em escada.'} Cada degrau usa só o que veio antes. Estude no curso, treine as questões que cobram o assunto e marque <strong>Dominei</strong> para subir.${proximo ? ` O próximo é <strong>${esc(proximo.num)} · ${esc(ASSUNTOS[proximo.num]?.titulo ?? '')}</strong>.` : ''}</p>
+    <p class="${LINHA_CINZA}">${soProva ? 'Aqui ficam só os assuntos que caem nas provas e as bases que eles exigem, na ordem em que um depende do outro.' : 'O curso inteiro em escada.'} Cada degrau usa só o que veio antes. Estude no guia, treine as questões que cobram o assunto e marque <strong>Dominei</strong> para subir.${proximo ? ` O próximo é <strong>${esc(proximo.num)} · ${esc(ASSUNTOS[proximo.num]?.titulo ?? '')}</strong>.` : ''}</p>
     <section class="${CARTAO} mais-caem mt-7" aria-labelledby="t-mais">
       <h2 class="${CARTAO_TITULO}" id="t-mais">O que mais cai <span class="${CARTAO_CONTA}">ordem de peso nas ${QUESTOES.length} questões</span></h2>
-      <ol class="ranking grid grid-cols-1 gap-x-6 gap-y-1 sm:grid-cols-2">${[...questoesPorAssunto.entries()].filter(([n]) => posTrilha.has(n)).sort((a, b) => b[1].length - a[1].length).slice(0, 12).map(([n, qs]) => `<li class="flex justify-between gap-3 border-b border-default py-2 text-sm ${dominados.has(n) ? 'feito' : ''}"><button class="cursor-pointer text-left hover:text-fg-brand ${dominados.has(n) ? 'text-body line-through' : ''}" data-ir="${n}"><span class="n me-1 text-body tabular-nums">${esc(n)}</span> ${esc(ASSUNTOS[n]?.titulo ?? '')}</button><span class="font-semibold text-fg-brand tabular-nums">${qs.length}</span></li>`).join('')}</ol>
+      <ol class="ranking grid grid-cols-1 gap-x-6 gap-y-1 sm:grid-cols-2">${maisCaem.map(([n, qs]) => {
+        const t = dica(`${qs.length} questões citam este assunto`)
+        return `<li class="flex justify-between gap-3 border-b border-default py-2 text-sm ${dominados.has(n) ? 'feito' : ''}"><button class="cursor-pointer text-left hover:text-fg-brand ${dominados.has(n) ? 'text-body line-through' : ''}" data-ir="${n}"><span class="n me-1 text-body tabular-nums">${esc(n)}</span> ${esc(ASSUNTOS[n]?.titulo ?? '')}</button><span class="font-semibold text-fg-brand tabular-nums" ${t.alvo}>${qs.length}</span>${t.balao}</li>`
+      }).join('')}</ol>
     </section>
-    <div class="trilha-acoes mt-5 flex flex-wrap items-center gap-x-4 gap-y-2.5">
+    <div class="trilha-acoes mt-5 flex flex-wrap items-center gap-x-4 gap-y-3">
       ${proximo ? `<button class="${BOTAO}" data-ir="${proximo.num}">Ir ao próximo degrau</button>` : ''}
-      <button class="chave group/chave inline-flex cursor-pointer items-center gap-2 rounded-full py-2 text-sm leading-5 font-medium" id="so-prova" aria-pressed="${soProva}"><span class="${TOGGLE}"></span>${soProva ? `Só o que cai · ${caiNaProva.size} de ${TRILHA.length}` : `Curso inteiro · ${TRILHA.length}`}</button>
+      <!-- Button group do Flowbite como filtro de duas opções -->
+      <div class="inline-flex rounded-full shadow-xs" id="so-prova" role="group" aria-label="O que a trilha mostra">
+        <button class="${GRUPO} ${GRUPO_NEUTRO}" type="button" data-so-prova="1" aria-pressed="${soProva}">Só o que cai · ${caiNaProva.size}</button>
+        <button class="${GRUPO} ${GRUPO_NEUTRO}" type="button" data-so-prova="" aria-pressed="${!soProva}">Curso inteiro · ${TRILHA.length}</button>
+      </div>
+      <!-- Search input do Flowbite: filtra os degraus pelo número ou pelo nome -->
+      <form class="trilha-busca relative w-full sm:ms-auto sm:w-64" role="search">
+        <label class="sr-only" for="busca-trilha">Filtrar assuntos da trilha</label>
+        <div class="pointer-events-none absolute inset-y-0 start-0 flex items-center ps-3 text-body">${ICONE_LUPA}</div>
+        <input class="block w-full rounded-full border border-default-medium bg-neutral-secondary-medium py-2 ps-9 pe-3 text-sm text-heading shadow-xs placeholder:text-body focus:border-brand focus:ring-2 focus:ring-brand-medium focus:outline-none" id="busca-trilha" type="search" placeholder="Filtrar assuntos" autocomplete="off" value="${esc(buscaTrilha)}">
+      </form>
     </div>
-    ${mundos.map((m) => {
+    <p class="trilha-vazia mt-8 text-body" hidden>Nenhum assunto com esse nome nesta lista.</p>
+    ${mundos.map((m, k) => {
       const ds = visiveis.filter((d) => d.mundo === m)
       const f = ds.filter((d) => dominados.has(d.num)).length
+      // Timeline do Flowbite: o fio na borda da lista e um ponto por degrau
       return `<section class="mundo mt-10" aria-labelledby="m-${esc(m.replace(/\W+/g, ''))}">
         <h2 class="mb-1 text-xl leading-[1.25] font-semibold tracking-[-0.015em] sm:text-[22px]" id="m-${esc(m.replace(/\W+/g, ''))}">${esc(m)}</h2>
         <p class="sub mb-3.5 text-sm text-body tabular-nums">${f} de ${ds.length} dominados</p>
-        <ol class="degraus divide-y divide-default overflow-hidden rounded-base border border-default">${ds.map(degrauHtml).join('')}</ol>
+        <ol class="degraus relative ms-1.5 border-s border-default" id="mundo-${k}" data-accordion="open" data-active-classes="aberto" data-inactive-classes="fechado">${ds.map(degrauHtml).join('')}</ol>
       </section>`
     }).join('')}
   `
+  const campo = app.querySelector('#busca-trilha')
+  const filtrar = () => {
+    const termo = normal(buscaTrilha.trim())
+    let achados = 0
+    app.querySelectorAll('.mundo').forEach((m) => {
+      let n = 0
+      m.querySelectorAll('.degrau').forEach((li) => {
+        li.hidden = Boolean(termo) && !li.dataset.busca.includes(termo)
+        if (!li.hidden) n++
+      })
+      m.hidden = !n
+      achados += n
+    })
+    app.querySelector('.trilha-vazia').hidden = Boolean(achados)
+  }
+  campo.oninput = () => { buscaTrilha = campo.value; filtrar() }
+  campo.form.onsubmit = (e) => e.preventDefault()
+  if (alvo) buscaTrilha = campo.value = ''
+  if (buscaTrilha) filtrar()
+  const abrir = (li) => {
+    const botao = li.querySelector('[data-accordion-target]')
+    if (botao.getAttribute('aria-expanded') === 'true') return
+    if (window.initFlowbite) { botao.click(); return }
+    botao.setAttribute('aria-expanded', 'true')
+    li.querySelector('.corpo-d').classList.remove('hidden')
+  }
   const irPara = (n) => {
     const li = document.getElementById(`d-${n}`)
     if (!li) { soProva = false; gravar('lpedc-so-prova', soProva); location.hash = `trilha/${n}`; return }
-    li.querySelector('details').open = true
+    if (li.hidden) { buscaTrilha = campo.value = ''; filtrar() }
+    abrir(li)
     li.scrollIntoView({ block: 'start' })
   }
   app.querySelectorAll('[data-ir]').forEach((b) => { b.onclick = () => irPara(b.dataset.ir) })
@@ -629,12 +968,21 @@ function telaTrilha(alvo) {
       if (dominados.has(n)) dominados.delete(n)
       else dominados.add(n)
       gravar('lpedc-dominados', [...dominados])
+      toast(dominados.has(n) ? 'Assunto marcado como dominado' : 'Assunto desmarcado', dominados.has(n) ? 'certo' : 'aviso')
       const y = window.scrollY
       telaTrilha(n)
       window.scrollTo(0, y)
     }
   })
-  app.querySelector('#so-prova').onclick = () => { soProva = !soProva; gravar('lpedc-so-prova', soProva); telaTrilha() }
+  app.querySelectorAll('[data-so-prova]').forEach((b) => {
+    b.onclick = () => {
+      if (Boolean(b.dataset.soProva) === soProva) return
+      soProva = !soProva
+      gravar('lpedc-so-prova', soProva)
+      telaTrilha()
+    }
+  })
+  ligarFlowbite()
   if (alvo) requestAnimationFrame(() => document.getElementById(`d-${alvo}`)?.scrollIntoView({ block: 'start' }))
   else window.scrollTo(0, 0)
 }
@@ -648,17 +996,17 @@ function aulaDoAssunto(num, visivel) {
   const h4 = (rotulo) => `<h4 class="mt-5 mb-1.5 border-t border-default pt-3.5 text-[11.5px] font-semibold tracking-[0.06em] text-body uppercase first:mt-0 first:border-t-0 first:pt-0">${rotulo}</h4>`
   const pontos = (itens, extra = '') => `<ul class="pontos ${extra} mb-2.5 list-disc ps-[18px]">${itens.map((t) => `<li class="mb-1">${emLinha(t)}</li>`).join('')}</ul>`
   const lista = (rotulo, itens) => itens?.length ? h4(rotulo) + pontos(itens) : ''
-  // o passo a passo segue o Stepper vertical do Flowbite: número na bolinha e um fio até o próximo
-  const passo = (p, k) => `<li class="relative flex gap-2.5 pb-4 not-last:before:absolute not-last:before:top-6 not-last:before:bottom-0.5 not-last:before:left-[10px] not-last:before:w-px not-last:before:bg-default not-last:before:content-['']"><span class="passo-n mt-0.5 grid h-[21px] w-[21px] flex-none place-items-center rounded-full border border-brand bg-neutral-primary-soft text-xs font-semibold text-fg-brand">${k + 1}</span><div class="min-w-0 flex-1">${p.titulo ? `<strong class="mb-0.5 block">${emLinha(p.titulo)}</strong>` : ''}${md(p.texto)}${p.svg ? `<img class="mt-1.5 block h-auto max-w-full rounded-[8px] border border-default bg-white" src="quiz/figuras/${p.svg}.svg" alt="${esc(p.alt ?? p.titulo ?? `passo ${k + 1}`)}" loading="lazy" onload="this.style.width=Math.round(this.naturalWidth*0.42)+'px'">` : ''}</div></li>`
+  // Stepper vertical do Flowbite: a lista tem o fio na borda e cada passo põe o número em cima dele
+  const passo = (p, k) => `<li class="ms-5 mb-4 last:mb-0"><span class="passo-n absolute -start-3 grid h-6 w-6 place-items-center rounded-full bg-brand-soft text-xs font-semibold text-fg-brand-strong ring-4 ring-neutral-primary-soft">${k + 1}</span><div class="min-w-0">${p.titulo ? `<strong class="mb-0.5 block">${emLinha(p.titulo)}</strong>` : ''}${mdComCopia(p.texto)}${p.svg ? `<img class="mt-1.5 block h-auto max-w-full rounded-[8px] border border-default bg-white" src="quiz/figuras/${p.svg}.svg" alt="${esc(p.alt ?? p.titulo ?? `passo ${k + 1}`)}" loading="lazy" onload="this.style.width=Math.round(this.naturalWidth*0.42)+'px'">` : ''}</div></li>`
   return `<article class="aula" data-aula="${esc(num)}" ${visivel ? '' : 'hidden'}>
-      ${h4('O que é')}${md(a.oque)}
-      ${h4('Como funciona')}${md(a.como)}
+      ${h4('O que é')}${mdComCopia(a.oque)}
+      ${h4('Como funciona')}${mdComCopia(a.como)}
       ${lista('Características', a.caracteristicas)}
       ${a.vantagens?.length || a.desvantagens?.length ? `<div class="pros-contras">${lista('Vantagens', a.vantagens)}${lista('Desvantagens', a.desvantagens)}</div>` : ''}
-      ${h4('Exemplo')}${md(a.exemplo)}
-      ${a.passos?.length ? `${h4('Passo a passo')}<ol class="passos mb-2.5">${a.passos.map(passo).join('')}</ol>` : ''}
-      ${a.custos ? `${h4('Custos')}${md(a.custos)}` : ''}
-      ${a.naprova ? `${h4('Como a prova cobra')}${md(a.naprova)}` : ''}
+      ${h4('Exemplo')}${mdComCopia(a.exemplo)}
+      ${a.passos?.length ? `${h4('Passo a passo')}<ol class="passos relative ms-3 mt-3 mb-2.5 border-s border-default">${a.passos.map(passo).join('')}</ol>` : ''}
+      ${a.custos ? `${h4('Custos')}${mdComCopia(a.custos)}` : ''}
+      ${a.naprova ? `${h4('Como a prova cobra')}${mdComCopia(a.naprova)}` : ''}
       ${a.fontes?.length ? `${h4('Na literatura')}${pontos(a.fontes, 'fontes text-[13px] text-body')}` : ''}
       <p class="aula-fim mt-3.5">${linkAssunto(num, 'Assunto completo: ')}</p>
   </article>`
@@ -684,14 +1032,18 @@ function painelAntes(q, respondida) {
     q.contrapontos?.length && ['pensar', 'Para pensar'],
   ].filter(Boolean)
   const ativa = abas.some(([id]) => id === abaPainel) ? abaPainel : abas[0][0]
-  const secao = (id, html) => `<section data-painel="${id}" role="tabpanel" ${id === ativa ? '' : 'hidden'}>${html}</section>`
-  // um Card só, que abre e fecha como Accordion (<details>), com as Tabs sublinhadas do Flowbite dentro
-  const aba = 'rounded-t-base -mb-px cursor-pointer border-b-2 border-transparent px-3 py-2.5 transition-colors hover:border-brand hover:text-fg-brand aria-selected:border-brand aria-selected:text-fg-brand'
+  const secao = (id, html) => `<section class="${id === ativa ? '' : 'hidden'}" id="painel-${id}" data-painel="${id}" role="tabpanel" aria-labelledby="aba-${id}">${html}</section>`
+  // um Card só, que abre e fecha com <details> (a tecla H mexe nele), com as Tabs sublinhadas do Flowbite dentro:
+  // data-tabs-toggle troca os painéis e as classes; a aba escolhida fica em localStorage
+  const aba = 'inline-block cursor-pointer rounded-t-base border-b-2 px-3 py-2.5 transition-colors'
+  const abaAtiva = 'border-brand text-fg-brand'
+  const abaParada = 'border-transparent text-body hover:border-brand hover:text-fg-brand'
   const pilula = 'cursor-pointer rounded-full border border-default px-3 py-1 text-[13px] text-body transition-colors hover:text-heading aria-pressed:border-brand aria-pressed:bg-brand aria-pressed:text-white'
   return `<details class="painel rounded-base border border-default bg-neutral-primary-soft" ${aberto ? 'open' : ''} ${respondida ? 'data-respondida="1"' : ''}>
     <summary class="flex cursor-pointer list-none items-baseline gap-2 px-[18px] py-3.5 text-sm font-semibold [&::-webkit-details-marker]:hidden">Antes de responder <span class="estado ms-auto text-xs font-normal text-body">${modoProva && !respondida ? 'modo prova · H abre' : 'H fecha'}</span></summary>
     <div class="corpo px-[18px] pb-[18px] text-[15px] leading-[1.55] [&_p]:mb-2.5 [&_pre]:mb-2.5 [&_pre]:rounded-[8px] [&_pre]:px-3 [&_pre]:py-2.5 [&_pre]:text-[12.5px] [&_pre]:leading-[1.45]">
-      ${abas.length > 1 ? `<div class="abas -mx-[18px] mb-4 flex gap-1 border-b border-default px-[18px] text-sm font-medium text-body" role="tablist">${abas.map(([id, nome]) => `<button class="${aba}" role="tab" data-aba="${id}" aria-selected="${id === ativa}">${nome}</button>`).join('')}</div>` : ''}
+      ${abas.length > 1 ? `<ul class="abas -mx-[18px] mb-4 flex gap-1 border-b border-default px-[18px] text-sm font-medium" id="abas-painel" role="tablist" data-tabs-toggle="#abas-conteudo" data-tabs-active-classes="${abaAtiva}" data-tabs-inactive-classes="${abaParada}">${abas.map(([id, nome]) => `<li class="-mb-px" role="presentation"><button class="${aba} ${id === ativa ? abaAtiva : abaParada}" id="aba-${id}" type="button" role="tab" data-aba="${id}" data-tabs-target="#painel-${id}" aria-controls="painel-${id}" aria-selected="${id === ativa}">${nome}</button></li>`).join('')}</ul>` : ''}
+      <div id="abas-conteudo">
       ${comAula.length ? secao('aula', `
         ${comAula.length > 1 ? `<div class="assuntos-aula mb-3.5 flex flex-wrap gap-1.5">${comAula.map((n, i) => `<button class="${pilula}" data-ver-aula="${esc(n)}" aria-pressed="${i === 0}">${esc(ASSUNTOS[n]?.titulo ?? n)}</button>`).join('')}</div>` : `<p class="aula-titulo text-base font-semibold">${esc(ASSUNTOS[comAula[0]]?.titulo ?? '')}</p>`}
         ${comAula.map((n, i) => aulaDoAssunto(n, i === 0)).join('')}`) : ''}
@@ -700,6 +1052,7 @@ function painelAntes(q, respondida) {
         ${linhaNaTrilha(nums)}
         ${comDesenho ? `<details class="desenho mt-2"><summary class="${RESUMIDO}">Ver o desenho do assunto ${esc(comDesenho)}</summary><img class="${DESENHO}" src="material/${comDesenho}-ideia.svg" alt="Diagrama da ideia do assunto ${esc(comDesenho)}: ${esc(ASSUNTOS[comDesenho].titulo)}" loading="lazy"></details>` : ''}`)}
       ${q.contrapontos?.length ? secao('pensar', `<p class="nota text-[13px] text-body">Um contraponto por afirmação. Não diz se é verdadeira ou falsa: mostra o outro lado para você decidir.</p><ol class="contrapontos">${q.contrapontos.map((c) => `<li class="flex gap-3 border-t border-default py-3"><span class="item min-w-6 flex-none font-semibold text-fg-brand tabular-nums">${esc(c.item)}</span><span>${emLinha(c.texto)}</span></li>`).join('')}</ol>`) : ''}
+      </div>
     </div>
   </details>`
 }
@@ -708,9 +1061,11 @@ document.addEventListener('click', (e) => {
   if (aba) {
     abaPainel = aba.dataset.aba
     gravar('lpedc-aba', abaPainel)
+    if (window.initFlowbite) return
+    // sem o Flowbite as abas trocam aqui
     const corpo = aba.closest('.corpo')
     corpo.querySelectorAll('[data-aba]').forEach((b) => b.setAttribute('aria-selected', b === aba))
-    corpo.querySelectorAll('[data-painel]').forEach((s) => { s.hidden = s.dataset.painel !== abaPainel })
+    corpo.querySelectorAll('[data-painel]').forEach((s) => s.classList.toggle('hidden', s.dataset.painel !== abaPainel))
     return
   }
   const ver = e.target.closest('[data-ver-aula]')
@@ -720,6 +1075,45 @@ document.addEventListener('click', (e) => {
     sec.querySelectorAll('[data-aula]').forEach((x) => { x.hidden = x.dataset.aula !== ver.dataset.verAula })
   }
 })
+
+// Indicators: um ponto por questão da rodada (certa, errada, sem nota ou não feita), com Tooltip e link.
+// Rodada longa fica só com a barra de progresso.
+const TOM_DO_PONTO = { certa: 'bg-success', errada: 'bg-danger', 'sem nota': 'bg-warning', 'não feita': 'bg-neutral-quaternary-medium' }
+function pontosDaRodada() {
+  if (rodada.ids.length > 40) return ''
+  return rodada.ids.map((id, k) => {
+    const x = porId.get(id)
+    const r = respostas[id]
+    const estado = !r ? 'não feita' : !valeNota(x) ? 'sem nota' : r.certo ? 'certa' : 'errada'
+    const rotulo = `Edital ${esc(x.edital)} · Q${doisDigitos(x.numero)} · ${estado}`
+    const d = dica(rotulo)
+    return `<li class="flex"><a class="grid h-4 w-4 place-items-center rounded-full aria-[current]:ring-2 aria-[current]:ring-brand" href="#q/${id}" ${k === rodada.i ? 'aria-current="step"' : ''} aria-label="${rotulo}" ${d.alvo}><span class="h-2.5 w-2.5 rounded-full ${TOM_DO_PONTO[estado]}"></span></a>${d.balao}</li>`
+  }).join('')
+}
+// Popover do Flowbite em cada assunto citado na questão: título, peso nas provas, lugar na trilha e os links
+let nPopover = 0
+function popoversDeAssunto(app) {
+  let casa = app.querySelector('.popovers')
+  if (!casa) { casa = document.createElement('div'); casa.className = 'popovers'; app.append(casa) }
+  app.querySelectorAll('a.ref[data-assunto]:not([data-popover-target])').forEach((link) => {
+    const num = link.dataset.assunto
+    const a = ASSUNTOS[num]
+    if (!a) return
+    const id = `assunto-${++nPopover}`
+    const qs = questoesPorAssunto.get(num)?.length ?? 0
+    const fatos = [
+      `Módulo ${esc(a.modulo.slice(0, 2))}`,
+      qs ? `cai em ${qs} ${qs === 1 ? 'questão' : 'questões'}` : 'não aparece nas provas',
+      posTrilha.has(num) ? `degrau ${posTrilha.get(num) + 1} de ${TRILHA.length}` : '',
+      dominados.has(num) ? 'já dominado' : '',
+    ].filter(Boolean).join(' · ')
+    casa.insertAdjacentHTML('beforeend', `<div class="invisible absolute z-50 inline-block w-72 max-w-[calc(100vw-2rem)] rounded-base border border-default bg-neutral-primary-soft text-sm font-normal text-body opacity-0 shadow-lg transition-opacity duration-300" id="${id}" data-popover role="tooltip">
+      <div class="rounded-t-base border-b border-default bg-neutral-secondary-soft px-3 py-2"><h3 class="font-semibold text-heading"><span class="me-1.5 font-normal text-body tabular-nums">${esc(num)}</span>${esc(a.titulo)}</h3></div>
+      <div class="px-3 py-2.5"><p>${fatos}</p><p class="mt-2 flex flex-wrap gap-x-4 gap-y-1"><a class="${LINK}" href="${linkParaCurso(a)}" target="_blank" rel="noopener">Estudar no guia</a>${posTrilha.has(num) ? `<a class="${LINK}" href="#trilha/${esc(num)}">Ver na trilha</a>` : ''}</p></div>
+    </div>`)
+    link.dataset.popoverTarget = id
+  })
+}
 
 function telaQuestao(id) {
   const q = porId.get(id)
@@ -743,6 +1137,7 @@ function telaQuestao(id) {
       <span class="tabular-nums">${esc(rodada.titulo)} · ${rodada.i + 1} de ${total}</span>
       <span class="${TRILHO} flex-1" aria-hidden="true"><span class="${BARRA}" style="width:${pct(rodada.i + 1, total)}%"></span></span>
     </div>
+    ${total > 40 ? '' : `<ol class="rodada-pontos mt-3 hidden flex-wrap gap-1 sm:flex" aria-label="Questões da rodada">${pontosDaRodada()}</ol>`}
     <h1 class="titulo-questao mt-5 text-[22px] leading-[1.2] font-semibold tracking-[-0.02em] sm:text-[28px]">Edital ${esc(q.edital)}<span class="hidden sm:inline">, questão ${doisDigitos(q.numero)}</span><span class="sm:hidden"> · Q${doisDigitos(q.numero)}</span></h1>
     <p class="meta-questao mt-1.5 text-sm text-body">${esc(q.formato ?? '')}${topicos ? ` · tópico ${esc(topicos)}` : ''} ${q.gabarito === 'anulada' ? `<span class="pilula ${BADGE} ${BADGE_COR.aviso}">anulada</span>` : ''}</p>
     <div class="questao mt-7 grid grid-cols-1 items-start gap-x-4 gap-y-6 lg:grid-cols-12 lg:grid-rows-[auto_auto_1fr]">
@@ -764,18 +1159,23 @@ function telaQuestao(id) {
       </ul>
       <div class="resultado min-w-0 lg:col-span-8 lg:col-start-1 lg:row-start-3" id="resultado"></div>
     </div>
-    <nav class="navegar mt-7 flex justify-between gap-2.5" aria-label="Navegar entre questões">
-      <button class="${BOTAO_ALT} flex-1 sm:flex-none" id="anterior" ${rodada.i ? '' : 'disabled'}>${SETA_ESQ}Anterior</button>
-      <button class="${BOTAO_ALT} flex-1 sm:flex-none" id="voltar">Provas</button>
-      <button class="${BOTAO} flex-1 sm:flex-none" id="proxima">${rodada.i + 1 < total ? 'Próxima' : 'Ver resultado'}${SETA_DIR}</button>
+    <!-- Button group do Flowbite: os três botões da rodada colados -->
+    <nav class="navegar mt-7 flex" aria-label="Navegar entre questões">
+      <div class="inline-flex w-full rounded-full shadow-xs sm:w-auto" role="group">
+        <button class="${GRUPO} ${GRUPO_NEUTRO} flex-1 sm:flex-none" id="anterior" type="button" ${rodada.i ? '' : 'disabled'}>${SETA_ESQ}Anterior</button>
+        <button class="${GRUPO} ${GRUPO_NEUTRO} flex-1 sm:flex-none" id="voltar" type="button">Provas</button>
+        <button class="${GRUPO} ${GRUPO_MARCA} flex-1 sm:flex-none" id="proxima" type="button">${rodada.i + 1 < total ? 'Próxima' : 'Ver resultado'}${SETA_DIR}</button>
+      </div>
     </nav>
-    <p class="atalhos mt-4 text-[13px] text-body"><kbd>A</kbd> a <kbd>E</kbd> ou <kbd>1</kbd> a <kbd>5</kbd> responde · <kbd>H</kbd> abre ou fecha o conceito · <kbd>←</kbd> <kbd>→</kbd> navegam</p>
+    <p class="atalhos mt-4 text-[13px] text-body max-sm:hidden"><kbd>A</kbd> a <kbd>E</kbd> ou <kbd>1</kbd> a <kbd>5</kbd> responde · <kbd>H</kbd> abre ou fecha o conceito · <kbd>←</kbd> <kbd>→</kbd> navegam · <button class="${LINK} cursor-pointer" type="button" data-modal-toggle="modal-atalhos">todos os atalhos</button> <kbd>?</kbd></p>
   `
   app.querySelectorAll('.alt').forEach((li) => { li.querySelector('.escolher').onclick = () => responder(q, li.dataset.letra) })
   app.querySelector('#anterior').onclick = () => irPara(rodada.i - 1)
   app.querySelector('#proxima').onclick = () => irPara(rodada.i + 1)
   app.querySelector('#voltar').onclick = () => { location.hash = '' }
   if (respondida) mostrarAnalise(q, salva.escolha)
+  popoversDeAssunto(app)
+  ligarFlowbite()
   window.scrollTo(0, 0)
 }
 
@@ -786,6 +1186,11 @@ function responder(q, letra) {
   mostrarAnalise(q, letra, true)
   const d = document.querySelector('.antes details.painel')
   if (d) { d.dataset.respondida = '1'; d.open = true }
+  const app = document.getElementById('app')
+  const pontos = app.querySelector('.rodada-pontos')
+  if (pontos) pontos.innerHTML = pontosDaRodada()
+  popoversDeAssunto(app)
+  ligarFlowbite()
 }
 
 function mostrarAnalise(q, escolha, aoResponder = false) {
@@ -828,7 +1233,11 @@ function mostrarAnalise(q, escolha, aoResponder = false) {
     <h3 class="${h3}">${acertou ? 'Por que está certa' : nota ? `Por que a ${esc(escolha)} está errada` : `Análise da ${esc(escolha)}`}</h3>
     ${md(alt(escolha)?.porque)}
     ${nota && !acertou ? `<h3 class="${h3}">Por que a ${esc(q.gabarito)} é a certa</h3>${md(alt(q.gabarito)?.porque)}` : ''}
-    <details class="outras mt-2.5 border-t border-default-medium pt-2.5"><summary class="${RESUMIDO}">Ver o porquê das outras alternativas</summary>${outras.map((x) => `<p class="outra mt-2.5 text-fg-brand-strong"><strong>${esc(x.letra)}</strong></p>${md(x.porque)}`).join('')}</details>
+    <!-- Accordion do Flowbite de um item só -->
+    <div class="outras mt-2.5 border-t border-default-medium pt-1" id="outras-alternativas" data-accordion="collapse" data-active-classes="aberto" data-inactive-classes="fechado">
+      <h3><button class="flex w-full cursor-pointer items-center justify-between gap-2 py-2 text-left text-[13px] font-medium text-body transition-colors hover:text-heading" type="button" data-accordion-target="#outras-porques" aria-expanded="false" aria-controls="outras-porques"><span>Ver o porquê das outras alternativas</span>${SETA_ACORDEAO}</button></h3>
+      <div class="hidden" id="outras-porques">${outras.map((x) => `<p class="outra mt-2.5 text-fg-brand-strong"><strong>${esc(x.letra)}</strong></p>${md(x.porque)}`).join('')}</div>
+    </div>
   </section>`
   lado.hidden = false
   const aside = app.querySelector('.antes')
@@ -866,7 +1275,7 @@ function telaFim() {
     <section class="grade mt-12 grid grid-cols-12 items-start gap-4">
       <section class="${CARTAO} col-span-12 lg:col-span-6" aria-labelledby="t-rev">
         <h2 class="${CARTAO_TITULO}" id="t-rev">Revise estas <span class="${CARTAO_CONTA}">${erradas.length}</span></h2>
-        ${erradas.length ? `<ul class="erros-lista ${LINHAS}">${erradas.map((q) => `<li><a class="${LINHA} flex justify-between gap-3 text-sm" href="#q/${q.id}"><span>Edital ${esc(q.edital)} · questão ${doisDigitos(q.numero)}</span><span class="meta text-body tabular-nums">marcou ${esc(respostas[q.id].escolha)}, era ${esc(q.gabarito)}</span></a></li>`).join('')}</ul>` : `<p class="${TEXTO_CARTAO}">Nenhum erro nesta rodada.</p>`}
+        ${erradas.length ? `<ul class="erros-lista ${LINHAS}">${erradas.map((q) => `<li><a class="${LINHA} flex justify-between gap-3 text-sm" href="#q/${q.id}"><span class="flex items-center gap-2.5">${PONTO.errada}Edital ${esc(q.edital)} · questão ${doisDigitos(q.numero)}</span><span class="meta text-body tabular-nums">marcou ${esc(respostas[q.id].escolha)}, era ${esc(q.gabarito)}</span></a></li>`).join('')}</ul>` : `<p class="${TEXTO_CARTAO}">Nenhum erro nesta rodada.</p>`}
       </section>
       <section class="${CARTAO} col-span-12 lg:col-span-6" aria-labelledby="t-ass">
         <h2 class="${CARTAO_TITULO}" id="t-ass">Assuntos para reforçar <span class="${CARTAO_CONTA}">${assuntos.length}</span></h2>
@@ -884,12 +1293,14 @@ function telaFim() {
     iniciar(`${rodada.titulo} · erradas`, erradas.map((q) => q.id))
   }
   app.querySelector('#voltar').onclick = () => { location.hash = '' }
+  ligarFlowbite()
   window.scrollTo(0, 0)
 }
 
 // ---------- rotas e teclado ----------
 function rotear() {
   const h = location.hash.slice(1)
+  pintarCasca()
   if (h.startsWith('q/')) telaQuestao(h.slice(2))
   else if (h === 'trilha' || h.startsWith('trilha/')) telaTrilha(h.split('/')[1])
   else if (h === 'fim') telaFim()
@@ -898,8 +1309,9 @@ function rotear() {
 window.addEventListener('hashchange', rotear)
 document.getElementById('inicio').onclick = (e) => { e.preventDefault(); location.hash = '' }
 document.addEventListener('keydown', (e) => {
-  if (!location.hash.startsWith('#q/') || e.ctrlKey || e.metaKey || e.altKey) return
-  if (e.target.closest && e.target.closest('input, textarea')) return
+  if (e.ctrlKey || e.metaKey || e.altKey || ocupado(e)) return
+  if (e.key === '?') { instancia('Modal', 'modal-atalhos')?.show(); return }
+  if (!location.hash.startsWith('#q/')) return
   const q = porId.get(location.hash.slice(3))
   if (!q) return
   if (e.key === 'ArrowRight') return irPara(rodada.i + 1)

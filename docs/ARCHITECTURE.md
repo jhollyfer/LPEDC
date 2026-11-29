@@ -53,11 +53,29 @@ O visual é Tailwind CSS v4 pelo Play CDN (`@tailwindcss/browser@4`, do jsdelivr
 no padrão do Flowbite 4. As classes utilitárias ficam no HTML do `index.html` e nos templates em JS
 (`index.html` e `conteudo/curso.js`); não há arquivo `.css`. O `<style type="text/tailwindcss">` do
 `index.html` guarda o tema (os tokens do Flowbite apontando para as cores do curso, claro e escuro)
-e a tipografia do texto que sai do Markdown, em `.curso-leitura`. Do Flowbite entram a marcação e as
-classes; o `flowbite.min.js` não é carregado, porque o que abre e fecha usa `<details>` e as abas do
-quiz têm script próprio. Sem rede o CDN não responde e a página abre sem estilo: para o
-`quiz-navegador.mjs` rodar assim, aponte `LPEDC_CDN_LOCAL` para um `node_modules` com
-`@tailwindcss/browser`.
+e a tipografia do texto que sai do Markdown, em `.curso-leitura`.
+
+O `flowbite.min.js` (4.0.2, do jsdelivr) entra no fim do `<body>`, antes dos scripts do site, sem o
+`flowbite.min.css`. Os componentes são ligados pelos atributos `data-*` dele: Accordion (degraus da
+trilha, partes do sumário, "outras alternativas"), Tabs (Aula, Resumo, Para pensar), Drawer (sumário
+do guia no celular), Modal (zerar progresso e atalhos de teclado), Dropdown (tema), Tooltip, Popover
+(assunto citado na questão), Dismiss (banner do dia e toasts), Clipboard (blocos de código) e Speed
+dial (guia). Como as telas trocam por `innerHTML`, toda função de tela termina em `ligarFlowbite()`
+(no `index.html`), que fecha modal e drawer abertos, tira do registro as instâncias de elementos que
+saíram da página e chama `initFlowbite()`. O leitor do guia usa a mesma função por `window.LPEDC`
+(`ligar`, `toast`, `botaoCopiar`). Três cuidados para quem mexer:
+
+- o estado de um Accordion ou de uma aba fica no DOM (`aria-expanded`, `aria-selected`, classe
+  `hidden`), e o Flowbite lê esse estado a cada `initFlowbite()`; elemento que fica na página entre
+  uma tela e outra precisa de `id`, senão ganha um segundo ouvinte de clique;
+- Tooltip e Popover fechados ficam com `display: none` (regra no `<style>`), porque invisíveis e
+  posicionados pelo Popper eles esticavam a página;
+- os `<details>` que vêm do Markdown e o painel "Antes de responder" (a tecla H mexe nele) continuam
+  nativos.
+
+Sem rede o CDN não responde: a página abre sem estilo e sem os componentes, mas sem erro de script.
+Para o `quiz-navegador.mjs` rodar assim, aponte `LPEDC_CDN_LOCAL` para um `node_modules` com
+`@tailwindcss/browser` e `flowbite`.
 
 ## 2. Numeração
 

@@ -15,6 +15,14 @@ Mudanças do LPEDC que quem estuda percebe. Formato
 
 ### Mudado
 
+- O site passou a usar os componentes do Flowbite com o script dele: sumário do guia em gaveta no
+  celular, barra de navegação embaixo, menu de tema (claro, escuro ou do sistema, com tamanho do
+  texto do guia), busca de assuntos no sumário e na trilha, botão de copiar em todo bloco de código,
+  confirmação de "Zerar progresso" e lista de atalhos em janela (tecla `?`), avisos rápidos no
+  lugar de `alert`, e um cartão com o assunto ao passar pelo número citado na questão.
+- "Todas embaralhadas" e "Só as que não fiz" viraram um formulário: você escolhe 10, 20, 40 ou
+  todas as questões. O link "Curso" do topo agora é "Guia". Depois da data da prova, a tela
+  inicial deixa de dizer "Hoje é a prova".
 - O site passou para Tailwind CSS (Play CDN) com os componentes do Flowbite e a fonte Inter em tudo.
   As telas são as mesmas; o botão principal e as barras de progresso ficaram verdes, e o bloco do
   porquê ganhou fundo colorido. Sem rede, a página abre sem estilo.

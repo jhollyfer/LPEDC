@@ -19,8 +19,11 @@ dono pediu para aplicar em tudo e ir ajustando; ele ainda não leu o resultado.
 
 O site usa Tailwind CSS pelo Play CDN, com a marcação dos componentes do Flowbite e Inter em tudo
 (`DECISIONS.md` #17). O CSS próprio saiu (`conteudo/curso.css` foi apagado); o tema fica num
-`@theme` dentro do `index.html`. O `flowbite.min.js` não é carregado: o que abre e fecha é
-`<details>` nativo. Sem rede a página abre sem estilo. Para testar sem acesso ao jsdelivr:
+`@theme` dentro do `index.html`. O `flowbite.min.js` 4.0.2 é carregado pelo CDN e
+`ligarFlowbite()` reinicia os componentes depois de cada tela (accordion, tabs, drawer, modal,
+dropdown, tooltip, popover, toast, clipboard). Sem rede a página abre sem estilo e sem esses
+componentes, mas sem erro de script. Falta acertar: o botão de copiar cobre o fim de linha longa de
+código no painel estreito, e no celular o speed dial cobre um canto do texto do guia. Para testar sem acesso ao jsdelivr:
 `LPEDC_CDN_LOCAL=<pasta com node_modules de @tailwindcss/browser e flowbite> node quiz-navegador.mjs`.
 O dono autorizou enviar direto para a `main`; a branch `claude/tender-meitner-191q2q` anda junto.
 

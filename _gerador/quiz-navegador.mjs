@@ -1,11 +1,12 @@
 // Abre todas as questões do quiz no celular (iPhone 13, 390px) e no desktop (1440px) e acusa:
 // página mais larga que a tela, markdown cru (** ou ```) fora de código e erro de script.
 //   node quiz-navegador.mjs        (usa o Chromium do Playwright, como o ver.mjs)
-// O index.html pede o Tailwind ao jsdelivr. Sem rede, aponte LPEDC_CDN_LOCAL para um node_modules
-// que tenha @tailwindcss/browser (e flowbite, se a página pedir) e o teste serve os arquivos de lá:
+// O index.html pede o Tailwind e o flowbite.min.js ao jsdelivr. Sem rede, aponte LPEDC_CDN_LOCAL para
+// um node_modules que tenha @tailwindcss/browser e flowbite e o teste serve os dois arquivos de lá:
 //   LPEDC_CDN_LOCAL=/caminho/node_modules node quiz-navegador.mjs
 // Sem a variável o pedido ao CDN é abortado: a página abre sem estilo, o teste avisa e confere só
-// markdown cru, erro de script e a contagem dos degraus (largura sem CSS não quer dizer nada).
+// markdown cru, erro de script e a contagem dos degraus (largura sem CSS não quer dizer nada); sem o
+// Flowbite os componentes não ligam, e o teste confirma que a página não quebra por isso.
 import { createRequire } from 'node:module'
 import { execSync } from 'node:child_process'
 import { existsSync } from 'node:fs'
@@ -62,7 +63,8 @@ for (const [nome, opcoes] of [['390px', devices['iPhone 13']], ['1440px', { view
   await page.evaluate(() => { location.hash = 'trilha' })
   await page.reload()
   await page.waitForSelector('.degraus')
-  await page.evaluate(() => document.querySelectorAll('.degrau details').forEach((d) => { d.open = true }))
+  // cada degrau é um item de Accordion do Flowbite: o corpo abre quando sai a classe hidden
+  await page.evaluate(() => document.querySelectorAll('.degrau .corpo-d').forEach((c) => c.classList.remove('hidden')))
   const trilha = await page.evaluate(() => ({ largo: document.documentElement.scrollWidth > innerWidth + 1, degraus: document.querySelectorAll('.degrau').length }))
   if (trilha.largo && comEstilo) ruins.push('trilha mais larga que a tela')
   if (trilha.degraus !== await page.evaluate(() => window.TRILHA.length)) ruins.push(`trilha com ${trilha.degraus} degraus`)
