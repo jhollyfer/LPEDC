@@ -15,6 +15,12 @@ Mudanças do LPEDC que quem estuda percebe. Formato
 
 ### Mudado
 
+- O site passou para Tailwind CSS (Play CDN) com os componentes do Flowbite e a fonte Inter em tudo.
+  As telas são as mesmas; o botão principal e as barras de progresso ficaram verdes, e o bloco do
+  porquê ganhou fundo colorido. Sem rede, a página abre sem estilo.
+- O curso se apresenta como guia prático: cada assunto tem Conceito, Exemplo e Exercícios. Os
+  programas extras (A) saíram da página e viraram links para `material/`. No site, "livro",
+  "capítulo" e "prefácio" deram lugar a "guia", "assunto" e "início".
 - Passada de texto em todo o curso (29 módulos, guias da raiz, `PROVAS.md` e `SIMULADOS.md`):
   saíram perguntas que o próprio texto respondia, frases que só anunciavam ("repare que", "note
   que"), "exatamente" e "justamente" de enchimento e repetições entre o parágrafo e o alerta. A

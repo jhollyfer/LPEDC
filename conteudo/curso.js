@@ -6,7 +6,7 @@
   const ACERVO = 'arquivos'
   const RAIZ = new URL('.', location.href)
   const GRUPOS = new Map([
-    ['.', 'Livro e guias'],
+    ['.', 'Guias'],
     ['provas-ppgi-ufam', 'Cadernos do PPGI'],
     ['_fontes', 'Bibliografia e fichamentos'],
     ['docs', 'Documentação do projeto'],
@@ -15,6 +15,16 @@
   const AVISOS = {
     NOTE: 'Nota', TIP: 'Dica', IMPORTANT: 'Importante', WARNING: 'Atenção', CAUTION: 'Cuidado',
   }
+
+  // Classes do Tailwind no padrão dos componentes do Flowbite (Sidebar, Breadcrumb, Pagination, Buttons)
+  const ITEM = 'block rounded-base px-2 py-1.5 leading-[1.4] transition-colors hover:bg-neutral-tertiary aria-[current]:bg-brand-soft aria-[current]:font-semibold aria-[current]:text-fg-brand'
+  const PARTE = 'flex cursor-pointer list-none items-center justify-between gap-2 rounded-base px-2 py-1.5 leading-[1.4] font-semibold transition-colors hover:bg-neutral-tertiary [&::-webkit-details-marker]:hidden'
+  const VIZINHO = 'flex flex-col gap-1 rounded-base border border-default bg-neutral-primary px-4 py-3 shadow-xs transition-colors hover:border-brand hover:bg-neutral-secondary-medium focus:ring-4 focus:ring-neutral-tertiary focus:outline-none'
+  const BOTAO = 'inline-flex items-center justify-center rounded-full border border-transparent bg-brand px-4 py-2 text-sm leading-5 font-medium text-white no-underline shadow-xs transition-colors hover:bg-brand-strong focus:ring-4 focus:ring-brand-medium focus:outline-none'
+  const TONS = { TIP: 'aviso-dica', WARNING: 'aviso-atencao', CAUTION: 'aviso-cuidado' }
+  const icone = (classe, tracado) => `<svg class="${classe}" aria-hidden="true" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="${tracado}"/></svg>`
+  const SETA_BAIXO = icone('h-4 w-4 flex-none text-body transition-transform group-open/parte:rotate-180', 'm19 9-7 7-7-7')
+  const SETA_CAMINHO = icone('h-3.5 w-3.5 flex-none text-body', 'm9 5 7 7-7 7')
 
   class Livro {
     constructor() {
@@ -55,8 +65,8 @@
       return rota
     }
 
-    link(caminho, titulo, ancora = '') {
-      const link = this.elemento('a', titulo)
+    link(caminho, titulo, ancora = '', classe = '') {
+      const link = this.elemento('a', titulo, classe)
       link.href = this.rota(caminho, ancora)
       return link
     }
@@ -94,14 +104,14 @@
         let caminho = PREFACIO
         if (rota && rota !== '/') caminho = decodeURIComponent(rota.slice(1)).replace(/\.(html|md)$/i, '')
         if (location.protocol === 'file:') {
-          this.mensagem('Livro LPEDC', 'Abra o site para ler o livro.')
+          this.mensagem('Guia LPEDC', 'Abra o site para ler o guia.')
           const site = this.elemento('a', 'Abrir no GitHub Pages')
           site.href = `https://jhollyfer.github.io/LPEDC/${hash}`
           this.artigo.append(site)
           return
         }
         if (!this.arquivos) {
-          this.mensagem('Livro LPEDC', 'Carregando o sumário…')
+          this.mensagem('Guia LPEDC', 'Carregando o sumário…')
           const resposta = await this.obter('conteudo/arquivos.json', pedido.signal)
           const indice = await resposta.json()
           if (pedido.signal.aborted) return
@@ -115,12 +125,12 @@
         }
         if (!Object.hasOwn(this.arquivos, caminho)) {
           this.mostrarNavegacao(caminho)
-          this.mensagem('Página não encontrada', 'Escolha um capítulo no sumário ou um texto no acervo.')
+          this.mensagem('Página não encontrada', 'Escolha um assunto no sumário ou um texto no acervo.')
           return
         }
 
         if (this.documento?.caminho !== caminho) {
-          this.mensagem('Livro LPEDC', 'Carregando a página…')
+          this.mensagem('Guia LPEDC', 'Carregando a página…')
           const paginas = await this.carregar(caminho, pedido.signal)
           if (pedido.signal.aborted) return
           this.documento = { caminho, paginas }
@@ -139,7 +149,7 @@
         this.posicionar(ancora, secao)
       } catch {
         if (pedido.signal.aborted) return
-        this.mensagem('Não foi possível abrir a página', 'Tente recarregar a página ou escolha outro capítulo.')
+        this.mensagem('Não foi possível abrir a página', 'Tente recarregar a página ou escolha outro assunto.')
       }
     }
 
@@ -147,26 +157,28 @@
       this.arquivos = arquivos
       this.modulos = new Map()
       this.linksDoMenu = new Map()
-      this.ordem = [{ caminho: PREFACIO, titulo: 'Prefácio', ancora: '' }]
-      const prefacio = this.link(PREFACIO, 'Prefácio')
+      this.ordem = [{ caminho: PREFACIO, titulo: 'Início', ancora: '' }]
+      const prefacio = this.link(PREFACIO, 'Início', '', `${ITEM} font-semibold`)
       this.linksDoMenu.set(prefacio.hash, prefacio)
       this.menu.replaceChildren(prefacio)
 
       for (const [indice, [nome, modulos]] of partes.entries()) {
-        const parte = this.elemento('details', '', 'livro-parte')
-        parte.append(this.elemento('summary', `Parte ${indice + 1} · ${nome}`))
-        const lista = this.elemento('ul')
+        const parte = this.elemento('details', '', 'livro-parte group/parte')
+        const rotulo = this.elemento('summary', `Parte ${indice + 1} · ${nome}`, PARTE)
+        rotulo.insertAdjacentHTML('beforeend', SETA_BAIXO)
+        parte.append(rotulo)
+        const lista = this.elemento('ul', '', 'ps-3')
         for (const [caminho, secoes] of modulos) {
           const titulo = arquivos[caminho].replace(/^Módulo /, '')
-          const modulo = this.link(caminho, titulo)
+          const modulo = this.link(caminho, titulo, '', ITEM)
           const item = this.elemento('li')
-          const capitulos = this.elemento('ul', '', 'livro-capitulos')
+          const capitulos = this.elemento('ul', '', 'livro-capitulos ms-2 border-s border-default ps-1.5 text-[13px]')
           capitulos.hidden = true
           this.modulos.set(caminho, { nome, parte, capitulos, titulo })
           this.ordem.push({ caminho, titulo, ancora: '' })
           this.linksDoMenu.set(modulo.hash, modulo)
           for (const [ancora, capitulo] of secoes) {
-            const link = this.link(caminho, capitulo, ancora)
+            const link = this.link(caminho, capitulo, ancora, `${ITEM} text-body hover:text-heading`)
             const linha = this.elemento('li')
             linha.append(link)
             capitulos.append(linha)
@@ -179,9 +191,9 @@
         parte.append(lista)
         this.menu.append(parte)
       }
-      const apendices = this.elemento('ul', '', 'livro-apendices')
+      const apendices = this.elemento('ul', '', 'livro-apendices mt-2 border-t border-default pt-2')
       for (const [caminho, titulo] of [['PPGI', 'Guia do PPGI'], ['TRILHA', 'Trilha de estudo'], ['PROVAS', 'Provas comentadas'], ['SIMULADOS', 'Simulados'], [ACERVO, 'Acervo completo']]) {
-        const link = this.link(caminho, titulo)
+        const link = this.link(caminho, titulo, '', ITEM)
         const item = this.elemento('li')
         item.append(link)
         apendices.append(item)
@@ -202,11 +214,21 @@
         this.moduloAtivo.capitulos.hidden = false
       }
 
-      this.caminho.replaceChildren(this.link(PREFACIO, 'Livro'))
-      if (this.moduloAtivo) this.caminho.append(this.elemento('span', this.moduloAtivo.nome))
-      if (secao) this.caminho.append(this.link(caminho, this.moduloAtivo.titulo))
-      else if (caminho === ACERVO) this.caminho.append(this.elemento('span', 'Acervo'))
-      else if (caminho !== PREFACIO && !this.moduloAtivo) this.caminho.append(this.elemento('span', this.arquivos[caminho]))
+      // Breadcrumb do Flowbite: lista em linha, com a seta entre os itens
+      const trilha = this.elemento('ol', '', 'flex flex-wrap items-center gap-x-1.5 gap-y-1 text-sm font-medium text-body')
+      const passo = (no) => {
+        const item = this.elemento('li', '', 'inline-flex items-center gap-1.5')
+        if (trilha.childElementCount) item.insertAdjacentHTML('beforeend', SETA_CAMINHO)
+        item.append(no)
+        trilha.append(item)
+      }
+      const elo = 'hover:text-fg-brand'
+      passo(this.link(PREFACIO, 'Guia', '', elo))
+      if (this.moduloAtivo) passo(this.elemento('span', this.moduloAtivo.nome))
+      if (secao) passo(this.link(caminho, this.moduloAtivo.titulo, '', elo))
+      else if (caminho === ACERVO) passo(this.elemento('span', 'Acervo'))
+      else if (caminho !== PREFACIO && !this.moduloAtivo) passo(this.elemento('span', this.arquivos[caminho]))
+      this.caminho.replaceChildren(trilha)
 
       const indice = this.posicoes.get(this.rota(caminho, secao))
       this.paginacao.replaceChildren()
@@ -215,14 +237,15 @@
       for (const [vizinho, rotulo, classe] of [[this.ordem[indice - 1], 'Anterior', 'anterior'], [this.ordem[indice + 1], 'Seguinte', 'seguinte']]) {
         if (!vizinho) continue
         const link = this.link(vizinho.caminho, '', vizinho.ancora)
-        link.className = classe
-        link.append(this.elemento('span', rotulo), this.elemento('strong', vizinho.titulo))
+        // Pagination do Flowbite (anterior e seguinte), com o título do assunto embaixo do rótulo
+        link.className = `${classe} ${VIZINHO} ${classe === 'seguinte' ? 'col-start-2 text-right' : ''}`
+        link.append(this.elemento('span', rotulo, 'text-sm text-body'), this.elemento('strong', vizinho.titulo, 'font-medium'))
         this.paginacao.append(link)
       }
     }
 
     mostrarAcervo() {
-      const titulo = this.elemento('h1', 'Acervo do livro')
+      const titulo = this.elemento('h1', 'Acervo do guia')
       const grupos = new Map()
       for (const [caminho, nome] of Object.entries(this.arquivos)) {
         let pasta = '.'
@@ -311,6 +334,7 @@
         if (!aviso || texto.nodeType !== Node.TEXT_NODE) continue
         texto.textContent = texto.textContent.slice(aviso[0].length)
         bloco.classList.add('curso-aviso')
+        if (TONS[aviso[1]]) bloco.classList.add(TONS[aviso[1]])
         bloco.prepend(this.elemento('strong', AVISOS[aviso[1]]))
       }
     }
@@ -331,14 +355,18 @@
         }
       }
       if (caminho === PREFACIO) {
-        const capa = this.elemento('header', '', 'livro-capa')
+        const capa = this.elemento('header', '', 'livro-capa mb-7 border-b border-default-medium pt-[clamp(12px,4vw,48px)] pb-6')
         const subtitulo = titulo.nextElementSibling
         titulo.before(capa)
-        const acoes = this.elemento('div', '', 'livro-acoes')
+        const acoes = this.elemento('div', '', 'livro-acoes mt-6 flex flex-wrap items-center gap-x-4 gap-y-2.5 text-[0.9375rem] leading-[1.4] font-medium')
         const comecar = this.ordem[1]
-        acoes.append(this.link(comecar.caminho, 'Começar a leitura'), this.link(PREFACIO, 'Ver sumário', 'sumário'))
+        acoes.append(this.link(comecar.caminho, 'Começar', '', BOTAO), this.link(PREFACIO, 'Ver sumário', 'sumário'))
+        titulo.classList.add('max-w-[22ch]', 'text-[clamp(2.25rem,5.5vw,3.5rem)]', 'tracking-[-0.03em]')
         capa.append(titulo)
-        if (subtitulo?.tagName === 'P') capa.append(subtitulo)
+        if (subtitulo?.tagName === 'P') {
+          subtitulo.classList.add('max-w-[57ch]')
+          capa.append(subtitulo)
+        }
         capa.append(acoes)
       }
 
