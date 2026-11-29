@@ -7,10 +7,11 @@ entra com uma prioridade e sai sempre o de **maior** prioridade. Essa
 estrutura é a **fila de prioridade** (CORMEN et al., 2024, cap. 6).
 
 As estruturas que você já conhece fazem metade do serviço. Num vetor solto,
-inserir é O(1), basta pôr no fim, mas achar o máximo exige olhar todos, O(n).
-Num vetor ordenado, tirar o máximo é O(1), mas inserir exige abrir espaço no
-lugar certo, O(n). Uma BST faz as duas em O(log n) só se estiver equilibrada,
-e para isso precisa da AVL do assunto 0101, com ponteiros e rotações.
+inserir é O(1), porque basta pôr no fim. Mas achar o máximo é O(n), porque
+você precisa olhar todos. Num vetor ordenado, tirar o máximo é O(1). Mas
+inserir é O(n), porque você precisa abrir espaço no lugar certo. Uma BST faz
+as duas em O(log n) só se estiver equilibrada. Para isso ela precisa da AVL
+do assunto 0101, com ponteiros e rotações.
 
 | Onde guardar | Inserir | Tirar o máximo |
 | --- | --- | --- |
@@ -18,26 +19,27 @@ e para isso precisa da AVL do assunto 0101, com ponteiros e rotações.
 | vetor ordenado | O(n) | O(1) |
 | heap | O(log n) | O(log n) |
 
-O **heap de máximo** faz as duas em O(log n), sempre, e sem um único
-ponteiro. Ele é uma árvore binária com duas regras (CORMEN et al., 2024,
-cap. 6). A regra de **forma** diz que a árvore é **completa**: todos os
-níveis estão cheios, menos talvez o último, que se enche da esquerda para a
+O **heap de máximo** faz as duas em O(log n), sempre, e sem nenhum ponteiro.
+Ele é uma árvore binária com duas regras (CORMEN et al., 2024, cap. 6). A
+regra de **forma** diz que a árvore é **completa**: todos os níveis estão
+cheios, menos talvez o último. O último nível se enche da esquerda para a
 direita, sem pular vaga. A regra de **ordem** diz que todo pai é **maior ou
-igual** aos seus filhos. Seguindo a regra de pai em pai, o máximo de todos
-fica na raiz.
+igual** aos seus filhos. Como a regra vale de pai em pai até o topo, o máximo
+de todos fica na raiz.
 
-Compare com a regra da BST. Na BST, a esquerda é menor e a direita é maior;
-no heap, esquerda e direita não se comparam, e o 30 pode estar à esquerda do
-70 ou à direita dele. A regra é mais fraca, e por isso mais barata de manter,
-mas o heap só responde uma pergunta: "quem é o maior?" (TENENBAUM; LANGSAM;
-AUGENSTEIN, 1995, cap. 6). Ele não serve para buscar uma chave qualquer.
+Compare com a regra da BST. Na BST, a esquerda é menor e a direita é maior.
+No heap, esquerda e direita não se comparam: o 30 pode estar à esquerda do 70
+ou à direita dele. A regra do heap é mais fraca, e por isso é mais barata de
+manter. Em troca, o heap só responde uma pergunta: "quem é o maior?"
+(TENENBAUM; LANGSAM; AUGENSTEIN, 1995, cap. 6). Ele não serve para buscar uma
+chave qualquer.
 
-A regra de forma é o que dispensa os ponteiros. Como a árvore completa não
-tem buracos, você pode guardá-la num **vetor**, nível por nível, da esquerda
-para a direita (FEOFILOFF, 2009). A raiz fica em `v[0]`, os dois nós do nível
-1 em `v[1]` e `v[2]`, os quatro do nível 2 de `v[3]` a `v[6]`, e assim por
-diante. Os parentescos viram contas com o índice. O Cormen numera o vetor a
-partir de 1, e as contas mudam:
+É a regra de forma que deixa o heap sem ponteiros. A árvore completa não tem
+buracos. Então você pode guardar a árvore num **vetor**, nível por nível, da
+esquerda para a direita (FEOFILOFF, 2009). A raiz fica em `v[0]`, os dois nós
+do nível 1 em `v[1]` e `v[2]`, os quatro do nível 2 de `v[3]` a `v[6]`, e
+assim por diante. Para achar o pai ou os filhos de um nó, você faz uma conta
+com o índice. O Cormen numera o vetor a partir de 1, e as contas mudam:
 
 | Quem | Índice com `v[0]` na raiz | No Cormen (`A[1..n]`) |
 | --- | --- | --- |
@@ -45,18 +47,18 @@ partir de 1, e as contas mudam:
 | filho esquerdo | `2 * i + 1` | `2i` |
 | filho direito | `2 * i + 2` | `2i + 1` |
 
-As duas operações quebram uma regra por um instante e consertam por um único
-caminho. Para **inserir**, o item novo entra no fim do vetor, o que mantém a
-forma, e **sobe**: troca de lugar com o pai enquanto for maior que ele. Para
-**remover o máximo**, a raiz sai, o último elemento do vetor vai para o lugar
-dela e **desce**: troca com o **maior** dos dois filhos enquanto for menor que
-algum deles. Cada operação anda no máximo a altura da árvore, ⌊log₂ n⌋
-trocas, e daí o O(log n). No Cormen, a descida se chama `MAX-HEAPIFY`
-(CORMEN et al., 2024, cap. 6).
+As duas operações quebram uma regra por um instante e consertam andando por
+um único caminho. Para **inserir**, o item novo entra no fim do vetor, o que
+mantém a forma. Depois ele **sobe**: troca de lugar com o pai enquanto for
+maior que ele. Para **remover o máximo**, a raiz sai e o último elemento do
+vetor vai para o lugar dela. Depois ele **desce**: troca com o **maior** dos
+dois filhos enquanto for menor que algum deles. Cada operação anda no máximo
+a altura da árvore, ⌊log₂ n⌋ trocas. Por isso o custo é O(log n). No Cormen,
+a descida se chama `MAX-HEAPIFY` (CORMEN et al., 2024, cap. 6).
 
-Invertendo as comparações, você tem o **heap de mínimo**, com o menor na
-raiz, útil quando a prioridade é "quem tem o menor valor", como o pedido com
-o menor prazo (FEOFILOFF, 2009). Um cuidado com o nome: este heap, a
+Se você inverter as comparações, tem o **heap de mínimo**, com o menor na
+raiz. Ele serve quando a prioridade é "quem tem o menor valor", como o pedido
+com o menor prazo (FEOFILOFF, 2009). Cuidado com o nome: este heap, a
 estrutura de dados, não tem nada a ver com o heap do `malloc`, a região de
 memória do assunto 0053.
 
@@ -73,8 +75,8 @@ heap fica `[90 70 30 40 50 20]`. O 70 está no índice 1, e os filhos dele, nos
 
 {{ideia}}
 
-O TAD guarda o vetor, quantos elementos tem e quantos cabem. As duas peças do
-`heap.c`:
+O TAD guarda o vetor, quantos elementos ele tem e quantos cabem. As duas
+funções principais do `heap.c`:
 
 ```c
 // o elemento em i sobe enquanto for maior que o pai
@@ -139,14 +141,15 @@ int main(void) {
 // Atende 70: [50 40 30 20]
 ```
 
-O fluxograma segue a subida do 30: entra no índice 5, o pai (índice 2) é o 20,
-menor, e eles trocam. O novo pai é o 90, e a subida para:
+O fluxograma segue a subida do 30. Ele entra no índice 5. O pai (índice 2) é o
+20, que é menor, e os dois trocam. O novo pai é o 90, e a subida para:
 
 {{fluxograma}}
 
 ### Passo a passo
 
-A remoção do 90. O último (20) vai para a raiz e desce pelo filho maior:
+A remoção do 90. O último elemento (20) vai para a raiz e desce pelo filho
+maior:
 
 | Passo | Vetor | `i` | Filhos de `i` | Maior filho | Troca? |
 | --- | --- | --- | --- | --- | --- |

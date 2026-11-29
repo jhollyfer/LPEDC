@@ -2,22 +2,21 @@
 
 No gerenciador de arquivos, a pasta `casa` tem `fotos`, `contas` e `musica`.
 `fotos` tem `praia` e `natal`. `contas` tem `agua` e `luz`, e `luz` tem a
-pasta `2025`. Tente guardar isso numa lista, numa pilha ou numa fila e você
-esbarra no mesmo problema: todas elas põem um elemento depois do outro, numa
-linha. Uma pasta tem **várias** subpastas, e cada subpasta pode ter as suas.
-Falta uma estrutura que se ramifique.
+pasta `2025`. Uma lista, uma pilha ou uma fila não conseguem guardar isso,
+porque todas põem um elemento depois do outro, numa linha. Uma pasta tem
+**várias** subpastas, e cada subpasta pode ter as suas. Você precisa de uma
+estrutura que se ramifique.
 
-Essa forma de "um em cima, vários embaixo" é a **árvore**: uma estrutura em
-que cada elemento tem um único elemento acima dele, exceto o primeiro, e pode
-ter vários abaixo (TENENBAUM; LANGSAM; AUGENSTEIN, 1995, cap. 5). O
-organograma de uma empresa e o sumário de um livro têm essa forma. Na
-computação, a árvore se desenha de cabeça para baixo: a origem fica no alto e
-os galhos descem.
+Essa forma de "um em cima, vários embaixo" é a **árvore**. Nela, cada elemento
+tem um único elemento acima dele, menos o primeiro, e pode ter vários abaixo
+(TENENBAUM; LANGSAM; AUGENSTEIN, 1995, cap. 5). O organograma de uma empresa e
+o sumário de um livro têm essa forma. Na computação, a árvore é desenhada de
+cabeça para baixo: a origem fica no alto e os galhos descem.
 
-O vocabulário vem dessa imagem e da árvore genealógica. Cada elemento é um
-**nó**, e a ligação entre dois nós é uma **aresta**. O nó do topo, o único sem
-ninguém acima, é a **raiz**; nas pastas, é `casa`. Um nó é **pai** dos nós
-ligados logo abaixo dele, que são seus **filhos**, e filhos do mesmo pai são
+Os nomes vêm dessa imagem e da árvore genealógica. Cada elemento é um **nó**,
+e a ligação entre dois nós é uma **aresta**. O nó do topo, o único sem ninguém
+acima, é a **raiz**. Nas pastas, a raiz é `casa`. Um nó é **pai** dos nós
+ligados logo abaixo dele, que são os seus **filhos**. Filhos do mesmo pai são
 **irmãos**. Um nó sem filhos é uma **folha**. Um nó junto com tudo que está
 abaixo dele forma uma **subárvore**. O **grau** de um nó é quantos filhos ele
 tem, e o grau da árvore é o maior grau entre os nós. A tabela aplica cada
@@ -34,7 +33,7 @@ termo às pastas:
 | **grau** | quantos filhos o nó tem; o da árvore é o maior deles | `casa` tem grau 3 |
 
 Duas medidas dizem onde um nó está. A **profundidade**, também chamada de
-**nível**, é o número de arestas entre o nó e a raiz: `casa` tem profundidade
+**nível**, é o número de arestas entre o nó e a raiz. `casa` tem profundidade
 0, `contas` tem 1 e `luz` tem 2 (CELES; RANGEL, 2002). A **altura** olha para
 baixo: é o número de arestas do caminho mais longo entre o nó e uma folha. A
 altura da árvore é a altura da raiz. Nesta convenção, que conta arestas, a
@@ -43,18 +42,19 @@ das pastas tem altura 3, pelo caminho `casa`, `contas`, `luz`, `2025`.
 
 A definição que mais ajuda a programar é **recursiva**: uma árvore é um nó, a
 raiz, com zero ou mais árvores penduradas embaixo dele (FEOFILOFF, 2009). Cada
-filho da raiz é, ele mesmo, a raiz de uma árvore menor. Por isso quase toda
-função de árvore é recursiva e segue o mesmo molde: resolve o problema em cada
-filho e combina as respostas. Para contar folhas, você soma as folhas dos
-filhos, e um nó sem filhos conta 1. Para a altura, você pega a maior altura
-entre os filhos e soma 1.
+filho da raiz é a raiz de uma árvore menor. Por isso quase toda função de
+árvore é recursiva e segue o mesmo molde: primeiro resolve o problema em cada
+filho, depois combina as respostas. Para contar folhas, você soma as folhas
+dos filhos, e um nó sem filhos conta 1. Para a altura, você pega a maior
+altura entre os filhos e soma 1.
 
-Em C, cada nó vem de um `malloc`, como na lista encadeada do módulo 11, e por
-isso precisa de um `free` no fim. A ordem importa: o nó só pode ser liberado
-**depois** dos filhos, porque é ele que guarda os endereços deles (CELES;
-RANGEL, 2002). Para guardar um número qualquer de filhos com só dois
-ponteiros por nó, há a representação **primeiro filho, próximo irmão**: cada
-nó aponta para o filho mais à esquerda e para o irmão seguinte.
+Em C, cada nó é criado por um `malloc`, como na lista encadeada do módulo 11.
+Por isso cada nó precisa de um `free` no fim. A ordem importa: você só pode
+liberar o nó **depois** dos filhos, porque é ele que guarda os endereços deles
+(CELES; RANGEL, 2002). Um nó pode ter um número qualquer de filhos, e mesmo
+assim dá para usar só dois ponteiros por nó. É a representação **primeiro
+filho, próximo irmão**: cada nó aponta para o filho mais à esquerda e para o
+irmão seguinte.
 
 > [!WARNING]
 > Aqui a altura conta **arestas**. Há livros que contam nós, e a mesma árvore
@@ -166,8 +166,8 @@ int main(void) {
 // Altura: 3
 ```
 
-A `altura` não trata a folha à parte: ela não entra no laço, `maior` fica em -1
-e a função devolve 0. Em `casa`, os filhos respondem 1, 2 e 0, e ela devolve
-2 + 1 = 3:
+A `altura` não precisa de um teste só para a folha. Na folha, a função não
+entra no laço, `maior` fica em -1 e ela devolve 0. Em `casa`, os filhos
+respondem 1, 2 e 0, e a função devolve 2 + 1 = 3:
 
 {{fluxograma}}

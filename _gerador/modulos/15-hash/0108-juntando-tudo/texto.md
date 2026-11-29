@@ -1,50 +1,50 @@
 ## 0108 · Juntando tudo: o contador de palavras
 
-Contar quantas vezes cada palavra aparece num texto é o problema que mais
-mostra para que serve uma tabela hash. Sem ela, cada palavra lida exige
-procurar numa lista de palavras já vistas, comparando uma por uma. Com ela, a
-procura cai direto no balde certo.
+Contar quantas vezes cada palavra aparece num texto é um bom uso da tabela
+hash. Sem ela, a cada palavra lida você procura numa lista de palavras já
+vistas, comparando uma por uma. Com ela, a procura vai direto ao balde certo.
 
 A ideia é usar a tabela como um **dicionário**: um conjunto de pares em que a
 **chave** é a palavra e o **valor** é a contagem. Cada palavra do texto vira
-uma busca seguida de um `+1`. Se a palavra ainda não existe, ela entra com
-contagem 1 (KERNIGHAN; RITCHIE, 1989, seção 6.6). É o mesmo que o caixa da
+uma busca seguida de um `+1`. Se a palavra ainda não está na tabela, ela entra
+com contagem 1 (KERNIGHAN; RITCHIE, 1989, seção 6.6). É o que o caixa da
 padaria faria com um caderno indexado pela primeira letra: abre na página
 certa e risca mais um ao lado do nome.
 
-Antes de contar, o texto precisa virar palavras. As funções de `ctype.h`
-resolvem isso: `isalpha` diz se um byte é letra, e `tolower` passa a letra para
-minúscula. Com tudo em minúsculas, "Pão" e "pão" viram a mesma chave e contam
-juntas (CPPREFERENCE, s.d.). Os bytes de letras acentuadas em UTF-8 ficam acima
-de 127; o exemplo trata todo byte a partir de 128 como parte da palavra, e
-"pão" e "café" não se partem no meio.
+Antes de contar, você precisa separar o texto em palavras. As funções de
+`ctype.h` fazem isso: `isalpha` diz se um byte é letra, e `tolower` passa a
+letra para minúscula. Com tudo em minúsculas, "Pão" e "pão" viram a mesma
+chave e contam juntas (CPPREFERENCE, s.d.). Os bytes de letras acentuadas em
+UTF-8 ficam acima de 127. O exemplo trata todo byte a partir de 128 como parte
+da palavra. Assim "pão" e "café" não se partem no meio.
 
-A tabela usa encadeamento, do assunto 0106, empacotada como um TAD em
-`palavras.h`. A função `contador_soma` calcula o balde, procura a palavra na
-lista dele e soma 1 se achar. Se não achar, cria um nó com uma **cópia** da
-palavra, porque o texto de onde ela veio vai ser reaproveitado para a palavra
-seguinte (CELES; RANGEL, 2002).
+A tabela usa encadeamento, do assunto 0106, e fica dentro de um TAD em
+`palavras.h`. A função `contador_soma` calcula o balde e procura a palavra na
+lista dele. Se acha, soma 1. Se não acha, cria um nó com uma **cópia** da
+palavra. A cópia é necessária porque o texto de onde a palavra veio vai ser
+usado de novo para a palavra seguinte (CELES; RANGEL, 2002).
 
 O ranking pede ordem, e a tabela não tem nenhuma: a função hash espalha as
-palavras de propósito. Por isso as contagens saem da tabela para um vetor, e a
-`qsort` (assuntos 0050 e 0096) ordena esse vetor pelo número de vezes e, no
-empate, pela palavra em ordem alfabética (TENENBAUM; LANGSAM; AUGENSTEIN, 1995,
-cap. 7).
+palavras de propósito. Por isso as contagens saem da tabela para um vetor.
+Depois o `qsort` (assuntos 0050 e 0096) ordena esse vetor pelo número de vezes
+e, no empate, pela palavra em ordem alfabética (TENENBAUM; LANGSAM; AUGENSTEIN,
+1995, cap. 7).
 
-Faça a conta do ganho. Com `N` palavras no texto e `d` palavras
-diferentes, a busca sequencial compara cada uma das `N` com até `d` já vistas:
-O(N · d). A tabela faz cada busca em O(1) na média, então o total é O(N), mais
+Veja a conta do ganho. Com `N` palavras no texto e `d` palavras diferentes,
+a busca sequencial compara cada uma das `N` com até `d` já vistas: O(N · d). A
+tabela faz cada busca em O(1) na média. Então o total é O(N), mais
 O(d log d) do `qsort` no fim (CORMEN et al., 2024, cap. 11).
 
-Um detalhe na escolha de `m`. O hash polinomial usa base 31, e a base e `m` não
+Há um cuidado na escolha de `m`. O hash polinomial usa base 31, e a base e `m` não
 podem ter fator comum. Com base 31 e `m = 31`, toda parcela multiplicada por 31
-some no resto, e o balde passa a depender só da última letra. O exemplo usa
+some no resto. Aí o balde passa a depender só da última letra. O exemplo usa
 `m = 17`, primo e diferente de 31 (CORMEN et al., 2024, cap. 11).
 
-Outro detalhe, de memória. O vetor de contagens não copia as palavras: cada
-campo `palavra` aponta para o texto guardado num nó da tabela. Se você libera a
-tabela primeiro, o vetor fica apontando para memória devolvida. Por isso o
-`free(lista)` vem antes de `contador_libera` (CELES; CERQUEIRA; RANGEL, 2016).
+Há outro cuidado, com a memória. O vetor de contagens não copia as palavras:
+cada campo `palavra` aponta para o texto guardado num nó da tabela. Se você
+libera a tabela primeiro, o vetor fica apontando para memória devolvida. Por
+isso o `free(lista)` vem antes de `contador_libera` (CELES; CERQUEIRA; RANGEL,
+2016).
 
 > [!WARNING]
 > `isalpha` e `tolower` exigem um `unsigned char` (0 a 255) ou `EOF`. Os bytes
@@ -55,8 +55,8 @@ tabela primeiro, o vetor fica apontando para memória devolvida. Por isso o
 {{exemplo}}
 
 A padaria quer saber do que os clientes falam nos comentários do app. São 31
-palavras, 17 diferentes, em 17 baldes. O "pão" cai no balde 2 e chega a 6;
-"estava" e "queijo" dividem o balde 4. A `qsort` monta o ranking:
+palavras, 17 diferentes, em 17 baldes. O "pão" cai no balde 2 e chega a 6.
+"estava" e "queijo" dividem o balde 4. O `qsort` monta o ranking:
 
 {{ideia}}
 
@@ -144,7 +144,7 @@ int main(void) {
 // 5. e: 2
 ```
 
-No fluxograma, "já está no balde?" ocorre 31 vezes: 14 Sim e 17 Não (uma por
+No fluxograma, "já está no balde?" acontece 31 vezes: 14 Sim e 17 Não (um por
 palavra diferente, que cria o nó com 0). Os dois caminhos se juntam no
 `vezes++`:
 

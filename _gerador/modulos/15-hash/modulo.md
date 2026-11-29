@@ -1,9 +1,10 @@
 # Módulo 15 · Tabelas hash
 
-A tabela hash troca a procura por uma conta: a função hash leva a chave a um
-índice e o acesso custa O(1) na média. O módulo cobre função hash, colisão,
-encadeamento, endereçamento aberto e termina num contador de palavras. Usa a
-lista encadeada (módulo 11) e compara com a busca binária e a BST (módulos 13 e 14).
+A tabela hash troca a procura por uma conta. A função hash transforma a chave
+num índice, e o acesso custa O(1) na média. O módulo traz a função hash, a
+colisão, o encadeamento e o endereçamento aberto, e termina num contador de
+palavras. Você precisa da lista encadeada (módulo 11). O módulo também compara
+a tabela com a busca binária e a BST (módulos 13 e 14).
 
 ## O que você vai aprender
 
@@ -16,16 +17,16 @@ lista encadeada (módulo 11) e compara com a busca binária e a BST (módulos 13
 
 ## Antes de começar
 
-Usa listas (módulo 11), `malloc`/`free`, structs, ponteiro para função e
-`qsort`. Cada assunto traz um TAD na pasta (`tabela`, `aberta`, `palavras`,
-com `.h` e `.c`), e o comando compila tudo junto:
+Você vai usar listas (módulo 11), `malloc`/`free`, structs, ponteiro para
+função e `qsort`. Cada assunto traz um TAD na pasta (`tabela`, `aberta`,
+`palavras`, com `.h` e `.c`). O comando compila tudo junto:
 
 ```bash
 gcc ~/LPEDC/material/A211.c ~/LPEDC/material/0106-tabela.c -o ~/LPEDC/material/A211 && ~/LPEDC/material/A211
 ```
 
 Nos desenhos, cada balde é uma gaveta com o índice à esquerda e a lista à
-direita; vermelho marca colisão.
+direita. O vermelho marca colisão.
 
 {{indice}}
 
@@ -55,8 +56,8 @@ m = 31: 4 4 4 18 18 18 18 18 18 18 4 4 -> 2 baldes usados
 m = 37: 15 34 0 27 10 2 32 14 32 33 27 21 -> 10 baldes usados
 ```
 
-Com `m = 31`, cada `h * 31` some no resto, e sobra só o código da última
-letra: 97 % 31 = 4 para o "a" e 111 % 31 = 18 para o "o". A base e o tamanho
+Com `m = 31`, cada `h * 31` some no resto. Sobra só o código da última letra:
+97 % 31 = 4 para o "a" e 111 % 31 = 18 para o "o". Por isso a base e o tamanho
 da tabela não podem ter fator em comum. Assunto 0105.
 
 </details>
@@ -88,8 +89,8 @@ busca 36: nao esta com 6 sondagens
 ```
 
 15, 22 e 29 têm resto 1, e o 9 encontra a posição 2 já tomada pelo 22. As
-cinco chaves formam um bloco só, de 1 a 5, o agrupamento primário do assunto
-0107: quem cai nele, como o 29 e o 36, anda até o fim do bloco.
+cinco chaves formam um bloco só, de 1 a 5. É o agrupamento primário do assunto
+0107: quem cai no bloco, como o 29 e o 36, anda até o fim dele.
 
 </details>
 
@@ -113,8 +114,8 @@ sem sucesso: 6 comparacoes / 5 = 1.20
 ```
 
 Com sucesso, a chave que está na posição i da lista custa i comparações:
-(1 + 2 + 3) + 1 + (1 + 2) = 10. Sem sucesso, a busca percorre a lista inteira
-do balde, e a média é o fator de carga α = 6 / 5. Assunto 0106.
+(1 + 2 + 3) + 1 + (1 + 2) = 10. Sem sucesso, a busca passa pela lista inteira
+do balde. Por isso a média é o fator de carga α = 6 / 5. Assunto 0106.
 
 </details>
 
@@ -133,8 +134,8 @@ marcando removida: 20 na posicao 2 (3 sondagens)
 ```
 
 A busca para na primeira posição `LIVRE`. Sem a marca `REMOVIDA`, o buraco
-que o 15 deixou corta o caminho até o 20, que continua na tabela. É a lápide
-do assunto 0107.
+que o 15 deixou corta o caminho até o 20, e o 20 continua na tabela. A marca
+`REMOVIDA` é a lápide do assunto 0107.
 
 </details>
 
@@ -151,8 +152,9 @@ do assunto 0107.
   -5: errado  -5, certo 5
 ```
 
-Em C, o resto tem o sinal do dividendo, e -7 não serve de índice. O
-`h_certo` soma `m` e tira o resto de novo: `((k % m) + m) % m`. Assunto 0105.
+Em C, o resto tem o sinal do dividendo, e -7 não serve de índice. Para
+corrigir, o `h_certo` soma `m` e tira o resto de novo: `((k % m) + m) % m`.
+Assunto 0105.
 
 </details>
 
@@ -172,8 +174,8 @@ Imprima cada passo.
 19: 31 ja esta -> par 31 + 19
 ```
 
-Cada preço faz uma consulta e, no máximo, uma inserção, as duas de custo
-médio O(1): a passada inteira é O(n). Testar todos os pares seria O(n²).
+Cada preço faz uma consulta e, no máximo, uma inserção. As duas têm custo
+médio O(1), então a passada inteira é O(n). Testar todos os pares seria O(n²).
 
 </details>
 
@@ -192,9 +194,9 @@ arvore (em ordem): Alice Ana Beto Bia Bruno Caio Davi
 entre Ana e Bia: Ana Beto Bia
 ```
 
-O hash espalha os nomes sem ordem nenhuma: para listar em ordem ou achar um
-intervalo, só olhando a tabela inteira e ordenando. A árvore de busca guarda
-a ordem, e o percurso em ordem do assunto 0099 já resolve.
+O hash espalha os nomes sem ordem nenhuma. Para listar em ordem ou achar um
+intervalo, você teria de olhar a tabela inteira e ordenar. A árvore de busca
+guarda a ordem, e o percurso em ordem do assunto 0099 já resolve.
 
 </details>
 
@@ -214,9 +216,10 @@ copiando posicao por posicao: 10(?) 24(?) 31(?) 45(?) 52(?) -> acha 0 de 5
 reinserindo: 10 24 31 45 52 -> acha 5 de 5
 ```
 
-A posição de uma chave depende de `m`: 10 % 7 = 3, mas 10 % 17 = 10.
-Copiado posição por posição, o 10 fica na 3; a busca vai à 10, acha vazia e
-desiste. Por isso crescer a tabela é reinserir todas as chaves.
+A posição de uma chave depende de `m`: 10 % 7 = 3, mas 10 % 17 = 10. Na cópia
+posição por posição, o 10 fica na 3. A busca vai à posição 10, acha vazia e
+desiste. Por isso, para crescer a tabela, você precisa inserir todas as chaves
+de novo.
 
 </details>
 
@@ -243,9 +246,9 @@ z: 1
 mais comum: a (10 vezes)
 ```
 
-Com 26 chaves possíveis e 26 posições, `c - 'a'` dá a cada letra uma
-posição só dela. É o endereçamento direto do assunto 0105: não há colisão
-para tratar.
+São 26 chaves possíveis e 26 posições. Então `c - 'a'` dá a cada letra uma
+posição só dela. É o endereçamento direto do assunto 0105, sem colisão para
+tratar.
 
 </details>
 
@@ -285,7 +288,7 @@ Sobre as afirmações, sabe-se que:
 
 <details><summary>Gabarito</summary>
 
-**D.** I é falsa: colisão secundária, a que acontece durante a sondagem entre chaves de endereços diferentes, só existe no endereçamento aberto. II é falsa (encadeamento aceita mais chaves que a tabela), III é verdadeira. Assunto 0106.
+**D.** A I é falsa. Colisão secundária é a que acontece durante a sondagem, entre chaves de endereços diferentes, e só existe no endereçamento aberto. A II é falsa, porque o encadeamento aceita mais chaves que o tamanho da tabela. A III é verdadeira. Assunto 0106.
 
 </details>
 
@@ -307,7 +310,7 @@ Sobre as afirmações, sabe-se que:
 
 <details><summary>Gabarito</summary>
 
-**D.** I falsa, II verdadeira (endereçamento aberto não passa de M chaves), III falsa (vai para a próxima posição livre). Assunto 0107.
+**D.** A I é falsa. A II é verdadeira: o endereçamento aberto não passa de M chaves. A III é falsa: a chave vai para a próxima posição livre. Assunto 0107.
 
 </details>
 
@@ -329,7 +332,7 @@ Sobre as afirmações, sabe-se que:
 
 <details><summary>Gabarito</summary>
 
-**B.** I falsa (disco), II falsa (o linear não aceita C>M), III falsa (colisão no encadeado entra na lista). Assunto 0106.
+**B.** A I é falsa (disco). A II é falsa: o linear não aceita C>M. A III é falsa: no encadeado, a chave que colide entra na lista. Assunto 0106.
 
 </details>
 
@@ -351,7 +354,7 @@ Marque a alternativa CORRETA:
 
 <details><summary>Gabarito</summary>
 
-**A.** Colisão secundária é de endereçamento aberto, então I é verdadeira; II e III falsas (pior caso é n, e aberto pode ganhar do encadeado). Assunto 0106.
+**A.** Colisão secundária é coisa do endereçamento aberto, então a I é verdadeira. A II e a III são falsas: o pior caso é n, e o aberto pode ganhar do encadeado. Assunto 0106.
 
 </details>
 
@@ -374,7 +377,7 @@ Sobre as afirmações, sabe-se que:
 
 <details><summary>Gabarito</summary>
 
-**D.** Só IV: tamanho fixo; sondagem linear não usa busca binária nem coloca no início. Assunto 0107.
+**D.** Só a IV é verdadeira: o tamanho é fixo. A sondagem linear não usa busca binária nem põe a chave no início. Assunto 0107.
 
 </details>
 
@@ -397,7 +400,7 @@ Sobre as afirmações, sabe-se que:
 
 <details><summary>Gabarito</summary>
 
-**B.** I falsa (linear não passa de M), II descreve o linear, III sem sentido, IV é dispersão dupla, não encadeamento. Assunto 0106.
+**B.** A I é falsa, porque o linear não passa de M chaves. A II descreve o linear. A III não faz sentido. A IV descreve a dispersão dupla, não o encadeamento. Assunto 0106.
 
 </details>
 
@@ -413,7 +416,7 @@ Quando um algoritmo de hash produz um endereço para uma chave e esse endereço 
 
 <details><summary>Gabarito</summary>
 
-**D.** Endereço já ocupado é colisão. Assunto 0105.
+**D.** Quando o endereço já está ocupado, há colisão. Assunto 0105.
 
 </details>
 
@@ -442,7 +445,7 @@ Com base nessas afirmativas, marque a alternativa CORRETA:
 
 <details><summary>Gabarito</summary>
 
-**C.** Posições: K=0, N=3 (não B), T=9 sozinho, nada em 6; I, II e IV verdadeiras, III falsa. Assunto 0106.
+**C.** As posições são K=0, N=3 (não B) e T=9 sozinho, e não há nada na 6. A I, a II e a IV são verdadeiras, e a III é falsa. Assunto 0106.
 
 </details>
 
@@ -464,7 +467,7 @@ Marque a alternativa CORRETA:
 
 <details><summary>Gabarito</summary>
 
-**B.** I é falsa (colisão secundária é do endereçamento aberto). II é verdadeira: no pior caso as n chaves caem na mesma lista, e a busca faz até n comparações, mais que √n. III é falsa por causa do "sempre": uma tabela aberta quase cheia pode comparar mais que uma encadeada folgada. Assunto 0106.
+**B.** A I é falsa, porque colisão secundária é do endereçamento aberto. A II é verdadeira: no pior caso as n chaves caem na mesma lista, e a busca faz até n comparações, mais que √n. A III é falsa por causa do "sempre": uma tabela aberta quase cheia pode comparar mais que uma encadeada folgada. Assunto 0106.
 
 </details>
 
@@ -480,7 +483,7 @@ Considere uma tabela de espalhamento (hash table) de comprimento igual a 11, na 
 
 <details><summary>Gabarito</summary>
 
-**D.** Rodado em C: colidem as posições 1 (1, 12, 34), 4 (4, 15) e 6 (28, 17): três posições. Assunto 0105.
+**D.** Rodado em C: há colisão nas posições 1 (1, 12, 34), 4 (4, 15) e 6 (28, 17). São três posições. Assunto 0105.
 
 </details>
 
@@ -496,7 +499,7 @@ Considere um arquivo sequencial com 10.000 registros, cujas chaves identificador
 
 <details><summary>Gabarito</summary>
 
-**B.** `x mod 12000` cobre exatamente 0 a 11.999; a A só gera 1000 endereços. Assunto 0105.
+**B.** `x mod 12000` cobre exatamente os endereços de 0 a 11.999. A função da A só gera 1000 endereços. Assunto 0105.
 
 </details>
 
@@ -518,7 +521,7 @@ Agora marque a alternativa CORRETA:
 
 <details><summary>Gabarito</summary>
 
-**A.** Só a I é verdadeira (colisão secundária é conceito de endereçamento aberto); II e III são falsas. Assunto 0106.
+**A.** Só a I é verdadeira, porque colisão secundária é um conceito do endereçamento aberto. A II e a III são falsas. Assunto 0106.
 
 </details>
 
@@ -540,7 +543,7 @@ Sobre as afirmações, sabe-se que:
 
 <details><summary>Gabarito</summary>
 
-**E.** I e II são verdadeiras. A III é discutível: nada garante que um hash encadeado bem feito ocupe mais espaço que uma árvore B em memória. A letra oficial é a E; a A só valeria se a III fosse aceita. Assunto 0106.
+**E.** A I e a II são verdadeiras. A III é discutível: nada garante que um hash encadeado bem feito ocupe mais espaço que uma árvore B em memória. A letra oficial é a E. A A só valeria se a III fosse aceita. Assunto 0106.
 
 </details>
 
@@ -560,7 +563,7 @@ Qual das ordens abaixo pode ser a ordem em que os elementos foram adicionados à
 
 <details><summary>Gabarito</summary>
 
-**C.** Rodado em C: só a ordem de C gera 9 18 _ 12 3 14 4 21 (as de b e e trocam 9 e 18). Assunto 0107.
+**C.** Rodado em C: só a ordem da C gera 9 18 _ 12 3 14 4 21. As ordens da b e da e trocam o 9 e o 18 de lugar. Assunto 0107.
 
 </details>
 
@@ -576,7 +579,7 @@ Marque a alternativa CORRETA. Sobre um hash com encadeamento e com tabela de tam
 
 <details><summary>Gabarito</summary>
 
-**C.** Com m fixo, a lista média tem n/100 nós, que é O(n). Assunto 0106.
+**C.** Com m fixo, a lista tem em média n/100 nós, e isso é O(n). Assunto 0106.
 
 </details>
 

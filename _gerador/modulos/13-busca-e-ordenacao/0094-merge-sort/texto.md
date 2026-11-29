@@ -1,8 +1,8 @@
 ## 0094 · Merge sort
 
-Os três métodos dos assuntos 0091 a 0093 custam O(n²) no pior caso. Com mil elementos
-isso dá meio milhão de comparações; com um milhão, meio trilhão. Para ordenar
-volumes grandes, você precisa de uma ideia diferente, e ela começa num
+Os três métodos dos assuntos 0091 a 0093 custam O(n²) no pior caso. Com mil
+elementos isso dá meio milhão de comparações. Com um milhão, meio trilhão.
+Para ordenar muitos dados, você precisa de outra ideia. Ela parte de um
 problema mais fácil que ordenar.
 
 Duas monitoras entregam pilhas de provas, cada uma já em ordem de nota. Para
@@ -10,21 +10,24 @@ montar uma pilha só, você olha a prova de cima de cada pilha, pega a de menor
 nota e repete. Quando uma pilha acaba, a outra vai inteira para o fim. Juntar
 duas sequências ordenadas numa só é a **intercalação** (*merge*). Cada
 comparação manda **um** elemento para o resultado, e o último elemento nunca
-precisa ser comparado, então intercalar `n` elementos custa no máximo `n - 1`
-comparações (FEOFILOFF, 2009). A intercalação é rápida, mas exige que as duas
-partes já estejam ordenadas.
+precisa ser comparado. Por isso intercalar `n` elementos custa no máximo
+`n - 1` comparações (FEOFILOFF, 2009). A intercalação é rápida, mas só
+funciona se as duas partes já estiverem ordenadas.
 
 O **merge sort** (ordenação por intercalação) resolve isso com recursão, a
-técnica do assunto 0032. Ele **divide** o vetor ao meio, **ordena** cada
-metade chamando o próprio merge sort e **intercala** as duas metades, que
-agora estão ordenadas (CORMEN et al., 2024, cap. 2). A recursão para no
-**caso base**: um pedaço com 0 ou 1 elemento já está ordenado e volta como
-está.
+técnica do assunto 0032. Ele faz três passos (CORMEN et al., 2024, cap. 2):
 
-Essa forma de pensar tem nome: **dividir e conquistar**. Você quebra o
+1. **Divide** o vetor ao meio.
+2. **Ordena** cada metade chamando o próprio merge sort.
+3. **Intercala** as duas metades, que agora estão ordenadas.
+
+A recursão para no **caso base**: um pedaço com 0 ou 1 elemento já está
+ordenado e volta como está.
+
+Essa forma de resolver tem nome: **dividir e conquistar**. Você quebra o
 problema em pedaços menores do mesmo tipo, resolve cada pedaço da mesma
-maneira e combina as respostas (CORMEN et al., 2024, cap. 2). No merge sort, a
-divisão é trivial (achar o meio) e todo o trabalho fica na combinação, a
+maneira e combina as respostas (CORMEN et al., 2024, cap. 2). No merge sort,
+dividir é só achar o meio. Todo o trabalho fica na hora de combinar, que é a
 intercalação.
 
 ```c
@@ -37,27 +40,27 @@ void merge_sort(int v[], int w[], int p, int r) { // ordena v[p..r-1]
 }
 ```
 
-O código usa o intervalo **semiaberto** `[p, r)`: inclui `p` e exclui `r`, e
-o pedaço tem `r - p` elementos. A vantagem é que as metades `[p, q)` e
+O código usa o intervalo **semiaberto** `[p, r)`: ele inclui `p` e exclui `r`.
+O pedaço tem `r - p` elementos. A vantagem é que as metades `[p, q)` e
 `[q, r)` se encaixam sem repetir nem perder ninguém. O Cormen usa o intervalo
-fechado `A[p..r]`, com os dois extremos incluídos; isso muda as contas dos
-índices, não o algoritmo (FEOFILOFF, 2009).
+fechado `A[p..r]`, com as duas pontas incluídas. Isso muda as contas dos
+índices, mas não muda o algoritmo (FEOFILOFF, 2009).
 
-O custo sai de uma conta de níveis. Dividir ao meio repetidas vezes até
+Para achar o custo, você conta os níveis. Dividir ao meio várias vezes até
 chegar a pedaços de 1 dá `log₂ n` níveis: com 8 elementos, 3 níveis (8, 4, 2,
 1). Em **cada** nível, as intercalações juntas passam por todos os `n`
-elementos uma vez. São `n` de trabalho em `log₂ n` níveis: **O(n log n)**, e
-em **todos** os casos, porque a divisão não depende dos valores (ZIVIANI,
-2010, cap. 4). Para um milhão de elementos, isso dá cerca de 20 milhões de
-operações, contra meio trilhão do insertion sort no pior caso.
+elementos uma vez. São `n` de trabalho em `log₂ n` níveis: **O(n log n)**.
+Isso vale em **todos** os casos, porque a divisão não depende dos valores
+(ZIVIANI, 2010, cap. 4). Para um milhão de elementos, isso dá cerca de 20
+milhões de operações, contra meio trilhão do insertion sort no pior caso.
 
 O preço é memória. A intercalação não consegue juntar as metades dentro do
-próprio vetor sem atropelar valores, então usa um vetor auxiliar, o
-**rascunho** `w`, do mesmo tamanho: **O(n)** de memória extra (ZIVIANI, 2010,
-cap. 4). Um milhão de `int` no rascunho são 4 MB. Em troca, o merge sort é
-**estável** (o assunto 0092 define o termo): no empate, a intercalação usa `<=` e
-pega o elemento da metade **esquerda**, que tinha chegado antes (FEOFILOFF,
-2009).
+próprio vetor sem escrever por cima de valores que ainda vai usar. Por isso
+ela usa um vetor auxiliar do mesmo tamanho, o **rascunho** `w`: **O(n)** de
+memória extra (ZIVIANI, 2010, cap. 4). Um milhão de `int` no rascunho são
+4 MB. Em troca, o merge sort é **estável** (o assunto 0092 define o termo). No
+empate, a intercalação usa `<=` e pega o elemento da metade **esquerda**, que
+tinha chegado antes (FEOFILOFF, 2009).
 
 > [!WARNING]
 > Com o intervalo semiaberto, o caso base é `r - p < 2`. Com
@@ -66,13 +69,14 @@ pega o elemento da metade **esquerda**, que tinha chegado antes (FEOFILOFF,
 
 {{exemplo}}
 
-Duas monitoras entregam pilhas de provas, cada uma em ordem de nota. As 8
-notas descem divididas até pedaços de 1 e sobem intercaladas (verde):
+Duas monitoras entregam pilhas de provas, cada uma em ordem de nota. No
+desenho, as 8 notas descem divididas até pedaços de 1. Depois sobem
+intercaladas (em verde):
 
 {{ideia}}
 
 O rascunho `w` é alocado **uma vez** no `main` e serve a todas as
-intercalações; a recursão termina a metade esquerda antes da direita
+intercalações. A recursão termina a metade esquerda antes de começar a direita
 (assunto 0031):
 
 ```c
@@ -139,8 +143,8 @@ int main(void) {
 
 ### Passo a passo
 
-A última intercalação, `7 18 33 52` com `12 26 41 60`. `i` anda na esquerda,
-`j` na direita:
+A última intercalação junta `7 18 33 52` com `12 26 41 60`. O `i` anda na
+esquerda e o `j` na direita:
 
 | comparação | v[i] | v[j] | vai para o rascunho | rascunho |
 | --- | --- | --- | --- | --- |
@@ -153,7 +157,7 @@ A última intercalação, `7 18 33 52` com `12 26 41 60`. `i` anda na esquerda,
 | 7 | 52 | 60 | 52 (esquerda) | ... 41 52 |
 | | (esquerda acabou) | 60 | 60, sem comparar | ... 52 60 |
 
-Sete comparações para 8 elementos, o máximo. Somando os níveis:
+São sete comparações para 8 elementos, o máximo. Somando os níveis:
 4 + 6 + 7 = **17 comparações**.
 
 Cada caixa `merge_sort` repete o fluxograma inteiro para uma metade:

@@ -2,43 +2,48 @@
 
 A academia quer largar a planilha. O sistema novo precisa achar um aluno pela
 matrícula, cadastrar, cancelar e mostrar, no fim do mês, o pódio de quem mais
-treinou. São dois pedidos de natureza diferente: três operações que olham a
-matrícula e uma que olha os treinos.
+treinou. São dois tipos de pedido: três operações que olham a matrícula e uma
+que olha os treinos.
 
 Achar, cadastrar e cancelar pela matrícula é trabalho de **BST** (assuntos 0099
-e 0100): as três operações descem um caminho e custam O(altura). O pódio pede
-"os maiores" por outro critério, os treinos, e a BST não ajuda, porque está
-ordenada pela matrícula. Para "quem é o maior?" existe o **heap** do assunto
-0102 (CORMEN et al., 2024, caps. 6 e 12). Nenhuma das duas faz bem o serviço da
-outra, e o sistema usa as duas.
+e 0100). As três operações descem um caminho e custam O(altura). O pódio pede
+"os maiores" por outro critério, os treinos. Nisso a BST não ajuda, porque
+está ordenada pela matrícula. Para "quem é o maior?" existe o **heap** do
+assunto 0102 (CORMEN et al., 2024, caps. 6 e 12). Nenhuma das duas estruturas
+faz bem o serviço da outra. Por isso o sistema usa as duas.
 
 Até aqui, cada nó guardava um `int`. Agora o nó guarda um **registro**, uma
 `struct` com matrícula, nome e treinos. Uma parte do registro é a **chave**,
-o campo que decide a posição na árvore; aqui, a matrícula. O resto viaja
-junto, sem influenciar nada (KERNIGHAN; RITCHIE, 1989, seção 6.5). As funções
-são as mesmas da BST, só que comparam `r->a.matricula` onde antes
-comparavam `r->chave`. Na remoção com dois filhos, a cópia do sucessor passa
-a copiar a `struct` inteira, e não só a chave.
+quer dizer, o campo que decide a posição na árvore. Aqui a chave é a
+matrícula. O resto vai junto, sem mudar nada na posição (KERNIGHAN; RITCHIE,
+1989, seção 6.5). As funções são as mesmas da BST, só que comparam
+`r->a.matricula` onde antes comparavam `r->chave`. Na remoção com dois
+filhos, a cópia do sucessor passa a copiar a `struct` inteira, e não só a
+chave.
 
 A busca pode devolver um ponteiro para o registro que está **dentro** da
-árvore. Com ele, quem chama soma um treino ao aluno sem remover e reinserir
-nada. O cuidado é o que se pode mudar por esse ponteiro: os campos comuns,
-como os treinos, sim; a chave, nunca. Mudar a matrícula deixaria o nó num
-lugar que a regra da BST não permite, e as buscas seguintes passariam a
+árvore. Com ele, quem chama soma um treino ao aluno sem remover e inserir de
+novo. Cuidado com o que você muda por esse ponteiro. Os campos comuns, como
+os treinos, você pode mudar. A chave, nunca. Mudar a matrícula deixaria o nó
+num lugar que a regra da BST não permite, e as buscas seguintes passariam a
 errar (CELES; RANGEL, 2002).
 
-Para o pódio, a árvore não pode ser reordenada pelos treinos sem deixar de
-ser uma BST de matrículas. A saída é **copiar**: um percurso em ordem joga os
-alunos num vetor, e sobre esse vetor você monta um heap de máximo **pelos
-treinos**, com a fase 1 do heapsort (assunto 0103), em O(n). Depois tira o máximo
-três vezes. É a fase 2 do heapsort interrompida no terceiro passo. Para achar
-os k maiores, você não precisa ordenar o vetor inteiro: o custo é O(n) da
+Para o pódio, você não pode reordenar a árvore pelos treinos, porque ela
+deixaria de ser uma BST de matrículas. A saída é **copiar**:
+
+1. Um percurso em ordem joga os alunos num vetor.
+2. Sobre esse vetor você monta um heap de máximo **pelos treinos**, com a
+   fase 1 do heapsort (assunto 0103), em O(n).
+3. Você tira o máximo três vezes.
+
+É a fase 2 do heapsort interrompida no terceiro passo. Para achar os k
+maiores, você não precisa ordenar o vetor inteiro: o custo é O(n) da
 construção mais k descidas de O(log n) (TENENBAUM; LANGSAM; AUGENSTEIN, 1995,
 cap. 6).
 
 Se cada registro fosse grande, com endereço, histórico e foto, cada troca do
 heap copiaria a `struct` inteira. Nesse caso, o heap guarda **ponteiros**
-para os registros, um vetor `Aluno *v[]`, e as trocas movem só os ponteiros,
+para os registros, num vetor `Aluno *v[]`. As trocas movem só os ponteiros,
 de 8 bytes cada (CELES; CERQUEIRA; RANGEL, 2016). O exercício E618 pede essa
 versão.
 
@@ -50,8 +55,8 @@ versão.
 {{exemplo}}
 
 A academia troca a planilha por um cadastro em BST, com a matrícula como
-chave. A catraca acha o 60 (Fabio) descendo 50, 70 e 60 e soma um treino. O
-30 (Bruno) cancela, e um heap pelos treinos entrega o pódio:
+chave. A catraca acha o 60 (Fabio) descendo por 50, 70 e 60 e soma um treino.
+O 30 (Bruno) cancela. No fim, um heap pelos treinos entrega o pódio:
 
 {{ideia}}
 
@@ -73,8 +78,8 @@ typedef struct NoAluno {
 
 As funções são as da BST (`cad_insere`, `cad_busca`, `cad_remove`,
 `cad_lista`). Na remoção com dois filhos, `r->a = suc->a` copia a struct
-inteira do sucessor. O ranking copia os
-alunos para um vetor (`cad_para_vetor`, em ordem) e monta o heap sobre ele:
+inteira do sucessor. O ranking copia os alunos para um vetor
+(`cad_para_vetor`, em ordem) e monta o heap sobre ele:
 
 ```c
 #include <stdio.h>
@@ -159,7 +164,7 @@ int main(void) {
 ```
 
 O exemplo A208 comanda o cadastro pelo teclado (`i 50 Ana 12`, `b 50`,
-`r 50`, `l`). O fluxograma é uma sequência de operações na BST e, no fim, um
-laço sobre o heap:
+`r 50`, `l`). O fluxograma mostra uma sequência de operações na BST e, no fim,
+um laço sobre o heap:
 
 {{fluxograma}}

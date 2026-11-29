@@ -1,46 +1,50 @@
 ## 0089 · Busca sequencial
 
 Você passa a carteirinha na catraca da academia e ela responde "liberado" ou
-"bloqueado". Por trás da resposta, o sistema procurou a sua matrícula numa
-lista de alunos ativos. Procurar um valor numa coleção é uma das tarefas mais
-comuns de um programa, e o módulo começa pelo jeito mais direto de fazê-la.
+"bloqueado". Para responder, o sistema procurou a sua matrícula numa lista de
+alunos ativos. Procurar um valor numa coleção é uma das tarefas mais comuns de
+um programa. A busca sequencial é o jeito mais direto de fazer isso.
 
 Pense em achar um nome numa lista de chamada sem ordem nenhuma. Você lê o
 primeiro nome, depois o segundo, e segue até encontrar ou chegar ao fim da
-folha. A **busca sequencial**, também chamada de **busca linear**, é isso
-num vetor: ela compara o valor procurado com a posição 0, depois com a 1, e
-assim por diante, até achar ou acabar o vetor. Ela não exige que o vetor
-esteja em ordem (ZIVIANI, 2010, cap. 5).
+folha. A **busca sequencial**, também chamada de **busca linear**, faz o mesmo
+num vetor. Ela compara o valor procurado com a posição 0, depois com a 1, e
+assim por diante. Ela para quando acha o valor ou quando o vetor acaba. O vetor
+não precisa estar em ordem (ZIVIANI, 2010, cap. 5).
 
 O valor procurado se chama **chave**. A função recebe o vetor, o tamanho e a
-chave, e devolve o **índice** em que achou. Se não achou, devolve `-1`, que
-nunca é um índice válido e por isso não se confunde com uma resposta. O
-tamanho vai como parâmetro porque o vetor do C não guarda o próprio tamanho:
-dentro da função, ele chega como um ponteiro para o primeiro elemento
-(DEITEL; DEITEL, 2011, cap. 6).
+chave. Ela devolve o **índice**, quer dizer, a posição em que achou a chave.
+Se não achou, devolve `-1`. Como `-1` nunca é um índice válido, não dá para
+confundir com uma resposta. O tamanho vai como parâmetro porque o vetor do C
+não guarda o próprio tamanho. Dentro da função, o vetor chega como um ponteiro
+para o primeiro elemento (DEITEL; DEITEL, 2011, cap. 6).
 
 Para medir o custo, você conta quantas **comparações** com a chave a função
-faz. No **melhor caso**, a chave está na posição 0 e basta uma comparação. No
-**pior caso**, a chave está na última posição ou nem está no vetor, e a
-função faz `n` comparações. Responder "não tem" é sempre o caso caro, porque
-só dá para afirmar a ausência depois de olhar **todos** os elementos. No
-**caso médio**, com a chave presente numa posição qualquer, a função faz
-`(n + 1) / 2` comparações (ZIVIANI, 2010, cap. 5).
+faz. Há três casos (ZIVIANI, 2010, cap. 5):
+
+1. **Melhor caso**: a chave está na posição 0. Basta uma comparação.
+2. **Pior caso**: a chave está na última posição ou nem está no vetor. A
+   função faz `n` comparações.
+3. **Caso médio**: a chave está no vetor, numa posição qualquer. A função faz
+   `(n + 1) / 2` comparações.
+
+Responder "não tem" é sempre o caso caro. Você só pode dizer que a chave não
+está depois de olhar **todos** os elementos.
 
 Na notação do assunto 0072, a busca sequencial é **O(n)**: o pior caso cresce
 na mesma proporção do vetor. Se a academia dobra o número de alunos, a
 catraca leva o dobro do tempo para dizer "bloqueado" a quem não está na lista
-(FEOFILOFF, 2009). Para algumas centenas de alunos, ninguém percebe. Para
-milhões de registros consultados a toda hora, isso pesa, e o assunto 0090
-mostra como fazer melhor quando o vetor está ordenado.
+(FEOFILOFF, 2009). Com algumas centenas de alunos, ninguém percebe. Com
+milhões de registros consultados a toda hora, isso pesa. O assunto 0090 traz
+uma busca mais rápida, que funciona quando o vetor está ordenado.
 
-Dá para economizar um pouco mesmo sem ordem. O laço comum faz duas perguntas
+Mesmo sem ordem, dá para economizar um pouco. O laço comum faz duas perguntas
 por volta: "`i` ainda está dentro do vetor?" e "`v[i]` é a chave?". A
-**sentinela** elimina a primeira. Você copia a chave para uma gaveta extra no
-fim do vetor; assim o laço sempre para, no pior caso nessa gaveta, e não
-precisa mais testar `i < n` (ZIVIANI, 2010, cap. 5). Se a busca parou na
-gaveta extra, a chave não estava no vetor original. O custo continua O(n),
-mas cada volta faz uma pergunta a menos.
+**sentinela** tira a primeira pergunta. Você copia a chave para uma gaveta
+extra no fim do vetor. Com isso o laço sempre para, no pior caso nessa gaveta,
+e você não precisa mais testar `i < n` (ZIVIANI, 2010, cap. 5). Se a busca
+parou na gaveta extra, a chave não estava no vetor original. O custo continua
+O(n), mas cada volta faz uma pergunta a menos.
 
 > [!WARNING]
 > Com `if (v[i] == x) return i; else return -1;` dentro do laço, a função olha
@@ -48,13 +52,13 @@ mas cada volta faz uma pergunta a menos.
 
 {{exemplo}}
 
-A catraca da academia procura a matrícula 1290 entre 6 alunos ativos. Compara
-com 4172, 3305 e 8821 (amarelo) e acha na gaveta de índice 3; as duas últimas
-nem são olhadas:
+A catraca da academia procura a matrícula 1290 entre 6 alunos ativos. Ela
+compara com 4172, 3305 e 8821 (em amarelo) e acha na gaveta de índice 3. As
+duas últimas gavetas nem são olhadas:
 
 {{ideia}}
 
-A função conta as comparações num ponteiro:
+A função conta as comparações e entrega a conta por um ponteiro:
 
 ```c
 #include <stdio.h>
@@ -103,7 +107,7 @@ Teste de mesa da busca por 1290, uma linha por volta do laço:
 
 Para 9999, as 6 linhas seriam "não" e o `-1` só sai depois da última.
 
-Duas perguntas por volta: `i < n?` protege o vetor e `v[i] == x?` é a busca.
-O caminho dá a volta três vezes antes de sair pelo Sim:
+O laço faz duas perguntas por volta. `i < n?` protege o vetor e `v[i] == x?`
+é a busca. O caminho dá três voltas antes de sair pelo Sim:
 
 {{fluxograma}}

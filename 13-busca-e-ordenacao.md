@@ -16,10 +16,11 @@
 > - [ ] Enfrentar os desafios do módulo
 > - [ ] Chefão: resolver as questões de prova do módulo sem consultar
 
-Busca sequencial e binária, os três métodos O(n²) e os dois O(n log n), com
-`qsort` e `bsearch`. Em cada algoritmo você **conta comparações e trocas**.
-Depende de vetores, ponteiros, recursão, `malloc`, structs e do Big-O do
-módulo 10; o módulo 14 leva a busca binária para a árvore.
+Este módulo traz a busca sequencial e a busca binária, os três métodos de
+ordenação O(n²) e os dois O(n log n), mais `qsort` e `bsearch`. Em cada
+algoritmo você **conta comparações e trocas**. Você precisa de vetores,
+ponteiros, recursão, `malloc`, structs e do Big-O do módulo 10. O módulo 14
+leva a busca binária para a árvore.
 
 ## O que você vai aprender
 
@@ -32,13 +33,13 @@ módulo 10; o módulo 14 leva a busca binária para a árvore.
 
 ## Antes de começar
 
-Nos diagramas, cada linha de gavetas é um momento do algoritmo: **amarela** é
-a gaveta comparada (ou o menor achado), **roxa** é a posição ou o pivô da vez,
-**verde** já está no lugar e **cinza** foi descartada. Faça o **Passo a passo**
-no papel antes de conferir a tabela.
+Nos diagramas, cada linha de gavetas é um momento do algoritmo. A gaveta
+**amarela** é a que está sendo comparada (ou o menor achado). A **roxa** é a
+posição ou o pivô da vez. A **verde** já está no lugar e a **cinza** foi
+descartada. Faça o **Passo a passo** no papel antes de conferir a tabela.
 
-O contador de comparações não faz parte do algoritmo: mede o custo, que não
-muda de máquina para máquina. Compile com as flags de estudo: o
+O contador de comparações não faz parte do algoritmo. Ele só mede o custo, e
+esse número é o mesmo em qualquer máquina. Compile com as flags de estudo: o
 AddressSanitizer e o UBSan param o programa nos erros de índice e de overflow.
 
 | # | Assunto |
@@ -55,67 +56,71 @@ AddressSanitizer e o UBSan param o programa nos erros de índice e de overflow.
 ---
 
 > [!NOTE]
-> Cada assunto é um capítulo: **Conceito** (a explicação), **Exemplos de uso** (programas que compilam sozinhos: rode com o comando abaixo de cada um e compare com a saída no fim do código) e **Exercícios** (cada um é um arquivo em `material/` com o esqueleto, as dicas e o espaço para a resposta; resoluções em `_respostas/13-busca-e-ordenacao/`).
+> Cada assunto tem três partes: **Conceito** (a explicação), **Exemplo** (um programa que compila sozinho: rode e compare com a saída no fim do código) e **Exercícios** (cada um é um arquivo em `material/` com o esqueleto e o espaço para a resposta; resoluções em `_respostas/13-busca-e-ordenacao/`).
 
 ## 0089 · Busca sequencial
 
 ### Conceito
 
 Você passa a carteirinha na catraca da academia e ela responde "liberado" ou
-"bloqueado". Por trás da resposta, o sistema procurou a sua matrícula numa
-lista de alunos ativos. Procurar um valor numa coleção é uma das tarefas mais
-comuns de um programa, e o módulo começa pelo jeito mais direto de fazê-la.
+"bloqueado". Para responder, o sistema procurou a sua matrícula numa lista de
+alunos ativos. Procurar um valor numa coleção é uma das tarefas mais comuns de
+um programa. A busca sequencial é o jeito mais direto de fazer isso.
 
 Pense em achar um nome numa lista de chamada sem ordem nenhuma. Você lê o
 primeiro nome, depois o segundo, e segue até encontrar ou chegar ao fim da
-folha. A **busca sequencial**, também chamada de **busca linear**, é isso
-num vetor: ela compara o valor procurado com a posição 0, depois com a 1, e
-assim por diante, até achar ou acabar o vetor. Ela não exige que o vetor
-esteja em ordem (ZIVIANI, 2010, cap. 5).
+folha. A **busca sequencial**, também chamada de **busca linear**, faz o mesmo
+num vetor. Ela compara o valor procurado com a posição 0, depois com a 1, e
+assim por diante. Ela para quando acha o valor ou quando o vetor acaba. O vetor
+não precisa estar em ordem (ZIVIANI, 2010, cap. 5).
 
 O valor procurado se chama **chave**. A função recebe o vetor, o tamanho e a
-chave, e devolve o **índice** em que achou. Se não achou, devolve `-1`, que
-nunca é um índice válido e por isso não se confunde com uma resposta. O
-tamanho vai como parâmetro porque o vetor do C não guarda o próprio tamanho:
-dentro da função, ele chega como um ponteiro para o primeiro elemento
-(DEITEL; DEITEL, 2011, cap. 6).
+chave. Ela devolve o **índice**, quer dizer, a posição em que achou a chave.
+Se não achou, devolve `-1`. Como `-1` nunca é um índice válido, não dá para
+confundir com uma resposta. O tamanho vai como parâmetro porque o vetor do C
+não guarda o próprio tamanho. Dentro da função, o vetor chega como um ponteiro
+para o primeiro elemento (DEITEL; DEITEL, 2011, cap. 6).
 
 Para medir o custo, você conta quantas **comparações** com a chave a função
-faz. No **melhor caso**, a chave está na posição 0 e basta uma comparação. No
-**pior caso**, a chave está na última posição ou nem está no vetor, e a
-função faz `n` comparações. Responder "não tem" é sempre o caso caro, porque
-só dá para afirmar a ausência depois de olhar **todos** os elementos. No
-**caso médio**, com a chave presente numa posição qualquer, a função faz
-`(n + 1) / 2` comparações (ZIVIANI, 2010, cap. 5).
+faz. Há três casos (ZIVIANI, 2010, cap. 5):
+
+1. **Melhor caso**: a chave está na posição 0. Basta uma comparação.
+2. **Pior caso**: a chave está na última posição ou nem está no vetor. A
+   função faz `n` comparações.
+3. **Caso médio**: a chave está no vetor, numa posição qualquer. A função faz
+   `(n + 1) / 2` comparações.
+
+Responder "não tem" é sempre o caso caro. Você só pode dizer que a chave não
+está depois de olhar **todos** os elementos.
 
 Na notação do assunto 0072, a busca sequencial é **O(n)**: o pior caso cresce
 na mesma proporção do vetor. Se a academia dobra o número de alunos, a
 catraca leva o dobro do tempo para dizer "bloqueado" a quem não está na lista
-(FEOFILOFF, 2009). Para algumas centenas de alunos, ninguém percebe. Para
-milhões de registros consultados a toda hora, isso pesa, e o assunto 0090
-mostra como fazer melhor quando o vetor está ordenado.
+(FEOFILOFF, 2009). Com algumas centenas de alunos, ninguém percebe. Com
+milhões de registros consultados a toda hora, isso pesa. O assunto 0090 traz
+uma busca mais rápida, que funciona quando o vetor está ordenado.
 
-Dá para economizar um pouco mesmo sem ordem. O laço comum faz duas perguntas
+Mesmo sem ordem, dá para economizar um pouco. O laço comum faz duas perguntas
 por volta: "`i` ainda está dentro do vetor?" e "`v[i]` é a chave?". A
-**sentinela** elimina a primeira. Você copia a chave para uma gaveta extra no
-fim do vetor; assim o laço sempre para, no pior caso nessa gaveta, e não
-precisa mais testar `i < n` (ZIVIANI, 2010, cap. 5). Se a busca parou na
-gaveta extra, a chave não estava no vetor original. O custo continua O(n),
-mas cada volta faz uma pergunta a menos.
+**sentinela** tira a primeira pergunta. Você copia a chave para uma gaveta
+extra no fim do vetor. Com isso o laço sempre para, no pior caso nessa gaveta,
+e você não precisa mais testar `i < n` (ZIVIANI, 2010, cap. 5). Se a busca
+parou na gaveta extra, a chave não estava no vetor original. O custo continua
+O(n), mas cada volta faz uma pergunta a menos.
 
 > [!WARNING]
 > Com `if (v[i] == x) return i; else return -1;` dentro do laço, a função olha
 > só o primeiro elemento e desiste. "Não achei" só vale **depois** do laço.
 
-### Exemplos de uso
+### Exemplo
 
-A catraca da academia procura a matrícula 1290 entre 6 alunos ativos. Compara
-com 4172, 3305 e 8821 (amarelo) e acha na gaveta de índice 3; as duas últimas
-nem são olhadas:
+A catraca da academia procura a matrícula 1290 entre 6 alunos ativos. Ela
+compara com 4172, 3305 e 8821 (em amarelo) e acha na gaveta de índice 3. As
+duas últimas gavetas nem são olhadas:
 
 <p align="center"><img src="material/0089-ideia.svg" alt="Diagrama da ideia: Busca sequencial" width="858"></p>
 
-A função conta as comparações num ponteiro:
+A função conta as comparações e entrega a conta por um ponteiro:
 
 ```c
 #include <stdio.h>
@@ -164,116 +169,15 @@ Teste de mesa da busca por 1290, uma linha por volta do laço:
 
 Para 9999, as 6 linhas seriam "não" e o `-1` só sai depois da última.
 
-Duas perguntas por volta: `i < n?` protege o vetor e `v[i] == x?` é a busca.
-O caminho dá a volta três vezes antes de sair pelo Sim:
+O laço faz duas perguntas por volta. `i < n?` protege o vetor e `v[i] == x?`
+é a busca. O caminho dá três voltas antes de sair pelo Sim:
 
 <p align="center"><img src="material/0089-fluxograma.svg" alt="Fluxograma: Busca sequencial" width="670"></p>
 
-**Exemplo A177 · Quantas vezes o aluno passou na catraca**
+Mais exemplos para rodar:
 
-```c
-#include <stdio.h>
-
-// procura x a partir da posição inicio; devolve o índice ou -1
-int busca_a_partir(const int v[], int n, int x, int inicio, int *comparacoes) {
-    for (int i = inicio; i < n; i++) {
-        (*comparacoes)++;
-        if (v[i] == x) {
-            return i;
-        }
-    }
-    return -1;
-}
-
-int main(void) {
-    // registro do dia: cada número é uma passagem pela catraca, em ordem
-    int passagens[] = {3305, 4172, 3305, 8821, 1290, 3305, 7034, 4172};
-    int n = sizeof passagens / sizeof passagens[0];
-    int procuradas[] = {3305, 1290, 5567};
-
-    for (int k = 0; k < 3; k++) {
-        int x = procuradas[k];
-        int comparacoes = 0, vezes = 0;
-        printf("%d passou nas posições:", x);
-        // cada achado vira o ponto de partida da próxima busca
-        int pos = busca_a_partir(passagens, n, x, 0, &comparacoes);
-        while (pos != -1) {
-            printf(" %d", pos);
-            vezes++;
-            pos = busca_a_partir(passagens, n, x, pos + 1, &comparacoes);
-        }
-        printf("%s -> %d vez(es), %d comparações\n",
-               vezes == 0 ? " nenhuma" : "", vezes, comparacoes);
-    }
-    return 0;
-}
-// Saída:
-// 3305 passou nas posições: 0 2 5 -> 3 vez(es), 8 comparações
-// 1290 passou nas posições: 4 -> 1 vez(es), 8 comparações
-// 5567 passou nas posições: nenhuma -> 0 vez(es), 8 comparações
-```
-
-```bash
-gcc ~/LPEDC/material/A177.c -o ~/LPEDC/material/A177 && ~/LPEDC/material/A177
-```
-
-**Exemplo A178 · A sentinela no fim da fila**
-
-```c
-#include <stdio.h>
-
-#define N 6
-
-// busca comum: a cada volta, duas perguntas (i < n? e v[i] == x?)
-int busca_comum(const int v[], int n, int x, int *perguntas) {
-    *perguntas = 0;
-    for (int i = 0; i < n; i++) {
-        *perguntas += 2;          // i < n  e  v[i] == x
-        if (v[i] == x) {
-            return i;
-        }
-    }
-    *perguntas += 1;              // o último i < n, que deu falso
-    return -1;
-}
-
-// busca com sentinela: v precisa ter uma gaveta livre em v[n]
-int busca_sentinela(int v[], int n, int x, int *perguntas) {
-    v[n] = x;                     // a sentinela: agora o laço sempre acha
-    int i = 0;
-    *perguntas = 1;               // o primeiro v[i] != x
-    while (v[i] != x) {
-        i++;
-        (*perguntas)++;
-    }
-    (*perguntas)++;               // i < n: achou a de verdade ou a sentinela?
-    return i < n ? i : -1;
-}
-
-int main(void) {
-    int matriculas[N + 1] = {4172, 3305, 8821, 1290, 5567, 7034}; // v[6] fica livre
-    int procuradas[] = {4172, 7034, 9999};
-    int p1, p2;
-
-    printf("chave  posição  comum  sentinela\n");
-    for (int k = 0; k < 3; k++) {
-        int x = procuradas[k];
-        int pos = busca_comum(matriculas, N, x, &p1);
-        busca_sentinela(matriculas, N, x, &p2);
-        printf("%5d  %7d  %5d  %9d\n", x, pos, p1, p2);
-    }
-    return 0;
-}
-// Saída:
-// chave  posição  comum  sentinela
-//  4172        0      2          2
-//  7034        5     12          7
-//  9999       -1     13          8
-```
-
-```bash
-gcc ~/LPEDC/material/A178.c -o ~/LPEDC/material/A178 && ~/LPEDC/material/A178
-```
+- [`A177.c`](material/A177.c): Quantas vezes o aluno passou na catraca
+- [`A178.c`](material/A178.c): A sentinela no fim da fila
 
 ### Exercícios
 
@@ -374,26 +278,30 @@ Movendo para a frente: 20 comparações
 
 No jogo "pensei num número de 1 a 100", quem chuta 1, 2, 3 e assim por diante
 pode precisar de 100 tentativas. Quem chuta 50, ouve "menor", chuta 25, ouve
-"maior", chuta 37, acerta em no máximo 7. A diferença é que cada resposta
+"maior", chuta 37, acerta em no máximo 7. Isso acontece porque cada resposta
 "maior" ou "menor" descarta metade dos números que ainda eram possíveis. A
-busca sequencial do assunto 0089 não aproveita nada disso, porque olhar um elemento
+busca sequencial do assunto 0089 não aproveita isso, porque olhar um elemento
 não diz nada sobre os outros. Num vetor **ordenado**, diz.
 
 A **busca binária** é esse jogo num vetor ordenado. Você olha a gaveta do
-meio. Se ela tem a chave, acabou. Se a chave é maior que o valor do meio, ela
-só pode estar à direita, e a metade esquerda é descartada. Se é menor, a
-direita é descartada. Cada comparação joga fora metade do que sobrou
-(ZIVIANI, 2010, cap. 5).
+meio e decide:
 
-O código guarda o pedaço que ainda pode conter a chave entre dois índices,
-`ini` e `fim`, com os dois extremos incluídos. Essa frase vira um
-**invariante**, a afirmação que o assunto 0073 ensinou a manter verdadeira em
-toda volta do laço: "se `x` está no vetor, está em `v[ini..fim]`". No começo,
-`ini` vale 0 e `fim` vale `n - 1`, e o invariante vale porque o pedaço é o
-vetor inteiro. A cada volta, um dos extremos pula para depois do meio, e o
-invariante continua valendo. Quando `ini` passa de `fim`, o pedaço está vazio,
-e o invariante garante que a chave não está no vetor: a resposta é `-1`
-(FEOFILOFF, 2009).
+1. Se ela tem a chave, acabou.
+2. Se a chave é maior que o valor do meio, ela só pode estar à direita. A
+   metade esquerda é descartada.
+3. Se a chave é menor, ela só pode estar à esquerda. A metade direita é
+   descartada.
+
+Cada comparação joga fora metade do que sobrou (ZIVIANI, 2010, cap. 5).
+
+O código marca o pedaço que ainda pode ter a chave com dois índices, `ini` e
+`fim`. As duas pontas fazem parte do pedaço. Daí sai um **invariante**, que é
+a afirmação que você mantém verdadeira em toda volta do laço (assunto 0073):
+"se `x` está no vetor, está em `v[ini..fim]`". No começo, `ini` vale 0 e `fim`
+vale `n - 1`. O invariante vale porque o pedaço é o vetor inteiro. A cada
+volta, uma das pontas pula para depois do meio, e o invariante continua
+valendo. Quando `ini` passa de `fim`, o pedaço está vazio. Então o invariante
+garante que a chave não está no vetor, e a resposta é `-1` (FEOFILOFF, 2009).
 
 ```c
 while (ini <= fim) {
@@ -405,20 +313,21 @@ while (ini <= fim) {
 return -1;
 ```
 
-O ganho aparece no custo. Com 15 elementos, o pedaço passa por 15, 7, 3 e 1:
-no máximo **4** voltas. Com um milhão de elementos, 20 voltas. No pior caso a
-busca faz ⌊log₂ n⌋ + 1 voltas, e na notação do assunto 0072 isso é **O(log n)**
-(ZIVIANI, 2010, cap. 5). Dobrar o vetor custa só uma volta a mais, enquanto na
-busca sequencial dobrar o vetor dobra o trabalho.
+O ganho está no custo. Com 15 elementos, o pedaço passa por 15, 7, 3 e 1:
+no máximo **4** voltas. Com um milhão de elementos, são 20 voltas. No pior
+caso a busca faz ⌊log₂ n⌋ + 1 voltas, porque esse é o número de vezes que dá
+para cortar `n` ao meio. Na notação do assunto 0072 isso é **O(log n)**
+(ZIVIANI, 2010, cap. 5). Dobrar o vetor custa só uma volta a mais. Na busca
+sequencial, dobrar o vetor dobra o trabalho.
 
 O preço é a pré-condição: o vetor tem de estar ordenado. Num vetor bagunçado,
-a busca binária não trava nem dá erro, ela só responde errado, e sem avisar
+a busca binária não trava nem dá erro. Ela só responde errado, e sem avisar
 (FEOFILOFF, 2009). Se o vetor muda o tempo todo, manter a ordem pode custar
-mais que a economia na busca; os assuntos 0091 a 0096 tratam de como ordenar.
+mais que a economia na busca. Os assuntos 0091 a 0096 tratam de como ordenar.
 
-Repare na conta do meio. A forma `(ini + fim) / 2` parece natural, mas a soma
-pode passar de `INT_MAX`, o maior `int`, em vetores com mais de um bilhão de
-elementos, e o resultado vira um índice negativo. A forma
+Cuidado com a conta do meio. A forma `(ini + fim) / 2` parece natural. Mas em
+vetores com mais de um bilhão de elementos a soma pode passar de `INT_MAX`, o
+maior `int`. Aí o resultado vira um índice negativo. A forma
 `ini + (fim - ini) / 2` dá o mesmo meio sem nunca somar dois índices grandes.
 Esse bug ficou anos escondido em bibliotecas usadas no mundo todo (BLOCH,
 2006).
@@ -429,11 +338,11 @@ Esse bug ficou anos escondido em bibliotecas usadas no mundo todo (BLOCH,
 > nunca encolher. Escolha um estilo (fechado ou semiaberto `[ini, fim)`) e
 > siga as regras dele.
 
-### Exemplos de uso
+### Exemplo
 
 O catálogo do atacadão tem 15 códigos em ordem e você procura o 216. O meio
-(índice 7) tem 189, menor: a esquerda sai. O novo meio (11) tem 245, maior: a
-direita sai. Na terceira volta, o meio (9) é o 216:
+(índice 7) tem 189, que é menor: a esquerda sai. O novo meio (11) tem 245, que
+é maior: a direita sai. Na terceira volta, o meio (9) é o 216:
 
 <p align="center"><img src="material/0090-ideia.svg" alt="Diagrama da ideia: Busca binária" width="864"></p>
 
@@ -505,126 +414,15 @@ A busca por 150, que não está no catálogo:
 
 O `ini = 4` final é a posição em que o 150 **deveria** entrar (exemplo A180).
 
-Três perguntas por volta, e cada volta mexe em `ini` **ou** em `fim`, nunca
-nos dois:
+O laço faz três perguntas por volta. Cada volta mexe em `ini` **ou** em `fim`,
+nunca nos dois:
 
 <p align="center"><img src="material/0090-fluxograma.svg" alt="Fluxograma: Busca binária" width="944"></p>
 
-**Exemplo A179 · Um milhão de notas fiscais**
+Mais exemplos para rodar:
 
-```c
-#include <stdio.h>
-
-#define N 1000000
-
-int sequencial(const int v[], int n, int x, long *passos) {
-    *passos = 0;
-    for (int i = 0; i < n; i++) {
-        (*passos)++;
-        if (v[i] == x) {
-            return i;
-        }
-    }
-    return -1;
-}
-
-int binaria(const int v[], int n, int x, long *passos) {
-    int ini = 0, fim = n - 1;
-    *passos = 0;
-    while (ini <= fim) {
-        int meio = ini + (fim - ini) / 2;
-        (*passos)++;
-        if (v[meio] == x) {
-            return meio;
-        }
-        if (v[meio] < x) {
-            ini = meio + 1;
-        } else {
-            fim = meio - 1;
-        }
-    }
-    return -1;
-}
-
-int main(void) {
-    static int notas[N];              // 4 MB: static, fora da pilha
-    for (int i = 0; i < N; i++) {
-        notas[i] = 500000 + 3 * i;    // números das notas, em ordem crescente
-    }
-    // a primeira, uma do meio, a última e uma que não existe
-    int procuradas[] = {500000, 2000000, 3499997, 2000001};
-    long ps, pb;
-
-    printf("    nota   posição  sequencial  binária\n");
-    for (int k = 0; k < 4; k++) {
-        int pos = sequencial(notas, N, procuradas[k], &ps);
-        binaria(notas, N, procuradas[k], &pb);
-        printf("%8d  %8d  %10ld  %7ld\n", procuradas[k], pos, ps, pb);
-    }
-    return 0;
-}
-// Saída (a binária nunca passa de 20 voltas: 2^20 > 1 milhão):
-//     nota   posição  sequencial  binária
-//   500000         0           1       19
-//  2000000    500000      500001       19
-//  3499997    999999     1000000       20
-//  2000001        -1     1000000       20
-```
-
-```bash
-gcc ~/LPEDC/material/A179.c -o ~/LPEDC/material/A179 && ~/LPEDC/material/A179
-```
-
-**Exemplo A180 · Em qual faixa de frete cai o pacote?**
-
-```c
-#include <stdio.h>
-
-// devolve a primeira posição com limite[i] >= peso (ou n, se nenhuma serve).
-// Intervalo semiaberto [ini, fim): fim aponta uma gaveta DEPOIS do fim.
-int primeira_faixa(const double limite[], int n, double peso, int *voltas) {
-    int ini = 0, fim = n;
-    *voltas = 0;
-    while (ini < fim) {
-        int meio = ini + (fim - ini) / 2;
-        (*voltas)++;
-        if (limite[meio] < peso) {
-            ini = meio + 1;   // essa faixa é pequena demais
-        } else {
-            fim = meio;       // essa serve; talvez uma anterior também sirva
-        }
-    }
-    return ini;
-}
-
-int main(void) {
-    double limite[] = {1, 2, 5, 10, 20, 30};                    // até X kg
-    double preco[] = {12.90, 18.50, 27.00, 39.90, 59.90, 84.00};
-    int n = 6;
-    double pesos[] = {7.5, 2.0, 0.3, 31.0};
-    int voltas;
-
-    for (int k = 0; k < 4; k++) {
-        int f = primeira_faixa(limite, n, pesos[k], &voltas);
-        if (f < n) {
-            printf("%4.1f kg: faixa até %2.0f kg, R$ %5.2f (%d voltas)\n",
-                   pesos[k], limite[f], preco[f], voltas);
-        } else {
-            printf("%4.1f kg: acima do limite (%d voltas)\n", pesos[k], voltas);
-        }
-    }
-    return 0;
-}
-// Saída:
-//  7.5 kg: faixa até 10 kg, R$ 39.90 (3 voltas)
-//  2.0 kg: faixa até  2 kg, R$ 18.50 (3 voltas)
-//  0.3 kg: faixa até  1 kg, R$ 12.90 (3 voltas)
-// 31.0 kg: acima do limite (2 voltas)
-```
-
-```bash
-gcc ~/LPEDC/material/A180.c -o ~/LPEDC/material/A180 && ~/LPEDC/material/A180
-```
+- [`A179.c`](material/A179.c): Um milhão de notas fiscais
+- [`A180.c`](material/A180.c): Em qual faixa de frete cai o pacote?
 
 ### Exercícios
 
@@ -720,58 +518,60 @@ Saída esperada:
 
 No app de delivery, cinco restaurantes prometem entregar em 42, 17, 35, 8 e 23
 minutos. Para mostrar do mais rápido ao mais lento, o vetor precisa estar
-**ordenado**. Ordenar também é o que libera a busca binária do assunto 0090, que só
-funciona em vetor ordenado. O módulo apresenta vários métodos de ordenação, e
-este é o mais simples de entender.
+**ordenado**. Ordenar também é o que deixa você usar a busca binária do assunto
+0090, que só funciona em vetor ordenado. O módulo traz vários métodos de
+ordenação, e este é o mais simples de entender.
 
 Imagine cinco pessoas numa fila, que devem ficar da mais baixa para a mais
-alta, e só podem trocar de lugar com quem está do lado. Você anda pela fila
-comparando cada par de vizinhos e, se o da esquerda for mais alto, troca os
-dois. O **bubble sort** (ordenação por bolha) faz isso: compara
+alta. Cada uma só pode trocar de lugar com quem está do lado. Você anda pela
+fila comparando cada par de vizinhos. Se o da esquerda for mais alto, você
+troca os dois. O **bubble sort** (ordenação por bolha) faz isso: compara
 `v[j]` com `v[j + 1]` e troca os dois se o da esquerda for maior. Cada
 varredura do começo ao fim do vetor se chama **passada** (CELES; RANGEL,
-2002). O nome vem da imagem dos valores grandes subindo como bolhas, ou, no
-desenho com o vetor na horizontal, indo parar no fim.
+2002). O nome vem da imagem dos valores grandes subindo como bolhas. No
+desenho com o vetor na horizontal, eles vão parar no fim.
 
-O que torna o método correto é o que acontece com o maior elemento. Assim que
-a passada o encontra, ele vence toda comparação e é carregado troca a troca
-até a última gaveta livre. Depois da primeira passada, o maior está no lugar
-final; depois da segunda, o segundo maior também, e assim por diante (DEITEL;
-DEITEL, 2011, cap. 6). Daí saem duas regras. Bastam `n - 1` passadas, porque
-com os `n - 1` maiores no lugar o que sobra só pode ser o menor, já na frente.
-E a passada `k` não precisa olhar as últimas `k - 1` gavetas, que já estão
-prontas: o laço interno vai até `j < n - passada`.
+O método funciona por causa do que acontece com o maior elemento. Quando a
+passada chega nele, ele ganha toda comparação. Então ele é levado, troca a
+troca, até a última gaveta livre. Depois da primeira passada, o maior está no
+lugar final. Depois da segunda, o segundo maior também, e assim por diante
+(DEITEL; DEITEL, 2011, cap. 6). Daí saem duas regras:
+
+1. Bastam `n - 1` passadas. Com os `n - 1` maiores no lugar, o que sobra só
+   pode ser o menor, e ele já está na frente.
+2. A passada `k` não precisa olhar as últimas `k - 1` gavetas, que já estão
+   prontas. Por isso o laço interno vai até `j < n - passada`.
 
 Uma terceira regra vem de uma variável `bool`, a **bandeira** `trocou`. Ela
 começa cada passada valendo `false` e vira `true` a cada troca. Se uma passada
-inteira termina sem nenhuma troca, todo vizinho já está em ordem, então o
-vetor está ordenado e o laço pode parar antes das `n - 1` passadas (CELES;
+inteira termina sem nenhuma troca, todo vizinho já está em ordem. Então o
+vetor está ordenado, e o laço pode parar antes das `n - 1` passadas (CELES;
 RANGEL, 2002).
 
-No pior caso, com o vetor ao contrário, a primeira passada compara `n - 1`
+No pior caso, o vetor está ao contrário. A primeira passada compara `n - 1`
 pares, a segunda `n - 2`, até a última com 1. A soma dá `n(n - 1)/2`
-comparações, e todas viram trocas: o custo é **O(n²)**. No melhor caso, com o
-vetor já em ordem e a bandeira ligada, uma passada de `n - 1` comparações
-basta: **O(n)** (TENENBAUM; LANGSAM; AUGENSTEIN, 1995, cap. 6).
+comparações, e todas viram trocas. O custo é **O(n²)**. No melhor caso, o
+vetor já está em ordem e a bandeira está ligada. Uma passada de `n - 1`
+comparações basta: **O(n)** (TENENBAUM; LANGSAM; AUGENSTEIN, 1995, cap. 6).
 
-Uma forma de medir a bagunça de um vetor é contar **inversões**: pares de
-posições `i < j` com `v[i] > v[j]`, ou seja, dois valores na ordem errada. Em
-`42 17 35`, os pares (42, 17) e (42, 35) são inversões. Cada troca de vizinhos
-desfaz exatamente uma inversão, e um vetor aleatório tem cerca de `n²/4`
-delas (CORMEN et al., 2024, cap. 2). Por isso o bubble sort serve para
-aprender a ideia, mas não para código real: os métodos dos próximos assuntos
-desfazem as mesmas inversões gastando menos.
+Uma forma de medir a bagunça de um vetor é contar **inversões**. Uma inversão
+é um par de posições `i < j` com `v[i] > v[j]`, quer dizer, dois valores na
+ordem errada. Em `42 17 35`, os pares (42, 17) e (42, 35) são inversões. Cada
+troca de vizinhos desfaz exatamente uma inversão, e um vetor aleatório tem
+cerca de `n²/4` delas (CORMEN et al., 2024, cap. 2). Por isso o bubble sort
+serve para aprender a ideia, mas não para código real. Os métodos dos próximos
+assuntos desfazem as mesmas inversões com menos trabalho.
 
 > [!WARNING]
 > `v[j] = v[j + 1]; v[j + 1] = v[j];` não troca nada: os dois ficam iguais.
 > Use uma variável auxiliar. Com `j < n` no laço interno, a última volta lê
 > `v[n]`, fora do vetor.
 
-### Exemplos de uso
+### Exemplo
 
 Cinco restaurantes prometem entregar em 42, 17, 35, 8 e 23 minutos. Na
-passada 1 o 42 afunda até o fim; na 2, o 35 acha o seu lugar; na 3, o 8 chega
-à frente. A passada 4 não troca nada e a bandeira encerra:
+passada 1, o 42 vai até o fim. Na 2, o 35 acha o seu lugar. Na 3, o 8 chega
+à frente. A passada 4 não troca nada, e a bandeira encerra o laço:
 
 <p align="center"><img src="material/0091-ideia.svg" alt="Diagrama da ideia: Bubble sort" width="858"></p>
 
@@ -832,7 +632,7 @@ int main(void) {
 
 #### Passo a passo
 
-A passada 1 por dentro; em negrito, o par comparado:
+A passada 1 por dentro. O par comparado está em negrito:
 
 | j | antes | `v[j] > v[j+1]`? | depois |
 | --- | --- | --- | --- |
@@ -844,139 +644,15 @@ A passada 1 por dentro; em negrito, o par comparado:
 Nas quatro passadas: 4 + 3 + 2 + 1 = **10 comparações** e 4 + 2 + 1 + 0 =
 **7 trocas**, o número de inversões do vetor original.
 
-O laço de dentro (`j`) faz uma passada; o de fora repete enquanto a bandeira
+O laço de dentro (`j`) faz uma passada. O de fora repete enquanto a bandeira
 indicar troca:
 
 <p align="center"><img src="material/0091-fluxograma.svg" alt="Fluxograma: Bubble sort" width="681"></p>
 
-**Exemplo A181 · Anagramas: borbulhando as letras**
+Mais exemplos para rodar:
 
-```c
-#include <stdio.h>
-#include <stdbool.h>
-#include <string.h>
-
-// ordena as letras da string s com bubble sort (char também é número)
-void ordena_letras(char s[], bool mostrar) {
-    int n = (int) strlen(s);          // o '\0' do fim fica fora
-    bool trocou = true;
-    for (int passada = 1; passada < n && trocou; passada++) {
-        trocou = false;
-        for (int j = 0; j < n - passada; j++) {
-            if (s[j] > s[j + 1]) {    // compara os códigos das letras
-                char aux = s[j];
-                s[j] = s[j + 1];
-                s[j + 1] = aux;
-                trocou = true;
-            }
-        }
-        if (mostrar) {
-            printf("  passada %d: %s\n", passada, s);
-        }
-    }
-}
-
-bool anagramas(const char *a, const char *b, bool mostrar) {
-    char x[32], y[32];
-    if (strlen(a) != strlen(b) || strlen(a) >= sizeof x) {
-        return false;
-    }
-    strcpy(x, a);                     // ordena cópias: as originais ficam intactas
-    strcpy(y, b);
-    ordena_letras(x, mostrar);
-    ordena_letras(y, false);
-    return strcmp(x, y) == 0;         // mesmas letras ordenadas = anagramas
-}
-
-int main(void) {
-    printf("ordenando \"pernambuco\":\n");
-    bool r = anagramas("pernambuco", "cobrapenum", true);
-    printf("pernambuco / cobrapenum: %s\n", r ? "anagramas" : "não");
-    printf("amor / roma: %s\n", anagramas("amor", "roma", false) ? "anagramas" : "não");
-    printf("pato / topo: %s\n", anagramas("pato", "topo", false) ? "anagramas" : "não");
-    return 0;
-}
-// Saída (a passada 7 não troca nada: a bandeira encerra):
-// ordenando "pernambuco":
-//   passada 1: epnambrcou
-//   passada 2: enambpcoru
-//   passada 3: eambncopru
-//   passada 4: aebmcnopru
-//   passada 5: abecmnopru
-//   passada 6: abcemnopru
-//   passada 7: abcemnopru
-// pernambuco / cobrapenum: anagramas
-// amor / roma: anagramas
-// pato / topo: não
-```
-
-```bash
-gcc ~/LPEDC/material/A181.c -o ~/LPEDC/material/A181 && ~/LPEDC/material/A181
-```
-
-**Exemplo A182 · A bandeirinha que economiza passadas**
-
-```c
-#include <stdio.h>
-#include <stdbool.h>
-
-// versão básica: sempre faz todas as passadas
-int bubble_basico(int v[], int n) {
-    int comparacoes = 0;
-    for (int passada = 1; passada < n; passada++) {
-        for (int j = 0; j < n - passada; j++) {
-            comparacoes++;
-            if (v[j] > v[j + 1]) {
-                int aux = v[j];
-                v[j] = v[j + 1];
-                v[j + 1] = aux;
-            }
-        }
-    }
-    return comparacoes;
-}
-
-// com a bandeira: para na primeira passada sem troca
-int bubble_bandeira(int v[], int n) {
-    int comparacoes = 0;
-    bool trocou = true;
-    for (int passada = 1; passada < n && trocou; passada++) {
-        trocou = false;
-        for (int j = 0; j < n - passada; j++) {
-            comparacoes++;
-            if (v[j] > v[j + 1]) {
-                int aux = v[j];
-                v[j] = v[j + 1];
-                v[j + 1] = aux;
-                trocou = true;
-            }
-        }
-    }
-    return comparacoes;
-}
-
-int main(void) {
-    // ranking quase em ordem: só o último está fora do lugar
-    int a[] = {12, 15, 21, 30, 34, 47, 52, 49};
-    int b[] = {12, 15, 21, 30, 34, 47, 52, 49};
-    // ao contrário: o pior caso
-    int c[] = {52, 49, 47, 34, 30, 21, 15, 12};
-    int d[] = {52, 49, 47, 34, 30, 21, 15, 12};
-
-    printf("quase ordenado: básico %d, com bandeira %d\n",
-           bubble_basico(a, 8), bubble_bandeira(b, 8));
-    printf("invertido:      básico %d, com bandeira %d\n",
-           bubble_basico(c, 8), bubble_bandeira(d, 8));
-    return 0;
-}
-// Saída:
-// quase ordenado: básico 28, com bandeira 13
-// invertido:      básico 28, com bandeira 28
-```
-
-```bash
-gcc ~/LPEDC/material/A182.c -o ~/LPEDC/material/A182 && ~/LPEDC/material/A182
-```
+- [`A181.c`](material/A181.c): Anagramas: borbulhando as letras
+- [`A182.c`](material/A182.c): A bandeirinha que economiza passadas
 
 ### Exercícios
 
@@ -1058,10 +734,10 @@ resultado: 1 2 3 4 5 6 7 8
 ### Conceito
 
 Final da bateria de kart: os tempos da melhor volta, em segundos, foram 58, 31,
-47, 19 e 26. Para montar o pódio, ninguém compara vizinhos como no bubble
-sort do assunto 0091. Você procura o **menor** tempo, que é o primeiro lugar. Depois
-procura o menor entre os que **sobraram**, que é o segundo lugar, e segue até
-acabarem os pilotos.
+47, 19 e 26. Para montar o pódio, você não compara vizinhos como no bubble
+sort do assunto 0091. Você procura o **menor** tempo, que é o primeiro lugar.
+Depois procura o menor entre os que **sobraram**, que é o segundo lugar. E
+segue assim até acabarem os pilotos.
 
 Esse é o **selection sort** (ordenação por seleção): escolher o menor, depois
 o segundo menor, e assim por diante (FEOFILOFF, 2009). O vetor fica dividido
@@ -1073,44 +749,44 @@ A passada `i` faz duas coisas. Primeiro procura o **índice** do menor
 elemento em `v[i..n-1]`, a parte que ainda não está pronta. Depois troca esse
 menor com `v[i]`. A partir daí a gaveta `i` nunca mais muda, porque ela já
 tem o valor que deve ter no fim (FEOFILOFF, 2009). Na primeira passada dos
-tempos do kart, o menor é o 19, na gaveta 3, e ele troca de lugar com o 58 da
+tempos do kart, o menor é o 19, na gaveta 3. Ele troca de lugar com o 58 da
 gaveta 0.
 
 A busca guarda o **índice** do menor, e não o valor. É o padrão
 "maior/menor" do assunto 0025 com um detalhe a mais: para trocar no fim da
-passada, você precisa saber **onde** o menor está. Guardar só o valor 19
-responderia qual é o menor, mas não diria qual gaveta trocar.
+passada, você precisa saber **onde** o menor está. Guardar só o valor 19 diz
+qual é o menor, mas não diz qual gaveta trocar.
 
-O custo em comparações não depende da entrada. Achar o menor exige olhar
-todos os que sobraram, e nenhum atalho diz que o menor já foi visto. Assim, o
-método faz `n(n - 1)/2` comparações em **todos** os casos, mesmo com o vetor
-já em ordem: **O(n²)** (ZIVIANI, 2010, cap. 4). A vantagem está nas
-**trocas**: no máximo uma por passada, `n - 1` no total, contra até
-`n(n - 1)/2` do bubble sort. Isso pesa quando mover um elemento custa caro,
-como num vetor de `struct` grandes.
+O número de comparações é o mesmo para qualquer entrada. Para achar o menor,
+você precisa olhar todos os que sobraram, porque nada avisa que o menor já
+foi visto. Por isso o método faz `n(n - 1)/2` comparações em **todos** os
+casos, mesmo com o vetor já em ordem: **O(n²)** (ZIVIANI, 2010, cap. 4). A
+vantagem está nas **trocas**. É no máximo uma por passada, `n - 1` no total,
+contra até `n(n - 1)/2` do bubble sort. Isso pesa quando mover um elemento
+custa caro, como num vetor de `struct` grandes.
 
 Um método de ordenação é **estável** quando elementos com chaves iguais saem
-na mesma ordem relativa em que entraram. Se dois pilotos fizeram 31 segundos e
-a Ana aparecia antes do Bruno, um método estável mantém Ana antes de Bruno. O
-selection sort é **instável**, porque a troca é de longa distância: o 19
-salta da gaveta 3 para a 0 e manda o 58 para a gaveta 3, por cima de quem
-estiver no meio. Um elemento igual a outro pode pular para trás dele nessa
-viagem (FEOFILOFF, 2009).
+na mesma ordem em que entraram, um em relação ao outro. Se dois pilotos
+fizeram 31 segundos e a Ana aparecia antes do Bruno, um método estável mantém
+Ana antes de Bruno. O selection sort é **instável**, porque a troca é de longa
+distância. O 19 salta da gaveta 3 para a 0 e manda o 58 para a gaveta 3, por
+cima de quem estiver no meio. Nessa viagem, um elemento igual a outro pode
+pular para trás dele (FEOFILOFF, 2009).
 
-O método também ordena **in-place**, isto é, dentro do próprio vetor, sem
-precisar de um segundo vetor: além dele, só usa algumas variáveis, e a memória
-extra é **O(1)** (FEOFILOFF, 2009).
+O método também ordena **in-place**, quer dizer, dentro do próprio vetor, sem
+precisar de um segundo vetor. Além do vetor, ele só usa algumas variáveis. Por
+isso a memória extra é **O(1)** (FEOFILOFF, 2009).
 
 > [!WARNING]
 > Trocar **dentro** do laço que procura o menor ordena, mas perde a vantagem
 > das poucas trocas. Esquecer de reiniciar `menor = i` a cada passada faz
 > `menor` apontar para a parte pronta.
 
-### Exemplos de uso
+### Exemplo
 
 Os tempos da melhor volta numa bateria de kart, em segundos: 58, 31, 47, 19 e
-26. Cada linha é uma passada: a gaveta roxa é a posição `i`, a amarela é o
-menor achado; depois da troca, a gaveta vira verde e fica:
+26. Cada linha é uma passada. A gaveta roxa é a posição `i` e a amarela é o
+menor achado. Depois da troca, a gaveta vira verde e não muda mais:
 
 <p align="center"><img src="material/0092-ideia.svg" alt="Diagrama da ideia: Selection sort" width="858"></p>
 
@@ -1181,122 +857,15 @@ A passada `i = 0`. O `menor` começa na gaveta 0:
 Fim da passada: troca `v[0]` (58) com `v[3]` (19). As passadas seguintes
 fazem 3, 2 e 1 comparações: 10 no total.
 
-A caixa "acha o menor" esconde um laço inteiro (a tabela); a troca fica
+A caixa "acha o menor" esconde um laço inteiro, o da tabela. A troca fica
 **fora** dele:
 
 <p align="center"><img src="material/0092-fluxograma.svg" alt="Fluxograma: Selection sort" width="511"></p>
 
-**Exemplo A183 · Selection não se importa com a ordem de entrada**
+Mais exemplos para rodar:
 
-```c
-#include <stdio.h>
-
-// selection sort que devolve comparações e trocas
-void selection_sort(int v[], int n, int *comparacoes, int *trocas) {
-    *comparacoes = 0;
-    *trocas = 0;
-    for (int i = 0; i < n - 1; i++) {
-        int menor = i;
-        for (int j = i + 1; j < n; j++) {
-            (*comparacoes)++;           // o laço de dentro roda inteiro, sempre
-            if (v[j] < v[menor]) {
-                menor = j;
-            }
-        }
-        if (menor != i) {
-            int aux = v[i];
-            v[i] = v[menor];
-            v[menor] = aux;
-            (*trocas)++;
-        }
-    }
-}
-
-void testa(const char *nome, int v[], int n) {
-    int c, t;
-    selection_sort(v, n, &c, &t);
-    printf("%-11s %2d comparações, %d trocas\n", nome, c, t);
-}
-
-int main(void) {
-    // pesos de caixas de mudança (kg): trocar caixa é caro, olhar é barato
-    int ordenado[] = {5, 8, 12, 20, 25, 31};
-    int invertido[] = {31, 25, 20, 12, 8, 5};
-    int misturado[] = {20, 5, 31, 8, 25, 12};
-    int menor_no_fim[] = {8, 12, 20, 25, 31, 5};
-
-    testa("ordenado:", ordenado, 6);
-    testa("invertido:", invertido, 6);
-    testa("misturado:", misturado, 6);
-    testa("5 no fim:", menor_no_fim, 6);
-    return 0;
-}
-// Saída (comparações: sempre 5+4+3+2+1 = 15; trocas: nunca mais que n - 1 = 5):
-// ordenado:   15 comparações, 0 trocas
-// invertido:  15 comparações, 3 trocas
-// misturado:  15 comparações, 3 trocas
-// 5 no fim:   15 comparações, 5 trocas
-```
-
-```bash
-gcc ~/LPEDC/material/A183.c -o ~/LPEDC/material/A183 && ~/LPEDC/material/A183
-```
-
-**Exemplo A184 · A troca que passa por cima**
-
-```c
-#include <stdio.h>
-
-typedef struct {
-    int nota;
-    char nome[8];
-} Aluno;
-
-void mostra(const Aluno v[], int n) {
-    for (int i = 0; i < n; i++) {
-        printf(" %d-%s", v[i].nota, v[i].nome);
-    }
-    printf("\n");
-}
-
-// selection sort por nota
-void selection_sort(Aluno v[], int n) {
-    for (int i = 0; i < n - 1; i++) {
-        int menor = i;
-        for (int j = i + 1; j < n; j++) {
-            if (v[j].nota < v[menor].nota) {
-                menor = j;
-            }
-        }
-        if (menor != i) {
-            Aluno aux = v[i];
-            v[i] = v[menor];
-            v[menor] = aux;
-        }
-    }
-}
-
-int main(void) {
-    // em ordem alfabética: Ana antes de Bia
-    Aluno turma[] = {{7, "Ana"}, {7, "Bia"}, {5, "Caio"}};
-
-    printf("antes: ");
-    mostra(turma, 3);
-    selection_sort(turma, 3);
-    printf("depois:");
-    mostra(turma, 3);
-    printf("Bia passou na frente de Ana: a ordem dos empatados mudou.\n");
-    return 0;
-}
-// Saída:
-// antes:  7-Ana 7-Bia 5-Caio
-// depois: 5-Caio 7-Bia 7-Ana
-// Bia passou na frente de Ana: a ordem dos empatados mudou.
-```
-
-```bash
-gcc ~/LPEDC/material/A184.c -o ~/LPEDC/material/A184 && ~/LPEDC/material/A184
-```
+- [`A183.c`](material/A183.c): Selection não se importa com a ordem de entrada
+- [`A184.c`](material/A184.c): A troca que passa por cima
 
 ### Exercícios
 
@@ -1386,26 +955,30 @@ loja[0] continua sendo: Fone sem fio
 
 ### Conceito
 
-Numa rodada de buraco, você recebe as cartas uma a uma: 7, 4, 9, 2, 5. Ninguém
-espera a mão inteira para arrumar. Cada carta nova é **encaixada** no lugar
-certo entre as que você já segura, que já estão em ordem. O 4 vai antes do 7;
-o 9 fica no fim; o 2 atravessa a mão até a ponta esquerda.
+Numa rodada de buraco, você recebe as cartas uma a uma: 7, 4, 9, 2, 5. Você
+não espera a mão inteira para arrumar. Cada carta nova é **encaixada** no
+lugar certo entre as que você já segura, que já estão em ordem. O 4 vai antes
+do 7. O 9 fica no fim. O 2 atravessa a mão até a ponta esquerda.
 
 Esse é o **insertion sort** (ordenação por inserção): cada elemento novo é
 inserido no lugar certo de uma parte que já está ordenada (CORMEN et al.,
 2024, cap. 2). Como no selection sort do assunto 0092, o vetor tem uma parte
 pronta à esquerda, `v[0..j-1]`. A diferença está no que "pronta" quer dizer. No
 selection, a parte pronta já tem os menores do vetor inteiro, no lugar final.
-Aqui ela está só **em ordem entre si**: um valor que ainda não chegou pode
+Aqui ela está só **em ordem entre si**. Um valor que ainda não chegou pode
 precisar entrar no meio dela (FEOFILOFF, 2009).
 
-Cada passo encaixa `v[j]` na parte pronta. Você guarda o valor em `x`. Depois
-anda para a esquerda a partir de `j - 1` e, enquanto o elemento olhado for
-**maior** que `x`, empurra esse elemento uma casa para a direita. Esse
-movimento é um **deslocamento**: uma única escrita, e não uma troca de dois
-valores. Quando você acha um elemento menor ou igual a `x`, ou chega ao começo
-do vetor, a gaveta logo à direita dele, `v[i + 1]`, ficou livre, e `x` entra
-ali (FEOFILOFF, 2009).
+Cada passo encaixa `v[j]` na parte pronta, assim (FEOFILOFF, 2009):
+
+1. Você guarda o valor em `x`.
+2. Você anda para a esquerda a partir de `j - 1`. Enquanto o elemento olhado
+   for **maior** que `x`, você empurra esse elemento uma casa para a direita.
+3. Você para quando acha um elemento menor ou igual a `x`, ou quando chega ao
+   começo do vetor. A gaveta logo à direita desse ponto, `v[i + 1]`, ficou
+   livre, e `x` entra ali.
+
+O movimento de empurrar é um **deslocamento**. Ele é uma única escrita, e não
+uma troca de dois valores.
 
 ```c
 int x = v[j];
@@ -1417,35 +990,36 @@ while (i >= 0 && v[i] > x) {
 v[i + 1] = x;
 ```
 
-Guardar `x` antes do laço é obrigatório. O primeiro deslocamento escreve em
-`v[j]`, a gaveta onde `x` estava, e sem a cópia o valor se perderia.
+Você precisa guardar `x` antes do laço. O primeiro deslocamento escreve em
+`v[j]`, a gaveta em que `x` estava. Sem a cópia, o valor se perderia.
 
-O custo depende de quão bagunçado o vetor está. Cada deslocamento desfaz uma
-**inversão** (o par fora de ordem do assunto 0091), como a troca do bubble sort, mas
-com uma escrita em vez das três de uma troca. No pior caso, com o vetor ao
-contrário, cada elemento atravessa toda a parte pronta, e o total é
-`n(n - 1)/2` comparações: **O(n²)**. No melhor caso, com o vetor já ordenado,
-cada elemento compara uma vez e fica onde está: `n - 1` comparações, **O(n)**
-(CORMEN et al., 2024, cap. 2). Por isso o insertion sort é o melhor dos três
-métodos simples, e bibliotecas de ordenação o usam para pedaços pequenos, de
-16 a 32 posições, dentro de métodos mais rápidos.
+O custo depende de quanto o vetor está bagunçado. Cada deslocamento desfaz uma
+**inversão** (o par fora de ordem do assunto 0091), como a troca do bubble
+sort. Mas o deslocamento faz uma escrita, e a troca faz três. No pior caso, o
+vetor está ao contrário. Aí cada elemento atravessa toda a parte pronta, e o
+total é `n(n - 1)/2` comparações: **O(n²)**. No melhor caso, o vetor já está
+ordenado. Aí cada elemento compara uma vez e fica onde está: `n - 1`
+comparações, **O(n)** (CORMEN et al., 2024, cap. 2). Por isso o insertion sort
+é o melhor dos três métodos simples. As bibliotecas de ordenação usam o
+insertion sort para pedaços pequenos, de 16 a 32 posições, dentro de métodos
+mais rápidos.
 
-Duas propriedades fecham o retrato. O insertion sort é **estável** (a
-definição está no assunto 0092): o laço para no primeiro elemento que **não** é maior
-que `x`, ou seja, para num igual, e `x` entra depois dele, mantendo a ordem de
-chegada. E ele é **online**: consegue ordenar à medida que os dados chegam,
-sem conhecer a entrada inteira, como a mão de cartas que você arruma a cada
-compra (FEOFILOFF, 2009).
+O insertion sort tem mais duas propriedades. Ele é **estável** (a definição
+está no assunto 0092). O laço para no primeiro elemento que **não** é maior
+que `x`, o que inclui um elemento igual. Então `x` entra depois do igual, e a
+ordem de chegada se mantém. Ele também é **online**: consegue ordenar à medida
+que os dados chegam, sem conhecer a entrada inteira. É a mão de cartas que
+você arruma a cada compra (FEOFILOFF, 2009).
 
 > [!WARNING]
 > Escreva `while (i >= 0 && v[i] > x)`. Na ordem inversa, com `i = -1` o
 > programa lê `v[-1]`. O curto-circuito do `&&` (assunto 0013) protege o vetor.
 
-### Exemplos de uso
+### Exemplo
 
 Numa rodada de buraco, as cartas chegam uma a uma: 7, 4, 9, 2, 5. Cada linha é
-uma carta nova: verde é a mão arrumada, amarela é a carta que entrou. O 9 não
-anda; o 2 atravessa a mão inteira:
+uma carta nova. Verde é a mão arrumada e amarela é a carta que entrou. O 9 não
+anda. O 2 atravessa a mão inteira:
 
 <p align="center"><img src="material/0093-ideia.svg" alt="Diagrama da ideia: Insertion sort" width="858"></p>
 
@@ -1519,113 +1093,15 @@ O encaixe do 2 (`j = 3`), o mais caro. A mão antes é `4 7 9 | 2 5`:
 Somando todos os encaixes: 1 + 1 + 3 + 3 = **8 comparações** e
 1 + 0 + 3 + 2 = **6 deslocamentos**.
 
-O laço de dentro para por dois motivos: acabou o vetor ou achou alguém que
-não é maior:
+O laço de dentro para por um de dois motivos: o vetor acabou ou ele achou
+alguém que não é maior:
 
 <p align="center"><img src="material/0093-fluxograma.svg" alt="Fluxograma: Insertion sort" width="692"></p>
 
-**Exemplo A185 · A triagem que respeita a ordem de chegada**
+Mais exemplos para rodar:
 
-```c
-#include <stdio.h>
-
-typedef struct {
-    char nome[10];
-    int chegada;      // ordem em que entrou no pronto-socorro
-    int prioridade;   // 1 = urgente, 2 = pouco urgente, 3 = não urgente
-} Paciente;
-
-// insertion sort por prioridade: só empurra quem é ESTRITAMENTE maior
-void ordena_triagem(Paciente v[], int n) {
-    for (int j = 1; j < n; j++) {
-        Paciente x = v[j];              // a struct inteira é copiada
-        int i = j - 1;
-        while (i >= 0 && v[i].prioridade > x.prioridade) {
-            v[i + 1] = v[i];
-            i--;
-        }
-        v[i + 1] = x;                   // para atrás de quem tem a mesma prioridade
-    }
-}
-
-int main(void) {
-    Paciente fila[] = {
-        {"Rita", 1, 3}, {"Paulo", 2, 2}, {"Joana", 3, 1},
-        {"Caio", 4, 3}, {"Lia", 5, 1}, {"Beto", 6, 2},
-    };
-    int n = 6;
-
-    ordena_triagem(fila, n);
-    for (int k = 0; k < n; k++) {
-        printf("prioridade %d: %-6s (chegou em %dº)\n",
-               fila[k].prioridade, fila[k].nome, fila[k].chegada);
-    }
-    return 0;
-}
-// Saída (empatados na prioridade continuam na ordem de chegada: é estável):
-// prioridade 1: Joana  (chegou em 3º)
-// prioridade 1: Lia    (chegou em 5º)
-// prioridade 2: Paulo  (chegou em 2º)
-// prioridade 2: Beto   (chegou em 6º)
-// prioridade 3: Rita   (chegou em 1º)
-// prioridade 3: Caio   (chegou em 4º)
-```
-
-```bash
-gcc ~/LPEDC/material/A185.c -o ~/LPEDC/material/A185 && ~/LPEDC/material/A185
-```
-
-**Exemplo A186 · Quase em ordem custa quase nada**
-
-```c
-#include <stdio.h>
-
-// insertion sort que devolve as comparações e os deslocamentos
-void insertion_sort(int v[], int n, int *comparacoes, int *deslocamentos) {
-    *comparacoes = 0;
-    *deslocamentos = 0;
-    for (int j = 1; j < n; j++) {
-        int x = v[j];
-        int i = j - 1;
-        while (i >= 0) {
-            (*comparacoes)++;
-            if (v[i] <= x) {
-                break;                  // achou o lugar: para de empurrar
-            }
-            v[i + 1] = v[i];
-            (*deslocamentos)++;
-            i--;
-        }
-        v[i + 1] = x;
-    }
-}
-
-void testa(const char *nome, int v[], int n) {
-    int c, d;
-    insertion_sort(v, n, &c, &d);
-    printf("%-15s %2d comparações, %2d deslocamentos\n", nome, c, d);
-}
-
-int main(void) {
-    // senhas de atendimento, n = 8
-    int ordenado[] = {10, 20, 30, 40, 50, 60, 70, 80};
-    int quase[] = {10, 20, 40, 30, 50, 60, 80, 70};  // dois pares trocados
-    int invertido[] = {80, 70, 60, 50, 40, 30, 20, 10};
-
-    testa("ordenado:", ordenado, 8);
-    testa("quase ordenado:", quase, 8);
-    testa("invertido:", invertido, 8);
-    return 0;
-}
-// Saída:
-// ordenado:        7 comparações,  0 deslocamentos
-// quase ordenado:  9 comparações,  2 deslocamentos
-// invertido:      28 comparações, 28 deslocamentos
-```
-
-```bash
-gcc ~/LPEDC/material/A186.c -o ~/LPEDC/material/A186 && ~/LPEDC/material/A186
-```
+- [`A185.c`](material/A185.c): A triagem que respeita a ordem de chegada
+- [`A186.c`](material/A186.c): Quase em ordem custa quase nada
 
 ### Exercícios
 
@@ -1709,9 +1185,9 @@ j = 5: 8 12 19 27 31 45
 
 ### Conceito
 
-Os três métodos dos assuntos 0091 a 0093 custam O(n²) no pior caso. Com mil elementos
-isso dá meio milhão de comparações; com um milhão, meio trilhão. Para ordenar
-volumes grandes, você precisa de uma ideia diferente, e ela começa num
+Os três métodos dos assuntos 0091 a 0093 custam O(n²) no pior caso. Com mil
+elementos isso dá meio milhão de comparações. Com um milhão, meio trilhão.
+Para ordenar muitos dados, você precisa de outra ideia. Ela parte de um
 problema mais fácil que ordenar.
 
 Duas monitoras entregam pilhas de provas, cada uma já em ordem de nota. Para
@@ -1719,21 +1195,24 @@ montar uma pilha só, você olha a prova de cima de cada pilha, pega a de menor
 nota e repete. Quando uma pilha acaba, a outra vai inteira para o fim. Juntar
 duas sequências ordenadas numa só é a **intercalação** (*merge*). Cada
 comparação manda **um** elemento para o resultado, e o último elemento nunca
-precisa ser comparado, então intercalar `n` elementos custa no máximo `n - 1`
-comparações (FEOFILOFF, 2009). A intercalação é rápida, mas exige que as duas
-partes já estejam ordenadas.
+precisa ser comparado. Por isso intercalar `n` elementos custa no máximo
+`n - 1` comparações (FEOFILOFF, 2009). A intercalação é rápida, mas só
+funciona se as duas partes já estiverem ordenadas.
 
 O **merge sort** (ordenação por intercalação) resolve isso com recursão, a
-técnica do assunto 0032. Ele **divide** o vetor ao meio, **ordena** cada
-metade chamando o próprio merge sort e **intercala** as duas metades, que
-agora estão ordenadas (CORMEN et al., 2024, cap. 2). A recursão para no
-**caso base**: um pedaço com 0 ou 1 elemento já está ordenado e volta como
-está.
+técnica do assunto 0032. Ele faz três passos (CORMEN et al., 2024, cap. 2):
 
-Essa forma de pensar tem nome: **dividir e conquistar**. Você quebra o
+1. **Divide** o vetor ao meio.
+2. **Ordena** cada metade chamando o próprio merge sort.
+3. **Intercala** as duas metades, que agora estão ordenadas.
+
+A recursão para no **caso base**: um pedaço com 0 ou 1 elemento já está
+ordenado e volta como está.
+
+Essa forma de resolver tem nome: **dividir e conquistar**. Você quebra o
 problema em pedaços menores do mesmo tipo, resolve cada pedaço da mesma
-maneira e combina as respostas (CORMEN et al., 2024, cap. 2). No merge sort, a
-divisão é trivial (achar o meio) e todo o trabalho fica na combinação, a
+maneira e combina as respostas (CORMEN et al., 2024, cap. 2). No merge sort,
+dividir é só achar o meio. Todo o trabalho fica na hora de combinar, que é a
 intercalação.
 
 ```c
@@ -1746,42 +1225,43 @@ void merge_sort(int v[], int w[], int p, int r) { // ordena v[p..r-1]
 }
 ```
 
-O código usa o intervalo **semiaberto** `[p, r)`: inclui `p` e exclui `r`, e
-o pedaço tem `r - p` elementos. A vantagem é que as metades `[p, q)` e
+O código usa o intervalo **semiaberto** `[p, r)`: ele inclui `p` e exclui `r`.
+O pedaço tem `r - p` elementos. A vantagem é que as metades `[p, q)` e
 `[q, r)` se encaixam sem repetir nem perder ninguém. O Cormen usa o intervalo
-fechado `A[p..r]`, com os dois extremos incluídos; isso muda as contas dos
-índices, não o algoritmo (FEOFILOFF, 2009).
+fechado `A[p..r]`, com as duas pontas incluídas. Isso muda as contas dos
+índices, mas não muda o algoritmo (FEOFILOFF, 2009).
 
-O custo sai de uma conta de níveis. Dividir ao meio repetidas vezes até
+Para achar o custo, você conta os níveis. Dividir ao meio várias vezes até
 chegar a pedaços de 1 dá `log₂ n` níveis: com 8 elementos, 3 níveis (8, 4, 2,
 1). Em **cada** nível, as intercalações juntas passam por todos os `n`
-elementos uma vez. São `n` de trabalho em `log₂ n` níveis: **O(n log n)**, e
-em **todos** os casos, porque a divisão não depende dos valores (ZIVIANI,
-2010, cap. 4). Para um milhão de elementos, isso dá cerca de 20 milhões de
-operações, contra meio trilhão do insertion sort no pior caso.
+elementos uma vez. São `n` de trabalho em `log₂ n` níveis: **O(n log n)**.
+Isso vale em **todos** os casos, porque a divisão não depende dos valores
+(ZIVIANI, 2010, cap. 4). Para um milhão de elementos, isso dá cerca de 20
+milhões de operações, contra meio trilhão do insertion sort no pior caso.
 
 O preço é memória. A intercalação não consegue juntar as metades dentro do
-próprio vetor sem atropelar valores, então usa um vetor auxiliar, o
-**rascunho** `w`, do mesmo tamanho: **O(n)** de memória extra (ZIVIANI, 2010,
-cap. 4). Um milhão de `int` no rascunho são 4 MB. Em troca, o merge sort é
-**estável** (o assunto 0092 define o termo): no empate, a intercalação usa `<=` e
-pega o elemento da metade **esquerda**, que tinha chegado antes (FEOFILOFF,
-2009).
+próprio vetor sem escrever por cima de valores que ainda vai usar. Por isso
+ela usa um vetor auxiliar do mesmo tamanho, o **rascunho** `w`: **O(n)** de
+memória extra (ZIVIANI, 2010, cap. 4). Um milhão de `int` no rascunho são
+4 MB. Em troca, o merge sort é **estável** (o assunto 0092 define o termo). No
+empate, a intercalação usa `<=` e pega o elemento da metade **esquerda**, que
+tinha chegado antes (FEOFILOFF, 2009).
 
 > [!WARNING]
 > Com o intervalo semiaberto, o caso base é `r - p < 2`. Com
 > `if (p >= r) return;`, um pedaço de 1 elemento passa direto e a chamada
 > recebe o mesmo pedaço para sempre: **estouro de pilha**.
 
-### Exemplos de uso
+### Exemplo
 
-Duas monitoras entregam pilhas de provas, cada uma em ordem de nota. As 8
-notas descem divididas até pedaços de 1 e sobem intercaladas (verde):
+Duas monitoras entregam pilhas de provas, cada uma em ordem de nota. No
+desenho, as 8 notas descem divididas até pedaços de 1. Depois sobem
+intercaladas (em verde):
 
 <p align="center"><img src="material/0094-ideia.svg" alt="Diagrama da ideia: Merge sort" width="858"></p>
 
 O rascunho `w` é alocado **uma vez** no `main` e serve a todas as
-intercalações; a recursão termina a metade esquerda antes da direita
+intercalações. A recursão termina a metade esquerda antes de começar a direita
 (assunto 0031):
 
 ```c
@@ -1848,8 +1328,8 @@ int main(void) {
 
 #### Passo a passo
 
-A última intercalação, `7 18 33 52` com `12 26 41 60`. `i` anda na esquerda,
-`j` na direita:
+A última intercalação junta `7 18 33 52` com `12 26 41 60`. O `i` anda na
+esquerda e o `j` na direita:
 
 | comparação | v[i] | v[j] | vai para o rascunho | rascunho |
 | --- | --- | --- | --- | --- |
@@ -1862,116 +1342,17 @@ A última intercalação, `7 18 33 52` com `12 26 41 60`. `i` anda na esquerda,
 | 7 | 52 | 60 | 52 (esquerda) | ... 41 52 |
 | | (esquerda acabou) | 60 | 60, sem comparar | ... 52 60 |
 
-Sete comparações para 8 elementos, o máximo. Somando os níveis:
+São sete comparações para 8 elementos, o máximo. Somando os níveis:
 4 + 6 + 7 = **17 comparações**.
 
 Cada caixa `merge_sort` repete o fluxograma inteiro para uma metade:
 
 <p align="center"><img src="material/0094-fluxograma.svg" alt="Fluxograma: Merge sort" width="351"></p>
 
-**Exemplo A187 · Merge sort sem recursão, de baixo para cima**
+Mais exemplos para rodar:
 
-```c
-#include <stdio.h>
-#include <stdlib.h>
-
-// junta v[p..q-1] e v[q..r-1], já ordenados, usando w como rascunho
-void intercala(int v[], int w[], int p, int q, int r) {
-    int i = p, j = q, k = 0;
-    while (i < q && j < r) {
-        w[k++] = (v[i] <= v[j]) ? v[i++] : v[j++];
-    }
-    while (i < q) w[k++] = v[i++];
-    while (j < r) w[k++] = v[j++];
-    for (k = 0; k < r - p; k++) {
-        v[p + k] = w[k];
-    }
-}
-
-void mostra(const int v[], int n) {
-    for (int i = 0; i < n; i++) printf(" %d", v[i]);
-    printf("\n");
-}
-
-int main(void) {
-    int tempos[] = {41, 17, 33, 8, 52, 26, 12};   // 7: não é potência de 2
-    int n = 7;
-    int *w = malloc(n * sizeof *w);
-    if (w == NULL) {
-        return 1;
-    }
-
-    printf("início:     ");
-    mostra(tempos, n);
-    // blocos de 1 viram blocos de 2, que viram de 4, que viram de 8...
-    for (int largura = 1; largura < n; largura *= 2) {
-        for (int p = 0; p < n - largura; p += 2 * largura) {
-            int q = p + largura;
-            int r = p + 2 * largura;
-            if (r > n) {
-                r = n;                  // o último bloco pode ser mais curto
-            }
-            intercala(tempos, w, p, q, r);
-        }
-        printf("blocos de %d:", 2 * largura);
-        mostra(tempos, n);
-    }
-    free(w);
-    return 0;
-}
-// Saída (o 12 fica sozinho até a última rodada; 3 rodadas = log2 de 8):
-// início:      41 17 33 8 52 26 12
-// blocos de 2: 17 41 8 33 26 52 12
-// blocos de 4: 8 17 33 41 12 26 52
-// blocos de 8: 8 12 17 26 33 41 52
-```
-
-```bash
-gcc ~/LPEDC/material/A187.c -o ~/LPEDC/material/A187 && ~/LPEDC/material/A187
-```
-
-**Exemplo A188 · Os pedidos das duas lojas numa fila só**
-
-```c
-#include <stdio.h>
-
-// junta a[0..na-1] e b[0..nb-1], já ordenados, em c; devolve as comparações
-int intercala(const int a[], int na, const int b[], int nb, int c[]) {
-    int i = 0, j = 0, k = 0, comparacoes = 0;
-    while (i < na && j < nb) {
-        comparacoes++;
-        if (a[i] <= b[j]) {
-            c[k++] = a[i++];
-        } else {
-            c[k++] = b[j++];
-        }
-    }
-    while (i < na) c[k++] = a[i++];   // uma das duas acabou:
-    while (j < nb) c[k++] = b[j++];   // o resto da outra vem direto
-    return comparacoes;
-}
-
-int main(void) {
-    // horários dos pedidos (hhmm), cada loja já em ordem
-    int loja_a[] = {812, 905, 1047, 1320};
-    int loja_b[] = {750, 930, 1015, 1100, 1405};
-    int todos[9];
-
-    int c = intercala(loja_a, 4, loja_b, 5, todos);
-    for (int k = 0; k < 9; k++) {
-        printf("%s%02d:%02d", k > 0 ? " " : "", todos[k] / 100, todos[k] % 100);
-    }
-    printf("\n%d comparações para juntar 9 pedidos\n", c);
-    return 0;
-}
-// Saída:
-// 07:50 08:12 09:05 09:30 10:15 10:47 11:00 13:20 14:05
-// 8 comparações para juntar 9 pedidos
-```
-
-```bash
-gcc ~/LPEDC/material/A188.c -o ~/LPEDC/material/A188 && ~/LPEDC/material/A188
-```
+- [`A187.c`](material/A187.c): Merge sort sem recursão, de baixo para cima
+- [`A188.c`](material/A188.c): Os pedidos das duas lojas numa fila só
 
 ### Exercícios
 
@@ -2060,65 +1441,72 @@ de 28 pares possíveis
 ### Conceito
 
 O merge sort do assunto 0094 garante O(n log n), mas gasta um rascunho do
-tamanho do vetor. Dá para ter a mesma rapidez, na média, ordenando dentro do
-próprio vetor: basta inverter o lado em que fica o trabalho. No merge sort, dividir é trivial
-e juntar dá trabalho. No quick sort, dividir dá trabalho e juntar é de graça.
+tamanho do vetor. O quick sort tem a mesma rapidez, na média, e ordena dentro
+do próprio vetor. Para isso ele troca o lado em que fica o trabalho. No merge
+sort, dividir é fácil e juntar dá trabalho. No quick sort, dividir dá trabalho
+e juntar sai de graça.
 
 Black Friday: sete fones custam R$ 35, 12, 48, 7, 29, 51 e 20. Você escolhe o
 de R$ 20 e faz dois montes: os que custam até 20 de um lado, os mais caros do
-outro. Sem ordenar nenhum monte, você já sabe uma coisa: o fone de 20 está no
-lugar certo, porque todo mundo à esquerda dele é mais barato e todo mundo à
-direita é mais caro. Agora basta ordenar cada monte da mesma forma.
+outro. Sem ordenar nenhum monte, você já sabe que o fone de 20 está no lugar
+certo. Todo mundo à esquerda dele é mais barato e todo mundo à direita é mais
+caro. Agora você só precisa ordenar cada monte da mesma forma.
 
 Esse é o **quick sort**, criado por Tony Hoare em 1960. O elemento escolhido é
 o **pivô**. O método separa o pedaço em `menores ou iguais | pivô | maiores` e
 ordena cada lado com o próprio quick sort, por recursão (CORMEN et al., 2024,
 cap. 7). Quando os dois lados voltam ordenados, o pedaço inteiro está
-ordenado, sem nenhuma intercalação: é por isso que juntar sai de graça.
+ordenado, sem nenhuma intercalação. É por isso que juntar sai de graça.
 
 O passo de fazer os montes se chama **separação**, também chamado de
 **partição**. Ele rearranja o pedaço `v[p..r]` e devolve a posição `j` em que
-o pivô ficou, que é a sua posição **final** no vetor ordenado. As chamadas
-seguintes trabalham em `v[p..j-1]` e `v[j+1..r]`, e o pivô fica de fora das
-duas (FEOFILOFF, 2009). Como os dois montes ficam dentro do próprio vetor, o
-quick sort não precisa de rascunho.
+o pivô ficou. Essa já é a posição **final** do pivô no vetor ordenado. As
+chamadas seguintes trabalham em `v[p..j-1]` e `v[j+1..r]`, e o pivô fica de
+fora das duas (FEOFILOFF, 2009). Como os dois montes ficam dentro do próprio
+vetor, o quick sort não precisa de rascunho.
 
 Há duas separações clássicas. A de **Lomuto**, que o Cormen chama de
 `PARTITION`, escolhe o último elemento, `v[r]`, como pivô. Um índice `k` anda
 pelo pedaço, e um índice `j` marca a fronteira: tudo em `v[p..j-1]` é menor ou
-igual ao pivô. Quando `k` acha um elemento `<=` pivô, troca esse elemento com
-`v[j]` e avança `j`. No fim, troca o pivô com `v[j]`, e ele cai entre os dois
-montes (CORMEN et al., 2024, cap. 7). A separação de **Hoare** usa dois
-índices que partem das pontas e andam um na direção do outro, trocando os
-pares que estão do lado errado (ZIVIANI, 2010, cap. 4).
+igual ao pivô. Ela funciona assim (CORMEN et al., 2024, cap. 7):
+
+1. Quando `k` acha um elemento `<=` pivô, troca esse elemento com `v[j]` e
+   avança `j`.
+2. No fim, troca o pivô com `v[j]`. Com isso o pivô cai entre os dois montes.
+
+A separação de **Hoare** usa dois índices. Eles partem das pontas e andam um
+na direção do outro, trocando os pares que estão do lado errado (ZIVIANI,
+2010, cap. 4).
 
 O custo depende do pivô. Se ele cai perto do meio, cada separação corta o
-pedaço em duas metades, e a conta de níveis do merge sort se repete:
+pedaço em duas metades. Aí a conta de níveis do merge sort se repete:
 **O(n log n)**. Se ele é sempre o menor ou o maior do pedaço, um monte fica
-vazio e o outro com `n - 1` elementos, e a soma vira `n + (n - 1) + ... + 1`:
-**O(n²)**. Com o pivô no fim, esse pior caso acontece no vetor
-**já ordenado**, que parece o caso mais fácil. Em dados embaralhados, o custo
-médio é O(n log n) (CORMEN et al., 2024, cap. 7). O quick sort não é estável:
-as trocas de longa distância da separação podem inverter iguais.
+vazio e o outro fica com `n - 1` elementos. A soma vira
+`n + (n - 1) + ... + 1`: **O(n²)**. Com o pivô no fim, esse pior caso acontece
+no vetor **já ordenado**, que parece o caso mais fácil. Em dados embaralhados,
+o custo médio é O(n log n) (CORMEN et al., 2024, cap. 7). O quick sort não é
+estável: as trocas de longa distância da separação podem inverter a ordem de
+elementos iguais.
 
 O pior caso traz mais um risco, agora de memória. A recursão desce um nível
-por chamada, e no pior caso desce `n` níveis; cada nível é um quadro na pilha
+por chamada, e no pior caso desce `n` níveis. Cada nível é um quadro na pilha
 de chamadas do assunto 0031. Um milhão de quadros estoura a pilha de 8 MB que
-o Linux dá a um programa. Há duas defesas. A **mediana de três** escolhe como
-pivô o valor do meio entre o primeiro, o do meio e o último do pedaço, o que
-afasta o pior caso dos vetores quase ordenados. E fazer a chamada recursiva só
-no lado **menor**, tratando o maior com um laço, limita a profundidade a
-`log₂ n` níveis (FEOFILOFF, 2009).
+o Linux dá a um programa. Há duas defesas (FEOFILOFF, 2009). A primeira é a
+**mediana de três**: o pivô é o valor do meio entre o primeiro, o do meio e o
+último elemento do pedaço. Isso afasta o pior caso dos vetores quase
+ordenados. A segunda é fazer a chamada recursiva só no lado **menor** e tratar
+o lado maior com um laço. Isso limita a profundidade a `log₂ n` níveis.
 
 > [!WARNING]
 > Com `quick_sort(v, p, j)`, o pivô entra de novo no pedaço da esquerda. Se é
 > o maior (`j == r`), a chamada recebe o mesmo pedaço e nunca para: estouro de
 > pilha. As chamadas precisam bater com o que a separação promete sobre `j`.
 
-### Exemplos de uso
+### Exemplo
 
-Black Friday: 7 fones de R$ 35, 12, 48, 7, 29, 51 e 20. O 20 (roxo) é o pivô:
-separa o vetor e fica verde, no lugar. Cada lado escolhe o seu pivô:
+Black Friday: 7 fones de R$ 35, 12, 48, 7, 29, 51 e 20. O 20 (em roxo) é o
+pivô. Ele separa o vetor e fica verde, já no lugar. Depois cada lado escolhe
+o seu pivô:
 
 <p align="center"><img src="material/0095-ideia.svg" alt="Diagrama da ideia: Quick sort" width="858"></p>
 
@@ -2185,8 +1573,8 @@ int main(void) {
 
 #### Passo a passo
 
-A primeira separação, com pivô 20. `k` anda; `j` marca onde entra o próximo
-"pequeno":
+A primeira separação, com pivô 20. O `k` anda pelo pedaço. O `j` marca onde
+entra o próximo "pequeno":
 
 | k | v[k] | `v[k] <= 20`? | ação | vetor | j |
 | --- | --- | --- | --- | --- | --- |
@@ -2199,169 +1587,17 @@ A primeira separação, com pivô 20. `k` anda; `j` marca onde entra o próximo
 | 5 | 51 | não | nada | 12 7 48 35 29 51 20 | 2 |
 | fim | | | troca v[2] e o pivô | 12 7 **20** 35 29 51 48 | 2 |
 
-Seis comparações. Depois vêm `[12 7]` (1), `[35 29 51 48]` (3) e `[35 29]`
+São seis comparações. Depois vêm `[12 7]` (1), `[35 29 51 48]` (3) e `[35 29]`
 (1): **11 comparações**.
 
 O pivô fica fora das duas chamadas, e por isso o problema sempre diminui:
 
 <p align="center"><img src="material/0095-fluxograma.svg" alt="Fluxograma: Quick sort" width="398"></p>
 
-**Exemplo A189 · Duas pontas que se encontram: a separação de Hoare**
+Mais exemplos para rodar:
 
-```c
-#include <stdio.h>
-
-static int trocas;
-
-void troca(int *a, int *b) {
-    int aux = *a;
-    *a = *b;
-    *b = aux;
-    trocas++;
-}
-
-// Lomuto (a do texto): um índice só, varrendo da esquerda para a direita
-int lomuto(int v[], int p, int r) {
-    int pivo = v[r], j = p;
-    for (int k = p; k < r; k++) {
-        if (v[k] <= pivo) {
-            troca(&v[j], &v[k]);
-            j++;
-        }
-    }
-    troca(&v[j], &v[r]);
-    return j;
-}
-
-void quick_lomuto(int v[], int p, int r) {
-    if (p >= r) return;
-    int j = lomuto(v, p, r);
-    quick_lomuto(v, p, j - 1);
-    quick_lomuto(v, j + 1, r);
-}
-
-// Hoare: i vem da esquerda, j vem da direita; só troca quem está do lado errado.
-// Devolve j tal que v[p..j] <= pivô <= v[j+1..r] (o pivô não fica "no lugar").
-int hoare(int v[], int p, int r) {
-    int pivo = v[p + (r - p) / 2];
-    int i = p - 1, j = r + 1;
-    while (1) {
-        do { i++; } while (v[i] < pivo);    // para num que é >= pivô
-        do { j--; } while (v[j] > pivo);    // para num que é <= pivô
-        if (i >= j) {
-            return j;                        // as pontas se cruzaram
-        }
-        troca(&v[i], &v[j]);
-    }
-}
-
-void quick_hoare(int v[], int p, int r) {
-    if (p >= r) return;
-    int j = hoare(v, p, r);
-    quick_hoare(v, p, j);                    // repare: j, e não j - 1
-    quick_hoare(v, j + 1, r);
-}
-
-void mostra(const char *nome, const int v[], int n) {
-    printf("%-7s %2d trocas:", nome, trocas);
-    for (int i = 0; i < n; i++) printf(" %d", v[i]);
-    printf("\n");
-}
-
-int main(void) {
-    // idades na fila da vacinação
-    int a[] = {67, 23, 81, 45, 30, 72, 18, 55, 39, 60};
-    int b[] = {67, 23, 81, 45, 30, 72, 18, 55, 39, 60};
-    int n = 10;
-
-    trocas = 0;
-    quick_lomuto(a, 0, n - 1);
-    mostra("Lomuto:", a, n);
-
-    trocas = 0;
-    quick_hoare(b, 0, n - 1);
-    mostra("Hoare:", b, n);
-    return 0;
-}
-// O Lomuto conta até as trocas de alguém com ele mesmo; o Hoare só troca
-// pares que estão do lado errado.
-// Saída:
-// Lomuto: 17 trocas: 18 23 30 39 45 55 60 67 72 81
-// Hoare:   8 trocas: 18 23 30 39 45 55 60 67 72 81
-```
-
-```bash
-gcc ~/LPEDC/material/A189.c -o ~/LPEDC/material/A189 && ~/LPEDC/material/A189
-```
-
-**Exemplo A190 · O pior caso: vetor que já chega em ordem**
-
-```c
-#include <stdio.h>
-#include <stdbool.h>
-
-static int comparacoes, profundidade, maior_profundidade;
-
-void troca(int *a, int *b) {
-    int aux = *a;
-    *a = *b;
-    *b = aux;
-}
-
-int separa(int v[], int p, int r) {
-    int pivo = v[r], j = p;
-    for (int k = p; k < r; k++) {
-        comparacoes++;
-        if (v[k] <= pivo) {
-            troca(&v[j], &v[k]);
-            j++;
-        }
-    }
-    troca(&v[j], &v[r]);
-    return j;
-}
-
-void quick_sort(int v[], int p, int r, bool pivo_do_meio) {
-    if (p >= r) {
-        return;
-    }
-    profundidade++;
-    if (profundidade > maior_profundidade) {
-        maior_profundidade = profundidade;
-    }
-    if (pivo_do_meio) {
-        troca(&v[p + (r - p) / 2], &v[r]); // o do meio vira o pivô
-    }
-    int j = separa(v, p, r);
-    quick_sort(v, p, j - 1, pivo_do_meio);
-    quick_sort(v, j + 1, r, pivo_do_meio);
-    profundidade--;
-}
-
-void testa(const char *nome, bool pivo_do_meio) {
-    int v[16];
-    for (int i = 0; i < 16; i++) {
-        v[i] = (i + 1) * 5;             // 5, 10, ..., 80: já em ordem
-    }
-    comparacoes = profundidade = maior_profundidade = 0;
-    quick_sort(v, 0, 15, pivo_do_meio);
-    printf("%-14s %3d comparações, recursão com %2d níveis\n",
-           nome, comparacoes, maior_profundidade);
-}
-
-int main(void) {
-    testa("pivô no fim:", false);
-    testa("pivô do meio:", true);
-    return 0;
-}
-// Saída:
-// pivô no fim:  120 comparações, recursão com 15 níveis
-// pivô do meio:  38 comparações, recursão com  4 níveis
-```
-
-```bash
-gcc ~/LPEDC/material/A190.c -o ~/LPEDC/material/A190 && ~/LPEDC/material/A190
-```
+- [`A189.c`](material/A189.c): Duas pontas que se encontram: a separação de Hoare
+- [`A190.c`](material/A190.c): O pior caso: vetor que já chega em ordem
 
 ### Exercícios
 
@@ -2449,27 +1685,28 @@ ordenando tudo: 33 min (23 comparações)
 
 A planilha de pedidos vem em ordem de horário, e a logística pede: "agrupa
 por cidade, mas mantém a ordem de chegada dentro de cada cidade". Você já
-conhece cinco métodos de ordenação. Qual deles serve? E, num programa de
-verdade, precisa escrever algum? Este assunto compara os métodos pelos
-critérios que decidem a escolha e apresenta a ordenação que o C já traz
-pronta.
+conhece cinco métodos de ordenação, e nem todos servem para esse pedido. Aqui
+você compara os métodos pelos critérios que decidem a escolha. Depois conhece
+a ordenação que o C já traz pronta, que é a que você usa num programa de
+verdade.
 
-O pedido da logística depende de **estabilidade**, que o assunto 0092 apresentou: um
-método é estável quando elementos com chave **igual** saem na mesma ordem
-relativa em que entraram (FEOFILOFF, 2009). Se três pedidos de Recife chegaram
-como R1, R3 e R6, um método estável que ordena por cidade devolve R1, R3, R6.
-Um instável pode devolver R3, R1, R6. Num vetor de `int` isso não faz
-diferença, porque dois 7 são indistinguíveis. Num vetor de `struct`, em que a
-chave é só um dos campos, faz: os outros campos revelam a troca.
+O pedido da logística depende de **estabilidade**, definida no assunto 0092.
+Um método é estável quando elementos com chave **igual** saem na mesma ordem
+em que entraram, um em relação ao outro (FEOFILOFF, 2009). Se três pedidos de
+Recife chegaram como R1, R3 e R6, um método estável que ordena por cidade
+devolve R1, R3, R6. Um instável pode devolver R3, R1, R6. Num vetor de `int`
+isso não faz diferença, porque não dá para distinguir um 7 de outro 7. Num
+vetor de `struct`, a chave é só um dos campos. Aí faz diferença, porque os
+outros campos mostram que a ordem mudou.
 
 Além da estabilidade, três critérios pesam (ZIVIANI, 2010, cap. 4). O
-primeiro é o **custo** no melhor, no médio e no pior caso; o pior caso importa
-porque é ele que trava um sistema no dia em que a entrada vem ruim. O segundo
-é a **memória extra**: um método **in-place** usa só O(1) além do vetor,
-enquanto o merge sort precisa de um rascunho O(n). O terceiro é ser
-**adaptativo**, isto é, ficar mais rápido quando o vetor já está quase em
-ordem, como o insertion sort e o bubble sort com bandeira. A tabela reúne o
-módulo inteiro, e o heapsort, que entra no assunto 0103:
+primeiro é o **custo** no melhor caso, no caso médio e no pior caso. O pior
+caso importa porque é ele que trava um sistema no dia em que a entrada vem
+ruim. O segundo é a **memória extra**. Um método **in-place** usa só O(1) além
+do vetor, e o merge sort precisa de um rascunho O(n). O terceiro é ser
+**adaptativo**, quer dizer, ficar mais rápido quando o vetor já está quase em
+ordem. O insertion sort e o bubble sort com bandeira são adaptativos. A tabela
+junta os métodos do módulo e o heapsort, que entra no assunto 0103:
 
 | Algoritmo | Melhor | Médio | Pior | Memória extra | Estável |
 | --- | --- | --- | --- | --- | --- |
@@ -2480,15 +1717,15 @@ módulo inteiro, e o heapsort, que entra no assunto 0103:
 | quick | O(n log n) | O(n log n) | O(n²) | O(log n) a O(n) de pilha | não |
 | heap (assunto 0103) | O(n log n) | O(n log n) | O(n log n) | O(1) | não |
 
-A tabela mostra que não existe um método melhor que todos. O insertion sort
+Pela tabela, nenhum método é melhor que todos os outros. O insertion sort
 ganha em vetores pequenos ou quase ordenados. O merge sort garante
-O(n log n) e estabilidade, pagando com memória. O quick sort é o mais rápido
+O(n log n) e estabilidade, e paga com memória. O quick sort é o mais rápido
 na média, mas tem pior caso O(n²) e não é estável. O selection sort faz o
 mínimo de trocas, o que ajuda quando mover um elemento é caro (FEOFILOFF,
 2009). Para a logística, servem o insertion e o merge, que são estáveis.
 
 Num programa real, você não escreve a ordenação: usa o **`qsort`**, da
-`stdlib.h`. Ele ordena um vetor de qualquer tipo, e o truque para isso é o
+`stdlib.h`. Ele ordena um vetor de qualquer tipo. Para isso ele usa o
 ponteiro para função do assunto 0050 (KERNIGHAN; RITCHIE, 1989):
 
 ```text
@@ -2497,32 +1734,37 @@ void qsort(void *base, size_t n, size_t tamanho,
 ```
 
 O `qsort` não sabe o tipo dos elementos. Por isso recebe o vetor como
-`void *`, o endereço cru do primeiro byte, junto com o número de elementos e o
-`tamanho` de cada um em bytes: com esses dados ele sabe onde começa cada
-elemento e consegue copiá-los. O que ele não sabe é qual vem antes, e isso
-você ensina com a **função de comparação**. Ela recebe os endereços de dois
-elementos e devolve um número **negativo** se o primeiro deve vir antes,
-**zero** se os dois empatam e **positivo** se o primeiro deve vir depois, a
-mesma convenção do `strcmp` (CPPREFERENCE, s.d.).
+`void *`, que é só o endereço do primeiro byte. Recebe também o número de
+elementos e o `tamanho` de cada um em bytes. Com esses dados ele sabe onde
+começa cada elemento e consegue copiar um por um. O que ele não sabe é qual
+elemento vem antes. Isso você ensina com a **função de comparação**. Ela
+recebe os endereços de dois elementos e devolve um número (CPPREFERENCE,
+s.d.):
 
-A norma do C não diz qual algoritmo o `qsort` usa, e por isso não promete
+1. **negativo**, se o primeiro deve vir antes;
+2. **zero**, se os dois empatam;
+3. **positivo**, se o primeiro deve vir depois.
+
+É a mesma convenção do `strcmp`.
+
+A norma do C não diz qual algoritmo o `qsort` usa. Por isso ele não promete
 estabilidade. Se a ordem dos empatados importa, ponha o desempate dentro da
 própria função de comparação: compare a cidade e, se empatar, compare o
 horário. Essa é uma **chave composta** (assunto 0180) (LINUX MAN-PAGES PROJECT, s.d.). Para
-buscar num vetor ordenado pela mesma função, a `stdlib.h` traz a **`bsearch`**,
-uma busca binária genérica que recebe a mesma função de comparação (CELES;
-RANGEL, 2002).
+buscar num vetor ordenado, a `stdlib.h` traz a **`bsearch`**. Ela é uma busca
+binária genérica e recebe a mesma função de comparação que ordenou o vetor
+(CELES; RANGEL, 2002).
 
 > [!WARNING]
 > `return *(const int *) a - *(const int *) b;` passa nos testes pequenos,
 > mas com sinais opostos e valores grandes (`INT_MAX` e `-5`) a subtração dá
 > **overflow**. Escreva `return (x > y) - (x < y);`.
 
-### Exemplos de uso
+### Exemplo
 
 A planilha de pedidos vem em ordem de horário, e a logística quer agrupar por
-cidade mantendo a ordem de chegada. Um algoritmo estável mantém R1, R3, R6; o
-selection, com trocas de longa distância, entrega R3 antes de R1:
+cidade mantendo a ordem de chegada. Um algoritmo estável mantém R1, R3, R6. O
+selection, com as trocas de longa distância, entrega R3 antes de R1:
 
 <p align="center"><img src="material/0096-ideia.svg" alt="Diagrama da ideia: Comparando: estabilidade, custo e qsort" width="858"></p>
 
@@ -2591,236 +1833,18 @@ O exemplo A192 roda os cinco algoritmos com 1000 números:
 | quick (pivô no fim) | 10.972 | 499.500 | 499.500 |
 
 No aleatório, os O(n log n) fazem umas 50 vezes menos trabalho. No ordenado,
-bubble e insertion fazem uma passada e o quick com pivô no fim cai no pior
-caso.
+bubble e insertion fazem uma passada só. Já o quick com pivô no fim cai no
+pior caso.
 
-A ordem de chegada cabe como desempate na `compara`, então o caminho termina
-no `qsort`:
+A ordem de chegada entra como desempate na `compara`. Por isso o caminho
+termina no `qsort`:
 
 <p align="center"><img src="material/0096-fluxograma.svg" alt="Fluxograma: Comparando: estabilidade, custo e qsort" width="706"></p>
 
-**Exemplo A191 · Duas vitrines do mesmo cardápio com qsort**
+Mais exemplos para rodar:
 
-```c
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-
-typedef struct {
-    char nome[16];
-    double preco;
-    int calorias;
-} Prato;
-
-// o vetor ordenado é de Prato *: o qsort entrega o ENDEREÇO de cada ponteiro
-int por_preco(const void *a, const void *b) {
-    const Prato *p = *(const Prato *const *) a;
-    const Prato *q = *(const Prato *const *) b;
-    return (p->preco > q->preco) - (p->preco < q->preco);
-}
-
-int por_calorias_desc(const void *a, const void *b) {
-    const Prato *p = *(const Prato *const *) a;
-    const Prato *q = *(const Prato *const *) b;
-    if (p->calorias != q->calorias) {
-        return (p->calorias < q->calorias) - (p->calorias > q->calorias);
-    }
-    return strcmp(p->nome, q->nome);        // desempate: nome
-}
-
-void mostra(const char *titulo, Prato *const v[], size_t n) {
-    printf("%s\n", titulo);
-    for (size_t i = 0; i < n; i++) {
-        printf("  %-10s R$ %5.2f %4d kcal\n", v[i]->nome, v[i]->preco, v[i]->calorias);
-    }
-}
-
-int main(void) {
-    Prato cardapio[] = {
-        {"Coxinha", 7.50, 290}, {"Pastel", 9.00, 340}, {"Tapioca", 12.00, 250},
-        {"Esfiha", 6.50, 250}, {"Cuscuz", 15.00, 480},
-    };
-    size_t n = sizeof cardapio / sizeof cardapio[0];
-    Prato *vitrine1[5], *vitrine2[5];
-    for (size_t i = 0; i < n; i++) {
-        vitrine1[i] = vitrine2[i] = &cardapio[i];  // só endereços, nada copiado
-    }
-
-    qsort(vitrine1, n, sizeof vitrine1[0], por_preco);
-    qsort(vitrine2, n, sizeof vitrine2[0], por_calorias_desc);
-
-    mostra("Mais barato primeiro:", vitrine1, n);
-    mostra("Mais calórico primeiro:", vitrine2, n);
-    printf("cardapio[0] continua: %s (cada ponteiro tem %zu bytes, cada Prato %zu)\n",
-           cardapio[0].nome, sizeof vitrine1[0], sizeof cardapio[0]);
-    return 0;
-}
-// Saída (8 e 32 bytes numa máquina de 64 bits comum):
-// Mais barato primeiro:
-//   Esfiha     R$  6.50  250 kcal
-//   Coxinha    R$  7.50  290 kcal
-//   Pastel     R$  9.00  340 kcal
-//   Tapioca    R$ 12.00  250 kcal
-//   Cuscuz     R$ 15.00  480 kcal
-// Mais calórico primeiro:
-//   Cuscuz     R$ 15.00  480 kcal
-//   Pastel     R$  9.00  340 kcal
-//   Coxinha    R$  7.50  290 kcal
-//   Esfiha     R$  6.50  250 kcal
-//   Tapioca    R$ 12.00  250 kcal
-// cardapio[0] continua: Coxinha (cada ponteiro tem 8 bytes, cada Prato 32)
-```
-
-```bash
-gcc ~/LPEDC/material/A191.c -o ~/LPEDC/material/A191 && ~/LPEDC/material/A191
-```
-
-**Exemplo A192 · Cinco algoritmos, a mesma corrida**
-
-```c
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-
-#define N 1000
-
-static long comparacoes;
-
-// toda comparação de elementos passa por aqui e é contada
-static int maior(int a, int b) {
-    comparacoes++;
-    return a > b;
-}
-
-static void troca(int *a, int *b) {
-    int aux = *a;
-    *a = *b;
-    *b = aux;
-}
-
-static void bubble(int v[], int n) {
-    int trocou = 1;
-    for (int p = 1; p < n && trocou; p++) {
-        trocou = 0;
-        for (int j = 0; j < n - p; j++) {
-            if (maior(v[j], v[j + 1])) {
-                troca(&v[j], &v[j + 1]);
-                trocou = 1;
-            }
-        }
-    }
-}
-
-static void selection(int v[], int n) {
-    for (int i = 0; i < n - 1; i++) {
-        int m = i;
-        for (int j = i + 1; j < n; j++) {
-            if (maior(v[m], v[j])) {
-                m = j;
-            }
-        }
-        troca(&v[i], &v[m]);
-    }
-}
-
-static void insertion(int v[], int n) {
-    for (int j = 1; j < n; j++) {
-        int x = v[j], i = j - 1;
-        while (i >= 0 && maior(v[i], x)) {
-            v[i + 1] = v[i];
-            i--;
-        }
-        v[i + 1] = x;
-    }
-}
-
-static void merge_rec(int v[], int w[], int p, int r) {
-    if (r - p < 2) {
-        return;
-    }
-    int q = p + (r - p) / 2;
-    merge_rec(v, w, p, q);
-    merge_rec(v, w, q, r);
-    int i = p, j = q, k = 0;
-    while (i < q && j < r) {
-        w[k++] = maior(v[i], v[j]) ? v[j++] : v[i++];
-    }
-    while (i < q) w[k++] = v[i++];
-    while (j < r) w[k++] = v[j++];
-    memcpy(&v[p], w, (size_t) (r - p) * sizeof v[0]);
-}
-
-static void merge(int v[], int n) {
-    int *w = malloc((size_t) n * sizeof *w);
-    if (w == NULL) {
-        return;
-    }
-    merge_rec(v, w, 0, n);
-    free(w);
-}
-
-static void quick_rec(int v[], int p, int r) {
-    if (p >= r) {
-        return;
-    }
-    int j = p;
-    for (int k = p; k < r; k++) {
-        if (!maior(v[k], v[r])) {      // v[k] <= pivô
-            troca(&v[j], &v[k]);
-            j++;
-        }
-    }
-    troca(&v[j], &v[r]);
-    quick_rec(v, p, j - 1);
-    quick_rec(v, j + 1, r);
-}
-
-static void quick(int v[], int n) {
-    quick_rec(v, 0, n - 1);
-}
-
-// gerador de números próprio: dá a mesma sequência em qualquer máquina
-static unsigned semente = 2024;
-static int sorteia(void) {
-    semente = semente * 1103515245u + 12345u;
-    return (int) ((semente >> 16) % 10000);
-}
-
-int main(void) {
-    static int base[3][N], v[N];
-    for (int i = 0; i < N; i++) {
-        base[0][i] = sorteia();       // aleatório
-        base[1][i] = i;               // já ordenado
-        base[2][i] = N - i;           // invertido
-    }
-    const char *nomes[] = {"bubble", "selection", "insertion", "merge", "quick"};
-    void (*algoritmos[])(int[], int) = {bubble, selection, insertion, merge, quick};
-
-    printf("n = 1000    aleatório   ordenado  invertido\n"); // alinhado à mão: o "ó" ocupa 2 bytes
-    for (int a = 0; a < 5; a++) {
-        printf("%-10s", nomes[a]);
-        for (int c = 0; c < 3; c++) {
-            memcpy(v, base[c], sizeof v);
-            comparacoes = 0;
-            algoritmos[a](v, N);
-            printf(" %10ld", comparacoes);
-        }
-        printf("\n");
-    }
-    return 0;
-}
-// Saída:
-// n = 1000    aleatório   ordenado  invertido
-// bubble         499122        999     499500
-// selection      499500     499500     499500
-// insertion      241308        999     499500
-// merge            8696       4932       5044
-// quick           10972     499500     499500
-```
-
-```bash
-gcc ~/LPEDC/material/A192.c -o ~/LPEDC/material/A192 && ~/LPEDC/material/A192
-```
+- [`A191.c`](material/A191.c): Duas vitrines do mesmo cardápio com qsort
+- [`A192.c`](material/A192.c): Cinco algoritmos, a mesma corrida
 
 ### Exercícios
 
@@ -3694,8 +2718,8 @@ Saída esperada:
 
 ## Desafios do módulo
 
-Problemas para fechar o módulo, misturando os assuntos. Escreva em C e compile
-com o gcc e as flags de estudo.
+Problemas para fechar o módulo, que misturam os assuntos. Escreva em C e
+compile com o gcc e as flags de estudo.
 
 **1. Quantas voltas no pior caso?** Escreva a busca binária com um contador
 de voltas do laço, devolvido por um ponteiro `int *voltas`. Num vetor criado
@@ -3711,13 +2735,15 @@ n = 5000: no máximo 13 voltas
 n = 5000000: no máximo 23 voltas
 ```
 
-O intervalo cai pela metade a cada volta: o máximo é `⌊log₂ n⌋ + 1`. Para
-5.000, 2¹² = 4096 ≤ 5000 < 8192 = 2¹³, então 13 voltas; para 5 milhões,
-2²² ≤ 5.000.000 < 2²³, então 23. Mil vezes mais dados, só 10 voltas a mais.
-Caminho: `ini = 0`, `fim = n - 1`, `(*voltas)++` logo no começo do `while
-(ini <= fim)`, e no `main` um laço `for (int x = -1; x <= 2 * n - 1; x += 2)`
-guardando o maior. Use `meio = ini + (fim - ini) / 2`; com 5 milhões, a
-soma `ini + fim` ainda cabe em `int`, mas o hábito evita o estouro.
+O intervalo cai pela metade a cada volta. Por isso o máximo é `⌊log₂ n⌋ + 1`.
+Para 5.000, 2¹² = 4096 ≤ 5000 < 8192 = 2¹³, então são 13 voltas. Para 5
+milhões, 2²² ≤ 5.000.000 < 2²³, então são 23. Com mil vezes mais dados, são só
+10 voltas a mais. Como fazer: comece com `ini = 0` e `fim = n - 1` e ponha
+`(*voltas)++` logo no começo do `while
+(ini <= fim)`. No `main`, use um laço `for (int x = -1; x <= 2 * n - 1; x += 2)`
+que guarda o maior número de voltas. Use `meio = ini + (fim - ini) / 2`. Com
+5 milhões, a soma `ini + fim` ainda cabe em `int`, mas o hábito evita o
+estouro em vetores maiores.
 
 </details>
 
@@ -3727,11 +2753,12 @@ laço.
 
 <details><summary>Resposta</summary>
 
-Dois índices: `i = 0` no começo e `j = n - 1` no fim. Se `v[i] + v[j]` é
-menor que o alvo, `i++`; se é maior, `j--`; se é igual, achou. Para 34: 3 + 30
-= 33 (i++), 8 + 30 = 38 (j--), 8 + 24 = 32 (i++), 11 + 24 = 35 (j--), 11 + 19
-= 30 (i++), **15 + 19 = 34**. Funciona porque o vetor está ordenado: cada passo
-descarta um elemento que não pode fazer parte de nenhum par.
+Use dois índices: `i = 0` no começo e `j = n - 1` no fim. Se `v[i] + v[j]` é
+menor que o alvo, faça `i++`. Se é maior, faça `j--`. Se é igual, achou. Para
+34: 3 + 30 = 33 (i++), 8 + 30 = 38 (j--), 8 + 24 = 32 (i++), 11 + 24 = 35
+(j--), 11 + 19 = 30 (i++), **15 + 19 = 34**. Isso funciona porque o vetor está
+ordenado. Cada passo descarta um elemento que não pode fazer parte de nenhum
+par.
 
 </details>
 
@@ -3757,10 +2784,10 @@ k = 1000: sequencial  50000000, ordenar + binária  1717000  <- ordenar ganha
 Ordenar compensa a partir de 35 buscas
 ```
 
-Igualando `50.000 k = 1.700.000 + 17 k`, dá `k ≈ 34`: com mais de umas 34
-buscas, ordenar compensa; com milhares, a diferença é enorme; com 1 ou 2,
-ordenar é desperdício. Use `long` nas contas: com `k` acima de uns 43 mil,
-`k * 50000` passa do `INT_MAX`. O `while (ordenar + k * lg >= k * (n /
+Igualando `50.000 k = 1.700.000 + 17 k`, dá `k ≈ 34`. Com mais de umas 34
+buscas, ordenar compensa. Com milhares, a diferença é enorme. Com 1 ou 2,
+ordenar é desperdício. Use `long` nas contas, porque com `k` acima de uns 43
+mil o produto `k * 50000` passa do `INT_MAX`. O `while (ordenar + k * lg >= k * (n /
 2)) k++;` acha o ponto de virada.
 
 </details>
@@ -3772,9 +2799,9 @@ quantos há de cada.
 <details><summary>Resposta</summary>
 
 É a partição de três vias com pivô 1 (a "bandeira holandesa" de Dijkstra),
-com `lt`, `i` e `gt`. 0 vai para a frente (`troca(v[lt], v[i])`, `lt++`,
-`i++`), 2 vai para o fim (`troca(v[i], v[gt])`, `gt--`), 1 fica (`i++`).
-Resultado: `0 0 0 1 1 1 2 2 2`, com n comparações.
+com os índices `lt`, `i` e `gt`. O 0 vai para a frente (`troca(v[lt], v[i])`,
+`lt++`, `i++`). O 2 vai para o fim (`troca(v[i], v[gt])`, `gt--`). O 1 fica
+onde está (`i++`). O resultado é `0 0 0 1 1 1 2 2 2`, com n comparações.
 
 </details>
 
@@ -3783,11 +2810,12 @@ Resultado: `0 0 0 1 1 1 2 2 2`, com n comparações.
 
 <details><summary>Resposta</summary>
 
-**Counting sort**: um laço conta quantas vezes cada nota aparece
-(`contagem[nota]++`); outro laço percorre as notas de 0 a 100 e escreve cada
-uma `contagem[nota]` vezes. São O(n + 101) passos e nenhuma comparação entre
-elementos. Só funciona porque as chaves são inteiros num intervalo pequeno: o
-limite de O(n log n) vale para algoritmos que **comparam**.
+É o **counting sort**. Primeiro, um laço conta quantas vezes cada nota aparece
+(`contagem[nota]++`). Depois, outro laço passa pelas notas de 0 a 100 e
+escreve cada uma `contagem[nota]` vezes. São O(n + 101) passos e nenhuma
+comparação entre elementos. Isso só funciona porque as chaves são inteiros num
+intervalo pequeno. O limite de O(n log n) vale para algoritmos que
+**comparam**.
 
 </details>
 
@@ -3798,10 +2826,10 @@ elementos.
 
 <details><summary>Resposta</summary>
 
-Laço de fora: `for (int b = 1; b < n; b *= 2)`. Laço de dentro:
-`for (int p = 0; p + b < n; p += 2 * b)` intercala `[p, p + b)` com
-`[p + b, min(p + 2b, n))`. O cuidado é o último pedaço, que pode ser menor
-(ou nem existir) quando `n` não é potência de 2. O resultado é
+O laço de fora é `for (int b = 1; b < n; b *= 2)`. O laço de dentro,
+`for (int p = 0; p + b < n; p += 2 * b)`, intercala `[p, p + b)` com
+`[p + b, min(p + 2b, n))`. Tome cuidado com o último pedaço: ele pode ser
+menor (ou nem existir) quando `n` não é potência de 2. O resultado é
 `7 12 18 26 33 41 52 60`.
 
 </details>
@@ -3814,10 +2842,10 @@ antes e depois.
 <details><summary>Resposta</summary>
 
 Antes, com o pivô no fim, a profundidade chega a 9.999. Depois, cada chamada
-recursiva recebe no máximo metade do pedaço atual, então a profundidade fica
-abaixo de `log₂ 10.000 ≈ 14`. As comparações continuam O(n²) nesse caso: o
-truque protege a **pilha**, não o tempo. Para o tempo, mude o pivô (meio ou
-mediana de três).
+recursiva recebe no máximo metade do pedaço atual. Por isso a profundidade
+fica abaixo de `log₂ 10.000 ≈ 14`. As comparações continuam O(n²) nesse caso,
+porque o truque protege a **pilha**, não o tempo. Para melhorar o tempo, mude
+o pivô (meio ou mediana de três).
 
 </details>
 
@@ -3827,10 +2855,10 @@ teste `L = 1, 8, 16, 32` num vetor aleatório de 10.000.
 
 <details><summary>Resposta</summary>
 
-As comparações quase não mudam (às vezes até sobem um pouco), mas o tempo de
-relógio costuma cair, com o melhor valor em geral entre 8 e 32: o insertion
-não tem recursão nem chamadas, e pedaços pequenos cabem inteiros no cache. As
-bibliotecas de verdade fazem isso.
+As comparações quase não mudam (às vezes até sobem um pouco). Mas o tempo de
+relógio costuma cair, e o melhor valor de `L` fica em geral entre 8 e 32. O
+motivo: o insertion não tem recursão nem chamadas de função, e pedaços
+pequenos cabem inteiros no cache. As bibliotecas de verdade fazem isso.
 
 </details>
 
@@ -3840,9 +2868,9 @@ preços sem criar um vetor novo.
 
 <details><summary>Resposta</summary>
 
-Faça a intercalação **sem gravar**: avance os dois índices como no merge,
-contando quantos elementos já "saíram", e pare no 6º (o do meio de 11). A
-sequência é 9, 12, 25, 30, 41, **45**: a mediana é **45**, com O(n) passos e
+Faça a intercalação **sem gravar**. Avance os dois índices como no merge e
+conte quantos elementos já "saíram". Pare no 6º, que é o do meio de 11. A
+sequência é 9, 12, 25, 30, 41, **45**. A mediana é **45**, com O(n) passos e
 O(1) de memória.
 
 </details>
@@ -3863,12 +2891,12 @@ devolve 0 com números diferentes. Depois ordene `52 18 33 7 41 26 60 12` com
 60 52 41 33 26 18 12 7
 ```
 
-A errada devolve só 0 ou 1, nunca negativo: quando `a > b`, ela diz à
-`qsort` que empatam. O contrato fica inconsistente (se `a` empata com `b` e
-`b` empata com `c`, `a` deveria empatar com `c`), e o resultado depende de
-como a biblioteca implementa o `qsort`: pode sair certo num computador e
-errado em outro. Por isso o teste olha a **compara**, não só o vetor
-ordenado. A certa é `int x = *(const int *) a, y = *(const int *) b; return
+A errada devolve só 0 ou 1, nunca negativo. Quando `a > b`, ela diz ao
+`qsort` que os dois empatam. Com isso o contrato fica inconsistente: se `a`
+empata com `b` e `b` empata com `c`, `a` deveria empatar com `c`. O resultado
+passa a depender de como a biblioteca implementa o `qsort`, e pode sair certo
+num computador e errado em outro. Por isso o teste olha a **compara**, não só
+o vetor ordenado. A certa é `int x = *(const int *) a, y = *(const int *) b; return
 (x < y) - (x > y);`, que devolve -1, 0 ou 1 sem risco de estouro.
 
 </details>
@@ -3899,7 +2927,7 @@ Se você tem que implementar um algoritmo de ordenação que tem um tempo de exe
 
 <details><summary>Gabarito</summary>
 
-**B.** Heapsort faz O(n log n) em qualquer entrada; o Quicksort varia (pior caso O(n²)). Assunto 0096.
+**B.** O Heapsort faz O(n log n) em qualquer entrada. O Quicksort varia com a entrada, e o pior caso dele é O(n²). Assunto 0096.
 
 </details>
 
@@ -3948,7 +2976,7 @@ Marque a alternativa correta dentre as afirmações abaixo:
 
 <details><summary>Gabarito</summary>
 
-**B.** É a letra oficial. A banca trata `tm` como o índice do último elemento: assim o Quadro I percorre o vetor de trás para a frente e acerta. O Quadro II usa `aux[x]` num ponteiro de nó, como se a lista fosse vetor, e erra. Se `tm` fosse o tamanho, o I leria `v[tm]` fora do vetor e a resposta seria a D. Assunto 0089.
+**B.** É a letra oficial. A banca trata `tm` como o índice do último elemento. Assim o Quadro I passa pelo vetor de trás para a frente e acerta. O Quadro II usa `aux[x]` num ponteiro de nó, como se a lista fosse um vetor, e erra. Se `tm` fosse o tamanho, o Quadro I leria `v[tm]`, fora do vetor, e a resposta seria a D. Assunto 0089.
 
 </details>
 
@@ -3970,7 +2998,7 @@ Sobre as afirmações, sabe-se que:
 
 <details><summary>Gabarito</summary>
 
-**B.** I é falsa (a binária exige vetor ordenado), II e III são verdadeiras. Assunto 0089.
+**B.** A I é falsa, porque a busca binária só funciona em vetor ordenado. A II e a III são verdadeiras. Assunto 0089.
 
 </details>
 
@@ -3990,7 +3018,7 @@ Considerando-se que o vetor tem sua primeira posição contada como 0 (zero), a 
 
 <details><summary>Gabarito</summary>
 
-**C.** O menor é 1, na posição 6, que troca com a posição 0. Assunto 0092.
+**C.** O menor é o 1, que está na posição 6. Ele troca com a posição 0. Assunto 0092.
 
 </details>
 
@@ -4017,7 +3045,7 @@ Sobre as afirmações, sabe-se que:
 
 <details><summary>Gabarito</summary>
 
-**D.** I verdadeira (inserção faz ~n comparações em quase ordenado, seleção sempre n(n-1)/2); II verdadeira (radix de 1 dígito, ~n+10 passos contra ~n log n); III falsa. Assunto 0093.
+**D.** A I é verdadeira: num vetor quase ordenado a inserção faz ~n comparações, e a seleção faz sempre n(n-1)/2. A II é verdadeira: o radix com chaves de 1 dígito faz ~n+10 passos, contra ~n log n do mergesort. A III é falsa. Assunto 0093.
 
 </details>
 
@@ -4033,7 +3061,7 @@ Seja um vetor de inteiros com 400 elementos distintos ordenados em ordem crescen
 
 <details><summary>Gabarito</summary>
 
-**A.** ⌊log2 400⌋+1 = 9; conferido em C (máximo de 9 iterações). Assunto 0090.
+**A.** O máximo é ⌊log2 400⌋+1 = 9. Conferido em C: nenhuma busca passa de 9 iterações. Assunto 0090.
 
 </details>
 
@@ -4053,7 +3081,7 @@ Considerando-se que o vetor tem sua primeira posição contada como 0 (zero), a 
 
 <details><summary>Gabarito</summary>
 
-**C.** 1ª troca 0 e 6 (vira 1 5 5 3 17 2 4 22); 2ª troca 1 e 5 (o 2). Conferido em C. Assunto 0092.
+**C.** A 1ª troca é entre as posições 0 e 6, e o vetor vira 1 5 5 3 17 2 4 22. A 2ª troca é entre as posições 1 e 5, onde está o 2. Conferido em C. Assunto 0092.
 
 </details>
 
@@ -4076,7 +3104,7 @@ Marque a alternativa que indica TODAS as afirmações INCORRETAS feitas:
 
 <details><summary>Gabarito</summary>
 
-**B.** Incorretas: I (Quick não é estável), III (Heap usa O(1) extra), IV (Insertion depende da ordem). Assunto 0096.
+**B.** Estão incorretas a I (o Quick não é estável), a III (o Heap usa O(1) de espaço extra) e a IV (o Insertion depende da ordem da entrada). Assunto 0096.
 
 </details>
 
@@ -4125,7 +3153,7 @@ Marque a alternativa correta dentre as afirmações abaixo:
 
 <details><summary>Gabarito</summary>
 
-**E.** É a letra oficial. O Quadro I devolve 0 quando acha a chave e 1 quando não acha, o contrário do prometido. O Quadro II usa `aux[x]` na lista e devolve `x` no lugar de `cont`. Nenhum cumpre a tarefa, e o erro do I é de lógica, não de memória (a banca trata `tm` como índice do último elemento), o que derruba a D. Assunto 0089.
+**E.** É a letra oficial. O Quadro I devolve 0 quando acha a chave e 1 quando não acha, o contrário do prometido. O Quadro II usa `aux[x]` na lista e devolve `x` no lugar de `cont`. Nenhum dos dois cumpre a tarefa. O erro do Quadro I é de lógica, não de memória, porque a banca trata `tm` como o índice do último elemento. Por isso a D também não serve. Assunto 0089.
 
 </details>
 
@@ -4142,7 +3170,7 @@ Qual dos algoritmos abaixo apresenta o menor custo (em termos de número movimen
 
 <details><summary>Gabarito</summary>
 
-**D.** Seleção faz no máximo n-1 trocas; heap e merge movem O(n log n). Assunto 0092.
+**D.** A seleção faz no máximo n-1 trocas. O heap e o merge movem O(n log n) elementos. Assunto 0092.
 
 </details>
 
@@ -4164,7 +3192,7 @@ Pode-se dizer que:
 
 <details><summary>Gabarito</summary>
 
-**C.** I falsa (sequencial vale em ordenado), II falsa (busca em vetor ordenado é O(log n)), III verdadeira (varredura O(n)). Assunto 0089.
+**C.** A I é falsa: a busca sequencial também funciona em vetor ordenado. A II é falsa: a busca em vetor ordenado é O(log n), não constante. A III é verdadeira: uma varredura O(n) acha o maior. Assunto 0089.
 
 </details>
 
@@ -4181,7 +3209,7 @@ Considerando um array R que contém 1.000.000 de chaves ordenadas, assinale o n�
 
 <details><summary>Gabarito</summary>
 
-**B.** ⌊log2 1.000.000⌋+1 = 20. Assunto 0090.
+**B.** O máximo é ⌊log2 1.000.000⌋+1 = 20. Assunto 0090.
 
 </details>
 
@@ -4197,7 +3225,7 @@ Qual dos algoritmos abaixo apresenta o menor custo (em termos de número compara
 
 <details><summary>Gabarito</summary>
 
-**C.** Inserção faz cerca de n comparações; heap e quick fazem n log n ou pior; seleção, n². Assunto 0093.
+**C.** A inserção faz cerca de n comparações nesse vetor. O heap e o quick fazem n log n ou pior. A seleção faz n². Assunto 0093.
 
 </details>
 
@@ -4219,7 +3247,7 @@ Marque a alternativa CORRETA:
 
 <details><summary>Gabarito</summary>
 
-**B.** I falsa (pior caso n), II verdadeira, III falsa (mesma contagem). Assunto 0089.
+**B.** A I é falsa: no pior caso a busca faz n operações. A II é verdadeira. A III é falsa: nas duas estruturas a contagem é a mesma. Assunto 0089.
 
 </details>
 
@@ -4239,7 +3267,7 @@ Qual das seguintes afirmações está CORRETA sobre a fase de partição?
 
 <details><summary>Gabarito</summary>
 
-**A.** 18 (índice 3) e 13 (índice 4) separam maiores à esquerda e menores à direita. Assunto 0095.
+**A.** Tanto o 18 (índice 3) quanto o 13 (índice 4) têm só maiores à esquerda e só menores à direita. Qualquer um dos dois pode ter sido o pivô. Assunto 0095.
 
 </details>
 
@@ -4255,7 +3283,7 @@ Dois vetores ordenados, contendo, cada um deles, N números inteiros, precisam s
 
 <details><summary>Gabarito</summary>
 
-**C.** Intercalar dois vetores ordenados copia 2N elementos, então O(N) mesmo no melhor caso. Assunto 0094.
+**C.** Intercalar dois vetores ordenados copia 2N elementos. Por isso o custo é O(N) mesmo no melhor caso. Assunto 0094.
 
 </details>
 
@@ -4273,7 +3301,7 @@ Considere o vetor ordenado abaixo e indique quais os valores serão comparados c
 
 <details><summary>Gabarito</summary>
 
-**E.** A posição do meio (índice 4) já vale 20: uma única comparação. Assunto 0090.
+**E.** A posição do meio (índice 4) já tem o 20. A busca faz uma única comparação. Assunto 0090.
 
 </details>
 
@@ -4293,7 +3321,7 @@ III) Supera a busca sequencial quando o vetor é grande, por exemplo com mais qu
 
 <details><summary>Gabarito</summary>
 
-**D.** As três são verdadeiras (ordenado, no máximo log2 n + 1 comparações, supera a sequencial em n grande). Assunto 0090.
+**D.** As três são verdadeiras: a busca binária só vale em vetor ordenado, faz no máximo log2 n + 1 comparações e ganha da sequencial quando n é grande. Assunto 0090.
 
 </details>
 
@@ -4333,7 +3361,7 @@ Marque a alternativa CORRETA. O método de ordenação QuickSort (ordenação r�
 
 <details><summary>Gabarito</summary>
 
-**D.** No pior caso a pilha de recursão do quicksort chega a O(n). Assunto 0095.
+**D.** No pior caso, a pilha de recursão do quicksort chega a O(n). Assunto 0095.
 
 </details>
 
@@ -4349,7 +3377,7 @@ Sabendo que o algoritmo Quick Sort classifica os elementos em ordem crescente us
 
 <details><summary>Gabarito</summary>
 
-**A.** Com pivô no primeiro, a entrada já ordenada é o pior caso: 21 comparações contra 11 a 12 nas outras (rodado em C). Assunto 0095.
+**A.** Com o pivô no primeiro elemento, a entrada já ordenada é o pior caso. Ela faz 21 comparações, contra 11 a 12 nas outras (rodado em C). Assunto 0095.
 
 </details>
 
@@ -4365,7 +3393,7 @@ Dada a seguinte entrada (34, 8, 64, 51, 32, 21) e empregando o algoritmo Inserti
 
 <details><summary>Gabarito</summary>
 
-**D.** Após a 1ª rodada: 8 34 64 51 32 21; a 2ª insere o 64 sem mover nada. Assunto 0093.
+**D.** Depois da 1ª rodada o vetor é 8 34 64 51 32 21. A 2ª rodada insere o 64 sem mover nada. Assunto 0093.
 
 </details>
 
@@ -4381,7 +3409,7 @@ Qual das afirmações abaixo sobre Insertion Sort está CORRETA?
 
 <details><summary>Gabarito</summary>
 
-**A.** Insertion sort em vetor já ordenado roda em Θ(N). Assunto 0093.
+**A.** Num vetor já ordenado, o insertion sort roda em Θ(N). Assunto 0093.
 
 </details>
 
@@ -4397,7 +3425,7 @@ Considere um vetor com 25 elementos (posição 0 até a posição 24) que repres
 
 <details><summary>Gabarito</summary>
 
-**C.** Posições examinadas: 12, 18, 15, 13, 14 = 5. Assunto 0090.
+**C.** A busca examina as posições 12, 18, 15, 13 e 14. São 5 itens. Assunto 0090.
 
 </details>
 
@@ -4413,7 +3441,7 @@ Qual dos seguintes algoritmos apresenta tempo O(n) quando ordenando um vetor com
 
 <details><summary>Gabarito</summary>
 
-**B.** Insertion sort faz n-1 comparações em entrada ordenada ou igual. Assunto 0093.
+**B.** O insertion sort faz n-1 comparações quando a entrada já está ordenada ou tem todos os elementos iguais. Assunto 0093.
 
 </details>
 
@@ -4429,7 +3457,7 @@ Suponha que, no pior caso, um algoritmo Merge Sort leve 30 segundos para ordenar
 
 <details><summary>Gabarito</summary>
 
-**C.** c·n·log n: 64 x 6 = 384 ↔ 30 s; 360 s dá n·log n = 4608, que é 512 x 9. Assunto 0094.
+**C.** O tempo é c·n·log n. Para n = 64, n·log n = 64 x 6 = 384, e isso leva 30 s. Em 360 s cabe n·log n = 4608, que é 512 x 9. Assunto 0094.
 
 </details>
 
@@ -4445,7 +3473,7 @@ Considere que os seguintes elementos {5,4,3,2,1} foram inseridos nesta ordem em 
 
 <details><summary>Gabarito</summary>
 
-**A.** Cada rodada insere o próximo elemento: 4 5 3 2 1, 3 4 5 2 1, 2 3 4 5 1, 1 2 3 4 5. Assunto 0093.
+**A.** Cada rodada insere o próximo elemento no lugar: 4 5 3 2 1, 3 4 5 2 1, 2 3 4 5 1, 1 2 3 4 5. Assunto 0093.
 
 </details>
 

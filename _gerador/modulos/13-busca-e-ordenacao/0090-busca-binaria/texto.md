@@ -2,26 +2,30 @@
 
 No jogo "pensei num número de 1 a 100", quem chuta 1, 2, 3 e assim por diante
 pode precisar de 100 tentativas. Quem chuta 50, ouve "menor", chuta 25, ouve
-"maior", chuta 37, acerta em no máximo 7. A diferença é que cada resposta
+"maior", chuta 37, acerta em no máximo 7. Isso acontece porque cada resposta
 "maior" ou "menor" descarta metade dos números que ainda eram possíveis. A
-busca sequencial do assunto 0089 não aproveita nada disso, porque olhar um elemento
+busca sequencial do assunto 0089 não aproveita isso, porque olhar um elemento
 não diz nada sobre os outros. Num vetor **ordenado**, diz.
 
 A **busca binária** é esse jogo num vetor ordenado. Você olha a gaveta do
-meio. Se ela tem a chave, acabou. Se a chave é maior que o valor do meio, ela
-só pode estar à direita, e a metade esquerda é descartada. Se é menor, a
-direita é descartada. Cada comparação joga fora metade do que sobrou
-(ZIVIANI, 2010, cap. 5).
+meio e decide:
 
-O código guarda o pedaço que ainda pode conter a chave entre dois índices,
-`ini` e `fim`, com os dois extremos incluídos. Essa frase vira um
-**invariante**, a afirmação que o assunto 0073 ensinou a manter verdadeira em
-toda volta do laço: "se `x` está no vetor, está em `v[ini..fim]`". No começo,
-`ini` vale 0 e `fim` vale `n - 1`, e o invariante vale porque o pedaço é o
-vetor inteiro. A cada volta, um dos extremos pula para depois do meio, e o
-invariante continua valendo. Quando `ini` passa de `fim`, o pedaço está vazio,
-e o invariante garante que a chave não está no vetor: a resposta é `-1`
-(FEOFILOFF, 2009).
+1. Se ela tem a chave, acabou.
+2. Se a chave é maior que o valor do meio, ela só pode estar à direita. A
+   metade esquerda é descartada.
+3. Se a chave é menor, ela só pode estar à esquerda. A metade direita é
+   descartada.
+
+Cada comparação joga fora metade do que sobrou (ZIVIANI, 2010, cap. 5).
+
+O código marca o pedaço que ainda pode ter a chave com dois índices, `ini` e
+`fim`. As duas pontas fazem parte do pedaço. Daí sai um **invariante**, que é
+a afirmação que você mantém verdadeira em toda volta do laço (assunto 0073):
+"se `x` está no vetor, está em `v[ini..fim]`". No começo, `ini` vale 0 e `fim`
+vale `n - 1`. O invariante vale porque o pedaço é o vetor inteiro. A cada
+volta, uma das pontas pula para depois do meio, e o invariante continua
+valendo. Quando `ini` passa de `fim`, o pedaço está vazio. Então o invariante
+garante que a chave não está no vetor, e a resposta é `-1` (FEOFILOFF, 2009).
 
 ```c
 while (ini <= fim) {
@@ -33,20 +37,21 @@ while (ini <= fim) {
 return -1;
 ```
 
-O ganho aparece no custo. Com 15 elementos, o pedaço passa por 15, 7, 3 e 1:
-no máximo **4** voltas. Com um milhão de elementos, 20 voltas. No pior caso a
-busca faz ⌊log₂ n⌋ + 1 voltas, e na notação do assunto 0072 isso é **O(log n)**
-(ZIVIANI, 2010, cap. 5). Dobrar o vetor custa só uma volta a mais, enquanto na
-busca sequencial dobrar o vetor dobra o trabalho.
+O ganho está no custo. Com 15 elementos, o pedaço passa por 15, 7, 3 e 1:
+no máximo **4** voltas. Com um milhão de elementos, são 20 voltas. No pior
+caso a busca faz ⌊log₂ n⌋ + 1 voltas, porque esse é o número de vezes que dá
+para cortar `n` ao meio. Na notação do assunto 0072 isso é **O(log n)**
+(ZIVIANI, 2010, cap. 5). Dobrar o vetor custa só uma volta a mais. Na busca
+sequencial, dobrar o vetor dobra o trabalho.
 
 O preço é a pré-condição: o vetor tem de estar ordenado. Num vetor bagunçado,
-a busca binária não trava nem dá erro, ela só responde errado, e sem avisar
+a busca binária não trava nem dá erro. Ela só responde errado, e sem avisar
 (FEOFILOFF, 2009). Se o vetor muda o tempo todo, manter a ordem pode custar
-mais que a economia na busca; os assuntos 0091 a 0096 tratam de como ordenar.
+mais que a economia na busca. Os assuntos 0091 a 0096 tratam de como ordenar.
 
-Repare na conta do meio. A forma `(ini + fim) / 2` parece natural, mas a soma
-pode passar de `INT_MAX`, o maior `int`, em vetores com mais de um bilhão de
-elementos, e o resultado vira um índice negativo. A forma
+Cuidado com a conta do meio. A forma `(ini + fim) / 2` parece natural. Mas em
+vetores com mais de um bilhão de elementos a soma pode passar de `INT_MAX`, o
+maior `int`. Aí o resultado vira um índice negativo. A forma
 `ini + (fim - ini) / 2` dá o mesmo meio sem nunca somar dois índices grandes.
 Esse bug ficou anos escondido em bibliotecas usadas no mundo todo (BLOCH,
 2006).
@@ -60,8 +65,8 @@ Esse bug ficou anos escondido em bibliotecas usadas no mundo todo (BLOCH,
 {{exemplo}}
 
 O catálogo do atacadão tem 15 códigos em ordem e você procura o 216. O meio
-(índice 7) tem 189, menor: a esquerda sai. O novo meio (11) tem 245, maior: a
-direita sai. Na terceira volta, o meio (9) é o 216:
+(índice 7) tem 189, que é menor: a esquerda sai. O novo meio (11) tem 245, que
+é maior: a direita sai. Na terceira volta, o meio (9) é o 216:
 
 {{ideia}}
 
@@ -133,7 +138,7 @@ A busca por 150, que não está no catálogo:
 
 O `ini = 4` final é a posição em que o 150 **deveria** entrar (exemplo A180).
 
-Três perguntas por volta, e cada volta mexe em `ini` **ou** em `fim`, nunca
-nos dois:
+O laço faz três perguntas por volta. Cada volta mexe em `ini` **ou** em `fim`,
+nunca nos dois:
 
 {{fluxograma}}

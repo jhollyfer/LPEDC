@@ -2,36 +2,40 @@
 
 Três alunos cancelaram o plano, e as matrículas 30, 40 e 20 precisam sair da
 árvore. Inserir foi fácil porque todo nó novo entra como folha e ninguém muda
-de lugar. Remover é mais delicado: o nó que sai pode ter filhos, e depois da
+de lugar. Remover dá mais trabalho. O nó que sai pode ter filhos, e depois da
 remoção a regra da BST do assunto 0099 precisa continuar valendo em todo nó.
 
-O primeiro passo é a busca de sempre, que acha o nó. O que fazer com ele
-depende de **quantos filhos** ele tem, e são três casos (TENENBAUM; LANGSAM;
+Primeiro você faz a busca de sempre, que acha o nó. O que fazer com ele
+depende de **quantos filhos** ele tem. São três casos (TENENBAUM; LANGSAM;
 AUGENSTEIN, 1995, cap. 7). Se o nó é uma **folha**, você libera o nó e o pai
 passa a apontar para `NULL`. Se o nó tem **um filho**, esse filho sobe para o
 lugar dele: o avô passa a apontar direto para o neto e "pula" o nó removido.
 A regra continua valendo, porque o filho e tudo abaixo dele já estavam do
-lado certo do avô.
+lado certo do avô. O terceiro caso, o nó com dois filhos, vem logo abaixo.
 
 Os dois primeiros casos cabem num código só. A regra é "o filho que existe
-sobe", e na folha esse filho é `NULL`, então o pai passa a apontar para
-`NULL` sem nenhum teste extra (CORMEN et al., 2024, cap. 12).
+sobe". Na folha, esse filho é `NULL`. Então o pai passa a apontar para `NULL`
+sem nenhum teste a mais (CORMEN et al., 2024, cap. 12).
 
 O caso difícil é o nó com **dois filhos**. Não dá para subir os dois, porque o
 pai só tem um ponteiro para aquele lugar. A saída é procurar outro nó que
-possa ocupar a posição: alguém maior que tudo à esquerda e menor que tudo à
+possa ficar na posição: um nó maior que tudo à esquerda e menor que tudo à
 direita. O candidato natural é o **sucessor**, a menor chave da subárvore
-direita, que o assunto 0099 definiu como o nó logo depois na em ordem (CORMEN
-et al., 2024, cap. 12). Para achá-lo, desça **uma vez à direita** e depois **à
-esquerda até não dar mais**.
+direita. O assunto 0099 definiu o sucessor como o nó que vem logo depois na
+em ordem (CORMEN et al., 2024, cap. 12). Para achar o sucessor, desça **uma
+vez à direita** e depois **à esquerda até não dar mais**.
 
-O sucessor tem uma propriedade que salva a remoção: ele **não tem filho
-esquerdo**, porque se tivesse, esse filho seria menor e o sucessor seria ele.
-Então você copia a chave do sucessor para o nó que ia sair e remove o
-sucessor da subárvore direita, e essa segunda remoção sempre cai num dos
-casos fáceis. Usar o **antecessor**, a maior chave da subárvore esquerda,
-funciona do mesmo jeito, mas a árvore final sai diferente; este TAD usa o
-sucessor, como o Cormen (FEOFILOFF, 2009).
+O sucessor **não tem filho esquerdo**, e é isso que faz a remoção dar certo.
+Se ele tivesse um filho esquerdo, esse filho seria menor, e o sucessor seria
+o filho. A remoção com dois filhos fica assim:
+
+1. Você copia a chave do sucessor para o nó que ia sair.
+2. Você remove o sucessor da subárvore direita. Essa segunda remoção sempre
+   cai num dos casos fáceis.
+
+Usar o **antecessor**, a maior chave da subárvore esquerda, funciona do mesmo
+jeito, mas a árvore final sai diferente. Este TAD usa o sucessor, como o
+Cormen (FEOFILOFF, 2009).
 
 | Caso | O que fazer | No exemplo |
 | --- | --- | --- |
@@ -39,12 +43,12 @@ sucessor, como o Cormen (FEOFILOFF, 2009).
 | **um filho** | o filho sobe para o lugar dele; o avô "pula" o nó | remover o 40: o 45 sobe |
 | **dois filhos** | troca pelo **sucessor** e remove o sucessor | remover o 30: o 35 assume |
 
-O código segue o molde da inserção: a função devolve a raiz da subárvore
-depois da remoção, o pai faz `r->esq = bst_remove(r->esq, chave)` e o cliente
+O código segue o molde da inserção. A função devolve a raiz da subárvore
+depois da remoção. O pai faz `r->esq = bst_remove(r->esq, chave)`. O cliente
 faz `raiz = bst_remove(raiz, ...)`, porque a própria raiz pode sair. O custo é
 o da descida, **O(altura)** (CELES; RANGEL, 2002). Copiar só a chave basta
 quando o nó guarda um `int`. Com uma `struct` grande, compensa religar os
-ponteiros em vez de copiar dados, e é isso que o procedimento `TRANSPLANT` do
+ponteiros em vez de copiar dados. É isso que o procedimento `TRANSPLANT` do
 Cormen faz.
 
 > [!WARNING]
@@ -55,8 +59,8 @@ Cormen faz.
 {{exemplo}}
 
 Três alunos cancelaram o plano, e as matrículas 30, 40 e 20 saem. O 30 tem
-dois filhos: o sucessor fica à direita (40) e depois à esquerda (35). O 35
-ocupa o lugar do 30, e o 35 de baixo, que era folha, sai:
+dois filhos. Para achar o sucessor, você desce à direita (40) e depois à
+esquerda (35). O 35 fica no lugar do 30, e o 35 de baixo, que era folha, sai:
 
 {{ideia}}
 
@@ -89,7 +93,7 @@ No *bst_remove(No *r, int chave) {
 }
 ```
 
-O cliente remove as três matrículas e mostra a pré-ordem, que revela a
+O cliente remove as três matrículas e mostra a pré-ordem. Ela deixa ver a
 **forma** da árvore (a em ordem sairia sempre crescente):
 
 ```c
@@ -139,7 +143,7 @@ int main(void) {
 // Remove 99   pré: 50 35 45 70 60 80
 ```
 
-O caminho verde é a chamada que encontra o 30: cai no caso de dois filhos,
-copia o 35 e faz uma **segunda remoção**, do 35, que termina no caso fácil:
+O caminho verde é a chamada que encontra o 30. Ela cai no caso de dois filhos,
+copia o 35 e faz uma **segunda remoção**, a do 35, que termina no caso fácil:
 
 {{fluxograma}}

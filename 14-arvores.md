@@ -16,10 +16,11 @@
 > - [ ] Enfrentar os desafios do módulo
 > - [ ] Chefão: resolver as questões de prova do módulo sem consultar
 
-Árvores guardam hierarquias e buscam descendo um caminho. O módulo cobre
-árvore binária e percursos, BST (busca, inserção, remoção), AVL, heap e
-heapsort. Usa recursão, `malloc`, TAD, a fila e a busca binária (assuntos
-0032, 0054, 0074, 0085 e 0090). O módulo 15 troca a árvore pela tabela hash.
+Uma árvore guarda dados em hierarquia, e a busca nela desce por um caminho só.
+O módulo traz a árvore binária e os percursos, a BST (busca, inserção e
+remoção), a AVL, o heap e o heapsort. Você precisa de recursão, `malloc`, TAD,
+fila e busca binária (assuntos 0032, 0054, 0074, 0085 e 0090). O módulo 15
+troca a árvore pela tabela hash.
 
 ## O que você vai aprender
 
@@ -36,9 +37,10 @@ heapsort. Usa recursão, `malloc`, TAD, a fila e a busca binária (assuntos
 ## Antes de começar
 
 Do assunto 0098 em diante, cada assunto tem um TAD na pasta (`arvore.h`, `bst.h`,
-`avl.h`, `heap.h`, `cadastro.h`); abra também o `.c`, que tem o algoritmo. Nos
-desenhos, aresta verde é o caminho da busca e nó vermelho é o que sai ou está
-desequilibrado. Desenhe no papel e use a saída para conferir.
+`avl.h`, `heap.h`, `cadastro.h`). Abra também o `.c`, porque é nele que está o
+algoritmo. Nos desenhos, a aresta verde é o caminho da busca. O nó vermelho é
+o que sai ou o que está desequilibrado. Desenhe no papel e use a saída do
+programa para conferir.
 
 O comando compila junto o `.c` de apoio da pasta (como `bst.c`):
 
@@ -62,7 +64,7 @@ gcc ~/LPEDC/material/A197.c ~/LPEDC/material/0099-bst.c -o ~/LPEDC/material/A197
 ---
 
 > [!NOTE]
-> Cada assunto é um capítulo: **Conceito** (a explicação), **Exemplos de uso** (programas que compilam sozinhos: rode com o comando abaixo de cada um e compare com a saída no fim do código) e **Exercícios** (cada um é um arquivo em `material/` com o esqueleto, as dicas e o espaço para a resposta; resoluções em `_respostas/14-arvores/`).
+> Cada assunto tem três partes: **Conceito** (a explicação), **Exemplo** (um programa que compila sozinho: rode e compare com a saída no fim do código) e **Exercícios** (cada um é um arquivo em `material/` com o esqueleto e o espaço para a resposta; resoluções em `_respostas/14-arvores/`).
 
 ## 0097 · Árvores
 
@@ -70,22 +72,21 @@ gcc ~/LPEDC/material/A197.c ~/LPEDC/material/0099-bst.c -o ~/LPEDC/material/A197
 
 No gerenciador de arquivos, a pasta `casa` tem `fotos`, `contas` e `musica`.
 `fotos` tem `praia` e `natal`. `contas` tem `agua` e `luz`, e `luz` tem a
-pasta `2025`. Tente guardar isso numa lista, numa pilha ou numa fila e você
-esbarra no mesmo problema: todas elas põem um elemento depois do outro, numa
-linha. Uma pasta tem **várias** subpastas, e cada subpasta pode ter as suas.
-Falta uma estrutura que se ramifique.
+pasta `2025`. Uma lista, uma pilha ou uma fila não conseguem guardar isso,
+porque todas põem um elemento depois do outro, numa linha. Uma pasta tem
+**várias** subpastas, e cada subpasta pode ter as suas. Você precisa de uma
+estrutura que se ramifique.
 
-Essa forma de "um em cima, vários embaixo" é a **árvore**: uma estrutura em
-que cada elemento tem um único elemento acima dele, exceto o primeiro, e pode
-ter vários abaixo (TENENBAUM; LANGSAM; AUGENSTEIN, 1995, cap. 5). O
-organograma de uma empresa e o sumário de um livro têm essa forma. Na
-computação, a árvore se desenha de cabeça para baixo: a origem fica no alto e
-os galhos descem.
+Essa forma de "um em cima, vários embaixo" é a **árvore**. Nela, cada elemento
+tem um único elemento acima dele, menos o primeiro, e pode ter vários abaixo
+(TENENBAUM; LANGSAM; AUGENSTEIN, 1995, cap. 5). O organograma de uma empresa e
+o sumário de um livro têm essa forma. Na computação, a árvore é desenhada de
+cabeça para baixo: a origem fica no alto e os galhos descem.
 
-O vocabulário vem dessa imagem e da árvore genealógica. Cada elemento é um
-**nó**, e a ligação entre dois nós é uma **aresta**. O nó do topo, o único sem
-ninguém acima, é a **raiz**; nas pastas, é `casa`. Um nó é **pai** dos nós
-ligados logo abaixo dele, que são seus **filhos**, e filhos do mesmo pai são
+Os nomes vêm dessa imagem e da árvore genealógica. Cada elemento é um **nó**,
+e a ligação entre dois nós é uma **aresta**. O nó do topo, o único sem ninguém
+acima, é a **raiz**. Nas pastas, a raiz é `casa`. Um nó é **pai** dos nós
+ligados logo abaixo dele, que são os seus **filhos**. Filhos do mesmo pai são
 **irmãos**. Um nó sem filhos é uma **folha**. Um nó junto com tudo que está
 abaixo dele forma uma **subárvore**. O **grau** de um nó é quantos filhos ele
 tem, e o grau da árvore é o maior grau entre os nós. A tabela aplica cada
@@ -102,7 +103,7 @@ termo às pastas:
 | **grau** | quantos filhos o nó tem; o da árvore é o maior deles | `casa` tem grau 3 |
 
 Duas medidas dizem onde um nó está. A **profundidade**, também chamada de
-**nível**, é o número de arestas entre o nó e a raiz: `casa` tem profundidade
+**nível**, é o número de arestas entre o nó e a raiz. `casa` tem profundidade
 0, `contas` tem 1 e `luz` tem 2 (CELES; RANGEL, 2002). A **altura** olha para
 baixo: é o número de arestas do caminho mais longo entre o nó e uma folha. A
 altura da árvore é a altura da raiz. Nesta convenção, que conta arestas, a
@@ -111,25 +112,26 @@ das pastas tem altura 3, pelo caminho `casa`, `contas`, `luz`, `2025`.
 
 A definição que mais ajuda a programar é **recursiva**: uma árvore é um nó, a
 raiz, com zero ou mais árvores penduradas embaixo dele (FEOFILOFF, 2009). Cada
-filho da raiz é, ele mesmo, a raiz de uma árvore menor. Por isso quase toda
-função de árvore é recursiva e segue o mesmo molde: resolve o problema em cada
-filho e combina as respostas. Para contar folhas, você soma as folhas dos
-filhos, e um nó sem filhos conta 1. Para a altura, você pega a maior altura
-entre os filhos e soma 1.
+filho da raiz é a raiz de uma árvore menor. Por isso quase toda função de
+árvore é recursiva e segue o mesmo molde: primeiro resolve o problema em cada
+filho, depois combina as respostas. Para contar folhas, você soma as folhas
+dos filhos, e um nó sem filhos conta 1. Para a altura, você pega a maior
+altura entre os filhos e soma 1.
 
-Em C, cada nó vem de um `malloc`, como na lista encadeada do módulo 11, e por
-isso precisa de um `free` no fim. A ordem importa: o nó só pode ser liberado
-**depois** dos filhos, porque é ele que guarda os endereços deles (CELES;
-RANGEL, 2002). Para guardar um número qualquer de filhos com só dois
-ponteiros por nó, há a representação **primeiro filho, próximo irmão**: cada
-nó aponta para o filho mais à esquerda e para o irmão seguinte.
+Em C, cada nó é criado por um `malloc`, como na lista encadeada do módulo 11.
+Por isso cada nó precisa de um `free` no fim. A ordem importa: você só pode
+liberar o nó **depois** dos filhos, porque é ele que guarda os endereços deles
+(CELES; RANGEL, 2002). Um nó pode ter um número qualquer de filhos, e mesmo
+assim dá para usar só dois ponteiros por nó. É a representação **primeiro
+filho, próximo irmão**: cada nó aponta para o filho mais à esquerda e para o
+irmão seguinte.
 
 > [!WARNING]
 > Aqui a altura conta **arestas**. Há livros que contam nós, e a mesma árvore
 > ganha 1 a mais; não misture. Na hora de liberar, primeiro as subárvores: com
 > `free(n)` **antes** dos filhos, o laço lê memória já devolvida.
 
-### Exemplos de uso
+### Exemplo
 
 As pastas de um computador: `casa` tem `fotos`, `contas` e `musica`, e `luz`
 fica dentro de `contas`. São 9 nós, 5 folhas (em verde) e altura 3, de `casa`
@@ -234,221 +236,16 @@ int main(void) {
 // Altura: 3
 ```
 
-A `altura` não trata a folha à parte: ela não entra no laço, `maior` fica em -1
-e a função devolve 0. Em `casa`, os filhos respondem 1, 2 e 0, e ela devolve
-2 + 1 = 3:
+A `altura` não precisa de um teste só para a folha. Na folha, a função não
+entra no laço, `maior` fica em -1 e ela devolve 0. Em `casa`, os filhos
+respondem 1, 2 e 0, e a função devolve 2 + 1 = 3:
 
 <p align="center"><img src="material/0097-fluxograma.svg" alt="Fluxograma: Árvores" width="545"></p>
 
-**Exemplo A193 · Os mesmos nós, alturas diferentes**
+Mais exemplos para rodar:
 
-```c
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-
-#define MAX_FILHOS 4
-
-typedef struct No {
-    char nome[16];
-    struct No *filhos[MAX_FILHOS];
-    int qtd;
-} No;
-
-No *novo(const char *nome) {
-    No *n = malloc(sizeof(No));
-    if (n == NULL) {
-        exit(1);
-    }
-    strcpy(n->nome, nome);
-    n->qtd = 0;
-    return n;
-}
-
-No *adiciona(No *pai, const char *nome) {
-    No *filho = novo(nome);
-    pai->filhos[pai->qtd++] = filho;
-    return filho;
-}
-
-int conta_folhas(const No *n) {
-    if (n->qtd == 0) {
-        return 1;
-    }
-    int total = 0;
-    for (int i = 0; i < n->qtd; i++) {
-        total += conta_folhas(n->filhos[i]);
-    }
-    return total;
-}
-
-int altura(const No *n) {
-    int maior = -1;
-    for (int i = 0; i < n->qtd; i++) {
-        int h = altura(n->filhos[i]);
-        if (h > maior) {
-            maior = h;
-        }
-    }
-    return maior + 1;
-}
-
-// o maior grau da árvore: compara o nó com o maior grau de cada filho
-int maior_grau(const No *n) {
-    int maior = n->qtd;
-    for (int i = 0; i < n->qtd; i++) {
-        int g = maior_grau(n->filhos[i]);
-        if (g > maior) {
-            maior = g;
-        }
-    }
-    return maior;
-}
-
-void libera(No *n) {
-    for (int i = 0; i < n->qtd; i++) {
-        libera(n->filhos[i]);
-    }
-    free(n);
-}
-
-void resumo(const char *titulo, const No *raiz) {
-    printf("%-10s folhas %d, altura %d, maior grau %d\n", titulo,
-           conta_folhas(raiz), altura(raiz), maior_grau(raiz));
-}
-
-int main(void) {
-    // larga: o grupo da família, todo mundo direto embaixo do admin
-    No *grupo = novo("admin");
-    adiciona(grupo, "mae");
-    adiciona(grupo, "pai");
-    adiciona(grupo, "tia");
-    adiciona(grupo, "primo");
-
-    // funda: o sumário de um livro, cada item dentro do anterior
-    No *livro = novo("livro");
-    No *p = adiciona(livro, "cap 1");
-    p = adiciona(p, "secao 1.1");
-    p = adiciona(p, "item 1.1.1");
-    adiciona(p, "nota");
-
-    // caso de borda: um nó sozinho já é uma árvore (e é raiz e folha)
-    No *sozinho = novo("rascunho");
-
-    resumo("larga:", grupo);     // 5 nós
-    resumo("funda:", livro);     // 5 nós
-    resumo("sozinho:", sozinho); // 1 nó
-
-    libera(grupo);
-    libera(livro);
-    libera(sozinho);
-    return 0;
-}
-// Saída:
-// larga:     folhas 4, altura 1, maior grau 4
-// funda:     folhas 1, altura 4, maior grau 1
-// sozinho:   folhas 1, altura 0, maior grau 0
-```
-
-```bash
-gcc ~/LPEDC/material/A193.c -o ~/LPEDC/material/A193 && ~/LPEDC/material/A193
-```
-
-**Exemplo A194 · O organograma com dois ponteiros**
-
-```c
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-
-// "primeiro filho / próximo irmão": qualquer quantidade de filhos
-// cabe em só dois ponteiros por nó
-typedef struct No {
-    char cargo[16];
-    struct No *filho; // o primeiro filho
-    struct No *irmao; // o próximo irmão (mesmo pai)
-} No;
-
-No *novo(const char *cargo) {
-    No *n = malloc(sizeof(No));
-    if (n == NULL) {
-        exit(1);
-    }
-    strcpy(n->cargo, cargo);
-    n->filho = NULL;
-    n->irmao = NULL;
-    return n;
-}
-
-// coloca o novo filho no fim da fila de irmãos
-No *contrata(No *chefe, const char *cargo) {
-    No *n = novo(cargo);
-    if (chefe->filho == NULL) {
-        chefe->filho = n;
-    } else {
-        No *p = chefe->filho;
-        while (p->irmao != NULL) {
-            p = p->irmao;
-        }
-        p->irmao = n;
-    }
-    return n;
-}
-
-// grau = quantos filhos o nó tem: anda pela fila de irmãos
-int grau(const No *n) {
-    int g = 0;
-    for (const No *p = n->filho; p != NULL; p = p->irmao) {
-        g++;
-    }
-    return g;
-}
-
-void mostra(const No *n, int nivel) {
-    printf("%*s%s: grau %d\n", 2 * nivel, "", n->cargo, grau(n));
-    for (const No *p = n->filho; p != NULL; p = p->irmao) {
-        mostra(p, nivel + 1);
-    }
-}
-
-void libera(No *n) {
-    while (n != NULL) {
-        No *prox = n->irmao; // guarda antes do free
-        libera(n->filho);
-        free(n);
-        n = prox;
-    }
-}
-
-int main(void) {
-    No *dona = novo("dona");
-    No *gerente = contrata(dona, "gerente");
-    No *padeiro = contrata(dona, "padeiro");
-    contrata(gerente, "caixa 1");
-    contrata(gerente, "caixa 2");
-    contrata(gerente, "entregador");
-    contrata(padeiro, "ajudante");
-
-    mostra(dona, 0);
-    printf("Tamanho de um nó: %zu bytes\n", sizeof(No));
-
-    libera(dona);
-    return 0;
-}
-// Saída:
-// dona: grau 2
-//   gerente: grau 3
-//     caixa 1: grau 0
-//     caixa 2: grau 0
-//     entregador: grau 0
-//   padeiro: grau 1
-//     ajudante: grau 0
-// Tamanho de um nó: 32 bytes
-```
-
-```bash
-gcc ~/LPEDC/material/A194.c -o ~/LPEDC/material/A194 && ~/LPEDC/material/A194
-```
+- [`A193.c`](material/A193.c): Os mesmos nós, alturas diferentes
+- [`A194.c`](material/A194.c): O organograma com dois ponteiros
 
 ### Exercícios
 
@@ -601,32 +398,33 @@ Total de caminhos: 5
 ### Conceito
 
 A planilha recebe `=(8-3)*(4+2)` e precisa decidir o que calcular primeiro.
-Os parênteses dizem que a subtração e a soma vêm antes, e a multiplicação
-junta os dois resultados. Essa estrutura de "a conta de cima depende das duas
-contas de baixo" é uma árvore em que cada operador tem exatamente dois
-operandos. Árvores com no máximo dois filhos por nó aparecem tanto, na prova e
-nos programas, que ganharam nome próprio.
+Os parênteses dizem que a subtração e a soma vêm antes. A multiplicação junta
+os dois resultados. Nessa estrutura, a conta de cima depende das duas contas
+de baixo. Ela é uma árvore em que cada operador tem exatamente dois operandos.
+Árvores com no máximo dois filhos por nó aparecem muito, na prova e nos
+programas, e por isso têm nome próprio.
 
 Uma **árvore binária** é uma árvore em que cada nó tem no máximo dois filhos,
-um à **esquerda** e outro à **direita**. A definição recursiva diz melhor:
-uma árvore binária ou é **vazia**, o que em C se representa com `NULL`, ou é
-um nó com uma **subárvore esquerda** e uma **subárvore direita**, cada uma
-delas também uma árvore binária (CORMEN et al., 2024, cap. 12). A árvore vazia
-é o caso base que encerra toda recursão sobre a árvore.
+um à **esquerda** e outro à **direita**. A definição recursiva é mais precisa.
+Uma árvore binária ou é **vazia**, o que em C se representa com `NULL`, ou é
+um nó com uma **subárvore esquerda** e uma **subárvore direita**. Cada uma das
+duas subárvores também é uma árvore binária (CORMEN et al., 2024, cap. 12). A
+árvore vazia é o caso base, quer dizer, o ponto em que toda recursão sobre a
+árvore para.
 
 Aqui o lado importa. Um nó `A` com o filho `B` à esquerda e um nó `A` com o
 filho `B` à direita são árvores **diferentes**, mesmo tendo os mesmos nós
-(TENENBAUM; LANGSAM; AUGENSTEIN, 1995, cap. 5). Na conta, isso é óbvio:
+(TENENBAUM; LANGSAM; AUGENSTEIN, 1995, cap. 5). Na conta dá para ver isso:
 `8 - 3` e `3 - 8` têm os mesmos números e o mesmo operador, e dão resultados
 diferentes. Em C, o nó é uma `struct` com o dado e dois ponteiros, `esq` e
-`dir`, e um filho ausente é um ponteiro `NULL`.
+`dir`. Quando um filho não existe, o ponteiro dele é `NULL`.
 
 Para mostrar, contar ou somar o que está numa árvore, você precisa passar por
 todos os nós. Um **percurso** é um jeito de visitar cada nó exatamente uma
-vez. Os três percursos clássicos são recursivos e só diferem na posição da
-visita em relação às duas chamadas (FEOFILOFF, 2009). Na **pré-ordem**, você
-visita a raiz antes das subárvores; na **em ordem**, entre a esquerda e a
-direita; na **pós-ordem**, depois das duas:
+vez. Os três percursos clássicos são recursivos. A única diferença entre eles
+é o momento da visita em relação às duas chamadas (FEOFILOFF, 2009). Na
+**pré-ordem**, você visita a raiz antes das subárvores. Na **em ordem**, você
+visita a raiz entre a esquerda e a direita. Na **pós-ordem**, depois das duas:
 
 ```c
 void em_ordem(No *r) {
@@ -638,10 +436,15 @@ void em_ordem(No *r) {
 ```
 
 O quarto percurso, **por nível**, visita a árvore linha por linha, de cima
-para baixo, e não é recursivo. Ele usa uma **fila** (assunto 0085): põe a raiz
-na fila e, enquanto a fila não esvazia, tira o nó da frente, mostra o nó e
-põe os filhos dele no fim (CELES; RANGEL, 2002). Como a fila atende por ordem
-de chegada, todos os nós de um nível saem antes dos nós do nível seguinte.
+para baixo. Ele não é recursivo e usa uma **fila** (assunto 0085). Funciona
+assim (CELES; RANGEL, 2002):
+
+1. Põe a raiz na fila.
+2. Enquanto a fila não esvazia, tira o nó da frente e mostra esse nó.
+3. Põe os filhos desse nó no fim da fila.
+
+A fila atende por ordem de chegada. Por isso todos os nós de um nível saem
+antes dos nós do nível seguinte.
 
 A conta da planilha vira uma **árvore de expressão**: os operadores ficam nos
 nós internos e os números nas folhas. Cada percurso dela produz uma notação
@@ -657,29 +460,29 @@ cap. 5).
 | **pós-ordem** | esquerda, direita, raiz | `8 3 - 4 2 + *` (pós-fixa, a da calculadora HP) |
 | **por nível** | linha por linha, de cima para baixo | `* - + 8 3 4 2` |
 
-Dois números ajudam a prever o comportamento. Uma árvore binária com `n` nós
-tem `n + 1` ponteiros `NULL`: são `2n` ponteiros no total, e só `n - 1` deles
-apontam para algum nó, porque todo nó menos a raiz tem um pai. E a recursão
-empilha altura + 1 chamadas de uma vez (TENENBAUM; LANGSAM; AUGENSTEIN, 1995,
-cap. 7). Numa árvore equilibrada de um milhão de nós, isso dá uns 20 quadros
-na pilha; numa árvore em fila indiana, com cada nó tendo um filho só, dá um
-milhão, e a pilha estoura.
+Dois números ajudam a prever o comportamento. O primeiro: uma árvore binária
+com `n` nós tem `n + 1` ponteiros `NULL`. São `2n` ponteiros no total, e só
+`n - 1` deles apontam para algum nó, porque todo nó menos a raiz tem um pai.
+O segundo: a recursão empilha altura + 1 chamadas de uma vez (TENENBAUM;
+LANGSAM; AUGENSTEIN, 1995, cap. 7). Numa árvore equilibrada de um milhão de
+nós, isso dá uns 20 quadros na pilha. Numa árvore em fila indiana, em que
+cada nó tem um filho só, dá um milhão de quadros, e a pilha estoura.
 
 > [!WARNING]
 > A em ordem **perde os parênteses**: `8 - 3 * 4 + 2` dá `8 - 12 + 2 = -2`, e
 > não 30. Para mostrar a fórmula certa, abra `(` antes de cada subárvore e
 > feche depois (exemplo A196).
 
-### Exemplos de uso
+### Exemplo
 
-A conta do churrasco, `=(8-3)*(4+2)` = 30: 8 pessoas, 3 não bebem, e cada uma
-paga R$ 4 de cerveja e R$ 2 de gelo. Os operadores ficam nos nós internos
-(roxo) e os números nas folhas (azul):
+A conta do churrasco é `=(8-3)*(4+2)` = 30: são 8 pessoas, 3 não bebem, e cada
+uma paga R$ 4 de cerveja e R$ 2 de gelo. Os operadores ficam nos nós internos
+(em roxo) e os números nas folhas (em azul):
 
 <p align="center"><img src="material/0098-ideia.svg" alt="Diagrama da ideia: Árvore binária e percursos" width="858"></p>
 
 O nó guarda um `char` (dígito ou operador) e dois ponteiros. O resto é um TAD
-(assunto 0074), `arvore.h` e `arvore.c`:
+(assunto 0074), nos arquivos `arvore.h` e `arvore.c`:
 
 ```c
 typedef struct No {
@@ -736,7 +539,8 @@ void arv_em_ordem(const No *r) {
 }
 ```
 
-O caso base é a árvore vazia. Mover o `printf` dá a pré-ordem ou a pós-ordem:
+O caso base é a árvore vazia. Se você mover o `printf`, tem a pré-ordem ou a
+pós-ordem:
 
 <p align="center"><img src="material/0098-fluxograma.svg" alt="Fluxograma: Árvore binária e percursos" width="346"></p>
 
@@ -755,123 +559,10 @@ A pilha de chamadas da em ordem, a partir da raiz `*`. Cada linha é um
 | `*` → `+` | + | `8 - 3 * 4 +` |
 | `*` → `+` → `2` | 2 | `8 - 3 * 4 + 2` |
 
-**Exemplo A195 · Duas árvores com a mesma em ordem**
+Mais exemplos para rodar:
 
-```c
-#include <stdio.h>
-#include "0098-arvore.h"
-
-void percursos(const char *titulo, const No *r) {
-    printf("%s\n  pré:", titulo);
-    arv_pre_ordem(r);
-    printf("\n  em:");
-    arv_em_ordem(r);
-    printf("\n  pós:");
-    arv_pos_ordem(r);
-    printf("\n  altura %d\n", arv_altura(r));
-}
-
-int main(void) {
-    // equilibrada: B na raiz, A à esquerda, C à direita
-    No *cheia = arv_cria('B', arv_cria('A', NULL, NULL), arv_cria('C', NULL, NULL));
-
-    // torta: cada nó só tem filho à direita (parece uma lista)
-    No *torta = arv_cria('A', NULL, arv_cria('B', NULL, arv_cria('C', NULL, NULL)));
-
-    // caso de borda: árvore vazia (os percursos não mostram nada)
-    No *vazia = NULL;
-
-    percursos("cheia:", cheia);
-    percursos("torta:", torta);
-    percursos("vazia:", vazia);
-
-    // a em ordem é igual nas duas primeiras: sozinha ela não diz a forma;
-    // a pré-ordem (ou a pós) junto com ela já diz
-    cheia = arv_libera(cheia);
-    torta = arv_libera(torta);
-    return 0;
-}
-// Saída:
-// cheia:
-//   pré: B A C
-//   em: A B C
-//   pós: A C B
-//   altura 1
-// torta:
-//   pré: A B C
-//   em: A B C
-//   pós: C B A
-//   altura 2
-// vazia:
-//   pré:
-//   em:
-//   pós:
-//   altura -1
-```
-
-```bash
-gcc ~/LPEDC/material/A195.c ~/LPEDC/material/0098-arvore.c -o ~/LPEDC/material/A195 && ~/LPEDC/material/A195
-```
-
-**Exemplo A196 · Calculando a árvore de expressão**
-
-```c
-#include <stdio.h>
-#include "0098-arvore.h"
-
-// folha é um dígito; nó interno é um operador aplicado às duas subárvores
-int avalia(const No *r) {
-    if (r->esq == NULL && r->dir == NULL) {
-        return r->info - '0'; // '8' vira 8
-    }
-    int a = avalia(r->esq); // primeiro as subárvores (pós-ordem)...
-    int b = avalia(r->dir);
-    switch (r->info) {      // ...depois o operador da raiz
-    case '+': return a + b;
-    case '-': return a - b;
-    case '*': return a * b;
-    default:  return a / b;
-    }
-}
-
-// em ordem com parênteses em volta de cada operação
-void mostra(const No *r) {
-    if (r->esq == NULL && r->dir == NULL) {
-        printf("%c", r->info);
-        return;
-    }
-    printf("(");
-    mostra(r->esq);
-    printf(" %c ", r->info);
-    mostra(r->dir);
-    printf(")");
-}
-
-int main(void) {
-    No *raiz = arv_cria('*',
-                        arv_cria('-', arv_cria('8', NULL, NULL), arv_cria('3', NULL, NULL)),
-                        arv_cria('+', arv_cria('4', NULL, NULL), arv_cria('2', NULL, NULL)));
-
-    mostra(raiz);
-    printf(" = %d\n", avalia(raiz));
-
-    // troca a subárvore da direita: em vez de (4 + 2), só 9
-    raiz->dir = arv_libera(raiz->dir); // poda primeiro (senão vaza)
-    raiz->dir = arv_cria('9', NULL, NULL);
-    mostra(raiz);
-    printf(" = %d\n", avalia(raiz));
-
-    raiz = arv_libera(raiz);
-    return 0;
-}
-// Saída:
-// ((8 - 3) * (4 + 2)) = 30
-// ((8 - 3) * 9) = 45
-```
-
-```bash
-gcc ~/LPEDC/material/A196.c ~/LPEDC/material/0098-arvore.c -o ~/LPEDC/material/A196 && ~/LPEDC/material/A196
-```
+- [`A195.c`](material/A195.c): Duas árvores com a mesma em ordem
+- [`A196.c`](material/A196.c): Calculando a árvore de expressão
 
 ### Exercícios
 
@@ -977,60 +668,64 @@ gcc ~/LPEDC/material/E588.c ~/LPEDC/material/0098-arvore.c -o ~/LPEDC/material/E
 ### Conceito
 
 A catraca da academia precisa achar a matrícula na hora, e alunos novos se
-matriculam todo dia. No vetor ordenado, a busca binária do assunto 0090 é rápida,
-mas cada aluno novo obriga a empurrar metade do vetor para abrir espaço. Na lista
-encadeada, inserir é barato, mas a busca anda nó a nó, em O(n). Você quer a
-busca do vetor ordenado com a inserção da lista. A árvore binária do assunto
-0098, com uma regra a mais, entrega as duas coisas.
+matriculam todo dia. No vetor ordenado, a busca binária do assunto 0090 é
+rápida. Mas cada aluno novo obriga a empurrar metade do vetor para abrir
+espaço. Na lista encadeada, inserir é barato. Mas a busca anda nó a nó, em
+O(n). Você quer a busca do vetor ordenado com a inserção da lista. A árvore
+binária do assunto 0098, com uma regra a mais, dá as duas coisas.
 
 A **árvore binária de busca**, ou **BST** (do inglês *binary search tree*), é
-uma árvore binária em que vale uma regra em **todo** nó: as chaves da
-subárvore esquerda são todas **menores** que a chave do nó, e as da subárvore
+uma árvore binária em que vale uma regra em **todo** nó. As chaves da
+subárvore esquerda são todas **menores** que a chave do nó. As da subárvore
 direita são todas **maiores** (CORMEN et al., 2024, cap. 12). A regra vale
-para a subárvore inteira, não só para os filhos: se a raiz é 50, nenhum nó em
+para a subárvore inteira, não só para os filhos. Se a raiz é 50, nenhum nó em
 qualquer ponto da esquerda pode passar de 50.
 
-Buscar é a busca binária feita na árvore. Você compara a chave com a raiz. Se
-é igual, achou. Se é menor, ela só pode estar na subárvore esquerda, e a
-direita inteira fica para trás; se é maior, vale o contrário. Você repete a
-comparação no nó seguinte até achar a chave ou chegar a um `NULL`, e chegar
-ao `NULL` quer dizer que a chave não existe (FEOFILOFF, 2009). Cada
-comparação desce um nível e descarta uma subárvore.
+Buscar é fazer a busca binária na árvore (FEOFILOFF, 2009):
+
+1. Você compara a chave com a raiz. Se é igual, achou.
+2. Se é menor, ela só pode estar na subárvore esquerda. A direita inteira
+   fica para trás. Se é maior, vale o contrário.
+3. Você repete a comparação no nó seguinte, até achar a chave ou chegar a um
+   `NULL`. Chegar ao `NULL` quer dizer que a chave não está na árvore.
+
+Cada comparação desce um nível e descarta uma subárvore.
 
 **Inserir** é a mesma descida. Você procura a chave nova como se ela já
-existisse; no `NULL` em que a busca falharia, pendura um nó novo. Por isso o
-nó novo sempre entra como **folha**, e nenhum nó antigo muda de lugar. A
-versão recursiva devolve a raiz da subárvore em que inseriu, e quem chamou
-guarda o retorno: o pai faz `r->esq = bst_insere(r->esq, chave)`. Quando a
-descida chega ao `NULL`, a função devolve o nó novo, e essa atribuição faz o
-ponteiro do pai passar a apontar para ele. Uma chave repetida é ignorada, e a
-árvore não guarda duplicatas (FEOFILOFF, 2009). A outra forma de escrever é
-passar o endereço do ponteiro, um `No **`, como você faz com o `scanf`.
+estivesse na árvore. No `NULL` em que a busca falharia, você pendura um nó
+novo. Por isso o nó novo sempre entra como **folha**, e nenhum nó antigo muda
+de lugar. A versão recursiva devolve a raiz da subárvore em que inseriu, e
+quem chamou guarda o retorno: o pai faz `r->esq = bst_insere(r->esq, chave)`.
+Quando a descida chega ao `NULL`, a função devolve o nó novo. Com a
+atribuição, o ponteiro do pai passa a apontar para ele. Uma chave repetida é
+ignorada, e a árvore não guarda duplicatas (FEOFILOFF, 2009). A outra forma
+de escrever é passar o endereço do ponteiro, um `No **`, como você faz com o
+`scanf`.
 
-A regra da BST tem um efeito útil no percurso **em ordem** do assunto 0098:
-ele visita a esquerda (os menores), depois o nó, depois a direita (os maiores), e
-por isso lista as chaves em ordem **crescente**. O nó que vem logo depois de
-outro na em ordem é o seu **sucessor**; o que vem logo antes é o seu
-**antecessor**. O menor nó da árvore é o que fica mais à esquerda, e o maior,
-o que fica mais à direita (CORMEN et al., 2024, cap. 12).
+A regra da BST tem um efeito útil no percurso **em ordem** do assunto 0098.
+Ele visita a esquerda (os menores), depois o nó, depois a direita (os
+maiores). Por isso lista as chaves em ordem **crescente**. O nó que vem logo
+depois de outro na em ordem é o seu **sucessor**. O que vem logo antes é o
+seu **antecessor**. O menor nó da árvore é o que fica mais à esquerda, e o
+maior é o que fica mais à direita (CORMEN et al., 2024, cap. 12).
 
-O custo da busca e da inserção é o tamanho do caminho percorrido: no máximo
-**altura** + 1 comparações. Numa árvore cheia, em que todos os níveis estão
-completos, a altura fica perto de log₂ n. Com 7 chaves são 3 níveis; com um
-milhão de chaves, uns 20 (ZIVIANI, 2010, cap. 5). O problema é que nada
-garante a árvore cheia. A forma da BST depende da ordem em que as chaves
-chegam, e o assunto 0101 trata de corrigir isso.
+O custo da busca e da inserção é o tamanho do caminho que você desce: no
+máximo **altura** + 1 comparações. Numa árvore cheia, quer dizer, com todos
+os níveis completos, a altura fica perto de log₂ n. Com 7 chaves são 3
+níveis. Com um milhão de chaves, uns 20 (ZIVIANI, 2010, cap. 5). O problema é
+que nada garante a árvore cheia. A forma da BST depende da ordem em que as
+chaves chegam, e o assunto 0101 trata de corrigir isso.
 
 > [!WARNING]
 > As sete matrículas inseridas em ordem crescente formam uma lista disfarçada,
 > de altura 6 (exemplo A198). E sem `raiz = bst_insere(raiz, ...)` o nó criado
 > se perde.
 
-### Exemplos de uso
+### Exemplo
 
 A catraca da academia procura matrículas. Sete alunos chegaram na ordem 50,
-30, 70, 20, 40, 60 e 80. A busca do 60 passa por 50 e 70; a do 45 desce 50,
-30, 40 e cai no `NULL` à direita do 40:
+30, 70, 20, 40, 60 e 80. A busca do 60 passa por 50 e 70. A busca do 45 desce
+por 50, 30 e 40 e cai no `NULL` à direita do 40:
 
 <p align="center"><img src="material/0099-ideia.svg" alt="Diagrama da ideia: BST: busca e inserção" width="858"></p>
 
@@ -1057,8 +752,8 @@ No *bst_busca(No *r, int chave) {
 }
 ```
 
-A busca dispensa recursão: um laço desce um nível por volta. O exemplo mostra
-o caminho:
+A busca não precisa de recursão: um laço desce um nível por volta. O exemplo
+mostra o caminho:
 
 ```c
 #include <stdio.h>
@@ -1106,116 +801,10 @@ busca do 60:
 
 <p align="center"><img src="material/0099-fluxograma.svg" alt="Fluxograma: BST: busca e inserção" width="941"></p>
 
-**Exemplo A197 · Onde cada pedido vai morar**
+Mais exemplos para rodar:
 
-```c
-#include <stdio.h>
-#include "0099-bst.h"
-
-// antes de inserir, refaz a descida que o insere vai fazer e conta onde a
-// chave vai virar folha (ou se já existe)
-void anuncia(const No *r, int chave) {
-    printf("%2d:", chave);
-    if (r == NULL) {
-        printf(" árvore vazia, vira a raiz\n");
-        return;
-    }
-    while (1) {
-        printf(" %d", r->chave);
-        if (chave == r->chave) {
-            printf(" -> já existe, ignorado\n");
-            return;
-        }
-        const No *prox = chave < r->chave ? r->esq : r->dir;
-        if (prox == NULL) {
-            printf(" -> filho %s do %d\n", chave < r->chave ? "esquerdo" : "direito", r->chave);
-            return;
-        }
-        r = prox;
-    }
-}
-
-int main(void) {
-    // números dos pedidos da lanchonete, na ordem em que chegaram
-    int pedidos[] = {42, 17, 63, 8, 25, 50, 25, 30};
-    No *raiz = NULL;
-    for (int i = 0; i < 8; i++) {
-        anuncia(raiz, pedidos[i]);
-        raiz = bst_insere(raiz, pedidos[i]);
-    }
-
-    // o primeiro que chegou continua na raiz: inserir nunca mexe no que já está
-    printf("Raiz: %d\n", raiz->chave);
-    printf("Altura: %d\n", bst_altura(raiz));
-
-    raiz = bst_libera(raiz);
-    return 0;
-}
-// Saída:
-// 42: árvore vazia, vira a raiz
-// 17: 42 -> filho esquerdo do 42
-// 63: 42 -> filho direito do 42
-//  8: 42 17 -> filho esquerdo do 17
-// 25: 42 17 -> filho direito do 17
-// 50: 42 63 -> filho esquerdo do 63
-// 25: 42 17 25 -> já existe, ignorado
-// 30: 42 17 25 -> filho direito do 25
-// Raiz: 42
-// Altura: 3
-```
-
-```bash
-gcc ~/LPEDC/material/A197.c ~/LPEDC/material/0099-bst.c -o ~/LPEDC/material/A197 && ~/LPEDC/material/A197
-```
-
-**Exemplo A198 · A ordem de chegada muda a árvore**
-
-```c
-#include <stdio.h>
-#include "0099-bst.h"
-
-No *monta(const int v[], int n) {
-    No *r = NULL;
-    for (int i = 0; i < n; i++) {
-        r = bst_insere(r, v[i]);
-    }
-    return r;
-}
-
-int main(void) {
-    int embaralhada[] = {50, 30, 70, 20, 40, 60, 80};
-    int crescente[] = {20, 30, 40, 50, 60, 70, 80};
-
-    No *a = monta(embaralhada, 7);
-    No *b = monta(crescente, 7);
-
-    // as duas guardam as mesmas chaves: a em ordem é igual
-    printf("A em ordem:");
-    bst_em_ordem(a);
-    printf("\nB em ordem:");
-    bst_em_ordem(b);
-    printf("\n");
-
-    // mas a forma é outra: B virou uma lista, tudo pendurado à direita
-    printf("Altura de A: %d\n", bst_altura(a));
-    printf("Altura de B: %d\n", bst_altura(b));
-    printf("Raiz de B: %d, filho esquerdo: %s\n", b->chave, b->esq == NULL ? "NULL" : "existe");
-
-    a = bst_libera(a);
-    b = bst_libera(b);
-    return 0;
-}
-// Saída:
-// A em ordem: 20 30 40 50 60 70 80
-// B em ordem: 20 30 40 50 60 70 80
-// Altura de A: 2
-// Altura de B: 6
-// Raiz de B: 20, filho esquerdo: NULL
-```
-
-```bash
-gcc ~/LPEDC/material/A198.c ~/LPEDC/material/0099-bst.c -o ~/LPEDC/material/A198 && ~/LPEDC/material/A198
-```
+- [`A197.c`](material/A197.c): Onde cada pedido vai morar
+- [`A198.c`](material/A198.c): A ordem de chegada muda a árvore
 
 ### Exercícios
 
@@ -1315,36 +904,40 @@ gcc ~/LPEDC/material/E594.c ~/LPEDC/material/0099-bst.c -o ~/LPEDC/material/E594
 
 Três alunos cancelaram o plano, e as matrículas 30, 40 e 20 precisam sair da
 árvore. Inserir foi fácil porque todo nó novo entra como folha e ninguém muda
-de lugar. Remover é mais delicado: o nó que sai pode ter filhos, e depois da
+de lugar. Remover dá mais trabalho. O nó que sai pode ter filhos, e depois da
 remoção a regra da BST do assunto 0099 precisa continuar valendo em todo nó.
 
-O primeiro passo é a busca de sempre, que acha o nó. O que fazer com ele
-depende de **quantos filhos** ele tem, e são três casos (TENENBAUM; LANGSAM;
+Primeiro você faz a busca de sempre, que acha o nó. O que fazer com ele
+depende de **quantos filhos** ele tem. São três casos (TENENBAUM; LANGSAM;
 AUGENSTEIN, 1995, cap. 7). Se o nó é uma **folha**, você libera o nó e o pai
 passa a apontar para `NULL`. Se o nó tem **um filho**, esse filho sobe para o
 lugar dele: o avô passa a apontar direto para o neto e "pula" o nó removido.
 A regra continua valendo, porque o filho e tudo abaixo dele já estavam do
-lado certo do avô.
+lado certo do avô. O terceiro caso, o nó com dois filhos, vem logo abaixo.
 
 Os dois primeiros casos cabem num código só. A regra é "o filho que existe
-sobe", e na folha esse filho é `NULL`, então o pai passa a apontar para
-`NULL` sem nenhum teste extra (CORMEN et al., 2024, cap. 12).
+sobe". Na folha, esse filho é `NULL`. Então o pai passa a apontar para `NULL`
+sem nenhum teste a mais (CORMEN et al., 2024, cap. 12).
 
 O caso difícil é o nó com **dois filhos**. Não dá para subir os dois, porque o
 pai só tem um ponteiro para aquele lugar. A saída é procurar outro nó que
-possa ocupar a posição: alguém maior que tudo à esquerda e menor que tudo à
+possa ficar na posição: um nó maior que tudo à esquerda e menor que tudo à
 direita. O candidato natural é o **sucessor**, a menor chave da subárvore
-direita, que o assunto 0099 definiu como o nó logo depois na em ordem (CORMEN
-et al., 2024, cap. 12). Para achá-lo, desça **uma vez à direita** e depois **à
-esquerda até não dar mais**.
+direita. O assunto 0099 definiu o sucessor como o nó que vem logo depois na
+em ordem (CORMEN et al., 2024, cap. 12). Para achar o sucessor, desça **uma
+vez à direita** e depois **à esquerda até não dar mais**.
 
-O sucessor tem uma propriedade que salva a remoção: ele **não tem filho
-esquerdo**, porque se tivesse, esse filho seria menor e o sucessor seria ele.
-Então você copia a chave do sucessor para o nó que ia sair e remove o
-sucessor da subárvore direita, e essa segunda remoção sempre cai num dos
-casos fáceis. Usar o **antecessor**, a maior chave da subárvore esquerda,
-funciona do mesmo jeito, mas a árvore final sai diferente; este TAD usa o
-sucessor, como o Cormen (FEOFILOFF, 2009).
+O sucessor **não tem filho esquerdo**, e é isso que faz a remoção dar certo.
+Se ele tivesse um filho esquerdo, esse filho seria menor, e o sucessor seria
+o filho. A remoção com dois filhos fica assim:
+
+1. Você copia a chave do sucessor para o nó que ia sair.
+2. Você remove o sucessor da subárvore direita. Essa segunda remoção sempre
+   cai num dos casos fáceis.
+
+Usar o **antecessor**, a maior chave da subárvore esquerda, funciona do mesmo
+jeito, mas a árvore final sai diferente. Este TAD usa o sucessor, como o
+Cormen (FEOFILOFF, 2009).
 
 | Caso | O que fazer | No exemplo |
 | --- | --- | --- |
@@ -1352,12 +945,12 @@ sucessor, como o Cormen (FEOFILOFF, 2009).
 | **um filho** | o filho sobe para o lugar dele; o avô "pula" o nó | remover o 40: o 45 sobe |
 | **dois filhos** | troca pelo **sucessor** e remove o sucessor | remover o 30: o 35 assume |
 
-O código segue o molde da inserção: a função devolve a raiz da subárvore
-depois da remoção, o pai faz `r->esq = bst_remove(r->esq, chave)` e o cliente
+O código segue o molde da inserção. A função devolve a raiz da subárvore
+depois da remoção. O pai faz `r->esq = bst_remove(r->esq, chave)`. O cliente
 faz `raiz = bst_remove(raiz, ...)`, porque a própria raiz pode sair. O custo é
 o da descida, **O(altura)** (CELES; RANGEL, 2002). Copiar só a chave basta
 quando o nó guarda um `int`. Com uma `struct` grande, compensa religar os
-ponteiros em vez de copiar dados, e é isso que o procedimento `TRANSPLANT` do
+ponteiros em vez de copiar dados. É isso que o procedimento `TRANSPLANT` do
 Cormen faz.
 
 > [!WARNING]
@@ -1365,11 +958,11 @@ Cormen faz.
 > o pai apontando para o endereço antigo: **ponteiro solto**, que o
 > AddressSanitizer acusa como `heap-use-after-free`. Vale também para `raiz`.
 
-### Exemplos de uso
+### Exemplo
 
 Três alunos cancelaram o plano, e as matrículas 30, 40 e 20 saem. O 30 tem
-dois filhos: o sucessor fica à direita (40) e depois à esquerda (35). O 35
-ocupa o lugar do 30, e o 35 de baixo, que era folha, sai:
+dois filhos. Para achar o sucessor, você desce à direita (40) e depois à
+esquerda (35). O 35 fica no lugar do 30, e o 35 de baixo, que era folha, sai:
 
 <p align="center"><img src="material/0100-ideia.svg" alt="Diagrama da ideia: BST: remoção" width="858"></p>
 
@@ -1402,7 +995,7 @@ No *bst_remove(No *r, int chave) {
 }
 ```
 
-O cliente remove as três matrículas e mostra a pré-ordem, que revela a
+O cliente remove as três matrículas e mostra a pré-ordem. Ela deixa ver a
 **forma** da árvore (a em ordem sairia sempre crescente):
 
 ```c
@@ -1452,109 +1045,15 @@ int main(void) {
 // Remove 99   pré: 50 35 45 70 60 80
 ```
 
-O caminho verde é a chamada que encontra o 30: cai no caso de dois filhos,
-copia o 35 e faz uma **segunda remoção**, do 35, que termina no caso fácil:
+O caminho verde é a chamada que encontra o 30. Ela cai no caso de dois filhos,
+copia o 35 e faz uma **segunda remoção**, a do 35, que termina no caso fácil:
 
 <p align="center"><img src="material/0100-fluxograma.svg" alt="Fluxograma: BST: remoção" width="769"></p>
 
-**Exemplo A199 · Quando o sucessor também tem filho**
+Mais exemplos para rodar:
 
-```c
-#include <stdio.h>
-#include "0100-bst.h"
-
-void pre(const No *r) {
-    if (r == NULL) {
-        return;
-    }
-    printf(" %d", r->chave);
-    pre(r->esq);
-    pre(r->dir);
-}
-
-void mostra(const char *rotulo, const No *r) {
-    printf("%-14s pré:", rotulo);
-    pre(r);
-    printf(" (raiz %d)\n", r->chave);
-}
-
-int main(void) {
-    // códigos dos produtos do estoque do mercadinho
-    int codigos[] = {40, 20, 60, 50, 70, 55, 52};
-    No *raiz = NULL;
-    for (int i = 0; i < 7; i++) {
-        raiz = bst_insere(raiz, codigos[i]);
-    }
-    mostra("Antes", raiz);
-
-    // a raiz tem dois filhos; o sucessor (50) não é folha: tem o 55 à direita.
-    // o 50 sobe para a raiz e o 55 (com o 52) sobe para o lugar dele
-    raiz = bst_remove(raiz, 40);
-    mostra("Remove 40", raiz);
-
-    // o 20 era o único à esquerda: agora a raiz só tem filho direito
-    raiz = bst_remove(raiz, 20);
-    mostra("Remove 20", raiz);
-
-    // raiz com UM filho: nada de sucessor, o filho direito vira a raiz
-    raiz = bst_remove(raiz, 50);
-    mostra("Remove 50", raiz);
-
-    raiz = bst_libera(raiz);
-    return 0;
-}
-// Saída:
-// Antes          pré: 40 20 60 50 55 52 70 (raiz 40)
-// Remove 40      pré: 50 20 60 55 52 70 (raiz 50)
-// Remove 20      pré: 50 60 55 52 70 (raiz 50)
-// Remove 50      pré: 60 55 52 70 (raiz 60)
-```
-
-```bash
-gcc ~/LPEDC/material/A199.c ~/LPEDC/material/0100-bst.c -o ~/LPEDC/material/A199 && ~/LPEDC/material/A199
-```
-
-**Exemplo A200 · Até a raiz vai embora**
-
-```c
-#include <stdio.h>
-#include "0100-bst.h"
-
-int main(void) {
-    int matriculas[] = {50, 30, 70, 20, 40, 60, 80};
-    No *raiz = NULL;
-    for (int i = 0; i < 7; i++) {
-        raiz = bst_insere(raiz, matriculas[i]);
-    }
-
-    // remove sempre a raiz: o ponteiro raiz muda a cada passo
-    while (raiz != NULL) {
-        int sai = raiz->chave;
-        raiz = bst_remove(raiz, sai);
-        printf("Saiu %d, nova raiz: ", sai);
-        if (raiz == NULL) {
-            printf("NULL (árvore vazia)\n");
-        } else {
-            printf("%d, em ordem:", raiz->chave);
-            bst_em_ordem(raiz);
-            printf("\n");
-        }
-    }
-    return 0; // nada a liberar: remove já deu free em cada nó
-}
-// Saída:
-// Saiu 50, nova raiz: 60, em ordem: 20 30 40 60 70 80
-// Saiu 60, nova raiz: 70, em ordem: 20 30 40 70 80
-// Saiu 70, nova raiz: 80, em ordem: 20 30 40 80
-// Saiu 80, nova raiz: 30, em ordem: 20 30 40
-// Saiu 30, nova raiz: 40, em ordem: 20 40
-// Saiu 40, nova raiz: 20, em ordem: 20
-// Saiu 20, nova raiz: NULL (árvore vazia)
-```
-
-```bash
-gcc ~/LPEDC/material/A200.c ~/LPEDC/material/0100-bst.c -o ~/LPEDC/material/A200 && ~/LPEDC/material/A200
-```
+- [`A199.c`](material/A199.c): Quando o sucessor também tem filho
+- [`A200.c`](material/A200.c): Até a raiz vai embora
 
 ### Exercícios
 
@@ -1650,51 +1149,56 @@ gcc ~/LPEDC/material/E599.c ~/LPEDC/material/0100-bst.c -o ~/LPEDC/material/E599
 
 A lanchonete numera os pedidos 10, 20, 30, 40 e assim por diante, sempre em
 ordem crescente. Numa BST comum (assunto 0099), cada pedido vira filho direito
-do anterior, e a árvore se degenera numa lista de altura n - 1. Com mil pedidos,
-achar o último custa mil comparações, e a promessa de O(log n) vai embora. O
-problema não está na busca, mas na forma da árvore, que depende da ordem de
-chegada. Falta uma BST que não deixe a forma piorar.
+do anterior. A árvore se degenera, quer dizer, vira uma lista de altura n - 1.
+Com mil pedidos, achar o último custa mil comparações, e a busca deixa de ser
+O(log n). O problema não está na busca. Está na forma da árvore, que depende
+da ordem de chegada. Você precisa de uma BST que não deixe a forma piorar.
 
 A saída é uma BST que se **conserta sozinha** a cada inserção: a **árvore
-AVL**, cujo nome vem das iniciais de seus criadores, Adelson-Velsky e Landis.
-A regra é que, em **todo** nó, as alturas das duas subárvores diferem de no
+AVL**. O nome vem das iniciais dos criadores, Adelson-Velsky e Landis. A
+regra é que, em **todo** nó, as alturas das duas subárvores diferem de no
 máximo 1 (ADELSON-VELSKY; LANDIS, 1962). Pense numa balança de dois pratos
-em cada nó: um lado pode pesar um pouco mais que o outro, nunca dois níveis a
-mais.
+em cada nó: um lado pode pesar um pouco mais que o outro, mas nunca dois
+níveis a mais.
 
 Para vigiar a regra, cada nó guarda a própria altura e calcula o **fator de
 balanceamento**, `fb = altura(esq) - altura(dir)`. Numa AVL, todo nó tem
-fator -1, 0 ou 1. Fator 2 quer dizer "pesado à esquerda", e -2, "pesado à
-direita". Há livros que fazem a conta ao contrário, direita menos esquerda; o
-sinal troca, a regra não (TENENBAUM; LANGSAM; AUGENSTEIN, 1995, cap. 7).
+fator -1, 0 ou 1. Fator 2 quer dizer "pesado à esquerda", e -2 quer dizer
+"pesado à direita". Há livros que fazem a conta ao contrário, direita menos
+esquerda. O sinal troca, mas a regra é a mesma (TENENBAUM; LANGSAM;
+AUGENSTEIN, 1995, cap. 7).
 
-A recompensa é uma altura garantida. Uma AVL com n chaves nunca passa de
+Em troca, a altura fica garantida. Uma AVL com n chaves nunca passa de
 cerca de 1,44 · log₂ n de altura (TENENBAUM; LANGSAM; AUGENSTEIN, 1995,
 cap. 7). Os mil pedidos da lanchonete cabem numa árvore de altura 9, e não
-999, e buscar, inserir e remover voltam a custar O(log n).
+999. Com isso buscar, inserir e remover voltam a custar O(log n).
 
-A inserção começa igual à da BST: desce e pendura uma folha. A novidade vem na
-**volta** da recursão. Cada ancestral do nó novo, do pai até a raiz, atualiza
-a própria altura e confere o fator (TENENBAUM; LANGSAM; AUGENSTEIN, 1995,
-cap. 7). Se algum achar 2 ou -2, ele se conserta ali mesmo, antes de devolver
-o controle ao pai.
+A inserção começa igual à da BST: desce e pendura uma folha. O que muda vem
+na **volta** da recursão. Cada ancestral do nó novo, do pai até a raiz,
+atualiza a própria altura e confere o fator (TENENBAUM; LANGSAM; AUGENSTEIN,
+1995, cap. 7). Se algum deles achar 2 ou -2, ele se conserta ali mesmo, antes
+de devolver o controle ao pai.
 
 O conserto é a **rotação**: um filho sobe, o pai desce, e a ordem da BST
-continua valendo. Na rotação à esquerda no nó `r`, o filho direito `d` sobe
-para o lugar de `r`, e `r` vira filho esquerdo de `d`. A antiga subárvore
-esquerda de `d` precisa de um novo lugar e vira a subárvore direita de `r`;
-ela cabe ali porque suas chaves são maiores que `r` e menores que `d`. O
-percurso em ordem não muda, só a forma. A rotação mexe em poucos ponteiros e
-custa O(1) (CORMEN et al., 2024, cap. 13). A rotação à direita é o espelho.
+continua valendo. A rotação à esquerda no nó `r` faz isto:
+
+1. O filho direito `d` sobe para o lugar de `r`.
+2. `r` vira filho esquerdo de `d`.
+3. A antiga subárvore esquerda de `d` precisa de um novo lugar e vira a
+   subárvore direita de `r`. Ela cabe ali porque as chaves dela são maiores
+   que `r` e menores que `d`.
+
+O percurso em ordem não muda, só a forma. A rotação mexe em poucos ponteiros
+e custa O(1) (CORMEN et al., 2024, cap. 13). A rotação à direita é o espelho.
 
 Qual rotação usar depende de onde está o peso. Se o nó pesa à direita e o
-filho direito também, o caso é **direita-direita**, e uma rotação à esquerda
+filho direito também, o caso é **direita-direita**. Uma rotação à esquerda
 no nó resolve. Se o nó pesa à direita mas o filho direito pesa à esquerda, o
-caminho faz um "zigue-zague", e a rotação simples só espelharia o problema.
-Esse caso pede a **rotação dupla**: a primeira rotação, no filho, endireita o
-caminho; a segunda, no nó, equilibra. Cada inserção faz no máximo uma
-rotação, simples ou dupla (TENENBAUM; LANGSAM; AUGENSTEIN, 1995, cap. 7). A
-tabela resume os quatro casos:
+caminho faz um "zigue-zague". Aí a rotação simples só passaria o problema
+para o outro lado. Esse caso pede a **rotação dupla**. A primeira rotação, no
+filho, endireita o caminho. A segunda, no nó, equilibra. Cada inserção faz no
+máximo uma rotação, simples ou dupla (TENENBAUM; LANGSAM; AUGENSTEIN, 1995,
+cap. 7). A tabela resume os quatro casos:
 
 | Caso | Fator do nó | Fator do filho pesado | Conserto |
 | --- | --- | --- | --- |
@@ -1712,11 +1216,12 @@ diferentes (CORMEN et al., 2024, caps. 13 e 18).
 > Por isso o código olha o fator do **filho**. E ligue a nova raiz de volta no
 > pai (`return rot_esquerda(r)`); senão o pai aponta para o nó que desceu.
 
-### Exemplos de uso
+### Exemplo
 
 A lanchonete numera os pedidos em ordem crescente, e a BST comum viraria uma
-lista. Na AVL, inserir 10, 20 e 30 gira o 10 à esquerda e o 20 sobe. Depois,
-com 20 (10, 40 (30, 50)), o 25 pede rotação dupla e o 30 vai para a raiz:
+lista. Na AVL, inserir 10, 20 e 30 gira o 10 à esquerda, e o 20 sobe. Depois,
+com a árvore em 20 (10, 40 (30, 50)), o 25 pede rotação dupla, e o 30 vai para
+a raiz:
 
 <p align="center"><img src="material/0101-ideia.svg" alt="Diagrama da ideia: AVL: balanceamento e rotações" width="860"></p>
 
@@ -1751,7 +1256,7 @@ static No *rebalanceia(No *r) {
 }
 ```
 
-A `avl_insere` é a `bst_insere` terminando em `return rebalanceia(r)`. O
+A `avl_insere` é a `bst_insere` com o final trocado por `return rebalanceia(r)`. O
 cliente insere os pedidos e mostra a pré-ordem:
 
 ```c
@@ -1781,8 +1286,8 @@ int main(void) {
 // Insere 25: pré 30 20 10 25 40 50 | altura 2 | rotações 4
 ```
 
-O caminho verde é o do nó 20 quando o 25 chega: fator -2, filho direito com
-fator +1, então duas rotações:
+O caminho verde é o do nó 20 quando o 25 chega. O fator é -2 e o filho direito
+tem fator +1. Por isso são duas rotações:
 
 <p align="center"><img src="material/0101-fluxograma.svg" alt="Fluxograma: AVL: balanceamento e rotações" width="684"></p>
 
@@ -1798,123 +1303,10 @@ fator +1, então duas rotações:
 
 Sem a AVL, a sequência daria uma BST de altura 4.
 
-**Exemplo A201 · Os quatro casos, três chaves cada**
+Mais exemplos para rodar:
 
-```c
-#include <stdio.h>
-#include "0101-avl.h"
-
-// insere as três chaves numa AVL nova e mostra quantas rotações custou
-void testa(const char *caso, int a, int b, int c) {
-    int antes = avl_rotacoes(); // o contador é um só para o programa todo
-    No *r = NULL;
-    r = avl_insere(r, a);
-    r = avl_insere(r, b);
-    r = avl_insere(r, c);
-    printf("%-18s %d %d %d -> pré", caso, a, b, c);
-    avl_pre_ordem(r);
-    printf(" | rotações %d\n", avl_rotacoes() - antes);
-    r = avl_libera(r);
-}
-
-int main(void) {
-    // em linha reta: uma rotação simples resolve
-    testa("esquerda-esquerda", 30, 20, 10);
-    testa("direita-direita", 10, 20, 30);
-    // em zigue-zague: primeiro endireita o filho, depois gira o avô
-    testa("esquerda-direita", 30, 10, 20);
-    testa("direita-esquerda", 10, 30, 20);
-    // nenhum desequilíbrio: o do meio chegou primeiro
-    testa("nenhum caso", 20, 10, 30);
-    return 0;
-}
-// Saída:
-// esquerda-esquerda  30 20 10 -> pré 20 10 30 | rotações 1
-// direita-direita    10 20 30 -> pré 20 10 30 | rotações 1
-// esquerda-direita   30 10 20 -> pré 20 10 30 | rotações 2
-// direita-esquerda   10 30 20 -> pré 20 10 30 | rotações 2
-// nenhum caso        20 10 30 -> pré 20 10 30 | rotações 0
-```
-
-```bash
-gcc ~/LPEDC/material/A201.c ~/LPEDC/material/0101-avl.c -o ~/LPEDC/material/A201 && ~/LPEDC/material/A201
-```
-
-**Exemplo A202 · Mil pedidos: BST comum contra AVL**
-
-```c
-#include <stdio.h>
-#include <stdlib.h>
-#include "0101-avl.h"
-
-// uma BST comum, sem balancear, só para comparar (nomes diferentes do TAD)
-typedef struct Comum {
-    int chave;
-    struct Comum *esq, *dir;
-} Comum;
-
-Comum *comum_insere(Comum *r, int chave) {
-    if (r == NULL) {
-        Comum *n = malloc(sizeof(Comum));
-        if (n == NULL) {
-            exit(1);
-        }
-        n->chave = chave;
-        n->esq = n->dir = NULL;
-        return n;
-    }
-    if (chave < r->chave) {
-        r->esq = comum_insere(r->esq, chave);
-    } else if (chave > r->chave) {
-        r->dir = comum_insere(r->dir, chave);
-    }
-    return r;
-}
-
-int comum_altura(const Comum *r) {
-    if (r == NULL) {
-        return -1;
-    }
-    int he = comum_altura(r->esq);
-    int hd = comum_altura(r->dir);
-    return 1 + (he > hd ? he : hd);
-}
-
-void comum_libera(Comum *r) {
-    if (r != NULL) {
-        comum_libera(r->esq);
-        comum_libera(r->dir);
-        free(r);
-    }
-}
-
-int main(void) {
-    Comum *bst = NULL;
-    No *avl = NULL;
-    for (int pedido = 1; pedido <= 1000; pedido++) { // em ordem crescente
-        bst = comum_insere(bst, pedido);
-        avl = avl_insere(avl, pedido);
-    }
-
-    printf("BST comum: altura %d\n", comum_altura(bst));
-    printf("AVL:       altura %d, raiz %d, rotações %d\n",
-           avl_altura(avl), avl->chave, avl_rotacoes());
-    printf("Busca do pedido 1000: até %d comparações na BST, até %d na AVL\n",
-           comum_altura(bst) + 1, avl_altura(avl) + 1);
-
-    comum_libera(bst);
-    avl = avl_libera(avl);
-    return 0;
-}
-// Saída:
-// BST comum: altura 999
-// AVL:       altura 9, raiz 512, rotações 990
-// Busca do pedido 1000: até 1000 comparações na BST, até 10 na AVL
-```
-
-```bash
-gcc ~/LPEDC/material/A202.c ~/LPEDC/material/0101-avl.c -o ~/LPEDC/material/A202 && ~/LPEDC/material/A202
-```
+- [`A201.c`](material/A201.c): Os quatro casos, três chaves cada
+- [`A202.c`](material/A202.c): Mil pedidos: BST comum contra AVL
 
 ### Exercícios
 
@@ -2038,10 +1430,11 @@ entra com uma prioridade e sai sempre o de **maior** prioridade. Essa
 estrutura é a **fila de prioridade** (CORMEN et al., 2024, cap. 6).
 
 As estruturas que você já conhece fazem metade do serviço. Num vetor solto,
-inserir é O(1), basta pôr no fim, mas achar o máximo exige olhar todos, O(n).
-Num vetor ordenado, tirar o máximo é O(1), mas inserir exige abrir espaço no
-lugar certo, O(n). Uma BST faz as duas em O(log n) só se estiver equilibrada,
-e para isso precisa da AVL do assunto 0101, com ponteiros e rotações.
+inserir é O(1), porque basta pôr no fim. Mas achar o máximo é O(n), porque
+você precisa olhar todos. Num vetor ordenado, tirar o máximo é O(1). Mas
+inserir é O(n), porque você precisa abrir espaço no lugar certo. Uma BST faz
+as duas em O(log n) só se estiver equilibrada. Para isso ela precisa da AVL
+do assunto 0101, com ponteiros e rotações.
 
 | Onde guardar | Inserir | Tirar o máximo |
 | --- | --- | --- |
@@ -2049,26 +1442,27 @@ e para isso precisa da AVL do assunto 0101, com ponteiros e rotações.
 | vetor ordenado | O(n) | O(1) |
 | heap | O(log n) | O(log n) |
 
-O **heap de máximo** faz as duas em O(log n), sempre, e sem um único
-ponteiro. Ele é uma árvore binária com duas regras (CORMEN et al., 2024,
-cap. 6). A regra de **forma** diz que a árvore é **completa**: todos os
-níveis estão cheios, menos talvez o último, que se enche da esquerda para a
+O **heap de máximo** faz as duas em O(log n), sempre, e sem nenhum ponteiro.
+Ele é uma árvore binária com duas regras (CORMEN et al., 2024, cap. 6). A
+regra de **forma** diz que a árvore é **completa**: todos os níveis estão
+cheios, menos talvez o último. O último nível se enche da esquerda para a
 direita, sem pular vaga. A regra de **ordem** diz que todo pai é **maior ou
-igual** aos seus filhos. Seguindo a regra de pai em pai, o máximo de todos
-fica na raiz.
+igual** aos seus filhos. Como a regra vale de pai em pai até o topo, o máximo
+de todos fica na raiz.
 
-Compare com a regra da BST. Na BST, a esquerda é menor e a direita é maior;
-no heap, esquerda e direita não se comparam, e o 30 pode estar à esquerda do
-70 ou à direita dele. A regra é mais fraca, e por isso mais barata de manter,
-mas o heap só responde uma pergunta: "quem é o maior?" (TENENBAUM; LANGSAM;
-AUGENSTEIN, 1995, cap. 6). Ele não serve para buscar uma chave qualquer.
+Compare com a regra da BST. Na BST, a esquerda é menor e a direita é maior.
+No heap, esquerda e direita não se comparam: o 30 pode estar à esquerda do 70
+ou à direita dele. A regra do heap é mais fraca, e por isso é mais barata de
+manter. Em troca, o heap só responde uma pergunta: "quem é o maior?"
+(TENENBAUM; LANGSAM; AUGENSTEIN, 1995, cap. 6). Ele não serve para buscar uma
+chave qualquer.
 
-A regra de forma é o que dispensa os ponteiros. Como a árvore completa não
-tem buracos, você pode guardá-la num **vetor**, nível por nível, da esquerda
-para a direita (FEOFILOFF, 2009). A raiz fica em `v[0]`, os dois nós do nível
-1 em `v[1]` e `v[2]`, os quatro do nível 2 de `v[3]` a `v[6]`, e assim por
-diante. Os parentescos viram contas com o índice. O Cormen numera o vetor a
-partir de 1, e as contas mudam:
+É a regra de forma que deixa o heap sem ponteiros. A árvore completa não tem
+buracos. Então você pode guardar a árvore num **vetor**, nível por nível, da
+esquerda para a direita (FEOFILOFF, 2009). A raiz fica em `v[0]`, os dois nós
+do nível 1 em `v[1]` e `v[2]`, os quatro do nível 2 de `v[3]` a `v[6]`, e
+assim por diante. Para achar o pai ou os filhos de um nó, você faz uma conta
+com o índice. O Cormen numera o vetor a partir de 1, e as contas mudam:
 
 | Quem | Índice com `v[0]` na raiz | No Cormen (`A[1..n]`) |
 | --- | --- | --- |
@@ -2076,18 +1470,18 @@ partir de 1, e as contas mudam:
 | filho esquerdo | `2 * i + 1` | `2i` |
 | filho direito | `2 * i + 2` | `2i + 1` |
 
-As duas operações quebram uma regra por um instante e consertam por um único
-caminho. Para **inserir**, o item novo entra no fim do vetor, o que mantém a
-forma, e **sobe**: troca de lugar com o pai enquanto for maior que ele. Para
-**remover o máximo**, a raiz sai, o último elemento do vetor vai para o lugar
-dela e **desce**: troca com o **maior** dos dois filhos enquanto for menor que
-algum deles. Cada operação anda no máximo a altura da árvore, ⌊log₂ n⌋
-trocas, e daí o O(log n). No Cormen, a descida se chama `MAX-HEAPIFY`
-(CORMEN et al., 2024, cap. 6).
+As duas operações quebram uma regra por um instante e consertam andando por
+um único caminho. Para **inserir**, o item novo entra no fim do vetor, o que
+mantém a forma. Depois ele **sobe**: troca de lugar com o pai enquanto for
+maior que ele. Para **remover o máximo**, a raiz sai e o último elemento do
+vetor vai para o lugar dela. Depois ele **desce**: troca com o **maior** dos
+dois filhos enquanto for menor que algum deles. Cada operação anda no máximo
+a altura da árvore, ⌊log₂ n⌋ trocas. Por isso o custo é O(log n). No Cormen,
+a descida se chama `MAX-HEAPIFY` (CORMEN et al., 2024, cap. 6).
 
-Invertendo as comparações, você tem o **heap de mínimo**, com o menor na
-raiz, útil quando a prioridade é "quem tem o menor valor", como o pedido com
-o menor prazo (FEOFILOFF, 2009). Um cuidado com o nome: este heap, a
+Se você inverter as comparações, tem o **heap de mínimo**, com o menor na
+raiz. Ele serve quando a prioridade é "quem tem o menor valor", como o pedido
+com o menor prazo (FEOFILOFF, 2009). Cuidado com o nome: este heap, a
 estrutura de dados, não tem nada a ver com o heap do `malloc`, a região de
 memória do assunto 0053.
 
@@ -2096,7 +1490,7 @@ memória do assunto 0053.
 > heap. Confira `f + 1 < h->n` antes de ler `v[f + 1]`, e numa questão veja em
 > que índice o vetor começa.
 
-### Exemplos de uso
+### Exemplo
 
 No pronto-socorro, chegam pacientes com gravidade 40, 70, 20, 90, 50 e 30. O
 heap fica `[90 70 30 40 50 20]`. O 70 está no índice 1, e os filhos dele, nos
@@ -2104,8 +1498,8 @@ heap fica `[90 70 30 40 50 20]`. O 70 está no índice 1, e os filhos dele, nos
 
 <p align="center"><img src="material/0102-ideia.svg" alt="Diagrama da ideia: Heap e fila de prioridade" width="858"></p>
 
-O TAD guarda o vetor, quantos elementos tem e quantos cabem. As duas peças do
-`heap.c`:
+O TAD guarda o vetor, quantos elementos ele tem e quantos cabem. As duas
+funções principais do `heap.c`:
 
 ```c
 // o elemento em i sobe enquanto for maior que o pai
@@ -2170,14 +1564,15 @@ int main(void) {
 // Atende 70: [50 40 30 20]
 ```
 
-O fluxograma segue a subida do 30: entra no índice 5, o pai (índice 2) é o 20,
-menor, e eles trocam. O novo pai é o 90, e a subida para:
+O fluxograma segue a subida do 30. Ele entra no índice 5. O pai (índice 2) é o
+20, que é menor, e os dois trocam. O novo pai é o 90, e a subida para:
 
 <p align="center"><img src="material/0102-fluxograma.svg" alt="Fluxograma: Heap e fila de prioridade" width="443"></p>
 
 #### Passo a passo
 
-A remoção do 90. O último (20) vai para a raiz e desce pelo filho maior:
+A remoção do 90. O último elemento (20) vai para a raiz e desce pelo filho
+maior:
 
 | Passo | Vetor | `i` | Filhos de `i` | Maior filho | Troca? |
 | --- | --- | --- | --- | --- | --- |
@@ -2185,135 +1580,10 @@ A remoção do 90. O último (20) vai para a raiz e desce pelo filho maior:
 | | `[70 20 30 40 50]` | 1 | 40, 50 | 50 (índice 4) | sim |
 | | `[70 50 30 40 20]` | 4 | (nenhum) | | para |
 
-**Exemplo A203 · O leilão com vagas contadas**
+Mais exemplos para rodar:
 
-```c
-#include <stdio.h>
-#include "0102-heap.h"
-
-int main(void) {
-    // lances (em R$) por uma bicicleta usada; o leiloeiro só anota 4
-    int lances[] = {300, 450, 450, 200, 500};
-    Heap *mesa = heap_cria(4);
-
-    for (int i = 0; i < 5; i++) {
-        // heap_insere avisa quando não cabe: o vetor tem tamanho fixo, e o
-        // heap recusa até o maior lance de todos
-        if (heap_insere(mesa, lances[i])) {
-            printf("Lance R$ %d anotado: ", lances[i]);
-        } else {
-            printf("Lance R$ %d recusado, mesa cheia: ", lances[i]);
-        }
-        heap_mostra(mesa);
-        printf("\n");
-    }
-
-    // olhar o topo não tira ninguém
-    printf("Maior lance agora: R$ %d\n", heap_topo(mesa));
-    printf("Olhei de novo: R$ %d\n", heap_topo(mesa));
-
-    // empate: os dois 450 continuam lá, um depois do outro
-    while (!heap_vazio(mesa)) {
-        printf("Sai R$ %d\n", heap_remove(mesa));
-    }
-
-    heap_libera(mesa);
-    return 0;
-}
-// Saída:
-// Lance R$ 300 anotado: [300]
-// Lance R$ 450 anotado: [450 300]
-// Lance R$ 450 anotado: [450 300 450]
-// Lance R$ 200 anotado: [450 300 450 200]
-// Lance R$ 500 recusado, mesa cheia: [450 300 450 200]
-// Maior lance agora: R$ 450
-// Olhei de novo: R$ 450
-// Sai R$ 450
-// Sai R$ 450
-// Sai R$ 300
-// Sai R$ 200
-```
-
-```bash
-gcc ~/LPEDC/material/A203.c ~/LPEDC/material/0102-heap.c -o ~/LPEDC/material/A203 && ~/LPEDC/material/A203
-```
-
-**Exemplo A204 · Fila de prioridade com nome**
-
-```c
-#include <stdio.h>
-
-#define CAP 8
-
-// um heap de structs: a prioridade decide, o nome vai junto
-typedef struct {
-    int gravidade;
-    const char *nome;
-} Paciente;
-
-typedef struct {
-    Paciente v[CAP];
-    int n;
-} Triagem;
-
-void troca(Paciente *a, Paciente *b) {
-    Paciente t = *a; // struct inteira copiada de uma vez
-    *a = *b;
-    *b = t;
-}
-
-void chega(Triagem *t, int gravidade, const char *nome) {
-    int i = t->n++;
-    t->v[i] = (Paciente){gravidade, nome};
-    while (i > 0 && t->v[(i - 1) / 2].gravidade < t->v[i].gravidade) {
-        troca(&t->v[(i - 1) / 2], &t->v[i]);
-        i = (i - 1) / 2;
-    }
-}
-
-Paciente atende(Triagem *t) {
-    Paciente primeiro = t->v[0];
-    t->v[0] = t->v[--t->n];
-    int i = 0;
-    while (2 * i + 1 < t->n) {
-        int f = 2 * i + 1;
-        if (f + 1 < t->n && t->v[f + 1].gravidade > t->v[f].gravidade) {
-            f++;
-        }
-        if (t->v[i].gravidade >= t->v[f].gravidade) {
-            break;
-        }
-        troca(&t->v[i], &t->v[f]);
-        i = f;
-    }
-    return primeiro;
-}
-
-int main(void) {
-    Triagem t = {.n = 0};
-    chega(&t, 40, "Ana (febre)");
-    chega(&t, 70, "Bruno (fratura)");
-    chega(&t, 20, "Carla (receita)");
-    chega(&t, 90, "Davi (infarto)");
-    chega(&t, 50, "Eva (corte)");
-
-    while (t.n > 0) {
-        Paciente p = atende(&t);
-        printf("%2d  %s\n", p.gravidade, p.nome);
-    }
-    return 0;
-}
-// Saída:
-// 90  Davi (infarto)
-// 70  Bruno (fratura)
-// 50  Eva (corte)
-// 40  Ana (febre)
-// 20  Carla (receita)
-```
-
-```bash
-gcc ~/LPEDC/material/A204.c ~/LPEDC/material/0102-heap.c -o ~/LPEDC/material/A204 && ~/LPEDC/material/A204
-```
+- [`A203.c`](material/A203.c): O leilão com vagas contadas
+- [`A204.c`](material/A204.c): Fila de prioridade com nome
 
 ### Exercícios
 
@@ -2406,64 +1676,68 @@ gcc ~/LPEDC/material/E611.c ~/LPEDC/material/0102-heap.c -o ~/LPEDC/material/E61
 Os tempos da corrida de rua, em minutos, chegaram nesta ordem: 52, 18, 73,
 40, 91, 25 e 66. Você quer o ranking em ordem crescente, no próprio vetor,
 sem alocar outro, e com O(n log n) garantido. O merge sort (assunto 0094)
-garante o tempo, mas pede um rascunho; o quick sort (assunto 0095) dispensa o
-rascunho, mas pode cair em O(n²). O heap do assunto 0102 resolve as duas
+garante o tempo, mas pede um rascunho. O quick sort (assunto 0095) não precisa
+de rascunho, mas pode cair em O(n²). O heap do assunto 0102 atende as duas
 exigências de uma vez.
 
 O heap entrega o maior elemento em O(log n). Se você tirar os n elementos um
 a um, eles saem do maior para o menor, já em ordem. Esse é o **heapsort**:
-ordenar tirando o máximo do heap n vezes (CORMEN et al., 2024, cap. 6). O
-truque que dispensa o segundo vetor é este: a cada máximo que sai, o heap
-encolhe uma casa, e a casa que ficou livre no fim do vetor é a posição final
-daquele máximo. O heap e a parte ordenada dividem o mesmo vetor.
+ordenar tirando o máximo do heap n vezes (CORMEN et al., 2024, cap. 6). Ele
+não precisa de um segundo vetor. A cada máximo que sai, o heap encolhe uma
+casa. A casa que ficou livre no fim do vetor é a posição final daquele
+máximo. Assim o heap e a parte ordenada dividem o mesmo vetor.
 
 O método tem duas fases. A **fase 1 constrói o heap** dentro do vetor
 bagunçado. Inserir um elemento por vez funcionaria, mas há um jeito mais
-barato: fazer cada **pai** descer, como na remoção do assunto 0102, começando pelo
-último pai, no índice `n / 2 - 1`, e voltando até a raiz. As folhas, que são
-a metade final do vetor, já são heaps de um elemento só e não precisam de
-nada. Como a maioria dos nós está nos níveis de baixo e desce pouco, a fase
-inteira custa só O(n). No Cormen ela se chama `BUILD-MAX-HEAP` (CORMEN et
-al., 2024, cap. 6). Nos tempos da corrida, os pais são os índices 2, 1 e 0, e
-o vetor vira o heap `[91 52 73 40 18 25 66]`.
+barato: fazer cada **pai** descer, como na remoção do assunto 0102. Você
+começa pelo último pai, no índice `n / 2 - 1`, e volta até a raiz. As folhas
+são a metade final do vetor. Elas já são heaps de um elemento só e não
+precisam de nada. A maioria dos nós está nos níveis de baixo e desce pouco.
+Por isso a fase inteira custa só O(n). No Cormen ela se chama
+`BUILD-MAX-HEAP` (CORMEN et al., 2024, cap. 6). Nos tempos da corrida, os
+pais são os índices 2, 1 e 0, e o vetor vira o heap `[91 52 73 40 18 25 66]`.
 
-A **fase 2 ordena**. Você troca a raiz, que é o máximo, com o último elemento
-do heap; o máximo cai no lugar definitivo. Depois encolhe o heap em uma casa,
-para que ele deixe de enxergar esse máximo, e faz a nova raiz descer para
-consertar a ordem. Repete até restar um elemento. Durante essa fase, o vetor
-tem o **heap** no começo e a parte **ordenada** no fim, e a fronteira anda
-uma casa para a esquerda a cada volta (FEOFILOFF, 2009). Na primeira volta,
-o 91 troca com o 66 e fica no fim; o 66 desce pelo maior filho, o 73.
+A **fase 2 ordena**. Cada volta tem três passos:
 
-O custo sai das duas fases. A fase 1 é O(n). A fase 2 faz n - 1 descidas, e
-cada uma desce no máximo log₂ n níveis. O total é **O(n log n)** em
-**todos** os casos, porque nenhuma entrada força o heap a ficar mais alto
+1. Você troca a raiz, que é o máximo, com o último elemento do heap. O
+   máximo cai no lugar definitivo.
+2. Você encolhe o heap em uma casa, para ele deixar de enxergar esse máximo.
+3. Você faz a nova raiz descer, para consertar a ordem.
+
+Você repete até sobrar um elemento. Durante essa fase, o vetor tem o **heap**
+no começo e a parte **ordenada** no fim. A fronteira anda uma casa para a
+esquerda a cada volta (FEOFILOFF, 2009). Na primeira volta, o 91 troca com o
+66 e fica no fim. O 66 desce pelo maior filho, o 73.
+
+O custo é a soma das duas fases. A fase 1 é O(n). A fase 2 faz n - 1
+descidas, e cada uma desce no máximo log₂ n níveis. O total é **O(n log n)**
+em **todos** os casos, porque nenhuma entrada força o heap a ficar mais alto
 (TENENBAUM; LANGSAM; AUGENSTEIN, 1995, cap. 6).
 
-Duas propriedades completam o retrato. O heapsort é **in-place**: usa O(1)
-de memória extra e nem precisa de recursão, porque a descida é um laço. E
-não é **estável** (o termo está no assunto 0092): as trocas entre a raiz e o fim do
-vetor atravessam longas distâncias e podem inverter chaves iguais. Mesmo com
-a garantia, na prática o quick sort costuma ser mais rápido, porque acessa
-posições vizinhas da memória e aproveita melhor o cache do processador,
-enquanto o heapsort salta de `i` para `2 * i + 1` (TENENBAUM; LANGSAM;
-AUGENSTEIN, 1995, cap. 6).
+O heapsort tem mais duas propriedades. Ele é **in-place**: usa O(1) de
+memória extra e nem precisa de recursão, porque a descida é um laço. E ele
+não é **estável** (o termo está no assunto 0092). As trocas entre a raiz e o
+fim do vetor atravessam longas distâncias e podem inverter chaves iguais.
+Mesmo com a garantia de O(n log n), na prática o quick sort costuma ser mais
+rápido. O quick sort acessa posições vizinhas da memória e aproveita melhor o
+cache do processador. O heapsort salta de `i` para `2 * i + 1` (TENENBAUM;
+LANGSAM; AUGENSTEIN, 1995, cap. 6).
 
 > [!WARNING]
 > Na fase 2, o `desce` recebe o tamanho **do heap** (`fim`), não o do vetor
 > (`n`). Com `desce(v, n, 0)`, a raiz trata os já ordenados como filhos e
 > desfaz o trabalho, sem aviso: os índices continuam válidos.
 
-### Exemplos de uso
+### Exemplo
 
 Os tempos da corrida de rua chegaram como 52, 18, 73, 40, 91, 25 e 66. Depois
 da fase 1, o heap é `[91 52 73 40 18 25 66]`. O 91 troca com o 66 e fica no
-fim, em verde; o 66 desce pelo maior filho (73):
+fim, em verde. O 66 desce pelo maior filho (73):
 
 <p align="center"><img src="material/0103-ideia.svg" alt="Diagrama da ideia: Heapsort" width="860"></p>
 
-O `desce` é o do heap, com o tamanho atual do heap como parâmetro. A `mostra`
-separa o heap da parte ordenada com `|`:
+O `desce` é o mesmo do heap e recebe o tamanho atual do heap como parâmetro. A
+`mostra` separa o heap da parte ordenada com `|`:
 
 ```c
 #include <stdio.h>
@@ -2531,7 +1805,7 @@ int main(void) {
 //              18 | 25 40 52 66 73 91
 ```
 
-No fluxograma, a fase 1 é uma caixa só, e o laço da fase 2 repete trocar e
+No fluxograma, a fase 1 é uma caixa só. O laço da fase 2 repete trocar e
 descer até `fim` chegar a 0:
 
 <p align="center"><img src="material/0103-fluxograma.svg" alt="Fluxograma: Heapsort" width="593"></p>
@@ -2546,167 +1820,10 @@ A fase 1. Os pais são os índices 2, 1 e 0 (`n / 2 - 1 = 2`):
 | `v[1] = 18` | 40 e 91 | troca com o 91 | `52 91 73 40 18 25 66` |
 | `v[0] = 52` | 91 e 73 | troca com o 91; depois, filhos 40 e 18: fica | `91 52 73 40 18 25 66` |
 
-**Exemplo A205 · Empate na chegada: o heapsort não é estável**
+Mais exemplos para rodar:
 
-```c
-#include <stdio.h>
-
-typedef struct {
-    const char *nome;
-    int tempo; // minutos
-} Corredor;
-
-void troca(Corredor *a, Corredor *b) {
-    Corredor t = *a;
-    *a = *b;
-    *b = t;
-}
-
-// o mesmo desce do texto, comparando só o campo tempo
-void desce(Corredor v[], int n, int i) {
-    while (2 * i + 1 < n) {
-        int f = 2 * i + 1;
-        if (f + 1 < n && v[f + 1].tempo > v[f].tempo) {
-            f++;
-        }
-        if (v[i].tempo >= v[f].tempo) {
-            break;
-        }
-        troca(&v[i], &v[f]);
-        i = f;
-    }
-}
-
-void heapsort(Corredor v[], int n) {
-    for (int i = n / 2 - 1; i >= 0; i--) {
-        desce(v, n, i);
-    }
-    for (int fim = n - 1; fim > 0; fim--) {
-        troca(&v[0], &v[fim]);
-        desce(v, fim, 0);
-    }
-}
-
-void mostra(const char *rotulo, const Corredor v[], int n) {
-    printf("%s", rotulo);
-    for (int i = 0; i < n; i++) {
-        printf(" %s %d", v[i].nome, v[i].tempo);
-        printf(i < n - 1 ? "," : "\n");
-    }
-}
-
-int main(void) {
-    // na ordem de chegada: Ana chegou antes de Caio, Bia antes de Duda
-    Corredor v[] = {{"Ana", 40}, {"Bia", 25}, {"Caio", 40}, {"Duda", 25}, {"Edu", 30}};
-    int n = 5;
-
-    mostra("Chegada:", v, n);
-    heapsort(v, n);
-    mostra("Ordem:  ", v, n);
-    // os tempos estão em ordem, mas os empatados trocaram de lugar:
-    // Duda passou na frente de Bia e Caio na frente de Ana
-    return 0;
-}
-// Saída:
-// Chegada: Ana 40, Bia 25, Caio 40, Duda 25, Edu 30
-// Ordem:   Duda 25, Bia 25, Edu 30, Caio 40, Ana 40
-```
-
-```bash
-gcc ~/LPEDC/material/A205.c -o ~/LPEDC/material/A205 && ~/LPEDC/material/A205
-```
-
-**Exemplo A206 · Heapsort não tem dia ruim**
-
-```c
-#include <stdio.h>
-#include <stdlib.h>
-
-long comparacoes = 0; // contador global, só para o experimento
-
-void troca(int *a, int *b) {
-    int t = *a;
-    *a = *b;
-    *b = t;
-}
-
-void desce(int v[], int n, int i) {
-    while (2 * i + 1 < n) {
-        int f = 2 * i + 1;
-        if (f + 1 < n) {
-            comparacoes++;
-            if (v[f + 1] > v[f]) {
-                f++;
-            }
-        }
-        comparacoes++;
-        if (v[i] >= v[f]) {
-            break;
-        }
-        troca(&v[i], &v[f]);
-        i = f;
-    }
-}
-
-void heapsort(int v[], int n) {
-    for (int i = n / 2 - 1; i >= 0; i--) {
-        desce(v, n, i);
-    }
-    for (int fim = n - 1; fim > 0; fim--) {
-        troca(&v[0], &v[fim]);
-        desce(v, fim, 0);
-    }
-}
-
-void insertion(int v[], int n) {
-    for (int i = 1; i < n; i++) {
-        int x = v[i];
-        int j = i - 1;
-        while (j >= 0) {
-            comparacoes++;
-            if (v[j] <= x) {
-                break;
-            }
-            v[j + 1] = v[j]; // empurra para a direita
-            j--;
-        }
-        v[j + 1] = x;
-    }
-}
-
-int main(void) {
-    int n = 1000;
-    int *a = malloc(n * sizeof(int));
-    int *b = malloc(n * sizeof(int));
-    if (a == NULL || b == NULL) {
-        return 1;
-    }
-    for (int i = 0; i < n; i++) {
-        a[i] = b[i] = n - i; // decrescente: o pior caso do insertion sort
-    }
-
-    comparacoes = 0;
-    insertion(a, n);
-    printf("Insertion sort: %ld comparações\n", comparacoes);
-
-    comparacoes = 0;
-    heapsort(b, n);
-    printf("Heapsort:       %ld comparações\n", comparacoes);
-
-    printf("Ordenados? %s\n", a[0] == 1 && a[n - 1] == n && b[0] == 1 && b[n - 1] == n ? "sim" : "não");
-    free(a);
-    free(b);
-    return 0;
-}
-// Saída:
-// Insertion sort: 499500 comparações
-// Heapsort:       15965 comparações
-// Ordenados? sim
-```
-
-```bash
-gcc ~/LPEDC/material/A206.c -o ~/LPEDC/material/A206 && ~/LPEDC/material/A206
-```
+- [`A205.c`](material/A205.c): Empate na chegada: o heapsort não é estável
+- [`A206.c`](material/A206.c): Heapsort não tem dia ruim
 
 ### Exercícios
 
@@ -2786,43 +1903,48 @@ Zeca
 
 A academia quer largar a planilha. O sistema novo precisa achar um aluno pela
 matrícula, cadastrar, cancelar e mostrar, no fim do mês, o pódio de quem mais
-treinou. São dois pedidos de natureza diferente: três operações que olham a
-matrícula e uma que olha os treinos.
+treinou. São dois tipos de pedido: três operações que olham a matrícula e uma
+que olha os treinos.
 
 Achar, cadastrar e cancelar pela matrícula é trabalho de **BST** (assuntos 0099
-e 0100): as três operações descem um caminho e custam O(altura). O pódio pede
-"os maiores" por outro critério, os treinos, e a BST não ajuda, porque está
-ordenada pela matrícula. Para "quem é o maior?" existe o **heap** do assunto
-0102 (CORMEN et al., 2024, caps. 6 e 12). Nenhuma das duas faz bem o serviço da
-outra, e o sistema usa as duas.
+e 0100). As três operações descem um caminho e custam O(altura). O pódio pede
+"os maiores" por outro critério, os treinos. Nisso a BST não ajuda, porque
+está ordenada pela matrícula. Para "quem é o maior?" existe o **heap** do
+assunto 0102 (CORMEN et al., 2024, caps. 6 e 12). Nenhuma das duas estruturas
+faz bem o serviço da outra. Por isso o sistema usa as duas.
 
 Até aqui, cada nó guardava um `int`. Agora o nó guarda um **registro**, uma
 `struct` com matrícula, nome e treinos. Uma parte do registro é a **chave**,
-o campo que decide a posição na árvore; aqui, a matrícula. O resto viaja
-junto, sem influenciar nada (KERNIGHAN; RITCHIE, 1989, seção 6.5). As funções
-são as mesmas da BST, só que comparam `r->a.matricula` onde antes
-comparavam `r->chave`. Na remoção com dois filhos, a cópia do sucessor passa
-a copiar a `struct` inteira, e não só a chave.
+quer dizer, o campo que decide a posição na árvore. Aqui a chave é a
+matrícula. O resto vai junto, sem mudar nada na posição (KERNIGHAN; RITCHIE,
+1989, seção 6.5). As funções são as mesmas da BST, só que comparam
+`r->a.matricula` onde antes comparavam `r->chave`. Na remoção com dois
+filhos, a cópia do sucessor passa a copiar a `struct` inteira, e não só a
+chave.
 
 A busca pode devolver um ponteiro para o registro que está **dentro** da
-árvore. Com ele, quem chama soma um treino ao aluno sem remover e reinserir
-nada. O cuidado é o que se pode mudar por esse ponteiro: os campos comuns,
-como os treinos, sim; a chave, nunca. Mudar a matrícula deixaria o nó num
-lugar que a regra da BST não permite, e as buscas seguintes passariam a
+árvore. Com ele, quem chama soma um treino ao aluno sem remover e inserir de
+novo. Cuidado com o que você muda por esse ponteiro. Os campos comuns, como
+os treinos, você pode mudar. A chave, nunca. Mudar a matrícula deixaria o nó
+num lugar que a regra da BST não permite, e as buscas seguintes passariam a
 errar (CELES; RANGEL, 2002).
 
-Para o pódio, a árvore não pode ser reordenada pelos treinos sem deixar de
-ser uma BST de matrículas. A saída é **copiar**: um percurso em ordem joga os
-alunos num vetor, e sobre esse vetor você monta um heap de máximo **pelos
-treinos**, com a fase 1 do heapsort (assunto 0103), em O(n). Depois tira o máximo
-três vezes. É a fase 2 do heapsort interrompida no terceiro passo. Para achar
-os k maiores, você não precisa ordenar o vetor inteiro: o custo é O(n) da
+Para o pódio, você não pode reordenar a árvore pelos treinos, porque ela
+deixaria de ser uma BST de matrículas. A saída é **copiar**:
+
+1. Um percurso em ordem joga os alunos num vetor.
+2. Sobre esse vetor você monta um heap de máximo **pelos treinos**, com a
+   fase 1 do heapsort (assunto 0103), em O(n).
+3. Você tira o máximo três vezes.
+
+É a fase 2 do heapsort interrompida no terceiro passo. Para achar os k
+maiores, você não precisa ordenar o vetor inteiro: o custo é O(n) da
 construção mais k descidas de O(log n) (TENENBAUM; LANGSAM; AUGENSTEIN, 1995,
 cap. 6).
 
 Se cada registro fosse grande, com endereço, histórico e foto, cada troca do
 heap copiaria a `struct` inteira. Nesse caso, o heap guarda **ponteiros**
-para os registros, um vetor `Aluno *v[]`, e as trocas movem só os ponteiros,
+para os registros, num vetor `Aluno *v[]`. As trocas movem só os ponteiros,
 de 8 bytes cada (CELES; CERQUEIRA; RANGEL, 2016). O exercício E618 pede essa
 versão.
 
@@ -2831,11 +1953,11 @@ versão.
 > remoção: `cad_remove` pode liberar esse nó ou copiar outro aluno por cima
 > dele. Busque de novo depois de mexer na árvore e nunca altere `a->matricula`.
 
-### Exemplos de uso
+### Exemplo
 
 A academia troca a planilha por um cadastro em BST, com a matrícula como
-chave. A catraca acha o 60 (Fabio) descendo 50, 70 e 60 e soma um treino. O
-30 (Bruno) cancela, e um heap pelos treinos entrega o pódio:
+chave. A catraca acha o 60 (Fabio) descendo por 50, 70 e 60 e soma um treino.
+O 30 (Bruno) cancela. No fim, um heap pelos treinos entrega o pódio:
 
 <p align="center"><img src="material/0104-ideia.svg" alt="Diagrama da ideia: Juntando tudo" width="858"></p>
 
@@ -2857,8 +1979,8 @@ typedef struct NoAluno {
 
 As funções são as da BST (`cad_insere`, `cad_busca`, `cad_remove`,
 `cad_lista`). Na remoção com dois filhos, `r->a = suc->a` copia a struct
-inteira do sucessor. O ranking copia os
-alunos para um vetor (`cad_para_vetor`, em ordem) e monta o heap sobre ele:
+inteira do sucessor. O ranking copia os alunos para um vetor
+(`cad_para_vetor`, em ordem) e monta o heap sobre ele:
 
 ```c
 #include <stdio.h>
@@ -2943,131 +2065,15 @@ int main(void) {
 ```
 
 O exemplo A208 comanda o cadastro pelo teclado (`i 50 Ana 12`, `b 50`,
-`r 50`, `l`). O fluxograma é uma sequência de operações na BST e, no fim, um
-laço sobre o heap:
+`r 50`, `l`). O fluxograma mostra uma sequência de operações na BST e, no fim,
+um laço sobre o heap:
 
 <p align="center"><img src="material/0104-fluxograma.svg" alt="Fluxograma: Juntando tudo" width="378"></p>
 
-**Exemplo A207 · Trocar a matrícula não é editar o campo**
+Mais exemplos para rodar:
 
-```c
-#include <stdio.h>
-#include "0104-cadastro.h"
-
-void confere(NoAluno *cad, int matricula) {
-    Aluno *a = cad_busca(cad, matricula);
-    printf("  busca %d: %s\n", matricula, a != NULL ? a->nome : "não achou");
-}
-
-int main(void) {
-    Aluno turma[] = {
-        {45, "Lia", 10}, {25, "Rui", 6}, {65, "Teo", 14}, {15, "Ivo", 3}, {35, "Mel", 8},
-    };
-    NoAluno *cad = NULL;
-    for (int i = 0; i < 5; i++) {
-        cad = cad_insere(cad, turma[i]);
-    }
-
-    // Ivo ganhou a matrícula 90. Jeito ERRADO: mudar o campo pelo ponteiro
-    Aluno *ivo = cad_busca(cad, 15);
-    ivo->matricula = 90;
-    printf("Editando o campo:\n");
-    cad_lista(cad);   // o 90 aparece no começo: está no lugar do 15
-    confere(cad, 90); // a busca vai para a direita e nunca o encontra
-    ivo->matricula = 15; // desfaz, para seguir com a árvore certa
-
-    // jeito CERTO: copia o aluno, remove pela chave velha, insere com a nova
-    Aluno copia = *cad_busca(cad, 15); // copia antes: o remove dá free no nó
-    cad = cad_remove(cad, 15);
-    copia.matricula = 90;
-    cad = cad_insere(cad, copia);
-    printf("Removendo e inserindo:\n");
-    cad_lista(cad);
-    confere(cad, 90);
-    confere(cad, 15);
-
-    cad = cad_libera(cad);
-    return 0;
-}
-// Saída:
-// Editando o campo:
-//    90  Ivo       3 treinos
-//    25  Rui       6 treinos
-//    35  Mel       8 treinos
-//    45  Lia      10 treinos
-//    65  Teo      14 treinos
-//   busca 90: não achou
-// Removendo e inserindo:
-//    25  Rui       6 treinos
-//    35  Mel       8 treinos
-//    45  Lia      10 treinos
-//    65  Teo      14 treinos
-//    90  Ivo       3 treinos
-//   busca 90: Ivo
-//   busca 15: não achou
-```
-
-```bash
-gcc ~/LPEDC/material/A207.c ~/LPEDC/material/0104-cadastro.c -o ~/LPEDC/material/A207 && ~/LPEDC/material/A207
-```
-
-**Exemplo A208 · A recepção digitando comandos**
-
-```c
-#include <stdio.h>
-#include "0104-cadastro.h"
-
-// comandos, um por linha:
-//   i MATRICULA NOME TREINOS   insere      b MATRICULA   busca
-//   r MATRICULA                remove      l             lista
-//   q                          sai
-int main(void) {
-    NoAluno *cad = NULL;
-    char cmd;
-
-    while (scanf(" %c", &cmd) == 1 && cmd != 'q') {
-        Aluno a;
-        int mat;
-        if (cmd == 'i' && scanf("%d %19s %d", &a.matricula, a.nome, &a.treinos) == 3) {
-            cad = cad_insere(cad, a);
-            printf("ok: %s entrou\n", a.nome);
-        } else if (cmd == 'b' && scanf("%d", &mat) == 1) {
-            Aluno *achou = cad_busca(cad, mat);
-            if (achou != NULL) {
-                printf("%d: %s, %d treinos\n", mat, achou->nome, achou->treinos);
-            } else {
-                printf("%d: não encontrado\n", mat);
-            }
-        } else if (cmd == 'r' && scanf("%d", &mat) == 1) {
-            cad = cad_remove(cad, mat);
-            printf("ok: %d saiu\n", mat);
-        } else if (cmd == 'l') {
-            printf("%d alunos, altura %d:\n", cad_conta(cad), cad_altura(cad));
-            cad_lista(cad);
-        } else {
-            printf("comando inválido\n");
-        }
-    }
-
-    cad = cad_libera(cad);
-    return 0;
-}
-// Teste: printf 'i 50 Ana 12\ni 30 Bruno 8\ni 70 Carla 15\nb 30\nr 50\nb 50\nl\nq\n' | ~/LPEDC/rodar 14-arvores/0104-juntando-tudo/A208.c
-// Saída:
-// ok: Ana entrou
-// ok: Bruno entrou
-// ok: Carla entrou
-// 30: Bruno, 8 treinos
-// ok: 50 saiu
-// 50: não encontrado
-// 2 alunos, altura 1:
-//    30  Bruno     8 treinos
-//    70  Carla    15 treinos
-```
-
-```bash
-gcc ~/LPEDC/material/A208.c ~/LPEDC/material/0104-cadastro.c -o ~/LPEDC/material/A208 && ~/LPEDC/material/A208
-```
+- [`A207.c`](material/A207.c): Trocar a matrícula não é editar o campo
+- [`A208.c`](material/A208.c): A recepção digitando comandos
 
 ### Exercícios
 
@@ -3936,8 +2942,8 @@ tempo, ordem: #104(35) #107(35) #102(38) #105(38) #101(42) #103(42) #106(42)
 
 ## Desafios do módulo
 
-Problemas para fechar o módulo, misturando os assuntos. Escreva em C e compile
-com o gcc e as flags de estudo. Quando o desafio citar `avl.h` ou `heap.h`,
+Problemas para fechar o módulo, que misturam os assuntos. Escreva em C e
+compile com o gcc e as flags de estudo. Quando o desafio citar `avl.h` ou `heap.h`,
 copie o `.h` e o `.c` do assunto para a pasta do seu arquivo.
 
 **1. Quantos nós cabem?** Escreva `int max_nos(int h)`, que soma os níveis
@@ -3957,12 +2963,12 @@ BST inserindo 1, 2, ..., 1000: altura 999
 BST inserindo pelo meio: altura 9
 ```
 
-O mínimo de altura h é uma fila indiana, h + 1 nós; o máximo é 2^(h+1) - 1,
-todos os níveis cheios. Altura 8 comporta só 511 nós, altura 9 comporta 1023:
-por isso 9. Inserir em ordem dá a pior árvore possível, uma lista de 1000 nós
-(a recursão da altura desce 1000 níveis e ainda cabe na pilha). Inserir pelo
-meio dá a melhor. A altura é a de sempre: vazia vale -1, e cada nó vale
-1 + o maior dos filhos.
+A árvore de altura h com menos nós é uma fila indiana, com h + 1 nós. A com
+mais nós tem todos os níveis cheios, 2^(h+1) - 1 nós. Na altura 8 cabem só 511
+nós, e na altura 9 cabem 1023. Por isso a resposta é 9. Inserir em ordem dá a
+pior árvore possível, uma lista de 1000 nós (a recursão da altura desce 1000
+níveis e ainda cabe na pilha). Inserir pelo meio dá a melhor. A altura é a de
+sempre: a árvore vazia vale -1, e cada nó vale 1 + a maior altura dos filhos.
 
 </details>
 
@@ -3987,12 +2993,12 @@ F
 Pós-ordem: A C E D B H I G F
 ```
 
-A pré-ordem diz que `pre[0]` é a raiz; ache a posição `k` dela em `em`: os `k`
-primeiros de `em` são a subárvore esquerda, e o resto depois dela, a direita.
-Em código: `r->esq = reconstroi(pre + 1, em, k)` e `r->dir = reconstroi(pre +
+A pré-ordem diz que `pre[0]` é a raiz. Ache a posição `k` dela em `em`. Os `k`
+primeiros de `em` são a subárvore esquerda. O que vem depois da raiz é a
+subárvore direita. Em código: `r->esq = reconstroi(pre + 1, em, k)` e `r->dir = reconstroi(pre +
 1 + k, em + k + 1, n - 1 - k)`, com `n == 0` devolvendo `NULL`. O recuo é
-`printf("%*s%s%c\n", 2 * nivel, "", lado, r->info)`. Com pré-ordem e
-pós-ordem sozinhas não dá para reconstruir sempre: um filho único pode ser
+`printf("%*s%s%c\n", 2 * nivel, "", lado, r->info)`. Só com a pré-ordem e a
+pós-ordem nem sempre dá para reconstruir, porque um filho único pode ser
 esquerdo ou direito.
 
 </details>
@@ -4016,11 +3022,11 @@ BSTs diferentes: 5
 Ordens que dão raiz 2: 2
 ```
 
-A de raiz 2 (a equilibrada) sai de duas ordens, 2 1 3 e 2 3 1; cada uma das
-outras quatro sai de uma ordem só. Inserir em ordem aleatória favorece as
-árvores mais equilibradas. A pré-ordem vai para um vetor com um contador
-passado por ponteiro (`v[(*n)++] = r->chave`), e libere cada árvore antes da
-próxima ordem.
+A árvore de raiz 2 (a equilibrada) sai de duas ordens, 2 1 3 e 2 3 1. Cada uma
+das outras quatro sai de uma ordem só. Por isso inserir em ordem aleatória
+favorece as árvores mais equilibradas. Guarde a pré-ordem num vetor, com um
+contador passado por ponteiro (`v[(*n)++] = r->chave`). Libere cada árvore
+antes da próxima ordem.
 
 </details>
 
@@ -4037,11 +3043,11 @@ Busca por Fernanda: Maria Carlos Fernanda
 Em ordem: Ana Carlos Fernanda Maria Rui Tiago Zélia Élio
 ```
 
-Maria na raiz; Carlos (Ana, Fernanda) à esquerda; Tiago (Rui, Zélia) à
-direita. A busca é um `while` que mostra o nome do nó antes de decidir o lado
-com `strcmp`. O "Élio" no fim é a pegadinha: `strcmp` compara bytes, e em
-UTF-8 o `É` começa com o byte 195, maior que qualquer letra sem acento. Por
-isso ele fica depois de "Zélia".
+Maria fica na raiz. Carlos (com Ana e Fernanda) fica à esquerda. Tiago (com
+Rui e Zélia) fica à direita. A busca é um `while` que mostra o nome do nó
+antes de decidir o lado com `strcmp`. O "Élio" no fim é a pegadinha. O
+`strcmp` compara bytes, e em UTF-8 o `É` começa com o byte 195, que é maior
+que qualquer letra sem acento. Por isso ele fica depois de "Zélia".
 
 </details>
 
@@ -4058,10 +3064,10 @@ Sem o 60: 70 30 20 40 80
 Sem o 70: 80 30 20 40
 ```
 
-Sem o 50, o sucessor 60 sobe. Sem o 60 (raiz de novo, dois filhos), o
-sucessor 70 sobe e o 80 fica à direita dele. Sem o 70, o sucessor é o 80, que
-era folha. Remover sempre pelo sucessor deixa a árvore pendendo para a
-esquerda. A pré-ordem é `printf(" %d", r->chave)` antes das duas
+Sem o 50, o sucessor 60 sobe. O 60 é a raiz de novo e tem dois filhos. Sem
+ele, o sucessor 70 sobe e o 80 fica à direita dele. Sem o 70, o sucessor é o
+80, que era folha. Remover sempre pelo sucessor deixa a árvore pendendo para
+a esquerda. Para a pré-ordem, ponha `printf(" %d", r->chave)` antes das duas
 chamadas recursivas.
 
 </details>
@@ -4079,10 +3085,11 @@ Altura: 3
 Rotações: 6
 ```
 
-As 6 rotações são todas à esquerda, ao inserir 3, 5, 6, 7, 9 e 10: inserir em
-ordem sempre pende a árvore para a direita. Numa BST comum a mesma sequência
-daria altura 9; a AVL fica com 3, o mínimo para 10 nós. A raiz está em
-`r->chave`, porque o `avl.h` deixa a struct à mostra.
+As 6 rotações são todas à esquerda e acontecem ao inserir 3, 5, 6, 7, 9 e 10.
+Isso porque inserir em ordem sempre faz a árvore pender para a direita. Numa
+BST comum a mesma sequência daria altura 9. A AVL fica com altura 3, o mínimo
+para 10 nós. A raiz está em `r->chave`, porque o `avl.h` deixa a struct à
+mostra.
 
 </details>
 
@@ -4104,11 +3111,12 @@ altura medida e se todo nó tem fator entre -1 e 1.
  5     20     63       5  sim
 ```
 
-N(h) = N(h - 1) + N(h - 2) + 1: uma subárvore com altura h - 1, a outra com
-h - 2, mais a raiz. Como cresce como Fibonacci, a altura de uma AVL fica
-abaixo de uns 1,44 · log₂ n. A cheia começa em 1 e vira `2 * cheia + 1` a cada
-nível. A conferência de AVL é recursiva: o fator da raiz entre -1 e 1 **e** as
-duas subárvores AVL.
+A conta é N(h) = N(h - 1) + N(h - 2) + 1: uma subárvore com altura h - 1, a
+outra com h - 2, mais a raiz. Esse número cresce como a sequência de
+Fibonacci. Por isso a altura de uma AVL fica abaixo de uns 1,44 · log₂ n. A
+árvore cheia começa em 1 e vira `2 * cheia + 1` a cada nível. Para conferir se
+é AVL, use recursão: o fator da raiz tem de estar entre -1 e 1 **e** as duas
+subárvores têm de ser AVL.
 
 </details>
 
@@ -4133,13 +3141,13 @@ BST em ordem: 5 12 33 45 61 78 90
 Heap esvaziado: 90 78 61 45 33 12 5
 ```
 
-O heap só é bom no que ele promete: o maior em O(1). Menor e maior a qualquer
-momento, busca por uma chave qualquer e listagem em ordem são da BST (a
-listagem pelo heap **destrói** o heap; com um milhão de preços, olhar as
-folhas seria olhar meio milhão). Já "atender sempre o pedido mais antigo de
-uma lista que muda" é de um heap de mínimo pela hora do pedido. Para saber se
-um CPF está cadastrado, a BST ganha do heap, e no módulo 15 a tabela hash
-ganha das duas.
+O heap só é bom no que ele promete: entregar o maior em O(1). Achar o menor e
+o maior a qualquer momento, buscar uma chave qualquer e listar em ordem são
+serviços da BST. Listar pelo heap **destrói** o heap. E com um milhão de
+preços, olhar as folhas seria olhar meio milhão de posições. Já "atender
+sempre o pedido mais antigo de uma lista que muda" é serviço de um heap de
+mínimo pela hora do pedido. Para saber se um CPF está cadastrado, a BST ganha
+do heap, e no módulo 15 a tabela hash ganha das duas.
 
 </details>
 
@@ -4155,9 +3163,9 @@ sem o 7: [6 4 5 1 3 2]
 sem o 6: [5 4 2 1 3]
 ```
 
-Cada número novo entra no fim e sobe enquanto for maior que o pai, por isso o
+Cada número novo entra no fim e sobe enquanto for maior que o pai. Por isso o
 7 chega à raiz e o 1 vai parar na posição 3. Sem o 7, o último (5) vai para a
-raiz e desce pelo 6; sem o 6, o 2 vai para a raiz e desce pelo 5.
+raiz e desce pelo 6. Sem o 6, o 2 vai para a raiz e desce pelo 5.
 
 </details>
 
@@ -4177,13 +3185,13 @@ Trocas na raiz: 199
 Memória do heap: 40 bytes (guardar tudo: 4000000 bytes)
 ```
 
-Cada número custa uma comparação com a raiz e, só quando entra, uma descida de
-log₂ 10 ≈ 3 níveis: O(n log 10). Ordenar tudo custaria O(n log n), uns 20
-milhões de comparações, e guardaria tudo; um heap de máximo com todos também
-guardaria tudo. O `desce` do heap de mínimo é o do `heap.c` com os sinais
-trocados (troca com o **menor** filho). Para mostrar do maior para o menor,
-tire a raiz 10 vezes guardando de trás para frente num vetor. É o exercício
-E611 em escala.
+Cada número custa uma comparação com a raiz. Só quando ele entra é que há uma
+descida, de log₂ 10 ≈ 3 níveis. O total é O(n log 10). Ordenar tudo custaria
+O(n log n), uns 20 milhões de comparações, e você teria de guardar todos os
+números. Um heap de máximo com todos também guardaria tudo. O `desce` do heap
+de mínimo é o do `heap.c` com os sinais trocados (troca com o **menor**
+filho). Para mostrar do maior para o menor, tire a raiz 10 vezes e guarde de
+trás para a frente num vetor. É o exercício E611 em escala maior.
 
 </details>
 
@@ -4215,7 +3223,7 @@ Marque a resposta correta. Ao inserirmos as chaves 1, 2 e 3, 4, 5, 6 em uma árv
 
 <details><summary>Gabarito</summary>
 
-**B.** Inserir 1..6 dá raiz 4, esquerda 2(1,3), direita 5(-,6): 3 nós no maior caminho. Assunto 0101.
+**B.** Depois de inserir 1 a 6, a raiz é o 4. À esquerda fica 2(1,3) e à direita fica 5(-,6). O maior caminho tem 3 nós. Assunto 0101.
 
 </details>
 
@@ -4237,7 +3245,7 @@ Sobre as afirmações, sabe-se que:
 
 <details><summary>Gabarito</summary>
 
-**E.** I e III são verdadeiras, II é falsa, e "I e III" não está entre as letras. Assunto 0099.
+**E.** A I e a III são verdadeiras e a II é falsa. Como "I e III" não está entre as letras, sobra a E. Assunto 0099.
 
 </details>
 
@@ -4259,7 +3267,7 @@ Sobre as afirmações, sabe-se que:
 
 <details><summary>Gabarito</summary>
 
-**B.** I e II são falsas (busca e inserção têm versão iterativa); III é verdadeira (árvore razoavelmente balanceada). Assunto 0099.
+**B.** A I e a II são falsas, porque a busca e a inserção têm versão iterativa. A III é verdadeira (árvore razoavelmente balanceada). Assunto 0099.
 
 </details>
 
@@ -4275,7 +3283,7 @@ Marque a resposta correta. Ao inserirmos as chaves 1, 2 e 3, 4, 5, 6 em uma árv
 
 <details><summary>Gabarito</summary>
 
-**A.** Mesma árvore da Q12: raiz 4, subárvore esquerda 2(1,3) e direita 5(-,6). As duas têm altura 1 em arestas (2 nós no maior caminho, na conta que a Q12 da mesma prova define), e a diferença é 0 de qualquer jeito. Assunto 0101.
+**A.** É a mesma árvore da Q12: raiz 4, subárvore esquerda 2(1,3) e direita 5(-,6). As duas têm altura 1 em arestas. Na conta que a Q12 da mesma prova define, são 2 nós no maior caminho. Nas duas contas a diferença é 0. Assunto 0101.
 
 </details>
 
@@ -4291,7 +3299,7 @@ As seguintes afirmações sobre árvores estão corretas, com EXCEÇÃO de:
 
 <details><summary>Gabarito</summary>
 
-**A.** Árvore é grafo conexo e acíclico; "admite ciclos" é a exceção. Assunto 0097.
+**A.** Uma árvore é um grafo conexo e sem ciclos. Por isso "admite ciclos" é a exceção. Assunto 0097.
 
 </details>
 
@@ -4307,7 +3315,7 @@ Considere a estrutura de dados Árvore Binária de Busca (ABB). Se inserirmos nu
 
 <details><summary>Gabarito</summary>
 
-**A.** Com raiz no nível 1: altura 5 (caminho 60-10-20-15-12), nível do 15 é 4; conferido em C. Assunto 0099.
+**A.** Com a raiz no nível 1, a altura é 5, pelo caminho 60-10-20-15-12. O 15 fica no nível 4. Conferido em C. Assunto 0099.
 
 </details>
 
@@ -4341,7 +3349,7 @@ Em uma árvore AVL, todos os nós têm grau
 
 <details><summary>Gabarito</summary>
 
-**A.** Nó de AVL é binário: grau 0, 1 ou 2. Assunto 0101.
+**A.** A AVL é uma árvore binária. Por isso cada nó tem grau 0, 1 ou 2. Assunto 0101.
 
 </details>
 
@@ -4373,7 +3381,7 @@ Uma árvore AVL é uma árvore binária de busca com balanceamento automático q
 
 <details><summary>Gabarito</summary>
 
-**A.** Três nós em altura 3 é cadeia, fator de balanceamento 2: não é AVL. Assunto 0101.
+**A.** Três nós com altura 3 formam uma cadeia. A raiz fica com fator de balanceamento 2, então não é AVL. Assunto 0101.
 
 </details>
 
@@ -4395,7 +3403,7 @@ Partindo-se das premissas acima, a menor e a maior quantidade de nós, respectiv
 
 <details><summary>Gabarito</summary>
 
-**A.** Mínimo é 1 nó por nível (4), máximo é 2^4-1 = 15. Assunto 0097.
+**A.** O mínimo é 1 nó por nível, 4 nós. O máximo é 2^4-1 = 15. Assunto 0097.
 
 </details>
 
@@ -4411,7 +3419,7 @@ Uma árvore binária completa tem no 5º nível uma quantidade de nós igual a
 
 <details><summary>Gabarito</summary>
 
-**A.** Nível 5 tem 2^(5-1) = 16 nós. Assunto 0097.
+**A.** O nível 5 tem 2^(5-1) = 16 nós. Assunto 0097.
 
 </details>
 
@@ -4427,7 +3435,7 @@ Considere uma árvore binária de busca cujos nós armazenam números inteiros v
 
 <details><summary>Gabarito</summary>
 
-**A.** Só a sequência A respeita os limites da ABB em todos os passos (B, C e D violam). Assunto 0099.
+**A.** Só a sequência A respeita os limites da BST em todos os passos. A B, a C e a D violam esses limites. Assunto 0099.
 
 </details>
 
@@ -4450,7 +3458,7 @@ IV. Tabelas hash são estruturas de dados indicadas para armazenar grande volume
 
 <details><summary>Gabarito</summary>
 
-**A.** I e IV verdadeiras; II falsa (pilha só remove do topo), III falsa (array é contíguo, lista não). Assunto 0101.
+**A.** A I e a IV são verdadeiras. A II é falsa, porque a pilha só remove do topo. A III é falsa, porque o array fica em posições seguidas da memória e a lista não. Assunto 0101.
 
 </details>
 
@@ -4467,7 +3475,7 @@ Qual dos algoritmos abaixo apresenta o menor custo (em termos de número compara
 
 <details><summary>Gabarito</summary>
 
-**A.** Pior caso: heapsort O(n log n); quicksort, inserção e seleção O(n²). Assunto 0103.
+**A.** No pior caso, o heapsort é O(n log n). O quicksort, a inserção e a seleção são O(n²). Assunto 0103.
 
 </details>
 
@@ -4524,7 +3532,7 @@ Sabendo que um arvore binária com 5 nós tem como resultados dos seus percursos
 
 <details><summary>Gabarito</summary>
 
-**A.** Pós-ordem dá raiz P; Q tem filhos S e T; S e T são folhas. Assunto 0098.
+**A.** A pós-ordem mostra que a raiz é P. Q tem os filhos S e T, e S e T são folhas. Assunto 0098.
 
 </details>
 
@@ -4544,7 +3552,7 @@ Marque a alternativa que contem a afirmativa CORRETA:
 
 <details><summary>Gabarito</summary>
 
-**E.** Índice 4 (13) é folha com pai 5; trocar por 8 mantém a heap; em b só há 1 troca (6 sobe de 10, para abaixo de 5). Assunto 0102.
+**E.** O índice 4 (13) é folha, e o pai dele é o 5. Trocar o 13 por 8 mantém a heap. Na b há só 1 troca: o 6 sobe acima do 10 e para abaixo do 5. Assunto 0102.
 
 </details>
 
@@ -4588,7 +3596,7 @@ Suponha que T seja uma árvore binária de pesquisa sem balanceamento inicialmen
 
 <details><summary>Gabarito</summary>
 
-**D.** Raiz 30, esquerda 20 (10, 25), direita 50 (40, 60); pré-ordem 30 20 10 25 50 40 60. Assunto 0098.
+**D.** A raiz é 30. À esquerda fica 20 (10, 25) e à direita fica 50 (40, 60). A pré-ordem é 30 20 10 25 50 40 60. Assunto 0098.
 
 </details>
 
@@ -4624,7 +3632,7 @@ Ao inserirmos as chaves 2, 4, 6, 8, 10 e 12, nessa ordem, em uma árvore AVL que
 
 <details><summary>Gabarito</summary>
 
-**A.** Rodando AVL (programa em C): raiz 8, esquerda 4 (2, 6), direita 10 (12); diferença 0. Assunto 0101.
+**A.** Rodando a AVL num programa em C: raiz 8, esquerda 4 (2, 6), direita 10 (12). A diferença é 0. Assunto 0101.
 
 </details>
 
@@ -4645,7 +3653,7 @@ Sabendo que a altura de uma folha é igual a um (01) e que a altura de um nó pa
 
 <details><summary>Gabarito</summary>
 
-**D.** Com folha de altura 1, três nós em altura três é uma cadeia, com fator de balanceamento 2 na raiz. Assunto 0101.
+**D.** Com a folha valendo altura 1, três nós com altura três formam uma cadeia. A raiz fica com fator de balanceamento 2. Assunto 0101.
 
 </details>
 
@@ -4685,7 +3693,7 @@ Uma lista ordenada de N números é inserida em uma pilha e depois retirada, sen
 
 <details><summary>Gabarito</summary>
 
-**C.** Lista ordenada pela pilha sai ordenada ao contrário e a ABB degenera em lista: busca O(N). Assunto 0099.
+**C.** A lista ordenada sai da pilha ordenada ao contrário. Por isso a BST degenera numa lista, e a busca é O(N). Assunto 0099.
 
 </details>
 
@@ -4707,7 +3715,7 @@ Assinale cada afirmativa abaixo como verdadeira (V) ou falsa (F). Em seguida, ma
 
 <details><summary>Gabarito</summary>
 
-**B.** F-V-V-V-F: AVL exige as duas subárvores AVL, cheias são AVL e o custo de balancear é O(log n), não O(n/2). Assunto 0101.
+**B.** A sequência é F-V-V-V-F. A AVL exige que as duas subárvores sejam AVL. As árvores cheias são AVL. O custo de balancear é O(log n), não O(n/2). Assunto 0101.
 
 </details>
 
@@ -4768,7 +3776,7 @@ Estão CORRETAS as associações:
 
 <details><summary>Gabarito</summary>
 
-**D.** Heap com altura log n, ABB que degenera, AVL balanceada. A E também se defende (heap balanceado, ABB que degenera, rubro-negra com altura log n), mas a letra oficial é a D, e nenhuma alternativa liga o heap a "sempre completas" (Z). Assunto 0101.
+**D.** O heap tem altura log n, a BST pode degenerar e a AVL é balanceada. A E também se defende (heap balanceado, BST que degenera, rubro-negra com altura log n), mas a letra oficial é a D. Nenhuma alternativa liga o heap a "sempre completas" (Z). Assunto 0101.
 
 </details>
 
@@ -4784,7 +3792,7 @@ Sobre o algoritmo de ordenação heapsort, marque a alternativa CORRETA:
 
 <details><summary>Gabarito</summary>
 
-**B.** O heap é uma árvore binária em vetor; o pior caso do heapsort é O(n log n), melhor que o do quicksort. Assunto 0103.
+**B.** O heap é uma árvore binária guardada num vetor. O pior caso do heapsort é O(n log n), melhor que o do quicksort. Assunto 0103.
 
 </details>
 
@@ -4800,7 +3808,7 @@ A árvore binária de busca, formada pela inserção dos números 100, 80, 25, 7
 
 <details><summary>Gabarito</summary>
 
-**B.** Folhas 5 e 42, pai do 72 é o 25. Assunto 0099.
+**B.** As folhas são o 5 e o 42, e o pai do 72 é o 25. Assunto 0099.
 
 </details>
 
@@ -4816,7 +3824,7 @@ Suponha que uma Árvore Binária de Busca possui números entre 1 e 1000 e que s
 
 <details><summary>Gabarito</summary>
 
-**C.** Só a C é impossível: após 911 vem 240 (à direita de 202, esquerda de 911), e o 912 sairia do intervalo (240, 911). A E é válida (350, 392, 358 cabem). Assunto 0099.
+**C.** Só a C é impossível. Depois do 911 vem o 240, que fica à direita do 202 e à esquerda do 911. A partir daí toda chave tem de estar no intervalo (240, 911), e o 912 fica fora dele. A E é válida (350, 392 e 358 cabem). Assunto 0099.
 
 </details>
 
@@ -4832,7 +3840,7 @@ Se em uma árvore binária de pesquisa a diferença de altura entre a subárvore
 
 <details><summary>Gabarito</summary>
 
-**E.** A ABB com diferença maior que 1 não é AVL, mas pode ser rubro-negra: nada se conclui com certeza. Assunto 0101.
+**E.** Uma BST com diferença maior que 1 não é AVL, mas pode ser rubro-negra. Por isso não dá para concluir nada com certeza. Assunto 0101.
 
 </details>
 
@@ -4852,7 +3860,7 @@ Quanto ao algoritmo e estrutura de dados no caso de árvore AVL, analise as afir
 
 <details><summary>Gabarito</summary>
 
-**D.** V-V-F: após inserção uma rotação (simples ou dupla) basta; a propagação até a raiz é da remoção. Assunto 0101.
+**D.** A sequência é V-V-F. Depois de uma inserção, uma rotação (simples ou dupla) basta. A propagação até a raiz acontece na remoção. Assunto 0101.
 
 </details>
 
@@ -4892,7 +3900,7 @@ Alternativas c) e d):
 
 <details><summary>Gabarito</summary>
 
-**C.** Folha `110` fica com 1 chave; irmãos têm o mínimo (2) e não emprestam, então funde com a direita: `110 140 144 156`, raiz `100 160`. Assunto 0146.
+**C.** A folha do `110` fica com 1 chave. Os irmãos têm o mínimo (2) e não podem emprestar. Então ela se funde com a irmã da direita e vira `110 140 144 156`, e a raiz fica `100 160`. Assunto 0146.
 
 </details>
 
@@ -4908,7 +3916,7 @@ Quais são, respectivamente, o pior caso e o caso médio de uma árvore de busca
 
 <details><summary>Gabarito</summary>
 
-**D.** ABB sem balanceamento: pior caso O(n), caso médio O(log n). Assunto 0099.
+**D.** Numa BST sem balanceamento, o pior caso é O(n) e o caso médio é O(log n). Assunto 0099.
 
 </details>
 
@@ -4924,7 +3932,7 @@ Uma árvore B de ordem 4 e de altura 3, onde ordem é o número máximo de filho
 
 <details><summary>Gabarito</summary>
 
-**A.** Ordem 4 (4 filhos, 3 chaves), altura 3 em arestas (Cormen): 1+4+16+64 = 85 nós, 85 x 3 = 255 chaves. Assunto 0146.
+**A.** Com ordem 4, cada nó tem até 4 filhos e 3 chaves. Com altura 3 em arestas (a convenção do Cormen), são 1+4+16+64 = 85 nós, e 85 x 3 = 255 chaves. Assunto 0146.
 
 </details>
 
@@ -4940,7 +3948,7 @@ Qual é a altura máxima de qualquer árvore AVL com 7 nós? Assuma que a altura
 
 <details><summary>Gabarito</summary>
 
-**B.** Mínimo de nós por altura em AVL: 1, 2, 4, 7; 7 nós cabem em altura 3 (nó único = 0). Assunto 0101.
+**B.** O mínimo de nós de uma AVL de altura 0, 1, 2 e 3 é 1, 2, 4 e 7 (o nó único tem altura 0). Então 7 nós chegam à altura 3. Assunto 0101.
 
 </details>
 
@@ -4958,7 +3966,7 @@ Ao se representar a heap máxima da figura abaixo em um array, a ordem dos eleme
 
 <details><summary>Gabarito</summary>
 
-**E.** Array por níveis: 88 66 77 33 44 55 75 30 22 5. Assunto 0102.
+**E.** O array, lido por níveis, é 88 66 77 33 44 55 75 30 22 5. Assunto 0102.
 
 </details>
 
@@ -4972,7 +3980,7 @@ Ao se construir uma árvore AVL, inicialmente vazia, com as seguintes chaves na 
 
 <details><summary>Gabarito</summary>
 
-**A.** Rodado em C: raiz 6; 3 e 8; 2, 5, 7, 9; 1, 4. Assunto 0101.
+**A.** Rodado em C, nível por nível: raiz 6; depois 3 e 8; depois 2, 5, 7, 9; depois 1 e 4. Assunto 0101.
 
 </details>
 
@@ -4992,7 +4000,7 @@ III. A pior complexidade de tempo da operação de inserção em uma árvore AVL
 
 <details><summary>Gabarito</summary>
 
-**B.** I falsa (a raiz de uma subárvore pode ser vermelha); II e III verdadeiras. Assuntos 0177 e 0101.
+**B.** A I é falsa, porque a raiz de uma subárvore pode ser vermelha. A II e a III são verdadeiras. Assuntos 0177 e 0101.
 
 </details>
 
@@ -5026,7 +4034,7 @@ Qual das afirmações a seguir é VERDADEIRA sobre árvores rubro-negra (vermelh
 
 <details><summary>Gabarito</summary>
 
-**A.** Propriedade da rubro-negra: caminho mais longo no máximo o dobro do mais curto. Assunto 0177.
+**A.** É uma propriedade da rubro-negra: o caminho mais longo tem no máximo o dobro do tamanho do mais curto. Assunto 0177.
 
 </details>
 
@@ -5044,7 +4052,7 @@ Quais das seguintes árvores abaixo respeita as regras básicas de balanceamento
 
 <details><summary>Gabarito</summary>
 
-**D.** A e C respeitam o fator de balanceamento; em B, o 50 fica com subárvore esquerda de altura 2 e direita vazia. Assunto 0101.
+**D.** A árvore A e a C respeitam o fator de balanceamento. Na B, o 50 fica com uma subárvore esquerda de altura 2 e a direita vazia. Assunto 0101.
 
 </details>
 
@@ -5060,7 +4068,7 @@ Comparando árvores AVL e rubro-negras, qual das seguintes afirmações é VERDA
 
 <details><summary>Gabarito</summary>
 
-**A.** AVL é mais rígida (altura menor) e rotaciona mais. Assuntos 0101 e 0177.
+**A.** A AVL é mais rígida, por isso tem altura menor e faz mais rotações. Assuntos 0101 e 0177.
 
 </details>
 

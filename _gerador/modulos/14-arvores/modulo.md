@@ -1,9 +1,10 @@
 # Módulo 14 · Árvores
 
-Árvores guardam hierarquias e buscam descendo um caminho. O módulo cobre
-árvore binária e percursos, BST (busca, inserção, remoção), AVL, heap e
-heapsort. Usa recursão, `malloc`, TAD, a fila e a busca binária (assuntos
-0032, 0054, 0074, 0085 e 0090). O módulo 15 troca a árvore pela tabela hash.
+Uma árvore guarda dados em hierarquia, e a busca nela desce por um caminho só.
+O módulo traz a árvore binária e os percursos, a BST (busca, inserção e
+remoção), a AVL, o heap e o heapsort. Você precisa de recursão, `malloc`, TAD,
+fila e busca binária (assuntos 0032, 0054, 0074, 0085 e 0090). O módulo 15
+troca a árvore pela tabela hash.
 
 ## O que você vai aprender
 
@@ -20,9 +21,10 @@ heapsort. Usa recursão, `malloc`, TAD, a fila e a busca binária (assuntos
 ## Antes de começar
 
 Do assunto 0098 em diante, cada assunto tem um TAD na pasta (`arvore.h`, `bst.h`,
-`avl.h`, `heap.h`, `cadastro.h`); abra também o `.c`, que tem o algoritmo. Nos
-desenhos, aresta verde é o caminho da busca e nó vermelho é o que sai ou está
-desequilibrado. Desenhe no papel e use a saída para conferir.
+`avl.h`, `heap.h`, `cadastro.h`). Abra também o `.c`, porque é nele que está o
+algoritmo. Nos desenhos, a aresta verde é o caminho da busca. O nó vermelho é
+o que sai ou o que está desequilibrado. Desenhe no papel e use a saída do
+programa para conferir.
 
 O comando compila junto o `.c` de apoio da pasta (como `bst.c`):
 
@@ -42,8 +44,8 @@ gcc ~/LPEDC/material/A197.c ~/LPEDC/material/0099-bst.c -o ~/LPEDC/material/A197
 
 ## Desafios do módulo
 
-Problemas para fechar o módulo, misturando os assuntos. Escreva em C e compile
-com o gcc e as flags de estudo. Quando o desafio citar `avl.h` ou `heap.h`,
+Problemas para fechar o módulo, que misturam os assuntos. Escreva em C e
+compile com o gcc e as flags de estudo. Quando o desafio citar `avl.h` ou `heap.h`,
 copie o `.h` e o `.c` do assunto para a pasta do seu arquivo.
 
 **1. Quantos nós cabem?** Escreva `int max_nos(int h)`, que soma os níveis
@@ -63,12 +65,12 @@ BST inserindo 1, 2, ..., 1000: altura 999
 BST inserindo pelo meio: altura 9
 ```
 
-O mínimo de altura h é uma fila indiana, h + 1 nós; o máximo é 2^(h+1) - 1,
-todos os níveis cheios. Altura 8 comporta só 511 nós, altura 9 comporta 1023:
-por isso 9. Inserir em ordem dá a pior árvore possível, uma lista de 1000 nós
-(a recursão da altura desce 1000 níveis e ainda cabe na pilha). Inserir pelo
-meio dá a melhor. A altura é a de sempre: vazia vale -1, e cada nó vale
-1 + o maior dos filhos.
+A árvore de altura h com menos nós é uma fila indiana, com h + 1 nós. A com
+mais nós tem todos os níveis cheios, 2^(h+1) - 1 nós. Na altura 8 cabem só 511
+nós, e na altura 9 cabem 1023. Por isso a resposta é 9. Inserir em ordem dá a
+pior árvore possível, uma lista de 1000 nós (a recursão da altura desce 1000
+níveis e ainda cabe na pilha). Inserir pelo meio dá a melhor. A altura é a de
+sempre: a árvore vazia vale -1, e cada nó vale 1 + a maior altura dos filhos.
 
 </details>
 
@@ -93,12 +95,12 @@ F
 Pós-ordem: A C E D B H I G F
 ```
 
-A pré-ordem diz que `pre[0]` é a raiz; ache a posição `k` dela em `em`: os `k`
-primeiros de `em` são a subárvore esquerda, e o resto depois dela, a direita.
-Em código: `r->esq = reconstroi(pre + 1, em, k)` e `r->dir = reconstroi(pre +
+A pré-ordem diz que `pre[0]` é a raiz. Ache a posição `k` dela em `em`. Os `k`
+primeiros de `em` são a subárvore esquerda. O que vem depois da raiz é a
+subárvore direita. Em código: `r->esq = reconstroi(pre + 1, em, k)` e `r->dir = reconstroi(pre +
 1 + k, em + k + 1, n - 1 - k)`, com `n == 0` devolvendo `NULL`. O recuo é
-`printf("%*s%s%c\n", 2 * nivel, "", lado, r->info)`. Com pré-ordem e
-pós-ordem sozinhas não dá para reconstruir sempre: um filho único pode ser
+`printf("%*s%s%c\n", 2 * nivel, "", lado, r->info)`. Só com a pré-ordem e a
+pós-ordem nem sempre dá para reconstruir, porque um filho único pode ser
 esquerdo ou direito.
 
 </details>
@@ -122,11 +124,11 @@ BSTs diferentes: 5
 Ordens que dão raiz 2: 2
 ```
 
-A de raiz 2 (a equilibrada) sai de duas ordens, 2 1 3 e 2 3 1; cada uma das
-outras quatro sai de uma ordem só. Inserir em ordem aleatória favorece as
-árvores mais equilibradas. A pré-ordem vai para um vetor com um contador
-passado por ponteiro (`v[(*n)++] = r->chave`), e libere cada árvore antes da
-próxima ordem.
+A árvore de raiz 2 (a equilibrada) sai de duas ordens, 2 1 3 e 2 3 1. Cada uma
+das outras quatro sai de uma ordem só. Por isso inserir em ordem aleatória
+favorece as árvores mais equilibradas. Guarde a pré-ordem num vetor, com um
+contador passado por ponteiro (`v[(*n)++] = r->chave`). Libere cada árvore
+antes da próxima ordem.
 
 </details>
 
@@ -143,11 +145,11 @@ Busca por Fernanda: Maria Carlos Fernanda
 Em ordem: Ana Carlos Fernanda Maria Rui Tiago Zélia Élio
 ```
 
-Maria na raiz; Carlos (Ana, Fernanda) à esquerda; Tiago (Rui, Zélia) à
-direita. A busca é um `while` que mostra o nome do nó antes de decidir o lado
-com `strcmp`. O "Élio" no fim é a pegadinha: `strcmp` compara bytes, e em
-UTF-8 o `É` começa com o byte 195, maior que qualquer letra sem acento. Por
-isso ele fica depois de "Zélia".
+Maria fica na raiz. Carlos (com Ana e Fernanda) fica à esquerda. Tiago (com
+Rui e Zélia) fica à direita. A busca é um `while` que mostra o nome do nó
+antes de decidir o lado com `strcmp`. O "Élio" no fim é a pegadinha. O
+`strcmp` compara bytes, e em UTF-8 o `É` começa com o byte 195, que é maior
+que qualquer letra sem acento. Por isso ele fica depois de "Zélia".
 
 </details>
 
@@ -164,10 +166,10 @@ Sem o 60: 70 30 20 40 80
 Sem o 70: 80 30 20 40
 ```
 
-Sem o 50, o sucessor 60 sobe. Sem o 60 (raiz de novo, dois filhos), o
-sucessor 70 sobe e o 80 fica à direita dele. Sem o 70, o sucessor é o 80, que
-era folha. Remover sempre pelo sucessor deixa a árvore pendendo para a
-esquerda. A pré-ordem é `printf(" %d", r->chave)` antes das duas
+Sem o 50, o sucessor 60 sobe. O 60 é a raiz de novo e tem dois filhos. Sem
+ele, o sucessor 70 sobe e o 80 fica à direita dele. Sem o 70, o sucessor é o
+80, que era folha. Remover sempre pelo sucessor deixa a árvore pendendo para
+a esquerda. Para a pré-ordem, ponha `printf(" %d", r->chave)` antes das duas
 chamadas recursivas.
 
 </details>
@@ -185,10 +187,11 @@ Altura: 3
 Rotações: 6
 ```
 
-As 6 rotações são todas à esquerda, ao inserir 3, 5, 6, 7, 9 e 10: inserir em
-ordem sempre pende a árvore para a direita. Numa BST comum a mesma sequência
-daria altura 9; a AVL fica com 3, o mínimo para 10 nós. A raiz está em
-`r->chave`, porque o `avl.h` deixa a struct à mostra.
+As 6 rotações são todas à esquerda e acontecem ao inserir 3, 5, 6, 7, 9 e 10.
+Isso porque inserir em ordem sempre faz a árvore pender para a direita. Numa
+BST comum a mesma sequência daria altura 9. A AVL fica com altura 3, o mínimo
+para 10 nós. A raiz está em `r->chave`, porque o `avl.h` deixa a struct à
+mostra.
 
 </details>
 
@@ -210,11 +213,12 @@ altura medida e se todo nó tem fator entre -1 e 1.
  5     20     63       5  sim
 ```
 
-N(h) = N(h - 1) + N(h - 2) + 1: uma subárvore com altura h - 1, a outra com
-h - 2, mais a raiz. Como cresce como Fibonacci, a altura de uma AVL fica
-abaixo de uns 1,44 · log₂ n. A cheia começa em 1 e vira `2 * cheia + 1` a cada
-nível. A conferência de AVL é recursiva: o fator da raiz entre -1 e 1 **e** as
-duas subárvores AVL.
+A conta é N(h) = N(h - 1) + N(h - 2) + 1: uma subárvore com altura h - 1, a
+outra com h - 2, mais a raiz. Esse número cresce como a sequência de
+Fibonacci. Por isso a altura de uma AVL fica abaixo de uns 1,44 · log₂ n. A
+árvore cheia começa em 1 e vira `2 * cheia + 1` a cada nível. Para conferir se
+é AVL, use recursão: o fator da raiz tem de estar entre -1 e 1 **e** as duas
+subárvores têm de ser AVL.
 
 </details>
 
@@ -239,13 +243,13 @@ BST em ordem: 5 12 33 45 61 78 90
 Heap esvaziado: 90 78 61 45 33 12 5
 ```
 
-O heap só é bom no que ele promete: o maior em O(1). Menor e maior a qualquer
-momento, busca por uma chave qualquer e listagem em ordem são da BST (a
-listagem pelo heap **destrói** o heap; com um milhão de preços, olhar as
-folhas seria olhar meio milhão). Já "atender sempre o pedido mais antigo de
-uma lista que muda" é de um heap de mínimo pela hora do pedido. Para saber se
-um CPF está cadastrado, a BST ganha do heap, e no módulo 15 a tabela hash
-ganha das duas.
+O heap só é bom no que ele promete: entregar o maior em O(1). Achar o menor e
+o maior a qualquer momento, buscar uma chave qualquer e listar em ordem são
+serviços da BST. Listar pelo heap **destrói** o heap. E com um milhão de
+preços, olhar as folhas seria olhar meio milhão de posições. Já "atender
+sempre o pedido mais antigo de uma lista que muda" é serviço de um heap de
+mínimo pela hora do pedido. Para saber se um CPF está cadastrado, a BST ganha
+do heap, e no módulo 15 a tabela hash ganha das duas.
 
 </details>
 
@@ -261,9 +265,9 @@ sem o 7: [6 4 5 1 3 2]
 sem o 6: [5 4 2 1 3]
 ```
 
-Cada número novo entra no fim e sobe enquanto for maior que o pai, por isso o
+Cada número novo entra no fim e sobe enquanto for maior que o pai. Por isso o
 7 chega à raiz e o 1 vai parar na posição 3. Sem o 7, o último (5) vai para a
-raiz e desce pelo 6; sem o 6, o 2 vai para a raiz e desce pelo 5.
+raiz e desce pelo 6. Sem o 6, o 2 vai para a raiz e desce pelo 5.
 
 </details>
 
@@ -283,13 +287,13 @@ Trocas na raiz: 199
 Memória do heap: 40 bytes (guardar tudo: 4000000 bytes)
 ```
 
-Cada número custa uma comparação com a raiz e, só quando entra, uma descida de
-log₂ 10 ≈ 3 níveis: O(n log 10). Ordenar tudo custaria O(n log n), uns 20
-milhões de comparações, e guardaria tudo; um heap de máximo com todos também
-guardaria tudo. O `desce` do heap de mínimo é o do `heap.c` com os sinais
-trocados (troca com o **menor** filho). Para mostrar do maior para o menor,
-tire a raiz 10 vezes guardando de trás para frente num vetor. É o exercício
-E611 em escala.
+Cada número custa uma comparação com a raiz. Só quando ele entra é que há uma
+descida, de log₂ 10 ≈ 3 níveis. O total é O(n log 10). Ordenar tudo custaria
+O(n log n), uns 20 milhões de comparações, e você teria de guardar todos os
+números. Um heap de máximo com todos também guardaria tudo. O `desce` do heap
+de mínimo é o do `heap.c` com os sinais trocados (troca com o **menor**
+filho). Para mostrar do maior para o menor, tire a raiz 10 vezes e guarde de
+trás para a frente num vetor. É o exercício E611 em escala maior.
 
 </details>
 
@@ -322,7 +326,7 @@ Marque a resposta correta. Ao inserirmos as chaves 1, 2 e 3, 4, 5, 6 em uma árv
 
 <details><summary>Gabarito</summary>
 
-**B.** Inserir 1..6 dá raiz 4, esquerda 2(1,3), direita 5(-,6): 3 nós no maior caminho. Assunto 0101.
+**B.** Depois de inserir 1 a 6, a raiz é o 4. À esquerda fica 2(1,3) e à direita fica 5(-,6). O maior caminho tem 3 nós. Assunto 0101.
 
 </details>
 
@@ -344,7 +348,7 @@ Sobre as afirmações, sabe-se que:
 
 <details><summary>Gabarito</summary>
 
-**E.** I e III são verdadeiras, II é falsa, e "I e III" não está entre as letras. Assunto 0099.
+**E.** A I e a III são verdadeiras e a II é falsa. Como "I e III" não está entre as letras, sobra a E. Assunto 0099.
 
 </details>
 
@@ -366,7 +370,7 @@ Sobre as afirmações, sabe-se que:
 
 <details><summary>Gabarito</summary>
 
-**B.** I e II são falsas (busca e inserção têm versão iterativa); III é verdadeira (árvore razoavelmente balanceada). Assunto 0099.
+**B.** A I e a II são falsas, porque a busca e a inserção têm versão iterativa. A III é verdadeira (árvore razoavelmente balanceada). Assunto 0099.
 
 </details>
 
@@ -382,7 +386,7 @@ Marque a resposta correta. Ao inserirmos as chaves 1, 2 e 3, 4, 5, 6 em uma árv
 
 <details><summary>Gabarito</summary>
 
-**A.** Mesma árvore da Q12: raiz 4, subárvore esquerda 2(1,3) e direita 5(-,6). As duas têm altura 1 em arestas (2 nós no maior caminho, na conta que a Q12 da mesma prova define), e a diferença é 0 de qualquer jeito. Assunto 0101.
+**A.** É a mesma árvore da Q12: raiz 4, subárvore esquerda 2(1,3) e direita 5(-,6). As duas têm altura 1 em arestas. Na conta que a Q12 da mesma prova define, são 2 nós no maior caminho. Nas duas contas a diferença é 0. Assunto 0101.
 
 </details>
 
@@ -398,7 +402,7 @@ As seguintes afirmações sobre árvores estão corretas, com EXCEÇÃO de:
 
 <details><summary>Gabarito</summary>
 
-**A.** Árvore é grafo conexo e acíclico; "admite ciclos" é a exceção. Assunto 0097.
+**A.** Uma árvore é um grafo conexo e sem ciclos. Por isso "admite ciclos" é a exceção. Assunto 0097.
 
 </details>
 
@@ -414,7 +418,7 @@ Considere a estrutura de dados Árvore Binária de Busca (ABB). Se inserirmos nu
 
 <details><summary>Gabarito</summary>
 
-**A.** Com raiz no nível 1: altura 5 (caminho 60-10-20-15-12), nível do 15 é 4; conferido em C. Assunto 0099.
+**A.** Com a raiz no nível 1, a altura é 5, pelo caminho 60-10-20-15-12. O 15 fica no nível 4. Conferido em C. Assunto 0099.
 
 </details>
 
@@ -448,7 +452,7 @@ Em uma árvore AVL, todos os nós têm grau
 
 <details><summary>Gabarito</summary>
 
-**A.** Nó de AVL é binário: grau 0, 1 ou 2. Assunto 0101.
+**A.** A AVL é uma árvore binária. Por isso cada nó tem grau 0, 1 ou 2. Assunto 0101.
 
 </details>
 
@@ -480,7 +484,7 @@ Uma árvore AVL é uma árvore binária de busca com balanceamento automático q
 
 <details><summary>Gabarito</summary>
 
-**A.** Três nós em altura 3 é cadeia, fator de balanceamento 2: não é AVL. Assunto 0101.
+**A.** Três nós com altura 3 formam uma cadeia. A raiz fica com fator de balanceamento 2, então não é AVL. Assunto 0101.
 
 </details>
 
@@ -502,7 +506,7 @@ Partindo-se das premissas acima, a menor e a maior quantidade de nós, respectiv
 
 <details><summary>Gabarito</summary>
 
-**A.** Mínimo é 1 nó por nível (4), máximo é 2^4-1 = 15. Assunto 0097.
+**A.** O mínimo é 1 nó por nível, 4 nós. O máximo é 2^4-1 = 15. Assunto 0097.
 
 </details>
 
@@ -518,7 +522,7 @@ Uma árvore binária completa tem no 5º nível uma quantidade de nós igual a
 
 <details><summary>Gabarito</summary>
 
-**A.** Nível 5 tem 2^(5-1) = 16 nós. Assunto 0097.
+**A.** O nível 5 tem 2^(5-1) = 16 nós. Assunto 0097.
 
 </details>
 
@@ -534,7 +538,7 @@ Considere uma árvore binária de busca cujos nós armazenam números inteiros v
 
 <details><summary>Gabarito</summary>
 
-**A.** Só a sequência A respeita os limites da ABB em todos os passos (B, C e D violam). Assunto 0099.
+**A.** Só a sequência A respeita os limites da BST em todos os passos. A B, a C e a D violam esses limites. Assunto 0099.
 
 </details>
 
@@ -557,7 +561,7 @@ IV. Tabelas hash são estruturas de dados indicadas para armazenar grande volume
 
 <details><summary>Gabarito</summary>
 
-**A.** I e IV verdadeiras; II falsa (pilha só remove do topo), III falsa (array é contíguo, lista não). Assunto 0101.
+**A.** A I e a IV são verdadeiras. A II é falsa, porque a pilha só remove do topo. A III é falsa, porque o array fica em posições seguidas da memória e a lista não. Assunto 0101.
 
 </details>
 
@@ -574,7 +578,7 @@ Qual dos algoritmos abaixo apresenta o menor custo (em termos de número compara
 
 <details><summary>Gabarito</summary>
 
-**A.** Pior caso: heapsort O(n log n); quicksort, inserção e seleção O(n²). Assunto 0103.
+**A.** No pior caso, o heapsort é O(n log n). O quicksort, a inserção e a seleção são O(n²). Assunto 0103.
 
 </details>
 
@@ -631,7 +635,7 @@ Sabendo que um arvore binária com 5 nós tem como resultados dos seus percursos
 
 <details><summary>Gabarito</summary>
 
-**A.** Pós-ordem dá raiz P; Q tem filhos S e T; S e T são folhas. Assunto 0098.
+**A.** A pós-ordem mostra que a raiz é P. Q tem os filhos S e T, e S e T são folhas. Assunto 0098.
 
 </details>
 
@@ -651,7 +655,7 @@ Marque a alternativa que contem a afirmativa CORRETA:
 
 <details><summary>Gabarito</summary>
 
-**E.** Índice 4 (13) é folha com pai 5; trocar por 8 mantém a heap; em b só há 1 troca (6 sobe de 10, para abaixo de 5). Assunto 0102.
+**E.** O índice 4 (13) é folha, e o pai dele é o 5. Trocar o 13 por 8 mantém a heap. Na b há só 1 troca: o 6 sobe acima do 10 e para abaixo do 5. Assunto 0102.
 
 </details>
 
@@ -695,7 +699,7 @@ Suponha que T seja uma árvore binária de pesquisa sem balanceamento inicialmen
 
 <details><summary>Gabarito</summary>
 
-**D.** Raiz 30, esquerda 20 (10, 25), direita 50 (40, 60); pré-ordem 30 20 10 25 50 40 60. Assunto 0098.
+**D.** A raiz é 30. À esquerda fica 20 (10, 25) e à direita fica 50 (40, 60). A pré-ordem é 30 20 10 25 50 40 60. Assunto 0098.
 
 </details>
 
@@ -731,7 +735,7 @@ Ao inserirmos as chaves 2, 4, 6, 8, 10 e 12, nessa ordem, em uma árvore AVL que
 
 <details><summary>Gabarito</summary>
 
-**A.** Rodando AVL (programa em C): raiz 8, esquerda 4 (2, 6), direita 10 (12); diferença 0. Assunto 0101.
+**A.** Rodando a AVL num programa em C: raiz 8, esquerda 4 (2, 6), direita 10 (12). A diferença é 0. Assunto 0101.
 
 </details>
 
@@ -752,7 +756,7 @@ Sabendo que a altura de uma folha é igual a um (01) e que a altura de um nó pa
 
 <details><summary>Gabarito</summary>
 
-**D.** Com folha de altura 1, três nós em altura três é uma cadeia, com fator de balanceamento 2 na raiz. Assunto 0101.
+**D.** Com a folha valendo altura 1, três nós com altura três formam uma cadeia. A raiz fica com fator de balanceamento 2. Assunto 0101.
 
 </details>
 
@@ -792,7 +796,7 @@ Uma lista ordenada de N números é inserida em uma pilha e depois retirada, sen
 
 <details><summary>Gabarito</summary>
 
-**C.** Lista ordenada pela pilha sai ordenada ao contrário e a ABB degenera em lista: busca O(N). Assunto 0099.
+**C.** A lista ordenada sai da pilha ordenada ao contrário. Por isso a BST degenera numa lista, e a busca é O(N). Assunto 0099.
 
 </details>
 
@@ -814,7 +818,7 @@ Assinale cada afirmativa abaixo como verdadeira (V) ou falsa (F). Em seguida, ma
 
 <details><summary>Gabarito</summary>
 
-**B.** F-V-V-V-F: AVL exige as duas subárvores AVL, cheias são AVL e o custo de balancear é O(log n), não O(n/2). Assunto 0101.
+**B.** A sequência é F-V-V-V-F. A AVL exige que as duas subárvores sejam AVL. As árvores cheias são AVL. O custo de balancear é O(log n), não O(n/2). Assunto 0101.
 
 </details>
 
@@ -875,7 +879,7 @@ Estão CORRETAS as associações:
 
 <details><summary>Gabarito</summary>
 
-**D.** Heap com altura log n, ABB que degenera, AVL balanceada. A E também se defende (heap balanceado, ABB que degenera, rubro-negra com altura log n), mas a letra oficial é a D, e nenhuma alternativa liga o heap a "sempre completas" (Z). Assunto 0101.
+**D.** O heap tem altura log n, a BST pode degenerar e a AVL é balanceada. A E também se defende (heap balanceado, BST que degenera, rubro-negra com altura log n), mas a letra oficial é a D. Nenhuma alternativa liga o heap a "sempre completas" (Z). Assunto 0101.
 
 </details>
 
@@ -891,7 +895,7 @@ Sobre o algoritmo de ordenação heapsort, marque a alternativa CORRETA:
 
 <details><summary>Gabarito</summary>
 
-**B.** O heap é uma árvore binária em vetor; o pior caso do heapsort é O(n log n), melhor que o do quicksort. Assunto 0103.
+**B.** O heap é uma árvore binária guardada num vetor. O pior caso do heapsort é O(n log n), melhor que o do quicksort. Assunto 0103.
 
 </details>
 
@@ -907,7 +911,7 @@ A árvore binária de busca, formada pela inserção dos números 100, 80, 25, 7
 
 <details><summary>Gabarito</summary>
 
-**B.** Folhas 5 e 42, pai do 72 é o 25. Assunto 0099.
+**B.** As folhas são o 5 e o 42, e o pai do 72 é o 25. Assunto 0099.
 
 </details>
 
@@ -923,7 +927,7 @@ Suponha que uma Árvore Binária de Busca possui números entre 1 e 1000 e que s
 
 <details><summary>Gabarito</summary>
 
-**C.** Só a C é impossível: após 911 vem 240 (à direita de 202, esquerda de 911), e o 912 sairia do intervalo (240, 911). A E é válida (350, 392, 358 cabem). Assunto 0099.
+**C.** Só a C é impossível. Depois do 911 vem o 240, que fica à direita do 202 e à esquerda do 911. A partir daí toda chave tem de estar no intervalo (240, 911), e o 912 fica fora dele. A E é válida (350, 392 e 358 cabem). Assunto 0099.
 
 </details>
 
@@ -939,7 +943,7 @@ Se em uma árvore binária de pesquisa a diferença de altura entre a subárvore
 
 <details><summary>Gabarito</summary>
 
-**E.** A ABB com diferença maior que 1 não é AVL, mas pode ser rubro-negra: nada se conclui com certeza. Assunto 0101.
+**E.** Uma BST com diferença maior que 1 não é AVL, mas pode ser rubro-negra. Por isso não dá para concluir nada com certeza. Assunto 0101.
 
 </details>
 
@@ -959,7 +963,7 @@ Quanto ao algoritmo e estrutura de dados no caso de árvore AVL, analise as afir
 
 <details><summary>Gabarito</summary>
 
-**D.** V-V-F: após inserção uma rotação (simples ou dupla) basta; a propagação até a raiz é da remoção. Assunto 0101.
+**D.** A sequência é V-V-F. Depois de uma inserção, uma rotação (simples ou dupla) basta. A propagação até a raiz acontece na remoção. Assunto 0101.
 
 </details>
 
@@ -999,7 +1003,7 @@ Alternativas c) e d):
 
 <details><summary>Gabarito</summary>
 
-**C.** Folha `110` fica com 1 chave; irmãos têm o mínimo (2) e não emprestam, então funde com a direita: `110 140 144 156`, raiz `100 160`. Assunto 0146.
+**C.** A folha do `110` fica com 1 chave. Os irmãos têm o mínimo (2) e não podem emprestar. Então ela se funde com a irmã da direita e vira `110 140 144 156`, e a raiz fica `100 160`. Assunto 0146.
 
 </details>
 
@@ -1015,7 +1019,7 @@ Quais são, respectivamente, o pior caso e o caso médio de uma árvore de busca
 
 <details><summary>Gabarito</summary>
 
-**D.** ABB sem balanceamento: pior caso O(n), caso médio O(log n). Assunto 0099.
+**D.** Numa BST sem balanceamento, o pior caso é O(n) e o caso médio é O(log n). Assunto 0099.
 
 </details>
 
@@ -1031,7 +1035,7 @@ Uma árvore B de ordem 4 e de altura 3, onde ordem é o número máximo de filho
 
 <details><summary>Gabarito</summary>
 
-**A.** Ordem 4 (4 filhos, 3 chaves), altura 3 em arestas (Cormen): 1+4+16+64 = 85 nós, 85 x 3 = 255 chaves. Assunto 0146.
+**A.** Com ordem 4, cada nó tem até 4 filhos e 3 chaves. Com altura 3 em arestas (a convenção do Cormen), são 1+4+16+64 = 85 nós, e 85 x 3 = 255 chaves. Assunto 0146.
 
 </details>
 
@@ -1047,7 +1051,7 @@ Qual é a altura máxima de qualquer árvore AVL com 7 nós? Assuma que a altura
 
 <details><summary>Gabarito</summary>
 
-**B.** Mínimo de nós por altura em AVL: 1, 2, 4, 7; 7 nós cabem em altura 3 (nó único = 0). Assunto 0101.
+**B.** O mínimo de nós de uma AVL de altura 0, 1, 2 e 3 é 1, 2, 4 e 7 (o nó único tem altura 0). Então 7 nós chegam à altura 3. Assunto 0101.
 
 </details>
 
@@ -1065,7 +1069,7 @@ Ao se representar a heap máxima da figura abaixo em um array, a ordem dos eleme
 
 <details><summary>Gabarito</summary>
 
-**E.** Array por níveis: 88 66 77 33 44 55 75 30 22 5. Assunto 0102.
+**E.** O array, lido por níveis, é 88 66 77 33 44 55 75 30 22 5. Assunto 0102.
 
 </details>
 
@@ -1079,7 +1083,7 @@ Ao se construir uma árvore AVL, inicialmente vazia, com as seguintes chaves na 
 
 <details><summary>Gabarito</summary>
 
-**A.** Rodado em C: raiz 6; 3 e 8; 2, 5, 7, 9; 1, 4. Assunto 0101.
+**A.** Rodado em C, nível por nível: raiz 6; depois 3 e 8; depois 2, 5, 7, 9; depois 1 e 4. Assunto 0101.
 
 </details>
 
@@ -1099,7 +1103,7 @@ III. A pior complexidade de tempo da operação de inserção em uma árvore AVL
 
 <details><summary>Gabarito</summary>
 
-**B.** I falsa (a raiz de uma subárvore pode ser vermelha); II e III verdadeiras. Assuntos 0177 e 0101.
+**B.** A I é falsa, porque a raiz de uma subárvore pode ser vermelha. A II e a III são verdadeiras. Assuntos 0177 e 0101.
 
 </details>
 
@@ -1133,7 +1137,7 @@ Qual das afirmações a seguir é VERDADEIRA sobre árvores rubro-negra (vermelh
 
 <details><summary>Gabarito</summary>
 
-**A.** Propriedade da rubro-negra: caminho mais longo no máximo o dobro do mais curto. Assunto 0177.
+**A.** É uma propriedade da rubro-negra: o caminho mais longo tem no máximo o dobro do tamanho do mais curto. Assunto 0177.
 
 </details>
 
@@ -1151,7 +1155,7 @@ Quais das seguintes árvores abaixo respeita as regras básicas de balanceamento
 
 <details><summary>Gabarito</summary>
 
-**D.** A e C respeitam o fator de balanceamento; em B, o 50 fica com subárvore esquerda de altura 2 e direita vazia. Assunto 0101.
+**D.** A árvore A e a C respeitam o fator de balanceamento. Na B, o 50 fica com uma subárvore esquerda de altura 2 e a direita vazia. Assunto 0101.
 
 </details>
 
@@ -1167,7 +1171,7 @@ Comparando árvores AVL e rubro-negras, qual das seguintes afirmações é VERDA
 
 <details><summary>Gabarito</summary>
 
-**A.** AVL é mais rígida (altura menor) e rotaciona mais. Assuntos 0101 e 0177.
+**A.** A AVL é mais rígida, por isso tem altura menor e faz mais rotações. Assuntos 0101 e 0177.
 
 </details>
 

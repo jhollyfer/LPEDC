@@ -1,10 +1,10 @@
 ## 0092 · Selection sort
 
 Final da bateria de kart: os tempos da melhor volta, em segundos, foram 58, 31,
-47, 19 e 26. Para montar o pódio, ninguém compara vizinhos como no bubble
-sort do assunto 0091. Você procura o **menor** tempo, que é o primeiro lugar. Depois
-procura o menor entre os que **sobraram**, que é o segundo lugar, e segue até
-acabarem os pilotos.
+47, 19 e 26. Para montar o pódio, você não compara vizinhos como no bubble
+sort do assunto 0091. Você procura o **menor** tempo, que é o primeiro lugar.
+Depois procura o menor entre os que **sobraram**, que é o segundo lugar. E
+segue assim até acabarem os pilotos.
 
 Esse é o **selection sort** (ordenação por seleção): escolher o menor, depois
 o segundo menor, e assim por diante (FEOFILOFF, 2009). O vetor fica dividido
@@ -16,33 +16,33 @@ A passada `i` faz duas coisas. Primeiro procura o **índice** do menor
 elemento em `v[i..n-1]`, a parte que ainda não está pronta. Depois troca esse
 menor com `v[i]`. A partir daí a gaveta `i` nunca mais muda, porque ela já
 tem o valor que deve ter no fim (FEOFILOFF, 2009). Na primeira passada dos
-tempos do kart, o menor é o 19, na gaveta 3, e ele troca de lugar com o 58 da
+tempos do kart, o menor é o 19, na gaveta 3. Ele troca de lugar com o 58 da
 gaveta 0.
 
 A busca guarda o **índice** do menor, e não o valor. É o padrão
 "maior/menor" do assunto 0025 com um detalhe a mais: para trocar no fim da
-passada, você precisa saber **onde** o menor está. Guardar só o valor 19
-responderia qual é o menor, mas não diria qual gaveta trocar.
+passada, você precisa saber **onde** o menor está. Guardar só o valor 19 diz
+qual é o menor, mas não diz qual gaveta trocar.
 
-O custo em comparações não depende da entrada. Achar o menor exige olhar
-todos os que sobraram, e nenhum atalho diz que o menor já foi visto. Assim, o
-método faz `n(n - 1)/2` comparações em **todos** os casos, mesmo com o vetor
-já em ordem: **O(n²)** (ZIVIANI, 2010, cap. 4). A vantagem está nas
-**trocas**: no máximo uma por passada, `n - 1` no total, contra até
-`n(n - 1)/2` do bubble sort. Isso pesa quando mover um elemento custa caro,
-como num vetor de `struct` grandes.
+O número de comparações é o mesmo para qualquer entrada. Para achar o menor,
+você precisa olhar todos os que sobraram, porque nada avisa que o menor já
+foi visto. Por isso o método faz `n(n - 1)/2` comparações em **todos** os
+casos, mesmo com o vetor já em ordem: **O(n²)** (ZIVIANI, 2010, cap. 4). A
+vantagem está nas **trocas**. É no máximo uma por passada, `n - 1` no total,
+contra até `n(n - 1)/2` do bubble sort. Isso pesa quando mover um elemento
+custa caro, como num vetor de `struct` grandes.
 
 Um método de ordenação é **estável** quando elementos com chaves iguais saem
-na mesma ordem relativa em que entraram. Se dois pilotos fizeram 31 segundos e
-a Ana aparecia antes do Bruno, um método estável mantém Ana antes de Bruno. O
-selection sort é **instável**, porque a troca é de longa distância: o 19
-salta da gaveta 3 para a 0 e manda o 58 para a gaveta 3, por cima de quem
-estiver no meio. Um elemento igual a outro pode pular para trás dele nessa
-viagem (FEOFILOFF, 2009).
+na mesma ordem em que entraram, um em relação ao outro. Se dois pilotos
+fizeram 31 segundos e a Ana aparecia antes do Bruno, um método estável mantém
+Ana antes de Bruno. O selection sort é **instável**, porque a troca é de longa
+distância. O 19 salta da gaveta 3 para a 0 e manda o 58 para a gaveta 3, por
+cima de quem estiver no meio. Nessa viagem, um elemento igual a outro pode
+pular para trás dele (FEOFILOFF, 2009).
 
-O método também ordena **in-place**, isto é, dentro do próprio vetor, sem
-precisar de um segundo vetor: além dele, só usa algumas variáveis, e a memória
-extra é **O(1)** (FEOFILOFF, 2009).
+O método também ordena **in-place**, quer dizer, dentro do próprio vetor, sem
+precisar de um segundo vetor. Além do vetor, ele só usa algumas variáveis. Por
+isso a memória extra é **O(1)** (FEOFILOFF, 2009).
 
 > [!WARNING]
 > Trocar **dentro** do laço que procura o menor ordena, mas perde a vantagem
@@ -52,8 +52,8 @@ extra é **O(1)** (FEOFILOFF, 2009).
 {{exemplo}}
 
 Os tempos da melhor volta numa bateria de kart, em segundos: 58, 31, 47, 19 e
-26. Cada linha é uma passada: a gaveta roxa é a posição `i`, a amarela é o
-menor achado; depois da troca, a gaveta vira verde e fica:
+26. Cada linha é uma passada. A gaveta roxa é a posição `i` e a amarela é o
+menor achado. Depois da troca, a gaveta vira verde e não muda mais:
 
 {{ideia}}
 
@@ -124,7 +124,7 @@ A passada `i = 0`. O `menor` começa na gaveta 0:
 Fim da passada: troca `v[0]` (58) com `v[3]` (19). As passadas seguintes
 fazem 3, 2 e 1 comparações: 10 no total.
 
-A caixa "acha o menor" esconde um laço inteiro (a tabela); a troca fica
+A caixa "acha o menor" esconde um laço inteiro, o da tabela. A troca fica
 **fora** dele:
 
 {{fluxograma}}

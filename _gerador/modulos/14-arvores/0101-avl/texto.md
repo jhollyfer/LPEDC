@@ -2,51 +2,56 @@
 
 A lanchonete numera os pedidos 10, 20, 30, 40 e assim por diante, sempre em
 ordem crescente. Numa BST comum (assunto 0099), cada pedido vira filho direito
-do anterior, e a árvore se degenera numa lista de altura n - 1. Com mil pedidos,
-achar o último custa mil comparações, e a promessa de O(log n) vai embora. O
-problema não está na busca, mas na forma da árvore, que depende da ordem de
-chegada. Falta uma BST que não deixe a forma piorar.
+do anterior. A árvore se degenera, quer dizer, vira uma lista de altura n - 1.
+Com mil pedidos, achar o último custa mil comparações, e a busca deixa de ser
+O(log n). O problema não está na busca. Está na forma da árvore, que depende
+da ordem de chegada. Você precisa de uma BST que não deixe a forma piorar.
 
 A saída é uma BST que se **conserta sozinha** a cada inserção: a **árvore
-AVL**, cujo nome vem das iniciais de seus criadores, Adelson-Velsky e Landis.
-A regra é que, em **todo** nó, as alturas das duas subárvores diferem de no
+AVL**. O nome vem das iniciais dos criadores, Adelson-Velsky e Landis. A
+regra é que, em **todo** nó, as alturas das duas subárvores diferem de no
 máximo 1 (ADELSON-VELSKY; LANDIS, 1962). Pense numa balança de dois pratos
-em cada nó: um lado pode pesar um pouco mais que o outro, nunca dois níveis a
-mais.
+em cada nó: um lado pode pesar um pouco mais que o outro, mas nunca dois
+níveis a mais.
 
 Para vigiar a regra, cada nó guarda a própria altura e calcula o **fator de
 balanceamento**, `fb = altura(esq) - altura(dir)`. Numa AVL, todo nó tem
-fator -1, 0 ou 1. Fator 2 quer dizer "pesado à esquerda", e -2, "pesado à
-direita". Há livros que fazem a conta ao contrário, direita menos esquerda; o
-sinal troca, a regra não (TENENBAUM; LANGSAM; AUGENSTEIN, 1995, cap. 7).
+fator -1, 0 ou 1. Fator 2 quer dizer "pesado à esquerda", e -2 quer dizer
+"pesado à direita". Há livros que fazem a conta ao contrário, direita menos
+esquerda. O sinal troca, mas a regra é a mesma (TENENBAUM; LANGSAM;
+AUGENSTEIN, 1995, cap. 7).
 
-A recompensa é uma altura garantida. Uma AVL com n chaves nunca passa de
+Em troca, a altura fica garantida. Uma AVL com n chaves nunca passa de
 cerca de 1,44 · log₂ n de altura (TENENBAUM; LANGSAM; AUGENSTEIN, 1995,
 cap. 7). Os mil pedidos da lanchonete cabem numa árvore de altura 9, e não
-999, e buscar, inserir e remover voltam a custar O(log n).
+999. Com isso buscar, inserir e remover voltam a custar O(log n).
 
-A inserção começa igual à da BST: desce e pendura uma folha. A novidade vem na
-**volta** da recursão. Cada ancestral do nó novo, do pai até a raiz, atualiza
-a própria altura e confere o fator (TENENBAUM; LANGSAM; AUGENSTEIN, 1995,
-cap. 7). Se algum achar 2 ou -2, ele se conserta ali mesmo, antes de devolver
-o controle ao pai.
+A inserção começa igual à da BST: desce e pendura uma folha. O que muda vem
+na **volta** da recursão. Cada ancestral do nó novo, do pai até a raiz,
+atualiza a própria altura e confere o fator (TENENBAUM; LANGSAM; AUGENSTEIN,
+1995, cap. 7). Se algum deles achar 2 ou -2, ele se conserta ali mesmo, antes
+de devolver o controle ao pai.
 
 O conserto é a **rotação**: um filho sobe, o pai desce, e a ordem da BST
-continua valendo. Na rotação à esquerda no nó `r`, o filho direito `d` sobe
-para o lugar de `r`, e `r` vira filho esquerdo de `d`. A antiga subárvore
-esquerda de `d` precisa de um novo lugar e vira a subárvore direita de `r`;
-ela cabe ali porque suas chaves são maiores que `r` e menores que `d`. O
-percurso em ordem não muda, só a forma. A rotação mexe em poucos ponteiros e
-custa O(1) (CORMEN et al., 2024, cap. 13). A rotação à direita é o espelho.
+continua valendo. A rotação à esquerda no nó `r` faz isto:
+
+1. O filho direito `d` sobe para o lugar de `r`.
+2. `r` vira filho esquerdo de `d`.
+3. A antiga subárvore esquerda de `d` precisa de um novo lugar e vira a
+   subárvore direita de `r`. Ela cabe ali porque as chaves dela são maiores
+   que `r` e menores que `d`.
+
+O percurso em ordem não muda, só a forma. A rotação mexe em poucos ponteiros
+e custa O(1) (CORMEN et al., 2024, cap. 13). A rotação à direita é o espelho.
 
 Qual rotação usar depende de onde está o peso. Se o nó pesa à direita e o
-filho direito também, o caso é **direita-direita**, e uma rotação à esquerda
+filho direito também, o caso é **direita-direita**. Uma rotação à esquerda
 no nó resolve. Se o nó pesa à direita mas o filho direito pesa à esquerda, o
-caminho faz um "zigue-zague", e a rotação simples só espelharia o problema.
-Esse caso pede a **rotação dupla**: a primeira rotação, no filho, endireita o
-caminho; a segunda, no nó, equilibra. Cada inserção faz no máximo uma
-rotação, simples ou dupla (TENENBAUM; LANGSAM; AUGENSTEIN, 1995, cap. 7). A
-tabela resume os quatro casos:
+caminho faz um "zigue-zague". Aí a rotação simples só passaria o problema
+para o outro lado. Esse caso pede a **rotação dupla**. A primeira rotação, no
+filho, endireita o caminho. A segunda, no nó, equilibra. Cada inserção faz no
+máximo uma rotação, simples ou dupla (TENENBAUM; LANGSAM; AUGENSTEIN, 1995,
+cap. 7). A tabela resume os quatro casos:
 
 | Caso | Fator do nó | Fator do filho pesado | Conserto |
 | --- | --- | --- | --- |
@@ -67,8 +72,9 @@ diferentes (CORMEN et al., 2024, caps. 13 e 18).
 {{exemplo}}
 
 A lanchonete numera os pedidos em ordem crescente, e a BST comum viraria uma
-lista. Na AVL, inserir 10, 20 e 30 gira o 10 à esquerda e o 20 sobe. Depois,
-com 20 (10, 40 (30, 50)), o 25 pede rotação dupla e o 30 vai para a raiz:
+lista. Na AVL, inserir 10, 20 e 30 gira o 10 à esquerda, e o 20 sobe. Depois,
+com a árvore em 20 (10, 40 (30, 50)), o 25 pede rotação dupla, e o 30 vai para
+a raiz:
 
 {{ideia}}
 
@@ -103,7 +109,7 @@ static No *rebalanceia(No *r) {
 }
 ```
 
-A `avl_insere` é a `bst_insere` terminando em `return rebalanceia(r)`. O
+A `avl_insere` é a `bst_insere` com o final trocado por `return rebalanceia(r)`. O
 cliente insere os pedidos e mostra a pré-ordem:
 
 ```c
@@ -133,8 +139,8 @@ int main(void) {
 // Insere 25: pré 30 20 10 25 40 50 | altura 2 | rotações 4
 ```
 
-O caminho verde é o do nó 20 quando o 25 chega: fator -2, filho direito com
-fator +1, então duas rotações:
+O caminho verde é o do nó 20 quando o 25 chega. O fator é -2 e o filho direito
+tem fator +1. Por isso são duas rotações:
 
 {{fluxograma}}
 

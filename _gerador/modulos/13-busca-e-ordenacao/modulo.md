@@ -1,9 +1,10 @@
 # Módulo 13 · Busca e ordenação
 
-Busca sequencial e binária, os três métodos O(n²) e os dois O(n log n), com
-`qsort` e `bsearch`. Em cada algoritmo você **conta comparações e trocas**.
-Depende de vetores, ponteiros, recursão, `malloc`, structs e do Big-O do
-módulo 10; o módulo 14 leva a busca binária para a árvore.
+Este módulo traz a busca sequencial e a busca binária, os três métodos de
+ordenação O(n²) e os dois O(n log n), mais `qsort` e `bsearch`. Em cada
+algoritmo você **conta comparações e trocas**. Você precisa de vetores,
+ponteiros, recursão, `malloc`, structs e do Big-O do módulo 10. O módulo 14
+leva a busca binária para a árvore.
 
 ## O que você vai aprender
 
@@ -16,13 +17,13 @@ módulo 10; o módulo 14 leva a busca binária para a árvore.
 
 ## Antes de começar
 
-Nos diagramas, cada linha de gavetas é um momento do algoritmo: **amarela** é
-a gaveta comparada (ou o menor achado), **roxa** é a posição ou o pivô da vez,
-**verde** já está no lugar e **cinza** foi descartada. Faça o **Passo a passo**
-no papel antes de conferir a tabela.
+Nos diagramas, cada linha de gavetas é um momento do algoritmo. A gaveta
+**amarela** é a que está sendo comparada (ou o menor achado). A **roxa** é a
+posição ou o pivô da vez. A **verde** já está no lugar e a **cinza** foi
+descartada. Faça o **Passo a passo** no papel antes de conferir a tabela.
 
-O contador de comparações não faz parte do algoritmo: mede o custo, que não
-muda de máquina para máquina. Compile com as flags de estudo: o
+O contador de comparações não faz parte do algoritmo. Ele só mede o custo, e
+esse número é o mesmo em qualquer máquina. Compile com as flags de estudo: o
 AddressSanitizer e o UBSan param o programa nos erros de índice e de overflow.
 
 {{indice}}
@@ -35,8 +36,8 @@ AddressSanitizer e o UBSan param o programa nos erros de índice e de overflow.
 
 ## Desafios do módulo
 
-Problemas para fechar o módulo, misturando os assuntos. Escreva em C e compile
-com o gcc e as flags de estudo.
+Problemas para fechar o módulo, que misturam os assuntos. Escreva em C e
+compile com o gcc e as flags de estudo.
 
 **1. Quantas voltas no pior caso?** Escreva a busca binária com um contador
 de voltas do laço, devolvido por um ponteiro `int *voltas`. Num vetor criado
@@ -52,13 +53,15 @@ n = 5000: no máximo 13 voltas
 n = 5000000: no máximo 23 voltas
 ```
 
-O intervalo cai pela metade a cada volta: o máximo é `⌊log₂ n⌋ + 1`. Para
-5.000, 2¹² = 4096 ≤ 5000 < 8192 = 2¹³, então 13 voltas; para 5 milhões,
-2²² ≤ 5.000.000 < 2²³, então 23. Mil vezes mais dados, só 10 voltas a mais.
-Caminho: `ini = 0`, `fim = n - 1`, `(*voltas)++` logo no começo do `while
-(ini <= fim)`, e no `main` um laço `for (int x = -1; x <= 2 * n - 1; x += 2)`
-guardando o maior. Use `meio = ini + (fim - ini) / 2`; com 5 milhões, a
-soma `ini + fim` ainda cabe em `int`, mas o hábito evita o estouro.
+O intervalo cai pela metade a cada volta. Por isso o máximo é `⌊log₂ n⌋ + 1`.
+Para 5.000, 2¹² = 4096 ≤ 5000 < 8192 = 2¹³, então são 13 voltas. Para 5
+milhões, 2²² ≤ 5.000.000 < 2²³, então são 23. Com mil vezes mais dados, são só
+10 voltas a mais. Como fazer: comece com `ini = 0` e `fim = n - 1` e ponha
+`(*voltas)++` logo no começo do `while
+(ini <= fim)`. No `main`, use um laço `for (int x = -1; x <= 2 * n - 1; x += 2)`
+que guarda o maior número de voltas. Use `meio = ini + (fim - ini) / 2`. Com
+5 milhões, a soma `ini + fim` ainda cabe em `int`, mas o hábito evita o
+estouro em vetores maiores.
 
 </details>
 
@@ -68,11 +71,12 @@ laço.
 
 <details><summary>Resposta</summary>
 
-Dois índices: `i = 0` no começo e `j = n - 1` no fim. Se `v[i] + v[j]` é
-menor que o alvo, `i++`; se é maior, `j--`; se é igual, achou. Para 34: 3 + 30
-= 33 (i++), 8 + 30 = 38 (j--), 8 + 24 = 32 (i++), 11 + 24 = 35 (j--), 11 + 19
-= 30 (i++), **15 + 19 = 34**. Funciona porque o vetor está ordenado: cada passo
-descarta um elemento que não pode fazer parte de nenhum par.
+Use dois índices: `i = 0` no começo e `j = n - 1` no fim. Se `v[i] + v[j]` é
+menor que o alvo, faça `i++`. Se é maior, faça `j--`. Se é igual, achou. Para
+34: 3 + 30 = 33 (i++), 8 + 30 = 38 (j--), 8 + 24 = 32 (i++), 11 + 24 = 35
+(j--), 11 + 19 = 30 (i++), **15 + 19 = 34**. Isso funciona porque o vetor está
+ordenado. Cada passo descarta um elemento que não pode fazer parte de nenhum
+par.
 
 </details>
 
@@ -98,10 +102,10 @@ k = 1000: sequencial  50000000, ordenar + binária  1717000  <- ordenar ganha
 Ordenar compensa a partir de 35 buscas
 ```
 
-Igualando `50.000 k = 1.700.000 + 17 k`, dá `k ≈ 34`: com mais de umas 34
-buscas, ordenar compensa; com milhares, a diferença é enorme; com 1 ou 2,
-ordenar é desperdício. Use `long` nas contas: com `k` acima de uns 43 mil,
-`k * 50000` passa do `INT_MAX`. O `while (ordenar + k * lg >= k * (n /
+Igualando `50.000 k = 1.700.000 + 17 k`, dá `k ≈ 34`. Com mais de umas 34
+buscas, ordenar compensa. Com milhares, a diferença é enorme. Com 1 ou 2,
+ordenar é desperdício. Use `long` nas contas, porque com `k` acima de uns 43
+mil o produto `k * 50000` passa do `INT_MAX`. O `while (ordenar + k * lg >= k * (n /
 2)) k++;` acha o ponto de virada.
 
 </details>
@@ -113,9 +117,9 @@ quantos há de cada.
 <details><summary>Resposta</summary>
 
 É a partição de três vias com pivô 1 (a "bandeira holandesa" de Dijkstra),
-com `lt`, `i` e `gt`. 0 vai para a frente (`troca(v[lt], v[i])`, `lt++`,
-`i++`), 2 vai para o fim (`troca(v[i], v[gt])`, `gt--`), 1 fica (`i++`).
-Resultado: `0 0 0 1 1 1 2 2 2`, com n comparações.
+com os índices `lt`, `i` e `gt`. O 0 vai para a frente (`troca(v[lt], v[i])`,
+`lt++`, `i++`). O 2 vai para o fim (`troca(v[i], v[gt])`, `gt--`). O 1 fica
+onde está (`i++`). O resultado é `0 0 0 1 1 1 2 2 2`, com n comparações.
 
 </details>
 
@@ -124,11 +128,12 @@ Resultado: `0 0 0 1 1 1 2 2 2`, com n comparações.
 
 <details><summary>Resposta</summary>
 
-**Counting sort**: um laço conta quantas vezes cada nota aparece
-(`contagem[nota]++`); outro laço percorre as notas de 0 a 100 e escreve cada
-uma `contagem[nota]` vezes. São O(n + 101) passos e nenhuma comparação entre
-elementos. Só funciona porque as chaves são inteiros num intervalo pequeno: o
-limite de O(n log n) vale para algoritmos que **comparam**.
+É o **counting sort**. Primeiro, um laço conta quantas vezes cada nota aparece
+(`contagem[nota]++`). Depois, outro laço passa pelas notas de 0 a 100 e
+escreve cada uma `contagem[nota]` vezes. São O(n + 101) passos e nenhuma
+comparação entre elementos. Isso só funciona porque as chaves são inteiros num
+intervalo pequeno. O limite de O(n log n) vale para algoritmos que
+**comparam**.
 
 </details>
 
@@ -139,10 +144,10 @@ elementos.
 
 <details><summary>Resposta</summary>
 
-Laço de fora: `for (int b = 1; b < n; b *= 2)`. Laço de dentro:
-`for (int p = 0; p + b < n; p += 2 * b)` intercala `[p, p + b)` com
-`[p + b, min(p + 2b, n))`. O cuidado é o último pedaço, que pode ser menor
-(ou nem existir) quando `n` não é potência de 2. O resultado é
+O laço de fora é `for (int b = 1; b < n; b *= 2)`. O laço de dentro,
+`for (int p = 0; p + b < n; p += 2 * b)`, intercala `[p, p + b)` com
+`[p + b, min(p + 2b, n))`. Tome cuidado com o último pedaço: ele pode ser
+menor (ou nem existir) quando `n` não é potência de 2. O resultado é
 `7 12 18 26 33 41 52 60`.
 
 </details>
@@ -155,10 +160,10 @@ antes e depois.
 <details><summary>Resposta</summary>
 
 Antes, com o pivô no fim, a profundidade chega a 9.999. Depois, cada chamada
-recursiva recebe no máximo metade do pedaço atual, então a profundidade fica
-abaixo de `log₂ 10.000 ≈ 14`. As comparações continuam O(n²) nesse caso: o
-truque protege a **pilha**, não o tempo. Para o tempo, mude o pivô (meio ou
-mediana de três).
+recursiva recebe no máximo metade do pedaço atual. Por isso a profundidade
+fica abaixo de `log₂ 10.000 ≈ 14`. As comparações continuam O(n²) nesse caso,
+porque o truque protege a **pilha**, não o tempo. Para melhorar o tempo, mude
+o pivô (meio ou mediana de três).
 
 </details>
 
@@ -168,10 +173,10 @@ teste `L = 1, 8, 16, 32` num vetor aleatório de 10.000.
 
 <details><summary>Resposta</summary>
 
-As comparações quase não mudam (às vezes até sobem um pouco), mas o tempo de
-relógio costuma cair, com o melhor valor em geral entre 8 e 32: o insertion
-não tem recursão nem chamadas, e pedaços pequenos cabem inteiros no cache. As
-bibliotecas de verdade fazem isso.
+As comparações quase não mudam (às vezes até sobem um pouco). Mas o tempo de
+relógio costuma cair, e o melhor valor de `L` fica em geral entre 8 e 32. O
+motivo: o insertion não tem recursão nem chamadas de função, e pedaços
+pequenos cabem inteiros no cache. As bibliotecas de verdade fazem isso.
 
 </details>
 
@@ -181,9 +186,9 @@ preços sem criar um vetor novo.
 
 <details><summary>Resposta</summary>
 
-Faça a intercalação **sem gravar**: avance os dois índices como no merge,
-contando quantos elementos já "saíram", e pare no 6º (o do meio de 11). A
-sequência é 9, 12, 25, 30, 41, **45**: a mediana é **45**, com O(n) passos e
+Faça a intercalação **sem gravar**. Avance os dois índices como no merge e
+conte quantos elementos já "saíram". Pare no 6º, que é o do meio de 11. A
+sequência é 9, 12, 25, 30, 41, **45**. A mediana é **45**, com O(n) passos e
 O(1) de memória.
 
 </details>
@@ -204,12 +209,12 @@ devolve 0 com números diferentes. Depois ordene `52 18 33 7 41 26 60 12` com
 60 52 41 33 26 18 12 7
 ```
 
-A errada devolve só 0 ou 1, nunca negativo: quando `a > b`, ela diz à
-`qsort` que empatam. O contrato fica inconsistente (se `a` empata com `b` e
-`b` empata com `c`, `a` deveria empatar com `c`), e o resultado depende de
-como a biblioteca implementa o `qsort`: pode sair certo num computador e
-errado em outro. Por isso o teste olha a **compara**, não só o vetor
-ordenado. A certa é `int x = *(const int *) a, y = *(const int *) b; return
+A errada devolve só 0 ou 1, nunca negativo. Quando `a > b`, ela diz ao
+`qsort` que os dois empatam. Com isso o contrato fica inconsistente: se `a`
+empata com `b` e `b` empata com `c`, `a` deveria empatar com `c`. O resultado
+passa a depender de como a biblioteca implementa o `qsort`, e pode sair certo
+num computador e errado em outro. Por isso o teste olha a **compara**, não só
+o vetor ordenado. A certa é `int x = *(const int *) a, y = *(const int *) b; return
 (x < y) - (x > y);`, que devolve -1, 0 ou 1 sem risco de estouro.
 
 </details>
@@ -241,7 +246,7 @@ Se você tem que implementar um algoritmo de ordenação que tem um tempo de exe
 
 <details><summary>Gabarito</summary>
 
-**B.** Heapsort faz O(n log n) em qualquer entrada; o Quicksort varia (pior caso O(n²)). Assunto 0096.
+**B.** O Heapsort faz O(n log n) em qualquer entrada. O Quicksort varia com a entrada, e o pior caso dele é O(n²). Assunto 0096.
 
 </details>
 
@@ -290,7 +295,7 @@ Marque a alternativa correta dentre as afirmações abaixo:
 
 <details><summary>Gabarito</summary>
 
-**B.** É a letra oficial. A banca trata `tm` como o índice do último elemento: assim o Quadro I percorre o vetor de trás para a frente e acerta. O Quadro II usa `aux[x]` num ponteiro de nó, como se a lista fosse vetor, e erra. Se `tm` fosse o tamanho, o I leria `v[tm]` fora do vetor e a resposta seria a D. Assunto 0089.
+**B.** É a letra oficial. A banca trata `tm` como o índice do último elemento. Assim o Quadro I passa pelo vetor de trás para a frente e acerta. O Quadro II usa `aux[x]` num ponteiro de nó, como se a lista fosse um vetor, e erra. Se `tm` fosse o tamanho, o Quadro I leria `v[tm]`, fora do vetor, e a resposta seria a D. Assunto 0089.
 
 </details>
 
@@ -312,7 +317,7 @@ Sobre as afirmações, sabe-se que:
 
 <details><summary>Gabarito</summary>
 
-**B.** I é falsa (a binária exige vetor ordenado), II e III são verdadeiras. Assunto 0089.
+**B.** A I é falsa, porque a busca binária só funciona em vetor ordenado. A II e a III são verdadeiras. Assunto 0089.
 
 </details>
 
@@ -332,7 +337,7 @@ Considerando-se que o vetor tem sua primeira posição contada como 0 (zero), a 
 
 <details><summary>Gabarito</summary>
 
-**C.** O menor é 1, na posição 6, que troca com a posição 0. Assunto 0092.
+**C.** O menor é o 1, que está na posição 6. Ele troca com a posição 0. Assunto 0092.
 
 </details>
 
@@ -359,7 +364,7 @@ Sobre as afirmações, sabe-se que:
 
 <details><summary>Gabarito</summary>
 
-**D.** I verdadeira (inserção faz ~n comparações em quase ordenado, seleção sempre n(n-1)/2); II verdadeira (radix de 1 dígito, ~n+10 passos contra ~n log n); III falsa. Assunto 0093.
+**D.** A I é verdadeira: num vetor quase ordenado a inserção faz ~n comparações, e a seleção faz sempre n(n-1)/2. A II é verdadeira: o radix com chaves de 1 dígito faz ~n+10 passos, contra ~n log n do mergesort. A III é falsa. Assunto 0093.
 
 </details>
 
@@ -375,7 +380,7 @@ Seja um vetor de inteiros com 400 elementos distintos ordenados em ordem crescen
 
 <details><summary>Gabarito</summary>
 
-**A.** ⌊log2 400⌋+1 = 9; conferido em C (máximo de 9 iterações). Assunto 0090.
+**A.** O máximo é ⌊log2 400⌋+1 = 9. Conferido em C: nenhuma busca passa de 9 iterações. Assunto 0090.
 
 </details>
 
@@ -395,7 +400,7 @@ Considerando-se que o vetor tem sua primeira posição contada como 0 (zero), a 
 
 <details><summary>Gabarito</summary>
 
-**C.** 1ª troca 0 e 6 (vira 1 5 5 3 17 2 4 22); 2ª troca 1 e 5 (o 2). Conferido em C. Assunto 0092.
+**C.** A 1ª troca é entre as posições 0 e 6, e o vetor vira 1 5 5 3 17 2 4 22. A 2ª troca é entre as posições 1 e 5, onde está o 2. Conferido em C. Assunto 0092.
 
 </details>
 
@@ -418,7 +423,7 @@ Marque a alternativa que indica TODAS as afirmações INCORRETAS feitas:
 
 <details><summary>Gabarito</summary>
 
-**B.** Incorretas: I (Quick não é estável), III (Heap usa O(1) extra), IV (Insertion depende da ordem). Assunto 0096.
+**B.** Estão incorretas a I (o Quick não é estável), a III (o Heap usa O(1) de espaço extra) e a IV (o Insertion depende da ordem da entrada). Assunto 0096.
 
 </details>
 
@@ -467,7 +472,7 @@ Marque a alternativa correta dentre as afirmações abaixo:
 
 <details><summary>Gabarito</summary>
 
-**E.** É a letra oficial. O Quadro I devolve 0 quando acha a chave e 1 quando não acha, o contrário do prometido. O Quadro II usa `aux[x]` na lista e devolve `x` no lugar de `cont`. Nenhum cumpre a tarefa, e o erro do I é de lógica, não de memória (a banca trata `tm` como índice do último elemento), o que derruba a D. Assunto 0089.
+**E.** É a letra oficial. O Quadro I devolve 0 quando acha a chave e 1 quando não acha, o contrário do prometido. O Quadro II usa `aux[x]` na lista e devolve `x` no lugar de `cont`. Nenhum dos dois cumpre a tarefa. O erro do Quadro I é de lógica, não de memória, porque a banca trata `tm` como o índice do último elemento. Por isso a D também não serve. Assunto 0089.
 
 </details>
 
@@ -484,7 +489,7 @@ Qual dos algoritmos abaixo apresenta o menor custo (em termos de número movimen
 
 <details><summary>Gabarito</summary>
 
-**D.** Seleção faz no máximo n-1 trocas; heap e merge movem O(n log n). Assunto 0092.
+**D.** A seleção faz no máximo n-1 trocas. O heap e o merge movem O(n log n) elementos. Assunto 0092.
 
 </details>
 
@@ -506,7 +511,7 @@ Pode-se dizer que:
 
 <details><summary>Gabarito</summary>
 
-**C.** I falsa (sequencial vale em ordenado), II falsa (busca em vetor ordenado é O(log n)), III verdadeira (varredura O(n)). Assunto 0089.
+**C.** A I é falsa: a busca sequencial também funciona em vetor ordenado. A II é falsa: a busca em vetor ordenado é O(log n), não constante. A III é verdadeira: uma varredura O(n) acha o maior. Assunto 0089.
 
 </details>
 
@@ -523,7 +528,7 @@ Considerando um array R que contém 1.000.000 de chaves ordenadas, assinale o n�
 
 <details><summary>Gabarito</summary>
 
-**B.** ⌊log2 1.000.000⌋+1 = 20. Assunto 0090.
+**B.** O máximo é ⌊log2 1.000.000⌋+1 = 20. Assunto 0090.
 
 </details>
 
@@ -539,7 +544,7 @@ Qual dos algoritmos abaixo apresenta o menor custo (em termos de número compara
 
 <details><summary>Gabarito</summary>
 
-**C.** Inserção faz cerca de n comparações; heap e quick fazem n log n ou pior; seleção, n². Assunto 0093.
+**C.** A inserção faz cerca de n comparações nesse vetor. O heap e o quick fazem n log n ou pior. A seleção faz n². Assunto 0093.
 
 </details>
 
@@ -561,7 +566,7 @@ Marque a alternativa CORRETA:
 
 <details><summary>Gabarito</summary>
 
-**B.** I falsa (pior caso n), II verdadeira, III falsa (mesma contagem). Assunto 0089.
+**B.** A I é falsa: no pior caso a busca faz n operações. A II é verdadeira. A III é falsa: nas duas estruturas a contagem é a mesma. Assunto 0089.
 
 </details>
 
@@ -581,7 +586,7 @@ Qual das seguintes afirmações está CORRETA sobre a fase de partição?
 
 <details><summary>Gabarito</summary>
 
-**A.** 18 (índice 3) e 13 (índice 4) separam maiores à esquerda e menores à direita. Assunto 0095.
+**A.** Tanto o 18 (índice 3) quanto o 13 (índice 4) têm só maiores à esquerda e só menores à direita. Qualquer um dos dois pode ter sido o pivô. Assunto 0095.
 
 </details>
 
@@ -597,7 +602,7 @@ Dois vetores ordenados, contendo, cada um deles, N números inteiros, precisam s
 
 <details><summary>Gabarito</summary>
 
-**C.** Intercalar dois vetores ordenados copia 2N elementos, então O(N) mesmo no melhor caso. Assunto 0094.
+**C.** Intercalar dois vetores ordenados copia 2N elementos. Por isso o custo é O(N) mesmo no melhor caso. Assunto 0094.
 
 </details>
 
@@ -615,7 +620,7 @@ Considere o vetor ordenado abaixo e indique quais os valores serão comparados c
 
 <details><summary>Gabarito</summary>
 
-**E.** A posição do meio (índice 4) já vale 20: uma única comparação. Assunto 0090.
+**E.** A posição do meio (índice 4) já tem o 20. A busca faz uma única comparação. Assunto 0090.
 
 </details>
 
@@ -635,7 +640,7 @@ III) Supera a busca sequencial quando o vetor é grande, por exemplo com mais qu
 
 <details><summary>Gabarito</summary>
 
-**D.** As três são verdadeiras (ordenado, no máximo log2 n + 1 comparações, supera a sequencial em n grande). Assunto 0090.
+**D.** As três são verdadeiras: a busca binária só vale em vetor ordenado, faz no máximo log2 n + 1 comparações e ganha da sequencial quando n é grande. Assunto 0090.
 
 </details>
 
@@ -675,7 +680,7 @@ Marque a alternativa CORRETA. O método de ordenação QuickSort (ordenação r�
 
 <details><summary>Gabarito</summary>
 
-**D.** No pior caso a pilha de recursão do quicksort chega a O(n). Assunto 0095.
+**D.** No pior caso, a pilha de recursão do quicksort chega a O(n). Assunto 0095.
 
 </details>
 
@@ -691,7 +696,7 @@ Sabendo que o algoritmo Quick Sort classifica os elementos em ordem crescente us
 
 <details><summary>Gabarito</summary>
 
-**A.** Com pivô no primeiro, a entrada já ordenada é o pior caso: 21 comparações contra 11 a 12 nas outras (rodado em C). Assunto 0095.
+**A.** Com o pivô no primeiro elemento, a entrada já ordenada é o pior caso. Ela faz 21 comparações, contra 11 a 12 nas outras (rodado em C). Assunto 0095.
 
 </details>
 
@@ -707,7 +712,7 @@ Dada a seguinte entrada (34, 8, 64, 51, 32, 21) e empregando o algoritmo Inserti
 
 <details><summary>Gabarito</summary>
 
-**D.** Após a 1ª rodada: 8 34 64 51 32 21; a 2ª insere o 64 sem mover nada. Assunto 0093.
+**D.** Depois da 1ª rodada o vetor é 8 34 64 51 32 21. A 2ª rodada insere o 64 sem mover nada. Assunto 0093.
 
 </details>
 
@@ -723,7 +728,7 @@ Qual das afirmações abaixo sobre Insertion Sort está CORRETA?
 
 <details><summary>Gabarito</summary>
 
-**A.** Insertion sort em vetor já ordenado roda em Θ(N). Assunto 0093.
+**A.** Num vetor já ordenado, o insertion sort roda em Θ(N). Assunto 0093.
 
 </details>
 
@@ -739,7 +744,7 @@ Considere um vetor com 25 elementos (posição 0 até a posição 24) que repres
 
 <details><summary>Gabarito</summary>
 
-**C.** Posições examinadas: 12, 18, 15, 13, 14 = 5. Assunto 0090.
+**C.** A busca examina as posições 12, 18, 15, 13 e 14. São 5 itens. Assunto 0090.
 
 </details>
 
@@ -755,7 +760,7 @@ Qual dos seguintes algoritmos apresenta tempo O(n) quando ordenando um vetor com
 
 <details><summary>Gabarito</summary>
 
-**B.** Insertion sort faz n-1 comparações em entrada ordenada ou igual. Assunto 0093.
+**B.** O insertion sort faz n-1 comparações quando a entrada já está ordenada ou tem todos os elementos iguais. Assunto 0093.
 
 </details>
 
@@ -771,7 +776,7 @@ Suponha que, no pior caso, um algoritmo Merge Sort leve 30 segundos para ordenar
 
 <details><summary>Gabarito</summary>
 
-**C.** c·n·log n: 64 x 6 = 384 ↔ 30 s; 360 s dá n·log n = 4608, que é 512 x 9. Assunto 0094.
+**C.** O tempo é c·n·log n. Para n = 64, n·log n = 64 x 6 = 384, e isso leva 30 s. Em 360 s cabe n·log n = 4608, que é 512 x 9. Assunto 0094.
 
 </details>
 
@@ -787,7 +792,7 @@ Considere que os seguintes elementos {5,4,3,2,1} foram inseridos nesta ordem em 
 
 <details><summary>Gabarito</summary>
 
-**A.** Cada rodada insere o próximo elemento: 4 5 3 2 1, 3 4 5 2 1, 2 3 4 5 1, 1 2 3 4 5. Assunto 0093.
+**A.** Cada rodada insere o próximo elemento no lugar: 4 5 3 2 1, 3 4 5 2 1, 2 3 4 5 1, 1 2 3 4 5. Assunto 0093.
 
 </details>
 

@@ -1,49 +1,53 @@
 ## 0099 · BST: busca e inserção
 
 A catraca da academia precisa achar a matrícula na hora, e alunos novos se
-matriculam todo dia. No vetor ordenado, a busca binária do assunto 0090 é rápida,
-mas cada aluno novo obriga a empurrar metade do vetor para abrir espaço. Na lista
-encadeada, inserir é barato, mas a busca anda nó a nó, em O(n). Você quer a
-busca do vetor ordenado com a inserção da lista. A árvore binária do assunto
-0098, com uma regra a mais, entrega as duas coisas.
+matriculam todo dia. No vetor ordenado, a busca binária do assunto 0090 é
+rápida. Mas cada aluno novo obriga a empurrar metade do vetor para abrir
+espaço. Na lista encadeada, inserir é barato. Mas a busca anda nó a nó, em
+O(n). Você quer a busca do vetor ordenado com a inserção da lista. A árvore
+binária do assunto 0098, com uma regra a mais, dá as duas coisas.
 
 A **árvore binária de busca**, ou **BST** (do inglês *binary search tree*), é
-uma árvore binária em que vale uma regra em **todo** nó: as chaves da
-subárvore esquerda são todas **menores** que a chave do nó, e as da subárvore
+uma árvore binária em que vale uma regra em **todo** nó. As chaves da
+subárvore esquerda são todas **menores** que a chave do nó. As da subárvore
 direita são todas **maiores** (CORMEN et al., 2024, cap. 12). A regra vale
-para a subárvore inteira, não só para os filhos: se a raiz é 50, nenhum nó em
+para a subárvore inteira, não só para os filhos. Se a raiz é 50, nenhum nó em
 qualquer ponto da esquerda pode passar de 50.
 
-Buscar é a busca binária feita na árvore. Você compara a chave com a raiz. Se
-é igual, achou. Se é menor, ela só pode estar na subárvore esquerda, e a
-direita inteira fica para trás; se é maior, vale o contrário. Você repete a
-comparação no nó seguinte até achar a chave ou chegar a um `NULL`, e chegar
-ao `NULL` quer dizer que a chave não existe (FEOFILOFF, 2009). Cada
-comparação desce um nível e descarta uma subárvore.
+Buscar é fazer a busca binária na árvore (FEOFILOFF, 2009):
+
+1. Você compara a chave com a raiz. Se é igual, achou.
+2. Se é menor, ela só pode estar na subárvore esquerda. A direita inteira
+   fica para trás. Se é maior, vale o contrário.
+3. Você repete a comparação no nó seguinte, até achar a chave ou chegar a um
+   `NULL`. Chegar ao `NULL` quer dizer que a chave não está na árvore.
+
+Cada comparação desce um nível e descarta uma subárvore.
 
 **Inserir** é a mesma descida. Você procura a chave nova como se ela já
-existisse; no `NULL` em que a busca falharia, pendura um nó novo. Por isso o
-nó novo sempre entra como **folha**, e nenhum nó antigo muda de lugar. A
-versão recursiva devolve a raiz da subárvore em que inseriu, e quem chamou
-guarda o retorno: o pai faz `r->esq = bst_insere(r->esq, chave)`. Quando a
-descida chega ao `NULL`, a função devolve o nó novo, e essa atribuição faz o
-ponteiro do pai passar a apontar para ele. Uma chave repetida é ignorada, e a
-árvore não guarda duplicatas (FEOFILOFF, 2009). A outra forma de escrever é
-passar o endereço do ponteiro, um `No **`, como você faz com o `scanf`.
+estivesse na árvore. No `NULL` em que a busca falharia, você pendura um nó
+novo. Por isso o nó novo sempre entra como **folha**, e nenhum nó antigo muda
+de lugar. A versão recursiva devolve a raiz da subárvore em que inseriu, e
+quem chamou guarda o retorno: o pai faz `r->esq = bst_insere(r->esq, chave)`.
+Quando a descida chega ao `NULL`, a função devolve o nó novo. Com a
+atribuição, o ponteiro do pai passa a apontar para ele. Uma chave repetida é
+ignorada, e a árvore não guarda duplicatas (FEOFILOFF, 2009). A outra forma
+de escrever é passar o endereço do ponteiro, um `No **`, como você faz com o
+`scanf`.
 
-A regra da BST tem um efeito útil no percurso **em ordem** do assunto 0098:
-ele visita a esquerda (os menores), depois o nó, depois a direita (os maiores), e
-por isso lista as chaves em ordem **crescente**. O nó que vem logo depois de
-outro na em ordem é o seu **sucessor**; o que vem logo antes é o seu
-**antecessor**. O menor nó da árvore é o que fica mais à esquerda, e o maior,
-o que fica mais à direita (CORMEN et al., 2024, cap. 12).
+A regra da BST tem um efeito útil no percurso **em ordem** do assunto 0098.
+Ele visita a esquerda (os menores), depois o nó, depois a direita (os
+maiores). Por isso lista as chaves em ordem **crescente**. O nó que vem logo
+depois de outro na em ordem é o seu **sucessor**. O que vem logo antes é o
+seu **antecessor**. O menor nó da árvore é o que fica mais à esquerda, e o
+maior é o que fica mais à direita (CORMEN et al., 2024, cap. 12).
 
-O custo da busca e da inserção é o tamanho do caminho percorrido: no máximo
-**altura** + 1 comparações. Numa árvore cheia, em que todos os níveis estão
-completos, a altura fica perto de log₂ n. Com 7 chaves são 3 níveis; com um
-milhão de chaves, uns 20 (ZIVIANI, 2010, cap. 5). O problema é que nada
-garante a árvore cheia. A forma da BST depende da ordem em que as chaves
-chegam, e o assunto 0101 trata de corrigir isso.
+O custo da busca e da inserção é o tamanho do caminho que você desce: no
+máximo **altura** + 1 comparações. Numa árvore cheia, quer dizer, com todos
+os níveis completos, a altura fica perto de log₂ n. Com 7 chaves são 3
+níveis. Com um milhão de chaves, uns 20 (ZIVIANI, 2010, cap. 5). O problema é
+que nada garante a árvore cheia. A forma da BST depende da ordem em que as
+chaves chegam, e o assunto 0101 trata de corrigir isso.
 
 > [!WARNING]
 > As sete matrículas inseridas em ordem crescente formam uma lista disfarçada,
@@ -53,8 +57,8 @@ chegam, e o assunto 0101 trata de corrigir isso.
 {{exemplo}}
 
 A catraca da academia procura matrículas. Sete alunos chegaram na ordem 50,
-30, 70, 20, 40, 60 e 80. A busca do 60 passa por 50 e 70; a do 45 desce 50,
-30, 40 e cai no `NULL` à direita do 40:
+30, 70, 20, 40, 60 e 80. A busca do 60 passa por 50 e 70. A busca do 45 desce
+por 50, 30 e 40 e cai no `NULL` à direita do 40:
 
 {{ideia}}
 
@@ -81,8 +85,8 @@ No *bst_busca(No *r, int chave) {
 }
 ```
 
-A busca dispensa recursão: um laço desce um nível por volta. O exemplo mostra
-o caminho:
+A busca não precisa de recursão: um laço desce um nível por volta. O exemplo
+mostra o caminho:
 
 ```c
 #include <stdio.h>

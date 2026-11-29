@@ -1,32 +1,33 @@
 ## 0098 · Árvore binária e percursos
 
 A planilha recebe `=(8-3)*(4+2)` e precisa decidir o que calcular primeiro.
-Os parênteses dizem que a subtração e a soma vêm antes, e a multiplicação
-junta os dois resultados. Essa estrutura de "a conta de cima depende das duas
-contas de baixo" é uma árvore em que cada operador tem exatamente dois
-operandos. Árvores com no máximo dois filhos por nó aparecem tanto, na prova e
-nos programas, que ganharam nome próprio.
+Os parênteses dizem que a subtração e a soma vêm antes. A multiplicação junta
+os dois resultados. Nessa estrutura, a conta de cima depende das duas contas
+de baixo. Ela é uma árvore em que cada operador tem exatamente dois operandos.
+Árvores com no máximo dois filhos por nó aparecem muito, na prova e nos
+programas, e por isso têm nome próprio.
 
 Uma **árvore binária** é uma árvore em que cada nó tem no máximo dois filhos,
-um à **esquerda** e outro à **direita**. A definição recursiva diz melhor:
-uma árvore binária ou é **vazia**, o que em C se representa com `NULL`, ou é
-um nó com uma **subárvore esquerda** e uma **subárvore direita**, cada uma
-delas também uma árvore binária (CORMEN et al., 2024, cap. 12). A árvore vazia
-é o caso base que encerra toda recursão sobre a árvore.
+um à **esquerda** e outro à **direita**. A definição recursiva é mais precisa.
+Uma árvore binária ou é **vazia**, o que em C se representa com `NULL`, ou é
+um nó com uma **subárvore esquerda** e uma **subárvore direita**. Cada uma das
+duas subárvores também é uma árvore binária (CORMEN et al., 2024, cap. 12). A
+árvore vazia é o caso base, quer dizer, o ponto em que toda recursão sobre a
+árvore para.
 
 Aqui o lado importa. Um nó `A` com o filho `B` à esquerda e um nó `A` com o
 filho `B` à direita são árvores **diferentes**, mesmo tendo os mesmos nós
-(TENENBAUM; LANGSAM; AUGENSTEIN, 1995, cap. 5). Na conta, isso é óbvio:
+(TENENBAUM; LANGSAM; AUGENSTEIN, 1995, cap. 5). Na conta dá para ver isso:
 `8 - 3` e `3 - 8` têm os mesmos números e o mesmo operador, e dão resultados
 diferentes. Em C, o nó é uma `struct` com o dado e dois ponteiros, `esq` e
-`dir`, e um filho ausente é um ponteiro `NULL`.
+`dir`. Quando um filho não existe, o ponteiro dele é `NULL`.
 
 Para mostrar, contar ou somar o que está numa árvore, você precisa passar por
 todos os nós. Um **percurso** é um jeito de visitar cada nó exatamente uma
-vez. Os três percursos clássicos são recursivos e só diferem na posição da
-visita em relação às duas chamadas (FEOFILOFF, 2009). Na **pré-ordem**, você
-visita a raiz antes das subárvores; na **em ordem**, entre a esquerda e a
-direita; na **pós-ordem**, depois das duas:
+vez. Os três percursos clássicos são recursivos. A única diferença entre eles
+é o momento da visita em relação às duas chamadas (FEOFILOFF, 2009). Na
+**pré-ordem**, você visita a raiz antes das subárvores. Na **em ordem**, você
+visita a raiz entre a esquerda e a direita. Na **pós-ordem**, depois das duas:
 
 ```c
 void em_ordem(No *r) {
@@ -38,10 +39,15 @@ void em_ordem(No *r) {
 ```
 
 O quarto percurso, **por nível**, visita a árvore linha por linha, de cima
-para baixo, e não é recursivo. Ele usa uma **fila** (assunto 0085): põe a raiz
-na fila e, enquanto a fila não esvazia, tira o nó da frente, mostra o nó e
-põe os filhos dele no fim (CELES; RANGEL, 2002). Como a fila atende por ordem
-de chegada, todos os nós de um nível saem antes dos nós do nível seguinte.
+para baixo. Ele não é recursivo e usa uma **fila** (assunto 0085). Funciona
+assim (CELES; RANGEL, 2002):
+
+1. Põe a raiz na fila.
+2. Enquanto a fila não esvazia, tira o nó da frente e mostra esse nó.
+3. Põe os filhos desse nó no fim da fila.
+
+A fila atende por ordem de chegada. Por isso todos os nós de um nível saem
+antes dos nós do nível seguinte.
 
 A conta da planilha vira uma **árvore de expressão**: os operadores ficam nos
 nós internos e os números nas folhas. Cada percurso dela produz uma notação
@@ -57,13 +63,13 @@ cap. 5).
 | **pós-ordem** | esquerda, direita, raiz | `8 3 - 4 2 + *` (pós-fixa, a da calculadora HP) |
 | **por nível** | linha por linha, de cima para baixo | `* - + 8 3 4 2` |
 
-Dois números ajudam a prever o comportamento. Uma árvore binária com `n` nós
-tem `n + 1` ponteiros `NULL`: são `2n` ponteiros no total, e só `n - 1` deles
-apontam para algum nó, porque todo nó menos a raiz tem um pai. E a recursão
-empilha altura + 1 chamadas de uma vez (TENENBAUM; LANGSAM; AUGENSTEIN, 1995,
-cap. 7). Numa árvore equilibrada de um milhão de nós, isso dá uns 20 quadros
-na pilha; numa árvore em fila indiana, com cada nó tendo um filho só, dá um
-milhão, e a pilha estoura.
+Dois números ajudam a prever o comportamento. O primeiro: uma árvore binária
+com `n` nós tem `n + 1` ponteiros `NULL`. São `2n` ponteiros no total, e só
+`n - 1` deles apontam para algum nó, porque todo nó menos a raiz tem um pai.
+O segundo: a recursão empilha altura + 1 chamadas de uma vez (TENENBAUM;
+LANGSAM; AUGENSTEIN, 1995, cap. 7). Numa árvore equilibrada de um milhão de
+nós, isso dá uns 20 quadros na pilha. Numa árvore em fila indiana, em que
+cada nó tem um filho só, dá um milhão de quadros, e a pilha estoura.
 
 > [!WARNING]
 > A em ordem **perde os parênteses**: `8 - 3 * 4 + 2` dá `8 - 12 + 2 = -2`, e
@@ -72,14 +78,14 @@ milhão, e a pilha estoura.
 
 {{exemplo}}
 
-A conta do churrasco, `=(8-3)*(4+2)` = 30: 8 pessoas, 3 não bebem, e cada uma
-paga R$ 4 de cerveja e R$ 2 de gelo. Os operadores ficam nos nós internos
-(roxo) e os números nas folhas (azul):
+A conta do churrasco é `=(8-3)*(4+2)` = 30: são 8 pessoas, 3 não bebem, e cada
+uma paga R$ 4 de cerveja e R$ 2 de gelo. Os operadores ficam nos nós internos
+(em roxo) e os números nas folhas (em azul):
 
 {{ideia}}
 
 O nó guarda um `char` (dígito ou operador) e dois ponteiros. O resto é um TAD
-(assunto 0074), `arvore.h` e `arvore.c`:
+(assunto 0074), nos arquivos `arvore.h` e `arvore.c`:
 
 ```c
 typedef struct No {
@@ -136,7 +142,8 @@ void arv_em_ordem(const No *r) {
 }
 ```
 
-O caso base é a árvore vazia. Mover o `printf` dá a pré-ordem ou a pós-ordem:
+O caso base é a árvore vazia. Se você mover o `printf`, tem a pré-ordem ou a
+pós-ordem:
 
 {{fluxograma}}
 

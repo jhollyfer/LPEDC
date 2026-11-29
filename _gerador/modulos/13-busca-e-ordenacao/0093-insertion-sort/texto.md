@@ -1,25 +1,29 @@
 ## 0093 · Insertion sort
 
-Numa rodada de buraco, você recebe as cartas uma a uma: 7, 4, 9, 2, 5. Ninguém
-espera a mão inteira para arrumar. Cada carta nova é **encaixada** no lugar
-certo entre as que você já segura, que já estão em ordem. O 4 vai antes do 7;
-o 9 fica no fim; o 2 atravessa a mão até a ponta esquerda.
+Numa rodada de buraco, você recebe as cartas uma a uma: 7, 4, 9, 2, 5. Você
+não espera a mão inteira para arrumar. Cada carta nova é **encaixada** no
+lugar certo entre as que você já segura, que já estão em ordem. O 4 vai antes
+do 7. O 9 fica no fim. O 2 atravessa a mão até a ponta esquerda.
 
 Esse é o **insertion sort** (ordenação por inserção): cada elemento novo é
 inserido no lugar certo de uma parte que já está ordenada (CORMEN et al.,
 2024, cap. 2). Como no selection sort do assunto 0092, o vetor tem uma parte
 pronta à esquerda, `v[0..j-1]`. A diferença está no que "pronta" quer dizer. No
 selection, a parte pronta já tem os menores do vetor inteiro, no lugar final.
-Aqui ela está só **em ordem entre si**: um valor que ainda não chegou pode
+Aqui ela está só **em ordem entre si**. Um valor que ainda não chegou pode
 precisar entrar no meio dela (FEOFILOFF, 2009).
 
-Cada passo encaixa `v[j]` na parte pronta. Você guarda o valor em `x`. Depois
-anda para a esquerda a partir de `j - 1` e, enquanto o elemento olhado for
-**maior** que `x`, empurra esse elemento uma casa para a direita. Esse
-movimento é um **deslocamento**: uma única escrita, e não uma troca de dois
-valores. Quando você acha um elemento menor ou igual a `x`, ou chega ao começo
-do vetor, a gaveta logo à direita dele, `v[i + 1]`, ficou livre, e `x` entra
-ali (FEOFILOFF, 2009).
+Cada passo encaixa `v[j]` na parte pronta, assim (FEOFILOFF, 2009):
+
+1. Você guarda o valor em `x`.
+2. Você anda para a esquerda a partir de `j - 1`. Enquanto o elemento olhado
+   for **maior** que `x`, você empurra esse elemento uma casa para a direita.
+3. Você para quando acha um elemento menor ou igual a `x`, ou quando chega ao
+   começo do vetor. A gaveta logo à direita desse ponto, `v[i + 1]`, ficou
+   livre, e `x` entra ali.
+
+O movimento de empurrar é um **deslocamento**. Ele é uma única escrita, e não
+uma troca de dois valores.
 
 ```c
 int x = v[j];
@@ -31,25 +35,26 @@ while (i >= 0 && v[i] > x) {
 v[i + 1] = x;
 ```
 
-Guardar `x` antes do laço é obrigatório. O primeiro deslocamento escreve em
-`v[j]`, a gaveta onde `x` estava, e sem a cópia o valor se perderia.
+Você precisa guardar `x` antes do laço. O primeiro deslocamento escreve em
+`v[j]`, a gaveta em que `x` estava. Sem a cópia, o valor se perderia.
 
-O custo depende de quão bagunçado o vetor está. Cada deslocamento desfaz uma
-**inversão** (o par fora de ordem do assunto 0091), como a troca do bubble sort, mas
-com uma escrita em vez das três de uma troca. No pior caso, com o vetor ao
-contrário, cada elemento atravessa toda a parte pronta, e o total é
-`n(n - 1)/2` comparações: **O(n²)**. No melhor caso, com o vetor já ordenado,
-cada elemento compara uma vez e fica onde está: `n - 1` comparações, **O(n)**
-(CORMEN et al., 2024, cap. 2). Por isso o insertion sort é o melhor dos três
-métodos simples, e bibliotecas de ordenação o usam para pedaços pequenos, de
-16 a 32 posições, dentro de métodos mais rápidos.
+O custo depende de quanto o vetor está bagunçado. Cada deslocamento desfaz uma
+**inversão** (o par fora de ordem do assunto 0091), como a troca do bubble
+sort. Mas o deslocamento faz uma escrita, e a troca faz três. No pior caso, o
+vetor está ao contrário. Aí cada elemento atravessa toda a parte pronta, e o
+total é `n(n - 1)/2` comparações: **O(n²)**. No melhor caso, o vetor já está
+ordenado. Aí cada elemento compara uma vez e fica onde está: `n - 1`
+comparações, **O(n)** (CORMEN et al., 2024, cap. 2). Por isso o insertion sort
+é o melhor dos três métodos simples. As bibliotecas de ordenação usam o
+insertion sort para pedaços pequenos, de 16 a 32 posições, dentro de métodos
+mais rápidos.
 
-Duas propriedades fecham o retrato. O insertion sort é **estável** (a
-definição está no assunto 0092): o laço para no primeiro elemento que **não** é maior
-que `x`, ou seja, para num igual, e `x` entra depois dele, mantendo a ordem de
-chegada. E ele é **online**: consegue ordenar à medida que os dados chegam,
-sem conhecer a entrada inteira, como a mão de cartas que você arruma a cada
-compra (FEOFILOFF, 2009).
+O insertion sort tem mais duas propriedades. Ele é **estável** (a definição
+está no assunto 0092). O laço para no primeiro elemento que **não** é maior
+que `x`, o que inclui um elemento igual. Então `x` entra depois do igual, e a
+ordem de chegada se mantém. Ele também é **online**: consegue ordenar à medida
+que os dados chegam, sem conhecer a entrada inteira. É a mão de cartas que
+você arruma a cada compra (FEOFILOFF, 2009).
 
 > [!WARNING]
 > Escreva `while (i >= 0 && v[i] > x)`. Na ordem inversa, com `i = -1` o
@@ -58,8 +63,8 @@ compra (FEOFILOFF, 2009).
 {{exemplo}}
 
 Numa rodada de buraco, as cartas chegam uma a uma: 7, 4, 9, 2, 5. Cada linha é
-uma carta nova: verde é a mão arrumada, amarela é a carta que entrou. O 9 não
-anda; o 2 atravessa a mão inteira:
+uma carta nova. Verde é a mão arrumada e amarela é a carta que entrou. O 9 não
+anda. O 2 atravessa a mão inteira:
 
 {{ideia}}
 
@@ -133,7 +138,7 @@ O encaixe do 2 (`j = 3`), o mais caro. A mão antes é `4 7 9 | 2 5`:
 Somando todos os encaixes: 1 + 1 + 3 + 3 = **8 comparações** e
 1 + 0 + 3 + 2 = **6 deslocamentos**.
 
-O laço de dentro para por dois motivos: acabou o vetor ou achou alguém que
-não é maior:
+O laço de dentro para por um de dois motivos: o vetor acabou ou ele achou
+alguém que não é maior:
 
 {{fluxograma}}

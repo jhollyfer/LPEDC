@@ -16,10 +16,11 @@
 > - [ ] Enfrentar os desafios do módulo
 > - [ ] Chefão: resolver as questões de prova do módulo sem consultar
 
-A tabela hash troca a procura por uma conta: a função hash leva a chave a um
-índice e o acesso custa O(1) na média. O módulo cobre função hash, colisão,
-encadeamento, endereçamento aberto e termina num contador de palavras. Usa a
-lista encadeada (módulo 11) e compara com a busca binária e a BST (módulos 13 e 14).
+A tabela hash troca a procura por uma conta. A função hash transforma a chave
+num índice, e o acesso custa O(1) na média. O módulo traz a função hash, a
+colisão, o encadeamento e o endereçamento aberto, e termina num contador de
+palavras. Você precisa da lista encadeada (módulo 11). O módulo também compara
+a tabela com a busca binária e a BST (módulos 13 e 14).
 
 ## O que você vai aprender
 
@@ -32,16 +33,16 @@ lista encadeada (módulo 11) e compara com a busca binária e a BST (módulos 13
 
 ## Antes de começar
 
-Usa listas (módulo 11), `malloc`/`free`, structs, ponteiro para função e
-`qsort`. Cada assunto traz um TAD na pasta (`tabela`, `aberta`, `palavras`,
-com `.h` e `.c`), e o comando compila tudo junto:
+Você vai usar listas (módulo 11), `malloc`/`free`, structs, ponteiro para
+função e `qsort`. Cada assunto traz um TAD na pasta (`tabela`, `aberta`,
+`palavras`, com `.h` e `.c`). O comando compila tudo junto:
 
 ```bash
 gcc ~/LPEDC/material/A211.c ~/LPEDC/material/0106-tabela.c -o ~/LPEDC/material/A211 && ~/LPEDC/material/A211
 ```
 
 Nos desenhos, cada balde é uma gaveta com o índice à esquerda e a lista à
-direita; vermelho marca colisão.
+direita. O vermelho marca colisão.
 
 | # | Assunto |
 | --- | --- |
@@ -53,67 +54,70 @@ direita; vermelho marca colisão.
 ---
 
 > [!NOTE]
-> Cada assunto é um capítulo: **Conceito** (a explicação), **Exemplos de uso** (programas que compilam sozinhos: rode com o comando abaixo de cada um e compare com a saída no fim do código) e **Exercícios** (cada um é um arquivo em `material/` com o esqueleto, as dicas e o espaço para a resposta; resoluções em `_respostas/15-hash/`).
+> Cada assunto tem três partes: **Conceito** (a explicação), **Exemplo** (um programa que compila sozinho: rode e compare com a saída no fim do código) e **Exercícios** (cada um é um arquivo em `material/` com o esqueleto e o espaço para a resposta; resoluções em `_respostas/15-hash/`).
 
 ## 0105 · A ideia e a função hash
 
 ### Conceito
 
 Num vetor, `v[i]` custa **O(1)**: o C calcula o endereço da posição `i` e vai
-direto a ela, sem olhar as outras. A busca sequencial e a binária não têm essa
-sorte, porque precisam comparar a chave com vários itens até achar o certo. A
-tabela hash nasce de uma ideia: transformar a chave num índice e ter o acesso
-direto do vetor para qualquer tipo de chave.
+direto a ela, sem olhar as outras. A busca sequencial e a binária não
+conseguem isso, porque precisam comparar a chave com vários itens até achar o
+certo. A tabela hash parte de uma ideia: transformar a chave num índice. Com
+isso você tem o acesso direto do vetor para qualquer tipo de chave.
 
-Quando a chave já é um número pequeno, isso sai de graça. Com
+Quando a chave já é um número pequeno, não há nada a fazer. Com
 `const char *estado[100]`, o DDD 61 serve de índice e `estado[61]` devolve "DF"
 num passo só. Isso se chama **endereçamento direto**: a chave é o próprio
 índice do vetor (TENENBAUM; LANGSAM; AUGENSTEIN, 1995, cap. 7). O exemplo A209
 mostra essa tabela. O método falha em dois casos. Se a chave é grande, o vetor
-fica impossível: um CPF tem 11 dígitos e pediria cem bilhões de posições para
-guardar algumas centenas de clientes. E se a chave nem é número, como um nome,
-não há índice para usar.
+fica grande demais: um CPF tem 11 dígitos e pediria cem bilhões de posições
+para guardar algumas centenas de clientes. E se a chave nem é número, como um
+nome, não há índice para usar.
 
 Pense no guarda-volumes de uma academia. A recepcionista não procura armário
-vago de porta em porta: aplica uma regra ao seu nome, e a regra devolve o
+vago de porta em porta. Ela aplica uma regra ao seu nome, e a regra devolve o
 número do armário. Na saída, a mesma regra diz onde estão as suas coisas. Essa
-regra é a **função hash**, que recebe a chave e devolve um índice entre `0` e
+regra é a **função hash**: ela recebe a chave e devolve um índice entre `0` e
 `m - 1`, sendo `m` o tamanho do vetor. O vetor que guarda os itens é a
 **tabela hash**, e cada posição dele é um **balde** (CORMEN et al., 2024, cap. 11).
 
-Nem toda regra serve. A função precisa ser **determinística**: a mesma chave
-sempre dá o mesmo índice, senão você guarda num balde e procura em outro. Ela
-precisa ser **rápida**, porque roda a cada busca e a cada inserção. E precisa
-**espalhar**: chaves diferentes devem cair em baldes diferentes o máximo
-possível. Para espalhar bem, o cálculo deve usar todas as partes da chave. Uma
-função que olha só a primeira letra põe "Ana" e "Alice" sempre juntas
-(TENENBAUM; LANGSAM; AUGENSTEIN, 1995, cap. 7).
+Nem toda regra serve. A função precisa de três qualidades (TENENBAUM;
+LANGSAM; AUGENSTEIN, 1995, cap. 7). Ela precisa ser **determinística**: a
+mesma chave sempre dá o mesmo índice. Sem isso você guarda num balde e
+procura em outro. Ela precisa ser **rápida**, porque roda a cada busca e a
+cada inserção. E ela precisa **espalhar**: chaves diferentes devem cair em
+baldes diferentes o máximo possível. Para espalhar bem, o cálculo deve usar
+todas as partes da chave. Uma função que olha só a primeira letra põe "Ana" e
+"Alice" sempre juntas.
 
 Para chave inteira, a regra mais usada é o **método da divisão**: `h(k) = k mod m`,
 que em C se escreve `k % m`. O resto da divisão por `m` sempre fica entre `0` e
 `m - 1`, que é a faixa dos baldes. A escolha de `m` pesa. Prefira um
 primo longe de uma potência de 2. Com `m = 2^p`, o resto guarda só os `p` bits
-de baixo da chave e ignora o resto dela: com `m = 16`, as chaves 5, 21 e 37
+de baixo da chave e ignora os outros bits. Com `m = 16`, as chaves 5, 21 e 37
 caem todas no balde 5 (CORMEN et al., 2024, cap. 11). O **método da
 multiplicação** fica para o assunto 0178.
 
 Para texto, o caminho mais simples é somar os códigos das letras e tirar o
-resto por `m`. A letra é um `char`, e no gcc de PC o `char` tem sinal: os bytes
-do "ã" em UTF-8 viram números negativos, e um resto negativo (`-98 % 8` dá `-2`)
-seria um índice fora do vetor. Por isso a função lê cada letra como
-`unsigned char` e acumula a soma num `unsigned`. Quando um `unsigned` estoura,
-ele volta a contar do zero (aritmética módulo 2³²), e isso é definido pela
-norma; o estouro de `int` não é (KERNIGHAN; RITCHIE, 1989, seção 6.6).
+resto por `m`. A letra é um `char`, e no gcc de PC o `char` tem sinal. Por
+isso os bytes do "ã" em UTF-8 viram números negativos. Um resto negativo
+(`-98 % 8` dá `-2`) seria um índice fora do vetor. Para evitar isso, a função
+lê cada letra como `unsigned char` e acumula a soma num `unsigned`. Quando um
+`unsigned` estoura, ele volta a contar do zero (aritmética módulo 2³²), e
+isso é definido pela norma. O estouro de `int` não é definido (KERNIGHAN;
+RITCHIE, 1989, seção 6.6).
 
-Existem muito mais chaves possíveis do que baldes, então duas chaves
+Existem muito mais chaves possíveis do que baldes. Por isso duas chaves
 diferentes **vão** cair no mesmo balde. Isso é uma **colisão**, e nenhuma
-função a evita para sempre (KNUTH, 1998, seção 6.4). O que se faz é tratá-la,
-e os assuntos 0106 e 0107 mostram as duas maneiras clássicas.
+função evita colisão para sempre (KNUTH, 1998, seção 6.4). O que você faz é
+tratar a colisão. Os assuntos 0106 e 0107 trazem as duas maneiras clássicas.
 
-O aperto da tabela tem nome: **fator de carga**, `α = n / m`, o número de itens
-dividido pelo número de baldes, ou quantos itens cabem em média em cada balde.
-Cinco itens em 7 baldes dão α ≈ 0,71. Quanto mais perto de 1, mais colisões
-aparecem e mais devagar a tabela fica (CORMEN et al., 2024, cap. 11).
+A medida de quanto a tabela está cheia é o **fator de carga**, `α = n / m`: o
+número de itens dividido pelo número de baldes. Ele diz quantos itens há, em
+média, em cada balde. Cinco itens em 7 baldes dão α ≈ 0,71. Quanto mais perto
+de 1, mais colisões aparecem e mais devagar a tabela fica (CORMEN et al.,
+2024, cap. 11).
 
 > [!WARNING]
 > A soma **não vê a ordem das letras**: "amor", "roma", "mora" e "ramo" somam
@@ -121,16 +125,16 @@ aparecem e mais devagar a tabela fica (CORMEN et al., 2024, cap. 11).
 > multiplica cada letra por uma potência de 31 que depende da posição dela
 > (exemplo A210).
 
-### Exemplos de uso
+### Exemplo
 
 O guarda-volumes da academia tem 7 armários, e a regra é "soma dos códigos das
-letras, resto por 7". "caio" soma 412 e cai no 6; "bia" soma 300, também dá 6
+letras, resto por 7". "caio" soma 412 e cai no 6. "bia" soma 300, também dá 6,
 e chegou antes. Os outros três caem em armários livres:
 
 <p align="center"><img src="material/0105-ideia.svg" alt="Diagrama da ideia: A ideia e a função hash" width="858"></p>
 
 No código, o vetor `dono` é a tabela e `NULL` é armário vazio. O programa só
-**detecta** a colisão:
+**detecta** a colisão, sem tratar:
 
 ```c
 #include <stdio.h>
@@ -169,107 +173,15 @@ int main(void) {
 // caio -> armário 6 (colisão com bia!)
 ```
 
-O fluxograma mostra o caminho do "caio": quatro voltas no laço, índice 6,
-armário ocupado, colisão:
+O fluxograma mostra o caminho do "caio". O laço dá quatro voltas, o índice é
+6, o armário está ocupado, e isso é a colisão:
 
 <p align="center"><img src="material/0105-fluxograma.svg" alt="Fluxograma: A ideia e a função hash" width="533"></p>
 
-**Exemplo A209 · DDD direto no vetor**
+Mais exemplos para rodar:
 
-```c
-#include <stdio.h>
-
-#define FAIXA 100 // DDDs vão de 11 a 99: cabem num vetor de 100
-
-int main(void) {
-    // endereçamento direto: a própria chave é o índice (o "hash" é k)
-    const char *estado[FAIXA] = {NULL}; // NULL = DDD sem dono
-    estado[11] = "SP";
-    estado[21] = "RJ";
-    estado[31] = "MG";
-    estado[61] = "DF";
-    estado[71] = "BA";
-    estado[91] = "PA";
-
-    int consultas[] = {61, 11, 10, 91, 120};
-    for (int i = 0; i < 5; i++) {
-        int ddd = consultas[i];
-        if (ddd < 0 || ddd >= FAIXA) {
-            printf("DDD %3d -> fora da faixa\n", ddd); // nunca indexe sem conferir
-        } else if (estado[ddd] == NULL) {
-            printf("DDD %3d -> não existe\n", ddd);
-        } else {
-            printf("DDD %3d -> %s\n", ddd, estado[ddd]); // um passo: O(1)
-        }
-    }
-
-    int usadas = 0;
-    for (int i = 0; i < FAIXA; i++) {
-        if (estado[i] != NULL) {
-            usadas++;
-        }
-    }
-    printf("posições usadas: %d de %d\n", usadas, FAIXA); // o resto é desperdício
-    return 0;
-}
-// Saída:
-// DDD  61 -> DF
-// DDD  11 -> SP
-// DDD  10 -> não existe
-// DDD  91 -> PA
-// DDD 120 -> fora da faixa
-// posições usadas: 6 de 100
-```
-
-```bash
-gcc ~/LPEDC/material/A209.c -o ~/LPEDC/material/A209 && ~/LPEDC/material/A209
-```
-
-**Exemplo A210 · Anagramas: soma contra polinômio**
-
-```c
-#include <stdio.h>
-
-#define M 11
-
-// soma dos códigos: a ordem das letras não importa (ruim)
-unsigned hash_soma(const char *s) {
-    unsigned h = 0;
-    for (int i = 0; s[i] != '\0'; i++) {
-        h += (unsigned char)s[i];
-    }
-    return h % M;
-}
-
-// polinômio de base 31: cada letra pesa conforme a posição
-unsigned hash_pol(const char *s) {
-    unsigned h = 0;
-    for (int i = 0; s[i] != '\0'; i++) {
-        h = h * 31 + (unsigned char)s[i];
-    }
-    return h % M;
-}
-
-int main(void) {
-    const char *palavras[] = {"amor", "roma", "mora", "ramo"};
-
-    printf("palavra  soma  polinômio\n");
-    for (int i = 0; i < 4; i++) {
-        printf("%-7s  %4u  %9u\n", palavras[i], hash_soma(palavras[i]), hash_pol(palavras[i]));
-    }
-    return 0;
-}
-// Saída:
-// palavra  soma  polinômio
-// amor        2          3
-// roma        2          5
-// mora        2          2
-// ramo        2          7
-```
-
-```bash
-gcc ~/LPEDC/material/A210.c -o ~/LPEDC/material/A210 && ~/LPEDC/material/A210
-```
+- [`A209.c`](material/A209.c): DDD direto no vetor
+- [`A210.c`](material/A210.c): Anagramas: soma contra polinômio
 
 ### Exercícios
 
@@ -371,50 +283,53 @@ void -> 8
 
 ### Conceito
 
-O assunto 0105 terminou com uma certeza incômoda: duas chaves diferentes vão
-cair no mesmo balde. Se cada balde guarda um item só, o segundo não tem onde
-ficar. A primeira saída é deixar o balde guardar quantos itens precisar.
+O assunto 0105 terminou num problema: duas chaves diferentes vão cair no mesmo
+balde. Se cada balde guarda um item só, o segundo não tem onde ficar. A
+primeira saída é deixar o balde guardar quantos itens precisar.
 
 Pense no hortifrúti com o estoque em 5 prateleiras. Cada fruta tem a sua
 prateleira, dada por uma regra. Quando duas frutas caem na mesma, ficam lado a
-lado, e achar o kiwi é olhar só a prateleira dele, nunca o estoque inteiro.
-Esse é o **encadeamento**, também chamado de encadeamento separado: cada balde
-guarda a **cabeça de uma lista encadeada** com todos os itens cujo hash caiu
-ali (CORMEN et al., 2024, cap. 11). A tabela vira um vetor de ponteiros,
-`No *baldes[m]`, e um balde vazio é só um ponteiro `NULL`.
+lado. Para achar o kiwi, você olha só a prateleira dele, nunca o estoque
+inteiro. Esse é o **encadeamento**, também chamado de encadeamento separado:
+cada balde guarda a **cabeça de uma lista encadeada** com todos os itens cujo
+hash caiu ali (CORMEN et al., 2024, cap. 11). A tabela vira um vetor de
+ponteiros, `No *baldes[m]`, e um balde vazio é só um ponteiro `NULL`.
 
 Toda operação começa igual: calcule o balde, `i = hash(chave) % m`. Daí em
-diante, é lista encadeada do módulo 11. Para **inserir**, procure a chave na
-lista de `baldes[i]`. Se ela já está lá, troque o valor; se não está, crie um
-nó e ponha **no início** da lista, que custa O(1) porque não precisa andar até
-o fim. Para **buscar**, percorra só essa lista. Para **remover**, faça a
-remoção de lista que você já conhece, guardando o nó anterior para religar o
-`prox` (CELES; RANGEL, 2002).
+diante, é a lista encadeada do módulo 11 (CELES; RANGEL, 2002):
+
+1. Para **inserir**, procure a chave na lista de `baldes[i]`. Se ela já está
+   lá, troque o valor. Se não está, crie um nó e ponha **no início** da
+   lista. Isso custa O(1), porque você não precisa andar até o fim.
+2. Para **buscar**, passe só por essa lista.
+3. Para **remover**, faça a remoção de lista que você já conhece: guarde o nó
+   anterior para religar o `prox`.
 
 O custo da busca depende do tamanho da lista do balde. Se a função espalha
-bem, as `n` chaves se dividem por igual entre os `m` baldes, e cada lista tem
-em média `α = n / m` nós, o fator de carga do assunto 0105. A busca então gasta um
-passo para calcular o balde e mais α para percorrer a lista: Θ(1 + α) na
+bem, as `n` chaves se dividem por igual entre os `m` baldes. Aí cada lista
+tem em média `α = n / m` nós, o fator de carga do assunto 0105. A busca gasta
+um passo para calcular o balde e mais α para passar pela lista: Θ(1 + α) na
 média (CORMEN et al., 2024, cap. 11). Se você aumenta `m` sempre que `n`
-cresce, α fica parado num valor constante, e a busca passa a custar O(1) na
-média. Esse é o motivo de a tabela hash ser tão usada.
+cresce, α fica num valor constante, e a busca passa a custar O(1) na média. É
+por isso que a tabela hash é tão usada.
 
-O pior caso é outra história. Uma função ruim, que joga todas as chaves no
-mesmo balde, transforma a tabela numa lista única, e a busca volta a ser O(n)
-(TENENBAUM; LANGSAM; AUGENSTEIN, 1995, cap. 7). A estrutura é a mesma; quem
+O pior caso é diferente. Uma função ruim, que joga todas as chaves no mesmo
+balde, transforma a tabela numa lista única. Aí a busca volta a ser O(n)
+(TENENBAUM; LANGSAM; AUGENSTEIN, 1995, cap. 7). A estrutura é a mesma. O que
 decide se ela é rápida é a função hash.
 
-Uma propriedade boa do encadeamento: a tabela **nunca enche**. Cada balde
-cresce o quanto precisar, então α pode passar de 1 sem problema. O exemplo
-A211 guarda 8 itens em 2 baldes, com α = 4. Fica lento, mas funciona
-(TENENBAUM; LANGSAM; AUGENSTEIN, 1995, cap. 7).
+O encadeamento tem uma vantagem: a tabela **nunca enche**. Cada balde cresce
+o quanto precisar, então α pode passar de 1 sem problema. O exemplo A211
+guarda 8 itens em 2 baldes, com α = 4. Fica lento, mas funciona (TENENBAUM;
+LANGSAM; AUGENSTEIN, 1995, cap. 7).
 
-O preço está na memória. Cada nó é um `malloc` separado, e o sistema não
-libera nada sozinho. A função `tabela_libera` percorre cada balde e dá `free`
-em todos os nós, guardando o `prox` numa variável antes de liberar o nó atual,
-porque depois do `free` ler `p->prox` é ler memória que não é mais sua. Dar
-só `free(t->baldes)` libera o vetor de ponteiros e deixa as listas perdidas na
-memória, sem ninguém apontando para elas (CELES; CERQUEIRA; RANGEL, 2016).
+O preço está na memória. Cada nó é criado por um `malloc` próprio, e o
+sistema não libera nada sozinho. A função `tabela_libera` passa por cada
+balde e dá `free` em todos os nós. Antes de liberar o nó atual, ela guarda o
+`prox` numa variável. Depois do `free`, ler `p->prox` é ler memória que não é
+mais sua. Dar só `free(t->baldes)` libera o vetor de ponteiros, e as listas
+ficam perdidas na memória, sem ninguém apontando para elas (CELES; CERQUEIRA;
+RANGEL, 2016).
 
 > [!WARNING]
 > Compare chave de texto com `strcmp`, nunca com `==`: `p->chave == chave`
@@ -422,16 +337,17 @@ memória, sem ninguém apontando para elas (CELES; CERQUEIRA; RANGEL, 2016).
 > do teclado. O nó guarda a sua **cópia** da chave, porque o buffer de quem
 > chamou é reaproveitado.
 
-### Exemplos de uso
+### Exemplo
 
 O hortifrúti guarda o estoque em 5 baldes, com o hash polinomial do assunto
-0105. Banana, uva, pera, kiwi, manga e caju caem em 4, 2, 4, 1, 1 e 4; cada nova
-entra no início. Buscar "kiwi" vai ao balde 1 e faz 2 comparações:
+0105. Banana, uva, pera, kiwi, manga e caju caem em 4, 2, 4, 1, 1 e 4. Cada
+fruta nova entra no início da lista. A busca por "kiwi" vai ao balde 1 e faz 2
+comparações:
 
 <p align="center"><img src="material/0106-ideia.svg" alt="Diagrama da ideia: Encadeamento" width="858"></p>
 
-A estrutura segue o padrão TAD: `tabela.h` com a interface e o tipo opaco,
-`tabela.c` com o nó, os baldes e as operações:
+A estrutura segue o padrão TAD. O `tabela.h` tem a interface e o tipo opaco.
+O `tabela.c` tem o nó, os baldes e as operações:
 
 ```c
 typedef struct No {
@@ -505,121 +421,15 @@ int main(void) {
 ```
 
 No fluxograma da busca, o hash leva ao balde e o resto é o laço de lista. O
-"kiwi" dá uma volta (passa pela manga) e para no Sim; o "limao" cai no balde
-0, vazio, e sai pelo Não:
+"kiwi" dá uma volta (passa pela manga) e para no Sim. O "limao" cai no balde
+0, que está vazio, e sai pelo Não:
 
 <p align="center"><img src="material/0106-fluxograma.svg" alt="Fluxograma: Encadeamento" width="755"></p>
 
-**Exemplo A211 · Poucos baldes: a tabela não enche**
+Mais exemplos para rodar:
 
-```c
-#include <stdio.h>
-#include "0106-tabela.h"
-
-#define N 8
-
-// insere as verduras numa tabela de m baldes e mede o custo de achar cada uma
-void testa(int m, const char *nomes[], const int qtd[]) {
-    Tabela *t = tabela_cria(m);
-    if (t == NULL) {
-        return;
-    }
-    for (int i = 0; i < N; i++) {
-        tabela_insere(t, nomes[i], qtd[i]);
-    }
-    printf("m = %d, n = %d, fator de carga = %.2f\n", m, tabela_tamanho(t),
-           (double)tabela_tamanho(t) / m);
-    tabela_mostra(t);
-
-    int total = 0;
-    for (int i = 0; i < N; i++) {
-        int valor, comp;
-        if (tabela_busca(t, nomes[i], &valor, &comp)) {
-            total += comp; // soma o custo de achar cada uma
-        }
-    }
-    printf("média para achar: %.2f comparações\n\n", (double)total / N);
-    tabela_libera(t);
-}
-
-int main(void) {
-    const char *verduras[N] = {"alface", "couve", "rucula", "agriao",
-                               "salsa", "cebolinha", "coentro", "espinafre"};
-    int macos[N] = {40, 25, 18, 12, 30, 35, 22, 10};
-
-    testa(2, verduras, macos);  // α = 4: correntes longas, mas cabe tudo
-    testa(11, verduras, macos); // α < 1: quase um passo por busca
-    return 0;
-}
-// Saída:
-// m = 2, n = 8, fator de carga = 4.00
-// [0] -> coentro:22 -> salsa:30 -> rucula:18 -> couve:25 -> alface:40
-// [1] -> espinafre:10 -> cebolinha:35 -> agriao:12
-// média para achar: 2.62 comparações
-//
-// m = 11, n = 8, fator de carga = 0.73
-// [0] -> cebolinha:35
-// [1]
-// [2] -> alface:40
-// [3] -> rucula:18
-// [4] -> agriao:12
-// [5]
-// [6] -> couve:25
-// [7]
-// [8] -> espinafre:10
-// [9]
-// [10] -> coentro:22 -> salsa:30
-// média para achar: 1.12 comparações
-```
-
-```bash
-gcc ~/LPEDC/material/A211.c ~/LPEDC/material/0106-tabela.c -o ~/LPEDC/material/A211 && ~/LPEDC/material/A211
-```
-
-**Exemplo A212 · Fim de feira: atualizar, remover e o fator de carga**
-
-```c
-#include <stdio.h>
-#include "0106-tabela.h"
-
-#define BALDES 5
-
-int main(void) {
-    Tabela *estoque = tabela_cria(BALDES);
-    if (estoque == NULL) {
-        return 1;
-    }
-    tabela_insere(estoque, "banana", 12);
-    tabela_insere(estoque, "uva", 30);
-    tabela_insere(estoque, "pera", 8);
-
-    tabela_insere(estoque, "banana", 18); // chave repetida: só troca o valor
-    tabela_remove(estoque, "uva");        // a uva acabou
-    tabela_insere(estoque, "limao", 9);   // chegou fruta nova
-    tabela_mostra(estoque);
-
-    int n = tabela_tamanho(estoque);
-    printf("itens: %d, fator de carga: %.2f\n", n, (double)n / BALDES);
-
-    if (!tabela_remove(estoque, "uva")) {
-        printf("uva: já tinha saído\n");
-    }
-    tabela_libera(estoque);
-    return 0;
-}
-// Saída:
-// [0] -> limao:9
-// [1]
-// [2]
-// [3]
-// [4] -> pera:8 -> banana:18
-// itens: 3, fator de carga: 0.60
-// uva: já tinha saído
-```
-
-```bash
-gcc ~/LPEDC/material/A212.c ~/LPEDC/material/0106-tabela.c -o ~/LPEDC/material/A212 && ~/LPEDC/material/A212
-```
+- [`A211.c`](material/A211.c): Poucos baldes: a tabela não enche
+- [`A212.c`](material/A212.c): Fim de feira: atualizar, remover e o fator de carga
 
 ### Exercícios
 
@@ -736,25 +546,25 @@ gcc ~/LPEDC/material/E636.c ~/LPEDC/material/0106-tabela.c -o ~/LPEDC/material/E
 ### Conceito
 
 O encadeamento resolve a colisão com listas, e cada item custa um `malloc`.
-Existe outro caminho: guardar tudo dentro do próprio vetor e, quando o balde
-está ocupado, procurar outro.
+Existe outro caminho: guardar tudo dentro do próprio vetor. Quando o balde
+está ocupado, você procura outro.
 
 Pense no estacionamento de um condomínio com 11 vagas. A vaga de cada carro é o
 número do apartamento com resto por 11. Se a vaga está ocupada, o motorista
 tenta a seguinte, e assim por diante. Na saída, o porteiro refaz o mesmo
-caminho para achar o carro. Esse é o **endereçamento aberto**: não há lista, os
-itens moram **dentro do vetor**, e quem colide tenta outras posições numa
+caminho para achar o carro. Esse é o **endereçamento aberto**. Não há lista:
+os itens ficam **dentro do vetor**, e quem colide tenta outras posições numa
 sequência fixa. Cada tentativa se chama **sondagem** (CORMEN et al., 2024, cap. 11).
 
 A sequência mais simples é a **sondagem linear**. Ela começa em
-`i = chave % m` e anda uma casa por vez; ao passar da última posição, volta para
-a primeira, e por isso o passo é `i = (i + 1) % m`. Na notação do Cormen, a
+`i = chave % m` e anda uma casa por vez. Quando passa da última posição, volta
+para a primeira. Por isso o passo é `i = (i + 1) % m`. Na notação do Cormen, a
 tentativa número `i`, contada a partir de 0, olha a posição
 `h(k, i) = (h'(k) + i) mod m`, sendo `h'` a função hash comum (CORMEN et al.,
-2024, cap. 11). Com `m = 11`, a chave 301 começa na posição 4; se a 4 está
+2024, cap. 11). Com `m = 11`, a chave 301 começa na posição 4. Se a 4 está
 ocupada, tenta a 5, depois a 6.
 
-Trocando o passo, nascem outras sondagens. A **sondagem quadrática** pula
+Se você troca o passo, tem outras sondagens. A **sondagem quadrática** pula
 distâncias que crescem com o quadrado da tentativa,
 `(h'(k) + c₁i + c₂i²) mod m`, com `c₁` e `c₂` constantes. A **dispersão dupla**
 usa uma segunda função hash para decidir o tamanho do pulo,
@@ -763,46 +573,48 @@ AUGENSTEIN, 1995, cap. 7).
 
 As operações seguem a sequência de sondagens. **Inserir** sonda até achar uma
 posição livre e grava ali. **Buscar** sonda até achar a chave ou até cair numa
-posição **livre**. Parar na livre é seguro: se a chave existisse, a inserção
-teria parado nessa vaga ou antes dela (ZIVIANI, 2010, cap. 5).
+posição **livre**. Parar na posição livre é seguro: se a chave estivesse na
+tabela, a inserção teria parado nessa vaga ou antes dela (ZIVIANI, 2010,
+cap. 5).
 
-A pegadinha está em **remover**. Se você esvazia a vaga, quebra a
-sequência de quem passou por ela para chegar mais longe. A solução é uma
-terceira marca, além de livre e ocupada: **removida**, chamada de **lápide**
-(*tombstone*; no Cormen, `DELETED`). A busca passa reto pela lápide, como se a
-vaga estivesse ocupada, e a inserção pode reaproveitá-la (CORMEN et al., 2024,
-cap. 11). Com muitas lápides, as buscas sem sucesso ficam longas até a tabela
-ser reconstruída.
+O cuidado está em **remover**. Se você esvazia a vaga, quebra a sequência de
+quem passou por ela para chegar mais longe. A solução é uma terceira marca,
+além de livre e ocupada: **removida**, chamada de **lápide** (*tombstone*; no
+Cormen, `DELETED`). A busca passa direto pela lápide, como se a vaga
+estivesse ocupada. A inserção pode usar a vaga da lápide de novo (CORMEN et
+al., 2024, cap. 11). Com muitas lápides, as buscas sem sucesso ficam longas,
+até a tabela ser reconstruída.
 
 Ao contrário do encadeamento, aqui a tabela **enche**: `α = n / m` nunca passa
-de 1, e ela fica lenta bem antes disso. As posições ocupadas formam blocos
-contínuos, e toda chave que cai num bloco vai parar no fim dele, aumentando o
-bloco. É o **agrupamento primário**, e ele piora rápido. Com sondagem linear e
-α = 0,5, uma busca sem sucesso olha em média 2,5 posições; com α = 0,9, cerca
-de 50 (KNUTH, 1998, seção 6.4).
+de 1. E ela fica lenta bem antes disso. As posições ocupadas formam blocos
+contínuos. Toda chave que cai num bloco vai parar no fim dele e aumenta o
+bloco. Esse efeito é o **agrupamento primário**, e ele piora rápido. Com
+sondagem linear e α = 0,5, uma busca sem sucesso olha em média 2,5 posições.
+Com α = 0,9, olha cerca de 50 (KNUTH, 1998, seção 6.4).
 
 Por isso, quando a ocupação passa de 70% a 75%, crie uma tabela maior e
-reinsira tudo nela (exemplo A213). Mesmo com esse cuidado, o endereçamento
-aberto costuma ganhar do encadeamento na prática: as vagas formam um bloco só
-de memória, sem `malloc` por item, e andar para a vaga seguinte aproveita o
-cache do processador, a memória rápida que guarda os bytes vizinhos do que
-você acabou de ler (TENENBAUM; LANGSAM; AUGENSTEIN, 1995, cap. 7).
+insira tudo de novo nela (exemplo A213). Mesmo com esse cuidado, o
+endereçamento aberto costuma ganhar do encadeamento na prática. As vagas
+formam um bloco só de memória, sem `malloc` por item. E andar para a vaga
+seguinte aproveita o cache do processador, que é a memória rápida que guarda
+os bytes vizinhos do que você acabou de ler (TENENBAUM; LANGSAM; AUGENSTEIN,
+1995, cap. 7).
 
 > [!WARNING]
 > Remover **não** é marcar a posição como livre. Se a vaga 5 (do 301) volta a
 > `LIVRE`, a busca pelo 1104 começa na 4, vê a 5 livre e conclui "não está",
 > embora ele esteja na 6. Use a lápide (exemplo A214).
 
-### Exemplos de uso
+### Exemplo
 
 O estacionamento do condomínio tem 11 vagas, e a vaga é o apartamento com
-resto por 11. O 301 dá 4, ocupada, e para na 5; o 1104 tenta 4, 5 e para na
-6. Buscar o 1104 custa 3 sondagens:
+resto por 11. O 301 dá 4, que está ocupada, e para na 5. O 1104 tenta a 4 e a
+5 e para na 6. Buscar o 1104 custa 3 sondagens:
 
 <p align="center"><img src="material/0107-ideia.svg" alt="Diagrama da ideia: Endereçamento aberto" width="858"></p>
 
-O TAD é `aberta.h` (interface) e `aberta.c` (vetor de vagas, cada uma com
-**estado** `LIVRE`, `OCUPADA` ou `REMOVIDA`). A busca é este laço:
+O TAD tem o `aberta.h` (a interface) e o `aberta.c` (o vetor de vagas, cada
+uma com **estado** `LIVRE`, `OCUPADA` ou `REMOVIDA`). A busca é este laço:
 
 ```c
 // anda a partir de chave % m até achar a chave ou uma posição LIVRE;
@@ -882,112 +694,15 @@ int main(void) {
 ```
 
 No fluxograma, "está livre?" encerra sem sucesso e "é o carro?" encerra com
-sucesso; senão, anda uma vaga. O 1104 é achado na 6; o 303 para na 7, livre:
+sucesso. Se nenhuma das duas vale, a busca anda uma vaga. O 1104 é achado na
+6. O 303 para na 7, que está livre:
 
 <p align="center"><img src="material/0107-fluxograma.svg" alt="Fluxograma: Endereçamento aberto" width="719"></p>
 
-**Exemplo A213 · Garagem lotando: a volta no fim e a tabela cheia**
+Mais exemplos para rodar:
 
-```c
-#include <stdio.h>
-#include "0107-aberta.h"
-
-#define VAGAS 7
-
-int main(void) {
-    Aberta *garagem = aberta_cria(VAGAS);
-    if (garagem == NULL) {
-        return 1;
-    }
-    // vários apartamentos caem no fim do vetor (hash 5 e 6)
-    int aptos[] = {13, 20, 5, 27, 12, 3, 8, 41};
-    int ocupadas = 0;
-    for (int i = 0; i < 8; i++) {
-        int s;
-        int vaga = aberta_insere(garagem, aptos[i], 18, &s);
-        if (vaga < 0) {
-            printf("apto %2d: hash %d -> garagem cheia! (%d sondagens)\n", aptos[i], aptos[i] % VAGAS, s);
-        } else {
-            ocupadas++;
-            printf("apto %2d: hash %d -> vaga %d, sondagens: %d, carga %.2f\n",
-                   aptos[i], aptos[i] % VAGAS, vaga, s, (double)ocupadas / VAGAS);
-        }
-    }
-    aberta_mostra(garagem); // um bloco só: quem cai nele anda até o fim
-    aberta_libera(garagem);
-    return 0;
-}
-// Saída:
-// apto 13: hash 6 -> vaga 6, sondagens: 1, carga 0.14
-// apto 20: hash 6 -> vaga 0, sondagens: 2, carga 0.29
-// apto  5: hash 5 -> vaga 5, sondagens: 1, carga 0.43
-// apto 27: hash 6 -> vaga 1, sondagens: 3, carga 0.57
-// apto 12: hash 5 -> vaga 2, sondagens: 5, carga 0.71
-// apto  3: hash 3 -> vaga 3, sondagens: 1, carga 0.86
-// apto  8: hash 1 -> vaga 4, sondagens: 4, carga 1.00
-// apto 41: hash 6 -> garagem cheia! (7 sondagens)
-// [ 0] 20
-// [ 1] 27
-// [ 2] 12
-// [ 3] 3
-// [ 4] 8
-// [ 5] 5
-// [ 6] 13
-```
-
-```bash
-gcc ~/LPEDC/material/A213.c ~/LPEDC/material/0107-aberta.c -o ~/LPEDC/material/A213 && ~/LPEDC/material/A213
-```
-
-**Exemplo A214 · O carro do 301 saiu: a marca de removida**
-
-```c
-#include <stdio.h>
-#include "0107-aberta.h"
-
-int main(void) {
-    Aberta *vagas = aberta_cria(11);
-    if (vagas == NULL) {
-        return 1;
-    }
-    int aptos[] = {101, 202, 301, 1104, 504};
-    for (int i = 0; i < 5; i++) {
-        aberta_insere(vagas, aptos[i], 8, NULL);
-    }
-
-    aberta_remove(vagas, 301); // a vaga 5 vira "removida", não livre
-    int hora, s;
-    if (aberta_busca(vagas, 1104, &hora, &s)) {
-        printf("1104 ainda é encontrado, sondagens: %d\n", s); // passa pela 5
-    }
-
-    // 103 % 11 = 4. Olha a 4 (ocupada), a 5 (removida: guarda), a 6 e a 7
-    // (livre: o 103 não está na tabela) e só então usa a 5
-    int vaga = aberta_insere(vagas, 103, 11, &s);
-    printf("103 -> vaga %d, sondagens: %d\n", vaga, s);
-    aberta_mostra(vagas);
-    aberta_libera(vagas);
-    return 0;
-}
-// Saída:
-// 1104 ainda é encontrado, sondagens: 3
-// 103 -> vaga 5, sondagens: 4
-// [ 0] -
-// [ 1] -
-// [ 2] 101
-// [ 3] -
-// [ 4] 202
-// [ 5] 103
-// [ 6] 1104
-// [ 7] -
-// [ 8] -
-// [ 9] 504
-// [10] -
-```
-
-```bash
-gcc ~/LPEDC/material/A214.c ~/LPEDC/material/0107-aberta.c -o ~/LPEDC/material/A214 && ~/LPEDC/material/A214
-```
+- [`A213.c`](material/A213.c): Garagem lotando: a volta no fim e a tabela cheia
+- [`A214.c`](material/A214.c): O carro do 301 saiu: a marca de removida
 
 ### Exercícios
 
@@ -1079,51 +794,51 @@ gcc ~/LPEDC/material/E642.c ~/LPEDC/material/0107-aberta.c -o ~/LPEDC/material/E
 
 ### Conceito
 
-Contar quantas vezes cada palavra aparece num texto é o problema que mais
-mostra para que serve uma tabela hash. Sem ela, cada palavra lida exige
-procurar numa lista de palavras já vistas, comparando uma por uma. Com ela, a
-procura cai direto no balde certo.
+Contar quantas vezes cada palavra aparece num texto é um bom uso da tabela
+hash. Sem ela, a cada palavra lida você procura numa lista de palavras já
+vistas, comparando uma por uma. Com ela, a procura vai direto ao balde certo.
 
 A ideia é usar a tabela como um **dicionário**: um conjunto de pares em que a
 **chave** é a palavra e o **valor** é a contagem. Cada palavra do texto vira
-uma busca seguida de um `+1`. Se a palavra ainda não existe, ela entra com
-contagem 1 (KERNIGHAN; RITCHIE, 1989, seção 6.6). É o mesmo que o caixa da
+uma busca seguida de um `+1`. Se a palavra ainda não está na tabela, ela entra
+com contagem 1 (KERNIGHAN; RITCHIE, 1989, seção 6.6). É o que o caixa da
 padaria faria com um caderno indexado pela primeira letra: abre na página
 certa e risca mais um ao lado do nome.
 
-Antes de contar, o texto precisa virar palavras. As funções de `ctype.h`
-resolvem isso: `isalpha` diz se um byte é letra, e `tolower` passa a letra para
-minúscula. Com tudo em minúsculas, "Pão" e "pão" viram a mesma chave e contam
-juntas (CPPREFERENCE, s.d.). Os bytes de letras acentuadas em UTF-8 ficam acima
-de 127; o exemplo trata todo byte a partir de 128 como parte da palavra, e
-"pão" e "café" não se partem no meio.
+Antes de contar, você precisa separar o texto em palavras. As funções de
+`ctype.h` fazem isso: `isalpha` diz se um byte é letra, e `tolower` passa a
+letra para minúscula. Com tudo em minúsculas, "Pão" e "pão" viram a mesma
+chave e contam juntas (CPPREFERENCE, s.d.). Os bytes de letras acentuadas em
+UTF-8 ficam acima de 127. O exemplo trata todo byte a partir de 128 como parte
+da palavra. Assim "pão" e "café" não se partem no meio.
 
-A tabela usa encadeamento, do assunto 0106, empacotada como um TAD em
-`palavras.h`. A função `contador_soma` calcula o balde, procura a palavra na
-lista dele e soma 1 se achar. Se não achar, cria um nó com uma **cópia** da
-palavra, porque o texto de onde ela veio vai ser reaproveitado para a palavra
-seguinte (CELES; RANGEL, 2002).
+A tabela usa encadeamento, do assunto 0106, e fica dentro de um TAD em
+`palavras.h`. A função `contador_soma` calcula o balde e procura a palavra na
+lista dele. Se acha, soma 1. Se não acha, cria um nó com uma **cópia** da
+palavra. A cópia é necessária porque o texto de onde a palavra veio vai ser
+usado de novo para a palavra seguinte (CELES; RANGEL, 2002).
 
 O ranking pede ordem, e a tabela não tem nenhuma: a função hash espalha as
-palavras de propósito. Por isso as contagens saem da tabela para um vetor, e a
-`qsort` (assuntos 0050 e 0096) ordena esse vetor pelo número de vezes e, no
-empate, pela palavra em ordem alfabética (TENENBAUM; LANGSAM; AUGENSTEIN, 1995,
-cap. 7).
+palavras de propósito. Por isso as contagens saem da tabela para um vetor.
+Depois o `qsort` (assuntos 0050 e 0096) ordena esse vetor pelo número de vezes
+e, no empate, pela palavra em ordem alfabética (TENENBAUM; LANGSAM; AUGENSTEIN,
+1995, cap. 7).
 
-Faça a conta do ganho. Com `N` palavras no texto e `d` palavras
-diferentes, a busca sequencial compara cada uma das `N` com até `d` já vistas:
-O(N · d). A tabela faz cada busca em O(1) na média, então o total é O(N), mais
+Veja a conta do ganho. Com `N` palavras no texto e `d` palavras diferentes,
+a busca sequencial compara cada uma das `N` com até `d` já vistas: O(N · d). A
+tabela faz cada busca em O(1) na média. Então o total é O(N), mais
 O(d log d) do `qsort` no fim (CORMEN et al., 2024, cap. 11).
 
-Um detalhe na escolha de `m`. O hash polinomial usa base 31, e a base e `m` não
+Há um cuidado na escolha de `m`. O hash polinomial usa base 31, e a base e `m` não
 podem ter fator comum. Com base 31 e `m = 31`, toda parcela multiplicada por 31
-some no resto, e o balde passa a depender só da última letra. O exemplo usa
+some no resto. Aí o balde passa a depender só da última letra. O exemplo usa
 `m = 17`, primo e diferente de 31 (CORMEN et al., 2024, cap. 11).
 
-Outro detalhe, de memória. O vetor de contagens não copia as palavras: cada
-campo `palavra` aponta para o texto guardado num nó da tabela. Se você libera a
-tabela primeiro, o vetor fica apontando para memória devolvida. Por isso o
-`free(lista)` vem antes de `contador_libera` (CELES; CERQUEIRA; RANGEL, 2016).
+Há outro cuidado, com a memória. O vetor de contagens não copia as palavras:
+cada campo `palavra` aponta para o texto guardado num nó da tabela. Se você
+libera a tabela primeiro, o vetor fica apontando para memória devolvida. Por
+isso o `free(lista)` vem antes de `contador_libera` (CELES; CERQUEIRA; RANGEL,
+2016).
 
 > [!WARNING]
 > `isalpha` e `tolower` exigem um `unsigned char` (0 a 255) ou `EOF`. Os bytes
@@ -1131,11 +846,11 @@ tabela primeiro, o vetor fica apontando para memória devolvida. Por isso o
 > `isalpha(s[i])` com negativo é **comportamento indefinido**. Converta:
 > `isalpha((unsigned char)s[i])`.
 
-### Exemplos de uso
+### Exemplo
 
 A padaria quer saber do que os clientes falam nos comentários do app. São 31
-palavras, 17 diferentes, em 17 baldes. O "pão" cai no balde 2 e chega a 6;
-"estava" e "queijo" dividem o balde 4. A `qsort` monta o ranking:
+palavras, 17 diferentes, em 17 baldes. O "pão" cai no balde 2 e chega a 6.
+"estava" e "queijo" dividem o balde 4. O `qsort` monta o ranking:
 
 <p align="center"><img src="material/0108-ideia.svg" alt="Diagrama da ideia: Juntando tudo: o contador de palavras" width="858"></p>
 
@@ -1223,169 +938,16 @@ int main(void) {
 // 5. e: 2
 ```
 
-No fluxograma, "já está no balde?" ocorre 31 vezes: 14 Sim e 17 Não (uma por
+No fluxograma, "já está no balde?" acontece 31 vezes: 14 Sim e 17 Não (um por
 palavra diferente, que cria o nó com 0). Os dois caminhos se juntam no
 `vezes++`:
 
 <p align="center"><img src="material/0108-fluxograma.svg" alt="Fluxograma: Juntando tudo: o contador de palavras" width="662"></p>
 
-**Exemplo A215 · Enquete da pizzaria: contar e consultar**
+Mais exemplos para rodar:
 
-```c
-#include <stdio.h>
-#include <stdlib.h>
-#include <ctype.h>
-#include "0108-palavras.h"
-
-// copia o voto para buf em minúsculas: "CALABRESA" e "calabresa" são um só
-void normaliza(const char *voto, char *buf, size_t tam) {
-    size_t n = 0;
-    for (; voto[n] != '\0' && n < tam - 1; n++) {
-        buf[n] = (char)tolower((unsigned char)voto[n]);
-    }
-    buf[n] = '\0';
-}
-
-int main(void) {
-    const char *votos[] = {"Calabresa", "mussarela", "CALABRESA", "portuguesa",
-                           "frango", "Mussarela", "calabresa", "Frango",
-                           "calabresa", "marguerita"};
-    int n_votos = (int)(sizeof votos / sizeof votos[0]);
-
-    Contador *c = contador_cria(7);
-    if (c == NULL) {
-        return 1;
-    }
-    char sabor[TAM_PALAVRA];
-    for (int i = 0; i < n_votos; i++) {
-        normaliza(votos[i], sabor, sizeof sabor);
-        contador_soma(c, sabor);
-    }
-    printf("%d votos, %d sabores\n", contador_total(c), contador_distintas(c));
-
-    // consulta direta: um balde, sem percorrer os votos de novo
-    const char *perguntas[] = {"frango", "calabresa", "atum"};
-    for (int i = 0; i < 3; i++) {
-        printf("%-9s: %d voto(s)\n", perguntas[i], contador_vezes(c, perguntas[i]));
-    }
-
-    // o vencedor: basta uma passada no vetor, sem qsort
-    Contagem *lista = contador_lista(c);
-    if (lista != NULL) {
-        int melhor = 0;
-        for (int i = 1; i < contador_distintas(c); i++) {
-            if (lista[i].vezes > lista[melhor].vezes) {
-                melhor = i;
-            }
-        }
-        printf("vencedor: %s\n", lista[melhor].palavra);
-        free(lista); // antes de liberar a tabela: a lista aponta para ela
-    }
-    contador_libera(c);
-    return 0;
-}
-// Saída:
-// 10 votos, 5 sabores
-// frango   : 2 voto(s)
-// calabresa: 4 voto(s)
-// atum     : 0 voto(s)
-// vencedor: calabresa
-```
-
-```bash
-gcc ~/LPEDC/material/A215.c ~/LPEDC/material/0108-palavras.c -o ~/LPEDC/material/A215 && ~/LPEDC/material/A215
-```
-
-**Exemplo A216 · Contando as palavras de qualquer texto (entrada padrão)**
-
-```c
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-#include <ctype.h>
-#include "0108-palavras.h"
-
-int eh_letra(char c) {
-    unsigned char u = (unsigned char)c;
-    return isalpha(u) || u >= 128;
-}
-
-int proxima_palavra(const char **p, char *buf, size_t tam) {
-    while (**p != '\0' && !eh_letra(**p)) {
-        (*p)++;
-    }
-    if (**p == '\0') {
-        return 0;
-    }
-    size_t n = 0;
-    while (eh_letra(**p)) {
-        if (n < tam - 1) {
-            buf[n++] = (char)tolower((unsigned char)**p);
-        }
-        (*p)++;
-    }
-    buf[n] = '\0';
-    return 1;
-}
-
-int compara(const void *a, const void *b) {
-    const Contagem *x = a;
-    const Contagem *y = b;
-    if (x->vezes != y->vezes) {
-        return (y->vezes > x->vezes) - (y->vezes < x->vezes);
-    }
-    return strcmp(x->palavra, y->palavra);
-}
-
-int main(void) {
-    Contador *c = contador_cria(101);
-    if (c == NULL) {
-        return 1;
-    }
-    char linha[256]; // linha maior que isso chega em pedaços
-    char palavra[TAM_PALAVRA];
-    while (fgets(linha, sizeof linha, stdin) != NULL) {
-        const char *p = linha;
-        while (proxima_palavra(&p, palavra, sizeof palavra)) {
-            contador_soma(c, palavra);
-        }
-    }
-
-    int n = contador_distintas(c);
-    Contagem *lista = contador_lista(c);
-    if (lista == NULL) {
-        contador_libera(c);
-        return 1;
-    }
-    qsort(lista, (size_t)n, sizeof lista[0], compara);
-    int uma_vez = 0;
-    for (int i = 0; i < n; i++) {
-        if (lista[i].vezes == 1) {
-            uma_vez++;
-        }
-    }
-    printf("%d palavras, %d diferentes, %d aparecem uma vez só\n", contador_total(c), n, uma_vez);
-    for (int i = 0; i < 3 && i < n; i++) {
-        printf("%d. %s: %d\n", i + 1, lista[i].palavra, lista[i].vezes);
-    }
-    printf("\"casa\" aparece %d vezes\n", contador_vezes(c, "casa"));
-    free(lista);
-    contador_libera(c);
-    return 0;
-}
-// Para testar com um arquivo: ~/LPEDC/rodar A216.c < texto.txt
-// Exemplo:
-// $ printf 'Quem casa quer casa.\nQuem não casa, quer casar!\n' | ~/LPEDC/rodar A216.c
-// 9 palavras, 5 diferentes, 2 aparecem uma vez só
-// 1. casa: 3
-// 2. quem: 2
-// 3. quer: 2
-// "casa" aparece 3 vezes
-```
-
-```bash
-gcc ~/LPEDC/material/A216.c ~/LPEDC/material/0108-palavras.c -o ~/LPEDC/material/A216 && ~/LPEDC/material/A216
-```
+- [`A215.c`](material/A215.c): Enquete da pizzaria: contar e consultar
+- [`A216.c`](material/A216.c): Contando as palavras de qualquer texto (entrada padrão)
 
 ### Exercícios
 
@@ -2339,8 +1901,8 @@ m = 31: 4 4 4 18 18 18 18 18 18 18 4 4 -> 2 baldes usados
 m = 37: 15 34 0 27 10 2 32 14 32 33 27 21 -> 10 baldes usados
 ```
 
-Com `m = 31`, cada `h * 31` some no resto, e sobra só o código da última
-letra: 97 % 31 = 4 para o "a" e 111 % 31 = 18 para o "o". A base e o tamanho
+Com `m = 31`, cada `h * 31` some no resto. Sobra só o código da última letra:
+97 % 31 = 4 para o "a" e 111 % 31 = 18 para o "o". Por isso a base e o tamanho
 da tabela não podem ter fator em comum. Assunto 0105.
 
 </details>
@@ -2372,8 +1934,8 @@ busca 36: nao esta com 6 sondagens
 ```
 
 15, 22 e 29 têm resto 1, e o 9 encontra a posição 2 já tomada pelo 22. As
-cinco chaves formam um bloco só, de 1 a 5, o agrupamento primário do assunto
-0107: quem cai nele, como o 29 e o 36, anda até o fim do bloco.
+cinco chaves formam um bloco só, de 1 a 5. É o agrupamento primário do assunto
+0107: quem cai no bloco, como o 29 e o 36, anda até o fim dele.
 
 </details>
 
@@ -2397,8 +1959,8 @@ sem sucesso: 6 comparacoes / 5 = 1.20
 ```
 
 Com sucesso, a chave que está na posição i da lista custa i comparações:
-(1 + 2 + 3) + 1 + (1 + 2) = 10. Sem sucesso, a busca percorre a lista inteira
-do balde, e a média é o fator de carga α = 6 / 5. Assunto 0106.
+(1 + 2 + 3) + 1 + (1 + 2) = 10. Sem sucesso, a busca passa pela lista inteira
+do balde. Por isso a média é o fator de carga α = 6 / 5. Assunto 0106.
 
 </details>
 
@@ -2417,8 +1979,8 @@ marcando removida: 20 na posicao 2 (3 sondagens)
 ```
 
 A busca para na primeira posição `LIVRE`. Sem a marca `REMOVIDA`, o buraco
-que o 15 deixou corta o caminho até o 20, que continua na tabela. É a lápide
-do assunto 0107.
+que o 15 deixou corta o caminho até o 20, e o 20 continua na tabela. A marca
+`REMOVIDA` é a lápide do assunto 0107.
 
 </details>
 
@@ -2435,8 +1997,9 @@ do assunto 0107.
   -5: errado  -5, certo 5
 ```
 
-Em C, o resto tem o sinal do dividendo, e -7 não serve de índice. O
-`h_certo` soma `m` e tira o resto de novo: `((k % m) + m) % m`. Assunto 0105.
+Em C, o resto tem o sinal do dividendo, e -7 não serve de índice. Para
+corrigir, o `h_certo` soma `m` e tira o resto de novo: `((k % m) + m) % m`.
+Assunto 0105.
 
 </details>
 
@@ -2456,8 +2019,8 @@ Imprima cada passo.
 19: 31 ja esta -> par 31 + 19
 ```
 
-Cada preço faz uma consulta e, no máximo, uma inserção, as duas de custo
-médio O(1): a passada inteira é O(n). Testar todos os pares seria O(n²).
+Cada preço faz uma consulta e, no máximo, uma inserção. As duas têm custo
+médio O(1), então a passada inteira é O(n). Testar todos os pares seria O(n²).
 
 </details>
 
@@ -2476,9 +2039,9 @@ arvore (em ordem): Alice Ana Beto Bia Bruno Caio Davi
 entre Ana e Bia: Ana Beto Bia
 ```
 
-O hash espalha os nomes sem ordem nenhuma: para listar em ordem ou achar um
-intervalo, só olhando a tabela inteira e ordenando. A árvore de busca guarda
-a ordem, e o percurso em ordem do assunto 0099 já resolve.
+O hash espalha os nomes sem ordem nenhuma. Para listar em ordem ou achar um
+intervalo, você teria de olhar a tabela inteira e ordenar. A árvore de busca
+guarda a ordem, e o percurso em ordem do assunto 0099 já resolve.
 
 </details>
 
@@ -2498,9 +2061,10 @@ copiando posicao por posicao: 10(?) 24(?) 31(?) 45(?) 52(?) -> acha 0 de 5
 reinserindo: 10 24 31 45 52 -> acha 5 de 5
 ```
 
-A posição de uma chave depende de `m`: 10 % 7 = 3, mas 10 % 17 = 10.
-Copiado posição por posição, o 10 fica na 3; a busca vai à 10, acha vazia e
-desiste. Por isso crescer a tabela é reinserir todas as chaves.
+A posição de uma chave depende de `m`: 10 % 7 = 3, mas 10 % 17 = 10. Na cópia
+posição por posição, o 10 fica na 3. A busca vai à posição 10, acha vazia e
+desiste. Por isso, para crescer a tabela, você precisa inserir todas as chaves
+de novo.
 
 </details>
 
@@ -2527,9 +2091,9 @@ z: 1
 mais comum: a (10 vezes)
 ```
 
-Com 26 chaves possíveis e 26 posições, `c - 'a'` dá a cada letra uma
-posição só dela. É o endereçamento direto do assunto 0105: não há colisão
-para tratar.
+São 26 chaves possíveis e 26 posições. Então `c - 'a'` dá a cada letra uma
+posição só dela. É o endereçamento direto do assunto 0105, sem colisão para
+tratar.
 
 </details>
 
@@ -2568,7 +2132,7 @@ Sobre as afirmações, sabe-se que:
 
 <details><summary>Gabarito</summary>
 
-**D.** I é falsa: colisão secundária, a que acontece durante a sondagem entre chaves de endereços diferentes, só existe no endereçamento aberto. II é falsa (encadeamento aceita mais chaves que a tabela), III é verdadeira. Assunto 0106.
+**D.** A I é falsa. Colisão secundária é a que acontece durante a sondagem, entre chaves de endereços diferentes, e só existe no endereçamento aberto. A II é falsa, porque o encadeamento aceita mais chaves que o tamanho da tabela. A III é verdadeira. Assunto 0106.
 
 </details>
 
@@ -2590,7 +2154,7 @@ Sobre as afirmações, sabe-se que:
 
 <details><summary>Gabarito</summary>
 
-**D.** I falsa, II verdadeira (endereçamento aberto não passa de M chaves), III falsa (vai para a próxima posição livre). Assunto 0107.
+**D.** A I é falsa. A II é verdadeira: o endereçamento aberto não passa de M chaves. A III é falsa: a chave vai para a próxima posição livre. Assunto 0107.
 
 </details>
 
@@ -2612,7 +2176,7 @@ Sobre as afirmações, sabe-se que:
 
 <details><summary>Gabarito</summary>
 
-**B.** I falsa (disco), II falsa (o linear não aceita C>M), III falsa (colisão no encadeado entra na lista). Assunto 0106.
+**B.** A I é falsa (disco). A II é falsa: o linear não aceita C>M. A III é falsa: no encadeado, a chave que colide entra na lista. Assunto 0106.
 
 </details>
 
@@ -2634,7 +2198,7 @@ Marque a alternativa CORRETA:
 
 <details><summary>Gabarito</summary>
 
-**A.** Colisão secundária é de endereçamento aberto, então I é verdadeira; II e III falsas (pior caso é n, e aberto pode ganhar do encadeado). Assunto 0106.
+**A.** Colisão secundária é coisa do endereçamento aberto, então a I é verdadeira. A II e a III são falsas: o pior caso é n, e o aberto pode ganhar do encadeado. Assunto 0106.
 
 </details>
 
@@ -2657,7 +2221,7 @@ Sobre as afirmações, sabe-se que:
 
 <details><summary>Gabarito</summary>
 
-**D.** Só IV: tamanho fixo; sondagem linear não usa busca binária nem coloca no início. Assunto 0107.
+**D.** Só a IV é verdadeira: o tamanho é fixo. A sondagem linear não usa busca binária nem põe a chave no início. Assunto 0107.
 
 </details>
 
@@ -2680,7 +2244,7 @@ Sobre as afirmações, sabe-se que:
 
 <details><summary>Gabarito</summary>
 
-**B.** I falsa (linear não passa de M), II descreve o linear, III sem sentido, IV é dispersão dupla, não encadeamento. Assunto 0106.
+**B.** A I é falsa, porque o linear não passa de M chaves. A II descreve o linear. A III não faz sentido. A IV descreve a dispersão dupla, não o encadeamento. Assunto 0106.
 
 </details>
 
@@ -2696,7 +2260,7 @@ Quando um algoritmo de hash produz um endereço para uma chave e esse endereço 
 
 <details><summary>Gabarito</summary>
 
-**D.** Endereço já ocupado é colisão. Assunto 0105.
+**D.** Quando o endereço já está ocupado, há colisão. Assunto 0105.
 
 </details>
 
@@ -2725,7 +2289,7 @@ Com base nessas afirmativas, marque a alternativa CORRETA:
 
 <details><summary>Gabarito</summary>
 
-**C.** Posições: K=0, N=3 (não B), T=9 sozinho, nada em 6; I, II e IV verdadeiras, III falsa. Assunto 0106.
+**C.** As posições são K=0, N=3 (não B) e T=9 sozinho, e não há nada na 6. A I, a II e a IV são verdadeiras, e a III é falsa. Assunto 0106.
 
 </details>
 
@@ -2747,7 +2311,7 @@ Marque a alternativa CORRETA:
 
 <details><summary>Gabarito</summary>
 
-**B.** I é falsa (colisão secundária é do endereçamento aberto). II é verdadeira: no pior caso as n chaves caem na mesma lista, e a busca faz até n comparações, mais que √n. III é falsa por causa do "sempre": uma tabela aberta quase cheia pode comparar mais que uma encadeada folgada. Assunto 0106.
+**B.** A I é falsa, porque colisão secundária é do endereçamento aberto. A II é verdadeira: no pior caso as n chaves caem na mesma lista, e a busca faz até n comparações, mais que √n. A III é falsa por causa do "sempre": uma tabela aberta quase cheia pode comparar mais que uma encadeada folgada. Assunto 0106.
 
 </details>
 
@@ -2763,7 +2327,7 @@ Considere uma tabela de espalhamento (hash table) de comprimento igual a 11, na 
 
 <details><summary>Gabarito</summary>
 
-**D.** Rodado em C: colidem as posições 1 (1, 12, 34), 4 (4, 15) e 6 (28, 17): três posições. Assunto 0105.
+**D.** Rodado em C: há colisão nas posições 1 (1, 12, 34), 4 (4, 15) e 6 (28, 17). São três posições. Assunto 0105.
 
 </details>
 
@@ -2779,7 +2343,7 @@ Considere um arquivo sequencial com 10.000 registros, cujas chaves identificador
 
 <details><summary>Gabarito</summary>
 
-**B.** `x mod 12000` cobre exatamente 0 a 11.999; a A só gera 1000 endereços. Assunto 0105.
+**B.** `x mod 12000` cobre exatamente os endereços de 0 a 11.999. A função da A só gera 1000 endereços. Assunto 0105.
 
 </details>
 
@@ -2801,7 +2365,7 @@ Agora marque a alternativa CORRETA:
 
 <details><summary>Gabarito</summary>
 
-**A.** Só a I é verdadeira (colisão secundária é conceito de endereçamento aberto); II e III são falsas. Assunto 0106.
+**A.** Só a I é verdadeira, porque colisão secundária é um conceito do endereçamento aberto. A II e a III são falsas. Assunto 0106.
 
 </details>
 
@@ -2823,7 +2387,7 @@ Sobre as afirmações, sabe-se que:
 
 <details><summary>Gabarito</summary>
 
-**E.** I e II são verdadeiras. A III é discutível: nada garante que um hash encadeado bem feito ocupe mais espaço que uma árvore B em memória. A letra oficial é a E; a A só valeria se a III fosse aceita. Assunto 0106.
+**E.** A I e a II são verdadeiras. A III é discutível: nada garante que um hash encadeado bem feito ocupe mais espaço que uma árvore B em memória. A letra oficial é a E. A A só valeria se a III fosse aceita. Assunto 0106.
 
 </details>
 
@@ -2843,7 +2407,7 @@ Qual das ordens abaixo pode ser a ordem em que os elementos foram adicionados à
 
 <details><summary>Gabarito</summary>
 
-**C.** Rodado em C: só a ordem de C gera 9 18 _ 12 3 14 4 21 (as de b e e trocam 9 e 18). Assunto 0107.
+**C.** Rodado em C: só a ordem da C gera 9 18 _ 12 3 14 4 21. As ordens da b e da e trocam o 9 e o 18 de lugar. Assunto 0107.
 
 </details>
 
@@ -2859,7 +2423,7 @@ Marque a alternativa CORRETA. Sobre um hash com encadeamento e com tabela de tam
 
 <details><summary>Gabarito</summary>
 
-**C.** Com m fixo, a lista média tem n/100 nós, que é O(n). Assunto 0106.
+**C.** Com m fixo, a lista tem em média n/100 nós, e isso é O(n). Assunto 0106.
 
 </details>
 
