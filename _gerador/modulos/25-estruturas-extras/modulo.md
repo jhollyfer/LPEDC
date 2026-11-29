@@ -1,9 +1,10 @@
 # Módulo 25 · Estruturas especiais
 
-Três estruturas nascidas de um problema específico, quase sempre uma lista
-encadeada com um truque a mais: **matriz esparsa**, **skip list** e **listas
-autoajustáveis**. No fim, BST, AVL, skip list e lista com mover para a frente
-respondem ao mesmo teste. É complemento: não cai direto na prova do PPGI.
+Este módulo traz três estruturas criadas para problemas específicos. Quase
+todas são uma lista encadeada com um truque a mais: **matriz esparsa**,
+**skip list** e **listas autoajustáveis**. No fim, BST, AVL, skip list e lista
+com mover para a frente passam pelo mesmo teste. O módulo é complemento: não
+cai direto na prova do PPGI.
 
 ## O que você vai aprender
 
@@ -24,15 +25,16 @@ sequencial (0089), BST (0099), AVL (0101), ponteiros para função (0050) e
 
 Cada assunto tem um TAD na pasta (`esparsa.h`, `skip.h`, `autolista.h`,
 `bancada.h`). Nos desenhos de lista, o nó verde é o achado, os amarelos são os
-comparados e os cinza, os que a busca nem tocou. Compile junto os `.c` de apoio:
+comparados e os cinza são os que a busca não olhou. Compile junto os `.c` de
+apoio:
 
 ```bash
 gcc ~/LPEDC/material/A325.c ~/LPEDC/material/0163-skip.c -o ~/LPEDC/material/A325 && ~/LPEDC/material/A325
 ```
 
-O **custo** de uma busca é quantas chaves ela comparou, o mesmo em qualquer
-máquina. Os sorteios usam um gerador próprio de uma linha: a mesma semente dá a
-mesma saída.
+O **custo** de uma busca é o número de chaves que ela comparou. Esse número é
+o mesmo em qualquer máquina. Os sorteios usam um gerador próprio, de uma linha.
+Com a mesma semente, a saída é sempre a mesma.
 
 {{indice}}
 
@@ -55,11 +57,11 @@ lista por linha passa a gastar mais que a matriz cheia?
 <details><summary>Resposta</summary>
 
 Cheia: 4 × 10⁸ posições × 4 bytes = **1,6 GB**. Lista por linha: 60 000 × 16 +
-20 000 × 8 = 960 000 + 160 000 bytes, cerca de **1,1 MB**. Empata quando
-16k + 160 000 = 1,6 × 10⁹, isto é, k perto de **100 milhões** de células: um
-quarto das posições. Caminho: cada célula custa 4 `int`s, então a esparsa só
-compensa abaixo de 25% de ocupação (na prática, bem abaixo, porque ler uma
-posição custa andar na lista).
+20 000 × 8 = 960 000 + 160 000 bytes, cerca de **1,1 MB**. As duas empatam
+quando 16k + 160 000 = 1,6 × 10⁹. Isso dá k perto de **100 milhões** de
+células, um quarto das posições. O motivo: cada célula ocupa o espaço de 4
+`int`s. Por isso a esparsa só compensa abaixo de 25% de ocupação. Na prática,
+bem abaixo, porque para ler uma posição você precisa andar na lista.
 
 </details>
 
@@ -69,10 +71,11 @@ coluna. Quantas triplas cada linha da transposta tem?
 
 <details><summary>Resposta</summary>
 
-Trocando linha e coluna e reordenando: **(0,1,7) (1,0,5) (1,2,4) (2,2,9) (3,0,2)**.
-A transposta tem 4 linhas, com 1, 2, 1 e 1 triplas: é a contagem das colunas da
-original. Com essa contagem dá para transpor sem ordenar: as somas acumuladas
-(0, 1, 3, 4) dizem em que posição começa cada linha nova, como no counting sort.
+Troque linha e coluna em cada tripla e reordene: **(0,1,7) (1,0,5) (1,2,4) (2,2,9) (3,0,2)**.
+A transposta tem 4 linhas, com 1, 2, 1 e 1 triplas. Esses números são a
+contagem de valores em cada coluna da original. Com essa contagem você transpõe
+sem ordenar. As somas acumuladas (0, 1, 3, 4) dizem em que posição começa cada
+linha nova, como no counting sort.
 
 </details>
 
@@ -82,10 +85,10 @@ estão na linha 2 de A + B, e quantas comparações de coluna a intercalação f
 
 <details><summary>Resposta</summary>
 
-**(col 0: 1) (col 1: 4) (col 6: 6)**: a coluna 3 deu 0 e não entra. A intercalação
+**(col 0: 1) (col 1: 4) (col 6: 6)**. A coluna 3 deu 0 e não entra. A intercalação
 compara 1 com 0 (sai o 0 de B), 1 com 3 (sai o 1 de A), 3 com 3 (soma, zera), 6
-com 6 (soma): **4 comparações**, e nenhuma lista sobra. O custo é proporcional às
-células das duas linhas, não ao número de colunas.
+com 6 (soma). São **4 comparações**, e nenhuma lista sobra. O custo cresce com o
+número de células das duas linhas, não com o número de colunas.
 
 </details>
 
@@ -108,10 +111,11 @@ achar o 31? E para procurar o 60?
 
 <details><summary>Resposta</summary>
 
-31: olha o 23 (avança) e o 56 no andar 2, o 40 no andar 1 e o 31 no andar 0:
-**4 nós**. 60: olha o 23 e o 56 no andar 2 (avança nos dois) e, a partir do 56,
-não há mais ninguém em nenhum andar: **2 nós**, e não acha. A chave maior que todas
-é a busca mais barata: o direto leva até o fim da linha.
+31: a busca olha o 23 (avança) e o 56 no andar 2, o 40 no andar 1 e o 31 no
+andar 0. São **4 nós**. 60: a busca olha o 23 e o 56 no andar 2 e avança nos
+dois. Depois do 56 não há mais nenhum nó em nenhum andar. São **2 nós**, e ela
+não acha. A chave maior que todas é a busca mais barata, porque o direto leva
+até o fim da linha.
 
 </details>
 
@@ -173,11 +177,12 @@ por coluna (as **listas cruzadas**)?
 
 <details><summary>Resposta</summary>
 
-Com listas por linha, você percorre a linha inteira de cada uma das 1000 linhas
-para saber se a coluna 999 está lá: até **5000 células** (com a coluna 999, que é
-a última, nenhuma linha termina cedo). Com listas cruzadas, você anda só na lista
-da coluna 999: uns **5 nós**. O preço é um segundo ponteiro (e o índice da
-linha) em cada célula, e inserir ou remover passa a mexer em duas listas.
+Com listas por linha, você passa pela lista inteira de cada uma das 1000
+linhas para saber se a coluna 999 está lá. São até **5000 células**. Como a
+coluna 999 é a última, nenhuma linha termina cedo. Com listas cruzadas, você
+anda só na lista da coluna 999: uns **5 nós**. O preço é um segundo ponteiro (e
+o índice da linha) em cada célula. Além disso, inserir ou remover passa a mexer
+em duas listas.
 
 </details>
 
@@ -189,10 +194,11 @@ num catálogo que muda o dia todo; (c) saber se um CPF já votou, entre 10 milh�
 
 <details><summary>Resposta</summary>
 
-(a) **lista MTF**: poucos itens, acessos muito concentrados (ou hash, se a lista
-crescer); (b) **AVL ou skip list**: as duas mantêm a ordem e fazem a busca por
-faixa; a skip list com um código mais simples; (c) **hash**: só pergunta
-"está ou não está", sem ordem; (d) **lista MTF com corte**, o LRU.
+(a) **lista MTF**: são poucos itens e os acessos são muito concentrados (ou
+hash, se a lista crescer); (b) **AVL ou skip list**: as duas mantêm a ordem e
+fazem a busca por faixa, e a skip list tem um código mais simples; (c) **hash**:
+a pergunta é só "está ou não está", sem ordem; (d) **lista MTF com corte**, que
+é o LRU.
 
 </details>
 
@@ -243,9 +249,9 @@ grava 0 numa célula que já existe na lista?
 
 <details><summary>Gabarito</summary>
 
-**(C).** Quem não está na lista vale 0. Se o zero ficasse guardado, a
-estrutura engordaria com células inúteis e cada leitura da linha andaria
-mais. Veja 0162.
+**(C).** Quem não está na lista vale 0. Se o zero ficasse guardado, a lista
+ficaria cheia de células inúteis e cada leitura da linha passaria por mais
+células. Veja 0162.
 
 </details>
 
@@ -284,9 +290,10 @@ Marque a alternativa **CORRETA**.
 
 <details><summary>Gabarito</summary>
 
-**(A).** A garantia da skip list é probabilística: um azar transforma a
-estrutura numa lista comum, e a busca passa a O(n). A AVL é que garante
-O(log n) no pior caso, o que derruba a III. Veja 0163 e 0165.
+**(A).** A garantia da skip list é probabilística, quer dizer, vale na média
+dos sorteios. Com azar total, a estrutura vira uma lista comum e a busca custa
+O(n). Quem garante O(log n) no pior caso é a AVL. Por isso a III é falsa.
+Veja 0163 e 0165.
 
 </details>
 
@@ -323,8 +330,8 @@ ordem fixa?
 
 **(E).** A melhor ordem fixa é a de probabilidade decrescente: 1 × 0,5 +
 2 × 0,3 + 3 × 0,2 = 1,7. Na ordem inversa, 2,3 (A). A política de
-**contagem** converge para essa ordem; mover para a frente chega perto sem
-conhecer as probabilidades. Veja 0164.
+**contagem** chega a essa ordem com o tempo. Mover para a frente chega perto
+sem conhecer as probabilidades. Veja 0164.
 
 </details>
 
@@ -340,10 +347,10 @@ com as mesmas chaves, no máximo, aproximadamente?
 
 <details><summary>Gabarito</summary>
 
-**(C).** Em ordem crescente, cada chave vira filha direita da anterior, e a
-BST é uma lista de altura 999: a maior está a 1000 comparações. A altura da
-AVL é no máximo cerca de 1,44 log₂ n, uns 14 níveis para 1000 chaves (na
-prática, perto de 10). Veja 0165, 0099 e 0101.
+**(C).** Em ordem crescente, cada chave vira filha direita da anterior. A BST
+fica igual a uma lista, de altura 999, e a busca da maior chave faz 1000
+comparações. A altura da AVL é no máximo cerca de 1,44 log₂ n, uns 14 níveis
+para 1000 chaves (na prática, perto de 10). Veja 0165, 0099 e 0101.
 
 </details>
 
@@ -369,9 +376,9 @@ Marque a alternativa **CORRETA**.
 
 <details><summary>Gabarito</summary>
 
-**(D).** A busca custa o mesmo nos dois, O(posição); a diferença está na
-mudança de lugar (I e II). III é falsa: a lista gasta **mais** memória, por
-causa dos ponteiros. IV é verdadeira: é a ideia da contagem. A
+**(D).** A busca custa o mesmo na lista e no vetor, O(posição). A diferença
+está em mudar o item de lugar (I e II). III é falsa: a lista gasta **mais**
+memória, por causa dos ponteiros. IV é verdadeira: é a ideia da contagem. A
 **transposição** troca só dois vizinhos e funciona bem nas duas
 representações. Veja 0164.
 
@@ -424,12 +431,13 @@ int main(void) {
 
 <details><summary>Gabarito</summary>
 
-**(B).** A lista é 1, 2, 3. `prim` chega à função **por valor**: a atribuição
-`prim = p` muda só a cópia local, e o `prim` do `main` continua apontando para
-o 1. Já `ant->prox = p->prox` mexeu na lista de verdade: o 2 passou a apontar
-para `NULL`, e o 3 ficou fora dela (e vazado). Para o `prim` do chamador mudar
-é preciso receber `struct No **prim`, chamar com `&prim` e escrever `*prim =
-p`. Veja 0164, 0046 e 0049.
+**(B).** A lista é 1, 2, 3. `prim` chega à função **por valor**, quer dizer,
+a função recebe uma cópia. A atribuição `prim = p` muda só essa cópia, e o
+`prim` do `main` continua apontando para o 1. Já `ant->prox = p->prox` mexeu na
+lista de verdade: o 2 passou a apontar para `NULL`, e o 3 ficou fora dela (e
+vazado). Para mudar o `prim` do chamador, a função precisa receber
+`struct No **prim`, ser chamada com `&prim` e escrever `*prim = p`. Veja 0164,
+0046 e 0049.
 
 </details>
 

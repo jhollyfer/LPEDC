@@ -16,10 +16,10 @@
 > - [ ] Enfrentar os desafios do módulo
 > - [ ] Chefão: resolver as questões de prova do módulo sem consultar
 
-Regras do C que a prova explora com código curto: precedência e ordem de
-avaliação, mistura de inteiros com e sem sinal (por que `-1 > 0u` é
-verdadeiro) e o vetor de tamanho variável (VLA). Relê os módulos 01 a 08 com
-mais rigor.
+Este módulo traz regras do C que a prova cobra com código curto: precedência
+e ordem de avaliação, mistura de inteiros com e sem sinal (por que `-1 > 0u` é
+verdadeiro) e o vetor de tamanho variável (VLA). Ele revê os módulos 01 a 08
+com mais rigor.
 
 ## O que você vai aprender
 
@@ -32,13 +32,13 @@ mais rigor.
 
 ## Antes de começar
 
-Usa os operadores dos módulos 01 e 02, os bits e máscaras do assunto 0065, struct e
-enum do módulo 08 e `malloc`/`free` do módulo 07. Prepara os módulos 28 e 29,
-que reusam máscaras e inteiros sem sinal.
+Este módulo usa os operadores dos módulos 01 e 02, os bits e máscaras do
+assunto 0065, struct e enum do módulo 08 e `malloc`/`free` do módulo 07. Ele
+prepara os módulos 28 e 29, que usam de novo máscaras e inteiros sem sinal.
 
 Os valores dos comentários são de um PC de 64 bits com Linux e gcc: `int` e
-`unsigned` com 4 bytes, `long` e `size_t` com 8. Compile com `-Wall -Wextra`:
-os avisos pegam vários erros do módulo.
+`unsigned` com 4 bytes, `long` e `size_t` com 8. Compile com `-Wall -Wextra`,
+porque os avisos pegam vários erros do módulo.
 
 | # | Assunto |
 | --- | --- |
@@ -50,7 +50,7 @@ os avisos pegam vários erros do módulo.
 ---
 
 > [!NOTE]
-> Cada assunto é um capítulo: **Conceito** (a explicação), **Exemplos de uso** (programas que compilam sozinhos: rode com o comando abaixo de cada um e compare com a saída no fim do código) e **Exercícios** (cada um é um arquivo em `material/` com o esqueleto, as dicas e o espaço para a resposta; resoluções em `_respostas/27-c-detalhes/`).
+> Cada assunto tem três partes: **Conceito** (a explicação), **Exemplo** (um programa que compila sozinho: rode e compare com a saída no fim do código) e **Exercícios** (cada um é um arquivo em `material/` com o esqueleto e o espaço para a resposta; resoluções em `_respostas/27-c-detalhes/`).
 
 ## 0170 · Precedência e ordem de avaliação
 
@@ -58,59 +58,64 @@ os avisos pegam vários erros do módulo.
 
 Três pacotes de café a R$ 18 cada, mais R$ 12 de frete. Você escreve
 `18 * 3 + 12` e espera 66, e o C dá 66. Não dá 270, que seria
-`18 * (3 + 12)`, porque a ordem em que os operadores pegam seus operandos é
-fixa, e quem escreve a expressão precisa conhecê-la. A prova adora esconder
-essa ordem numa linha só, com cinco operadores e nenhum parêntese.
+`18 * (3 + 12)`. Isso acontece porque a ordem em que os operadores pegam
+seus operandos é fixa, e você precisa conhecer essa ordem para escrever a
+expressão. Na prova, ela costuma aparecer escondida numa linha só, com cinco
+operadores e nenhum parêntese.
 
 A primeira regra é a **precedência**: ela diz qual operador pega os
 operandos primeiro (DEITEL; DEITEL, 2011, cap. 2). O `*` tem precedência
-maior que o `+`, então em `18 * 3 + 12` o `*` agarra o 18 e o 3, e o `+`
-recebe o resultado e o 12. Uma boa imagem é uma árvore: o operador de
-**menor** precedência fica na raiz e age por último; os de maior
+maior que o `+`. Então, em `18 * 3 + 12`, o `*` pega o 18 e o 3, e o `+`
+recebe o resultado e o 12. Uma boa imagem é uma árvore. O operador de
+**menor** precedência fica na raiz e age por último. Os de maior
 precedência ficam nos galhos e agem antes. Os parênteses mudam a árvore:
 `18 * (3 + 12)` põe o `+` num galho.
 
 A segunda regra resolve empates. Quando dois operadores têm a mesma
 precedência, a **associatividade** diz de que lado começa o agrupamento
 (KERNIGHAN; RITCHIE, 1988, cap. 2). A subtração agrupa da esquerda para a
-direita: `100 - 66 - 20` é `(100 - 66) - 20`, que dá 14, e não
+direita: `100 - 66 - 20` é `(100 - 66) - 20`, que dá 14. Não é
 `100 - (66 - 20)`, que daria 54. A atribuição agrupa da direita para a
 esquerda: `a = b = 5` é `a = (b = 5)`, que guarda 5 em `b` e depois o
 mesmo 5 em `a`.
 
-A tabela completa está no fim, e três pontos dela caem em prova
-(CPPREFERENCE, s.d.). Os operadores bit a bit `&`, `^` e `|` ficam
-**abaixo** do `==`, então `x & 3 == 3` é `x & (3 == 3)`, que vira `x & 1`.
-O `?:` fica abaixo de quase tudo, então
-`compra + compra >= 50 ? 0 : frete` pergunta se a soma inteira passa de 50.
-E as atribuições compostas têm a precedência mais baixa antes da vírgula:
-`a *= 2 + 1` é `a = a * (2 + 1)`, e não `a * 2 + 1`.
+A tabela completa está no fim. Três pontos dela caem em prova
+(CPPREFERENCE, s.d.):
 
-Agora a parte que mais confunde: **agrupar não é calcular**. A precedência
-e a associatividade dizem como a expressão se divide em pedaços; elas não
+1. Os operadores bit a bit `&`, `^` e `|` ficam **abaixo** do `==`. Então
+   `x & 3 == 3` é `x & (3 == 3)`, que vira `x & 1`.
+2. O `?:` fica abaixo de quase tudo. Então
+   `compra + compra >= 50 ? 0 : frete` pergunta se a soma inteira passa
+   de 50.
+3. As atribuições compostas têm a precedência mais baixa antes da vírgula:
+   `a *= 2 + 1` é `a = a * (2 + 1)`, e não `a * 2 + 1`.
+
+A parte que mais confunde é esta: **agrupar não é calcular**. A precedência
+e a associatividade dizem como a expressão se divide em pedaços. Elas não
 dizem em que ordem os pedaços são calculados. Em `f() + g()`, a soma junta
-os dois resultados, mas a **ordem de avaliação**, qual das duas funções
-roda primeiro, não é especificada pela norma. O compilador visita os galhos
-da árvore na ordem que preferir. Só quatro operadores garantem que o lado
-esquerdo é calculado antes do direito: `&&`, `||`, `?:` e a vírgula. E uma
-função só começa depois de todos os seus argumentos estarem prontos
+os dois resultados. Mas a **ordem de avaliação**, quer dizer, qual das duas
+funções roda primeiro, não é especificada pela norma. O compilador visita os
+galhos da árvore na ordem que preferir. Só quatro operadores garantem que o
+lado esquerdo é calculado antes do direito: `&&`, `||`, `?:` e a vírgula. E
+uma função só começa depois que todos os seus argumentos estão prontos
 (ISO/IEC, 2018).
 
-O `&&` e o `||` vão além: eles têm **curto-circuito**. Em `a && b`, se `a`
-dá 0, o resultado já é 0, e o `b` nem é calculado. Em `a || b`, se `a` dá
-diferente de 0, o resultado já é 1, e o `b` também é pulado (DEITEL;
-DEITEL, 2011, cap. 4). É isso que torna seguro escrever
-`p != NULL && p->valor > 0`: se `p` é `NULL`, o acesso `p->valor` não
-acontece.
+O `&&` e o `||` fazem mais: eles têm **curto-circuito**, quer dizer, param
+assim que o resultado está decidido. Em `a && b`, se `a` dá 0, o resultado
+já é 0, e o `b` nem é calculado. Em `a || b`, se `a` dá diferente de 0, o
+resultado já é 1, e o `b` também é pulado (DEITEL; DEITEL, 2011, cap. 4).
+Por isso é seguro escrever `p != NULL && p->valor > 0`: se `p` é `NULL`, o
+acesso `p->valor` não acontece.
 
-A ordem de avaliação importa por causa dos **efeitos colaterais**, tudo o
-que uma expressão muda além de produzir um valor. `i++` produz o valor de
-`i` e, como efeito colateral, muda `i`; `printf` produz um número e escreve
-na tela. Se a mesma variável é mudada duas vezes, ou mudada e lida, sem que
-a norma garanta qual vem antes, o resultado é **comportamento
-indefinido**: o programa pode dar qualquer coisa, e cada compilador pode dar
-algo diferente. São exemplos `i = i++`, `v[i] = i++` e
-`printf("%d %d", i, i++)` (ISO/IEC, 2018).
+A ordem de avaliação importa por causa dos **efeitos colaterais**. Um
+efeito colateral é tudo o que uma expressão muda além de produzir um valor.
+`i++` produz o valor de `i` e, como efeito colateral, muda `i`. O `printf`
+produz um número e escreve na tela. O problema aparece quando a mesma
+variável é mudada duas vezes, ou mudada e lida, sem que a norma garanta
+qual vem antes. Nesse caso o resultado é **comportamento indefinido**: o
+programa pode dar qualquer coisa, e cada compilador pode dar algo diferente.
+São exemplos `i = i++`, `v[i] = i++` e `printf("%d %d", i, i++)`
+(ISO/IEC, 2018).
 
 | Nível | Operadores | Agrupa |
 | --- | --- | --- |
@@ -136,11 +141,11 @@ algo diferente. São exemplos `i = i++`, `v[i] = i++` e
 > `a || b && c`, mas **não** `compra + compra >= 50 ? 0 : frete`. Na
 > dúvida, use parênteses.
 
-### Exemplos de uso
+### Exemplo
 
 Três pacotes de café a R$ 18 mais R$ 12 de frete, com frete grátis a partir
 de R$ 50. O operador de menor precedência fica na raiz da árvore e age por
-último; no frete grátis, é o `?:`:
+último. No frete grátis, é o `?:`:
 
 <p align="center"><img src="material/0170-ideia.svg" alt="Diagrama da ideia: Precedência e ordem de avaliação" width="882"></p>
 
@@ -180,142 +185,15 @@ int main(void) {
 // frete grátis? 1
 ```
 
-No fluxograma, o `?:` é uma pergunta escondida; no `certo`, ela olha só o
+No fluxograma, o `?:` é uma pergunta escondida. No `certo`, ela olha só o
 `compra`:
 
 <p align="center"><img src="material/0170-fluxograma.svg" alt="Fluxograma: Precedência e ordem de avaliação" width="529"></p>
 
-**Exemplo A339 · O lado direito que nem roda**
+Mais exemplos para rodar:
 
-```c
-#include <stdbool.h>
-#include <stdio.h>
-
-int consultas = 0; // quantas vezes o "banco" foi consultado
-
-bool tem_saldo(int saldo, int valor) {
-    consultas++;
-    printf("  (consultou o saldo)\n");
-    return saldo >= valor;
-}
-
-int main(void) {
-    // && e ||: o lado esquerdo vai primeiro, e o direito só roda se precisar
-    bool conta_ativa = false;
-    printf("Pix de R$ 80 numa conta bloqueada:\n");
-    if (conta_ativa && tem_saldo(200, 80)) {
-        printf("  enviado\n");
-    } else {
-        printf("  recusado\n");
-    }
-
-    conta_ativa = true;
-    printf("Pix de R$ 80 numa conta ativa:\n");
-    if (conta_ativa && tem_saldo(200, 80)) {
-        printf("  enviado\n");
-    }
-    printf("consultas ao saldo: %d\n", consultas);
-
-    // ?: encadeado agrupa da direita: a ? x : (b ? y : z)
-    int distancias[] = {3, 12, 40};
-    for (int i = 0; i < 3; i++) {
-        int km = distancias[i];
-        int frete = km <= 5 ? 8 : km <= 15 ? 14 : 25;
-        printf("%2d km -> frete R$ %d\n", km, frete);
-    }
-
-    // a vírgula: avalia a esquerda, descarta, e o valor é o da direita
-    int fila[] = {1, 2, 3, 4, 5};
-    for (int i = 0, j = 4; i < j; i++, j--) { // duas variáveis andando juntas
-        int t = fila[i];
-        fila[i] = fila[j];
-        fila[j] = t;
-    }
-    printf("fila invertida:");
-    for (int i = 0; i < 5; i++) {
-        printf(" %d", fila[i]);
-    }
-    printf("\n");
-    return 0;
-}
-// Saída:
-// Pix de R$ 80 numa conta bloqueada:
-//   recusado
-// Pix de R$ 80 numa conta ativa:
-//   (consultou o saldo)
-//   enviado
-// consultas ao saldo: 1
-//  3 km -> frete R$ 8
-// 12 km -> frete R$ 14
-// 40 km -> frete R$ 25
-// fila invertida: 5 4 3 2 1
-```
-
-```bash
-gcc ~/LPEDC/material/A339.c -o ~/LPEDC/material/A339 && ~/LPEDC/material/A339
-```
-
-**Exemplo A340 · A ordem que o padrão não promete**
-
-```c
-#include <stdio.h>
-
-int passo = 0; // marca a ordem em que as funções rodam
-
-int pedir_pao(void) {
-    printf("  pão chegou em %d\n", ++passo);
-    return 7; // R$ 7
-}
-
-int pedir_cafe(void) {
-    printf("  café chegou em %d\n", ++passo);
-    return 5; // R$ 5
-}
-
-int main(void) {
-    // a soma é sempre 12; QUEM roda primeiro, o padrão não diz
-    printf("conta junta:\n");
-    int conta = pedir_pao() + pedir_cafe();
-    printf("  conta = %d\n", conta);
-
-    // quando a ordem importa, separe em instruções: o ; fixa a ordem
-    passo = 0;
-    printf("conta em passos:\n");
-    int pao = pedir_pao();
-    int cafe = pedir_cafe();
-    printf("  conta = %d\n", pao + cafe);
-
-    // pré e pós-incremento, cada um sozinho na sua instrução
-    int senha = 41;
-    int chamada = senha++; // usa 41, depois senha vira 42
-    printf("chamou %d, próxima senha %d\n", chamada, senha);
-    chamada = ++senha;     // senha vira 43, depois usa 43
-    printf("chamou %d, próxima senha %d\n", chamada, senha);
-
-    // sizeof não avalia a expressão: o ++ abaixo NÃO acontece
-    int n = 10;
-    size_t bytes = sizeof(n++);
-    printf("sizeof(n++) = %zu, n continua %d\n", bytes, n);
-    return 0;
-}
-// Saída (a ordem da "conta junta" é a do gcc deste PC; outro compilador
-// pode chamar o café primeiro):
-// conta junta:
-//   pão chegou em 1
-//   café chegou em 2
-//   conta = 12
-// conta em passos:
-//   pão chegou em 1
-//   café chegou em 2
-//   conta = 12
-// chamou 41, próxima senha 42
-// chamou 43, próxima senha 43
-// sizeof(n++) = 4, n continua 10
-```
-
-```bash
-gcc ~/LPEDC/material/A340.c -o ~/LPEDC/material/A340 && ~/LPEDC/material/A340
-```
+- [`A339.c`](material/A339.c): O lado direito que nem roda
+- [`A340.c`](material/A340.c): A ordem que o padrão não promete
 
 ### Exercícios
 
@@ -413,56 +291,58 @@ vetor vazio: indice -1, leituras 0
 
 A loja tinha 2 fones no estoque, vendeu 3, e o sistema anunciou um estoque
 de **4294967295 fones**. Ninguém digitou esse número. O estoque estava numa
-variável `unsigned`, e uma variável sem sinal não consegue guardar -1: a
-conta deu a volta e caiu no maior valor possível. Entender por que isso
-acontece evita uma família inteira de erros silenciosos em C.
+variável `unsigned`, e uma variável sem sinal não consegue guardar -1. A
+conta deu a volta e caiu no maior valor possível. Quando você entende por
+que isso acontece, evita vários erros que o C não avisa.
 
 Os tipos inteiros do C se dividem em dois grupos. Os **com sinal**, como
-`int`, `signed char` e `long`, guardam números negativos e positivos: num
-`int` de 32 bits, de -2147483648 a 2147483647 (BACKES, 2013). Os **sem
-sinal**, como `unsigned`, `unsigned char` e `size_t`, guardam só zero e
-positivos, e com os mesmos 32 bits vão de 0 a 4294967295, o valor da
-constante `UINT_MAX`. O tipo sem sinal aparece mesmo quando você não o
-pediu: `sizeof` e `strlen` devolvem `size_t` (KERNIGHAN; RITCHIE, 1988,
-cap. 2).
+`int`, `signed char` e `long`, guardam números negativos e positivos. Num
+`int` de 32 bits, eles vão de -2147483648 a 2147483647 (BACKES, 2013). Os
+**sem sinal**, como `unsigned`, `unsigned char` e `size_t`, guardam só zero
+e positivos. Com os mesmos 32 bits, vão de 0 a 4294967295, o valor da
+constante `UINT_MAX`. O tipo sem sinal aparece mesmo quando você não pediu:
+`sizeof` e `strlen` devolvem `size_t` (KERNIGHAN; RITCHIE, 1988, cap. 2).
 
 Os mesmos bits podem significar números diferentes, conforme o tipo. O C
-guarda os negativos em **complemento de dois**: o -1 de um `int` são os 32
-bits todos ligados. Lidos como `unsigned`, esses mesmos 32 bits valem
-4294967295 (DEITEL; DEITEL, 2011, apêndice D). O número na memória não
-muda; muda a leitura.
+guarda os negativos em **complemento de dois**. Nessa forma, o -1 de um
+`int` são os 32 bits todos ligados. Lidos como `unsigned`, esses mesmos 32
+bits valem 4294967295 (DEITEL; DEITEL, 2011, apêndice D). O que está na
+memória não muda. Muda o jeito de ler.
 
 A aritmética sem sinal **dá a volta**, como o odômetro de um carro que passa
-de 999999 para 000000. Toda conta é feita módulo 2³²: `2u - 3u` dá
-4294967295, e `UINT_MAX + 1u` dá 0. Esse comportamento é definido pela
-norma e você pode contar com ele. Já estourar um tipo **com sinal**, como
-em `INT_MAX + 1`, é comportamento indefinido: a norma não diz o que
-acontece (ISO/IEC, 2018).
+de 999999 para 000000. Toda conta é feita módulo 2³², quer dizer, só sobra
+o resto da divisão por 2³²: `2u - 3u` dá 4294967295, e `UINT_MAX + 1u` dá
+0. Esse comportamento é definido pela norma, e você pode contar com ele.
+Estourar um tipo **com sinal** é outra história. `INT_MAX + 1`, por exemplo,
+é comportamento indefinido: a norma não diz o que acontece (ISO/IEC, 2018).
 
 O perigo maior aparece quando uma expressão mistura tipos. Antes de
 calcular, o C aplica duas regras. A primeira é a **promoção inteira**: os
 tipos menores que `int` (`char`, `short`, `unsigned char`, `bool` e os
 `enum`) viram `int` antes de qualquer conta (ISO/IEC, 2018). Por isso dois
-`unsigned char` valendo 200 e 100 somam 300, um `int`; o excesso só é
-cortado se você guardar o resultado num byte, e aí sobra 44.
+`unsigned char` valendo 200 e 100 somam 300, que é um `int`. O excesso só é
+cortado se você guardar o resultado num byte. Nesse caso sobra 44.
 
 A segunda é a **conversão aritmética usual**: quando os dois operandos têm
-tipos diferentes, os dois viram o tipo "maior" antes da conta (KERNIGHAN;
-RITCHIE, 1988, cap. 2). Entre `int` e `unsigned` do mesmo tamanho, ganha o
-`unsigned`. Se o tipo com sinal for maior e conseguir guardar todos os
-valores do sem sinal, como um `long` de 64 bits contra um `unsigned` de 32,
-ganha o com sinal. E se um dos dois é `double`, tudo vira `double`.
+tipos diferentes, os dois viram o tipo "maior" antes da conta
+(KERNIGHAN; RITCHIE, 1988, cap. 2). Ela tem três casos:
+
+1. Entre `int` e `unsigned` do mesmo tamanho, ganha o `unsigned`.
+2. Se o tipo com sinal for maior e conseguir guardar todos os valores do sem
+   sinal, ganha o com sinal. É o caso de um `long` de 64 bits contra um
+   `unsigned` de 32.
+3. Se um dos dois é `double`, tudo vira `double`.
 
 Dessa segunda regra sai a pegadinha mais famosa: `-1 > 0u` é
-**verdadeiro**. O `0u` é `unsigned`, então o `-1` é convertido para
-`unsigned` e vira 4294967295, que é maior que 0. Já `-1L < 1u` é
-verdadeiro no Linux de 64 bits, porque lá o `long` tem 64 bits e o
-`unsigned` cabe nele, e a comparação é feita com sinal.
+**verdadeiro**. O `0u` é `unsigned`. Por isso o `-1` é convertido para
+`unsigned` e vira 4294967295, que é maior que 0. Já `-1L < 1u` é verdadeiro
+no Linux de 64 bits. Lá o `long` tem 64 bits e o `unsigned` cabe nele, então
+a comparação é feita com sinal.
 
-Há um lugar em que o sem sinal é a escolha certa: bits e máscaras. Deslocar
-um número negativo com `<<` é indefinido, e com `>>` depende da
-implementação. Com `unsigned`, os deslocamentos e o `~` fazem exatamente o
-que os bits sugerem (DEITEL; DEITEL, 2011, cap. 10).
+O sem sinal é a escolha certa num lugar: bits e máscaras. Deslocar um número
+negativo com `<<` é indefinido, e com `>>` depende da implementação. Com
+`unsigned`, os deslocamentos e o `~` fazem exatamente o que os bits sugerem
+(DEITEL; DEITEL, 2011, cap. 10).
 
 | Expressão | Resultado | Por quê |
 | --- | --- | --- |
@@ -476,10 +356,11 @@ que os bits sugerem (DEITEL; DEITEL, 2011, cap. 10).
 > `for (size_t i = n; i-- > 0;)`. E `strlen(a) - strlen(b) > 0` é
 > verdadeiro sempre que os tamanhos diferem.
 
-### Exemplos de uso
+### Exemplo
 
 Uma loja vendeu 3 fones de um estoque `unsigned` de 2. O desenho mostra os 4
-bytes do saldo -1 e as duas leituras; a comparação com `0u` usa a sem sinal:
+bytes do saldo -1 e as duas leituras. A comparação com `0u` usa a leitura sem
+sinal:
 
 <p align="center"><img src="material/0171-ideia.svg" alt="Diagrama da ideia: Com sinal e sem sinal" width="858"></p>
 
@@ -519,103 +400,10 @@ No fluxograma, a pergunta real é sobre 4294967295:
 
 <p align="center"><img src="material/0171-fluxograma.svg" alt="Fluxograma: Com sinal e sem sinal" width="435"></p>
 
-**Exemplo A341 · Descendo com size_t sem cair do zero**
+Mais exemplos para rodar:
 
-```c
-#include <stdio.h>
-#include <string.h>
-
-int main(void) {
-    int notas[] = {7, 9, 6, 10};
-    size_t n = sizeof notas / sizeof notas[0]; // sizeof devolve size_t
-
-    // testa e depois desce: i vale n-1, n-2, ..., 0 dentro do laço
-    printf("de trás para a frente:");
-    for (size_t i = n; i-- > 0;) {
-        printf(" %d", notas[i]);
-    }
-    printf("\n");
-
-    // a mesma forma não faz nada com um vetor vazio
-    size_t vazio = 0;
-    int voltas = 0;
-    for (size_t i = vazio; i-- > 0;) {
-        voltas++;
-    }
-    printf("com n = 0: %d voltas\n", voltas);
-
-    // por que "for (size_t i = n - 1; ...)" é perigoso: n - 1 com n = 0
-    printf("vazio - 1 = %zu\n", vazio - 1);
-
-    // diferença de tamanhos: size_t menos size_t nunca é negativo
-    const char *a = "Ana";
-    const char *b = "Bernardo";
-    printf("strlen(a) - strlen(b) = %zu\n", strlen(a) - strlen(b));
-    printf("Ana é mais longo? %s (com a subtração)\n", strlen(a) - strlen(b) > 0 ? "sim" : "não");
-    printf("Ana é mais longo? %s (comparando direto)\n", strlen(a) > strlen(b) ? "sim" : "não");
-    return 0;
-}
-// Saída:
-// de trás para a frente: 10 6 9 7
-// com n = 0: 0 voltas
-// vazio - 1 = 18446744073709551615
-// strlen(a) - strlen(b) = 18446744073709551611
-// Ana é mais longo? sim (com a subtração)
-// Ana é mais longo? não (comparando direto)
-```
-
-```bash
-gcc ~/LPEDC/material/A341.c -o ~/LPEDC/material/A341 && ~/LPEDC/material/A341
-```
-
-**Exemplo A342 · Promoção, conversão e deslocamento**
-
-```c
-#include <stdio.h>
-
-int main(void) {
-    // promoção inteira: o byte vira int antes do ~
-    unsigned char x = 0x0F; // 0000 1111
-    printf("~x = %d\n", ~x);                          // ~15 em int
-    printf("(unsigned char)~x = %d\n", (unsigned char)~x); // de volta a 1 byte
-    printf("sizeof x = %zu, sizeof(x + x) = %zu\n", sizeof x, sizeof(x + x));
-
-    // conversão aritmética usual
-    int i = -1;
-    unsigned u = 1u;
-    printf("i + u = %u\n", i + u);  // i vira unsigned: 4294967295 + 1 dá a volta
-    printf("i - u = %u\n", i - u);  // seria -2, mas o resultado é unsigned
-    long l = -1;                    // long de 64 bits cabe todo unsigned
-    printf("l - u = %ld\n", l - u); // aqui o u vira long, e o -2 sobrevive
-
-    // deslocamento à direita: divide por 2 a cada casa, mas arredonda diferente
-    int queda = -17;
-    // (o >> de um negativo depende do compilador; o gcc copia o bit de sinal)
-    printf("-17 / 4 = %d, -17 >> 2 = %d\n", queda / 4, queda >> 2);
-    unsigned positivo = 17u;
-    printf(" 17 / 4 = %u,  17 >> 2 = %u\n", positivo / 4, positivo >> 2);
-
-    // máscara: o cartão guarda o mês da validade nos 4 bits de baixo
-    // e o ano (desde 2000) nos bits de cima
-    unsigned validade = (31u << 4) | 9u; // 09/2031
-    printf("validade: %02u/%u\n", validade & 0xFu, 2000u + (validade >> 4));
-    return 0;
-}
-// Saída:
-// ~x = -16
-// (unsigned char)~x = 240
-// sizeof x = 1, sizeof(x + x) = 4
-// i + u = 0
-// i - u = 4294967294
-// l - u = -2
-// -17 / 4 = -4, -17 >> 2 = -5
-//  17 / 4 = 4,  17 >> 2 = 4
-// validade: 09/2031
-```
-
-```bash
-gcc ~/LPEDC/material/A342.c -o ~/LPEDC/material/A342 && ~/LPEDC/material/A342
-```
+- [`A341.c`](material/A341.c): Descendo com size_t sem cair do zero
+- [`A342.c`](material/A342.c): Promoção, conversão e deslocamento
 
 ### Exercícios
 
@@ -719,48 +507,49 @@ alterado: nao confere
 
 O professor de educação física quer uma planilha de treinos: uma linha por
 aluno, uma coluna por semana. Só que o número de alunos e de semanas só é
-conhecido quando ele digita. Até aqui você tinha duas saídas: declarar uma
-matriz enorme "por garantia", como `int treinos[100][52]`, e usar só um
-canto dela; ou pedir a memória ao `malloc` e cuidar do `free`. O C tem uma
-terceira.
+conhecido quando ele digita. Até aqui você tinha duas saídas. Uma é declarar
+uma matriz enorme "por garantia", como `int treinos[100][52]`, e usar só um
+canto dela. A outra é pedir a memória ao `malloc` e cuidar do `free`. O C
+tem uma terceira.
 
 O **VLA**, sigla de *variable length array* (vetor de tamanho variável), é
-um vetor local cujo tamanho é uma expressão calculada durante a execução,
-e não uma constante conhecida na compilação (ISO/IEC, 2018). Ele entrou na
-linguagem no C99. Com ele, a planilha se declara do tamanho exato:
+um vetor local com tamanho calculado durante a execução. O tamanho é uma
+expressão, e não uma constante conhecida na compilação (ISO/IEC, 2018). Ele
+entrou na linguagem no C99. Com ele, você declara a planilha do tamanho
+exato:
 
 ```c
 int alunos = 3, semanas = 4;          // lidos do teclado, na prática
 int treinos[alunos][semanas];         // 12 int, criados agora
 ```
 
-O VLA mora na **pilha**, como qualquer variável local. Ele é criado quando
+O VLA fica na **pilha**, como qualquer variável local. Ele é criado quando
 a execução chega à declaração e some sozinho no fim do bloco, sem `free`.
-Por morar na pilha e depender de um valor calculado na hora, ele não pode
-ser `static` nem global: essas variáveis existem desde o início do
-programa, antes de qualquer valor ser lido (CPPREFERENCE, s.d.).
+Ele não pode ser `static` nem global, porque fica na pilha e depende de um
+valor calculado na hora. Variáveis `static` e globais existem desde o início
+do programa, antes de qualquer valor ser lido (CPPREFERENCE, s.d.).
 
-Como o tamanho só existe na execução, o `sizeof` de um VLA também é
+O tamanho só existe na execução. Por isso o `sizeof` de um VLA também é
 calculado na execução. Com 3 alunos e 4 semanas, `sizeof treinos` vale
-`alunos * semanas * sizeof(int)`, isto é, `3 * 4 * 4 = 48` bytes (ISO/IEC,
-2018). É uma das poucas situações em que o `sizeof` gera código em vez de
-virar uma constante.
+`alunos * semanas * sizeof(int)`, que dá `3 * 4 * 4 = 48` bytes
+(ISO/IEC, 2018). É uma das poucas situações em que o `sizeof` gera código
+em vez de virar uma constante.
 
 O VLA não aceita inicializador. `int v[n] = {0};` é erro no C17, porque o
 compilador não sabe quantos zeros escrever (CPPREFERENCE, s.d.). Para
 começar com tudo zerado, use um laço depois da declaração.
 
 O uso mais útil do VLA é como **parâmetro** de função. Uma função comum que
-recebe uma matriz precisa saber a largura dela na compilação, e por isso se
-escreve `int m[][4]`: ela só serve para matrizes de 4 colunas. Com VLA, a
-função recebe as dimensões junto com a matriz e serve para qualquer
+recebe uma matriz precisa saber a largura dela na compilação. Por isso você
+escreve `int m[][4]`, e a função só serve para matrizes de 4 colunas. Com
+VLA, a função recebe as dimensões junto com a matriz e serve para qualquer
 tamanho: `void f(int l, int c, int m[l][c])`. A ordem importa: `l` e `c`
-vêm **antes** de `m`, porque o tipo `m[l][c]` usa os dois, e um nome só pode
-ser usado depois de declarado (ISO/IEC, 2018).
+vêm **antes** de `m`. O tipo `m[l][c]` usa os dois, e um nome só pode ser
+usado depois de declarado (ISO/IEC, 2018).
 
 O VLA nem sempre está disponível. Ele era obrigatório no C99 e passou a ser
 **opcional** no C11 e no C17. Um compilador que não oferece VLA define a
-macro `__STDC_NO_VLA__`; o gcc e o clang oferecem, e o compilador da
+macro `__STDC_NO_VLA__`. O gcc e o clang oferecem VLA, e o compilador da
 Microsoft não. Um programa que depende de VLA pode exigir o recurso e
 parar a compilação com uma mensagem clara:
 
@@ -780,10 +569,10 @@ limite da pilha, e `m[i][j]` continua funcionando como numa matriz comum
 > O VLA não avisa quando falha. A pilha do Linux tem uns **8 MB**
 > (`ulimit -s`): `int v[n]` com 3 milhões de `int` pede 12 MB e derruba o
 > programa com *segmentation fault*. Um `n` vindo do usuário pode ser 0,
-> negativo ou gigante. Use VLA só para tamanhos pequenos e conferidos; para
-> o resto, `malloc`, que devolve `NULL`.
+> negativo ou gigante. Use VLA só para tamanhos pequenos e conferidos. Para
+> o resto, use `malloc`, que devolve `NULL` quando falha.
 
-### Exemplos de uso
+### Exemplo
 
 Uma planilha de treinos em que alunos e semanas só chegam na digitação. Com 3
 alunos e 4 semanas, ela tem 12 `int`: 48 bytes na pilha:
@@ -841,111 +630,15 @@ int main(void) {
 // aluno 3: 2 4 1 3  total 10
 ```
 
-No fluxograma, a validação vem **antes** do VLA: depois da declaração não há
-como desistir nem saber se deu certo:
+No fluxograma, a validação vem **antes** do VLA. Depois da declaração, você
+não tem como desistir nem como saber se deu certo:
 
 <p align="center"><img src="material/0172-fluxograma.svg" alt="Fluxograma: Vetor de tamanho variável (VLA)" width="532"></p>
 
-**Exemplo A343 · O sizeof que é calculado na hora**
+Mais exemplos para rodar:
 
-```c
-#include <stdio.h>
-
-// uma barra do gráfico de vendas: o tamanho do vetor muda a cada chamada
-void barra(const char *dia, int vendas) {
-    char linha[vendas + 1]; // as estrelas + o '\0'
-    for (int i = 0; i < vendas; i++) {
-        linha[i] = '#';
-    }
-    linha[vendas] = '\0';
-    printf("%s %-9s (sizeof linha = %zu)\n", dia, linha, sizeof linha);
-}
-
-int main(void) {
-#ifdef __STDC_NO_VLA__
-    printf("este compilador não tem VLA\n");
-    return 1;
-#else
-    printf("este compilador tem VLA\n");
-#endif
-
-    const char *dias[] = {"seg", "ter", "qua", "qui"};
-    int vendas[] = {3, 7, 5, 8};
-    for (int i = 0; i < 4; i++) {
-        barra(dias[i], vendas[i]); // cada chamada cria e destrói o seu VLA
-    }
-
-    // sizeof de um tipo VLA também é uma conta em tempo de execução
-    int n = 6;
-    printf("sizeof(int[n]) com n = %d: %zu\n", n, sizeof(int[n]));
-    printf("sizeof(double[n][2]):      %zu\n", sizeof(double[n][2]));
-    return 0;
-}
-// Saída:
-// este compilador tem VLA
-// seg ###       (sizeof linha = 4)
-// ter #######   (sizeof linha = 8)
-// qua #####     (sizeof linha = 6)
-// qui ########  (sizeof linha = 9)
-// sizeof(int[n]) com n = 6: 24
-// sizeof(double[n][2]):      96
-```
-
-```bash
-gcc ~/LPEDC/material/A343.c -o ~/LPEDC/material/A343 && ~/LPEDC/material/A343
-```
-
-**Exemplo A344 · A matriz grande vai para o heap**
-
-```c
-#include <stdio.h>
-#include <stdlib.h>
-
-// a função não sabe se a matriz veio da pilha ou do heap: tanto faz
-long long somar(int l, int c, int m[l][c]) {
-    long long soma = 0;
-    for (int i = 0; i < l; i++) {
-        for (int j = 0; j < c; j++) {
-            soma += m[i][j];
-        }
-    }
-    return soma;
-}
-
-int main(void) {
-    int l = 2000, c = 1000; // 2 milhões de int: 8 MB, a pilha inteira
-
-    // int m[l][c]; aqui derrubaria o programa. No heap, cabe:
-    // m é um ponteiro para linhas de c int (um tipo VLA)
-    int (*m)[c] = malloc(l * sizeof *m);
-    if (m == NULL) {
-        printf("sem memória\n"); // o malloc avisa; o VLA não avisaria
-        return 1;
-    }
-    printf("sizeof *m = %zu bytes por linha\n", sizeof *m);
-    printf("total = %zu bytes\n", l * sizeof *m);
-
-    for (int i = 0; i < l; i++) {
-        for (int j = 0; j < c; j++) {
-            m[i][j] = i + j; // continua m[i][j], como numa matriz comum
-        }
-    }
-    printf("m[1999][999] = %d\n", m[1999][999]);
-    printf("soma = %lld\n", somar(l, c, m));
-
-    free(m); // um malloc, um free: a matriz é um bloco só
-    return 0;
-}
-// Saída:
-// sizeof *m = 4000 bytes por linha
-// total = 8000000 bytes
-// m[1999][999] = 2998
-// soma = 2998000000
-```
-
-```bash
-gcc ~/LPEDC/material/A344.c -o ~/LPEDC/material/A344 && ~/LPEDC/material/A344
-```
+- [`A343.c`](material/A343.c): O sizeof que é calculado na hora
+- [`A344.c`](material/A344.c): A matriz grande vai para o heap
 
 ### Exercícios
 
@@ -1029,55 +722,59 @@ loja 2: A = R$ 62, B = R$ 52 -> melhor B
 
 O coworking do bairro tem cinco recursos controlados por crachá: a porta de
 entrada, a sala de reunião, a impressora, a garagem e o painel de
-configuração. Cada pessoa tem um papel, visitante, membro ou admin, e o
-papel dá um pacote de permissões. Só que a vida real tem exceções: o Bruno
-é membro e aluga uma vaga na garagem; a Carla é membro e estourou a cota da
-impressora. Você vai montar esse controle com os três temas do módulo:
-precedência, sinal e VLA.
+configuração. Cada pessoa tem um papel: visitante, membro ou admin. O papel
+dá um pacote de permissões. Mas existem exceções. O Bruno é membro e aluga
+uma vaga na garagem. A Carla é membro e estourou a cota da impressora. Você
+vai montar esse controle com os três temas do módulo: precedência, sinal e
+VLA.
 
 Cada permissão vira um **bit** de um `unsigned`: `ENTRAR` é `1u << 0`,
 `REUNIAO` é `1u << 1`, `IMPRIMIR` é `1u << 2`, e assim por diante. Um
 conjunto de permissões é um número em que cada bit ligado é uma permissão
 concedida. As três operações de conjunto viram operadores bit a bit
-(DEITEL; DEITEL, 2011, cap. 10). Ligar uma permissão é `p | IMPRIMIR`.
-Apagar é `p & ~IMPRIMIR`: o `~` inverte todos os bits da máscara, e o `&`
-mantém tudo menos o bit da impressora. Testar é `p & IMPRIMIR`, que dá
-diferente de zero se o bit estiver ligado.
+(DEITEL; DEITEL, 2011, cap. 10). Para ligar uma permissão, use
+`p | IMPRIMIR`. Para apagar, use `p & ~IMPRIMIR`: o `~` inverte todos os
+bits da máscara, e o `&` mantém tudo menos o bit da impressora. Para testar,
+use `p & IMPRIMIR`, que dá diferente de zero se o bit estiver ligado.
 
 O papel vira um **enum**, `VISITANTE`, `MEMBRO` e `ADMIN`, que valem 0, 1
 e 2. Esses números servem de índice para o vetor `base`, que guarda o
-pacote de cada papel na mesma ordem do enum (KERNIGHAN; RITCHIE, 1988,
-cap. 2). A struct `Usuario` guarda o papel e duas máscaras de exceção:
-`extra`, o que a pessoa ganhou além do papel, e `bloqueio`, o que ela
-perdeu mesmo que o papel dê.
+pacote de cada papel na mesma ordem do enum
+(KERNIGHAN; RITCHIE, 1988, cap. 2). A struct `Usuario` guarda o papel e duas
+máscaras de exceção. A máscara `extra` é o que a pessoa ganhou além do
+papel. A máscara `bloqueio` é o que ela perdeu, mesmo que o papel dê.
 
 A permissão efetiva de cada pessoa sai de uma única expressão:
 
 `(base[u->papel] | u->extra) & ~u->bloqueio`
 
-Leia de dentro para fora. O `|` junta o pacote do papel com os extras; os
-parênteses são necessários porque o `&` tem precedência maior que o `|`, e
-sem eles o `&` agarraria o `u->extra`. O `~`, do nível 2 da tabela, inverte
-o bloqueio. O `&` final apaga da junção os bits bloqueados. Como o bloqueio
-é aplicado por último, **o bloqueio vence**: a Carla, membro com a
-impressora bloqueada, fica sem impressora mesmo que o pacote de membro a
-inclua (DEITEL; DEITEL, 2011, cap. 10).
+Leia de dentro para fora:
 
-Perguntar "esta pessoa tem todas as permissões da máscara?" também pede
-parênteses: `(efetivas & mascara) == mascara`. O `&` isola, das permissões
-efetivas, só os bits que interessam; se o resultado é a máscara inteira,
+1. O `|` junta o pacote do papel com os extras. Os parênteses são
+   necessários porque o `&` tem precedência maior que o `|`. Sem eles, o `&`
+   pegaria o `u->extra`.
+2. O `~`, do nível 2 da tabela, inverte o bloqueio.
+3. O `&` final apaga da junção os bits bloqueados.
+
+O bloqueio é aplicado por último, e por isso **o bloqueio vence**. A Carla,
+membro com a impressora bloqueada, fica sem impressora mesmo que o pacote de
+membro a inclua (DEITEL; DEITEL, 2011, cap. 10).
+
+A pergunta "esta pessoa tem todas as permissões da máscara?" também pede
+parênteses: `(efetivas & mascara) == mascara`. O `&` separa, das permissões
+efetivas, só os bits que interessam. Se o resultado é a máscara inteira,
 nenhum bit falta. Os parênteses são obrigatórios porque o `==` tem
-precedência maior que o `&`, a armadilha do assunto 0170 (CPPREFERENCE,
-s.d.).
+precedência maior que o `&`. É a armadilha do assunto 0170
+(CPPREFERENCE, s.d.).
 
-Todos os tipos de permissão são `unsigned`, e não por acaso. O `~` num
-`int` daria um número negativo, e misturar com sinal e sem sinal numa
-comparação abre a porta para o `-1 > 0u` do assunto 0171 (ISO/IEC, 2018).
-Com tudo `unsigned`, os bits fazem o que parecem fazer.
+Todos os tipos de permissão são `unsigned`, e há um motivo. O `~` num `int`
+daria um número negativo. E misturar com sinal e sem sinal numa comparação
+pode cair no `-1 > 0u` do assunto 0171 (ISO/IEC, 2018). Com tudo `unsigned`,
+os bits fazem o que parecem fazer.
 
-Por fim, a planilha de acesso que o programa imprime, uma linha por pessoa
-e uma coluna por permissão, é um **VLA** `bool acesso[n][QTD_PERMS]`, com
-`n` guardado numa variável, como no assunto 0172. Cada casa recebe o
+Por fim, o programa imprime uma planilha de acesso, com uma linha por pessoa
+e uma coluna por permissão. Ela é um **VLA** `bool acesso[n][QTD_PERMS]`,
+com `n` guardado numa variável, como no assunto 0172. Cada casa recebe o
 resultado de testar uma permissão de uma pessoa.
 
 > [!WARNING]
@@ -1086,10 +783,10 @@ resultado de testar uma permissão de uma pessoa.
 > o bit de ENTRAR (o gcc avisa). E `p = p | ~IMPRIMIR` no lugar de
 > `p = p & ~IMPRIMIR` **liga todas as outras** permissões, sem aviso.
 
-### Exemplos de uso
+### Exemplo
 
 Um coworking dá permissões por papel (visitante, membro, admin), com
-exceções. A Carla é membro (`00111`) com a impressora bloqueada; o desenho faz
+exceções. A Carla é membro (`00111`) com a impressora bloqueada. O desenho faz
 a conta bit a bit:
 
 <p align="center"><img src="material/0173-ideia.svg" alt="Diagrama da ideia: Juntando tudo: o controle de acesso" width="858"></p>
@@ -1174,168 +871,14 @@ int main(void) {
 // pode REUNIAO | IMPRIMIR: Ana Bruno
 ```
 
-O fluxograma é um laço pela equipe com uma comparação de bits por pessoa:
+O fluxograma é um laço pela equipe, com uma comparação de bits por pessoa:
 
 <p align="center"><img src="material/0173-fluxograma.svg" alt="Fluxograma: Juntando tudo: o controle de acesso" width="553"></p>
 
-**Exemplo A345 · Auditoria: quem fugiu do pacote do papel**
+Mais exemplos para rodar:
 
-```c
-#include <stdio.h>
-
-typedef enum { VISITANTE, MEMBRO, ADMIN, QTD_PAPEIS } Papel;
-
-#define ENTRAR   (1u << 0)
-#define REUNIAO  (1u << 1)
-#define IMPRIMIR (1u << 2)
-#define GARAGEM  (1u << 3)
-#define CONFIG   (1u << 4)
-#define QTD_PERMS 5
-
-typedef struct {
-    char nome[16];
-    Papel papel;
-    unsigned extra;
-    unsigned bloqueio;
-} Usuario;
-
-const unsigned base[QTD_PAPEIS] = {
-    ENTRAR,
-    ENTRAR | REUNIAO | IMPRIMIR,
-    ENTRAR | REUNIAO | IMPRIMIR | GARAGEM | CONFIG,
-};
-
-unsigned efetivas(const Usuario *u) {
-    return (base[u->papel] | u->extra) & ~u->bloqueio;
-}
-
-// escreve as letras dos bits ligados, ou "nada"
-void letras(unsigned m, char saida[QTD_PERMS + 1]) {
-    const char nomes[] = "ERIGC";
-    int k = 0;
-    for (int b = 0; b < QTD_PERMS; b++) {
-        if (m & (1u << b)) {
-            saida[k++] = nomes[b];
-        }
-    }
-    saida[k] = '\0';
-}
-
-int contar_bits(unsigned m) {
-    int n = 0;
-    while (m != 0) {
-        m &= m - 1; // apaga o bit 1 mais baixo
-        n++;
-    }
-    return n;
-}
-
-int main(void) {
-    Usuario equipe[] = {
-        {"Ana", ADMIN, 0, 0},
-        {"Bruno", MEMBRO, GARAGEM, 0},
-        {"Carla", MEMBRO, 0, IMPRIMIR},
-        {"Davi", VISITANTE, REUNIAO, ENTRAR | CONFIG}, // bloqueio de algo que nem tinha
-    };
-    for (int i = 0; i < 4; i++) {
-        unsigned b = base[equipe[i].papel];
-        unsigned e = efetivas(&equipe[i]);
-        unsigned diferentes = b ^ e;     // XOR: 1 onde o papel e o real discordam
-        unsigned ganhou = e & ~b;        // tem, mas o papel não dava
-        unsigned perdeu = b & ~e;        // o papel dava, mas não tem
-        char g[QTD_PERMS + 1], p[QTD_PERMS + 1];
-        letras(ganhou, g);
-        letras(perdeu, p);
-        printf("%-6s %d diferença(s)  ganhou: %-3s perdeu: %s\n", equipe[i].nome,
-               contar_bits(diferentes), g[0] ? g : "-", p[0] ? p : "-");
-    }
-    return 0;
-}
-// Saída:
-// Ana    0 diferença(s)  ganhou: -   perdeu: -
-// Bruno  1 diferença(s)  ganhou: G   perdeu: -
-// Carla  1 diferença(s)  ganhou: -   perdeu: I
-// Davi   2 diferença(s)  ganhou: R   perdeu: E
-```
-
-```bash
-gcc ~/LPEDC/material/A345.c -o ~/LPEDC/material/A345 && ~/LPEDC/material/A345
-```
-
-**Exemplo A346 · O que a equipe inteira tem**
-
-```c
-#include <stdio.h>
-
-#define ENTRAR   (1u << 0)
-#define REUNIAO  (1u << 1)
-#define IMPRIMIR (1u << 2)
-#define GARAGEM  (1u << 3)
-#define CONFIG   (1u << 4)
-#define QTD_PERMS 5
-
-void mostrar(const char *titulo, unsigned m) {
-    const char nomes[] = "ERIGC";
-    for (int b = 0; b < QTD_PERMS; b++) {
-        printf("%c", (m & (1u << b)) ? nomes[b] : '-');
-    }
-    printf("  %s\n", titulo);
-}
-
-int main(void) {
-    // as permissões efetivas de uma equipe de tamanho variável
-    unsigned todas[] = {
-        ENTRAR | REUNIAO | IMPRIMIR | GARAGEM,
-        ENTRAR | REUNIAO | GARAGEM,
-        ENTRAR | REUNIAO,
-        ENTRAR | REUNIAO,
-        ENTRAR | IMPRIMIR,
-    };
-    int n = 5;
-    unsigned equipe[n]; // VLA: só a equipe deste turno
-    for (int i = 0; i < n; i++) {
-        equipe[i] = todas[i];
-    }
-
-    unsigned alguem = 0;     // começa sem nada: o OU vai acendendo
-    unsigned todo_mundo = ~0u; // começa com tudo: o E vai apagando
-    for (int i = 0; i < n; i++) {
-        alguem |= equipe[i];
-        todo_mundo &= equipe[i];
-    }
-    mostrar("alguém tem", alguem);
-    mostrar("todo mundo tem", todo_mundo);
-    mostrar("ninguém tem (dos 5 bits)", ~alguem & ((1u << QTD_PERMS) - 1)); // só 5 bits
-
-    // contagem por permissão numa matriz VLA permissão x pessoa
-    int perms = QTD_PERMS;
-    int tem[perms][n];
-    for (int b = 0; b < perms; b++) {
-        for (int i = 0; i < n; i++) {
-            tem[b][i] = (equipe[i] >> b) & 1u;
-        }
-    }
-    printf("quantos têm cada uma:");
-    for (int b = 0; b < perms; b++) {
-        int soma = 0;
-        for (int i = 0; i < n; i++) {
-            soma += tem[b][i];
-        }
-        printf(" %c=%d", "ERIGC"[b], soma);
-    }
-    printf("\n");
-    return 0;
-}
-// Saída:
-// ERIG-  alguém tem
-// E----  todo mundo tem
-// ----C  ninguém tem (dos 5 bits)
-// quantos têm cada uma: E=5 R=4 I=2 G=2 C=0
-```
-
-```bash
-gcc ~/LPEDC/material/A346.c -o ~/LPEDC/material/A346 && ~/LPEDC/material/A346
-```
+- [`A345.c`](material/A345.c): Auditoria: quem fugiu do pacote do papel
+- [`A346.c`](material/A346.c): O que a equipe inteira tem
 
 ### Exercícios
 
@@ -2094,11 +1637,15 @@ jeito que o C agrupa: `2 + 3 * 4 % 5`, `1 << (2 + 1)`, `(5 & 3) | 8`,
 
 <details><summary>Resposta</summary>
 
-4, 8, 9, 5, 2, -1, 0 e 15. Os que mais enganam: `%` está no nível do `*`,
-então `3 * 4 % 5` é `(3 * 4) % 5` = 2; `7 > 3 > 1` compara o **resultado**
-de `7 > 3` (que é 1) com 1, e dá 0; `-3 % 2` é -1, porque o resto tem o sinal
-do dividendo; e `~0u >> 28` desloca 32 bits ligados e sobram 4: 15.
-Algumas dessas, sem os parênteses, fazem o gcc avisar: deixe os parênteses.
+4, 8, 9, 5, 2, -1, 0 e 15. Os que mais enganam:
+
+- `%` está no nível do `*`, então `3 * 4 % 5` é `(3 * 4) % 5` = 2;
+- `7 > 3 > 1` compara o **resultado** de `7 > 3` (que é 1) com 1, e dá 0;
+- `-3 % 2` é -1, porque o resto tem o sinal do dividendo;
+- `~0u >> 28` desloca 32 bits ligados e sobram 4, que valem 15.
+
+Algumas dessas expressões, sem os parênteses, fazem o gcc avisar. Deixe os
+parênteses.
 
 </details>
 
@@ -2108,9 +1655,10 @@ expressão só e teste com 1900, 2000, 2024 e 2026.
 <details><summary>Resposta</summary>
 
 `(a % 4 == 0 && a % 100 != 0) || a % 400 == 0`. Sem os parênteses o valor é
-o mesmo, porque `&&` vem antes de `||`, mas o gcc avisa ("suggest parentheses
-around '&&' within '||'"), e com razão: quem lê não precisa lembrar da
-tabela. Resultado: 1900 não, 2000 sim, 2024 sim, 2026 não.
+o mesmo, porque `&&` vem antes de `||`. Mesmo assim o gcc avisa ("suggest
+parentheses around '&&' within '||'"). Mantenha os parênteses: com eles, quem
+lê não precisa lembrar da tabela. Resultado: 1900 não, 2000 sim, 2024 sim,
+2026 não.
 
 </details>
 
@@ -2120,10 +1668,11 @@ truque `x &= x - 1` e teste com `0xF0F0`. Por que o parâmetro precisa ser
 
 <details><summary>Resposta</summary>
 
-`x - 1` apaga o bit 1 mais baixo e liga os zeros à direita dele; o `&` com
+`x - 1` apaga o bit 1 mais baixo e liga os zeros à direita dele. O `&` com
 `x` apaga exatamente esse bit. O laço roda uma vez por bit ligado: `0xF0F0`
-dá **8**. Com `int`, se `x` fosse `INT_MIN`, a conta `x - 1` estouraria, o que é
-comportamento indefinido; com `unsigned`, a conta dá a volta e está definida.
+dá **8**. Com `int`, se `x` fosse `INT_MIN`, a conta `x - 1` estouraria, e
+isso é comportamento indefinido. Com `unsigned`, a conta dá a volta e está
+definida.
 
 </details>
 
@@ -2133,8 +1682,8 @@ que caíram. Teste `girar(0x80000001, 1)` e `girar(x, 0)`.
 
 <details><summary>Resposta</summary>
 
-`(x << n) | (x >> (32 - n))`, mas com cuidado: com `n = 0`, o `x >> 32`
-desloca pela largura inteira do tipo, o que é comportamento indefinido (o
+`(x << n) | (x >> (32 - n))`, mas com um cuidado. Com `n = 0`, o `x >> 32`
+desloca pela largura inteira do tipo, e isso é comportamento indefinido (o
 UBSan acusa). Faça `n &= 31;` e, se `n == 0`, devolva `x`. `girar(0x80000001,
 1)` dá **0x00000003**: o bit 31 voltou como bit 0.
 
@@ -2148,8 +1697,8 @@ modulo(int x)` que funcione para qualquer `int`, inclusive `INT_MIN`.
 
 `x < 0 ? 0u - (unsigned)x : (unsigned)x`. A conversão `(unsigned)x` é sempre
 definida (soma 2³² ao negativo), e a subtração sem sinal também. Para
-`INT_MIN`, `(unsigned)x` é 2147483648, e `0u - 2147483648u` dá **2147483648**,
-o valor certo, agora num tipo que comporta.
+`INT_MIN`, `(unsigned)x` é 2147483648, e `0u - 2147483648u` dá **2147483648**.
+É o valor certo, agora num tipo em que ele cabe.
 
 </details>
 
@@ -2161,9 +1710,9 @@ corretas da média.
 
 `a + b` passa de `UINT_MAX` e dá a volta. Versão 1: `a + (b - a) / 2`, com
 `a <= b` (a diferença nunca estoura). Versão 2, sem exigir ordem:
-`(a & b) + ((a ^ b) >> 1)`: os bits comuns contam inteiros, os diferentes
-contam pela metade. As duas dão **4000000001**. É o mesmo erro clássico do
-`meio = (ini + fim) / 2` da busca binária.
+`(a & b) + ((a ^ b) >> 1)`. Nela, os bits iguais nos dois números contam
+inteiros e os bits diferentes contam pela metade. As duas dão **4000000001**.
+É o mesmo erro do `meio = (ini + fim) / 2` da busca binária.
 
 </details>
 
@@ -2173,11 +1722,11 @@ esquerda. Mostre o resultado para 3 x 4.
 
 <details><summary>Resposta</summary>
 
-Guarde quatro limites (cima, baixo, esquerda, direita) e ande: a linha de
-cima para a direita, a coluna da direita para baixo, a linha de baixo para a
-esquerda, a coluna da esquerda para cima, fechando um limite a cada lado.
-Pare quando o contador passar de `l * c`. Para 3 x 4: `1 2 3 4` / `10 11 12
-5` / `9 8 7 6`. Confira `l` e `c` antes de criar o VLA.
+Guarde quatro limites (cima, baixo, esquerda, direita) e ande nesta ordem: a
+linha de cima para a direita, a coluna da direita para baixo, a linha de baixo
+para a esquerda, a coluna da esquerda para cima. Depois de cada lado, feche o
+limite dele. Pare quando o contador passar de `l * c`. Para 3 x 4: `1 2 3 4` /
+`10 11 12 5` / `9 8 7 6`. Confira `l` e `c` antes de criar o VLA.
 
 </details>
 
@@ -2188,9 +1737,9 @@ mostre a linha 10 do triângulo de Pascal.
 
 `t[i][0] = t[i][i] = 1` e, no meio, `t[i][j] = t[i - 1][j - 1] + t[i -
 1][j]`. A linha 10 (contando a primeira como 0) é **1 10 45 120 210 252 210
-120 45 10 1**. Com `n = 30`, o VLA tem 30 × 30 × 8 = 7200 bytes, tranquilo
-na pilha. Use `long long`: os valores do meio passam de `INT_MAX` perto da
-linha 34.
+120 45 10 1**. Com `n = 30`, o VLA tem 30 × 30 × 8 = 7200 bytes, que cabem
+com folga na pilha. Use `long long`, porque os valores do meio passam de
+`INT_MAX` perto da linha 34.
 
 </details>
 
@@ -2201,8 +1750,8 @@ compare.
 <details><summary>Resposta</summary>
 
 Os bits são `11111011`. Como `unsigned char`, valem **251** (= 256 - 5). E
-`~5 + 1` dá -5: é o complemento de dois, a regra que o processador usa para
-negativos. Para mostrar os bits sem armadilha, converta antes:
+`~5 + 1` dá -5. Esse é o complemento de dois, a regra que o processador usa
+para guardar negativos. Para mostrar os bits sem erro, converta antes:
 `unsigned char u = (unsigned char)s;` e desloque `u`, nunca o negativo.
 
 </details>
@@ -2214,11 +1763,11 @@ com -5 e 3.
 
 <details><summary>Resposta</summary>
 
-Não dá para somar e conferir depois: o estouro com sinal já é comportamento
-indefinido. Teste antes: se `b > 0 && a > INT_MAX - b`, estoura para cima; se
-`b < 0 && a < INT_MIN - b`, para baixo. Nenhuma dessas subtrações estoura.
-`somar(INT_MAX, 1, &r)` devolve `false`; `somar(-5, 3, &r)` devolve `true`
-com `r = -2`.
+Você não pode somar e conferir depois, porque o estouro com sinal já é
+comportamento indefinido. Teste antes. Se `b > 0 && a > INT_MAX - b`, a soma
+estoura para cima. Se `b < 0 && a < INT_MIN - b`, estoura para baixo. Nenhuma
+dessas subtrações estoura. `somar(INT_MAX, 1, &r)` devolve `false`.
+`somar(-5, 3, &r)` devolve `true` com `r = -2`.
 
 </details>
 
@@ -2235,8 +1784,8 @@ Questões reais do POSCOMP (SBC) sobre este módulo. O enunciado está no cadern
 
 Questões de múltipla escolha, como as da prova do PPGI. Resolva no papel,
 marque a letra e só então abra o gabarito. Os trechos de código estão dentro
-de um `main` com `#include <stdio.h>`; foram compilados e rodados no gcc (os
-que geram aviso, também: o aviso não impede de rodar).
+de um `main` com `#include <stdio.h>`. Todos foram compilados e rodados no
+gcc, inclusive os que geram aviso: o aviso não impede o programa de rodar.
 
 **1.** O que o trecho abaixo mostra?
 
@@ -2254,9 +1803,9 @@ printf("%d", r);
 
 <details><summary>Gabarito</summary>
 
-**(A).** O `?:` tem precedência menor que `+` e `>`: a expressão é
-`((a + b) > 12) ? 1 : (0 + 100)`. Como 15 > 12, vale 1. O `+ 100` faz parte
-só do ramo do "senão". Veja 0170.
+**(A).** O `?:` tem precedência menor que `+` e `>`. Por isso a expressão é
+`((a + b) > 12) ? 1 : (0 + 100)`. Como 15 > 12, ela vale 1. O `+ 100` faz
+parte só do ramo do "senão". Veja 0170.
 
 </details>
 
@@ -2276,9 +1825,9 @@ else printf("impar");
 
 <details><summary>Gabarito</summary>
 
-**(B).** O `==` vem antes do `&`: a condição é `x & (1 == 0)`, isto é,
-`6 & 0`, que é 0. Cai no `else`, mesmo com 6 sendo par. Compila (com um
-aviso do gcc). O certo é `(x & 1) == 0`. Veja 0170 e 0065.
+**(B).** O `==` vem antes do `&`. Então a condição é `x & (1 == 0)`, isto é,
+`6 & 0`, que é 0. O programa cai no `else`, mesmo com 6 sendo par. Ele compila
+(com um aviso do gcc). O certo é `(x & 1) == 0`. Veja 0170 e 0065.
 
 </details>
 
@@ -2298,8 +1847,8 @@ printf("%s", i < u ? "menor" : "maior");
 
 <details><summary>Gabarito</summary>
 
-**(C).** Pela conversão aritmética usual, o `int` vira `unsigned`: -1 vira
-4294967295, que é maior que 1. A conversão é definida pelo padrão; o gcc
+**(C).** Pela conversão aritmética usual, o `int` vira `unsigned`. O -1 vira
+4294967295, que é maior que 1. A conversão é definida pelo padrão, e o gcc
 avisa com `-Wsign-compare`. Veja 0171.
 
 </details>
@@ -2342,9 +1891,10 @@ printf("%d %d", s, c);
 
 <details><summary>Gabarito</summary>
 
-**(E).** Na soma, `c` sofre promoção inteira e vira `int`: 250 + 10 = 260,
-guardado em `s`, um `int`. Ao guardar de volta em `c`, sobra o resto da
-divisão por 256: 4. Conversão para sem sinal é sempre definida. Veja 0171.
+**(E).** Na soma, `c` passa pela promoção inteira e vira `int`. A conta dá
+250 + 10 = 260, que cabe em `s`, um `int`. Quando o resultado volta para `c`,
+sobra o resto da divisão por 256, que é 4. Conversão para sem sinal é sempre
+definida. Veja 0171.
 
 </details>
 
@@ -2370,11 +1920,12 @@ Marque a alternativa **CORRETA**.
 
 <details><summary>Gabarito</summary>
 
-**(A).** I: `~0x000000F0` é `0xFFFFFF0F`, que como `int` vale -241. Só ao
-guardar de volta num `unsigned char` sobraria o byte `0x0F`. II: é o "cair para o
-próximo caso" do `switch` (fall-through). III é falsa: os membros da `union`
-**compartilham** o mesmo espaço, e o tamanho é o do maior membro (arredondado
-pelo alinhamento): 8 bytes. IV: é a regra do `enum`. Veja 0018, 0063, 0064 e 0171.
+**(A).** I: `~0x000000F0` é `0xFFFFFF0F`, que como `int` vale -241. O byte
+`0x0F` só sobraria se você guardasse o resultado de volta num `unsigned char`.
+II: é o "cair para o próximo caso" do `switch` (fall-through). III é falsa: os
+membros da `union` **dividem** o mesmo espaço, e o tamanho é o do maior membro
+(arredondado pelo alinhamento), 8 bytes. IV: é a regra do `enum`. Veja 0018,
+0063, 0064 e 0171.
 
 </details>
 
@@ -2397,10 +1948,10 @@ Marque a alternativa **CORRETA**.
 
 <details><summary>Gabarito</summary>
 
-**(B).** II: como o tamanho só é conhecido na execução, o `sizeof` também é.
-III: é o que o padrão diz. I é falsa: VLA não aceita inicializador no C17
-(um `memset` ou um laço faz o serviço). IV é falsa: VLA não é ponteiro e não
-avisa falha; quem devolve `NULL` é o `malloc`. Veja 0172.
+**(B).** II: o tamanho só é conhecido na execução, então o `sizeof` também é
+calculado na execução. III: é o que o padrão diz. I é falsa: VLA não aceita
+inicializador no C17 (use um `memset` ou um laço). IV é falsa: VLA não é
+ponteiro e não avisa quando falha. Quem devolve `NULL` é o `malloc`. Veja 0172.
 
 </details>
 
@@ -2438,10 +1989,10 @@ printf("%d %d", i, j);
 
 <details><summary>Gabarito</summary>
 
-**(D).** `i++` vale 0 (o valor antigo) e deixa `i` = 1. Como o lado esquerdo
-do `||` deu falso, o direito roda: `++j` deixa `j` = 1 e vale 1. A condição
+**(D).** `i++` vale 0 (o valor antigo) e deixa `i` = 1. O lado esquerdo do
+`||` deu falso, então o direito roda: `++j` deixa `j` = 1 e vale 1. A condição
 é verdadeira e `i += 10` dá 11. O `||` garante que o lado esquerdo termina,
-`++` incluído, antes do direito. Veja 0170.
+com o `++` incluído, antes de o direito começar. Veja 0170.
 
 </details>
 

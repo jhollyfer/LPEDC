@@ -1,31 +1,31 @@
 ## 0165 · Juntando tudo
 
 Uma loja virtual tem 1000 produtos e recebe 10 mil consultas por dia. Os 20
-produtos da promoção levam 80% delas. Qual estrutura deve guardar o
-catálogo? O módulo e os anteriores deixaram quatro candidatas, cada uma com
-uma promessa diferente, e a pergunta só se responde medindo.
+produtos da promoção levam 80% delas. Você precisa escolher a estrutura que
+guarda o catálogo. Este módulo e os anteriores deixaram quatro candidatas,
+cada uma com uma promessa diferente. Para escolher, você mede.
 
-A **BST** (assunto 0099) busca em tempo proporcional à altura, e a altura
-depende da ordem em que as chaves chegam: chaves embaralhadas dão uma árvore
-baixa, chaves em ordem dão uma árvore que é uma lista. A **AVL** (assunto
-0101) garante altura perto de log₂ n, à custa de rotações a cada inserção. A
-**skip list** (assunto 0163) promete O(log n) esperado, sem rotação nenhuma,
-porque a forma dela vem da moeda e não da ordem de chegada (PUGH, 1990). A
-**lista com mover para a frente** (assunto 0164) custa O(n) no pior caso, mas
-aposta que os itens mais procurados vão ficar no começo.
+A **BST** (assunto 0099) busca em tempo proporcional à altura da árvore. A
+altura depende da ordem em que as chaves chegam: chaves embaralhadas dão uma
+árvore baixa, chaves em ordem dão uma árvore que é uma lista. A **AVL**
+(assunto 0101) garante altura perto de log₂ n e paga por isso com rotações a
+cada inserção. A **skip list** (assunto 0163) promete O(log n) esperado, sem
+rotação nenhuma, porque a forma dela vem da moeda e não da ordem de chegada
+(PUGH, 1990). A **lista com mover para a frente** (assunto 0164) custa O(n)
+no pior caso, mas aposta que os itens mais procurados vão ficar no começo.
 
-Comparar estruturas exige uma medição justa, e justa quer dizer que só a
-estrutura muda. Todas recebem **as mesmas chaves, na mesma ordem**. Todas
-respondem **às mesmas buscas**, sorteadas uma vez e guardadas num vetor. E
-todas usam o mesmo **custo**: o número de chaves que a busca comparou, que
-não depende da máquina. Se uma dessas três coisas variar, a diferença no
-resultado pode vir dela, não da estrutura.
+Para comparar estruturas, a medição tem de ser justa. Justa quer dizer que
+só a estrutura muda. Todas recebem **as mesmas chaves, na mesma ordem**.
+Todas respondem **às mesmas buscas**, sorteadas uma vez e guardadas num
+vetor. E todas usam o mesmo **custo**: o número de chaves que a busca
+comparou, que não depende da máquina. Se uma dessas três coisas variar, a
+diferença no resultado pode vir dela, não da estrutura.
 
-Para o programa que mede não precisar conhecer cada estrutura, elas ficam
-atrás de uma **interface comum**: uma struct de ponteiros para função
-(assunto 0050), uma para cada operação, com a estrutura de dados passada
-como `void *` (assunto 0051), o ponteiro genérico que aponta para qualquer
-coisa (KERNIGHAN; RITCHIE, 1989):
+O programa que mede não precisa conhecer cada estrutura. Elas ficam atrás de
+uma **interface comum**: uma struct de ponteiros para função (assunto 0050),
+um ponteiro para cada operação. A estrutura de dados é passada como `void *`
+(assunto 0051), o ponteiro genérico, que aponta para qualquer coisa
+(KERNIGHAN; RITCHIE, 1989):
 
 ```c
 typedef struct {
@@ -40,27 +40,28 @@ extern const Estrutura CONCORRENTES[NUM_CONCORRENTES];
 ```
 
 Quem mede chama `e->busca(d, chave, &custo)` sem saber o que há do outro
-lado: pode ser uma árvore, uma skip list ou uma lista. Para acrescentar um
-concorrente, basta pôr mais uma struct no vetor `CONCORRENTES`; o teste não
+lado. Pode ser uma árvore, uma skip list ou uma lista. Para acrescentar um
+concorrente, você põe mais uma struct no vetor `CONCORRENTES`. O teste não
 muda.
 
 Essa flexibilidade tem um custo pequeno. `e->busca(d, ...)` é uma
 **chamada indireta**: o programa só descobre qual função chamar na hora,
 lendo o ponteiro. Por isso o compilador em geral não consegue copiar o
 corpo da função no lugar da chamada, e cada busca paga um salto a mais. Esse
-salto não aparece na contagem de chaves comparadas; só um cronômetro o vê.
+salto não entra na contagem de chaves comparadas. Só um cronômetro mostra
+esse tempo.
 
 O resultado da medição confirma a teoria. Com as chaves em ordem crescente,
 como num catálogo exportado de uma planilha ordenada, a BST vira lista e
-passa de 500 comparações por busca. A AVL e a skip list nem percebem a
-diferença entre as duas ordens. A lista com mover para a frente perde: os
-20% de consultas espalhadas pelos outros produtos custam centenas de
-comparações cada. O A329 mostra em que ponto o jogo vira a favor dela.
+passa de 500 comparações por busca. Para a AVL e a skip list, as duas ordens
+dão quase o mesmo custo. A lista com mover para a frente perde: os 20% de
+consultas espalhadas pelos outros produtos custam centenas de comparações
+cada. O A329 mostra a partir de que ponto ela passa a ganhar.
 
 > [!WARNING]
-> Gerar as buscas **dentro** da função que mede estraga a comparação: o
-> sorteio continua de onde parou, e cada concorrente recebe consultas
-> diferentes. Sorteie uma vez, antes, e guarde num vetor.
+> Não gere as buscas **dentro** da função que mede. O sorteio continua de
+> onde parou, e cada concorrente recebe consultas diferentes. Sorteie uma
+> vez, antes, e guarde num vetor.
 
 {{exemplo}}
 
@@ -131,7 +132,7 @@ int main(void) {
 // lista MTF        114.6      114.5
 ```
 
-O laço não sabe quem está medindo: cada volta cria um concorrente, insere,
-busca e mostra o custo médio:
+O laço não sabe qual estrutura está medindo. Cada volta cria um concorrente,
+insere, busca e mostra o custo médio:
 
 {{fluxograma}}

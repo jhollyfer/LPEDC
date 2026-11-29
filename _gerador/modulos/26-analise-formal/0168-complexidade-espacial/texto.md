@@ -1,26 +1,26 @@
 ## 0168 · Complexidade espacial
 
 O motorista de entregas tem a rota do dia anotada numa folha: paradas 12,
-7, 30, 5, 18 e 9. Na volta, quer fazer o caminho ao contrário. Ele pode
-copiar a rota invertida numa folha nova, ou pode trocar os números na
-própria folha: a primeira parada com a última, a segunda com a penúltima, e
-assim por diante, sem gastar papel. Com 6 paradas tanto faz. Com 1 milhão
-de paradas guardadas como `int`, a folha nova pesa 4 MB.
+7, 30, 5, 18 e 9. Na volta, ele quer fazer o caminho ao contrário. Ele pode
+copiar a rota invertida numa folha nova. Ou pode trocar os números na
+própria folha, sem gastar papel: a primeira parada com a última, a segunda
+com a penúltima, e assim por diante. Com 6 paradas, tanto faz. Com 1 milhão
+de paradas guardadas como `int`, a folha nova ocupa 4 MB.
 
-Até aqui a análise contou passos, o **tempo**. A **complexidade espacial**
-conta **memória**: quanto o algoritmo ocupa em função de `n`, medido com as
-mesmas notações O, Ω e Θ (ZIVIANI, 2010, cap. 1). Quase sempre o que
-interessa é o **espaço extra**, também chamado de **espaço auxiliar**: o
+Até aqui a análise contou passos, que são o **tempo**. A **complexidade
+espacial** conta **memória**: quanto o algoritmo ocupa em função de `n`. Ela
+usa as mesmas notações O, Ω e Θ (ZIVIANI, 2010, cap. 1). Quase sempre o que
+interessa é o **espaço extra**, também chamado de **espaço auxiliar**. É o
 que a função usa **além da entrada** que recebeu (LINTZMAYER; MOTA, 2023).
-A rota em si já existe antes da função ser chamada, então não conta.
+A rota já existe antes de a função ser chamada, então ela não conta.
 
-Com essa medida, as duas inversões se separam. Copiar numa folha nova pede
-um vetor auxiliar de `n` posições: espaço extra Θ(n). Trocar as pontas
-pede uma única variável para guardar um valor durante a troca, seja a rota
-de 6 ou de 1 milhão de paradas: espaço extra Θ(1). Um algoritmo que usa só
-um número fixo de variáveis simples, mexendo na própria entrada, se chama
-**in-place**, ou "no lugar" (TENENBAUM; LANGSAM; AUGENSTEIN, 1995,
-cap. 6).
+Com essa medida, as duas inversões ficam diferentes. Copiar numa folha nova
+pede um vetor auxiliar de `n` posições: espaço extra Θ(n). Trocar as pontas
+pede uma única variável, que guarda um valor durante a troca. Isso vale
+para a rota de 6 paradas e para a de 1 milhão: espaço extra Θ(1). Um
+algoritmo é **in-place**, ou "no lugar", quando mexe na própria entrada e
+usa só um número fixo de variáveis simples
+(TENENBAUM; LANGSAM; AUGENSTEIN, 1995, cap. 6).
 
 ```c
 for (int i = 0, j = n - 1; i < j; i++, j--) {
@@ -30,33 +30,34 @@ for (int i = 0, j = n - 1; i < j; i++, j--) {
 }
 ```
 
-O espaço extra aparece em três lugares. O primeiro é
-o mais visível: vetores declarados e blocos pedidos ao `malloc`. Um vetor
-auxiliar de `n` posições é Θ(n); uma matriz `n × n` é Θ(n²).
+O espaço extra aparece em três lugares. O primeiro é o mais fácil de ver:
+vetores declarados e blocos pedidos ao `malloc`. Um vetor auxiliar de `n`
+posições é Θ(n). Uma matriz `n × n` é Θ(n²).
 
-O segundo é a **pilha de chamadas**, e é o que passa despercebido. Cada
-chamada de função que ainda não terminou ocupa um **frame** na pilha, com
-seus parâmetros e variáveis locais (assunto 0031). Numa recursão, os frames
-se acumulam enquanto as chamadas descem. O espaço da recursão é a
-**profundidade máxima**, o maior número de chamadas ativas ao mesmo tempo,
-vezes o tamanho do frame. Não é o total de chamadas feitas ao longo da
-execução (TENENBAUM; LANGSAM; AUGENSTEIN, 1995, cap. 3). A busca binária
-recursiva faz umas `log n` chamadas, uma dentro da outra, e por isso usa
-Θ(log n) de pilha; a versão com laço usa Θ(1).
+O segundo é a **pilha de chamadas**, e é o mais fácil de esquecer. Cada
+chamada de função que ainda não terminou ocupa um **quadro** na pilha (em
+inglês, *frame*), com seus parâmetros e variáveis locais (assunto 0031).
+Numa recursão, os quadros se acumulam enquanto as chamadas descem. O espaço
+da recursão é a **profundidade máxima** vezes o tamanho do quadro. A
+profundidade máxima é o maior número de chamadas ativas ao mesmo tempo. Ela
+não é o total de chamadas feitas ao longo da execução
+(TENENBAUM; LANGSAM; AUGENSTEIN, 1995, cap. 3). A busca binária recursiva
+faz umas `log n` chamadas, uma dentro da outra. Por isso ela usa Θ(log n)
+de pilha. A versão com laço usa Θ(1).
 
 O terceiro são as tabelas criadas para ganhar tempo: a memoização, que
 guarda resultados já calculados, o vetor de contagem do counting sort, a
 tabela hash. Em todos, o algoritmo gasta memória para economizar passos. É
 a troca de **tempo por espaço** (CORMEN et al., 2024).
 
-Cada tipo de memória mora num lugar diferente do processo, com limites
-diferentes. Variáveis locais e frames ficam na **pilha**, que é pequena e
+Cada tipo de memória fica num lugar diferente do processo, com limites
+diferentes. Variáveis locais e quadros ficam na **pilha**, que é pequena e
 tem tamanho fixo: no Linux, `ulimit -s` costuma mostrar 8192 KB. O
 `malloc` usa o **heap**, que pode crescer até o tamanho da RAM. Uma
 variável `static` fica na área de **dados estáticos**, reservada quando o
-programa começa (LINUX MAN-PAGES PROJECT, s.d.). Um `static int grande[1000000]`
-ocupa 4 MB nos dados estáticos; sem o `static`, dentro de uma função,
-seriam 4 MB na pilha, metade do limite.
+programa começa (LINUX MAN-PAGES PROJECT, s.d.). Um
+`static int grande[1000000]` ocupa 4 MB nos dados estáticos. Sem o `static`,
+dentro de uma função, seriam 4 MB na pilha, metade do limite.
 
 A tabela resume tempo e espaço extra dos algoritmos que você já viu:
 
@@ -73,9 +74,9 @@ A tabela resume tempo e espaço extra dos algoritmos que você já viu:
 
 > [!WARNING]
 > Recursão **custa** espaço, mesmo sem vetor. `soma(v, n) = v[n-1] +
-> soma(v, n-1)` tem espaço extra Θ(n): `n` frames empilhados. Com 1 milhão
-> de elementos, a pilha de 8 MB estoura em *segmentation fault*; o laço usa
-> Θ(1). Procure a **profundidade máxima**, não só os `malloc`.
+> soma(v, n-1)` tem espaço extra Θ(n): são `n` quadros empilhados. Com 1
+> milhão de elementos, a pilha de 8 MB estoura em *segmentation fault*. O
+> laço usa Θ(1). Procure a **profundidade máxima**, não só os `malloc`.
 
 {{exemplo}}
 
@@ -145,7 +146,7 @@ int main(void) {
 // bytes extras com 1 milhão: 4000000 e 4
 ```
 
-O `i` anda da esquerda e o `j` da direita até se cruzarem: 3 trocas para 6
-paradas, tempo Θ(n) e espaço extra Θ(1):
+O `i` anda da esquerda e o `j` da direita até se cruzarem. São 3 trocas para
+6 paradas, tempo Θ(n) e espaço extra Θ(1):
 
 {{fluxograma}}

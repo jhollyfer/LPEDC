@@ -1,53 +1,55 @@
 ## 0164 · Listas autoajustáveis
 
 Na cozinha, o sal fica na frente do armário e o cravo, lá no fundo. Ninguém
-planejou isso: cada pote usado volta para a frente, e os mais usados acabam
-sempre à mão. Uma lista pode aprender o mesmo truque.
+planejou isso. Cada pote usado volta para a frente, e os mais usados acabam
+sempre à mão. Uma lista pode fazer o mesmo com os itens mais procurados.
 
-A busca sequencial (assunto 0089) percorre a lista do começo até achar o
-item, então custa a **posição** dele: o primeiro sai com uma comparação, o
-décimo com dez. Se todos os itens fossem procurados com a mesma frequência,
-a ordem não faria diferença. Só que quase nunca é assim. Na agenda do
-celular, meia dúzia de contatos recebe quase todas as ligações. Se esses
-contatos estivessem no começo, a busca média seria muito mais barata.
+A busca sequencial (assunto 0089) passa pela lista do começo até achar o
+item. Por isso ela custa a **posição** do item: o primeiro sai com uma
+comparação, o décimo com dez. Se todos os itens fossem procurados com a
+mesma frequência, a ordem não faria diferença. Quase nunca é assim. Na
+agenda do celular, meia dúzia de contatos recebe quase todas as ligações. Se
+esses contatos estivessem no começo, a busca custaria bem menos em média.
 
-O problema é que ninguém sabe de antemão quem são os favoritos. A **lista
-autoajustável** descobre sozinha: a cada busca bem-sucedida, ela aproxima do
-começo o item achado (TENENBAUM; LANGSAM; AUGENSTEIN, 1995, cap. 7). Isso
-muda o papel da busca, que além de ler a lista passa a escrever nela. A
-regra que decide quanto o item anda se chama **política**, e há três
-clássicas.
+O problema é que ninguém sabe antes quem são os favoritos. A **lista
+autoajustável** descobre sozinha: a cada busca que acha o item, ela traz
+esse item para mais perto do começo
+(TENENBAUM; LANGSAM; AUGENSTEIN, 1995, cap. 7). Com isso a busca muda de
+papel: além de ler a lista, ela passa a escrever nela. A regra que decide
+quanto o item anda se chama **política**. Há três políticas clássicas.
 
 A primeira é **mover para a frente** (em inglês, *move-to-front*): o item
 achado vira o primeiro da lista (CORTÉS, 2015). Ela reage rápido. Se Edu
 passa a receber todas as ligações, depois da primeira ele já está na frente.
-O defeito é o mesmo: um contato procurado uma única vez também pula para a
-frente e empurra os favoritos uma casa para trás.
+O defeito vem da mesma rapidez: um contato procurado uma única vez também
+pula para a frente e empurra os favoritos uma casa para trás.
 
 A segunda é a **transposição**: o item achado troca de lugar com o vizinho
-da frente, o anterior, e anda só uma casa (TENENBAUM; LANGSAM; AUGENSTEIN, 1995, cap. 7).
-Um acesso isolado quase não bagunça a lista. Em compensação, um item que
-ficou popular de repente leva muitas buscas para chegar à frente.
+da frente, o anterior. Ele anda só uma casa
+(TENENBAUM; LANGSAM; AUGENSTEIN, 1995, cap. 7). Um acesso isolado quase não
+bagunça a lista. Por outro lado, um item que ficou popular de repente
+precisa de muitas buscas para chegar à frente.
 
 A terceira é a **contagem**: cada nó guarda quantas vezes foi achado, e a
-lista se mantém em ordem decrescente desse contador. Com o tempo, ela
-converge para a melhor ordem fixa possível, a das frequências reais. O
-preço é um campo a mais em cada nó e o trabalho de reposicionar o item
-quando o contador dele ultrapassa o do vizinho.
+lista fica em ordem decrescente desse contador. Com o tempo, ela chega
+perto da melhor ordem fixa possível, que é a das frequências reais. O preço
+é um campo a mais em cada nó. Também dá trabalho mudar o item de lugar
+quando o contador dele passa o do vizinho.
 
-A estrutura por baixo importa. Mover para a frente combina com **lista
-encadeada**: tirar o nó do lugar e pendurá-lo no início são três
-atribuições de ponteiro, `ant->prox = p->prox`, `p->prox = l->inicio` e
-`l->inicio = p`. Num vetor, levar o décimo item para a frente obriga a
-copiar os nove anteriores uma casa para trás (o A327 conta isso). A
-transposição é a troca de dois vizinhos e serve igualmente bem aos dois.
+A estrutura que guarda a lista faz diferença. Mover para a frente combina
+com **lista encadeada**. Tirar o nó do lugar e colocá-lo no início são três
+atribuições de ponteiro: `ant->prox = p->prox`, `p->prox = l->inicio` e
+`l->inicio = p`. Num vetor, para levar o décimo item para a frente você
+precisa copiar os nove anteriores uma casa para trás (o A327 conta isso). A
+transposição é a troca de dois vizinhos e funciona bem nos dois.
 
-Mover para a frente é simples, e mesmo assim não sai muito caro. Sleator e
-Tarjan provaram que, em qualquer sequência de buscas, ele nunca gasta
-mais que o dobro da melhor ordem fixa, aquela que alguém escolheria
-conhecendo todas as buscas de antemão (SLEATOR; TARJAN, 1985; SZWARCFITER;
-MARKENZON, 2010). Esse tipo de comparação com um adversário que conhece o
-futuro se chama **análise competitiva** (CORMEN et al., 2024).
+Mover para a frente é simples e, mesmo assim, não sai muito caro. Sleator e
+Tarjan provaram que, em qualquer sequência de buscas, ele nunca gasta mais
+que o dobro da melhor ordem fixa. A melhor ordem fixa é a que alguém
+escolheria conhecendo todas as buscas antes de elas acontecerem
+(SLEATOR; TARJAN, 1985; SZWARCFITER; MARKENZON, 2010). Comparar um algoritmo
+com um adversário que conhece o futuro se chama **análise competitiva**
+(CORMEN et al., 2024).
 
 > [!WARNING]
 > Se o nó achado já é o primeiro, `ant` é `NULL` e `ant->prox = p->prox`
@@ -57,7 +59,7 @@ futuro se chama **análise competitiva** (CORMEN et al., 2024).
 {{exemplo}}
 
 Uma agenda com Ana, Bia, Caio, Duda e Edu recebe ligações para Edu, Edu, Caio,
-Edu e Edu. Na terceira, Caio é achado na quarta comparação e vai para a frente;
+Edu e Edu. Na terceira, Caio é achado na quarta comparação e vai para a frente.
 Edu desce para o segundo lugar:
 
 {{ideia}}
@@ -138,6 +140,6 @@ int main(void) {
 ```
 
 Até achar, é a busca de sempre. Depois do "Sim", o nó que não é o primeiro é
-religado no início. O verde é Caio, achado na quarta volta:
+religado no início. O caminho verde é Caio, achado na quarta volta:
 
 {{fluxograma}}

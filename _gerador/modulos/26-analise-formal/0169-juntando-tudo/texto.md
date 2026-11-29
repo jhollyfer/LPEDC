@@ -4,58 +4,60 @@ O fornecedor do sistema de caixa de uma loja de material de construção
 entregou cinco funções que trabalham sobre o vetor de preços, em centavos.
 Cada função veio com uma **ficha de complexidade**: o tempo e o espaço
 extra, cada um com sua classe Θ e o caso a que se refere (ZIVIANI, 2010,
-cap. 1). Fichas assim são promessas. Para conferir uma, você usa tudo o
-que o módulo ensinou: primeiro no papel, depois rodando o código.
+cap. 1). Uma ficha assim é uma promessa. Para conferir uma, você usa tudo
+o que o módulo ensinou: primeiro no papel, depois rodando o código.
 
 O primeiro passo é **ler o código**. Os laços dão a fórmula exata de
-passos, montada com os somatórios do assunto 0167: dois laços com `j < i`
-dão `n(n-1)/2`, por exemplo (CORMEN et al., 2024, apêndice A). O espaço
+passos, montada com os somatórios do assunto 0167. Por exemplo, dois laços
+com `j < i` dão `n(n-1)/2` (CORMEN et al., 2024, apêndice A). O espaço
 extra sai do assunto 0168: procure os vetores auxiliares, os `malloc` e a
 profundidade máxima da recursão. No fim da leitura, você tem duas fórmulas
-por função e uma ficha que acredita ser a certa.
+por função e a ficha que você acha que é a certa.
 
-O segundo passo é **instrumentar** o código, isto é, acrescentar contadores
-que registram o trabalho feito. Um contador de passos vai no laço mais
-interno. Outro soma os bytes pedidos em cada `malloc`. Um terceiro acompanha
-quantos frames estão vivos ao mesmo tempo e guarda o maior valor. O TAD
-`custo.h` reúne os três em variáveis globais: `custo_passos`, `custo_bytes`
-e `custo_prof_max`.
+O segundo passo é **instrumentar** o código, quer dizer, acrescentar
+contadores que registram o trabalho feito. Um contador de passos vai no laço
+mais interno. Outro soma os bytes pedidos em cada `malloc`. Um terceiro
+acompanha quantos quadros da pilha (os *frames*) estão vivos ao mesmo tempo
+e guarda o maior valor. O TAD `custo.h` reúne os três em variáveis globais:
+`custo_passos`, `custo_bytes` e `custo_prof_max`.
 
-Para o contador significar algo, é preciso decidir o que conta como **um
+Para o contador ter sentido, você precisa decidir o que conta como **um
 passo** em cada função. Na soma, um passo é um elemento somado. Na busca
 binária, um elemento olhado. Na função que testa pares, um par testado. No
 merge sort, um elemento copiado durante a intercalação. Na soma recursiva,
-uma chamada. A escolha segue a operação que domina o custo, a que mais se
-repete.
+uma chamada. Escolha sempre a operação que domina o custo, que é a que mais
+se repete.
 
 O terceiro passo é **medir e comparar** com a fórmula. Se a fórmula diz
 `n(n-1)/2` e o contador mostra outro número, a fórmula ou o código está
-errado. Compare o número exato antes de olhar a classe: uma fórmula errada
-pode ter a classe certa e passar despercebida.
+errado. Compare o número exato antes de olhar a classe. Uma fórmula errada
+pode ter a classe certa, e aí você não percebe o erro.
 
 O quarto passo é **dobrar o `n`** e olhar a razão `f(2n) / f(n)`. É a
-versão prática do Θ do assunto 0166: o que importa é como o custo cresce,
-e dobrar a entrada mostra isso sem precisar das constantes (FEOFILOFF,
-2009). Em Θ(n), a razão é 2. Em Θ(n²), ela vai para 4, porque `(2n)² =
+versão prática do Θ do assunto 0166. O que importa é como o custo cresce, e
+dobrar a entrada mostra isso sem precisar das constantes (FEOFILOFF, 2009).
+Em Θ(n), a razão é 2. Em Θ(n²), ela vai para 4, porque `(2n)² =
 4n²`. Em Θ(n log n), fica um pouco acima de 2. Em Θ(log n), o custo não
-multiplica: soma 1, já que `log(2n) = log n + 1`.
+multiplica: ele soma 1, porque `log(2n) = log n + 1`.
 
-Um limite da instrumentação: o `custo_bytes` mede só o **heap**, a memória
-do `malloc`. A pilha não tem um contador de bytes confiável, e por isso só
-se mede em frames. Ferramentas como o AddressSanitizer mudam o tamanho dos
-frames com zonas de proteção, o que reforça a escolha de contar frames.
+A instrumentação tem um limite: o `custo_bytes` mede só o **heap**, a
+memória do `malloc`. A pilha não tem um contador de bytes confiável. Por
+isso ela é medida em quadros. Ferramentas como o AddressSanitizer mudam o
+tamanho dos quadros com zonas de proteção. É mais um motivo para contar
+quadros, e não bytes.
 
 > [!WARNING]
 > A medida vale para a entrada testada. A busca roda no **pior caso** (1
-> centavo, que não está no vetor); com o preço do meio, faz 1 passo. Os
+> centavo, que não está no vetor). Com o preço do meio, ela faz 1 passo. Os
 > pares fazem `n(n-1)/2` testes em **qualquer** entrada. Diga qual caso a
 > entrada representa.
 
 {{exemplo}}
 
 Um fornecedor entregou cinco funções sobre o vetor de preços, cada uma com
-sua ficha. Passos com `n = 1024` e `n = 2048`, razão e espaço extra: em
-vermelho, o que cresce com `n`; em verde, o constante:
+sua ficha. O desenho mostra os passos com `n = 1024` e `n = 2048`, a razão e o
+espaço extra. Em vermelho está o que cresce com `n`. Em verde, o que é
+constante:
 
 {{ideia}}
 
@@ -138,5 +140,5 @@ Lendo a saída de `n = 1024` para `n = 2048`:
 | soma_rec | 1025 → 2049 | × 2 | Θ(n) | 1025 → 2049 | 0 | Θ(n) |
 
 As cinco fichas conferem. A soma e a soma recursiva têm o **mesmo tempo** e
-espaços diferentes: a recursiva empilha um frame por elemento. O merge sort
-usa o vetor auxiliar (Θ(n), que domina) e a pilha (Θ(log n), 12 e 13 frames).
+espaços diferentes: a recursiva empilha um quadro por elemento. O merge sort
+usa o vetor auxiliar (Θ(n), que domina) e a pilha (Θ(log n), 12 e 13 quadros).

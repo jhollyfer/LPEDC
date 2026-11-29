@@ -2,29 +2,29 @@
 
 Um serviço de streaming guarda a nota, de 1 a 5, que cada cliente deu a
 cada filme. São 1 milhão de clientes e 50 mil filmes. Numa matriz `int`
-cheia, isso dá 5 × 10¹⁰ posições de 4 bytes cada: **200 GB**. O detalhe é
-que cada cliente avalia uns 20 filmes, então mais de 99,9% dessas posições
-guardam 0. Quase toda a memória vai para registrar que nada aconteceu.
+cheia, isso dá 5 × 10¹⁰ posições de 4 bytes cada: **200 GB**. Só que cada
+cliente avalia uns 20 filmes. Por isso mais de 99,9% dessas posições guardam
+0. Quase toda a memória é gasta com zeros.
 
-Uma matriz quase toda de zeros se chama **matriz esparsa**, e ela aparece
+Uma matriz quase toda de zeros se chama **matriz esparsa**. Ela aparece
 muito: quem segue quem numa rede social, as ligações de um grafo grande, as
 notas do streaming. A regra para guardá-la é uma só: **zero não se guarda**.
-Só as posições com valor diferente de zero ocupam memória; qualquer posição
+Só as posições com valor diferente de zero ocupam memória. Qualquer posição
 que não está guardada vale 0 (SZWARCFITER; MARKENZON, 2010). É como a lista
 de presença que anota só quem faltou: quem não aparece nela estava lá.
 
 O jeito mais simples de seguir a regra é um vetor de **triplas**
-`(linha, coluna, valor)`, uma para cada valor não nulo, em ordem de linha e
-depois de coluna (CELES; CERQUEIRA; RANGEL, 2004). Uma matriz com
-dois valores na linha 0 e um na linha 3 fica `(0, 1, 4)`, `(0, 6, 5)`,
-`(3, 0, 5)`. O vetor de triplas é ótimo
-para gravar a matriz num arquivo ou para uma matriz que não muda. Mas ele
-sofre com mudança: uma nota nova no meio empurra todas as triplas seguintes
-uma casa para a frente, como inserir num vetor ordenado.
+`(linha, coluna, valor)`. Cada valor diferente de zero vira uma tripla. As
+triplas ficam em ordem de linha e, dentro da linha, em ordem de coluna
+(CELES; CERQUEIRA; RANGEL, 2004). Uma matriz com dois valores na linha 0 e
+um na linha 3 fica `(0, 1, 4)`, `(0, 6, 5)`, `(3, 0, 5)`. O vetor de triplas
+serve bem para gravar a matriz num arquivo ou para uma matriz que não muda.
+Ele é ruim quando a matriz muda. Uma nota nova no meio empurra todas as
+triplas seguintes uma casa para a frente, como ao inserir num vetor ordenado.
 
-Quando a matriz muda o tempo todo, a estrutura certa é a **lista por
-linha**: um vetor de ponteiros, um para cada linha, e em cada um uma lista
-encadeada (módulo 11) com as células daquela linha, em ordem de coluna
+Quando a matriz muda o tempo todo, use a **lista por linha**. Ela é um vetor
+de ponteiros, um para cada linha da matriz. Cada ponteiro aponta para uma
+lista encadeada (módulo 11) com as células daquela linha, em ordem de coluna
 (SZWARCFITER; MARKENZON, 2010). Cada **célula** guarda a coluna, o valor e
 o ponteiro para a próxima célula da mesma linha. Uma linha sem nenhum valor
 é só um ponteiro `NULL`.
@@ -42,36 +42,40 @@ typedef struct {
 } Esparsa;
 ```
 
-Ler `m[i][j]` vira percorrer a lista da linha `i`. Como as células estão em
-ordem de coluna, você para assim que encontrar a coluna `j` ou passar dela.
-Se a célula não apareceu, o valor é 0. O custo depende de
-quantas células a linha tem, não do tamanho da matriz. Ler uma nota do
-cliente que avaliou 20 filmes olha no máximo 20 células, por maior que seja
-o catálogo.
+Para ler `m[i][j]`, você anda pela lista da linha `i`. As células estão em
+ordem de coluna. Então você para assim que encontrar a coluna `j` ou passar
+dela. Se a célula não apareceu, o valor é 0. O custo depende de quantas
+células a linha tem, não do tamanho da matriz. Para ler uma nota do cliente
+que avaliou 20 filmes, você olha no máximo 20 células, por maior que seja o
+catálogo.
 
-Gravar `m[i][j] = v` é uma **inserção ordenada** (assunto 0078): ande na
-linha com dois ponteiros, o anterior e o atual, até a posição da coluna `j`.
-Há uma regra a mais, e ela vem direto do "zero não se guarda". Se a célula
-já existe e o valor novo é 0, a célula sai da lista e é liberada
-(FEOFILOFF, 2009). Assim, gravar cai em um de quatro casos: trocar o valor
-de uma célula que existe, remover a célula quando o valor novo é 0, ignorar
-um 0 gravado numa posição que já era 0, ou criar uma célula nova.
+Gravar `m[i][j] = v` é uma **inserção ordenada** (assunto 0078). Você anda
+na linha com dois ponteiros, o anterior e o atual, até a posição da coluna
+`j`. Há uma regra a mais, que vem de "zero não se guarda": se a célula já
+existe e o valor novo é 0, a célula sai da lista e é liberada
+(FEOFILOFF, 2009). Assim, gravar cai em um de quatro casos:
 
-Falta saber quando a lista compensa. Cada `Celula` ocupa 16 bytes em 64 bits
-(dois `int` e um ponteiro), contra os 4 bytes de um `int` na matriz cheia.
-Então a lista só ganha quando menos de 1/4 das posições têm valor. No
+1. A célula existe e o valor novo não é 0: troque o valor.
+2. A célula existe e o valor novo é 0: remova a célula.
+3. A célula não existe e o valor novo é 0: não faça nada, a posição já vale 0.
+4. A célula não existe e o valor novo não é 0: crie uma célula nova.
+
+A lista por linha só compensa quando a matriz tem poucos valores. Cada
+`Celula` ocupa 16 bytes em 64 bits (dois `int` e um ponteiro). Na matriz
+cheia, cada posição ocupa os 4 bytes de um `int`. A célula custa 4 vezes
+mais, então a lista só ganha quando menos de 1/4 das posições têm valor. No
 streaming, os 2 × 10⁷ valores dão 2 × 10⁷ células de 16 bytes, uns
 **320 MB**, contra os 200 GB da matriz cheia.
 
 > [!WARNING]
-> Se gravar 0 numa célula existente só trocasse o valor, a célula guardaria
-> um 0 e `nao_zeros` mentiria. Toda operação que pode gerar zero (gravar,
-> somar, subtrair) precisa remover a célula.
+> Não troque só o valor quando gravar 0 numa célula que existe. A célula
+> ficaria guardando um 0 e `nao_zeros` ficaria errado. Toda operação que pode
+> gerar zero (gravar, somar, subtrair) precisa remover a célula.
 
 {{exemplo}}
 
 Uma locadora tem 4 clientes (linhas 0 a 3) e 8 filmes (colunas 0 a 7). Chegam
-seis notas e Bruno apaga a dele: das 32 posições, sobram 5 células. A linha de
+seis notas e Bruno apaga a dele. Das 32 posições, sobram 5 células. A linha de
 Carla é `NULL`:
 
 {{ideia}}
@@ -154,6 +158,6 @@ int main(void) {
 ```
 
 `esp_define` cai em um de quatro casos (trocar, remover, ignorar ou criar). O
-verde é Bruno apagando a nota: a coluna 3 existe e o valor novo é 0:
+caminho verde é Bruno apagando a nota: a coluna 3 existe e o valor novo é 0:
 
 {{fluxograma}}

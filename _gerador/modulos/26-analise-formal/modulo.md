@@ -1,8 +1,8 @@
 # Módulo 26 · Notação assintótica, somatórios e espaço
 
-Definições formais de O, Ω e Θ (com `c` e `n₀`), somatórios que contam
-laços e complexidade espacial. Depende dos módulos 10 (eficiência e notação O)
-e 17 (recorrências).
+Este módulo traz as definições formais de O, Ω e Θ (com `c` e `n₀`), os
+somatórios que contam laços e a complexidade espacial. Ele depende dos módulos
+10 (eficiência e notação O) e 17 (recorrências).
 
 ## O que você vai aprender
 
@@ -14,7 +14,7 @@ e 17 (recorrências).
   harmônico e laços dependentes
 - a **complexidade espacial**: espaço extra, **in-place** e pilha da recursão
 - a troca de **tempo por espaço**: tabelas, prefixos e memoização
-- conferir uma ficha de complexidade medindo passos, bytes e frames
+- conferir uma ficha de complexidade medindo passos, bytes e quadros da pilha
 
 ## Antes de começar
 
@@ -22,16 +22,17 @@ Revise contagem de passos e notação O (0071, 0072), pilha de chamadas e
 recursão (0031 a 0033), `malloc` e `free` (0053, 0054), merge sort (0094) e
 recorrências (0114 a 0117).
 
-Faça as contas no papel antes de rodar; depois dobre o `n` e veja se o
-contador acompanha a fórmula. Nos diagramas, verde é o que vale, vermelho o que
-falha ou cresce com `n`, amarelo a virada (o `n₀`) e roxo o trabalho contado.
+Faça as contas no papel antes de rodar. Depois dobre o `n` e veja se o
+contador acompanha a fórmula. Nos diagramas, verde é o que vale, vermelho é o
+que falha ou cresce com `n`, amarelo é a virada (o `n₀`) e roxo é o trabalho
+contado.
 
-`log₂ n` é quantas vezes dá para dividir `n` por 2 até chegar em 1; `ln n` é o
-logaritmo natural (`log` em `<math.h>`).
+`log₂ n` é quantas vezes você consegue dividir `n` por 2 até chegar em 1.
+`ln n` é o logaritmo natural (`log` em `<math.h>`).
 
 O último assunto tem um TAD, `custo.h` e `custo.c`, compilado junto com os
-exemplos da pasta: não use `custo_passos`, `custo_bytes` e `custo_prof_max`
-como nomes de variáveis suas.
+exemplos da pasta. Por isso não use `custo_passos`, `custo_bytes` e
+`custo_prof_max` como nomes de variáveis suas.
 
 {{indice}}
 
@@ -52,9 +53,9 @@ encontre `c₁`, `c₂` e `n₀`.
 <details><summary>Resposta</summary>
 
 Piso: `5n³ + 2n² - 7 ≥ 5n³` quando `2n² ≥ 7`, isto é, `n ≥ 2`. Teto:
-`5n³ + 2n² - 7 ≤ 5n³ + 2n³ = 7n³` para todo `n ≥ 1`. Logo **`c₁ = 5`, `c₂ = 7`
+`5n³ + 2n² - 7 ≤ 5n³ + 2n³ = 7n³` para todo `n ≥ 1`. Então **`c₁ = 5`, `c₂ = 7`
 e `n₀ = 2`**. Confira: `f(2) = 41`, entre `40` e `56`. Com `n = 1`, `f(1) = 0`
-fica abaixo de `5`: por isso o `n₀` não pode ser 1.
+fica abaixo de `5`. Por isso o `n₀` não pode ser 1.
 
 </details>
 
@@ -63,11 +64,12 @@ exponencial passa de `n¹⁰` de vez?
 
 <details><summary>Resposta</summary>
 
-Não é. A razão `2ⁿ / n¹⁰` cresce sem limite: cada passo de `n` multiplica o
-numerador por 2 e o denominador por `((n+1)/n)¹⁰`, que tende a 1. Testando,
-`2ⁿ ≤ n¹⁰` vale de **n = 2** até **n = 58** (`2⁵⁸ ≈ 2,9 · 10¹⁷` contra `58¹⁰ ≈ 4,3 · 10¹⁷`), e
-de **59** em diante a exponencial fica sempre acima. Para conferir, use
-`double` e `pow`: os números passam do `long`.
+Não é. A razão `2ⁿ / n¹⁰` cresce sem limite. Cada vez que `n` aumenta 1, o
+numerador é multiplicado por 2 e o denominador por `((n+1)/n)¹⁰`, que fica
+cada vez mais perto de 1. Testando, `2ⁿ ≤ n¹⁰` vale de **n = 2** até
+**n = 58** (`2⁵⁸ ≈ 2,9 · 10¹⁷` contra `58¹⁰ ≈ 4,3 · 10¹⁷`). De **59** em diante,
+a exponencial fica sempre acima. Para conferir, use `double` e `pow`, porque
+os números passam do `long`.
 
 </details>
 
@@ -77,9 +79,9 @@ de **59** em diante a exponencial fica sempre acima. Para conferir, use
 <details><summary>Resposta</summary>
 
 `2^(n+10) = 1024 · 2ⁿ`: **sim**, com `c = 1024` e `n₀ = 1`. Já
-`2^(2n) = 4ⁿ = 2ⁿ · 2ⁿ`: a razão para `2ⁿ` é o próprio `2ⁿ`, que passa de
-qualquer `c`. **Não**. Somar no expoente multiplica por uma constante;
-multiplicar o expoente muda a base.
+`2^(2n) = 4ⁿ = 2ⁿ · 2ⁿ`: dividindo por `2ⁿ`, sobra o próprio `2ⁿ`, que passa
+de qualquer `c`. **Não**. Somar no expoente multiplica a função por uma
+constante. Multiplicar o expoente muda a base.
 
 </details>
 
@@ -89,10 +91,10 @@ usar a fórmula de Stirling.
 <details><summary>Resposta</summary>
 
 Teto: `n! = 1 · 2 · ... · n ≤ nⁿ`, então `log₂(n!) ≤ n log₂ n`. Piso: os
-`n/2` maiores fatores do `n!` são todos pelo menos `n/2`, então
+`n/2` maiores fatores do `n!` valem todos pelo menos `n/2`. Então
 `n! ≥ (n/2)^(n/2)` e `log₂(n!) ≥ (n/2) log₂(n/2)`, que é pelo menos
-`(n/4) log₂ n` para `n ≥ 4`. **Θ(n log n)**, com `c₁ = 1/4`, `c₂ = 1` e
-`n₀ = 4`. É o limite do assunto 0117 visto pelo outro lado.
+`(n/4) log₂ n` para `n ≥ 4`. O resultado é **Θ(n log n)**, com `c₁ = 1/4`,
+`c₂ = 1` e `n₀ = 4`. É o mesmo limite do assunto 0117, visto pelo outro lado.
 
 </details>
 
@@ -108,7 +110,7 @@ for (int i = 1; i <= n; i *= 2)
 <details><summary>Resposta</summary>
 
 O `i` vale 1, 2, 4, ..., 512 (o próximo, 1024, passa de 1000). A soma
-geométrica dá `1 + 2 + ... + 512 = 1023`. **1023 vezes**, Θ(n), embora sejam
+geométrica dá `1 + 2 + ... + 512 = 1023`. São **1023 vezes**, Θ(n), mesmo com
 dois laços aninhados.
 
 </details>
@@ -125,23 +127,23 @@ for (int i = 1; i <= n; i++)
 
 <details><summary>Resposta</summary>
 
-Para `i` e `j` fixos, o laço de `k` roda `j - i + 1` vezes. Chamando
-`m = n - i + 1`, a soma em `j` dá `1 + 2 + ... + m = m(m+1)/2`, e somando
-em `m` de 1 a `n` sai **`n(n+1)(n+2)/6`**, Θ(n³). Para `n = 10`:
+Para `i` e `j` fixos, o laço de `k` roda `j - i + 1` vezes. Chame
+`m = n - i + 1`. A soma em `j` dá `1 + 2 + ... + m = m(m+1)/2`. Somando isso
+com `m` de 1 a `n`, o total é **`n(n+1)(n+2)/6`**, Θ(n³). Para `n = 10`:
 `10 · 11 · 12 / 6 = 220`. Um programa com contador confirma.
 
 </details>
 
 **7. Quick sort sem pilha funda.** No pior caso, o quick sort recursivo
-empilha `n` frames. Como mudar o código para que a pilha nunca passe de
-uns `log₂ n` frames, sem mudar o tempo?
+empilha `n` quadros. Como mudar o código para que a pilha nunca passe de
+uns `log₂ n` quadros, sem mudar o tempo?
 
 <details><summary>Resposta</summary>
 
 Depois de particionar, faça a chamada recursiva só para o **pedaço
-menor** e trate o pedaço maior com um laço (troque `ini` ou `fim` e volte
-ao começo). Cada frame novo recebe no máximo metade do pedaço do anterior,
-então a profundidade fica **no máximo `log₂ n` + 1**. O tempo no pior caso
+menor**. Trate o pedaço maior com um laço: troque `ini` ou `fim` e volte ao
+começo. Cada quadro novo recebe no máximo metade do pedaço do anterior. Por
+isso a profundidade fica **no máximo `log₂ n` + 1**. O tempo no pior caso
 continua Θ(n²): o truque só muda o espaço.
 
 </details>
@@ -154,9 +156,9 @@ E com listas de adjacência, se houver 200 mil estradas?
 
 A matriz tem `50.000² = 2,5 · 10⁹` posições de 8 bytes: **20 GB**, Θ(n²)
 de espaço. As listas de adjacência guardam cada estrada duas vezes (ida e
-volta): `400 mil` nós com destino, distância e ponteiro, uns 24 bytes
+volta). São `400 mil` nós com destino, distância e ponteiro, uns 24 bytes
 cada, mais o vetor de cabeças: **uns 10 MB**, Θ(n + m). Com poucas
-arestas, a matriz é desperdício (assunto 0109).
+arestas, a matriz desperdiça memória (assunto 0109).
 
 </details>
 
@@ -168,9 +170,9 @@ comparações?
 <details><summary>Resposta</summary>
 
 Presente: em média `(n + 1)/2 = 500,5`. Ausente: sempre `n = 1000`. A média
-ponderada é `0,5 · 500,5 + 0,5 · 1000 = 750,25` comparações. Ainda Θ(n),
-mas com outra constante: o caso médio depende da hipótese sobre as
-entradas, e a hipótese tem que estar escrita.
+ponderada é `0,5 · 500,5 + 0,5 · 1000 = 750,25` comparações. Continua Θ(n),
+mas com outra constante. O caso médio depende do que você supõe sobre as
+entradas, e essa suposição precisa estar escrita.
 
 </details>
 
@@ -187,9 +189,9 @@ for (int i = 1; i <= n; i++)
 
 O laço de dentro passa pelos múltiplos de `i`: `⌊n/i⌋` vezes. Para 12:
 `12 + 6 + 4 + 3 + 2 + 2 + 1 + 1 + 1 + 1 + 1 + 1 = 35`. A soma harmônica
-dá **Θ(n log n)**. De quebra, o `x++` executado para cada par (`i`, `j`)
-conta os divisores de cada `j`: dá para montar a tabela de divisores de 1
-a `n` nesse tempo.
+dá **Θ(n log n)**. Além disso, o `x++` executado para cada par (`i`, `j`)
+conta os divisores de cada `j`. Então, nesse mesmo tempo, você monta a tabela
+de divisores de 1 a `n`.
 
 </details>
 
@@ -222,8 +224,8 @@ abrir o gabarito.
 <details><summary>Gabarito</summary>
 
 **A.** `3n² ≤ f(n) ≤ 4n²` para todo `n ≥ 12`. (C), (D) e (E) pedem um teto
-menor que n², que nenhum `c` sustenta; (B) pede um piso n³, que `f` não
-alcança. Veja 0166.
+menor que n², e nenhum `c` consegue isso. (B) pede um piso n³, e `f` não
+chega lá. Veja 0166.
 
 </details>
 
@@ -267,8 +269,8 @@ for (int i = 1; i < n; i *= 2)
 <details><summary>Gabarito</summary>
 
 **B.** As voltas internas somam `1 + 2 + 4 + ...` até a maior potência de 2
-menor que `n`: uma soma geométrica menor que `2n` (com `n = 1024`, dá 1023).
-Dois laços aninhados não garantem Θ(n log n) nem Θ(n²). Veja 0167.
+menor que `n`. É uma soma geométrica menor que `2n` (com `n = 1024`, dá 1023).
+Ter dois laços aninhados não garante Θ(n log n) nem Θ(n²). Veja 0167.
 
 </details>
 
@@ -291,9 +293,9 @@ O espaço extra usado por `soma(v, n)` é:
 
 <details><summary>Gabarito</summary>
 
-**D.** Ficam `n + 1` frames vivos ao mesmo tempo, cada um de tamanho
-constante. O vetor não é copiado (passa um ponteiro), o que derruba (E).
-Veja 0168.
+**D.** Ficam `n + 1` quadros vivos na pilha ao mesmo tempo, cada um de
+tamanho constante. O vetor não é copiado, porque a função recebe um ponteiro.
+Por isso (E) é falsa. Veja 0168.
 
 </details>
 
@@ -313,9 +315,9 @@ Está correto o que se afirma em:
 
 <details><summary>Gabarito</summary>
 
-**E.** I é a definição de Θ. II: o pior caso faz `n` comparações, logo é
-Θ(n), e portanto Ω(n). III: se `f(n) ≤ c · n`, então `f(n) ≤ c · n²` para
-`n ≥ 1`. O é um teto, e um teto mais alto continua teto. Veja 0166.
+**E.** I é a definição de Θ. II: o pior caso faz `n` comparações, então é
+Θ(n), e por isso também é Ω(n). III: se `f(n) ≤ c · n`, então `f(n) ≤ c · n²`
+para `n ≥ 1`. O é um teto, e um teto mais alto continua sendo teto. Veja 0166.
 
 </details>
 
@@ -337,11 +339,12 @@ Marque a alternativa **CORRETA**.
 
 <details><summary>Gabarito</summary>
 
-**C.** I: o tempo é Θ(n log n) em qualquer entrada, e o espaço soma o
-auxiliar, Θ(n), e a pilha, Θ(log n): o auxiliar domina. II é falsa: o heapsort
-usa Θ(1) de espaço extra, mas **não** é estável (a troca da raiz com o último
-embaralha chaves iguais). III: o pivô nos extremos só tira um elemento por
-nível, e a recorrência vira `T(n) = T(n - 1) + Θ(n)`. Veja 0168 e 0169.
+**C.** I: o tempo é Θ(n log n) em qualquer entrada. O espaço soma o vetor
+auxiliar, Θ(n), e a pilha, Θ(log n), e o auxiliar domina. II é falsa: o
+heapsort usa Θ(1) de espaço extra, mas **não** é estável, porque a troca da
+raiz com o último muda a ordem de chaves iguais. III: com o pivô no extremo,
+cada nível só tira um elemento, e a recorrência vira
+`T(n) = T(n - 1) + Θ(n)`. Veja 0168 e 0169.
 
 </details>
 
@@ -356,7 +359,7 @@ nível, e a recorrência vira `T(n) = T(n - 1) + Θ(n)`. Veja 0168 e 0169.
 
 <details><summary>Gabarito</summary>
 
-**B.** `5n + 40 ≤ 6n` equivale a `n ≥ 40`. O 20 serve para `c = 7` e o 8
+**B.** `5n + 40 ≤ 6n` é o mesmo que `n ≥ 40`. O 20 serve para `c = 7` e o 8
 para `c = 10`: quanto maior o `c`, menor o `n₀`. Veja 0166 (exercício E991).
 
 </details>
@@ -379,8 +382,8 @@ para i de 0 até n - 1 faça
 
 <details><summary>Gabarito</summary>
 
-**A.** Cada execução corresponde a um trio `i < j < k` de `{0, ..., 5}`:
-`C(6, 3) = n(n-1)(n-2)/6 = 20`. O 216 seria `n³`, com os três laços
+**A.** Cada execução é um trio `i < j < k` tirado de `{0, ..., 5}`. O número
+de trios é `C(6, 3) = n(n-1)(n-2)/6 = 20`. O 216 seria `n³`, com os três laços
 independentes. Veja 0167 (exercício E999).
 
 </details>
@@ -395,9 +398,9 @@ independentes. Veja 0167 (exercício E999).
 
 <details><summary>Gabarito</summary>
 
-**E.** `4ⁿ / 2ⁿ = 2ⁿ` cresce sem limite: nenhum `c` serve. Em (A) a razão é
-2; em (B), `log₂(n²) = 2 log₂ n`; em (C), `log n ≤ n`; em (D), `c = 105`
-com `n₀ = 1`. Veja 0166 (exemplo A332).
+**E.** `4ⁿ / 2ⁿ = 2ⁿ` cresce sem limite, então nenhum `c` serve. Em (A) a
+razão é 2. Em (B), `log₂(n²) = 2 log₂ n`. Em (C), `log n ≤ n`. Em (D), serve
+`c = 105` com `n₀ = 1`. Veja 0166 (exemplo A332).
 
 </details>
 
@@ -414,7 +417,7 @@ O número médio de comparações é:
 <details><summary>Gabarito</summary>
 
 **D.** Na posição `i` (contando de 1), a busca faz `i` comparações. A média
-é `(1 + 2 + ... + 99) / 99 = (n + 1)/2 = 50`. (A) é o melhor caso e (E), o
+é `(1 + 2 + ... + 99) / 99 = (n + 1)/2 = 50`. (A) é o melhor caso e (E) é o
 pior. Veja 0166 (exemplo A331).
 
 </details>
@@ -436,7 +439,7 @@ Considerando-se para cada algoritmo o pior cenário possível em termos de uso d
 
 <details><summary>Gabarito</summary>
 
-**E.** Só seleção, inserção e heapsort usam espaço extra O(1) no pior caso. O mergesort precisa de um vetor auxiliar de tamanho n, e a pilha de recursão do quicksort chega a O(n) no pior caso. Como toda alternativa de A a D traz um dos dois, sobra a E. Assunto 0168.
+**E.** Só seleção, inserção e heapsort usam espaço extra O(1) no pior caso. O mergesort precisa de um vetor auxiliar de tamanho n. A pilha de recursão do quicksort chega a O(n) no pior caso. Toda alternativa de A a D traz um dos dois, então sobra a E. Assunto 0168.
 
 </details>
 

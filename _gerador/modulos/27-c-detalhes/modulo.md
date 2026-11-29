@@ -1,9 +1,9 @@
 # Módulo 27 · Detalhes de C que caem em prova
 
-Regras do C que a prova explora com código curto: precedência e ordem de
-avaliação, mistura de inteiros com e sem sinal (por que `-1 > 0u` é
-verdadeiro) e o vetor de tamanho variável (VLA). Relê os módulos 01 a 08 com
-mais rigor.
+Este módulo traz regras do C que a prova cobra com código curto: precedência
+e ordem de avaliação, mistura de inteiros com e sem sinal (por que `-1 > 0u` é
+verdadeiro) e o vetor de tamanho variável (VLA). Ele revê os módulos 01 a 08
+com mais rigor.
 
 ## O que você vai aprender
 
@@ -16,13 +16,13 @@ mais rigor.
 
 ## Antes de começar
 
-Usa os operadores dos módulos 01 e 02, os bits e máscaras do assunto 0065, struct e
-enum do módulo 08 e `malloc`/`free` do módulo 07. Prepara os módulos 28 e 29,
-que reusam máscaras e inteiros sem sinal.
+Este módulo usa os operadores dos módulos 01 e 02, os bits e máscaras do
+assunto 0065, struct e enum do módulo 08 e `malloc`/`free` do módulo 07. Ele
+prepara os módulos 28 e 29, que usam de novo máscaras e inteiros sem sinal.
 
 Os valores dos comentários são de um PC de 64 bits com Linux e gcc: `int` e
-`unsigned` com 4 bytes, `long` e `size_t` com 8. Compile com `-Wall -Wextra`:
-os avisos pegam vários erros do módulo.
+`unsigned` com 4 bytes, `long` e `size_t` com 8. Compile com `-Wall -Wextra`,
+porque os avisos pegam vários erros do módulo.
 
 {{indice}}
 
@@ -44,11 +44,15 @@ jeito que o C agrupa: `2 + 3 * 4 % 5`, `1 << (2 + 1)`, `(5 & 3) | 8`,
 
 <details><summary>Resposta</summary>
 
-4, 8, 9, 5, 2, -1, 0 e 15. Os que mais enganam: `%` está no nível do `*`,
-então `3 * 4 % 5` é `(3 * 4) % 5` = 2; `7 > 3 > 1` compara o **resultado**
-de `7 > 3` (que é 1) com 1, e dá 0; `-3 % 2` é -1, porque o resto tem o sinal
-do dividendo; e `~0u >> 28` desloca 32 bits ligados e sobram 4: 15.
-Algumas dessas, sem os parênteses, fazem o gcc avisar: deixe os parênteses.
+4, 8, 9, 5, 2, -1, 0 e 15. Os que mais enganam:
+
+- `%` está no nível do `*`, então `3 * 4 % 5` é `(3 * 4) % 5` = 2;
+- `7 > 3 > 1` compara o **resultado** de `7 > 3` (que é 1) com 1, e dá 0;
+- `-3 % 2` é -1, porque o resto tem o sinal do dividendo;
+- `~0u >> 28` desloca 32 bits ligados e sobram 4, que valem 15.
+
+Algumas dessas expressões, sem os parênteses, fazem o gcc avisar. Deixe os
+parênteses.
 
 </details>
 
@@ -58,9 +62,10 @@ expressão só e teste com 1900, 2000, 2024 e 2026.
 <details><summary>Resposta</summary>
 
 `(a % 4 == 0 && a % 100 != 0) || a % 400 == 0`. Sem os parênteses o valor é
-o mesmo, porque `&&` vem antes de `||`, mas o gcc avisa ("suggest parentheses
-around '&&' within '||'"), e com razão: quem lê não precisa lembrar da
-tabela. Resultado: 1900 não, 2000 sim, 2024 sim, 2026 não.
+o mesmo, porque `&&` vem antes de `||`. Mesmo assim o gcc avisa ("suggest
+parentheses around '&&' within '||'"). Mantenha os parênteses: com eles, quem
+lê não precisa lembrar da tabela. Resultado: 1900 não, 2000 sim, 2024 sim,
+2026 não.
 
 </details>
 
@@ -70,10 +75,11 @@ truque `x &= x - 1` e teste com `0xF0F0`. Por que o parâmetro precisa ser
 
 <details><summary>Resposta</summary>
 
-`x - 1` apaga o bit 1 mais baixo e liga os zeros à direita dele; o `&` com
+`x - 1` apaga o bit 1 mais baixo e liga os zeros à direita dele. O `&` com
 `x` apaga exatamente esse bit. O laço roda uma vez por bit ligado: `0xF0F0`
-dá **8**. Com `int`, se `x` fosse `INT_MIN`, a conta `x - 1` estouraria, o que é
-comportamento indefinido; com `unsigned`, a conta dá a volta e está definida.
+dá **8**. Com `int`, se `x` fosse `INT_MIN`, a conta `x - 1` estouraria, e
+isso é comportamento indefinido. Com `unsigned`, a conta dá a volta e está
+definida.
 
 </details>
 
@@ -83,8 +89,8 @@ que caíram. Teste `girar(0x80000001, 1)` e `girar(x, 0)`.
 
 <details><summary>Resposta</summary>
 
-`(x << n) | (x >> (32 - n))`, mas com cuidado: com `n = 0`, o `x >> 32`
-desloca pela largura inteira do tipo, o que é comportamento indefinido (o
+`(x << n) | (x >> (32 - n))`, mas com um cuidado. Com `n = 0`, o `x >> 32`
+desloca pela largura inteira do tipo, e isso é comportamento indefinido (o
 UBSan acusa). Faça `n &= 31;` e, se `n == 0`, devolva `x`. `girar(0x80000001,
 1)` dá **0x00000003**: o bit 31 voltou como bit 0.
 
@@ -98,8 +104,8 @@ modulo(int x)` que funcione para qualquer `int`, inclusive `INT_MIN`.
 
 `x < 0 ? 0u - (unsigned)x : (unsigned)x`. A conversão `(unsigned)x` é sempre
 definida (soma 2³² ao negativo), e a subtração sem sinal também. Para
-`INT_MIN`, `(unsigned)x` é 2147483648, e `0u - 2147483648u` dá **2147483648**,
-o valor certo, agora num tipo que comporta.
+`INT_MIN`, `(unsigned)x` é 2147483648, e `0u - 2147483648u` dá **2147483648**.
+É o valor certo, agora num tipo em que ele cabe.
 
 </details>
 
@@ -111,9 +117,9 @@ corretas da média.
 
 `a + b` passa de `UINT_MAX` e dá a volta. Versão 1: `a + (b - a) / 2`, com
 `a <= b` (a diferença nunca estoura). Versão 2, sem exigir ordem:
-`(a & b) + ((a ^ b) >> 1)`: os bits comuns contam inteiros, os diferentes
-contam pela metade. As duas dão **4000000001**. É o mesmo erro clássico do
-`meio = (ini + fim) / 2` da busca binária.
+`(a & b) + ((a ^ b) >> 1)`. Nela, os bits iguais nos dois números contam
+inteiros e os bits diferentes contam pela metade. As duas dão **4000000001**.
+É o mesmo erro do `meio = (ini + fim) / 2` da busca binária.
 
 </details>
 
@@ -123,11 +129,11 @@ esquerda. Mostre o resultado para 3 x 4.
 
 <details><summary>Resposta</summary>
 
-Guarde quatro limites (cima, baixo, esquerda, direita) e ande: a linha de
-cima para a direita, a coluna da direita para baixo, a linha de baixo para a
-esquerda, a coluna da esquerda para cima, fechando um limite a cada lado.
-Pare quando o contador passar de `l * c`. Para 3 x 4: `1 2 3 4` / `10 11 12
-5` / `9 8 7 6`. Confira `l` e `c` antes de criar o VLA.
+Guarde quatro limites (cima, baixo, esquerda, direita) e ande nesta ordem: a
+linha de cima para a direita, a coluna da direita para baixo, a linha de baixo
+para a esquerda, a coluna da esquerda para cima. Depois de cada lado, feche o
+limite dele. Pare quando o contador passar de `l * c`. Para 3 x 4: `1 2 3 4` /
+`10 11 12 5` / `9 8 7 6`. Confira `l` e `c` antes de criar o VLA.
 
 </details>
 
@@ -138,9 +144,9 @@ mostre a linha 10 do triângulo de Pascal.
 
 `t[i][0] = t[i][i] = 1` e, no meio, `t[i][j] = t[i - 1][j - 1] + t[i -
 1][j]`. A linha 10 (contando a primeira como 0) é **1 10 45 120 210 252 210
-120 45 10 1**. Com `n = 30`, o VLA tem 30 × 30 × 8 = 7200 bytes, tranquilo
-na pilha. Use `long long`: os valores do meio passam de `INT_MAX` perto da
-linha 34.
+120 45 10 1**. Com `n = 30`, o VLA tem 30 × 30 × 8 = 7200 bytes, que cabem
+com folga na pilha. Use `long long`, porque os valores do meio passam de
+`INT_MAX` perto da linha 34.
 
 </details>
 
@@ -151,8 +157,8 @@ compare.
 <details><summary>Resposta</summary>
 
 Os bits são `11111011`. Como `unsigned char`, valem **251** (= 256 - 5). E
-`~5 + 1` dá -5: é o complemento de dois, a regra que o processador usa para
-negativos. Para mostrar os bits sem armadilha, converta antes:
+`~5 + 1` dá -5. Esse é o complemento de dois, a regra que o processador usa
+para guardar negativos. Para mostrar os bits sem erro, converta antes:
 `unsigned char u = (unsigned char)s;` e desloque `u`, nunca o negativo.
 
 </details>
@@ -164,11 +170,11 @@ com -5 e 3.
 
 <details><summary>Resposta</summary>
 
-Não dá para somar e conferir depois: o estouro com sinal já é comportamento
-indefinido. Teste antes: se `b > 0 && a > INT_MAX - b`, estoura para cima; se
-`b < 0 && a < INT_MIN - b`, para baixo. Nenhuma dessas subtrações estoura.
-`somar(INT_MAX, 1, &r)` devolve `false`; `somar(-5, 3, &r)` devolve `true`
-com `r = -2`.
+Você não pode somar e conferir depois, porque o estouro com sinal já é
+comportamento indefinido. Teste antes. Se `b > 0 && a > INT_MAX - b`, a soma
+estoura para cima. Se `b < 0 && a < INT_MIN - b`, estoura para baixo. Nenhuma
+dessas subtrações estoura. `somar(INT_MAX, 1, &r)` devolve `false`.
+`somar(-5, 3, &r)` devolve `true` com `r = -2`.
 
 </details>
 
@@ -186,8 +192,8 @@ Questões reais do POSCOMP (SBC) sobre este módulo. O enunciado está no cadern
 
 Questões de múltipla escolha, como as da prova do PPGI. Resolva no papel,
 marque a letra e só então abra o gabarito. Os trechos de código estão dentro
-de um `main` com `#include <stdio.h>`; foram compilados e rodados no gcc (os
-que geram aviso, também: o aviso não impede de rodar).
+de um `main` com `#include <stdio.h>`. Todos foram compilados e rodados no
+gcc, inclusive os que geram aviso: o aviso não impede o programa de rodar.
 
 **1.** O que o trecho abaixo mostra?
 
@@ -205,9 +211,9 @@ printf("%d", r);
 
 <details><summary>Gabarito</summary>
 
-**(A).** O `?:` tem precedência menor que `+` e `>`: a expressão é
-`((a + b) > 12) ? 1 : (0 + 100)`. Como 15 > 12, vale 1. O `+ 100` faz parte
-só do ramo do "senão". Veja 0170.
+**(A).** O `?:` tem precedência menor que `+` e `>`. Por isso a expressão é
+`((a + b) > 12) ? 1 : (0 + 100)`. Como 15 > 12, ela vale 1. O `+ 100` faz
+parte só do ramo do "senão". Veja 0170.
 
 </details>
 
@@ -227,9 +233,9 @@ else printf("impar");
 
 <details><summary>Gabarito</summary>
 
-**(B).** O `==` vem antes do `&`: a condição é `x & (1 == 0)`, isto é,
-`6 & 0`, que é 0. Cai no `else`, mesmo com 6 sendo par. Compila (com um
-aviso do gcc). O certo é `(x & 1) == 0`. Veja 0170 e 0065.
+**(B).** O `==` vem antes do `&`. Então a condição é `x & (1 == 0)`, isto é,
+`6 & 0`, que é 0. O programa cai no `else`, mesmo com 6 sendo par. Ele compila
+(com um aviso do gcc). O certo é `(x & 1) == 0`. Veja 0170 e 0065.
 
 </details>
 
@@ -249,8 +255,8 @@ printf("%s", i < u ? "menor" : "maior");
 
 <details><summary>Gabarito</summary>
 
-**(C).** Pela conversão aritmética usual, o `int` vira `unsigned`: -1 vira
-4294967295, que é maior que 1. A conversão é definida pelo padrão; o gcc
+**(C).** Pela conversão aritmética usual, o `int` vira `unsigned`. O -1 vira
+4294967295, que é maior que 1. A conversão é definida pelo padrão, e o gcc
 avisa com `-Wsign-compare`. Veja 0171.
 
 </details>
@@ -293,9 +299,10 @@ printf("%d %d", s, c);
 
 <details><summary>Gabarito</summary>
 
-**(E).** Na soma, `c` sofre promoção inteira e vira `int`: 250 + 10 = 260,
-guardado em `s`, um `int`. Ao guardar de volta em `c`, sobra o resto da
-divisão por 256: 4. Conversão para sem sinal é sempre definida. Veja 0171.
+**(E).** Na soma, `c` passa pela promoção inteira e vira `int`. A conta dá
+250 + 10 = 260, que cabe em `s`, um `int`. Quando o resultado volta para `c`,
+sobra o resto da divisão por 256, que é 4. Conversão para sem sinal é sempre
+definida. Veja 0171.
 
 </details>
 
@@ -321,11 +328,12 @@ Marque a alternativa **CORRETA**.
 
 <details><summary>Gabarito</summary>
 
-**(A).** I: `~0x000000F0` é `0xFFFFFF0F`, que como `int` vale -241. Só ao
-guardar de volta num `unsigned char` sobraria o byte `0x0F`. II: é o "cair para o
-próximo caso" do `switch` (fall-through). III é falsa: os membros da `union`
-**compartilham** o mesmo espaço, e o tamanho é o do maior membro (arredondado
-pelo alinhamento): 8 bytes. IV: é a regra do `enum`. Veja 0018, 0063, 0064 e 0171.
+**(A).** I: `~0x000000F0` é `0xFFFFFF0F`, que como `int` vale -241. O byte
+`0x0F` só sobraria se você guardasse o resultado de volta num `unsigned char`.
+II: é o "cair para o próximo caso" do `switch` (fall-through). III é falsa: os
+membros da `union` **dividem** o mesmo espaço, e o tamanho é o do maior membro
+(arredondado pelo alinhamento), 8 bytes. IV: é a regra do `enum`. Veja 0018,
+0063, 0064 e 0171.
 
 </details>
 
@@ -348,10 +356,10 @@ Marque a alternativa **CORRETA**.
 
 <details><summary>Gabarito</summary>
 
-**(B).** II: como o tamanho só é conhecido na execução, o `sizeof` também é.
-III: é o que o padrão diz. I é falsa: VLA não aceita inicializador no C17
-(um `memset` ou um laço faz o serviço). IV é falsa: VLA não é ponteiro e não
-avisa falha; quem devolve `NULL` é o `malloc`. Veja 0172.
+**(B).** II: o tamanho só é conhecido na execução, então o `sizeof` também é
+calculado na execução. III: é o que o padrão diz. I é falsa: VLA não aceita
+inicializador no C17 (use um `memset` ou um laço). IV é falsa: VLA não é
+ponteiro e não avisa quando falha. Quem devolve `NULL` é o `malloc`. Veja 0172.
 
 </details>
 
@@ -389,10 +397,10 @@ printf("%d %d", i, j);
 
 <details><summary>Gabarito</summary>
 
-**(D).** `i++` vale 0 (o valor antigo) e deixa `i` = 1. Como o lado esquerdo
-do `||` deu falso, o direito roda: `++j` deixa `j` = 1 e vale 1. A condição
+**(D).** `i++` vale 0 (o valor antigo) e deixa `i` = 1. O lado esquerdo do
+`||` deu falso, então o direito roda: `++j` deixa `j` = 1 e vale 1. A condição
 é verdadeira e `i += 10` dá 11. O `||` garante que o lado esquerdo termina,
-`++` incluído, antes do direito. Veja 0170.
+com o `++` incluído, antes de o direito começar. Veja 0170.
 
 </details>
 

@@ -2,48 +2,49 @@
 
 O professor de educação física quer uma planilha de treinos: uma linha por
 aluno, uma coluna por semana. Só que o número de alunos e de semanas só é
-conhecido quando ele digita. Até aqui você tinha duas saídas: declarar uma
-matriz enorme "por garantia", como `int treinos[100][52]`, e usar só um
-canto dela; ou pedir a memória ao `malloc` e cuidar do `free`. O C tem uma
-terceira.
+conhecido quando ele digita. Até aqui você tinha duas saídas. Uma é declarar
+uma matriz enorme "por garantia", como `int treinos[100][52]`, e usar só um
+canto dela. A outra é pedir a memória ao `malloc` e cuidar do `free`. O C
+tem uma terceira.
 
 O **VLA**, sigla de *variable length array* (vetor de tamanho variável), é
-um vetor local cujo tamanho é uma expressão calculada durante a execução,
-e não uma constante conhecida na compilação (ISO/IEC, 2018). Ele entrou na
-linguagem no C99. Com ele, a planilha se declara do tamanho exato:
+um vetor local com tamanho calculado durante a execução. O tamanho é uma
+expressão, e não uma constante conhecida na compilação (ISO/IEC, 2018). Ele
+entrou na linguagem no C99. Com ele, você declara a planilha do tamanho
+exato:
 
 ```c
 int alunos = 3, semanas = 4;          // lidos do teclado, na prática
 int treinos[alunos][semanas];         // 12 int, criados agora
 ```
 
-O VLA mora na **pilha**, como qualquer variável local. Ele é criado quando
+O VLA fica na **pilha**, como qualquer variável local. Ele é criado quando
 a execução chega à declaração e some sozinho no fim do bloco, sem `free`.
-Por morar na pilha e depender de um valor calculado na hora, ele não pode
-ser `static` nem global: essas variáveis existem desde o início do
-programa, antes de qualquer valor ser lido (CPPREFERENCE, s.d.).
+Ele não pode ser `static` nem global, porque fica na pilha e depende de um
+valor calculado na hora. Variáveis `static` e globais existem desde o início
+do programa, antes de qualquer valor ser lido (CPPREFERENCE, s.d.).
 
-Como o tamanho só existe na execução, o `sizeof` de um VLA também é
+O tamanho só existe na execução. Por isso o `sizeof` de um VLA também é
 calculado na execução. Com 3 alunos e 4 semanas, `sizeof treinos` vale
-`alunos * semanas * sizeof(int)`, isto é, `3 * 4 * 4 = 48` bytes (ISO/IEC,
-2018). É uma das poucas situações em que o `sizeof` gera código em vez de
-virar uma constante.
+`alunos * semanas * sizeof(int)`, que dá `3 * 4 * 4 = 48` bytes
+(ISO/IEC, 2018). É uma das poucas situações em que o `sizeof` gera código
+em vez de virar uma constante.
 
 O VLA não aceita inicializador. `int v[n] = {0};` é erro no C17, porque o
 compilador não sabe quantos zeros escrever (CPPREFERENCE, s.d.). Para
 começar com tudo zerado, use um laço depois da declaração.
 
 O uso mais útil do VLA é como **parâmetro** de função. Uma função comum que
-recebe uma matriz precisa saber a largura dela na compilação, e por isso se
-escreve `int m[][4]`: ela só serve para matrizes de 4 colunas. Com VLA, a
-função recebe as dimensões junto com a matriz e serve para qualquer
+recebe uma matriz precisa saber a largura dela na compilação. Por isso você
+escreve `int m[][4]`, e a função só serve para matrizes de 4 colunas. Com
+VLA, a função recebe as dimensões junto com a matriz e serve para qualquer
 tamanho: `void f(int l, int c, int m[l][c])`. A ordem importa: `l` e `c`
-vêm **antes** de `m`, porque o tipo `m[l][c]` usa os dois, e um nome só pode
-ser usado depois de declarado (ISO/IEC, 2018).
+vêm **antes** de `m`. O tipo `m[l][c]` usa os dois, e um nome só pode ser
+usado depois de declarado (ISO/IEC, 2018).
 
 O VLA nem sempre está disponível. Ele era obrigatório no C99 e passou a ser
 **opcional** no C11 e no C17. Um compilador que não oferece VLA define a
-macro `__STDC_NO_VLA__`; o gcc e o clang oferecem, e o compilador da
+macro `__STDC_NO_VLA__`. O gcc e o clang oferecem VLA, e o compilador da
 Microsoft não. Um programa que depende de VLA pode exigir o recurso e
 parar a compilação com uma mensagem clara:
 
@@ -63,8 +64,8 @@ limite da pilha, e `m[i][j]` continua funcionando como numa matriz comum
 > O VLA não avisa quando falha. A pilha do Linux tem uns **8 MB**
 > (`ulimit -s`): `int v[n]` com 3 milhões de `int` pede 12 MB e derruba o
 > programa com *segmentation fault*. Um `n` vindo do usuário pode ser 0,
-> negativo ou gigante. Use VLA só para tamanhos pequenos e conferidos; para
-> o resto, `malloc`, que devolve `NULL`.
+> negativo ou gigante. Use VLA só para tamanhos pequenos e conferidos. Para
+> o resto, use `malloc`, que devolve `NULL` quando falha.
 
 {{exemplo}}
 
@@ -124,7 +125,7 @@ int main(void) {
 // aluno 3: 2 4 1 3  total 10
 ```
 
-No fluxograma, a validação vem **antes** do VLA: depois da declaração não há
-como desistir nem saber se deu certo:
+No fluxograma, a validação vem **antes** do VLA. Depois da declaração, você
+não tem como desistir nem como saber se deu certo:
 
 {{fluxograma}}

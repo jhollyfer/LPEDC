@@ -16,10 +16,11 @@
 > - [ ] Enfrentar os desafios do módulo
 > - [ ] Chefão: resolver as questões de prova do módulo sem consultar
 
-Três estruturas nascidas de um problema específico, quase sempre uma lista
-encadeada com um truque a mais: **matriz esparsa**, **skip list** e **listas
-autoajustáveis**. No fim, BST, AVL, skip list e lista com mover para a frente
-respondem ao mesmo teste. É complemento: não cai direto na prova do PPGI.
+Este módulo traz três estruturas criadas para problemas específicos. Quase
+todas são uma lista encadeada com um truque a mais: **matriz esparsa**,
+**skip list** e **listas autoajustáveis**. No fim, BST, AVL, skip list e lista
+com mover para a frente passam pelo mesmo teste. O módulo é complemento: não
+cai direto na prova do PPGI.
 
 ## O que você vai aprender
 
@@ -40,15 +41,16 @@ sequencial (0089), BST (0099), AVL (0101), ponteiros para função (0050) e
 
 Cada assunto tem um TAD na pasta (`esparsa.h`, `skip.h`, `autolista.h`,
 `bancada.h`). Nos desenhos de lista, o nó verde é o achado, os amarelos são os
-comparados e os cinza, os que a busca nem tocou. Compile junto os `.c` de apoio:
+comparados e os cinza são os que a busca não olhou. Compile junto os `.c` de
+apoio:
 
 ```bash
 gcc ~/LPEDC/material/A325.c ~/LPEDC/material/0163-skip.c -o ~/LPEDC/material/A325 && ~/LPEDC/material/A325
 ```
 
-O **custo** de uma busca é quantas chaves ela comparou, o mesmo em qualquer
-máquina. Os sorteios usam um gerador próprio de uma linha: a mesma semente dá a
-mesma saída.
+O **custo** de uma busca é o número de chaves que ela comparou. Esse número é
+o mesmo em qualquer máquina. Os sorteios usam um gerador próprio, de uma linha.
+Com a mesma semente, a saída é sempre a mesma.
 
 | # | Assunto |
 | --- | --- |
@@ -60,7 +62,7 @@ mesma saída.
 ---
 
 > [!NOTE]
-> Cada assunto é um capítulo: **Conceito** (a explicação), **Exemplos de uso** (programas que compilam sozinhos: rode com o comando abaixo de cada um e compare com a saída no fim do código) e **Exercícios** (cada um é um arquivo em `material/` com o esqueleto, as dicas e o espaço para a resposta; resoluções em `_respostas/25-estruturas-extras/`).
+> Cada assunto tem três partes: **Conceito** (a explicação), **Exemplo** (um programa que compila sozinho: rode e compare com a saída no fim do código) e **Exercícios** (cada um é um arquivo em `material/` com o esqueleto e o espaço para a resposta; resoluções em `_respostas/25-estruturas-extras/`).
 
 ## 0162 · Matriz esparsa
 
@@ -68,29 +70,29 @@ mesma saída.
 
 Um serviço de streaming guarda a nota, de 1 a 5, que cada cliente deu a
 cada filme. São 1 milhão de clientes e 50 mil filmes. Numa matriz `int`
-cheia, isso dá 5 × 10¹⁰ posições de 4 bytes cada: **200 GB**. O detalhe é
-que cada cliente avalia uns 20 filmes, então mais de 99,9% dessas posições
-guardam 0. Quase toda a memória vai para registrar que nada aconteceu.
+cheia, isso dá 5 × 10¹⁰ posições de 4 bytes cada: **200 GB**. Só que cada
+cliente avalia uns 20 filmes. Por isso mais de 99,9% dessas posições guardam
+0. Quase toda a memória é gasta com zeros.
 
-Uma matriz quase toda de zeros se chama **matriz esparsa**, e ela aparece
+Uma matriz quase toda de zeros se chama **matriz esparsa**. Ela aparece
 muito: quem segue quem numa rede social, as ligações de um grafo grande, as
 notas do streaming. A regra para guardá-la é uma só: **zero não se guarda**.
-Só as posições com valor diferente de zero ocupam memória; qualquer posição
+Só as posições com valor diferente de zero ocupam memória. Qualquer posição
 que não está guardada vale 0 (SZWARCFITER; MARKENZON, 2010). É como a lista
 de presença que anota só quem faltou: quem não aparece nela estava lá.
 
 O jeito mais simples de seguir a regra é um vetor de **triplas**
-`(linha, coluna, valor)`, uma para cada valor não nulo, em ordem de linha e
-depois de coluna (CELES; CERQUEIRA; RANGEL, 2004). Uma matriz com
-dois valores na linha 0 e um na linha 3 fica `(0, 1, 4)`, `(0, 6, 5)`,
-`(3, 0, 5)`. O vetor de triplas é ótimo
-para gravar a matriz num arquivo ou para uma matriz que não muda. Mas ele
-sofre com mudança: uma nota nova no meio empurra todas as triplas seguintes
-uma casa para a frente, como inserir num vetor ordenado.
+`(linha, coluna, valor)`. Cada valor diferente de zero vira uma tripla. As
+triplas ficam em ordem de linha e, dentro da linha, em ordem de coluna
+(CELES; CERQUEIRA; RANGEL, 2004). Uma matriz com dois valores na linha 0 e
+um na linha 3 fica `(0, 1, 4)`, `(0, 6, 5)`, `(3, 0, 5)`. O vetor de triplas
+serve bem para gravar a matriz num arquivo ou para uma matriz que não muda.
+Ele é ruim quando a matriz muda. Uma nota nova no meio empurra todas as
+triplas seguintes uma casa para a frente, como ao inserir num vetor ordenado.
 
-Quando a matriz muda o tempo todo, a estrutura certa é a **lista por
-linha**: um vetor de ponteiros, um para cada linha, e em cada um uma lista
-encadeada (módulo 11) com as células daquela linha, em ordem de coluna
+Quando a matriz muda o tempo todo, use a **lista por linha**. Ela é um vetor
+de ponteiros, um para cada linha da matriz. Cada ponteiro aponta para uma
+lista encadeada (módulo 11) com as células daquela linha, em ordem de coluna
 (SZWARCFITER; MARKENZON, 2010). Cada **célula** guarda a coluna, o valor e
 o ponteiro para a próxima célula da mesma linha. Uma linha sem nenhum valor
 é só um ponteiro `NULL`.
@@ -108,36 +110,40 @@ typedef struct {
 } Esparsa;
 ```
 
-Ler `m[i][j]` vira percorrer a lista da linha `i`. Como as células estão em
-ordem de coluna, você para assim que encontrar a coluna `j` ou passar dela.
-Se a célula não apareceu, o valor é 0. O custo depende de
-quantas células a linha tem, não do tamanho da matriz. Ler uma nota do
-cliente que avaliou 20 filmes olha no máximo 20 células, por maior que seja
-o catálogo.
+Para ler `m[i][j]`, você anda pela lista da linha `i`. As células estão em
+ordem de coluna. Então você para assim que encontrar a coluna `j` ou passar
+dela. Se a célula não apareceu, o valor é 0. O custo depende de quantas
+células a linha tem, não do tamanho da matriz. Para ler uma nota do cliente
+que avaliou 20 filmes, você olha no máximo 20 células, por maior que seja o
+catálogo.
 
-Gravar `m[i][j] = v` é uma **inserção ordenada** (assunto 0078): ande na
-linha com dois ponteiros, o anterior e o atual, até a posição da coluna `j`.
-Há uma regra a mais, e ela vem direto do "zero não se guarda". Se a célula
-já existe e o valor novo é 0, a célula sai da lista e é liberada
-(FEOFILOFF, 2009). Assim, gravar cai em um de quatro casos: trocar o valor
-de uma célula que existe, remover a célula quando o valor novo é 0, ignorar
-um 0 gravado numa posição que já era 0, ou criar uma célula nova.
+Gravar `m[i][j] = v` é uma **inserção ordenada** (assunto 0078). Você anda
+na linha com dois ponteiros, o anterior e o atual, até a posição da coluna
+`j`. Há uma regra a mais, que vem de "zero não se guarda": se a célula já
+existe e o valor novo é 0, a célula sai da lista e é liberada
+(FEOFILOFF, 2009). Assim, gravar cai em um de quatro casos:
 
-Falta saber quando a lista compensa. Cada `Celula` ocupa 16 bytes em 64 bits
-(dois `int` e um ponteiro), contra os 4 bytes de um `int` na matriz cheia.
-Então a lista só ganha quando menos de 1/4 das posições têm valor. No
+1. A célula existe e o valor novo não é 0: troque o valor.
+2. A célula existe e o valor novo é 0: remova a célula.
+3. A célula não existe e o valor novo é 0: não faça nada, a posição já vale 0.
+4. A célula não existe e o valor novo não é 0: crie uma célula nova.
+
+A lista por linha só compensa quando a matriz tem poucos valores. Cada
+`Celula` ocupa 16 bytes em 64 bits (dois `int` e um ponteiro). Na matriz
+cheia, cada posição ocupa os 4 bytes de um `int`. A célula custa 4 vezes
+mais, então a lista só ganha quando menos de 1/4 das posições têm valor. No
 streaming, os 2 × 10⁷ valores dão 2 × 10⁷ células de 16 bytes, uns
 **320 MB**, contra os 200 GB da matriz cheia.
 
 > [!WARNING]
-> Se gravar 0 numa célula existente só trocasse o valor, a célula guardaria
-> um 0 e `nao_zeros` mentiria. Toda operação que pode gerar zero (gravar,
-> somar, subtrair) precisa remover a célula.
+> Não troque só o valor quando gravar 0 numa célula que existe. A célula
+> ficaria guardando um 0 e `nao_zeros` ficaria errado. Toda operação que pode
+> gerar zero (gravar, somar, subtrair) precisa remover a célula.
 
-### Exemplos de uso
+### Exemplo
 
 Uma locadora tem 4 clientes (linhas 0 a 3) e 8 filmes (colunas 0 a 7). Chegam
-seis notas e Bruno apaga a dele: das 32 posições, sobram 5 células. A linha de
+seis notas e Bruno apaga a dele. Das 32 posições, sobram 5 células. A linha de
 Carla é `NULL`:
 
 <p align="center"><img src="material/0162-ideia.svg" alt="Diagrama da ideia: Matriz esparsa" width="858"></p>
@@ -220,146 +226,14 @@ int main(void) {
 ```
 
 `esp_define` cai em um de quatro casos (trocar, remover, ignorar ou criar). O
-verde é Bruno apagando a nota: a coluna 3 existe e o valor novo é 0:
+caminho verde é Bruno apagando a nota: a coluna 3 existe e o valor novo é 0:
 
 <p align="center"><img src="material/0162-fluxograma.svg" alt="Fluxograma: Matriz esparsa" width="707"></p>
 
-**Exemplo A323 · As entregas em triplas**
+Mais exemplos para rodar:
 
-```c
-#include <stdio.h>
-#include <stdlib.h>
-
-#define LIN 5 // entregadores
-#define COL 6 // bairros
-
-typedef struct {
-    int lin, col, valor;
-} Tripla;
-
-// ordem de leitura: por linha e, dentro da linha, por coluna
-int compara(const void *a, const void *b) {
-    const Tripla *x = a;
-    const Tripla *y = b;
-    if (x->lin != y->lin) {
-        return x->lin - y->lin;
-    }
-    return x->col - y->col;
-}
-
-int main(void) {
-    int entregas[LIN][COL] = {
-        {0, 0, 7, 0, 0, 0},
-        {3, 0, 0, 0, 0, 2},
-        {0, 0, 0, 0, 0, 0},
-        {0, 4, 1, 0, 0, 0},
-        {0, 0, 5, 0, 6, 0},
-    };
-
-    // compactar: uma tripla para cada valor diferente de zero
-    Tripla t[LIN * COL];
-    int n = 0;
-    for (int i = 0; i < LIN; i++) {
-        for (int j = 0; j < COL; j++) {
-            if (entregas[i][j] != 0) {
-                t[n++] = (Tripla){i, j, entregas[i][j]};
-            }
-        }
-    }
-    printf("%d triplas:", n);
-    for (int k = 0; k < n; k++) {
-        printf(" (%d,%d,%d)", t[k].lin, t[k].col, t[k].valor);
-    }
-    printf("\nCheia: %zu bytes; triplas: %zu bytes\n", sizeof entregas, n * sizeof(Tripla));
-
-    // transpor: troca linha com coluna e reordena (agora bairro x entregador)
-    for (int k = 0; k < n; k++) {
-        int aux = t[k].lin;
-        t[k].lin = t[k].col;
-        t[k].col = aux;
-    }
-    qsort(t, n, sizeof(Tripla), compara);
-
-    // as triplas de um mesmo bairro ficaram juntas: uma passada soma cada um
-    printf("Entregas por bairro:\n"); // bairro sem tripla não aparece
-    for (int k = 0; k < n;) {
-        int bairro = t[k].lin, soma = 0;
-        printf("  bairro %d:", bairro);
-        while (k < n && t[k].lin == bairro) {
-            printf(" e%d=%d", t[k].col, t[k].valor);
-            soma += t[k].valor;
-            k++;
-        }
-        printf(" -> %d\n", soma);
-    }
-    return 0;
-}
-// Saída:
-// 7 triplas: (0,2,7) (1,0,3) (1,5,2) (3,1,4) (3,2,1) (4,2,5) (4,4,6)
-// Cheia: 120 bytes; triplas: 84 bytes
-// Entregas por bairro:
-//   bairro 0: e1=3 -> 3
-//   bairro 1: e3=4 -> 4
-//   bairro 2: e0=7 e3=1 e4=5 -> 13
-//   bairro 4: e4=6 -> 6
-//   bairro 5: e1=2 -> 2
-```
-
-```bash
-gcc ~/LPEDC/material/A323.c ~/LPEDC/material/0162-esparsa.c -o ~/LPEDC/material/A323 && ~/LPEDC/material/A323
-```
-
-**Exemplo A324 · O total de cada pedido**
-
-```c
-#include <stdio.h>
-#include "0162-esparsa.h"
-
-#define PRODUTOS 1000 // o catálogo inteiro
-
-int main(void) {
-    // preço de cada produto do catálogo, em centavos (vetor cheio)
-    int preco[PRODUTOS];
-    for (int j = 0; j < PRODUTOS; j++) {
-        preco[j] = 250 + (j % 40) * 50;
-    }
-
-    // 4 pedidos x 1000 produtos; cada pedido leva poucos itens
-    Esparsa *pedidos = esp_cria(4, PRODUTOS);
-    esp_define(pedidos, 0, 12, 2);  // pedido 0: 2 unidades do produto 12
-    esp_define(pedidos, 0, 731, 1);
-    esp_define(pedidos, 1, 40, 6);
-    esp_define(pedidos, 2, 5, 1);
-    esp_define(pedidos, 2, 999, 3);
-    esp_define(pedidos, 2, 500, 2);
-    esp_define(pedidos, 3, 12, 1);
-
-    // total[i] = soma de quantidade x preço, só nas células da linha i
-    int contas = 0;
-    for (int i = 0; i < pedidos->linhas; i++) {
-        int total = 0;
-        for (const Celula *c = pedidos->linha[i]; c != NULL; c = c->prox) {
-            total += c->valor * preco[c->col];
-            contas++;
-        }
-        printf("Pedido %d: R$ %d,%02d\n", i, total / 100, total % 100);
-    }
-    printf("Multiplicações: %d (a matriz cheia faria %d)\n", contas, 4 * PRODUTOS);
-
-    esp_libera(pedidos);
-    return 0;
-}
-// Saída:
-// Pedido 0: R$ 25,00
-// Pedido 1: R$ 15,00
-// Pedido 2: R$ 96,00
-// Pedido 3: R$ 8,50
-// Multiplicações: 7 (a matriz cheia faria 4000)
-```
-
-```bash
-gcc ~/LPEDC/material/A324.c ~/LPEDC/material/0162-esparsa.c -o ~/LPEDC/material/A324 && ~/LPEDC/material/A324
-```
+- [`A323.c`](material/A323.c): As entregas em triplas
+- [`A324.c`](material/A324.c): O total de cada pedido
 
 ### Exercícios
 
@@ -464,64 +338,72 @@ gcc ~/LPEDC/material/E971.c ~/LPEDC/material/0162-esparsa.c -o ~/LPEDC/material/
 ### Conceito
 
 Uma rodovia tem paradas de ônibus nos km 5, 12, 18, 23, 31, 40, 47 e 56. O
-ônibus **parador** para em todas; o **semidireto** para em algumas; o
-**direto**, só nas principais. Para chegar ao km 47, você não pega o
-parador desde o começo. Vai de direto até onde der sem passar do 47, troca
-para o semidireto e só no fim pega o parador.
+ônibus **parador** para em todas. O **semidireto** para em algumas. O
+**direto** para só nas principais. Para chegar ao km 47, você não pega o
+parador desde o começo. Primeiro vai de direto até onde der sem passar do 47.
+Depois troca para o semidireto. Só no fim pega o parador.
 
-Uma lista ordenada (assunto 0078) é o ônibus parador: achar uma chave custa
-O(n), porque é preciso passar por todos os nós anteriores. A busca binária
-não serve, já que a lista não tem índice para pular ao meio. A BST
-(módulo 14) resolve isso trocando a lista por uma árvore, e a AVL mantém
-essa árvore equilibrada com rotações.
+Uma lista ordenada (assunto 0078) é o ônibus parador. Achar uma chave custa
+O(n), porque você precisa passar por todos os nós que vêm antes dela. A
+busca binária não serve, porque a lista não tem índice para pular direto ao
+meio. A BST (módulo 14) resolve isso trocando a lista por uma árvore. A AVL
+mantém essa árvore equilibrada com rotações.
 
-A **skip list** resolve de outro jeito: fica com a lista ordenada e
-acrescenta as linhas expressas, os **andares** (PUGH, 1990). O andar 0 é a
-lista completa, com todos os nós. O andar 1 liga só parte deles, o andar 2
-menos ainda, e assim por diante. Cada nó, em vez de um único ponteiro
-`prox`, tem um vetor deles: `prox[k]` é o próximo nó no andar `k`. Uma
-**cabeça**, um nó sem chave, está em todos os andares e é o ponto de
-partida de toda busca (MORIN, 2013, cap. 4).
+A **skip list** resolve de outro jeito. Ela fica com a lista ordenada e
+acrescenta as linhas expressas, que são os **andares** (PUGH, 1990). O andar
+0 é a lista completa, com todos os nós. O andar 1 liga só parte deles, o
+andar 2 liga menos ainda, e assim por diante. Cada nó, em vez de um único
+ponteiro `prox`, tem um vetor de ponteiros: `prox[k]` é o próximo nó no
+andar `k`. A **cabeça** é um nó sem chave que está em todos os andares. Toda
+busca começa nela (MORIN, 2013, cap. 4).
 
-**Buscar** é a viagem de ônibus. Comece na cabeça, no andar mais alto. Olhe
-o próximo nó do andar. Se a chave dele é menor que a procurada, avance para
-ele. Se ela já passou da procurada, ou se não há próximo, desça um andar e
-repita. Quando chegar ao andar 0 e não puder mais avançar, o próximo nó é a
-chave procurada ou ela não existe. Com as paradas acima, procurar o 47 anda
-no andar 2 até o 23 (o próximo, 56, já passou), desce, anda até o 40 no
-andar 1, desce, e no andar 0 o próximo é o 47.
+**Buscar** é a viagem de ônibus:
+
+1. Comece na cabeça, no andar mais alto.
+2. Olhe o próximo nó do andar. Se a chave dele é menor que a procurada,
+   avance para ele.
+3. Se a chave dele já passou da procurada, ou se não há próximo, desça um
+   andar e repita o passo 2.
+4. No andar 0, quando não der mais para avançar, olhe o próximo nó: ou ele é
+   a chave procurada, ou ela não existe.
+
+Com as paradas acima, a busca do 47 anda no andar 2 até o 23 e para, porque
+o próximo, 56, já passou. Desce, anda até o 40 no andar 1 e desce de novo.
+No andar 0, o próximo é o 47.
 
 Quem decide em quantos andares cada nó aparece é uma **moeda** (PUGH,
-1990). Todo nó novo entra no andar 0 e, enquanto der cara, sobe mais um.
-Em média, metade dos nós chega ao andar 1, um quarto ao andar 2, um oitavo
-ao andar 3. Isso imita os andares de uma lista "perfeita", em que cada
-andar tem metade dos nós do de baixo, só que sem nunca reorganizar nada.
+1990). Todo nó novo entra no andar 0. Enquanto a moeda der cara, ele sobe
+mais um andar. Em média, metade dos nós chega ao andar 1, um quarto ao andar
+2, um oitavo ao andar 3. Isso imita uma lista "perfeita", em que cada andar
+tem metade dos nós do andar de baixo. A vantagem é que a skip list nunca
+precisa reorganizar nada.
 
 **Inserir** começa por uma busca, com um cuidado: em cada andar, guarde o
 último nó visitado antes de descer. Esses nós ficam num vetor `antes`, e
 `antes[k]` é o nó depois do qual o novo entra no andar `k`. Depois, sorteie
-os andares do nó novo e ligue-o após `antes[k]` em cada um, como numa
-inserção em lista comum. A remoção usa o mesmo vetor para desligar o nó de
-cada andar (SEDGEWICK, 1998, cap. 13).
+os andares do nó novo. Por fim, ligue o nó novo depois de `antes[k]` em cada
+andar dele, como numa inserção em lista comum. A remoção usa o mesmo vetor
+para desligar o nó de cada andar (SEDGEWICK, 1998, cap. 13).
 
 O custo é **O(log n) esperado**. "Esperado" quer dizer na média dos
-sorteios da moeda: uma sequência de azar pode deixar a lista ruim, mas é
-muito improvável. Com 1 milhão de chaves, a busca olha uns 40 nós, contra
-meio milhão na lista simples. A AVL dá garantia de pior caso; a skip list
-troca essa garantia por um código sem rotações.
+sorteios da moeda. Uma sequência de azar pode deixar a lista ruim, mas isso
+é muito improvável. Com 1 milhão de chaves, a busca olha uns 40 nós, contra
+meio milhão na lista simples. A AVL garante o custo no pior caso. A skip
+list troca essa garantia por um código sem rotações.
 
-Falta a memória. Se o nó declara `prox[SKIP_MAX]` com `SKIP_MAX` 12, todo
-nó ocupa 104 bytes, mesmo usando em média 2 ponteiros. A saída é um
-**membro vetor flexível**: o último campo da struct é declarado sem
-tamanho, `struct NoSkip *prox[];`, e o `malloc` pede só o necessário,
-`sizeof(NoSkip) + andares * sizeof(NoSkip *)` (CPPREFERENCE, s.d.).
+A memória também conta. Se o nó declara `prox[SKIP_MAX]` com `SKIP_MAX` 12,
+todo nó ocupa 104 bytes, mesmo usando em média 2 ponteiros. Para não gastar
+esse espaço, use um **membro vetor flexível**: o último campo da struct é
+declarado sem tamanho, `struct NoSkip *prox[];`. Assim o `malloc` pede só o
+que o nó precisa, `sizeof(NoSkip) + andares * sizeof(NoSkip *)`
+(CPPREFERENCE, s.d.).
 
 > [!WARNING]
 > Na remoção, o nó sai de **todos** os andares em que aparece. Se o 23 sair
 > só do andar 0 e for liberado, a cabeça continua apontando para ele no andar
-> 2: ponteiro solto (assunto 0057). O E976 pede essa remoção.
+> 2. Isso é um ponteiro solto (assunto 0057). O E976 pede essa remoção.
 
-### Exemplos de uso
+### Exemplo
 
 As paradas de uma rodovia, nos km 5 a 56, entram com andares prontos: o 23 e o
 56 em 3, o 12 e o 40 em 2, os outros só no 0. A busca pelo 47 faz o caminho
@@ -561,8 +443,9 @@ bool skip_busca(const Skip *s, int chave, int *passos) {
 ```
 
 Para o desenho sair igual em toda execução, o exemplo usa
-`skip_insere_andares`, com andares prontos; no uso normal, `skip_insere` joga
-a moeda. O `skip_mostra` imprime cada chave sempre na mesma coluna:
+`skip_insere_andares`, que recebe os andares prontos. No uso normal,
+`skip_insere` joga a moeda. O `skip_mostra` imprime cada chave sempre na
+mesma coluna:
 
 ```c
 #include <stdio.h>
@@ -597,130 +480,15 @@ int main(void) {
 // km 20: não tem parada, 5 nós olhados
 ```
 
-O laço de dentro avança no andar, o de fora desce. O caminho verde é a busca
-do 47: uma vez no andar 2, uma no andar 1, nenhuma no andar 0:
+O laço de dentro avança no andar e o de fora desce. O caminho verde é a busca
+do 47: avança uma vez no andar 2, uma no andar 1 e nenhuma no andar 0:
 
 <p align="center"><img src="material/0163-fluxograma.svg" alt="Fluxograma: Skip list" width="1086"></p>
 
-**Exemplo A325 · A moeda decide os andares**
+Mais exemplos para rodar:
 
-```c
-#include <stdio.h>
-#include "0163-skip.h"
-
-#define N 1000
-
-int main(void) {
-    Skip *s = skip_cria(2024); // a mesma semente dá sempre a mesma skip list
-    for (int i = 1; i <= N; i++) {
-        skip_insere(s, i * 10); // códigos de produto: 10, 20, ..., 10000
-    }
-
-    // quantos nós em cada andar: anda pela lista daquele andar
-    int ponteiros = 0;
-    for (int k = 0; k < s->andares; k++) {
-        int qtd = 0;
-        for (const NoSkip *x = s->cabeca.prox[k]; x != NULL; x = x->prox[k]) {
-            qtd++;
-        }
-        ponteiros += qtd;
-        printf("andar %2d: %4d nós (esperado ~%d)\n", k, qtd, N >> k);
-    }
-    printf("Ponteiros em uso: %d, média de %.2f por nó\n", ponteiros, (double)ponteiros / N);
-
-    // a média de nós olhados, buscando cada uma das 1000 chaves
-    long total = 0;
-    int pior = 0;
-    for (int i = 1; i <= N; i++) {
-        int passos;
-        skip_busca(s, i * 10, &passos);
-        total += passos;
-        if (passos > pior) {
-            pior = passos;
-        }
-    }
-    printf("Busca: média de %.1f nós olhados, pior %d\n", (double)total / N, pior);
-    printf("Lista simples: média de %.1f, pior %d\n", (N + 1) / 2.0, N);
-
-    skip_libera(s);
-    return 0;
-}
-// Saída:
-// andar  0: 1000 nós (esperado ~1000)
-// andar  1:  503 nós (esperado ~500)
-// andar  2:  251 nós (esperado ~250)
-// andar  3:  129 nós (esperado ~125)
-// andar  4:   62 nós (esperado ~62)
-// andar  5:   27 nós (esperado ~31)
-// andar  6:   13 nós (esperado ~15)
-// andar  7:    6 nós (esperado ~7)
-// andar  8:    4 nós (esperado ~3)
-// andar  9:    2 nós (esperado ~1)
-// Ponteiros em uso: 1997, média de 2.00 por nó
-// Busca: média de 18.2 nós olhados, pior 31
-// Lista simples: média de 500.5, pior 1000
-```
-
-```bash
-gcc ~/LPEDC/material/A325.c ~/LPEDC/material/0163-skip.c -o ~/LPEDC/material/A325 && ~/LPEDC/material/A325
-```
-
-**Exemplo A326 · A agenda do barbeiro**
-
-```c
-#include <stdio.h>
-#include "0163-skip.h"
-
-// horário em minutos desde a meia-noite: 570 é 9h30
-void mostra_hora(int min) {
-    printf("%02dh%02d", min / 60, min % 60);
-}
-
-int main(void) {
-    // os clientes marcam fora de ordem; a skip list mantém tudo em ordem
-    int hora[] = {570, 540, 660, 600, 630, 720};
-    int andares[] = {1, 2, 1, 3, 2, 1};
-    Skip *agenda = skip_cria(0);
-    for (int i = 0; i < 6; i++) {
-        skip_insere_andares(agenda, hora[i], andares[i]);
-    }
-    printf("Agenda (%d andares):\n", agenda->andares);
-    skip_mostra(agenda);
-
-    // o cliente das 10h cancela: o 600 sai dos 3 andares dele, e o andar 2,
-    // que só tinha ele, fica vazio
-    skip_remove(agenda, 600);
-    printf("Sem o das 10h00 (%d andares):\n", agenda->andares);
-    skip_mostra(agenda);
-
-    // atender em ordem: o primeiro do andar 0 é sempre o próximo horário
-    printf("Atendimentos:");
-    while (agenda->cabeca.prox[0] != NULL) {
-        int proximo = agenda->cabeca.prox[0]->chave;
-        printf(" ");
-        mostra_hora(proximo);
-        skip_remove(agenda, proximo); // tirar o primeiro: nada para procurar
-    }
-    printf("\nNa agenda: %d\n", agenda->n);
-
-    skip_libera(agenda);
-    return 0;
-}
-// Saída:
-// Agenda (3 andares):
-// andar 2:         600
-// andar 1: 540     600 630
-// andar 0: 540 570 600 630 660 720
-// Sem o das 10h00 (2 andares):
-// andar 1: 540     630
-// andar 0: 540 570 630 660 720
-// Atendimentos: 09h00 09h30 10h30 11h00 12h00
-// Na agenda: 0
-```
-
-```bash
-gcc ~/LPEDC/material/A326.c ~/LPEDC/material/0163-skip.c -o ~/LPEDC/material/A326 && ~/LPEDC/material/A326
-```
+- [`A325.c`](material/A325.c): A moeda decide os andares
+- [`A326.c`](material/A326.c): A agenda do barbeiro
 
 ### Exercícios
 
@@ -835,63 +603,65 @@ gcc ~/LPEDC/material/E977.c ~/LPEDC/material/0163-skip.c -o ~/LPEDC/material/E97
 ### Conceito
 
 Na cozinha, o sal fica na frente do armário e o cravo, lá no fundo. Ninguém
-planejou isso: cada pote usado volta para a frente, e os mais usados acabam
-sempre à mão. Uma lista pode aprender o mesmo truque.
+planejou isso. Cada pote usado volta para a frente, e os mais usados acabam
+sempre à mão. Uma lista pode fazer o mesmo com os itens mais procurados.
 
-A busca sequencial (assunto 0089) percorre a lista do começo até achar o
-item, então custa a **posição** dele: o primeiro sai com uma comparação, o
-décimo com dez. Se todos os itens fossem procurados com a mesma frequência,
-a ordem não faria diferença. Só que quase nunca é assim. Na agenda do
-celular, meia dúzia de contatos recebe quase todas as ligações. Se esses
-contatos estivessem no começo, a busca média seria muito mais barata.
+A busca sequencial (assunto 0089) passa pela lista do começo até achar o
+item. Por isso ela custa a **posição** do item: o primeiro sai com uma
+comparação, o décimo com dez. Se todos os itens fossem procurados com a
+mesma frequência, a ordem não faria diferença. Quase nunca é assim. Na
+agenda do celular, meia dúzia de contatos recebe quase todas as ligações. Se
+esses contatos estivessem no começo, a busca custaria bem menos em média.
 
-O problema é que ninguém sabe de antemão quem são os favoritos. A **lista
-autoajustável** descobre sozinha: a cada busca bem-sucedida, ela aproxima do
-começo o item achado (TENENBAUM; LANGSAM; AUGENSTEIN, 1995, cap. 7). Isso
-muda o papel da busca, que além de ler a lista passa a escrever nela. A
-regra que decide quanto o item anda se chama **política**, e há três
-clássicas.
+O problema é que ninguém sabe antes quem são os favoritos. A **lista
+autoajustável** descobre sozinha: a cada busca que acha o item, ela traz
+esse item para mais perto do começo
+(TENENBAUM; LANGSAM; AUGENSTEIN, 1995, cap. 7). Com isso a busca muda de
+papel: além de ler a lista, ela passa a escrever nela. A regra que decide
+quanto o item anda se chama **política**. Há três políticas clássicas.
 
 A primeira é **mover para a frente** (em inglês, *move-to-front*): o item
 achado vira o primeiro da lista (CORTÉS, 2015). Ela reage rápido. Se Edu
 passa a receber todas as ligações, depois da primeira ele já está na frente.
-O defeito é o mesmo: um contato procurado uma única vez também pula para a
-frente e empurra os favoritos uma casa para trás.
+O defeito vem da mesma rapidez: um contato procurado uma única vez também
+pula para a frente e empurra os favoritos uma casa para trás.
 
 A segunda é a **transposição**: o item achado troca de lugar com o vizinho
-da frente, o anterior, e anda só uma casa (TENENBAUM; LANGSAM; AUGENSTEIN, 1995, cap. 7).
-Um acesso isolado quase não bagunça a lista. Em compensação, um item que
-ficou popular de repente leva muitas buscas para chegar à frente.
+da frente, o anterior. Ele anda só uma casa
+(TENENBAUM; LANGSAM; AUGENSTEIN, 1995, cap. 7). Um acesso isolado quase não
+bagunça a lista. Por outro lado, um item que ficou popular de repente
+precisa de muitas buscas para chegar à frente.
 
 A terceira é a **contagem**: cada nó guarda quantas vezes foi achado, e a
-lista se mantém em ordem decrescente desse contador. Com o tempo, ela
-converge para a melhor ordem fixa possível, a das frequências reais. O
-preço é um campo a mais em cada nó e o trabalho de reposicionar o item
-quando o contador dele ultrapassa o do vizinho.
+lista fica em ordem decrescente desse contador. Com o tempo, ela chega
+perto da melhor ordem fixa possível, que é a das frequências reais. O preço
+é um campo a mais em cada nó. Também dá trabalho mudar o item de lugar
+quando o contador dele passa o do vizinho.
 
-A estrutura por baixo importa. Mover para a frente combina com **lista
-encadeada**: tirar o nó do lugar e pendurá-lo no início são três
-atribuições de ponteiro, `ant->prox = p->prox`, `p->prox = l->inicio` e
-`l->inicio = p`. Num vetor, levar o décimo item para a frente obriga a
-copiar os nove anteriores uma casa para trás (o A327 conta isso). A
-transposição é a troca de dois vizinhos e serve igualmente bem aos dois.
+A estrutura que guarda a lista faz diferença. Mover para a frente combina
+com **lista encadeada**. Tirar o nó do lugar e colocá-lo no início são três
+atribuições de ponteiro: `ant->prox = p->prox`, `p->prox = l->inicio` e
+`l->inicio = p`. Num vetor, para levar o décimo item para a frente você
+precisa copiar os nove anteriores uma casa para trás (o A327 conta isso). A
+transposição é a troca de dois vizinhos e funciona bem nos dois.
 
-Mover para a frente é simples, e mesmo assim não sai muito caro. Sleator e
-Tarjan provaram que, em qualquer sequência de buscas, ele nunca gasta
-mais que o dobro da melhor ordem fixa, aquela que alguém escolheria
-conhecendo todas as buscas de antemão (SLEATOR; TARJAN, 1985; SZWARCFITER;
-MARKENZON, 2010). Esse tipo de comparação com um adversário que conhece o
-futuro se chama **análise competitiva** (CORMEN et al., 2024).
+Mover para a frente é simples e, mesmo assim, não sai muito caro. Sleator e
+Tarjan provaram que, em qualquer sequência de buscas, ele nunca gasta mais
+que o dobro da melhor ordem fixa. A melhor ordem fixa é a que alguém
+escolheria conhecendo todas as buscas antes de elas acontecerem
+(SLEATOR; TARJAN, 1985; SZWARCFITER; MARKENZON, 2010). Comparar um algoritmo
+com um adversário que conhece o futuro se chama **análise competitiva**
+(CORMEN et al., 2024).
 
 > [!WARNING]
 > Se o nó achado já é o primeiro, `ant` é `NULL` e `ant->prox = p->prox`
 > derruba o programa (o E982 cobre esse caso). E sem `l->inicio = p`, o nó
 > some da lista e vaza memória.
 
-### Exemplos de uso
+### Exemplo
 
 Uma agenda com Ana, Bia, Caio, Duda e Edu recebe ligações para Edu, Edu, Caio,
-Edu e Edu. Na terceira, Caio é achado na quarta comparação e vai para a frente;
+Edu e Edu. Na terceira, Caio é achado na quarta comparação e vai para a frente.
 Edu desce para o segundo lugar:
 
 <p align="center"><img src="material/0164-ideia.svg" alt="Diagrama da ideia: Listas autoajustáveis" width="858"></p>
@@ -972,157 +742,14 @@ int main(void) {
 ```
 
 Até achar, é a busca de sempre. Depois do "Sim", o nó que não é o primeiro é
-religado no início. O verde é Caio, achado na quarta volta:
+religado no início. O caminho verde é Caio, achado na quarta volta:
 
 <p align="center"><img src="material/0164-fluxograma.svg" alt="Fluxograma: Listas autoajustáveis" width="694"></p>
 
-**Exemplo A327 · A gaveta de temperos num vetor**
+Mais exemplos para rodar:
 
-```c
-#include <stdio.h>
-#include <string.h>
-
-#define N 8
-
-typedef struct {
-    char nome[16];
-} Pote;
-
-// busca sequencial; devolve a posição (ou -1) e soma as comparações
-int procura(const Pote v[], int n, const char *nome, int *comparacoes) {
-    for (int i = 0; i < n; i++) {
-        (*comparacoes)++;
-        if (strcmp(v[i].nome, nome) == 0) {
-            return i;
-        }
-    }
-    return -1;
-}
-
-// mover para a frente no vetor: os i anteriores andam uma casa para trás
-void usa_mtf(Pote v[], int n, const char *nome, int *comparacoes, int *movidos) {
-    int i = procura(v, n, nome, comparacoes);
-    if (i > 0) {
-        Pote achado = v[i];
-        for (int j = i; j > 0; j--) {
-            v[j] = v[j - 1];
-        }
-        v[0] = achado;
-        *movidos += i + 1; // todas as posições de 0 a i mudaram
-    }
-}
-
-// transposição no vetor: uma troca com o vizinho da esquerda
-void usa_transpoe(Pote v[], int n, const char *nome, int *comparacoes, int *movidos) {
-    int i = procura(v, n, nome, comparacoes);
-    if (i > 0) {
-        Pote aux = v[i];
-        v[i] = v[i - 1];
-        v[i - 1] = aux;
-        *movidos += 2;
-    }
-}
-
-void mostra(const char *titulo, const Pote v[], int comparacoes, int movidos) {
-    printf("%s:", titulo);
-    for (int i = 0; i < N; i++) {
-        printf(" %s", v[i].nome);
-    }
-    printf("\n  comparações: %d, potes movidos: %d\n", comparacoes, movidos);
-}
-
-int main(void) {
-    const Pote inicial[N] = {{"sal"}, {"oleo"}, {"alho"}, {"cravo"},
-                             {"cominho"}, {"louro"}, {"pimenta"}, {"oregano"}};
-    const char *receitas[] = {"pimenta", "louro", "pimenta", "alho", "pimenta",
-                              "louro", "pimenta", "sal", "pimenta", "louro"};
-    Pote a[N], b[N];
-    memcpy(a, inicial, sizeof inicial); // vetor não se copia com =: memcpy copia os bytes
-    memcpy(b, inicial, sizeof inicial);
-
-    int ca = 0, ma = 0, cb = 0, mb = 0;
-    for (int k = 0; k < 10; k++) {
-        usa_mtf(a, N, receitas[k], &ca, &ma);
-        usa_transpoe(b, N, receitas[k], &cb, &mb);
-    }
-    mostra("Para a frente", a, ca, ma);
-    mostra("Transposição", b, cb, mb);
-    return 0;
-}
-// Saída:
-// Para a frente: louro pimenta sal alho oleo cravo cominho oregano
-//   comparações: 37, potes movidos: 37
-// Transposição: sal alho pimenta oleo louro cravo cominho oregano
-//   comparações: 53, potes movidos: 18
-```
-
-```bash
-gcc ~/LPEDC/material/A327.c ~/LPEDC/material/0164-autolista.c -o ~/LPEDC/material/A327 && ~/LPEDC/material/A327
-```
-
-**Exemplo A328 · Quando mover para a frente atrapalha**
-
-```c
-#include <stdio.h>
-#include "0164-autolista.h"
-
-#define APPS 6
-
-typedef bool (*Busca)(AutoLista *, const char *, int *);
-
-// a busca sem ajuste tem outro tipo (recebe const): um embrulho resolve
-bool fixa(AutoLista *l, const char *nome, int *custo) {
-    return al_busca(l, nome, custo);
-}
-
-// monta a lista inicial, faz as buscas com a política e devolve o custo total
-int roda(Busca busca, const char *seq[], int n) {
-    const char *apps[APPS] = {"Banco", "Mapa", "Musica", "Fotos", "Email", "Agenda"};
-    AutoLista *l = al_cria();
-    for (int i = 0; i < APPS; i++) {
-        al_insere_fim(l, apps[i]);
-    }
-    int total = 0;
-    for (int i = 0; i < n; i++) {
-        int custo;
-        busca(l, seq[i], &custo);
-        total += custo;
-    }
-    al_libera(l);
-    return total;
-}
-
-int main(void) {
-    // costume: quase sempre a Agenda e o Email, com uma Fotos perdida no meio
-    const char *costume[] = {"Agenda", "Email", "Agenda", "Agenda", "Email", "Fotos",
-                            "Agenda", "Email", "Agenda", "Email", "Agenda", "Agenda"};
-    // revezando: cada app uma vez, na ordem da lista, três vezes seguidas
-    const char *revezando[] = {"Banco", "Mapa", "Musica", "Fotos", "Email", "Agenda",
-                             "Banco", "Mapa", "Musica", "Fotos", "Email", "Agenda",
-                             "Banco", "Mapa", "Musica", "Fotos", "Email", "Agenda"};
-    Busca politicas[] = {fixa, al_busca_mtf, al_busca_transpoe, al_busca_conta};
-
-    printf("%-10s %6s %7s %7s %9s\n", "", "fixa", "frente", "transp", "contagem");
-    printf("%-10s", "costume");
-    for (int p = 0; p < 4; p++) {
-        printf(" %*d", p == 0 ? 6 : p == 3 ? 9 : 7, roda(politicas[p], costume, 12));
-    }
-    printf("\n%-10s", "revezando");
-    for (int p = 0; p < 4; p++) {
-        printf(" %*d", p == 0 ? 6 : p == 3 ? 9 : 7, roda(politicas[p], revezando, 18));
-    }
-    printf("\n");
-    return 0;
-}
-// Saída:
-//              fixa  frente  transp  contagem
-// costume        66      36      56        30
-// revezando      63      93      66        63
-```
-
-```bash
-gcc ~/LPEDC/material/A328.c ~/LPEDC/material/0164-autolista.c -o ~/LPEDC/material/A328 && ~/LPEDC/material/A328
-```
+- [`A327.c`](material/A327.c): A gaveta de temperos num vetor
+- [`A328.c`](material/A328.c): Quando mover para a frente atrapalha
 
 ### Exercícios
 
@@ -1225,31 +852,31 @@ gcc ~/LPEDC/material/E984.c ~/LPEDC/material/0164-autolista.c -o ~/LPEDC/materia
 ### Conceito
 
 Uma loja virtual tem 1000 produtos e recebe 10 mil consultas por dia. Os 20
-produtos da promoção levam 80% delas. Qual estrutura deve guardar o
-catálogo? O módulo e os anteriores deixaram quatro candidatas, cada uma com
-uma promessa diferente, e a pergunta só se responde medindo.
+produtos da promoção levam 80% delas. Você precisa escolher a estrutura que
+guarda o catálogo. Este módulo e os anteriores deixaram quatro candidatas,
+cada uma com uma promessa diferente. Para escolher, você mede.
 
-A **BST** (assunto 0099) busca em tempo proporcional à altura, e a altura
-depende da ordem em que as chaves chegam: chaves embaralhadas dão uma árvore
-baixa, chaves em ordem dão uma árvore que é uma lista. A **AVL** (assunto
-0101) garante altura perto de log₂ n, à custa de rotações a cada inserção. A
-**skip list** (assunto 0163) promete O(log n) esperado, sem rotação nenhuma,
-porque a forma dela vem da moeda e não da ordem de chegada (PUGH, 1990). A
-**lista com mover para a frente** (assunto 0164) custa O(n) no pior caso, mas
-aposta que os itens mais procurados vão ficar no começo.
+A **BST** (assunto 0099) busca em tempo proporcional à altura da árvore. A
+altura depende da ordem em que as chaves chegam: chaves embaralhadas dão uma
+árvore baixa, chaves em ordem dão uma árvore que é uma lista. A **AVL**
+(assunto 0101) garante altura perto de log₂ n e paga por isso com rotações a
+cada inserção. A **skip list** (assunto 0163) promete O(log n) esperado, sem
+rotação nenhuma, porque a forma dela vem da moeda e não da ordem de chegada
+(PUGH, 1990). A **lista com mover para a frente** (assunto 0164) custa O(n)
+no pior caso, mas aposta que os itens mais procurados vão ficar no começo.
 
-Comparar estruturas exige uma medição justa, e justa quer dizer que só a
-estrutura muda. Todas recebem **as mesmas chaves, na mesma ordem**. Todas
-respondem **às mesmas buscas**, sorteadas uma vez e guardadas num vetor. E
-todas usam o mesmo **custo**: o número de chaves que a busca comparou, que
-não depende da máquina. Se uma dessas três coisas variar, a diferença no
-resultado pode vir dela, não da estrutura.
+Para comparar estruturas, a medição tem de ser justa. Justa quer dizer que
+só a estrutura muda. Todas recebem **as mesmas chaves, na mesma ordem**.
+Todas respondem **às mesmas buscas**, sorteadas uma vez e guardadas num
+vetor. E todas usam o mesmo **custo**: o número de chaves que a busca
+comparou, que não depende da máquina. Se uma dessas três coisas variar, a
+diferença no resultado pode vir dela, não da estrutura.
 
-Para o programa que mede não precisar conhecer cada estrutura, elas ficam
-atrás de uma **interface comum**: uma struct de ponteiros para função
-(assunto 0050), uma para cada operação, com a estrutura de dados passada
-como `void *` (assunto 0051), o ponteiro genérico que aponta para qualquer
-coisa (KERNIGHAN; RITCHIE, 1989):
+O programa que mede não precisa conhecer cada estrutura. Elas ficam atrás de
+uma **interface comum**: uma struct de ponteiros para função (assunto 0050),
+um ponteiro para cada operação. A estrutura de dados é passada como `void *`
+(assunto 0051), o ponteiro genérico, que aponta para qualquer coisa
+(KERNIGHAN; RITCHIE, 1989):
 
 ```c
 typedef struct {
@@ -1264,29 +891,30 @@ extern const Estrutura CONCORRENTES[NUM_CONCORRENTES];
 ```
 
 Quem mede chama `e->busca(d, chave, &custo)` sem saber o que há do outro
-lado: pode ser uma árvore, uma skip list ou uma lista. Para acrescentar um
-concorrente, basta pôr mais uma struct no vetor `CONCORRENTES`; o teste não
+lado. Pode ser uma árvore, uma skip list ou uma lista. Para acrescentar um
+concorrente, você põe mais uma struct no vetor `CONCORRENTES`. O teste não
 muda.
 
 Essa flexibilidade tem um custo pequeno. `e->busca(d, ...)` é uma
 **chamada indireta**: o programa só descobre qual função chamar na hora,
 lendo o ponteiro. Por isso o compilador em geral não consegue copiar o
 corpo da função no lugar da chamada, e cada busca paga um salto a mais. Esse
-salto não aparece na contagem de chaves comparadas; só um cronômetro o vê.
+salto não entra na contagem de chaves comparadas. Só um cronômetro mostra
+esse tempo.
 
 O resultado da medição confirma a teoria. Com as chaves em ordem crescente,
 como num catálogo exportado de uma planilha ordenada, a BST vira lista e
-passa de 500 comparações por busca. A AVL e a skip list nem percebem a
-diferença entre as duas ordens. A lista com mover para a frente perde: os
-20% de consultas espalhadas pelos outros produtos custam centenas de
-comparações cada. O A329 mostra em que ponto o jogo vira a favor dela.
+passa de 500 comparações por busca. Para a AVL e a skip list, as duas ordens
+dão quase o mesmo custo. A lista com mover para a frente perde: os 20% de
+consultas espalhadas pelos outros produtos custam centenas de comparações
+cada. O A329 mostra a partir de que ponto ela passa a ganhar.
 
 > [!WARNING]
-> Gerar as buscas **dentro** da função que mede estraga a comparação: o
-> sorteio continua de onde parou, e cada concorrente recebe consultas
-> diferentes. Sorteie uma vez, antes, e guarde num vetor.
+> Não gere as buscas **dentro** da função que mede. O sorteio continua de
+> onde parou, e cada concorrente recebe consultas diferentes. Sorteie uma
+> vez, antes, e guarde num vetor.
 
-### Exemplos de uso
+### Exemplo
 
 Uma loja tem 1000 produtos e 10 mil consultas por dia, 80% delas nos 20 da
 promoção. Cada concorrente recebe as chaves embaralhadas e em ordem crescente e
@@ -1355,217 +983,15 @@ int main(void) {
 // lista MTF        114.6      114.5
 ```
 
-O laço não sabe quem está medindo: cada volta cria um concorrente, insere,
-busca e mostra o custo médio:
+O laço não sabe qual estrutura está medindo. Cada volta cria um concorrente,
+insere, busca e mostra o custo médio:
 
 <p align="center"><img src="material/0165-fluxograma.svg" alt="Fluxograma: Juntando tudo" width="492"></p>
 
-**Exemplo A329 · Quando a lista MTF ganha**
+Mais exemplos para rodar:
 
-```c
-#include <stdio.h>
-#include "0165-bancada.h"
-
-#define N 1000
-#define BUSCAS 10000
-
-// custo médio de um concorrente: chaves embaralhadas, as buscas dadas
-double mede(const Estrutura *e, const int ordem[], const int buscas[]) {
-    void *d = e->cria();
-    for (int i = 0; i < N; i++) {
-        e->insere(d, ordem[i]);
-    }
-    long total = 0;
-    for (int i = 0; i < BUSCAS; i++) {
-        int custo;
-        e->busca(d, buscas[i], &custo);
-        total += custo;
-    }
-    e->libera(d);
-    return (double)total / BUSCAS;
-}
-
-int main(void) {
-    // quatro cenários de concentração: quantas chaves são "quentes" e qual a
-    // porcentagem das buscas que vai para elas
-    int quentes[] = {20, 10, 5, 2};
-    int porcento[] = {80, 95, 99, 100};
-
-    unsigned estado = 11;
-    int ordem[N], sorteio[N];
-    for (int i = 0; i < N; i++) {
-        ordem[i] = sorteio[i] = i + 1;
-    }
-    bc_embaralha(ordem, N, &estado);
-    bc_embaralha(sorteio, N, &estado);
-
-    printf("%-14s", "cenário");
-    for (int k = 0; k < NUM_CONCORRENTES; k++) {
-        printf("%11s", CONCORRENTES[k].nome);
-    }
-    printf("\n");
-
-    static int buscas[BUSCAS];
-    for (int c = 0; c < 4; c++) {
-        for (int i = 0; i < BUSCAS; i++) { // as mesmas buscas para os quatro
-            if (bc_sorteio(&estado) % 100 < porcento[c]) {
-                buscas[i] = sorteio[bc_sorteio(&estado) % quentes[c]];
-            } else {
-                buscas[i] = bc_sorteio(&estado) % N + 1;
-            }
-        }
-        printf("%3d%% em %2d   ", porcento[c], quentes[c]);
-        for (int k = 0; k < NUM_CONCORRENTES; k++) {
-            printf("%11.1f", mede(&CONCORRENTES[k], ordem, buscas));
-        }
-        printf("\n");
-    }
-    return 0;
-}
-// Saída:
-// cenário              BST        AVL  skip list  lista MTF
-//  80% em 20          10.5        8.6       19.2      112.1
-//  95% em 10          10.6        7.8       19.1       31.2
-//  99% em  5          10.0        6.8       18.6        8.8
-// 100% em  2          11.5        8.5       18.5        1.6
-```
-
-```bash
-gcc ~/LPEDC/material/A329.c ~/LPEDC/material/0165-bancada.c ~/LPEDC/material/0165-skip.c -o ~/LPEDC/material/A329 && ~/LPEDC/material/A329
-```
-
-**Exemplo A330 · Um concorrente novo na bancada**
-
-```c
-#include <stdio.h>
-#include <stdlib.h>
-#include "0165-bancada.h"
-
-#define N 1000
-#define BUSCAS 10000
-
-// ---- o concorrente novo: lista com contagem (assunto 0164), com int ----
-typedef struct NoC {
-    int chave, acessos;
-    struct NoC *prox;
-} NoC;
-
-void *cont_cria(void) {
-    NoC **inicio = malloc(sizeof(NoC *)); // a "estrutura" é só o ponteiro inicial
-    if (inicio == NULL) {
-        exit(1);
-    }
-    *inicio = NULL;
-    return inicio;
-}
-
-void cont_insere(void *e, int chave) {
-    NoC **p = e;
-    while (*p != NULL) { // vai até o fim (repetida é ignorada)
-        if ((*p)->chave == chave) {
-            return;
-        }
-        p = &(*p)->prox;
-    }
-    *p = malloc(sizeof(NoC));
-    if (*p == NULL) {
-        exit(1);
-    }
-    (*p)->chave = chave;
-    (*p)->acessos = 0;
-    (*p)->prox = NULL;
-}
-
-bool cont_busca(void *e, int chave, int *custo) {
-    NoC **p = e;
-    int c = 0;
-    while (*p != NULL) {
-        c++;
-        if ((*p)->chave == chave) {
-            break;
-        }
-        p = &(*p)->prox;
-    }
-    *custo = c;
-    if (*p == NULL) {
-        return false;
-    }
-    NoC *achado = *p;
-    achado->acessos++;
-    *p = achado->prox; // tira da lista e reinsere antes do primeiro com menos acessos
-    NoC **q = e;
-    while (*q != NULL && (*q)->acessos >= achado->acessos) {
-        q = &(*q)->prox;
-    }
-    achado->prox = *q;
-    *q = achado;
-    return true;
-}
-
-void cont_libera(void *e) {
-    NoC *p = *(NoC **)e;
-    while (p != NULL) {
-        NoC *prox = p->prox;
-        free(p);
-        p = prox;
-    }
-    free(e);
-}
-
-// ---- o teste: a promoção muda no meio do dia ----
-void mede(const Estrutura *e, const int ordem[], const int buscas[]) {
-    void *d = e->cria();
-    for (int i = 0; i < N; i++) {
-        e->insere(d, ordem[i]);
-    }
-    long metade[2] = {0, 0};
-    for (int i = 0; i < BUSCAS; i++) {
-        int custo;
-        e->busca(d, buscas[i], &custo);
-        metade[i >= BUSCAS / 2] += custo;
-    }
-    e->libera(d);
-    printf("%-10s %8.1f %8.1f\n", e->nome, metade[0] / (BUSCAS / 2.0), metade[1] / (BUSCAS / 2.0));
-}
-
-int main(void) {
-    const Estrutura contagem = {"contagem", cont_cria, cont_insere, cont_busca, cont_libera};
-
-    unsigned estado = 5;
-    int ordem[N], sorteio[N];
-    for (int i = 0; i < N; i++) {
-        ordem[i] = sorteio[i] = i + 1;
-    }
-    bc_embaralha(ordem, N, &estado);
-    bc_embaralha(sorteio, N, &estado);
-
-    // manhã: 95% em sorteio[0..9]; tarde: 95% em sorteio[10..19]
-    static int buscas[BUSCAS];
-    for (int i = 0; i < BUSCAS; i++) {
-        int base = i < BUSCAS / 2 ? 0 : 10;
-        if (bc_sorteio(&estado) % 100 < 95) {
-            buscas[i] = sorteio[base + bc_sorteio(&estado) % 10];
-        } else {
-            buscas[i] = bc_sorteio(&estado) % N + 1;
-        }
-    }
-
-    printf("%-10s %9s %8s\n", "", "manhã", "tarde"); // %9s: o "ã" ocupa 2 bytes
-    mede(&CONCORRENTES[1], ordem, buscas); // AVL
-    mede(&CONCORRENTES[3], ordem, buscas); // lista MTF
-    mede(&contagem, ordem, buscas);
-    return 0;
-}
-// Saída:
-//               manhã    tarde
-// AVL             8.8      9.5
-// lista MTF      29.2     35.7
-// contagem       28.7     45.1
-```
-
-```bash
-gcc ~/LPEDC/material/A330.c ~/LPEDC/material/0165-bancada.c ~/LPEDC/material/0165-skip.c -o ~/LPEDC/material/A330 && ~/LPEDC/material/A330
-```
+- [`A329.c`](material/A329.c): Quando a lista MTF ganha
+- [`A330.c`](material/A330.c): Um concorrente novo na bancada
 
 ### Exercícios
 
@@ -2561,11 +1987,11 @@ lista por linha passa a gastar mais que a matriz cheia?
 <details><summary>Resposta</summary>
 
 Cheia: 4 × 10⁸ posições × 4 bytes = **1,6 GB**. Lista por linha: 60 000 × 16 +
-20 000 × 8 = 960 000 + 160 000 bytes, cerca de **1,1 MB**. Empata quando
-16k + 160 000 = 1,6 × 10⁹, isto é, k perto de **100 milhões** de células: um
-quarto das posições. Caminho: cada célula custa 4 `int`s, então a esparsa só
-compensa abaixo de 25% de ocupação (na prática, bem abaixo, porque ler uma
-posição custa andar na lista).
+20 000 × 8 = 960 000 + 160 000 bytes, cerca de **1,1 MB**. As duas empatam
+quando 16k + 160 000 = 1,6 × 10⁹. Isso dá k perto de **100 milhões** de
+células, um quarto das posições. O motivo: cada célula ocupa o espaço de 4
+`int`s. Por isso a esparsa só compensa abaixo de 25% de ocupação. Na prática,
+bem abaixo, porque para ler uma posição você precisa andar na lista.
 
 </details>
 
@@ -2575,10 +2001,11 @@ coluna. Quantas triplas cada linha da transposta tem?
 
 <details><summary>Resposta</summary>
 
-Trocando linha e coluna e reordenando: **(0,1,7) (1,0,5) (1,2,4) (2,2,9) (3,0,2)**.
-A transposta tem 4 linhas, com 1, 2, 1 e 1 triplas: é a contagem das colunas da
-original. Com essa contagem dá para transpor sem ordenar: as somas acumuladas
-(0, 1, 3, 4) dizem em que posição começa cada linha nova, como no counting sort.
+Troque linha e coluna em cada tripla e reordene: **(0,1,7) (1,0,5) (1,2,4) (2,2,9) (3,0,2)**.
+A transposta tem 4 linhas, com 1, 2, 1 e 1 triplas. Esses números são a
+contagem de valores em cada coluna da original. Com essa contagem você transpõe
+sem ordenar. As somas acumuladas (0, 1, 3, 4) dizem em que posição começa cada
+linha nova, como no counting sort.
 
 </details>
 
@@ -2588,10 +2015,10 @@ estão na linha 2 de A + B, e quantas comparações de coluna a intercalação f
 
 <details><summary>Resposta</summary>
 
-**(col 0: 1) (col 1: 4) (col 6: 6)**: a coluna 3 deu 0 e não entra. A intercalação
+**(col 0: 1) (col 1: 4) (col 6: 6)**. A coluna 3 deu 0 e não entra. A intercalação
 compara 1 com 0 (sai o 0 de B), 1 com 3 (sai o 1 de A), 3 com 3 (soma, zera), 6
-com 6 (soma): **4 comparações**, e nenhuma lista sobra. O custo é proporcional às
-células das duas linhas, não ao número de colunas.
+com 6 (soma). São **4 comparações**, e nenhuma lista sobra. O custo cresce com o
+número de células das duas linhas, não com o número de colunas.
 
 </details>
 
@@ -2614,10 +2041,11 @@ achar o 31? E para procurar o 60?
 
 <details><summary>Resposta</summary>
 
-31: olha o 23 (avança) e o 56 no andar 2, o 40 no andar 1 e o 31 no andar 0:
-**4 nós**. 60: olha o 23 e o 56 no andar 2 (avança nos dois) e, a partir do 56,
-não há mais ninguém em nenhum andar: **2 nós**, e não acha. A chave maior que todas
-é a busca mais barata: o direto leva até o fim da linha.
+31: a busca olha o 23 (avança) e o 56 no andar 2, o 40 no andar 1 e o 31 no
+andar 0. São **4 nós**. 60: a busca olha o 23 e o 56 no andar 2 e avança nos
+dois. Depois do 56 não há mais nenhum nó em nenhum andar. São **2 nós**, e ela
+não acha. A chave maior que todas é a busca mais barata, porque o direto leva
+até o fim da linha.
 
 </details>
 
@@ -2679,11 +2107,12 @@ por coluna (as **listas cruzadas**)?
 
 <details><summary>Resposta</summary>
 
-Com listas por linha, você percorre a linha inteira de cada uma das 1000 linhas
-para saber se a coluna 999 está lá: até **5000 células** (com a coluna 999, que é
-a última, nenhuma linha termina cedo). Com listas cruzadas, você anda só na lista
-da coluna 999: uns **5 nós**. O preço é um segundo ponteiro (e o índice da
-linha) em cada célula, e inserir ou remover passa a mexer em duas listas.
+Com listas por linha, você passa pela lista inteira de cada uma das 1000
+linhas para saber se a coluna 999 está lá. São até **5000 células**. Como a
+coluna 999 é a última, nenhuma linha termina cedo. Com listas cruzadas, você
+anda só na lista da coluna 999: uns **5 nós**. O preço é um segundo ponteiro (e
+o índice da linha) em cada célula. Além disso, inserir ou remover passa a mexer
+em duas listas.
 
 </details>
 
@@ -2695,10 +2124,11 @@ num catálogo que muda o dia todo; (c) saber se um CPF já votou, entre 10 milh�
 
 <details><summary>Resposta</summary>
 
-(a) **lista MTF**: poucos itens, acessos muito concentrados (ou hash, se a lista
-crescer); (b) **AVL ou skip list**: as duas mantêm a ordem e fazem a busca por
-faixa; a skip list com um código mais simples; (c) **hash**: só pergunta
-"está ou não está", sem ordem; (d) **lista MTF com corte**, o LRU.
+(a) **lista MTF**: são poucos itens e os acessos são muito concentrados (ou
+hash, se a lista crescer); (b) **AVL ou skip list**: as duas mantêm a ordem e
+fazem a busca por faixa, e a skip list tem um código mais simples; (c) **hash**:
+a pergunta é só "está ou não está", sem ordem; (d) **lista MTF com corte**, que
+é o LRU.
 
 </details>
 
@@ -2748,9 +2178,9 @@ grava 0 numa célula que já existe na lista?
 
 <details><summary>Gabarito</summary>
 
-**(C).** Quem não está na lista vale 0. Se o zero ficasse guardado, a
-estrutura engordaria com células inúteis e cada leitura da linha andaria
-mais. Veja 0162.
+**(C).** Quem não está na lista vale 0. Se o zero ficasse guardado, a lista
+ficaria cheia de células inúteis e cada leitura da linha passaria por mais
+células. Veja 0162.
 
 </details>
 
@@ -2789,9 +2219,10 @@ Marque a alternativa **CORRETA**.
 
 <details><summary>Gabarito</summary>
 
-**(A).** A garantia da skip list é probabilística: um azar transforma a
-estrutura numa lista comum, e a busca passa a O(n). A AVL é que garante
-O(log n) no pior caso, o que derruba a III. Veja 0163 e 0165.
+**(A).** A garantia da skip list é probabilística, quer dizer, vale na média
+dos sorteios. Com azar total, a estrutura vira uma lista comum e a busca custa
+O(n). Quem garante O(log n) no pior caso é a AVL. Por isso a III é falsa.
+Veja 0163 e 0165.
 
 </details>
 
@@ -2828,8 +2259,8 @@ ordem fixa?
 
 **(E).** A melhor ordem fixa é a de probabilidade decrescente: 1 × 0,5 +
 2 × 0,3 + 3 × 0,2 = 1,7. Na ordem inversa, 2,3 (A). A política de
-**contagem** converge para essa ordem; mover para a frente chega perto sem
-conhecer as probabilidades. Veja 0164.
+**contagem** chega a essa ordem com o tempo. Mover para a frente chega perto
+sem conhecer as probabilidades. Veja 0164.
 
 </details>
 
@@ -2845,10 +2276,10 @@ com as mesmas chaves, no máximo, aproximadamente?
 
 <details><summary>Gabarito</summary>
 
-**(C).** Em ordem crescente, cada chave vira filha direita da anterior, e a
-BST é uma lista de altura 999: a maior está a 1000 comparações. A altura da
-AVL é no máximo cerca de 1,44 log₂ n, uns 14 níveis para 1000 chaves (na
-prática, perto de 10). Veja 0165, 0099 e 0101.
+**(C).** Em ordem crescente, cada chave vira filha direita da anterior. A BST
+fica igual a uma lista, de altura 999, e a busca da maior chave faz 1000
+comparações. A altura da AVL é no máximo cerca de 1,44 log₂ n, uns 14 níveis
+para 1000 chaves (na prática, perto de 10). Veja 0165, 0099 e 0101.
 
 </details>
 
@@ -2874,9 +2305,9 @@ Marque a alternativa **CORRETA**.
 
 <details><summary>Gabarito</summary>
 
-**(D).** A busca custa o mesmo nos dois, O(posição); a diferença está na
-mudança de lugar (I e II). III é falsa: a lista gasta **mais** memória, por
-causa dos ponteiros. IV é verdadeira: é a ideia da contagem. A
+**(D).** A busca custa o mesmo na lista e no vetor, O(posição). A diferença
+está em mudar o item de lugar (I e II). III é falsa: a lista gasta **mais**
+memória, por causa dos ponteiros. IV é verdadeira: é a ideia da contagem. A
 **transposição** troca só dois vizinhos e funciona bem nas duas
 representações. Veja 0164.
 
@@ -2929,12 +2360,13 @@ int main(void) {
 
 <details><summary>Gabarito</summary>
 
-**(B).** A lista é 1, 2, 3. `prim` chega à função **por valor**: a atribuição
-`prim = p` muda só a cópia local, e o `prim` do `main` continua apontando para
-o 1. Já `ant->prox = p->prox` mexeu na lista de verdade: o 2 passou a apontar
-para `NULL`, e o 3 ficou fora dela (e vazado). Para o `prim` do chamador mudar
-é preciso receber `struct No **prim`, chamar com `&prim` e escrever `*prim =
-p`. Veja 0164, 0046 e 0049.
+**(B).** A lista é 1, 2, 3. `prim` chega à função **por valor**, quer dizer,
+a função recebe uma cópia. A atribuição `prim = p` muda só essa cópia, e o
+`prim` do `main` continua apontando para o 1. Já `ant->prox = p->prox` mexeu na
+lista de verdade: o 2 passou a apontar para `NULL`, e o 3 ficou fora dela (e
+vazado). Para mudar o `prim` do chamador, a função precisa receber
+`struct No **prim`, ser chamada com `&prim` e escrever `*prim = p`. Veja 0164,
+0046 e 0049.
 
 </details>
 

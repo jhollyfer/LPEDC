@@ -1,24 +1,25 @@
 ## 0166 · O, Ω e Θ de verdade
 
 Até aqui, dizer que um algoritmo é O(n²) queria dizer, sem muito rigor, que
-o custo "cresce como n²". A prova do mestrado cobra mais: cobra a definição
-com constantes, e cobra que você saiba provar e refutar uma afirmação como
-"`3n² + 10n + 20` é O(n)". As três notações aparecem aqui do jeito que o
-Cormen as define.
+o custo "cresce como n²". A prova do mestrado pede mais. Ela pede a
+definição com constantes. Também pede que você saiba provar e refutar uma
+afirmação como "`3n² + 10n + 20` é O(n)". As três notações estão aqui do
+jeito que o Cormen as define.
 
 Pense no contrato do sistema de caixa de um mercadinho. Ele diz: "o
 fechamento com `n` vendas faz no máximo `4n²` operações, a partir de 12
 vendas". Você contou as operações e chegou a `f(n) = 3n² + 10n + 20`. Com 10
 vendas, são 420 operações contra um limite de 400. O contrato não foi
 quebrado, porque ele só promete a partir de 12 vendas. As notações funcionam
-assim, com duas constantes: um fator **c** que multiplica a função de
-referência e um ponto de partida **n₀** a partir do qual a promessa vale.
+assim, com duas constantes. A primeira é um fator **c**, que multiplica a
+função de referência. A segunda é um ponto de partida **n₀**: a promessa só
+vale de `n₀` em diante.
 
 A primeira notação é o **teto**. Dizemos que **f(n) é O(g(n))** se existem
 constantes `c > 0` e `n₀` tais que `f(n) ≤ c · g(n)` para todo `n ≥ n₀`
-(CORMEN et al., 2024, cap. 3). Em palavras: depois de certo ponto, `f` nunca
-passa de um múltiplo fixo de `g`. O contrato do caixa afirma que o custo é
-O(n²), com `c = 4` e `n₀ = 12`.
+(CORMEN et al., 2024, cap. 3). Em palavras simples: depois de certo ponto,
+`f` nunca passa de um múltiplo fixo de `g`. O contrato do caixa afirma que o
+custo é O(n²), com `c = 4` e `n₀ = 12`.
 
 A segunda é o **piso**, a mesma ideia virada ao contrário. **f(n) é
 Ω(g(n))** (lê-se "ômega de g") se existem `c > 0` e `n₀` tais que
@@ -28,41 +29,41 @@ de certo ponto, `f` nunca fica abaixo de um múltiplo fixo de `g`.
 A terceira junta as duas. **f(n) é Θ(g(n))** (lê-se "teta de g") se é O e
 Ω ao mesmo tempo: existem `c₁`, `c₂` e `n₀` com
 `c₁ · g(n) ≤ f(n) ≤ c₂ · g(n)` para todo `n ≥ n₀` (ZIVIANI, 2010, cap. 1).
-É um **sanduíche**: `f` fica presa entre dois múltiplos de `g`, e por isso
-Θ diz que as duas funções crescem no mesmo ritmo.
+É um **sanduíche**: `f` fica presa entre dois múltiplos de `g`. Por isso Θ
+diz que as duas funções crescem no mesmo ritmo.
 
 Cada constante tem um motivo. O **n₀** existe porque só interessa o
-comportamento para `n` grande; para `n` pequeno, termos como `10n` e `20`
+comportamento para `n` grande. Para `n` pequeno, termos como `10n` e `20`
 ainda pesam e atrapalham. O **c** existe porque a constante depende da
 máquina e do compilador, e a notação quer falar do algoritmo. Nenhum dos
 dois é único: se `c = 4` e `n₀ = 12` servem, `c = 5` com o mesmo `n₀`
 também serve (LINTZMAYER; MOTA, 2023).
 
-**Provar** que `f` é O(g) é exibir um par `c`, `n₀` e mostrar a conta. Para
+**Provar** que `f` é O(g) é mostrar um par `c`, `n₀` e fazer a conta. Para
 o teto com `c = 4`, a desigualdade `3n² + 10n + 20 ≤ 4n²` vira
 `n² - 10n - 20 ≥ 0`. A raiz positiva de `n² - 10n - 20` é 11,7, então a
 desigualdade vale para todo `n ≥ 12`. Para o piso com `c = 3`, a
-desigualdade `3n² + 10n + 20 ≥ 3n²` vale para todo `n ≥ 1`. Logo `f(n)` é
-**Θ(n²)**, com `c₁ = 3`, `c₂ = 4` e `n₀ = 12`.
+desigualdade `3n² + 10n + 20 ≥ 3n²` vale para todo `n ≥ 1`. Por isso `f(n)`
+é **Θ(n²)**, com `c₁ = 3`, `c₂ = 4` e `n₀ = 12`.
 
-**Refutar** é mostrar que **nenhum** par serve, o que é bem diferente de
-não achar um. Para `f(n)` ser O(n), seria preciso `3n² + 10n + 20 ≤ c · n`.
-Dividindo tudo por `n`, isso vira `3n + 10 + 20/n ≤ c`. Só que o lado
-esquerdo cresce sem limite: para qualquer `c` que alguém proponha, basta
-tomar `n > c/3` e a desigualdade quebra. Então não existe `c`, e `f` não é
-O(n) (FEOFILOFF, s.d.).
+**Refutar** é mostrar que **nenhum** par serve. Isso é bem diferente de não
+achar um par. Para `f(n)` ser O(n), você precisaria de
+`3n² + 10n + 20 ≤ c · n`. Dividindo tudo por `n`, isso vira
+`3n + 10 + 20/n ≤ c`. Só que o lado esquerdo cresce sem limite. Para
+qualquer `c` que alguém proponha, pegue um `n > c/3` e a desigualdade
+quebra. Então não existe `c`, e `f` não é O(n) (FEOFILOFF, s.d.).
 
-Há outro eixo, independente das notações: **qual entrada** você está
-olhando. Para o mesmo `n`, o **melhor caso** é a entrada que dá menos
-trabalho, o **pior caso** a que dá mais, e o **caso médio** é a média sobre
-todas as entradas, segundo alguma distribuição de probabilidade
-(SZWARCFITER; MARKENZON, 2010, cap. 1). Cada caso é uma função de `n`
-diferente, e cada uma tem o seu O, Ω ou Θ. Na busca sequencial, o melhor
-caso é Θ(1), achar no primeiro, e o pior é Θ(n), não achar.
+Além das notações, há outra escolha, que não depende delas: **qual
+entrada** você está olhando. Para o mesmo `n`, o **melhor caso** é a entrada
+que dá menos trabalho e o **pior caso** é a que dá mais. O **caso médio** é
+a média sobre todas as entradas, segundo alguma distribuição de
+probabilidade (SZWARCFITER; MARKENZON, 2010, cap. 1). Cada caso é uma função
+de `n` diferente, e cada uma tem o seu O, Ω ou Θ. Na busca sequencial, o
+melhor caso é Θ(1), que é achar no primeiro. O pior é Θ(n), que é não achar.
 
-Ao testar uma desigualdade num programa, cuidado com o tamanho das contas:
-`3 * n * n` com `int` estoura perto de `n = 26.755`, e estouro de inteiro
-com sinal é comportamento indefinido. Por isso o exemplo usa `long`.
+Quando testar uma desigualdade num programa, cuidado com o tamanho das
+contas. `3 * n * n` com `int` estoura perto de `n = 26.755`, e estouro de
+inteiro com sinal é comportamento indefinido. Por isso o exemplo usa `long`.
 
 | Notação | Desigualdade (para `n ≥ n₀`) | Papel |
 | --- | --- | --- |
@@ -71,16 +72,16 @@ com sinal é comportamento indefinido. Por isso o exemplo usa `long`.
 | Θ(g) | `c₁ · g(n) ≤ f(n) ≤ c₂ · g(n)` | sanduíche |
 
 > [!WARNING]
-> O, Ω e Θ **não** são "pior, melhor e médio": são teto, piso e sanduíche, e
-> valem para qualquer caso. "A busca sequencial é Ω(n)" é falsa, pois o
+> O, Ω e Θ **não** são "pior, melhor e médio". São teto, piso e sanduíche, e
+> valem para qualquer caso. "A busca sequencial é Ω(n)" é falsa, porque o
 > melhor caso faz 1 comparação. E testar até 100 mil **não prova** nada além
 > disso: só acha candidatos. A prova é a conta `n² - 10n - 20 ≥ 0`.
 
 {{exemplo}}
 
-O fechamento de um caixa custa `f(n) = 3n² + 10n + 20` passos. O teto `4n²`
-fica abaixo até `n = 11` e acima de 12 em diante; o `n₀` é a primeira coluna
-verde:
+O fechamento de um caixa custa `f(n) = 3n² + 10n + 20` passos. Até `n = 11`,
+o teto `4n²` fica abaixo de `f(n)`. De 12 em diante, fica acima. O `n₀` é a
+primeira coluna verde:
 
 {{ideia}}
 
@@ -162,7 +163,7 @@ int main(void) {
 // O(n) com c = 1000: falha de n = 330 em diante
 ```
 
-A função `n0_teto` empurra o `n₀` para depois de cada falha; com `c = 1000`, o
-teto linear aguenta até 329 e quebra para sempre:
+A função `n0_teto` empurra o `n₀` para depois de cada falha. Com `c = 1000`, o
+teto linear vale até 329 e depois falha para sempre:
 
 {{fluxograma}}

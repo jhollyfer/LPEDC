@@ -16,9 +16,9 @@
 > - [ ] Enfrentar os desafios do módulo
 > - [ ] Chefão: resolver as questões de prova do módulo sem consultar
 
-Definições formais de O, Ω e Θ (com `c` e `n₀`), somatórios que contam
-laços e complexidade espacial. Depende dos módulos 10 (eficiência e notação O)
-e 17 (recorrências).
+Este módulo traz as definições formais de O, Ω e Θ (com `c` e `n₀`), os
+somatórios que contam laços e a complexidade espacial. Ele depende dos módulos
+10 (eficiência e notação O) e 17 (recorrências).
 
 ## O que você vai aprender
 
@@ -30,7 +30,7 @@ e 17 (recorrências).
   harmônico e laços dependentes
 - a **complexidade espacial**: espaço extra, **in-place** e pilha da recursão
 - a troca de **tempo por espaço**: tabelas, prefixos e memoização
-- conferir uma ficha de complexidade medindo passos, bytes e frames
+- conferir uma ficha de complexidade medindo passos, bytes e quadros da pilha
 
 ## Antes de começar
 
@@ -38,16 +38,17 @@ Revise contagem de passos e notação O (0071, 0072), pilha de chamadas e
 recursão (0031 a 0033), `malloc` e `free` (0053, 0054), merge sort (0094) e
 recorrências (0114 a 0117).
 
-Faça as contas no papel antes de rodar; depois dobre o `n` e veja se o
-contador acompanha a fórmula. Nos diagramas, verde é o que vale, vermelho o que
-falha ou cresce com `n`, amarelo a virada (o `n₀`) e roxo o trabalho contado.
+Faça as contas no papel antes de rodar. Depois dobre o `n` e veja se o
+contador acompanha a fórmula. Nos diagramas, verde é o que vale, vermelho é o
+que falha ou cresce com `n`, amarelo é a virada (o `n₀`) e roxo é o trabalho
+contado.
 
-`log₂ n` é quantas vezes dá para dividir `n` por 2 até chegar em 1; `ln n` é o
-logaritmo natural (`log` em `<math.h>`).
+`log₂ n` é quantas vezes você consegue dividir `n` por 2 até chegar em 1.
+`ln n` é o logaritmo natural (`log` em `<math.h>`).
 
 O último assunto tem um TAD, `custo.h` e `custo.c`, compilado junto com os
-exemplos da pasta: não use `custo_passos`, `custo_bytes` e `custo_prof_max`
-como nomes de variáveis suas.
+exemplos da pasta. Por isso não use `custo_passos`, `custo_bytes` e
+`custo_prof_max` como nomes de variáveis suas.
 
 | # | Assunto |
 | --- | --- |
@@ -59,31 +60,32 @@ como nomes de variáveis suas.
 ---
 
 > [!NOTE]
-> Cada assunto é um capítulo: **Conceito** (a explicação), **Exemplos de uso** (programas que compilam sozinhos: rode com o comando abaixo de cada um e compare com a saída no fim do código) e **Exercícios** (cada um é um arquivo em `material/` com o esqueleto, as dicas e o espaço para a resposta; resoluções em `_respostas/26-analise-formal/`).
+> Cada assunto tem três partes: **Conceito** (a explicação), **Exemplo** (um programa que compila sozinho: rode e compare com a saída no fim do código) e **Exercícios** (cada um é um arquivo em `material/` com o esqueleto e o espaço para a resposta; resoluções em `_respostas/26-analise-formal/`).
 
 ## 0166 · O, Ω e Θ de verdade
 
 ### Conceito
 
 Até aqui, dizer que um algoritmo é O(n²) queria dizer, sem muito rigor, que
-o custo "cresce como n²". A prova do mestrado cobra mais: cobra a definição
-com constantes, e cobra que você saiba provar e refutar uma afirmação como
-"`3n² + 10n + 20` é O(n)". As três notações aparecem aqui do jeito que o
-Cormen as define.
+o custo "cresce como n²". A prova do mestrado pede mais. Ela pede a
+definição com constantes. Também pede que você saiba provar e refutar uma
+afirmação como "`3n² + 10n + 20` é O(n)". As três notações estão aqui do
+jeito que o Cormen as define.
 
 Pense no contrato do sistema de caixa de um mercadinho. Ele diz: "o
 fechamento com `n` vendas faz no máximo `4n²` operações, a partir de 12
 vendas". Você contou as operações e chegou a `f(n) = 3n² + 10n + 20`. Com 10
 vendas, são 420 operações contra um limite de 400. O contrato não foi
 quebrado, porque ele só promete a partir de 12 vendas. As notações funcionam
-assim, com duas constantes: um fator **c** que multiplica a função de
-referência e um ponto de partida **n₀** a partir do qual a promessa vale.
+assim, com duas constantes. A primeira é um fator **c**, que multiplica a
+função de referência. A segunda é um ponto de partida **n₀**: a promessa só
+vale de `n₀` em diante.
 
 A primeira notação é o **teto**. Dizemos que **f(n) é O(g(n))** se existem
 constantes `c > 0` e `n₀` tais que `f(n) ≤ c · g(n)` para todo `n ≥ n₀`
-(CORMEN et al., 2024, cap. 3). Em palavras: depois de certo ponto, `f` nunca
-passa de um múltiplo fixo de `g`. O contrato do caixa afirma que o custo é
-O(n²), com `c = 4` e `n₀ = 12`.
+(CORMEN et al., 2024, cap. 3). Em palavras simples: depois de certo ponto,
+`f` nunca passa de um múltiplo fixo de `g`. O contrato do caixa afirma que o
+custo é O(n²), com `c = 4` e `n₀ = 12`.
 
 A segunda é o **piso**, a mesma ideia virada ao contrário. **f(n) é
 Ω(g(n))** (lê-se "ômega de g") se existem `c > 0` e `n₀` tais que
@@ -93,41 +95,41 @@ de certo ponto, `f` nunca fica abaixo de um múltiplo fixo de `g`.
 A terceira junta as duas. **f(n) é Θ(g(n))** (lê-se "teta de g") se é O e
 Ω ao mesmo tempo: existem `c₁`, `c₂` e `n₀` com
 `c₁ · g(n) ≤ f(n) ≤ c₂ · g(n)` para todo `n ≥ n₀` (ZIVIANI, 2010, cap. 1).
-É um **sanduíche**: `f` fica presa entre dois múltiplos de `g`, e por isso
-Θ diz que as duas funções crescem no mesmo ritmo.
+É um **sanduíche**: `f` fica presa entre dois múltiplos de `g`. Por isso Θ
+diz que as duas funções crescem no mesmo ritmo.
 
 Cada constante tem um motivo. O **n₀** existe porque só interessa o
-comportamento para `n` grande; para `n` pequeno, termos como `10n` e `20`
+comportamento para `n` grande. Para `n` pequeno, termos como `10n` e `20`
 ainda pesam e atrapalham. O **c** existe porque a constante depende da
 máquina e do compilador, e a notação quer falar do algoritmo. Nenhum dos
 dois é único: se `c = 4` e `n₀ = 12` servem, `c = 5` com o mesmo `n₀`
 também serve (LINTZMAYER; MOTA, 2023).
 
-**Provar** que `f` é O(g) é exibir um par `c`, `n₀` e mostrar a conta. Para
+**Provar** que `f` é O(g) é mostrar um par `c`, `n₀` e fazer a conta. Para
 o teto com `c = 4`, a desigualdade `3n² + 10n + 20 ≤ 4n²` vira
 `n² - 10n - 20 ≥ 0`. A raiz positiva de `n² - 10n - 20` é 11,7, então a
 desigualdade vale para todo `n ≥ 12`. Para o piso com `c = 3`, a
-desigualdade `3n² + 10n + 20 ≥ 3n²` vale para todo `n ≥ 1`. Logo `f(n)` é
-**Θ(n²)**, com `c₁ = 3`, `c₂ = 4` e `n₀ = 12`.
+desigualdade `3n² + 10n + 20 ≥ 3n²` vale para todo `n ≥ 1`. Por isso `f(n)`
+é **Θ(n²)**, com `c₁ = 3`, `c₂ = 4` e `n₀ = 12`.
 
-**Refutar** é mostrar que **nenhum** par serve, o que é bem diferente de
-não achar um. Para `f(n)` ser O(n), seria preciso `3n² + 10n + 20 ≤ c · n`.
-Dividindo tudo por `n`, isso vira `3n + 10 + 20/n ≤ c`. Só que o lado
-esquerdo cresce sem limite: para qualquer `c` que alguém proponha, basta
-tomar `n > c/3` e a desigualdade quebra. Então não existe `c`, e `f` não é
-O(n) (FEOFILOFF, s.d.).
+**Refutar** é mostrar que **nenhum** par serve. Isso é bem diferente de não
+achar um par. Para `f(n)` ser O(n), você precisaria de
+`3n² + 10n + 20 ≤ c · n`. Dividindo tudo por `n`, isso vira
+`3n + 10 + 20/n ≤ c`. Só que o lado esquerdo cresce sem limite. Para
+qualquer `c` que alguém proponha, pegue um `n > c/3` e a desigualdade
+quebra. Então não existe `c`, e `f` não é O(n) (FEOFILOFF, s.d.).
 
-Há outro eixo, independente das notações: **qual entrada** você está
-olhando. Para o mesmo `n`, o **melhor caso** é a entrada que dá menos
-trabalho, o **pior caso** a que dá mais, e o **caso médio** é a média sobre
-todas as entradas, segundo alguma distribuição de probabilidade
-(SZWARCFITER; MARKENZON, 2010, cap. 1). Cada caso é uma função de `n`
-diferente, e cada uma tem o seu O, Ω ou Θ. Na busca sequencial, o melhor
-caso é Θ(1), achar no primeiro, e o pior é Θ(n), não achar.
+Além das notações, há outra escolha, que não depende delas: **qual
+entrada** você está olhando. Para o mesmo `n`, o **melhor caso** é a entrada
+que dá menos trabalho e o **pior caso** é a que dá mais. O **caso médio** é
+a média sobre todas as entradas, segundo alguma distribuição de
+probabilidade (SZWARCFITER; MARKENZON, 2010, cap. 1). Cada caso é uma função
+de `n` diferente, e cada uma tem o seu O, Ω ou Θ. Na busca sequencial, o
+melhor caso é Θ(1), que é achar no primeiro. O pior é Θ(n), que é não achar.
 
-Ao testar uma desigualdade num programa, cuidado com o tamanho das contas:
-`3 * n * n` com `int` estoura perto de `n = 26.755`, e estouro de inteiro
-com sinal é comportamento indefinido. Por isso o exemplo usa `long`.
+Quando testar uma desigualdade num programa, cuidado com o tamanho das
+contas. `3 * n * n` com `int` estoura perto de `n = 26.755`, e estouro de
+inteiro com sinal é comportamento indefinido. Por isso o exemplo usa `long`.
 
 | Notação | Desigualdade (para `n ≥ n₀`) | Papel |
 | --- | --- | --- |
@@ -136,16 +138,16 @@ com sinal é comportamento indefinido. Por isso o exemplo usa `long`.
 | Θ(g) | `c₁ · g(n) ≤ f(n) ≤ c₂ · g(n)` | sanduíche |
 
 > [!WARNING]
-> O, Ω e Θ **não** são "pior, melhor e médio": são teto, piso e sanduíche, e
-> valem para qualquer caso. "A busca sequencial é Ω(n)" é falsa, pois o
+> O, Ω e Θ **não** são "pior, melhor e médio". São teto, piso e sanduíche, e
+> valem para qualquer caso. "A busca sequencial é Ω(n)" é falsa, porque o
 > melhor caso faz 1 comparação. E testar até 100 mil **não prova** nada além
 > disso: só acha candidatos. A prova é a conta `n² - 10n - 20 ≥ 0`.
 
-### Exemplos de uso
+### Exemplo
 
-O fechamento de um caixa custa `f(n) = 3n² + 10n + 20` passos. O teto `4n²`
-fica abaixo até `n = 11` e acima de 12 em diante; o `n₀` é a primeira coluna
-verde:
+O fechamento de um caixa custa `f(n) = 3n² + 10n + 20` passos. Até `n = 11`,
+o teto `4n²` fica abaixo de `f(n)`. De 12 em diante, fica acima. O `n₀` é a
+primeira coluna verde:
 
 <p align="center"><img src="material/0166-ideia.svg" alt="Diagrama da ideia: O, Ω e Θ de verdade" width="858"></p>
 
@@ -227,115 +229,15 @@ int main(void) {
 // O(n) com c = 1000: falha de n = 330 em diante
 ```
 
-A função `n0_teto` empurra o `n₀` para depois de cada falha; com `c = 1000`, o
-teto linear aguenta até 329 e quebra para sempre:
+A função `n0_teto` empurra o `n₀` para depois de cada falha. Com `c = 1000`, o
+teto linear vale até 329 e depois falha para sempre:
 
 <p align="center"><img src="material/0166-fluxograma.svg" alt="Fluxograma: O, Ω e Θ de verdade" width="588"></p>
 
-**Exemplo A331 · Melhor, pior e médio na busca sequencial**
+Mais exemplos para rodar:
 
-```c
-#include <stdio.h>
-
-int comparacoes = 0;
-
-// procura a placa no pátio, da vaga 0 em diante
-int busca(const int placas[], int n, int placa) {
-    for (int i = 0; i < n; i++) {
-        comparacoes++;
-        if (placas[i] == placa) {
-            return i;
-        }
-    }
-    return -1;
-}
-
-// melhor, pior e média de comparações procurando cada placa que está no pátio
-void tres_casos(const int placas[], int n) {
-    int menor = n + 1, maior = 0;
-    long soma = 0;
-    for (int alvo = 0; alvo < n; alvo++) {
-        comparacoes = 0;
-        busca(placas, n, placas[alvo]);
-        if (comparacoes < menor) menor = comparacoes;
-        if (comparacoes > maior) maior = comparacoes;
-        soma += comparacoes;
-    }
-    comparacoes = 0;
-    busca(placas, n, -1);               // placa que não está no pátio
-    printf("n = %4d | melhor %d | pior %4d | média %7.1f | ausente %4d\n",
-           n, menor, maior, (double)soma / n, comparacoes);
-}
-
-int main(void) {
-    static int patio[1000];
-    for (int i = 0; i < 1000; i++) {
-        patio[i] = 1000 + 7 * i;        // placas fictícias, todas diferentes
-    }
-    tres_casos(patio, 10);
-    tres_casos(patio, 100);
-    tres_casos(patio, 1000);
-    return 0;
-}
-// Saída:
-// n =   10 | melhor 1 | pior   10 | média     5.5 | ausente   10
-// n =  100 | melhor 1 | pior  100 | média    50.5 | ausente  100
-// n = 1000 | melhor 1 | pior 1000 | média   500.5 | ausente 1000
-```
-
-```bash
-gcc ~/LPEDC/material/A331.c -o ~/LPEDC/material/A331 && ~/LPEDC/material/A331
-```
-
-**Exemplo A332 · Constante ou não: olhando a razão**
-
-```c
-#include <stdio.h>
-#include <math.h>
-
-// Se a razão f(n) / g(n) fica abaixo de um número fixo quando n cresce,
-// esse número serve de c: f = O(g). Se a razão cresce sem parar, nenhum c
-// serve: f não é O(g).
-int main(void) {
-    printf(" n  2^(n+1)/2^n  4^n/2^n\n");
-    for (int n = 10; n <= 50; n += 10) {
-        double r1 = pow(2, n + 1) / pow(2, n);   // sempre 2
-        double r2 = pow(4, n) / pow(2, n);       // é 2^n: explode
-        printf("%2d %12.0f %8.2e\n", n, r1, r2);
-    }
-
-    printf("\n     n  log(n²)/log n  n²/(100n)  (n log n)/n\n");
-    for (long n = 10; n <= 1000000; n *= 10) {
-        double r3 = log2((double)n * n) / log2((double)n); // sempre 2
-        double r4 = (double)n * n / (100.0 * n);           // n/100
-        double r5 = n * log2((double)n) / n;               // log n
-        printf("%7ld %13.1f %10.1f %12.1f\n", n, r3, r4, r5);
-    }
-    // 2^(n+1) = O(2^n) com c = 2 e log(n²) = Θ(log n) com c = 2.
-    // 4^n não é O(2^n), n² não é O(100n) e n log n não é O(n):
-    // as três razões passam de qualquer c que você escolher.
-    return 0;
-}
-// Saída:
-//  n  2^(n+1)/2^n  4^n/2^n
-// 10            2 1.02e+03
-// 20            2 1.05e+06
-// 30            2 1.07e+09
-// 40            2 1.10e+12
-// 50            2 1.13e+15
-//
-//      n  log(n²)/log n  n²/(100n)  (n log n)/n
-//      10           2.0        0.1          3.3
-//     100           2.0        1.0          6.6
-//    1000           2.0       10.0         10.0
-//   10000           2.0      100.0         13.3
-//  100000           2.0     1000.0         16.6
-// 1000000           2.0    10000.0         19.9
-```
-
-```bash
-gcc ~/LPEDC/material/A332.c -o ~/LPEDC/material/A332 -lm && ~/LPEDC/material/A332
-```
+- [`A331.c`](material/A331.c): Melhor, pior e médio na busca sequencial
+- [`A332.c`](material/A332.c): Constante ou não: olhando a razão
 
 ### Exercícios
 
@@ -413,16 +315,16 @@ falhas de n0 até 1000: 0
 
 Na reunião de condomínio, cada morador que chega aperta a mão de quem já
 está na sala. O primeiro não cumprimenta ninguém, o segundo cumprimenta 1,
-o terceiro 2, e assim por diante. Quantos apertos de mão acontecem com 8
-moradores? E com 1000? Contar passos (assunto 0071) é fácil quando o laço
-de dentro roda sempre o mesmo número de vezes. Aqui não: o número de
-cumprimentos depende de quem está chegando.
+o terceiro 2, e assim por diante. Você quer saber quantos apertos de mão
+acontecem com 8 moradores, e com 1000. Contar passos (assunto 0071) é fácil
+quando o laço de dentro roda sempre o mesmo número de vezes. Aqui é
+diferente: o número de cumprimentos depende de quem está chegando.
 
-Um laço assim, em que o de dentro roda um número de vezes que depende do
-`i` do laço de fora, se chama **laço dependente**, e a conta dos passos dele
-vira um **somatório** (FEOFILOFF, s.d.). O símbolo `Σ` (a letra grega
-sigma) significa "some": ele soma a expressão da direita para cada valor de
-`i`, do limite de baixo até o de cima.
+Num **laço dependente**, o número de voltas do laço de dentro depende do `i`
+do laço de fora. A conta dos passos de um laço assim vira um **somatório**,
+quer dizer, uma soma de várias parcelas (FEOFILOFF, s.d.). O símbolo `Σ` (a
+letra grega sigma) significa "some". Ele soma a expressão da direita para
+cada valor de `i`, do limite de baixo até o de cima.
 
 ```text
  n-1
@@ -430,39 +332,43 @@ sigma) significa "some": ele soma a expressão da direita para cada valor de
  i=0
 ```
 
-A tradução do código para a soma é direta. Cada `for` vira um `Σ`; os
-limites do laço viram os limites da soma, e o corpo vira a parcela (CORMEN
-et al., 2024, apêndice A). No condomínio, o laço `for (j = 0; j < i; j++)`
-faz `i` passos para cada `i`, então o total é a soma de `i` com `i` indo de
-0 a `n-1`.
+Você traduz o código para a soma de forma direta. Cada `for` vira um `Σ`.
+Os limites do laço viram os limites da soma. O corpo do laço vira a parcela
+(CORMEN et al., 2024, apêndice A). No condomínio, o laço
+`for (j = 0; j < i; j++)` faz `i` passos para cada `i`. Então o total é a
+soma de `i`, com `i` indo de 0 a `n-1`.
 
-Falta achar quanto essa soma dá. Há um truque antigo. Escreva a soma duas
-vezes, uma de frente para trás e outra de trás para frente, uma embaixo da
-outra: `0 + 1 + ... + (n-1)` em cima e `(n-1) + (n-2) + ... + 0` embaixo.
-Cada coluna soma `n-1`, e são `n` colunas, então as duas linhas juntas
-valem `n(n-1)`. Como isso é o dobro da soma, ela vale `n(n-1)/2`. Para 8
-moradores, 28 apertos; para 1000, 499.500. Essa é a **soma aritmética**, e
-ela é **Θ(n²)**: a divisão por 2 muda a constante, não a classe (CORMEN et
-al., 2024, apêndice A).
+Agora você precisa achar quanto essa soma dá. Há um truque antigo:
 
-Nem todo par de laços aninhados dá n², e a **soma geométrica** é o caso que
-mais engana. Se o laço de fora dobra `t` a cada volta (`t = 1, 2, 4, 8,
-...`) e o de dentro roda `t` vezes, o total é `1 + 2 + 4 + ... + 2^(k-1)`,
-que vale `2^k - 1`. A última parcela sozinha supera todas as anteriores
-juntas: `512 > 1 + 2 + ... + 256`. Como a última parcela é menor que `n`, o
-total fica abaixo de `2n`, e dois laços aninhados resultam em Θ(n)
-(LINTZMAYER; MOTA, 2023).
+1. Escreva a soma duas vezes, uma embaixo da outra. Em cima, de frente para
+   trás: `0 + 1 + ... + (n-1)`. Embaixo, de trás para frente:
+   `(n-1) + (n-2) + ... + 0`.
+2. Some cada coluna. Cada coluna dá `n-1`, e são `n` colunas. Então as duas
+   linhas juntas valem `n(n-1)`.
+3. Divida por 2, porque você somou tudo duas vezes. A soma vale `n(n-1)/2`.
 
-A **soma harmônica** é `1 + 1/2 + 1/3 + ... + 1/n`, e ela cresce devagar,
+Para 8 moradores, são 28 apertos. Para 1000, são 499.500. Essa é a **soma
+aritmética**, e ela é **Θ(n²)**. A divisão por 2 muda a constante, não a
+classe (CORMEN et al., 2024, apêndice A).
+
+Nem todo par de laços aninhados dá n². A **soma geométrica** é o caso que
+mais engana. Imagine que o laço de fora dobra `t` a cada volta (`t = 1, 2,
+4, 8, ...`) e o de dentro roda `t` vezes. O total é
+`1 + 2 + 4 + ... + 2^(k-1)`, que vale `2^k - 1`. A última parcela sozinha é
+maior que todas as anteriores juntas: `512 > 1 + 2 + ... + 256`. A última
+parcela é menor que `n`, então o total fica abaixo de `2n`. Por isso esses
+dois laços aninhados dão Θ(n) (LINTZMAYER; MOTA, 2023).
+
+A **soma harmônica** é `1 + 1/2 + 1/3 + ... + 1/n`. Ela cresce devagar,
 como o logaritmo natural `ln n` (CORMEN et al., 2024, apêndice A). Ela
 aparece quando o laço de dentro anda de `p` em `p`: para cada `p` de 1 a
 `n`, ele roda umas `n/p` vezes. O total é `n` vezes a soma harmônica, perto
 de `n ln n`, que é Θ(n log n).
 
-Na hora de calcular a fórmula em C, cuidado com o estouro. Com
+Quando calcular a fórmula em C, cuidado com o estouro. Com
 `int n = 70000`, a conta `n * (n - 1)` passa do maior `int` **antes** da
-divisão por 2, embora o resultado final caiba num `long`. Estouro de `int`
-com sinal é comportamento indefinido; guarde `n` num `long` antes de
+divisão por 2, mesmo que o resultado final caiba num `long`. Estouro de
+`int` com sinal é comportamento indefinido. Guarde `n` num `long` antes de
 multiplicar.
 
 A tabela reúne as quatro somas que mais aparecem em laços:
@@ -476,14 +382,14 @@ A tabela reúne as quatro somas que mais aparecem em laços:
 
 > [!WARNING]
 > Cuidado com os limites. `for (j = 0; j < i; j++)` roda `i` vezes e soma
-> `n(n-1)/2`. Com `j <= i`, cada volta ganha um a mais: `n(n+1)/2`. Na
-> classe tanto faz (Θ(n²)); no **número exato**, é resposta errada. Teste
-> com `n = 1` e `n = 2` à mão.
+> `n(n-1)/2`. Com `j <= i`, cada volta ganha um a mais: `n(n+1)/2`. A classe
+> é a mesma (Θ(n²)), mas o **número exato** muda, e a resposta sai errada.
+> Teste com `n = 1` e `n = 2` à mão.
 
-### Exemplos de uso
+### Exemplo
 
 Numa reunião de condomínio, cada morador que chega aperta a mão de quem já
-está na sala. Cada quadradinho roxo é um aperto; o triângulo é metade do
+está na sala. Cada quadradinho roxo é um aperto. O triângulo é metade do
 quadrado de 8 por 8, sem a diagonal:
 
 <p align="center"><img src="material/0167-ideia.svg" alt="Diagrama da ideia: Somatórios que saem de laços" width="858"></p>
@@ -519,8 +425,8 @@ int main(void) {
 //  20000  199990000  199990000
 ```
 
-O teste `j < i?` torna o laço dependente: em `i = 0` dá "Não" de cara; em
-`i = 7`, "Sim" sete vezes. A soma dos "Sim" é o somatório:
+O teste `j < i?` torna o laço dependente. Em `i = 0`, ele dá "Não" de cara.
+Em `i = 7`, dá "Sim" sete vezes. A soma dos "Sim" é o somatório:
 
 <p align="center"><img src="material/0167-fluxograma.svg" alt="Fluxograma: Somatórios que saem de laços" width="549"></p>
 
@@ -539,113 +445,10 @@ Com `n = 8`, cada volta de `i` soma `i` apertos ao total:
 | 6 | 6 | 21 |
 | 7 | 7 | **28** |
 
-**Exemplo A333 · Dois laços e mesmo assim linear: a soma geométrica**
+Mais exemplos para rodar:
 
-```c
-#include <stdio.h>
-
-// O backup do mercado dobra a pasta a cada mês e copia tudo o que tem:
-// 1, 2, 4, 8, ... arquivos. Quanto custa copiar até passar de n?
-long copias_dobrando(long n) {
-    long copias = 0;
-    for (long tam = 1; tam < n; tam *= 2) {  // 1, 2, 4, ..., a maior potência < n
-        for (long j = 0; j < tam; j++) {
-            copias++;
-        }
-    }
-    return copias;
-}
-
-// O contrário: a fila cai pela metade a cada rodada, e cada rodada
-// atende todo mundo que sobrou: n + n/2 + n/4 + ... + 1
-long atendimentos_metade(long n) {
-    long passos = 0;
-    for (long resta = n; resta > 0; resta /= 2) {
-        for (long j = 0; j < resta; j++) {
-            passos++;
-        }
-    }
-    return passos;
-}
-
-int main(void) {
-    printf("       n  dobrando  metade  2n\n");
-    long ns[] = {1024, 1000, 1000000};
-    for (int i = 0; i < 3; i++) {
-        long n = ns[i];
-        printf("%8ld %9ld %7ld %8ld\n", n, copias_dobrando(n), atendimentos_metade(n), 2 * n);
-    }
-    // Os dois ficam abaixo de 2n: Θ(n), não Θ(n log n).
-    return 0;
-}
-// Saída:
-//        n  dobrando  metade  2n
-//     1024      1023    2047     2048
-//     1000      1023    1994     2000
-//  1000000   1048575 1999993  2000000
-```
-
-```bash
-gcc ~/LPEDC/material/A333.c -o ~/LPEDC/material/A333 && ~/LPEDC/material/A333
-```
-
-**Exemplo A334 · As lâmpadas do corredor: a soma harmônica**
-
-```c
-#include <stdio.h>
-#include <math.h>
-
-#define MAX 100000
-
-// O corredor tem n lâmpadas apagadas. O zelador p (p = 1..n) passa e
-// aperta o interruptor das lâmpadas p, 2p, 3p, ... Quantos apertos no total?
-// O zelador p faz n/p apertos: n/1 + n/2 + ... + n/n.
-long apertos(int n, int *acesas) {
-    static int lampada[MAX + 1];
-    for (int k = 1; k <= n; k++) {
-        lampada[k] = 0;
-    }
-    long total = 0;
-    for (int p = 1; p <= n; p++) {
-        for (int k = p; k <= n; k += p) {
-            lampada[k] = !lampada[k];
-            total++;
-        }
-    }
-    *acesas = 0;
-    for (int k = 1; k <= n; k++) {
-        *acesas += lampada[k];
-    }
-    return total;
-}
-
-int main(void) {
-    printf("     n   apertos   n·H(n)   n ln n  acesas\n");
-    for (int n = 10; n <= MAX; n *= 10) {
-        double h = 0;                    // H(n) = 1 + 1/2 + ... + 1/n
-        for (int p = 1; p <= n; p++) {
-            h += 1.0 / p;
-        }
-        int acesas;
-        long a = apertos(n, &acesas);
-        printf("%6d %9ld %8.0f %8.0f %7d\n", n, a, n * h, n * log(n), acesas);
-    }
-    // Acesas: só as lâmpadas de número quadrado perfeito (1, 4, 9, ...),
-    // que têm uma quantidade ímpar de divisores.
-    return 0;
-}
-// Saída:
-//      n   apertos   n·H(n)   n ln n  acesas
-//     10        27       29       23       3
-//    100       482      519      461      10
-//   1000      7069     7485     6908      31
-//  10000     93668    97876    92103     100
-// 100000   1166750  1209015  1151293     316
-```
-
-```bash
-gcc ~/LPEDC/material/A334.c -o ~/LPEDC/material/A334 -lm && ~/LPEDC/material/A334
-```
+- [`A333.c`](material/A333.c): Dois laços e mesmo assim linear: a soma geométrica
+- [`A334.c`](material/A334.c): As lâmpadas do corredor: a soma harmônica
 
 ### Exercícios
 
@@ -730,26 +533,26 @@ Saída esperada:
 ### Conceito
 
 O motorista de entregas tem a rota do dia anotada numa folha: paradas 12,
-7, 30, 5, 18 e 9. Na volta, quer fazer o caminho ao contrário. Ele pode
-copiar a rota invertida numa folha nova, ou pode trocar os números na
-própria folha: a primeira parada com a última, a segunda com a penúltima, e
-assim por diante, sem gastar papel. Com 6 paradas tanto faz. Com 1 milhão
-de paradas guardadas como `int`, a folha nova pesa 4 MB.
+7, 30, 5, 18 e 9. Na volta, ele quer fazer o caminho ao contrário. Ele pode
+copiar a rota invertida numa folha nova. Ou pode trocar os números na
+própria folha, sem gastar papel: a primeira parada com a última, a segunda
+com a penúltima, e assim por diante. Com 6 paradas, tanto faz. Com 1 milhão
+de paradas guardadas como `int`, a folha nova ocupa 4 MB.
 
-Até aqui a análise contou passos, o **tempo**. A **complexidade espacial**
-conta **memória**: quanto o algoritmo ocupa em função de `n`, medido com as
-mesmas notações O, Ω e Θ (ZIVIANI, 2010, cap. 1). Quase sempre o que
-interessa é o **espaço extra**, também chamado de **espaço auxiliar**: o
+Até aqui a análise contou passos, que são o **tempo**. A **complexidade
+espacial** conta **memória**: quanto o algoritmo ocupa em função de `n`. Ela
+usa as mesmas notações O, Ω e Θ (ZIVIANI, 2010, cap. 1). Quase sempre o que
+interessa é o **espaço extra**, também chamado de **espaço auxiliar**. É o
 que a função usa **além da entrada** que recebeu (LINTZMAYER; MOTA, 2023).
-A rota em si já existe antes da função ser chamada, então não conta.
+A rota já existe antes de a função ser chamada, então ela não conta.
 
-Com essa medida, as duas inversões se separam. Copiar numa folha nova pede
-um vetor auxiliar de `n` posições: espaço extra Θ(n). Trocar as pontas
-pede uma única variável para guardar um valor durante a troca, seja a rota
-de 6 ou de 1 milhão de paradas: espaço extra Θ(1). Um algoritmo que usa só
-um número fixo de variáveis simples, mexendo na própria entrada, se chama
-**in-place**, ou "no lugar" (TENENBAUM; LANGSAM; AUGENSTEIN, 1995,
-cap. 6).
+Com essa medida, as duas inversões ficam diferentes. Copiar numa folha nova
+pede um vetor auxiliar de `n` posições: espaço extra Θ(n). Trocar as pontas
+pede uma única variável, que guarda um valor durante a troca. Isso vale
+para a rota de 6 paradas e para a de 1 milhão: espaço extra Θ(1). Um
+algoritmo é **in-place**, ou "no lugar", quando mexe na própria entrada e
+usa só um número fixo de variáveis simples
+(TENENBAUM; LANGSAM; AUGENSTEIN, 1995, cap. 6).
 
 ```c
 for (int i = 0, j = n - 1; i < j; i++, j--) {
@@ -759,33 +562,34 @@ for (int i = 0, j = n - 1; i < j; i++, j--) {
 }
 ```
 
-O espaço extra aparece em três lugares. O primeiro é
-o mais visível: vetores declarados e blocos pedidos ao `malloc`. Um vetor
-auxiliar de `n` posições é Θ(n); uma matriz `n × n` é Θ(n²).
+O espaço extra aparece em três lugares. O primeiro é o mais fácil de ver:
+vetores declarados e blocos pedidos ao `malloc`. Um vetor auxiliar de `n`
+posições é Θ(n). Uma matriz `n × n` é Θ(n²).
 
-O segundo é a **pilha de chamadas**, e é o que passa despercebido. Cada
-chamada de função que ainda não terminou ocupa um **frame** na pilha, com
-seus parâmetros e variáveis locais (assunto 0031). Numa recursão, os frames
-se acumulam enquanto as chamadas descem. O espaço da recursão é a
-**profundidade máxima**, o maior número de chamadas ativas ao mesmo tempo,
-vezes o tamanho do frame. Não é o total de chamadas feitas ao longo da
-execução (TENENBAUM; LANGSAM; AUGENSTEIN, 1995, cap. 3). A busca binária
-recursiva faz umas `log n` chamadas, uma dentro da outra, e por isso usa
-Θ(log n) de pilha; a versão com laço usa Θ(1).
+O segundo é a **pilha de chamadas**, e é o mais fácil de esquecer. Cada
+chamada de função que ainda não terminou ocupa um **quadro** na pilha (em
+inglês, *frame*), com seus parâmetros e variáveis locais (assunto 0031).
+Numa recursão, os quadros se acumulam enquanto as chamadas descem. O espaço
+da recursão é a **profundidade máxima** vezes o tamanho do quadro. A
+profundidade máxima é o maior número de chamadas ativas ao mesmo tempo. Ela
+não é o total de chamadas feitas ao longo da execução
+(TENENBAUM; LANGSAM; AUGENSTEIN, 1995, cap. 3). A busca binária recursiva
+faz umas `log n` chamadas, uma dentro da outra. Por isso ela usa Θ(log n)
+de pilha. A versão com laço usa Θ(1).
 
 O terceiro são as tabelas criadas para ganhar tempo: a memoização, que
 guarda resultados já calculados, o vetor de contagem do counting sort, a
 tabela hash. Em todos, o algoritmo gasta memória para economizar passos. É
 a troca de **tempo por espaço** (CORMEN et al., 2024).
 
-Cada tipo de memória mora num lugar diferente do processo, com limites
-diferentes. Variáveis locais e frames ficam na **pilha**, que é pequena e
+Cada tipo de memória fica num lugar diferente do processo, com limites
+diferentes. Variáveis locais e quadros ficam na **pilha**, que é pequena e
 tem tamanho fixo: no Linux, `ulimit -s` costuma mostrar 8192 KB. O
 `malloc` usa o **heap**, que pode crescer até o tamanho da RAM. Uma
 variável `static` fica na área de **dados estáticos**, reservada quando o
-programa começa (LINUX MAN-PAGES PROJECT, s.d.). Um `static int grande[1000000]`
-ocupa 4 MB nos dados estáticos; sem o `static`, dentro de uma função,
-seriam 4 MB na pilha, metade do limite.
+programa começa (LINUX MAN-PAGES PROJECT, s.d.). Um
+`static int grande[1000000]` ocupa 4 MB nos dados estáticos. Sem o `static`,
+dentro de uma função, seriam 4 MB na pilha, metade do limite.
 
 A tabela resume tempo e espaço extra dos algoritmos que você já viu:
 
@@ -802,11 +606,11 @@ A tabela resume tempo e espaço extra dos algoritmos que você já viu:
 
 > [!WARNING]
 > Recursão **custa** espaço, mesmo sem vetor. `soma(v, n) = v[n-1] +
-> soma(v, n-1)` tem espaço extra Θ(n): `n` frames empilhados. Com 1 milhão
-> de elementos, a pilha de 8 MB estoura em *segmentation fault*; o laço usa
-> Θ(1). Procure a **profundidade máxima**, não só os `malloc`.
+> soma(v, n-1)` tem espaço extra Θ(n): são `n` quadros empilhados. Com 1
+> milhão de elementos, a pilha de 8 MB estoura em *segmentation fault*. O
+> laço usa Θ(1). Procure a **profundidade máxima**, não só os `malloc`.
 
-### Exemplos de uso
+### Exemplo
 
 Um motorista quer a rota do dia ao contrário. Em cima, a cópia: 6 gavetas a
 mais, `6 · 4 = 24` bytes. Embaixo, a inversão no lugar: só a caixinha `tmp`, 4
@@ -874,148 +678,15 @@ int main(void) {
 // bytes extras com 1 milhão: 4000000 e 4
 ```
 
-O `i` anda da esquerda e o `j` da direita até se cruzarem: 3 trocas para 6
-paradas, tempo Θ(n) e espaço extra Θ(1):
+O `i` anda da esquerda e o `j` da direita até se cruzarem. São 3 trocas para
+6 paradas, tempo Θ(n) e espaço extra Θ(1):
 
 <p align="center"><img src="material/0168-fluxograma.svg" alt="Fluxograma: Complexidade espacial" width="528"></p>
 
-**Exemplo A335 · Quanto a recursão empilha**
+Mais exemplos para rodar:
 
-```c
-#include <stdio.h>
-
-int prof = 0;      // frames vivos agora
-int prof_max = 0;  // o máximo que já ficou vivo ao mesmo tempo
-
-void entra(void) {
-    prof++;
-    if (prof > prof_max) {
-        prof_max = prof;
-    }
-}
-
-// soma dos n primeiros consumos do mês: T(n) = T(n-1) + 1
-long soma_rec(const int v[], int n) {
-    entra();
-    long r = (n == 0) ? 0 : v[n - 1] + soma_rec(v, n - 1);
-    prof--;
-    return r;
-}
-
-// busca binária: cada chamada joga fora metade
-int busca_rec(const int v[], int ini, int fim, int x) {
-    entra();
-    int r;
-    if (ini >= fim) {
-        r = -1;
-    } else {
-        int meio = ini + (fim - ini) / 2;
-        if (v[meio] == x) {
-            r = meio;
-        } else if (x < v[meio]) {
-            r = busca_rec(v, ini, meio, x);
-        } else {
-            r = busca_rec(v, meio + 1, fim, x);
-        }
-    }
-    prof--;
-    return r;
-}
-
-int main(void) {
-    static int consumo[100000];
-    for (int i = 0; i < 100000; i++) {
-        consumo[i] = 2 * i;              // ordenado, para a busca binária
-    }
-    printf("     n  frames soma  frames busca\n");
-    for (int n = 10; n <= 100000; n *= 10) {
-        prof_max = 0;
-        soma_rec(consumo, n);
-        int f_soma = prof_max;
-        prof_max = 0;
-        busca_rec(consumo, 0, n, -1);    // não está: desce até o fim
-        printf("%6d %12d %13d\n", n, f_soma, prof_max);
-    }
-    // soma: n + 1 frames, Θ(n) de pilha. busca: uns log2(n) + 1, Θ(log n).
-    return 0;
-}
-// Saída:
-//      n  frames soma  frames busca
-//     10           11             5
-//    100          101             8
-//   1000         1001            11
-//  10000        10001            15
-// 100000       100001            18
-```
-
-```bash
-gcc ~/LPEDC/material/A335.c -o ~/LPEDC/material/A335 && ~/LPEDC/material/A335
-```
-
-**Exemplo A336 · Trocar tempo por espaço: a tabela de idades**
-
-```c
-#include <stdio.h>
-
-#define SOCIOS 10000
-#define CONSULTAS 1000
-#define IDADE_MAX 120
-
-unsigned semente = 2024;
-
-// gerador simples e previsível: a mesma sequência em toda execução
-int sorteia(int limite) {
-    semente = semente * 1103515245u + 12345u;
-    return (int)((semente / 65536u) % (unsigned)limite);
-}
-
-int main(void) {
-    static int idade[SOCIOS];
-    for (int i = 0; i < SOCIOS; i++) {
-        idade[i] = 16 + sorteia(65);     // sócios da academia: 16 a 80 anos
-    }
-    int pergunta[CONSULTAS];
-    for (int q = 0; q < CONSULTAS; q++) {
-        pergunta[q] = 16 + sorteia(65);  // "quantos sócios têm x anos?"
-    }
-
-    // jeito 1: sem memória extra, percorre todos os sócios a cada consulta
-    long passos1 = 0, soma1 = 0;
-    for (int q = 0; q < CONSULTAS; q++) {
-        for (int i = 0; i < SOCIOS; i++) {
-            passos1++;
-            soma1 += (idade[i] == pergunta[q]);
-        }
-    }
-
-    // jeito 2: monta uma vez a tabela de contagem e responde olhando nela
-    long passos2 = 0, soma2 = 0;
-    int quantos[IDADE_MAX + 1] = {0};
-    for (int i = 0; i < SOCIOS; i++) {
-        passos2++;
-        quantos[idade[i]]++;
-    }
-    for (int q = 0; q < CONSULTAS; q++) {
-        passos2++;
-        soma2 += quantos[pergunta[q]];
-    }
-
-    printf("sem tabela: %8ld passos, %3d bytes extras, respostas somam %ld\n",
-           passos1, 0, soma1);
-    printf("com tabela: %8ld passos, %3zu bytes extras, respostas somam %ld\n",
-           passos2, sizeof quantos, soma2);
-    // Θ(n·q) de tempo e Θ(1) de espaço contra Θ(n + q) de tempo e Θ(k) de
-    // espaço, com k = 121 idades possíveis.
-    return 0;
-}
-// Saída:
-// sem tabela: 10000000 passos,   0 bytes extras, respostas somam 154767
-// com tabela:    11000 passos, 484 bytes extras, respostas somam 154767
-```
-
-```bash
-gcc ~/LPEDC/material/A336.c -o ~/LPEDC/material/A336 && ~/LPEDC/material/A336
-```
+- [`A335.c`](material/A335.c): Quanto a recursão empilha
+- [`A336.c`](material/A336.c): Trocar tempo por espaço: a tabela de idades
 
 ### Exercícios
 
@@ -1088,58 +759,60 @@ O fornecedor do sistema de caixa de uma loja de material de construção
 entregou cinco funções que trabalham sobre o vetor de preços, em centavos.
 Cada função veio com uma **ficha de complexidade**: o tempo e o espaço
 extra, cada um com sua classe Θ e o caso a que se refere (ZIVIANI, 2010,
-cap. 1). Fichas assim são promessas. Para conferir uma, você usa tudo o
-que o módulo ensinou: primeiro no papel, depois rodando o código.
+cap. 1). Uma ficha assim é uma promessa. Para conferir uma, você usa tudo
+o que o módulo ensinou: primeiro no papel, depois rodando o código.
 
 O primeiro passo é **ler o código**. Os laços dão a fórmula exata de
-passos, montada com os somatórios do assunto 0167: dois laços com `j < i`
-dão `n(n-1)/2`, por exemplo (CORMEN et al., 2024, apêndice A). O espaço
+passos, montada com os somatórios do assunto 0167. Por exemplo, dois laços
+com `j < i` dão `n(n-1)/2` (CORMEN et al., 2024, apêndice A). O espaço
 extra sai do assunto 0168: procure os vetores auxiliares, os `malloc` e a
 profundidade máxima da recursão. No fim da leitura, você tem duas fórmulas
-por função e uma ficha que acredita ser a certa.
+por função e a ficha que você acha que é a certa.
 
-O segundo passo é **instrumentar** o código, isto é, acrescentar contadores
-que registram o trabalho feito. Um contador de passos vai no laço mais
-interno. Outro soma os bytes pedidos em cada `malloc`. Um terceiro acompanha
-quantos frames estão vivos ao mesmo tempo e guarda o maior valor. O TAD
-`custo.h` reúne os três em variáveis globais: `custo_passos`, `custo_bytes`
-e `custo_prof_max`.
+O segundo passo é **instrumentar** o código, quer dizer, acrescentar
+contadores que registram o trabalho feito. Um contador de passos vai no laço
+mais interno. Outro soma os bytes pedidos em cada `malloc`. Um terceiro
+acompanha quantos quadros da pilha (os *frames*) estão vivos ao mesmo tempo
+e guarda o maior valor. O TAD `custo.h` reúne os três em variáveis globais:
+`custo_passos`, `custo_bytes` e `custo_prof_max`.
 
-Para o contador significar algo, é preciso decidir o que conta como **um
+Para o contador ter sentido, você precisa decidir o que conta como **um
 passo** em cada função. Na soma, um passo é um elemento somado. Na busca
 binária, um elemento olhado. Na função que testa pares, um par testado. No
 merge sort, um elemento copiado durante a intercalação. Na soma recursiva,
-uma chamada. A escolha segue a operação que domina o custo, a que mais se
-repete.
+uma chamada. Escolha sempre a operação que domina o custo, que é a que mais
+se repete.
 
 O terceiro passo é **medir e comparar** com a fórmula. Se a fórmula diz
 `n(n-1)/2` e o contador mostra outro número, a fórmula ou o código está
-errado. Compare o número exato antes de olhar a classe: uma fórmula errada
-pode ter a classe certa e passar despercebida.
+errado. Compare o número exato antes de olhar a classe. Uma fórmula errada
+pode ter a classe certa, e aí você não percebe o erro.
 
 O quarto passo é **dobrar o `n`** e olhar a razão `f(2n) / f(n)`. É a
-versão prática do Θ do assunto 0166: o que importa é como o custo cresce,
-e dobrar a entrada mostra isso sem precisar das constantes (FEOFILOFF,
-2009). Em Θ(n), a razão é 2. Em Θ(n²), ela vai para 4, porque `(2n)² =
+versão prática do Θ do assunto 0166. O que importa é como o custo cresce, e
+dobrar a entrada mostra isso sem precisar das constantes (FEOFILOFF, 2009).
+Em Θ(n), a razão é 2. Em Θ(n²), ela vai para 4, porque `(2n)² =
 4n²`. Em Θ(n log n), fica um pouco acima de 2. Em Θ(log n), o custo não
-multiplica: soma 1, já que `log(2n) = log n + 1`.
+multiplica: ele soma 1, porque `log(2n) = log n + 1`.
 
-Um limite da instrumentação: o `custo_bytes` mede só o **heap**, a memória
-do `malloc`. A pilha não tem um contador de bytes confiável, e por isso só
-se mede em frames. Ferramentas como o AddressSanitizer mudam o tamanho dos
-frames com zonas de proteção, o que reforça a escolha de contar frames.
+A instrumentação tem um limite: o `custo_bytes` mede só o **heap**, a
+memória do `malloc`. A pilha não tem um contador de bytes confiável. Por
+isso ela é medida em quadros. Ferramentas como o AddressSanitizer mudam o
+tamanho dos quadros com zonas de proteção. É mais um motivo para contar
+quadros, e não bytes.
 
 > [!WARNING]
 > A medida vale para a entrada testada. A busca roda no **pior caso** (1
-> centavo, que não está no vetor); com o preço do meio, faz 1 passo. Os
+> centavo, que não está no vetor). Com o preço do meio, ela faz 1 passo. Os
 > pares fazem `n(n-1)/2` testes em **qualquer** entrada. Diga qual caso a
 > entrada representa.
 
-### Exemplos de uso
+### Exemplo
 
 Um fornecedor entregou cinco funções sobre o vetor de preços, cada uma com
-sua ficha. Passos com `n = 1024` e `n = 2048`, razão e espaço extra: em
-vermelho, o que cresce com `n`; em verde, o constante:
+sua ficha. O desenho mostra os passos com `n = 1024` e `n = 2048`, a razão e o
+espaço extra. Em vermelho está o que cresce com `n`. Em verde, o que é
+constante:
 
 <p align="center"><img src="material/0169-ideia.svg" alt="Diagrama da ideia: Juntando tudo: passos e bytes conferidos" width="870"></p>
 
@@ -1222,142 +895,13 @@ Lendo a saída de `n = 1024` para `n = 2048`:
 | soma_rec | 1025 → 2049 | × 2 | Θ(n) | 1025 → 2049 | 0 | Θ(n) |
 
 As cinco fichas conferem. A soma e a soma recursiva têm o **mesmo tempo** e
-espaços diferentes: a recursiva empilha um frame por elemento. O merge sort
-usa o vetor auxiliar (Θ(n), que domina) e a pilha (Θ(log n), 12 e 13 frames).
+espaços diferentes: a recursiva empilha um quadro por elemento. O merge sort
+usa o vetor auxiliar (Θ(n), que domina) e a pilha (Θ(log n), 12 e 13 quadros).
 
-**Exemplo A337 · Prever antes de medir**
+Mais exemplos para rodar:
 
-```c
-#include <stdio.h>
-#include <math.h>
-#include "0169-custo.h"
-
-// Mede com n = 1000, prevê n = 8000 só pela classe (sem rodar) e confere.
-// n multiplicado por 8: Θ(n) → × 8, Θ(n²) → × 64,
-// Θ(n log n) → × 8 · log(8000)/log(1000), Θ(log n) → + log2(8) = + 3.
-int main(void) {
-    static int v[8000];
-    for (int i = 0; i < 8000; i++) {
-        v[i] = 3 * i;
-    }
-    double fator_nlogn = 8.0 * log2(8000.0) / log2(1000.0);
-    long med[4], prev[4], real[4];
-
-    custo_zera(); custo_soma(v, 1000);         med[0] = custo_passos;
-    custo_zera(); custo_busca(v, 1000, -1);    med[1] = custo_passos;
-    custo_zera(); custo_pares(v, 1000, -1);    med[2] = custo_passos;
-    custo_zera(); custo_merge(v, 1000);        med[3] = custo_passos;
-
-    prev[0] = med[0] * 8;
-    prev[1] = med[1] + 3;
-    prev[2] = med[2] * 64;
-    prev[3] = lround(med[3] * fator_nlogn);
-
-    custo_zera(); custo_soma(v, 8000);         real[0] = custo_passos;
-    custo_zera(); custo_busca(v, 8000, -1);    real[1] = custo_passos;
-    custo_zera(); custo_pares(v, 8000, -1);    real[2] = custo_passos;
-    custo_zera(); custo_merge(v, 8000);        real[3] = custo_passos;
-
-    const char *nome[] = {"soma", "busca", "pares", "merge"};
-    printf("função   n = 1000  previsto 8000  medido 8000  erro\n");
-    for (int k = 0; k < 4; k++) {
-        double erro = 100.0 * fabs((double)(real[k] - prev[k])) / real[k];
-        printf("%-6s %10ld %14ld %12ld %4.1f%%\n", nome[k], med[k], prev[k], real[k], erro);
-    }
-    // pares erra 0,1%: a fórmula é n(n-1)/2, não exatamente n²/2.
-    return 0;
-}
-// Saída:
-// função   n = 1000  previsto 8000  medido 8000  erro
-// soma         1000           8000         8000  0.0%
-// busca          10             13           13  0.0%
-// pares      499500       31968000     31996000  0.1%
-// merge        9976         103833       103808  0.0%
-```
-
-```bash
-gcc ~/LPEDC/material/A337.c ~/LPEDC/material/0169-custo.c -o ~/LPEDC/material/A337 -lm && ~/LPEDC/material/A337
-```
-
-**Exemplo A338 · Três jeitos de achar o par: tempo contra espaço**
-
-```c
-#include <stdio.h>
-#include <stdlib.h>
-#include "0169-custo.h"
-
-#define N 2000
-#define VALOR_MAX 10000
-
-unsigned semente = 7;
-
-int sorteia(int limite) {
-    semente = semente * 1103515245u + 12345u;
-    return (int)((semente / 65536u) % (unsigned)limite);
-}
-
-int main(void) {
-    // vales-presente da loja (em reais); existe um par que soma o alvo?
-    static int vale[N], copia[N];
-    for (int i = 0; i < N; i++) {
-        vale[i] = 1 + sorteia(VALOR_MAX);
-        copia[i] = vale[i];
-    }
-    int alvo = 2 * VALOR_MAX + 1;        // nunca existe: o pior caso dos três
-
-    // 1. testar todos os pares: Θ(n²) tempo, Θ(1) espaço
-    custo_zera();
-    long pares = custo_pares(vale, N, alvo);
-    printf("pares:    %8ld passos, %6zu bytes, achou: %s\n", custo_passos, custo_bytes,
-           pares > 0 ? "sim" : "não");
-
-    // 2. ordenar (merge sort) e andar com duas pontas: Θ(n log n), Θ(n)
-    custo_zera();
-    custo_merge(copia, N);
-    int i = 0, j = N - 1, achou = 0;
-    while (i < j && !achou) {
-        custo_passos++;
-        int s = copia[i] + copia[j];
-        if (s == alvo) {
-            achou = 1;
-        } else if (s < alvo) {
-            i++;
-        } else {
-            j--;
-        }
-    }
-    printf("ordenar:  %8ld passos, %6zu bytes, achou: %s\n", custo_passos, custo_bytes,
-           achou ? "sim" : "não");
-
-    // 3. tabela de presença dos valores: Θ(n) passos, Θ(VALOR_MAX) espaço
-    long passos3 = 0;
-    char *visto = calloc(VALOR_MAX + 1, 1);
-    if (visto == NULL) {
-        return 1;
-    }
-    achou = 0;
-    for (int k = 0; k < N && !achou; k++) {
-        passos3++;
-        int falta = alvo - vale[k];
-        if (falta >= 1 && falta <= VALOR_MAX && visto[falta]) {
-            achou = 1;
-        }
-        visto[vale[k]] = 1;
-    }
-    free(visto);
-    printf("tabela:   %8ld passos, %6d bytes, achou: %s\n", passos3, VALOR_MAX + 1,
-           achou ? "sim" : "não");
-    return 0;
-}
-// Saída:
-// pares:     1999000 passos,      0 bytes, achou: não
-// ordenar:     23951 passos,   8000 bytes, achou: não
-// tabela:       2000 passos,  10001 bytes, achou: não
-```
-
-```bash
-gcc ~/LPEDC/material/A338.c ~/LPEDC/material/0169-custo.c -o ~/LPEDC/material/A338 && ~/LPEDC/material/A338
-```
+- [`A337.c`](material/A337.c): Prever antes de medir
+- [`A338.c`](material/A338.c): Três jeitos de achar o par: tempo contra espaço
 
 ### Exercícios
 
@@ -2051,9 +1595,9 @@ encontre `c₁`, `c₂` e `n₀`.
 <details><summary>Resposta</summary>
 
 Piso: `5n³ + 2n² - 7 ≥ 5n³` quando `2n² ≥ 7`, isto é, `n ≥ 2`. Teto:
-`5n³ + 2n² - 7 ≤ 5n³ + 2n³ = 7n³` para todo `n ≥ 1`. Logo **`c₁ = 5`, `c₂ = 7`
+`5n³ + 2n² - 7 ≤ 5n³ + 2n³ = 7n³` para todo `n ≥ 1`. Então **`c₁ = 5`, `c₂ = 7`
 e `n₀ = 2`**. Confira: `f(2) = 41`, entre `40` e `56`. Com `n = 1`, `f(1) = 0`
-fica abaixo de `5`: por isso o `n₀` não pode ser 1.
+fica abaixo de `5`. Por isso o `n₀` não pode ser 1.
 
 </details>
 
@@ -2062,11 +1606,12 @@ exponencial passa de `n¹⁰` de vez?
 
 <details><summary>Resposta</summary>
 
-Não é. A razão `2ⁿ / n¹⁰` cresce sem limite: cada passo de `n` multiplica o
-numerador por 2 e o denominador por `((n+1)/n)¹⁰`, que tende a 1. Testando,
-`2ⁿ ≤ n¹⁰` vale de **n = 2** até **n = 58** (`2⁵⁸ ≈ 2,9 · 10¹⁷` contra `58¹⁰ ≈ 4,3 · 10¹⁷`), e
-de **59** em diante a exponencial fica sempre acima. Para conferir, use
-`double` e `pow`: os números passam do `long`.
+Não é. A razão `2ⁿ / n¹⁰` cresce sem limite. Cada vez que `n` aumenta 1, o
+numerador é multiplicado por 2 e o denominador por `((n+1)/n)¹⁰`, que fica
+cada vez mais perto de 1. Testando, `2ⁿ ≤ n¹⁰` vale de **n = 2** até
+**n = 58** (`2⁵⁸ ≈ 2,9 · 10¹⁷` contra `58¹⁰ ≈ 4,3 · 10¹⁷`). De **59** em diante,
+a exponencial fica sempre acima. Para conferir, use `double` e `pow`, porque
+os números passam do `long`.
 
 </details>
 
@@ -2076,9 +1621,9 @@ de **59** em diante a exponencial fica sempre acima. Para conferir, use
 <details><summary>Resposta</summary>
 
 `2^(n+10) = 1024 · 2ⁿ`: **sim**, com `c = 1024` e `n₀ = 1`. Já
-`2^(2n) = 4ⁿ = 2ⁿ · 2ⁿ`: a razão para `2ⁿ` é o próprio `2ⁿ`, que passa de
-qualquer `c`. **Não**. Somar no expoente multiplica por uma constante;
-multiplicar o expoente muda a base.
+`2^(2n) = 4ⁿ = 2ⁿ · 2ⁿ`: dividindo por `2ⁿ`, sobra o próprio `2ⁿ`, que passa
+de qualquer `c`. **Não**. Somar no expoente multiplica a função por uma
+constante. Multiplicar o expoente muda a base.
 
 </details>
 
@@ -2088,10 +1633,10 @@ usar a fórmula de Stirling.
 <details><summary>Resposta</summary>
 
 Teto: `n! = 1 · 2 · ... · n ≤ nⁿ`, então `log₂(n!) ≤ n log₂ n`. Piso: os
-`n/2` maiores fatores do `n!` são todos pelo menos `n/2`, então
+`n/2` maiores fatores do `n!` valem todos pelo menos `n/2`. Então
 `n! ≥ (n/2)^(n/2)` e `log₂(n!) ≥ (n/2) log₂(n/2)`, que é pelo menos
-`(n/4) log₂ n` para `n ≥ 4`. **Θ(n log n)**, com `c₁ = 1/4`, `c₂ = 1` e
-`n₀ = 4`. É o limite do assunto 0117 visto pelo outro lado.
+`(n/4) log₂ n` para `n ≥ 4`. O resultado é **Θ(n log n)**, com `c₁ = 1/4`,
+`c₂ = 1` e `n₀ = 4`. É o mesmo limite do assunto 0117, visto pelo outro lado.
 
 </details>
 
@@ -2107,7 +1652,7 @@ for (int i = 1; i <= n; i *= 2)
 <details><summary>Resposta</summary>
 
 O `i` vale 1, 2, 4, ..., 512 (o próximo, 1024, passa de 1000). A soma
-geométrica dá `1 + 2 + ... + 512 = 1023`. **1023 vezes**, Θ(n), embora sejam
+geométrica dá `1 + 2 + ... + 512 = 1023`. São **1023 vezes**, Θ(n), mesmo com
 dois laços aninhados.
 
 </details>
@@ -2124,23 +1669,23 @@ for (int i = 1; i <= n; i++)
 
 <details><summary>Resposta</summary>
 
-Para `i` e `j` fixos, o laço de `k` roda `j - i + 1` vezes. Chamando
-`m = n - i + 1`, a soma em `j` dá `1 + 2 + ... + m = m(m+1)/2`, e somando
-em `m` de 1 a `n` sai **`n(n+1)(n+2)/6`**, Θ(n³). Para `n = 10`:
+Para `i` e `j` fixos, o laço de `k` roda `j - i + 1` vezes. Chame
+`m = n - i + 1`. A soma em `j` dá `1 + 2 + ... + m = m(m+1)/2`. Somando isso
+com `m` de 1 a `n`, o total é **`n(n+1)(n+2)/6`**, Θ(n³). Para `n = 10`:
 `10 · 11 · 12 / 6 = 220`. Um programa com contador confirma.
 
 </details>
 
 **7. Quick sort sem pilha funda.** No pior caso, o quick sort recursivo
-empilha `n` frames. Como mudar o código para que a pilha nunca passe de
-uns `log₂ n` frames, sem mudar o tempo?
+empilha `n` quadros. Como mudar o código para que a pilha nunca passe de
+uns `log₂ n` quadros, sem mudar o tempo?
 
 <details><summary>Resposta</summary>
 
 Depois de particionar, faça a chamada recursiva só para o **pedaço
-menor** e trate o pedaço maior com um laço (troque `ini` ou `fim` e volte
-ao começo). Cada frame novo recebe no máximo metade do pedaço do anterior,
-então a profundidade fica **no máximo `log₂ n` + 1**. O tempo no pior caso
+menor**. Trate o pedaço maior com um laço: troque `ini` ou `fim` e volte ao
+começo. Cada quadro novo recebe no máximo metade do pedaço do anterior. Por
+isso a profundidade fica **no máximo `log₂ n` + 1**. O tempo no pior caso
 continua Θ(n²): o truque só muda o espaço.
 
 </details>
@@ -2153,9 +1698,9 @@ E com listas de adjacência, se houver 200 mil estradas?
 
 A matriz tem `50.000² = 2,5 · 10⁹` posições de 8 bytes: **20 GB**, Θ(n²)
 de espaço. As listas de adjacência guardam cada estrada duas vezes (ida e
-volta): `400 mil` nós com destino, distância e ponteiro, uns 24 bytes
+volta). São `400 mil` nós com destino, distância e ponteiro, uns 24 bytes
 cada, mais o vetor de cabeças: **uns 10 MB**, Θ(n + m). Com poucas
-arestas, a matriz é desperdício (assunto 0109).
+arestas, a matriz desperdiça memória (assunto 0109).
 
 </details>
 
@@ -2167,9 +1712,9 @@ comparações?
 <details><summary>Resposta</summary>
 
 Presente: em média `(n + 1)/2 = 500,5`. Ausente: sempre `n = 1000`. A média
-ponderada é `0,5 · 500,5 + 0,5 · 1000 = 750,25` comparações. Ainda Θ(n),
-mas com outra constante: o caso médio depende da hipótese sobre as
-entradas, e a hipótese tem que estar escrita.
+ponderada é `0,5 · 500,5 + 0,5 · 1000 = 750,25` comparações. Continua Θ(n),
+mas com outra constante. O caso médio depende do que você supõe sobre as
+entradas, e essa suposição precisa estar escrita.
 
 </details>
 
@@ -2186,9 +1731,9 @@ for (int i = 1; i <= n; i++)
 
 O laço de dentro passa pelos múltiplos de `i`: `⌊n/i⌋` vezes. Para 12:
 `12 + 6 + 4 + 3 + 2 + 2 + 1 + 1 + 1 + 1 + 1 + 1 = 35`. A soma harmônica
-dá **Θ(n log n)**. De quebra, o `x++` executado para cada par (`i`, `j`)
-conta os divisores de cada `j`: dá para montar a tabela de divisores de 1
-a `n` nesse tempo.
+dá **Θ(n log n)**. Além disso, o `x++` executado para cada par (`i`, `j`)
+conta os divisores de cada `j`. Então, nesse mesmo tempo, você monta a tabela
+de divisores de 1 a `n`.
 
 </details>
 
@@ -2220,8 +1765,8 @@ abrir o gabarito.
 <details><summary>Gabarito</summary>
 
 **A.** `3n² ≤ f(n) ≤ 4n²` para todo `n ≥ 12`. (C), (D) e (E) pedem um teto
-menor que n², que nenhum `c` sustenta; (B) pede um piso n³, que `f` não
-alcança. Veja 0166.
+menor que n², e nenhum `c` consegue isso. (B) pede um piso n³, e `f` não
+chega lá. Veja 0166.
 
 </details>
 
@@ -2265,8 +1810,8 @@ for (int i = 1; i < n; i *= 2)
 <details><summary>Gabarito</summary>
 
 **B.** As voltas internas somam `1 + 2 + 4 + ...` até a maior potência de 2
-menor que `n`: uma soma geométrica menor que `2n` (com `n = 1024`, dá 1023).
-Dois laços aninhados não garantem Θ(n log n) nem Θ(n²). Veja 0167.
+menor que `n`. É uma soma geométrica menor que `2n` (com `n = 1024`, dá 1023).
+Ter dois laços aninhados não garante Θ(n log n) nem Θ(n²). Veja 0167.
 
 </details>
 
@@ -2289,9 +1834,9 @@ O espaço extra usado por `soma(v, n)` é:
 
 <details><summary>Gabarito</summary>
 
-**D.** Ficam `n + 1` frames vivos ao mesmo tempo, cada um de tamanho
-constante. O vetor não é copiado (passa um ponteiro), o que derruba (E).
-Veja 0168.
+**D.** Ficam `n + 1` quadros vivos na pilha ao mesmo tempo, cada um de
+tamanho constante. O vetor não é copiado, porque a função recebe um ponteiro.
+Por isso (E) é falsa. Veja 0168.
 
 </details>
 
@@ -2311,9 +1856,9 @@ Está correto o que se afirma em:
 
 <details><summary>Gabarito</summary>
 
-**E.** I é a definição de Θ. II: o pior caso faz `n` comparações, logo é
-Θ(n), e portanto Ω(n). III: se `f(n) ≤ c · n`, então `f(n) ≤ c · n²` para
-`n ≥ 1`. O é um teto, e um teto mais alto continua teto. Veja 0166.
+**E.** I é a definição de Θ. II: o pior caso faz `n` comparações, então é
+Θ(n), e por isso também é Ω(n). III: se `f(n) ≤ c · n`, então `f(n) ≤ c · n²`
+para `n ≥ 1`. O é um teto, e um teto mais alto continua sendo teto. Veja 0166.
 
 </details>
 
@@ -2335,11 +1880,12 @@ Marque a alternativa **CORRETA**.
 
 <details><summary>Gabarito</summary>
 
-**C.** I: o tempo é Θ(n log n) em qualquer entrada, e o espaço soma o
-auxiliar, Θ(n), e a pilha, Θ(log n): o auxiliar domina. II é falsa: o heapsort
-usa Θ(1) de espaço extra, mas **não** é estável (a troca da raiz com o último
-embaralha chaves iguais). III: o pivô nos extremos só tira um elemento por
-nível, e a recorrência vira `T(n) = T(n - 1) + Θ(n)`. Veja 0168 e 0169.
+**C.** I: o tempo é Θ(n log n) em qualquer entrada. O espaço soma o vetor
+auxiliar, Θ(n), e a pilha, Θ(log n), e o auxiliar domina. II é falsa: o
+heapsort usa Θ(1) de espaço extra, mas **não** é estável, porque a troca da
+raiz com o último muda a ordem de chaves iguais. III: com o pivô no extremo,
+cada nível só tira um elemento, e a recorrência vira
+`T(n) = T(n - 1) + Θ(n)`. Veja 0168 e 0169.
 
 </details>
 
@@ -2354,7 +1900,7 @@ nível, e a recorrência vira `T(n) = T(n - 1) + Θ(n)`. Veja 0168 e 0169.
 
 <details><summary>Gabarito</summary>
 
-**B.** `5n + 40 ≤ 6n` equivale a `n ≥ 40`. O 20 serve para `c = 7` e o 8
+**B.** `5n + 40 ≤ 6n` é o mesmo que `n ≥ 40`. O 20 serve para `c = 7` e o 8
 para `c = 10`: quanto maior o `c`, menor o `n₀`. Veja 0166 (exercício E991).
 
 </details>
@@ -2377,8 +1923,8 @@ para i de 0 até n - 1 faça
 
 <details><summary>Gabarito</summary>
 
-**A.** Cada execução corresponde a um trio `i < j < k` de `{0, ..., 5}`:
-`C(6, 3) = n(n-1)(n-2)/6 = 20`. O 216 seria `n³`, com os três laços
+**A.** Cada execução é um trio `i < j < k` tirado de `{0, ..., 5}`. O número
+de trios é `C(6, 3) = n(n-1)(n-2)/6 = 20`. O 216 seria `n³`, com os três laços
 independentes. Veja 0167 (exercício E999).
 
 </details>
@@ -2393,9 +1939,9 @@ independentes. Veja 0167 (exercício E999).
 
 <details><summary>Gabarito</summary>
 
-**E.** `4ⁿ / 2ⁿ = 2ⁿ` cresce sem limite: nenhum `c` serve. Em (A) a razão é
-2; em (B), `log₂(n²) = 2 log₂ n`; em (C), `log n ≤ n`; em (D), `c = 105`
-com `n₀ = 1`. Veja 0166 (exemplo A332).
+**E.** `4ⁿ / 2ⁿ = 2ⁿ` cresce sem limite, então nenhum `c` serve. Em (A) a
+razão é 2. Em (B), `log₂(n²) = 2 log₂ n`. Em (C), `log n ≤ n`. Em (D), serve
+`c = 105` com `n₀ = 1`. Veja 0166 (exemplo A332).
 
 </details>
 
@@ -2412,7 +1958,7 @@ O número médio de comparações é:
 <details><summary>Gabarito</summary>
 
 **D.** Na posição `i` (contando de 1), a busca faz `i` comparações. A média
-é `(1 + 2 + ... + 99) / 99 = (n + 1)/2 = 50`. (A) é o melhor caso e (E), o
+é `(1 + 2 + ... + 99) / 99 = (n + 1)/2 = 50`. (A) é o melhor caso e (E) é o
 pior. Veja 0166 (exemplo A331).
 
 </details>
@@ -2434,7 +1980,7 @@ Considerando-se para cada algoritmo o pior cenário possível em termos de uso d
 
 <details><summary>Gabarito</summary>
 
-**E.** Só seleção, inserção e heapsort usam espaço extra O(1) no pior caso. O mergesort precisa de um vetor auxiliar de tamanho n, e a pilha de recursão do quicksort chega a O(n) no pior caso. Como toda alternativa de A a D traz um dos dois, sobra a E. Assunto 0168.
+**E.** Só seleção, inserção e heapsort usam espaço extra O(1) no pior caso. O mergesort precisa de um vetor auxiliar de tamanho n. A pilha de recursão do quicksort chega a O(n) no pior caso. Toda alternativa de A a D traz um dos dois, então sobra a E. Assunto 0168.
 
 </details>
 
