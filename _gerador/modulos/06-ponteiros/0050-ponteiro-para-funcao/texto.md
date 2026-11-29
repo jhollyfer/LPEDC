@@ -1,66 +1,67 @@
 ## 0050 · Ponteiro para função
 
 Às vezes uma função precisa receber **outra função**. Uma rotina que conta
-dias quentes e outra que conta dias frios fazem quase a mesma coisa: andam
+dias quentes e outra que conta dias frios fazem quase a mesma coisa: passam
 pelo vetor de temperaturas e contam quem passa num teste. Só o teste muda.
-Escrever uma função por teste repete o laço inteiro. O ideal seria uma rotina
-só, que recebesse o teste pronto e se limitasse a chamá-lo. Em C, o mecanismo
-para isso é um ponteiro.
+Escrever uma função por teste repete o laço inteiro. O melhor é ter uma rotina
+só, que recebe o teste pronto e só chama esse teste. Em C, você faz isso com
+um ponteiro.
 
-O raciocínio começa na memória. O código de uma função também fica guardado
-nela, numa área própria, a área de **código**. Se a função mora num lugar,
-ela tem endereço, e o nome da função, sem parênteses, **já é esse
-endereço**, do mesmo jeito que o nome de um vetor é o endereço do primeiro
-item. Uma variável que guarda esse endereço é um **ponteiro para função**
-(BACKES, 2013, cap. 13). Pense no número de telefone de um eletricista: você
-não carrega o eletricista no bolso, só o número, e liga quando precisa.
+O código de uma função também fica guardado na memória, numa área própria, a
+área de **código**. Como a função fica num lugar, ela tem endereço. O nome da
+função, sem parênteses, **já é esse endereço**, do mesmo jeito que o nome de
+um vetor é o endereço do primeiro item. Uma variável que guarda esse endereço
+é um **ponteiro para função** (BACKES, 2013, cap. 13). Pense no número de
+telefone de um eletricista. Você não carrega o eletricista no bolso, só o
+número, e liga quando precisa.
 
-A declaração parece estranha à primeira vista:
+A declaração parece estranha na primeira vez:
 
 ```text
 int (*criterio)(int);
 ```
 
-Leia de dentro para fora. `*criterio` diz que `criterio` é um ponteiro; o
-`(int)` à direita diz que ele aponta para uma função que recebe um `int`; o
+Leia de dentro para fora. `*criterio` diz que `criterio` é um ponteiro. O
+`(int)` à direita diz que ele aponta para uma função que recebe um `int`. O
 `int` à esquerda é o que essa função devolve. Os parênteses em volta de
 `*criterio` são obrigatórios. Sem eles, `int *criterio(int);` declara uma
 **função** chamada `criterio` que devolve `int *`, e não um ponteiro (DEITEL;
 DEITEL, 2011, cap. 7).
 
-O tipo do ponteiro inclui a **assinatura** da função, isto é, os tipos dos
+O tipo do ponteiro inclui a **assinatura** da função, quer dizer, os tipos dos
 parâmetros e do retorno. Por isso `criterio` só aceita funções que recebem um
-`int` e devolvem `int`; uma função com outro protótipo não cabe ali (BACKES,
+`int` e devolvem `int`. Uma função com outro protótipo não serve (BACKES,
 2013, cap. 13).
 
-O uso é curto. `criterio = eh_calor;` guarda o endereço da função, sem `&` e
-sem parênteses. `criterio(31)` chama a função apontada, passando 31, como se
-`criterio` fosse o próprio nome dela. A forma `(*criterio)(31)` também vale e
-aparece em código antigo; as duas fazem a mesma chamada (DEITEL; DEITEL,
-2011, cap. 7).
+Para usar, bastam duas linhas. `criterio = eh_calor;` guarda o endereço da
+função, sem `&` e sem parênteses. `criterio(31)` chama a função apontada,
+passando 31, como se `criterio` fosse o próprio nome dela. A forma
+`(*criterio)(31)` também vale e aparece em código antigo. As duas fazem a
+mesma chamada (DEITEL; DEITEL, 2011, cap. 7).
 
-O uso típico é passar o ponteiro como **parâmetro**. A função que o recebe
-fica genérica, e quem chama decide o comportamento. A função entregue assim
-se chama **callback**, porque a rotina genérica "liga de volta" para
-ela na hora certa (CELES; RANGEL, 2002). Com isso, uma única `conta_se`
-conta dias quentes ou frios, dependendo de qual teste você entrega.
+O uso mais comum é passar o ponteiro como **parâmetro**. A função que recebe
+o ponteiro fica genérica, e quem chama decide o que ela faz. A função
+entregue assim se chama **callback**, porque a rotina genérica "liga de
+volta" para ela na hora certa (CELES; RANGEL, 2002). Com isso, uma única
+`conta_se` conta dias quentes ou frios. Depende do teste que você entrega.
 
 A biblioteca padrão usa esse recurso no **`qsort`**, do `<stdlib.h>`. Ele
 ordena um vetor de qualquer tipo, desde que você entregue a função que
 compara dois elementos. Essa função recebe dois `const void *`, os endereços
-dos dois elementos (o assunto 0051 explica esse tipo), e devolve um número
+dos dois elementos (o assunto 0051 explica esse tipo). Ela devolve um número
 negativo se o primeiro vem antes, zero se empatam e positivo se o primeiro
-vem depois (LINUX MAN-PAGES PROJECT, s.d.). O A100 ordena a tabela do campeonato assim.
+vem depois (LINUX MAN-PAGES PROJECT, s.d.). O A100 ordena a tabela do
+campeonato assim.
 
 Chamar por ponteiro tem um custo pequeno. É uma **chamada indireta**: o
-processador lê o endereço guardado na variável e salta para ele. Isso impede
-o compilador de copiar o corpo da função no lugar da chamada, otimização
-chamada *inline*, então `criterio(v[i])` pode sair mais lento que escrever o
-teste `v[i] >= 30` direto no laço. Na maioria dos programas a diferença não
-aparece.
+processador lê o endereço guardado na variável e salta para ele. Com isso o
+compilador não consegue copiar o corpo da função no lugar da chamada, uma
+otimização chamada *inline*. Então `criterio(v[i])` pode sair mais lento que
+escrever o teste `v[i] >= 30` direto no laço. Na maioria dos programas a
+diferença não aparece.
 
 > [!WARNING]
-> A comparação "esperta" `return *(const int *)a - *(const int *)b;` estoura
+> A comparação curta `return *(const int *)a - *(const int *)b;` estoura
 > o `int` quando os números têm sinais opostos e são grandes (`signed integer
 > overflow`), e a ordem sai errada. Use `return (x > y) - (x < y);`. E não
 > esqueça os parênteses: `int *f(int)` é função, não ponteiro.
@@ -68,8 +69,8 @@ aparece.
 {{exemplo}}
 
 As máximas da semana estão num vetor. `conta_se` conta os dias que passam num
-critério que ela não conhece: recebe o endereço de `eh_calor` (ou `eh_frio`) e
-chama por ele:
+critério que ela não conhece. Ela recebe o endereço de `eh_calor` (ou
+`eh_frio`) e chama a função por esse endereço:
 
 {{ideia}}
 
@@ -103,7 +104,7 @@ int main(void) {
 // Dias de frio:  2
 ```
 
-É o contador do assunto 0025; a novidade é que a pergunta do losango é a
-função que chegou pelo parâmetro:
+É o contador do assunto 0025. A diferença é que o teste do losango é a função
+que chegou pelo parâmetro:
 
 {{fluxograma}}

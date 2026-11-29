@@ -11,21 +11,21 @@ Endereços, ponteiros, passagem por referência, aritmética de ponteiros,
 - **ponteiros**: `*`, desreferência e `NULL`
 - **passagem por referência**: a troca (swap), vários resultados e o `&` do `scanf`
 - **aritmética de ponteiros**: `v[i]` é `*(v + i)`
-- `char *` contra `char []`, e o literal de string **só leitura**
+- a diferença entre `char *` e `char []`, e o literal de string **só leitura**
 - **ponteiro para ponteiro** (`**`) e vetor de ponteiros
 - **ponteiro para função**: callbacks e `qsort`
 - **`void *`**: ponteiro genérico, cast e funções para qualquer tipo
 
 ## Antes de começar
 
-Erro de ponteiro quase nunca aparece na compilação: surge na execução. Rode
-sempre com as flags de estudo (AddressSanitizer) e leia o relatório de cima
-para baixo: o tipo do erro, a linha e a variável.
+Erro de ponteiro quase nunca aparece na compilação. Ele aparece na execução.
+Rode sempre com as flags de estudo (AddressSanitizer) e leia o relatório de
+cima para baixo: o tipo do erro, a linha e a variável.
 
 Nos diagramas, o roxo marca os ponteiros. Os endereços dos desenhos são
-fictícios (`0x1000`, `0x1004`); os reais mudam a cada execução. Importam as
-relações entre eles (iguais, 4 bytes depois). Para seguir um ponteiro, use o
-`gdb` (`print p`, `print *p`, `print &x`):
+inventados (`0x1000`, `0x1004`). Os reais mudam a cada execução. O que importa
+são as relações entre eles (iguais, 4 bytes depois). Para seguir um ponteiro,
+use o `gdb` (`print p`, `print *p`, `print &x`):
 
 ```bash
 sudo pacman -S gdb          # Arch Linux
@@ -65,7 +65,7 @@ pp == &p: 1
 p não aponta para nada
 ```
 
-`**pp = 9` atravessa dois `*` e chega no `x`; `*pp = NULL` atravessa um só e
+`**pp = 9` atravessa dois `*` e chega no `x`. `*pp = NULL` atravessa um só e
 muda o ponteiro `p`, não o `x`. O `pp` continua guardando o endereço de `p`.
 Desenhe sempre o que cada `*` atravessa.
 
@@ -80,8 +80,8 @@ que houve treino.
 <details><summary>Resposta</summary>
 
 Total **260**, **4** dias acima de 40 (45, 60, 75, 50) e média **52.0** (260
-em 5 dias com treino). Caminho: um laço só, três ponteiros de saída; cuidado
-para não dividir por zero se a semana inteira for zero.
+em 5 dias com treino). Como fazer: um laço só e três ponteiros de saída.
+Cuidado para não dividir por zero se a semana inteira for zero.
 
 </details>
 
@@ -93,8 +93,8 @@ o fim), trocando só ponteiros. Gire duas vezes.
 <details><summary>Resposta</summary>
 
 Depois de duas rotações: **caio davi eva ana bia**. Guarde `v[0]` num `const
-char *tmp`, ande de `i = 0` a `n - 2` fazendo `v[i] = v[i + 1]` e termine
-com `v[n - 1] = tmp`. Nenhum caractere é copiado: só endereços.
+char *tmp`. Depois vá de `i = 0` a `n - 2` fazendo `v[i] = v[i + 1]`. Por fim
+faça `v[n - 1] = tmp`. Nenhum caractere é copiado, só endereços.
 
 </details>
 
@@ -108,9 +108,8 @@ de estudo e veja o erro que aparece.
 
 Mostra **"Campina Grande"** (14 letras + `'\0'` = 15 bytes). Com `char
 cidade[10]`, a cópia passa do fim e o AddressSanitizer acusa
-`stack-buffer-overflow`. A função não tem como saber o tamanho do destino:
-é por isso que existe `strncat`, e por isso quem chama precisa garantir o
-espaço.
+`stack-buffer-overflow`. A função não tem como saber o tamanho do destino.
+Por isso existe o `strncat`, e por isso quem chama precisa garantir o espaço.
 
 </details>
 
@@ -121,9 +120,10 @@ espaço e o anterior era espaço (ou é o começo). Teste com
 
 <details><summary>Resposta</summary>
 
-**4** palavras. Guarde um "estava em espaço?" (começando verdadeiro); a cada
-caractere não espaço com a marca ligada, conte e desligue a marca; a cada
-espaço, ligue de novo. Espaços repetidos e nas pontas não atrapalham.
+**4** palavras. Guarde uma marca "estava em espaço?", que começa verdadeira.
+A cada caractere que não é espaço com a marca ligada, conte uma palavra e
+desligue a marca. A cada espaço, ligue de novo. Espaços repetidos e nas pontas
+não atrapalham.
 
 </details>
 
@@ -145,8 +145,8 @@ printf("%d %d %d %d %d\n", v[0], v[1], v[2], v[3], v[4]);
 
 <details><summary>Resposta</summary>
 
-Duas voltas: `p=0 q=4` (vira **6** 2 3 4 5) e `p=1 q=3` (vira 6 **6** 3 4 5);
-aí `p` e `q` se encontram em `v[2]` e o laço para: **6 6 3 4 5**. Com
+São duas voltas: `p=0 q=4` (vira **6** 2 3 4 5) e `p=1 q=3` (vira 6 **6** 3 4 5).
+Aí `p` e `q` se encontram em `v[2]` e o laço para: **6 6 3 4 5**. Com
 `p <= q` há uma terceira volta com os dois em `v[2]`, que soma o elemento
 com ele mesmo: **6 6 6 4 5**.
 
@@ -160,9 +160,9 @@ com `scanf`, valide a opção e chame `conv[op](valor)`. Teste com opção 0 e
 
 <details><summary>Resposta</summary>
 
-10 km ≈ **6.21 milhas**. O índice lido vira direto a posição no vetor de
-funções. Valide `0 <= op && op < 3` antes de chamar: um índice fora do vetor
-"chama" um endereço qualquer, e aí nem o AddressSanitizer salva.
+10 km ≈ **6.21 milhas**. O índice lido é a posição no vetor de funções.
+Valide `0 <= op && op < 3` antes de chamar. Um índice fora do vetor "chama"
+um endereço qualquer, e nesse caso nem o AddressSanitizer ajuda.
 
 </details>
 
@@ -174,10 +174,10 @@ mesa e, dentro da mesma mesa, por minuto, sem mexer nos vetores originais.
 <details><summary>Resposta</summary>
 
 Ordem: mesa 1 (min 20), mesa 2 (min 5), mesa 2 (min 9), mesa 4 (min 1),
-mesa 4 (min 12), mesa 7 (min 3). Caminho: um vetor de índices `int
-ordem[6] = {0, ..., 5}` e uma comparação que lê os vetores paralelos (que
-podem ser `static` globais), ou um vetor de `const int *` para `mesa`, como
-no assunto 0052, usando `p - mesa` para achar o minuto.
+mesa 4 (min 12), mesa 7 (min 3). Há dois jeitos. O primeiro é um vetor de
+índices `int ordem[6] = {0, ..., 5}` e uma comparação que lê os vetores
+paralelos (que podem ser `static` globais). O segundo é um vetor de `const int *` para
+`mesa`, como no assunto 0052, usando `p - mesa` para achar o minuto.
 
 </details>
 
@@ -190,10 +190,9 @@ usando a `troca_generica` do assunto 0051 nos bytes certos.
 <details><summary>Resposta</summary>
 
 No seu PC, `little_endian()` dá **verdadeiro**: o primeiro byte do 1 é
-`01`. `inverte_bytes(0x0A0B0C0D)` dá **0x0D0C0B0A**: troque o byte 0 com o 3
+`01`. `inverte_bytes(0x0A0B0C0D)` dá **0x0D0C0B0A**. Troque o byte 0 com o 3
 e o 1 com o 2 (`troca_generica(&b[0], &b[3], 1)` e assim por diante; `b` é
-um `unsigned char *` para `x`). É o que as funções de rede (`htonl`)
-fazem.
+um `unsigned char *` para `x`). As funções de rede (`htonl`) fazem isso.
 
 </details>
 
@@ -292,7 +291,7 @@ Veja 0047.
 
 <details><summary>Gabarito</summary>
 
-**(A).** I é verdadeira: a aritmética de ponteiros anda em unidades do tipo apontado. II é falsa: o `++` vale para o ponteiro, e o valor lido é o antigo (para incrementar o valor, é `(*p)++`). III é falsa: é comportamento indefinido, e na prática costuma derrubar o programa. IV é verdadeira. Veja 0047.
+**(A).** I é verdadeira: a aritmética de ponteiros anda de elemento em elemento, no tamanho do tipo apontado. II é falsa: o `++` vale para o ponteiro, e o valor lido é o antigo (para incrementar o valor, é `(*p)++`). III é falsa: é comportamento indefinido, e na prática costuma derrubar o programa. IV é verdadeira. Veja 0047.
 
 </details>
 
@@ -426,10 +425,10 @@ q = &y;   /* IV  */
 
 <details><summary>Gabarito</summary>
 
-**(B)**. Leia da direita para a esquerda. `const int *p`: ponteiro para
-`int` constante; o ponteiro pode andar (I), mas `*p` não pode ser escrito
-(III dá `assignment of read-only location`). `int *const q`: ponteiro
-constante para `int`; `*q` pode ser escrito (II), mas `q` não pode mudar
+**(B)**. Leia da direita para a esquerda. `const int *p` é um ponteiro para
+`int` constante. O ponteiro pode andar (I), mas `*p` não pode ser escrito
+(III dá `assignment of read-only location`). `int *const q` é um ponteiro
+constante para `int`. `*q` pode ser escrito (II), mas `q` não pode mudar
 (IV dá `assignment of read-only variable`). Veja 0046 e 0047.
 
 </details>

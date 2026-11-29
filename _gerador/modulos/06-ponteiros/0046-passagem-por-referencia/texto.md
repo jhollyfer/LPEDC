@@ -1,56 +1,58 @@
 ## 0046 · Passagem por referência
 
 No mercadinho, as etiquetas saíram trocadas: o arroz ficou a R$ 8 e o feijão
-a R$ 25. Você quer uma função `troca` que conserte isso, recebendo os dois
-preços e trocando um pelo outro. A versão óbvia, que recebe dois `int` e
-troca, compila e roda, mas os preços do `main` continuam errados. O motivo
-está no jeito como o C chama funções.
+a R$ 25. Você quer uma função `troca` que conserte isso. Ela recebe os dois
+preços e troca um pelo outro. A primeira versão que vem à cabeça recebe dois
+`int` e troca. Ela compila e roda, mas os preços do `main` continuam errados.
+O motivo está no jeito como o C chama funções.
 
 No C, **todo argumento é passado por valor** (assunto 0029): a função recebe
 uma **cópia** do que você mandou (DEITEL; DEITEL, 2011, cap. 7). Uma chamada
 `troca_copias(arroz, feijao)` cria duas variáveis novas, `a` e `b`, com 8 e
-25. A função troca essas cópias e termina, e as cópias somem junto com o
-quadro dela (assunto 0031). O `arroz` do `main` nem fica sabendo.
+25. A função troca essas cópias e termina. As cópias somem junto com o quadro
+dela (assunto 0031). O `arroz` do `main` não muda.
 
-A imagem é a de uma reforma. Se você entrega ao pintor uma foto da sua sala,
-ele pinta a foto e a parede continua igual. Se entrega o endereço da casa, ele
-vai até lá e pinta a parede de verdade. Em C, a saída é entregar o
-**endereço** em vez do valor. O endereço também chega como cópia, mas a
-cópia aponta para **a mesma gaveta**, e `*a` dentro da função é a própria
-variável de quem chamou. Esse arranjo se chama **passagem por referência**; o
-C não tem esse mecanismo pronto e o simula com ponteiros (KERNIGHAN; RITCHIE,
-1989, cap. 5).
+Pense numa reforma. Se você entrega ao pintor uma foto da sua sala, ele pinta
+a foto e a parede continua igual. Se entrega o endereço da casa, ele vai até
+lá e pinta a parede de verdade. Em C, a saída é entregar o **endereço** em vez
+do valor. O endereço também chega como cópia, mas a cópia aponta para **a
+mesma gaveta**. Então `*a` dentro da função é a própria variável de quem
+chamou. Isso se chama **passagem por referência**. O C não tem essa passagem
+pronta e imita com ponteiros (KERNIGHAN; RITCHIE, 1989, cap. 5).
 
-Na prática, a mudança aparece nos dois lados. A função declara ponteiros nos
-parâmetros, `void troca(int *a, int *b)`, e quem chama passa endereços,
-`troca(&arroz, &feijao)` (BACKES, 2013, cap. 10). Dentro da função, cada
-leitura e escrita no dado de fora passa pelo `*`: guarde `*a` numa auxiliar,
-copie `*b` para `*a` e a auxiliar para `*b`.
+A mudança aparece nos dois lados. A função declara ponteiros nos
+parâmetros, `void troca(int *a, int *b)`. Quem chama passa endereços,
+`troca(&arroz, &feijao)` (BACKES, 2013, cap. 10). Dentro da função, toda
+leitura e toda escrita no dado de fora usa o `*`. A troca tem três passos:
+
+1. Guarde `*a` numa auxiliar.
+2. Copie `*b` para `*a`.
+3. Copie a auxiliar para `*b`.
 
 Isso explica o `&` que você escreve no `scanf` desde o começo do curso.
 `scanf("%d", &total)` precisa **escrever** na variável, então pede o
 endereço dela. Sem o `&`, ele receberia uma cópia do lixo guardado em
 `total` e escreveria num endereço inventado. Já `scanf("%s", nome)` vai sem
 `&` porque o nome de um vetor já é o endereço do primeiro elemento (BACKES,
-2013, cap. 10); o assunto 0047 detalha essa conversão.
+2013, cap. 10). O assunto 0047 detalha essa conversão.
 
 O mesmo recurso resolve outro limite. O `return` devolve **um** valor só.
 Quando a função precisa entregar dois ou mais resultados, ela recebe
-ponteiros e escreve neles: cada ponteiro é uma caixa de saída que quem chamou
-preparou. O A092 racha a conta de um restaurante assim, devolvendo o valor de
+ponteiros e escreve neles. Cada ponteiro é uma caixa de saída que quem chamou
+preparou. O A092 racha a conta de um restaurante assim: devolve o valor de
 cada pessoa e a sobra (DEITEL; DEITEL, 2011, cap. 7).
 
-Passar um endereço custa 8 bytes, seja qual for o tamanho do dado apontado.
+Passar um endereço custa 8 bytes, com qualquer tamanho de dado apontado.
 Por isso, no módulo 08, uma struct grande vai para a função por ponteiro,
-mesmo quando a função só precisa lê-la. Nesse caso, marque o parâmetro como
-`const int *p`: a função pode ler `*p`, e o compilador recusa qualquer
+mesmo quando a função só precisa ler a struct. Nesse caso, marque o parâmetro
+como `const int *p`. A função pode ler `*p`, e o compilador recusa qualquer
 `*p = ...` lá dentro (DEITEL; DEITEL, 2011, cap. 7).
 
 > [!WARNING]
-> Esquecer o `&` na chamada, `troca(arroz, feijao)`, manda o número 8 no lugar
-> de um endereço; o compilador avisa e, se rodar, o programa cai.
-> Esquecer o `*` na função (`a = b;`) troca só os ponteiros locais, que são
-> cópias. Quem mexe no dado de quem chamou é sempre `*a`.
+> Se você esquece o `&` na chamada, `troca(arroz, feijao)`, manda o número 8
+> no lugar de um endereço. O compilador avisa e, se rodar, o programa cai.
+> Se você esquece o `*` na função (`a = b;`), troca só os ponteiros locais,
+> que são cópias. Quem mexe no dado de quem chamou é sempre `*a`.
 
 {{exemplo}}
 
@@ -94,7 +96,7 @@ int main(void) {
 // Depois de troca:        arroz 25, feijão 8
 ```
 
-O `main` só chama a troca se os preços estão fora de ordem; a troca são três
+O `main` só chama a troca se os preços estão fora de ordem. A troca tem três
 passos, com a variável auxiliar:
 
 {{fluxograma}}
@@ -110,4 +112,5 @@ Teste de mesa de `troca(&arroz, &feijao)`, com os endereços do desenho:
 | `*a = *b` | 0x1000 | 0x1004 | 8 | **25** | 25 |
 | `*b = tmp` | 0x1000 | 0x1004 | 8 | 25 | **8** |
 
-`a` e `b` nunca mudam: muda o que está nas gavetas para onde apontam.
+`a` e `b` nunca mudam. O que muda é o conteúdo das gavetas para onde eles
+apontam.

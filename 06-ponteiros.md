@@ -27,21 +27,21 @@ Endereços, ponteiros, passagem por referência, aritmética de ponteiros,
 - **ponteiros**: `*`, desreferência e `NULL`
 - **passagem por referência**: a troca (swap), vários resultados e o `&` do `scanf`
 - **aritmética de ponteiros**: `v[i]` é `*(v + i)`
-- `char *` contra `char []`, e o literal de string **só leitura**
+- a diferença entre `char *` e `char []`, e o literal de string **só leitura**
 - **ponteiro para ponteiro** (`**`) e vetor de ponteiros
 - **ponteiro para função**: callbacks e `qsort`
 - **`void *`**: ponteiro genérico, cast e funções para qualquer tipo
 
 ## Antes de começar
 
-Erro de ponteiro quase nunca aparece na compilação: surge na execução. Rode
-sempre com as flags de estudo (AddressSanitizer) e leia o relatório de cima
-para baixo: o tipo do erro, a linha e a variável.
+Erro de ponteiro quase nunca aparece na compilação. Ele aparece na execução.
+Rode sempre com as flags de estudo (AddressSanitizer) e leia o relatório de
+cima para baixo: o tipo do erro, a linha e a variável.
 
 Nos diagramas, o roxo marca os ponteiros. Os endereços dos desenhos são
-fictícios (`0x1000`, `0x1004`); os reais mudam a cada execução. Importam as
-relações entre eles (iguais, 4 bytes depois). Para seguir um ponteiro, use o
-`gdb` (`print p`, `print *p`, `print &x`):
+inventados (`0x1000`, `0x1004`). Os reais mudam a cada execução. O que importa
+são as relações entre eles (iguais, 4 bytes depois). Para seguir um ponteiro,
+use o `gdb` (`print p`, `print *p`, `print &x`):
 
 ```bash
 sudo pacman -S gdb          # Arch Linux
@@ -63,68 +63,67 @@ sudo apt install gdb        # Debian / Ubuntu
 ---
 
 > [!NOTE]
-> Cada assunto é um capítulo: **Conceito** (a explicação), **Exemplos de uso** (programas que compilam sozinhos: rode com o comando abaixo de cada um e compare com a saída no fim do código) e **Exercícios** (cada um é um arquivo em `material/` com o esqueleto, as dicas e o espaço para a resposta; resoluções em `_respostas/06-ponteiros/`).
+> Cada assunto tem três partes: **Conceito** (a explicação), **Exemplo** (um programa que compila sozinho: rode e compare com a saída no fim do código) e **Exercícios** (cada um é um arquivo em `material/` com o esqueleto e o espaço para a resposta; resoluções em `_respostas/06-ponteiros/`).
 
 ## 0044 · Memória e endereços
 
 ### Conceito
 
-Até aqui você guardou valores em variáveis e as chamou pelo nome. Funcionou
-porque o compilador cuidou de um detalhe por você: decidir em que lugar da
-memória cada variável fica. Para entender ponteiros, passagem por referência
-e memória dinâmica, você precisa enxergar esse detalhe.
+Até aqui você guardou valores em variáveis e usou cada uma pelo nome. Isso
+funcionou porque o compilador cuidou de um detalhe por você: decidir em que
+lugar da memória cada variável fica. Para entender ponteiros, passagem por
+referência e memória dinâmica, você precisa conhecer esse detalhe.
 
 Pense no guarda-volumes do mercado. Você entrega a mochila e recebe a ficha
-47. Não precisa saber em que prateleira ela ficou: com o número, o
-funcionário vai direto à gaveta certa. A **memória** principal do computador,
-a RAM, funciona assim. Ela é uma fileira enorme de gavetas de **1 byte**, e
-cada gaveta tem um número, o seu **endereço** (FEOFILOFF, 2009, ap. D).
+47. Não precisa saber em que prateleira ela ficou. Com o número, o funcionário
+vai direto à gaveta certa. A **memória** principal do computador, a RAM,
+funciona assim. Ela é uma fileira enorme de gavetas de **1 byte**. Cada gaveta
+tem um número, que é o **endereço** dela (FEOFILOFF, 2009, ap. D).
 
 Quando você declara `int idade = 30;`, o compilador separa 4 gavetas
 seguidas para `idade` e guarda o 30 nelas. O **endereço da variável** é o
 número da primeira dessas gavetas. Cada tipo ocupa uma quantidade diferente:
 o `char` usa 1 gaveta, o `int` usa 4 e o `double` usa 8, como o `sizeof` do
-assunto 0002 mostra. Seja qual for o tamanho, o endereço da variável é sempre
-o da primeira gaveta (BACKES, 2013, cap. 10).
+assunto 0002 mostra. Com qualquer tamanho, o endereço da variável é sempre o
+da primeira gaveta (BACKES, 2013, cap. 10).
 
-Você pensa em nomes, como `idade` e `preco`. O processador não conhece nomes;
-ele só sabe ler e escrever em endereços. Quem faz a ponte é o compilador:
-ao traduzir o programa, ele troca cada nome pelo endereço correspondente
-(BACKES, 2013, cap. 10). Os nomes existem para você, e os endereços para a
-máquina.
+Você pensa em nomes, como `idade` e `preco`. O processador não conhece nomes.
+Ele só sabe ler e escrever em endereços. Quem liga uma coisa à outra é o
+compilador: quando traduz o programa, ele troca cada nome pelo endereço
+daquela variável (BACKES, 2013, cap. 10). Os nomes existem para você, e os
+endereços para a máquina.
 
-O C deixa você perguntar o endereço de uma variável com o operador **`&`**,
-lido como "endereço de". `&idade` é a pergunta "em que gaveta você mora?".
-Você usa esse operador desde o assunto 0006, no `scanf("%d", &idade)`: o
-`scanf` precisa saber **onde** guardar o número que leu, e o `&` entrega esse
-lugar (DEITEL; DEITEL, 2011, cap. 7). O assunto 0046 conta essa história
-inteira.
+O C deixa você pedir o endereço de uma variável com o operador **`&`**, que
+se lê "endereço de". `&idade` quer dizer "a gaveta em que `idade` fica". Você
+usa esse operador desde o assunto 0006, no `scanf("%d", &idade)`. O `scanf`
+precisa saber **onde** guardar o número que leu, e o `&` entrega esse lugar
+(DEITEL; DEITEL, 2011, cap. 7). O assunto 0046 explica isso por inteiro.
 
-Para ver um endereço na tela, o `printf` tem o **`%p`**, que mostra o número
+Para ver um endereço na tela, o `printf` tem o **`%p`**. Ele mostra o número
 em hexadecimal, a base 16, como `0x7ffd5e8c`. O `%p` espera um valor do tipo
 `void *`, então a forma correta é `printf("%p\n", (void *)&idade);`. O
 assunto 0051 explica esse tipo (DEITEL; DEITEL, 2011, cap. 7).
 
-Se você rodar o mesmo programa duas vezes, os endereços mudam. Não é erro: o
-sistema sorteia em que região o programa vai morar a cada execução, um
-recurso de segurança chamado **ASLR**. Quem tenta explorar uma falha não sabe
-de antemão onde as coisas estão. Por isso, não decore endereços nem conte com
-eles de uma execução para outra.
+Se você rodar o mesmo programa duas vezes, os endereços mudam. Não é erro. A
+cada execução, o sistema sorteia a região da memória em que o programa vai
+ficar. É um recurso de segurança chamado **ASLR**: quem tenta explorar uma
+falha não sabe antes onde as coisas estão. Por isso, não decore endereços nem
+conte com eles de uma execução para outra.
 
-As variáveis locais, como `idade` dentro do `main`, ficam na **pilha** que
-você viu no assunto 0031. O módulo 07 mostra o mapa completo da memória de um
-programa, com a pilha e as outras regiões.
+As variáveis locais, como `idade` dentro do `main`, ficam na **pilha** do
+assunto 0031. O módulo 07 mostra o mapa completo da memória de um programa,
+com a pilha e as outras regiões.
 
 > [!WARNING]
 > Nunca mostre endereço com `%d` ou `%x`: o endereço tem 8 bytes em 64 bits,
 > e o `%d` lê só 4, então o número sai cortado ou negativo. Use `%p` com
-> `(void *)`. E não deduza nada da ordem de variáveis soltas: o compilador as
-> arruma como quiser. Só num vetor a ordem é garantida.
+> `(void *)`. E não conclua nada da ordem de variáveis soltas: o compilador
+> arruma essas variáveis como quiser. Só num vetor a ordem é garantida.
 
-### Exemplos de uso
+### Exemplo
 
 No cadastro da academia, a idade (`int`), a mensalidade (`double`) e o plano
-(`char`) ganham gavetas. Os endereços do desenho são fictícios:
+(`char`) ganham gavetas. Os endereços do desenho são inventados:
 
 <p align="center"><img src="material/0044-ideia.svg" alt="Diagrama da ideia: Memória e endereços" width="858"></p>
 
@@ -151,79 +150,16 @@ int main(void) {
 // plano:       B, mora em 0x7f0440e00020, ocupa 1 byte
 ```
 
-Rode duas vezes: valores e tamanhos se repetem, endereços não (o sistema
-sorteia onde o programa mora). Para cada variável, as mesmas três perguntas:
-o que tem dentro, onde mora e quanto ocupa:
+Rode duas vezes. Os valores e os tamanhos se repetem, e os endereços não (o
+sistema sorteia onde o programa fica). Para cada variável, o programa mostra
+as mesmas três coisas: o que tem dentro, onde fica e quanto ocupa:
 
 <p align="center"><img src="material/0044-fluxograma.svg" alt="Fluxograma: Memória e endereços" width="1566"></p>
 
-**Exemplo A087 · O valor muda, a gaveta não**
+Mais exemplos para rodar:
 
-```c
-#include <stdio.h>
-
-int main(void) {
-    double saldo = 250.00; // saldo da conta, antes dos Pix do dia
-
-    printf("saldo = %7.2f, mora em %p\n", saldo, (void *)&saldo);
-
-    saldo -= 89.90; // Pix para a conta de luz
-    printf("saldo = %7.2f, mora em %p\n", saldo, (void *)&saldo);
-
-    saldo += 1200.00; // salário caiu
-    printf("saldo = %7.2f, mora em %p\n", saldo, (void *)&saldo);
-
-    // atribuir troca o conteúdo da gaveta; o endereço fica o mesmo até o fim
-    // do programa
-    double reserva = saldo; // cópia do valor: outra gaveta, mesmo conteúdo
-    printf("reserva = %7.2f, mora em %p\n", reserva, (void *)&reserva);
-    // endereços também se comparam com ==
-    printf("mesmo valor? %d  mesma gaveta? %d\n", reserva == saldo,
-           &reserva == &saldo);
-    return 0;
-}
-// Saída (os endereços mudam a cada execução, mas se repetem dentro dela):
-// saldo =  250.00, mora em 0x7f8a1c500020
-// saldo =  160.10, mora em 0x7f8a1c500020
-// saldo = 1360.10, mora em 0x7f8a1c500020
-// reserva = 1360.10, mora em 0x7f8a1c500040
-// mesmo valor? 1  mesma gaveta? 0
-```
-
-```bash
-gcc ~/LPEDC/material/A087.c -o ~/LPEDC/material/A087 && ~/LPEDC/material/A087
-```
-
-**Exemplo A088 · As gavetas de um vetor**
-
-```c
-#include <stdio.h>
-
-int main(void) {
-    int passos[4] = {8200, 10450, 6300, 12010}; // passos de 4 dias
-    double km[4] = {5.7, 7.3, 4.4, 8.4};        // os mesmos dias, em km
-
-    // num vetor as gavetas ficam coladas: cada uma começa onde a outra acaba
-    for (int i = 0; i < 4; i++) {
-        printf("passos[%d] em %p    km[%d] em %p\n",
-               i, (void *)&passos[i], i, (void *)&km[i]);
-    }
-    printf("int: %zu bytes por gaveta; double: %zu bytes\n", sizeof passos[0], sizeof km[0]);
-    printf("o vetor passos inteiro: %zu bytes\n", sizeof passos);
-    return 0;
-}
-// Saída (os endereços mudam a cada execução; repare no final de cada um):
-// passos[0] em 0x7fe2a0e00020    km[0] em 0x7fe2a0e00040
-// passos[1] em 0x7fe2a0e00024    km[1] em 0x7fe2a0e00048
-// passos[2] em 0x7fe2a0e00028    km[2] em 0x7fe2a0e00050
-// passos[3] em 0x7fe2a0e0002c    km[3] em 0x7fe2a0e00058
-// int: 4 bytes por gaveta; double: 8 bytes
-// o vetor passos inteiro: 16 bytes
-```
-
-```bash
-gcc ~/LPEDC/material/A088.c -o ~/LPEDC/material/A088 && ~/LPEDC/material/A088
-```
+- [`A087.c`](material/A087.c): O valor muda, a gaveta não
+- [`A088.c`](material/A088.c): As gavetas de um vetor
 
 ### Exercícios
 
@@ -319,31 +255,30 @@ sizeof v = 12, a + b + c = 12
 
 ### Conceito
 
-O assunto 0044 mostrou que toda variável mora num endereço e que o `&`
-descobre esse número. Falta guardá-lo. Se o endereço é um número, ele pode
-ficar numa variável, e com ele na mão você consegue chegar à variável
-original de qualquer parte do programa, mesmo sem saber o nome dela.
+Toda variável fica num endereço, e o `&` dá esse número (assunto 0044). O
+endereço é um número, então ele pode ficar guardado numa variável. Com o
+endereço guardado, você chega à variável original de qualquer parte do
+programa, mesmo sem saber o nome dela.
 
-Pense no entregador do app de comida. Ele não carrega a sua casa no celular;
-carrega o **endereço**. Com ele, chega à porta e entrega o pedido. Em C, a
-variável que faz o papel desse celular é o **ponteiro**: uma variável que
-guarda um endereço em vez de um valor comum. O ponteiro também mora numa
-gaveta e tem endereço próprio, mas o que ele guarda é o número de **outra**
-gaveta. Ziviani e a tradução do livro de Kernighan e Ritchie usam o nome
-**apontador**; é a mesma coisa (ZIVIANI, 2010).
+Pense no entregador do app de comida. Ele não carrega a sua casa no celular.
+Carrega o **endereço**. Com ele, chega à porta e entrega o pedido. Em C, a
+variável que faz o papel desse celular é o **ponteiro**. Quer dizer, uma
+variável que guarda um endereço em vez de um valor comum. O ponteiro também
+fica numa gaveta e tem endereço próprio, mas o que ele guarda é o número de
+**outra** gaveta. Ziviani e a tradução do livro de Kernighan e Ritchie usam o
+nome **apontador**. É a mesma coisa (ZIVIANI, 2010).
 
 Na declaração, um `*` antes do nome indica que a variável é um ponteiro:
 `int *cartao;` lê-se "cartao é um ponteiro para int". O tipo antes do `*`
-diz **o que** mora no endereço apontado e, com isso, quantos bytes ler lá:
-4 para um `int`, 8 para um `double` (DEITEL; DEITEL, 2011, cap. 7).
+diz **o que** fica no endereço apontado. Com isso o C sabe quantos bytes ler
+lá: 4 para um `int`, 8 para um `double` (DEITEL; DEITEL, 2011, cap. 7).
 
-Dois operadores fazem todo o trabalho. O `&x`, que você já conhece, dá o
-endereço de `x`, e esse endereço vai para o ponteiro: `cartao = &pontos;`.
-O `*cartao` faz o caminho de volta: vai ao endereço guardado em `cartao` e
-mexe no que está lá. Essa operação se chama **desreferenciar** o ponteiro
-(KERNIGHAN; RITCHIE, 1989, cap. 5). Ler `*cartao` dá o valor de `pontos`;
-escrever `*cartao = 150;` muda `pontos`, sem que o nome `pontos` apareça na
-linha.
+Você usa dois operadores. O `&x`, que você já conhece, dá o endereço de `x`,
+e esse endereço vai para o ponteiro: `cartao = &pontos;`. O `*cartao` faz o
+caminho de volta: vai ao endereço guardado em `cartao` e mexe no que está lá.
+Essa operação se chama **desreferenciar** o ponteiro (KERNIGHAN; RITCHIE,
+1989, cap. 5). Ler `*cartao` dá o valor de `pontos`. Escrever
+`*cartao = 150;` muda `pontos`, sem o nome `pontos` aparecer na linha.
 
 ```c
 int pontos = 120;
@@ -352,35 +287,36 @@ int *cartao = &pontos;   // cartao guarda o endereço de pontos
 printf("%d\n", pontos);  // 150
 ```
 
-O mesmo símbolo `*` tem três papéis, e só o contexto os separa. Entre dois
-valores, como em `a * b`, é a multiplicação. Numa declaração, como em
-`int *p`, diz que `p` é um ponteiro. Na frente de um ponteiro já declarado,
-como em `*p = 5`, é a desreferência (BACKES, 2013, cap. 10). Quando a leitura
-travar, pergunte em qual dos três casos você está.
+O mesmo símbolo `*` tem três usos, e você descobre qual é pelo lugar em que
+ele aparece. Entre dois valores, como em `a * b`, é a multiplicação. Numa
+declaração, como em `int *p`, diz que `p` é um ponteiro. Na frente de um
+ponteiro já declarado, como em `*p = 5`, é a desreferência (BACKES, 2013,
+cap. 10). Quando não entender uma linha, veja em qual dos três casos o `*`
+está.
 
 Às vezes o ponteiro ainda não tem para onde apontar. Para isso existe o
 **`NULL`**, um endereço especial que quer dizer "lugar nenhum". Na prática é
-o endereço 0, uma região que o sistema proíbe de propósito: desreferenciar
-`NULL` derruba o programa na hora, com o erro *segmentation fault*, em vez de
-estragar algum dado em silêncio. Antes de usar um ponteiro que pode estar
-vazio, teste `if (cartao != NULL)` (DEITEL; DEITEL, 2011, cap. 7).
+o endereço 0, uma região que o sistema proíbe de propósito. Desreferenciar
+`NULL` derruba o programa na hora, com o erro *segmentation fault*. Isso é
+melhor que estragar algum dado sem ninguém perceber. Antes de usar um ponteiro
+que pode estar vazio, teste `if (cartao != NULL)` (DEITEL; DEITEL, 2011,
+cap. 7).
 
-Um último detalhe ajuda a montar a imagem certa. Todo ponteiro para dado tem
-o mesmo tamanho, 8 bytes num computador de 64 bits, porque todos guardam a
-mesma coisa: um endereço. O tipo do ponteiro não muda o tamanho dele; muda a
-**leitura**. `*cartao` busca 4 bytes e os trata como `int` porque `cartao` é
-um `int *` (BACKES, 2013, cap. 10).
+Todo ponteiro para dado tem o mesmo tamanho, 8 bytes num computador de 64
+bits, porque todos guardam a mesma coisa: um endereço. O tipo do ponteiro não
+muda o tamanho dele. Muda a **leitura**. `*cartao` pega 4 bytes e trata esses
+bytes como `int` porque `cartao` é um `int *` (BACKES, 2013, cap. 10).
 
 > [!WARNING]
 > `int *p;` sem valor guarda **lixo**, um endereço qualquer, e `*p = 10;`
-> escreve numa gaveta desconhecida: pode travar na hora ou corromper outra
+> escreve numa gaveta desconhecida. Pode travar na hora, ou estragar outra
 > variável e dar problema só depois. Inicialize com um endereço ou `NULL`. E
-> em `int *a, b;` só `a` é ponteiro; para dois, `int *a, *b;`.
+> em `int *a, b;` só `a` é ponteiro. Para dois, escreva `int *a, *b;`.
 
-### Exemplos de uso
+### Exemplo
 
 No caixa da farmácia, o cliente tem 120 pontos. O ponteiro `cartao` começa em
-`NULL`, recebe `&pontos`, e a compra soma 30 **por meio do ponteiro**:
+`NULL` e depois recebe `&pontos`. A compra soma 30 **por meio do ponteiro**:
 
 <p align="center"><img src="material/0045-ideia.svg" alt="Diagrama da ideia: Ponteiros" width="858"></p>
 
@@ -414,95 +350,16 @@ int main(void) {
 // &cartao = 0x7f631f200040
 ```
 
-`cartao` é o endereço guardado, `*cartao` o valor lá dentro e `&cartao` onde o
-próprio ponteiro mora. Antes de desreferenciar, o teste contra `NULL`:
+`cartao` é o endereço guardado, `*cartao` é o valor que está lá e `&cartao` é
+onde o próprio ponteiro fica. Antes de desreferenciar, vem o teste contra
+`NULL`:
 
 <p align="center"><img src="material/0045-fluxograma.svg" alt="Fluxograma: Ponteiros" width="522"></p>
 
-**Exemplo A089 · Duas cancelas, um contador**
+Mais exemplos para rodar:
 
-```c
-#include <stdio.h>
-
-int main(void) {
-    int vagas = 40; // vagas livres no estacionamento do shopping
-
-    // dois ponteiros podem apontar para a MESMA variável
-    int *entrada = &vagas, *saida = &vagas; // o * vai em cada nome
-    int *cancela_vip = NULL;                // ainda não foi instalada
-
-    *entrada -= 1; // entrou um carro
-    *entrada -= 1; // entrou outro
-    *saida += 1;   // saiu um
-    printf("vagas = %d\n", vagas);
-
-    // comparar ponteiros pergunta "apontam para a mesma gaveta?"
-    printf("entrada == saida? %d\n", entrada == saida);
-    printf("*entrada = %d, *saida = %d\n", *entrada, *saida);
-
-    // antes de usar *cancela_vip, confira: *NULL derruba o programa
-    if (cancela_vip != NULL) {
-        *cancela_vip -= 1;
-    } else {
-        printf("cancela VIP desligada: nada a fazer\n");
-    }
-
-    int vagas_moto = 12;
-    saida = &vagas_moto; // saida agora aponta para outra gaveta
-    *saida += 1;
-    printf("entrada == saida? %d\n", entrada == saida);
-    printf("vagas = %d, vagas_moto = %d\n", vagas, vagas_moto);
-    return 0;
-}
-// Saída:
-// vagas = 39
-// entrada == saida? 1
-// *entrada = 39, *saida = 39
-// cancela VIP desligada: nada a fazer
-// entrada == saida? 0
-// vagas = 39, vagas_moto = 13
-```
-
-```bash
-gcc ~/LPEDC/material/A089.c -o ~/LPEDC/material/A089 && ~/LPEDC/material/A089
-```
-
-**Exemplo A090 · Gasolina ou etanol?**
-
-```c
-#include <stdio.h>
-
-int main(void) {
-    float gasolina = 5.89f, etanol = 4.29f;
-    float *escolha = &gasolina; // começa apontando para a gasolina
-
-    // regra dos 70%: se o etanol custa até 70% da gasolina, compensa
-    if (etanol / gasolina <= 0.7f) {
-        escolha = &etanol;      // o ponteiro muda de alvo; as variáveis, não
-    }
-    printf("Escolhido: R$ %.2f o litro\n", *escolha);
-    printf("Com R$ 100 dá %.1f litros\n", 100.0f / *escolha);
-
-    etanol = 3.99f;            // baixou: 3.99 / 5.89 = 0.68, agora compensa
-    if (etanol / gasolina <= 0.7f) {
-        escolha = &etanol;
-    }
-    printf("Escolhido: R$ %.2f o litro\n", *escolha);
-
-    // o ponteiro tem o tamanho de um endereço; *escolha, o tamanho de um float
-    printf("sizeof escolha = %zu, sizeof *escolha = %zu\n", sizeof escolha, sizeof *escolha);
-    return 0;
-}
-// Saída:
-// Escolhido: R$ 5.89 o litro
-// Com R$ 100 dá 17.0 litros
-// Escolhido: R$ 3.99 o litro
-// sizeof escolha = 8, sizeof *escolha = 4
-```
-
-```bash
-gcc ~/LPEDC/material/A090.c -o ~/LPEDC/material/A090 && ~/LPEDC/material/A090
-```
+- [`A089.c`](material/A089.c): Duas cancelas, um contador
+- [`A090.c`](material/A090.c): Gasolina ou etanol?
 
 ### Exercícios
 
@@ -584,58 +441,60 @@ p = q         a = 9, b = 8, *p = 8, *q = 8
 ### Conceito
 
 No mercadinho, as etiquetas saíram trocadas: o arroz ficou a R$ 8 e o feijão
-a R$ 25. Você quer uma função `troca` que conserte isso, recebendo os dois
-preços e trocando um pelo outro. A versão óbvia, que recebe dois `int` e
-troca, compila e roda, mas os preços do `main` continuam errados. O motivo
-está no jeito como o C chama funções.
+a R$ 25. Você quer uma função `troca` que conserte isso. Ela recebe os dois
+preços e troca um pelo outro. A primeira versão que vem à cabeça recebe dois
+`int` e troca. Ela compila e roda, mas os preços do `main` continuam errados.
+O motivo está no jeito como o C chama funções.
 
 No C, **todo argumento é passado por valor** (assunto 0029): a função recebe
 uma **cópia** do que você mandou (DEITEL; DEITEL, 2011, cap. 7). Uma chamada
 `troca_copias(arroz, feijao)` cria duas variáveis novas, `a` e `b`, com 8 e
-25. A função troca essas cópias e termina, e as cópias somem junto com o
-quadro dela (assunto 0031). O `arroz` do `main` nem fica sabendo.
+25. A função troca essas cópias e termina. As cópias somem junto com o quadro
+dela (assunto 0031). O `arroz` do `main` não muda.
 
-A imagem é a de uma reforma. Se você entrega ao pintor uma foto da sua sala,
-ele pinta a foto e a parede continua igual. Se entrega o endereço da casa, ele
-vai até lá e pinta a parede de verdade. Em C, a saída é entregar o
-**endereço** em vez do valor. O endereço também chega como cópia, mas a
-cópia aponta para **a mesma gaveta**, e `*a` dentro da função é a própria
-variável de quem chamou. Esse arranjo se chama **passagem por referência**; o
-C não tem esse mecanismo pronto e o simula com ponteiros (KERNIGHAN; RITCHIE,
-1989, cap. 5).
+Pense numa reforma. Se você entrega ao pintor uma foto da sua sala, ele pinta
+a foto e a parede continua igual. Se entrega o endereço da casa, ele vai até
+lá e pinta a parede de verdade. Em C, a saída é entregar o **endereço** em vez
+do valor. O endereço também chega como cópia, mas a cópia aponta para **a
+mesma gaveta**. Então `*a` dentro da função é a própria variável de quem
+chamou. Isso se chama **passagem por referência**. O C não tem essa passagem
+pronta e imita com ponteiros (KERNIGHAN; RITCHIE, 1989, cap. 5).
 
-Na prática, a mudança aparece nos dois lados. A função declara ponteiros nos
-parâmetros, `void troca(int *a, int *b)`, e quem chama passa endereços,
-`troca(&arroz, &feijao)` (BACKES, 2013, cap. 10). Dentro da função, cada
-leitura e escrita no dado de fora passa pelo `*`: guarde `*a` numa auxiliar,
-copie `*b` para `*a` e a auxiliar para `*b`.
+A mudança aparece nos dois lados. A função declara ponteiros nos
+parâmetros, `void troca(int *a, int *b)`. Quem chama passa endereços,
+`troca(&arroz, &feijao)` (BACKES, 2013, cap. 10). Dentro da função, toda
+leitura e toda escrita no dado de fora usa o `*`. A troca tem três passos:
+
+1. Guarde `*a` numa auxiliar.
+2. Copie `*b` para `*a`.
+3. Copie a auxiliar para `*b`.
 
 Isso explica o `&` que você escreve no `scanf` desde o começo do curso.
 `scanf("%d", &total)` precisa **escrever** na variável, então pede o
 endereço dela. Sem o `&`, ele receberia uma cópia do lixo guardado em
 `total` e escreveria num endereço inventado. Já `scanf("%s", nome)` vai sem
 `&` porque o nome de um vetor já é o endereço do primeiro elemento (BACKES,
-2013, cap. 10); o assunto 0047 detalha essa conversão.
+2013, cap. 10). O assunto 0047 detalha essa conversão.
 
 O mesmo recurso resolve outro limite. O `return` devolve **um** valor só.
 Quando a função precisa entregar dois ou mais resultados, ela recebe
-ponteiros e escreve neles: cada ponteiro é uma caixa de saída que quem chamou
-preparou. O A092 racha a conta de um restaurante assim, devolvendo o valor de
+ponteiros e escreve neles. Cada ponteiro é uma caixa de saída que quem chamou
+preparou. O A092 racha a conta de um restaurante assim: devolve o valor de
 cada pessoa e a sobra (DEITEL; DEITEL, 2011, cap. 7).
 
-Passar um endereço custa 8 bytes, seja qual for o tamanho do dado apontado.
+Passar um endereço custa 8 bytes, com qualquer tamanho de dado apontado.
 Por isso, no módulo 08, uma struct grande vai para a função por ponteiro,
-mesmo quando a função só precisa lê-la. Nesse caso, marque o parâmetro como
-`const int *p`: a função pode ler `*p`, e o compilador recusa qualquer
+mesmo quando a função só precisa ler a struct. Nesse caso, marque o parâmetro
+como `const int *p`. A função pode ler `*p`, e o compilador recusa qualquer
 `*p = ...` lá dentro (DEITEL; DEITEL, 2011, cap. 7).
 
 > [!WARNING]
-> Esquecer o `&` na chamada, `troca(arroz, feijao)`, manda o número 8 no lugar
-> de um endereço; o compilador avisa e, se rodar, o programa cai.
-> Esquecer o `*` na função (`a = b;`) troca só os ponteiros locais, que são
-> cópias. Quem mexe no dado de quem chamou é sempre `*a`.
+> Se você esquece o `&` na chamada, `troca(arroz, feijao)`, manda o número 8
+> no lugar de um endereço. O compilador avisa e, se rodar, o programa cai.
+> Se você esquece o `*` na função (`a = b;`), troca só os ponteiros locais,
+> que são cópias. Quem mexe no dado de quem chamou é sempre `*a`.
 
-### Exemplos de uso
+### Exemplo
 
 No mercadinho, as etiquetas saíram trocadas: arroz a R$ 8, feijão a R$ 25. A
 `troca` recebe `0x1000` e `0x1004`, guarda o 8 em `tmp` e mexe direto nas
@@ -677,7 +536,7 @@ int main(void) {
 // Depois de troca:        arroz 25, feijão 8
 ```
 
-O `main` só chama a troca se os preços estão fora de ordem; a troca são três
+O `main` só chama a troca se os preços estão fora de ordem. A troca tem três
 passos, com a variável auxiliar:
 
 <p align="center"><img src="material/0046-fluxograma.svg" alt="Fluxograma: Passagem por referência" width="370"></p>
@@ -693,88 +552,13 @@ Teste de mesa de `troca(&arroz, &feijao)`, com os endereços do desenho:
 | `*a = *b` | 0x1000 | 0x1004 | 8 | **25** | 25 |
 | `*b = tmp` | 0x1000 | 0x1004 | 8 | 25 | **8** |
 
-`a` e `b` nunca mudam: muda o que está nas gavetas para onde apontam.
+`a` e `b` nunca mudam. O que muda é o conteúdo das gavetas para onde eles
+apontam.
 
-**Exemplo A091 · O plantão que vira o relógio**
+Mais exemplos para rodar:
 
-```c
-#include <stdio.h>
-
-// parâmetro de ida E volta: lê os valores do main e escreve de volta
-void normaliza(int *horas, int *minutos) {
-    *horas += *minutos / 60; // cada 60 minutos viram uma hora
-    *minutos %= 60;
-    *horas %= 24;            // passou da meia-noite, recomeça do 0
-}
-
-// horas e minutos já SÃO endereços: repassa para normaliza sem &
-void soma_minutos(int *horas, int *minutos, int extra) {
-    *minutos += extra;
-    normaliza(horas, minutos);
-}
-
-int main(void) {
-    int h = 22, m = 40; // começo do plantão no hospital
-
-    soma_minutos(&h, &m, 95); // o primeiro atendimento durou 95 minutos
-    printf("Fim do 1º atendimento: %02d:%02d\n", h, m);
-
-    soma_minutos(&h, &m, 50);
-    printf("Fim do 2º atendimento: %02d:%02d\n", h, m);
-
-    // normaliza sozinha também arruma um horário anotado errado
-    int h2 = 9, m2 = 135; // alguém anotou 9h135
-    normaliza(&h2, &m2);
-    printf("9h135 arrumado: %02d:%02d\n", h2, m2);
-    return 0;
-}
-// Saída:
-// Fim do 1º atendimento: 00:15
-// Fim do 2º atendimento: 01:05
-// 9h135 arrumado: 11:15
-```
-
-```bash
-gcc ~/LPEDC/material/A091.c -o ~/LPEDC/material/A091 && ~/LPEDC/material/A091
-```
-
-**Exemplo A092 · Rachando a conta do bar**
-
-```c
-#include <stdio.h>
-
-// "devolve" dois resultados: escreve nas variáveis de quem chamou
-void racha(int total, int pessoas, int *cada, int *sobra) {
-    *cada = total / pessoas;
-    *sobra = total % pessoas;
-}
-
-int main(void) {
-    int total, pessoas;
-    int cada, sobra; // a função vai preencher
-
-    printf("Total da conta (R$): ");
-    if (scanf("%d", &total) != 1) { // & : o scanf precisa saber ONDE guardar
-        return 1;
-    }
-    printf("Quantas pessoas: ");
-    if (scanf("%d", &pessoas) != 1 || pessoas <= 0) {
-        return 1;
-    }
-
-    racha(total, pessoas, &cada, &sobra);
-    printf("Cada um paga R$ %d e sobram R$ %d para a gorjeta\n", cada, sobra);
-    return 0;
-}
-// Exemplo de execução:
-// Total da conta (R$): 187
-// Quantas pessoas: 4
-// Cada um paga R$ 46 e sobram R$ 3 para a gorjeta
-```
-
-```bash
-gcc ~/LPEDC/material/A092.c -o ~/LPEDC/material/A092 && ~/LPEDC/material/A092
-```
+- [`A091.c`](material/A091.c): O plantão que vira o relógio
+- [`A092.c`](material/A092.c): Rachando a conta do bar
 
 ### Exercícios
 
@@ -861,27 +645,27 @@ gcc ~/LPEDC/material/E275.c -o ~/LPEDC/material/E275 -lm && ~/LPEDC/material/E27
 Numa rua de loteamento, os números das casas sobem de 4 em 4: 1000, 1004,
 1008. "Três casas depois da 1000" é a 1012, não a 1003. Num vetor de `int`
 acontece o mesmo: as gavetas ficam coladas e cada item ocupa 4 bytes. Os
-ponteiros sabem disso e fazem a conta por você, e é essa conta que liga
+ponteiros sabem disso e fazem a conta por você. Essa conta é o que liga
 ponteiros e vetores.
 
 Comece pelo nome do vetor. Numa expressão, ele quase sempre **vira** o
 endereço do primeiro elemento: `kwh` vale `&kwh[0]`. Essa conversão se chama
-**decaimento**; diz-se que o vetor decai para ponteiro (KERNIGHAN; RITCHIE,
+**decaimento**. Diz-se que o vetor decai para ponteiro (KERNIGHAN; RITCHIE,
 1989, cap. 5). É por isso que você passa um vetor a uma função sem `&` e a
 função altera o original (assunto 0038): ela recebe esse endereço.
 
-Com um ponteiro dentro de um vetor, vale a **aritmética de ponteiros**. A
-regra principal: `p + 1` é o endereço do **próximo elemento**, e não do
-próximo byte. O C multiplica o 1 pelo tamanho do tipo apontado, 4 bytes num
-`int *` e 8 num `double *`. Daí saem as outras operações. `p++` avança um
-elemento e `p--` volta um. Se `p` e `q` apontam para o mesmo vetor, `q - p`
-dá **quantos elementos** há entre eles, e `p < q` diz qual vem antes (DEITEL;
-DEITEL, 2011, cap. 7). Comparar ponteiros de vetores diferentes não tem
-sentido.
+Com um ponteiro dentro de um vetor, vale a **aritmética de ponteiros**, quer
+dizer, as contas com endereços. A regra principal: `p + 1` é o endereço do
+**próximo elemento**, e não do próximo byte. O C multiplica o 1 pelo tamanho
+do tipo apontado, 4 bytes num `int *` e 8 num `double *`. As outras operações
+saem daí. `p++` avança um elemento e `p--` volta um. Se `p` e `q` apontam para
+o mesmo vetor, `q - p` dá **quantos elementos** há entre eles, e `p < q` diz
+qual vem antes (DEITEL; DEITEL, 2011, cap. 7). Comparar ponteiros de vetores
+diferentes não tem sentido.
 
-Juntando as peças, chega-se à regra central: **`v[i]` é exatamente
+Disso sai a regra mais importante do assunto: **`v[i]` é exatamente
 `*(v + i)`**. Ande `i` elementos a partir do começo e pegue o que tem lá. Os
-colchetes são só um jeito mais curto de escrever essa conta, e por isso valem
+colchetes são só um jeito mais curto de escrever essa conta. Por isso valem
 para ponteiro também: `p[2]` é `*(p + 2)`, contado de onde `p` aponta
 **agora**, e não do começo do vetor (DEITEL; DEITEL, 2011, cap. 7).
 
@@ -892,30 +676,30 @@ printf("%d %d\n", p[0], p[2]);  // 185 198
 printf("%td\n", p - kwh);       // 1 (elementos, não bytes)
 ```
 
-Mesmo com tanta semelhança, vetor **não é** ponteiro. `sizeof kwh` dá o
-tamanho do vetor inteiro (20 bytes), enquanto `sizeof p` dá 8, o tamanho de
-um endereço. E o nome do vetor é um endereço fixo: `kwh = outro;` e `kwh++`
-não compilam, enquanto `p++` é permitido (BACKES, 2013, cap. 10).
+Mesmo parecidos, vetor **não é** ponteiro. `sizeof kwh` dá o tamanho do vetor
+inteiro (20 bytes), e `sizeof p` dá 8, o tamanho de um endereço. Além disso,
+o nome do vetor é um endereço fixo: `kwh = outro;` e `kwh++` não compilam,
+mas `p++` é permitido (BACKES, 2013, cap. 10).
 
 Na matriz (assunto 0039), a regra vale em dois níveis: `m[i][j]` é
-`*(*(m + i) + j)`. O ponto que a prova adora é o tamanho do passo. Em
+`*(*(m + i) + j)`. O que a prova mais cobra é o tamanho do passo. Em
 `int m[3][4]`, cada elemento de `m` é uma linha inteira, então `m + 1` anda
 **16 bytes** (4 `int`). Já `m[0]` é a primeira linha, que decai para um
 `int *`, e `m[0] + 1` anda só 4 bytes (BACKES, 2013, cap. 10).
 
-Ao percorrer um vetor com ponteiro, o laço costuma parar em `kwh + 5`, o
-endereço **um depois do último**. O C garante que esse endereço pode ser
-calculado e comparado, mas nunca lido: não há elemento ali (KERNIGHAN;
-RITCHIE, 1989, cap. 5). Os laços com `p++` e com `i++` têm o mesmo
-desempenho; prefira o índice, que quase sempre fica mais claro.
+Quando você passa por um vetor com ponteiro, o laço costuma parar em
+`kwh + 5`, o endereço **um depois do último**. O C garante que esse endereço
+pode ser calculado e comparado, mas nunca lido, porque não há elemento ali
+(KERNIGHAN; RITCHIE, 1989, cap. 5). Os laços com `p++` e com `i++` têm a mesma
+velocidade. Prefira o índice, que quase sempre fica mais claro.
 
 > [!WARNING]
-> `*p + 1` soma 1 ao valor; `*(p + 1)` anda uma gaveta e pega o valor dela,
-> porque o `*` vem antes do `+`. `*p++` lê o valor e depois avança o
-> ponteiro; `(*p)++` soma 1 no valor. E passar do fim (`p <= kwh + 5`) dá
-> `stack-buffer-overflow` no AddressSanitizer.
+> `*p + 1` soma 1 ao valor. `*(p + 1)` anda uma gaveta e pega o valor dela.
+> A diferença existe porque o `*` vem antes do `+`. `*p++` lê o valor e depois
+> avança o ponteiro. `(*p)++` soma 1 no valor. E passar do fim
+> (`p <= kwh + 5`) dá `stack-buffer-overflow` no AddressSanitizer.
 
-### Exemplos de uso
+### Exemplo
 
 O consumo de luz de 5 meses está em `kwh`. O ponteiro `p` começa em `0x1000`
 e anda uma gaveta por vez, somando, até chegar a `kwh + 5`:
@@ -957,7 +741,7 @@ assunto 0025, com o ponteiro no lugar do índice:
 
 #### Passo a passo
 
-Com os endereços fictícios do desenho (`kwh` em `0x1000`):
+Com os endereços inventados do desenho (`kwh` em `0x1000`):
 
 | volta | `p` | `*p` | `soma` depois | `p < kwh + 5`? |
 | --- | --- | --- | --- | --- |
@@ -968,89 +752,10 @@ Com os endereços fictícios do desenho (`kwh` em `0x1000`):
 | 5 | 0x1010 | 225 | 1058 | sim |
 | fim | 0x1014 | (não lê) | 1058 | **não**: para |
 
-**Exemplo A093 · De trás para frente, um passo por tipo**
+Mais exemplos para rodar:
 
-```c
-#include <stdio.h>
-
-int main(void) {
-    double temp[5] = {18.5, 21.0, 24.5, 23.0, 19.5}; // de segunda a sexta
-    char turno[3] = {'M', 'T', 'N'};                   // manhã, tarde, noite
-
-    // andar para trás: comece em temp + 5 (um depois do último) e recue
-    // ANTES de usar. Parar em p >= temp obrigaria p a ir para temp - 1,
-    // um endereço que o C não garante que exista
-    printf("De sexta para segunda:");
-    for (const double *p = temp + 5; p > temp;) {
-        p--;
-        printf(" %.1f", *p);
-    }
-    printf("\n");
-
-    // p + 1 anda UM elemento: para double são 8 bytes, para char, 1
-    printf("temp  em %p, temp + 1  em %p\n", (void *)temp, (void *)(temp + 1));
-    printf("turno em %p, turno + 1 em %p\n", (void *)turno, (void *)(turno + 1));
-
-    // a distância entre ponteiros também é contada em elementos
-    const double *quarta = &temp[2];
-    printf("de segunda até quarta: %td elementos\n", quarta - temp);
-    printf("turno[2] = %c, *(turno + 2) = %c\n", turno[2], *(turno + 2));
-    return 0;
-}
-// Saída (os endereços mudam a cada execução; repare no último dígito):
-// De sexta para segunda: 19.5 23.0 24.5 21.0 18.5
-// temp  em 0x7ff177100030, temp + 1  em 0x7ff177100038
-// turno em 0x7ff177100080, turno + 1 em 0x7ff177100081
-// de segunda até quarta: 2 elementos
-// turno[2] = N, *(turno + 2) = N
-```
-
-```bash
-gcc ~/LPEDC/material/A093.c -o ~/LPEDC/material/A093 && ~/LPEDC/material/A093
-```
-
-**Exemplo A094 · O primeiro dia da meta**
-
-```c
-#include <stdio.h>
-
-// devolve o endereço do primeiro elemento >= meta, ou NULL se não houver
-const int *primeiro_acima(const int *v, int n, int meta) {
-    for (const int *p = v; p < v + n; p++) {
-        if (*p >= meta) {
-            return p;
-        }
-    }
-    return NULL;
-}
-
-int main(void) {
-    int passos[7] = {6200, 8100, 10400, 7300, 12000, 9800, 11050};
-    const int *achou = primeiro_acima(passos, 7, 10000);
-
-    if (achou != NULL) {
-        // ponteiro menos ponteiro = distância em ELEMENTOS, não em bytes;
-        // o resultado é um ptrdiff_t, e o formato dele é %td
-        printf("Meta batida no dia %td com %d passos\n", achou - passos + 1, *achou);
-        if (achou > passos && achou < passos + 6) { // tem véspera e dia seguinte?
-            printf("Véspera: %d  Dia seguinte: %d\n", achou[-1], achou[1]); // relativo a achou
-        }
-    }
-
-    int *p = passos;
-    // vetor não é ponteiro: sizeof mostra a diferença
-    printf("sizeof passos = %zu  sizeof p = %zu\n", sizeof passos, sizeof p);
-    return 0;
-}
-// Saída:
-// Meta batida no dia 3 com 10400 passos
-// Véspera: 8100  Dia seguinte: 7300
-// sizeof passos = 28  sizeof p = 8
-```
-
-```bash
-gcc ~/LPEDC/material/A094.c -o ~/LPEDC/material/A094 && ~/LPEDC/material/A094
-```
+- [`A093.c`](material/A093.c): De trás para frente, um passo por tipo
+- [`A094.c`](material/A094.c): O primeiro dia da meta
 
 ### Exercícios
 
@@ -1136,33 +841,33 @@ Campeã: filial 0
 
 ### Conceito
 
-Na recepção do evento, o nome do crachá é digitado numa ficha sua: dá para
+Na recepção do evento, o nome do crachá é digitado numa ficha sua: você pode
 corrigir uma letra ou passar tudo para maiúsculas. O apelido só aparece num
 cartaz pregado na parede: você lê, mas não escreve nele. Em C, essas duas
-situações se escrevem quase igual e se comportam de jeitos bem diferentes. A
+situações se escrevem quase igual e funcionam de jeitos bem diferentes. A
 diferença está em quem é dono dos bytes do texto.
 
 Junte duas coisas que você já sabe. Uma string é um vetor de `char`
-terminado em `'\0'` (assunto 0041), e o nome de um vetor vira o endereço do
+terminado em `'\0'` (assunto 0041). E o nome de um vetor vira o endereço do
 primeiro elemento (assunto 0047). Por isso toda função de string, de
 `strlen` a `printf` com `%s`, recebe um **`char *`**: o endereço do primeiro
 caractere. Com ele, a função anda gaveta por gaveta até achar o `'\0'`
 (KERNIGHAN; RITCHIE, 1989, cap. 5).
 
-Agora o texto entre aspas. Quando você escreve `"bia"` no código, cria um
-**literal de string**. O compilador guarda cada literal **uma vez só**, numa
-região de **somente leitura** da memória do programa, junto com o código
-(DEITEL; DEITEL, 2011, cap. 7). Essa região se chama `.rodata` (*read-only
-data*), e o sistema barra qualquer tentativa de escrever nela. Literais
-iguais podem até dividir o mesmo endereço.
+Quando você escreve `"bia"` no código, cria um **literal de string**, quer
+dizer, um texto fixo entre aspas. O compilador guarda cada literal **uma vez
+só**, numa região de **somente leitura** da memória do programa, junto com o
+código (DEITEL; DEITEL, 2011, cap. 7). Essa região se chama `.rodata`
+(*read-only data*), e o sistema impede qualquer tentativa de escrever nela.
+Literais iguais podem até ficar no mesmo endereço.
 
-Com isso, as duas declarações do crachá ficam claras. `char nome[] = "ana";`
+As duas declarações do crachá fazem coisas diferentes. `char nome[] = "ana";`
 cria um **vetor** de 4 `char` na pilha e **copia** o literal para dentro
 dele. O vetor é seu, como a ficha: `nome[0] = 'A'` vale (DEITEL; DEITEL,
 2011, cap. 7). Já `const char *apelido = "bia";` cria só um **ponteiro**, de 8
 bytes, com o endereço do literal, sem cópia nenhuma. Ele é a seta para o
 cartaz. Escrever pelo ponteiro, como `apelido[0] = 'B'`, seria escrever na
-região de somente leitura; o `const` faz o compilador recusar essa linha
+região de somente leitura. O `const` faz o compilador recusar essa linha
 antes de o programa rodar (DEITEL; DEITEL, 2011, cap. 7).
 
 ```c
@@ -1173,18 +878,18 @@ apelido = "bibi";               // vale: a seta aponta para outro literal
 printf("%zu %zu\n", sizeof nome, sizeof apelido);  // 4 8
 ```
 
-O código mostra a outra metade da diferença. O ponteiro pode mudar de alvo:
+O código mostra mais duas diferenças. O ponteiro pode mudar de alvo:
 `apelido = "bibi";` só troca o endereço guardado. O vetor não pode:
-`nome = "joana";` não compila, porque o nome do vetor é um endereço fixo; para
+`nome = "joana";` não compila, porque o nome do vetor é um endereço fixo. Para
 trocar o conteúdo, use `strcpy`. E o `sizeof` mede coisas diferentes:
-`sizeof nome` dá 4, os bytes do vetor, enquanto `sizeof apelido` dá 8, o
+`sizeof nome` dá 4, os bytes do vetor, e `sizeof apelido` dá 8, o
 tamanho de um endereço (BACKES, 2013, cap. 10).
 
 A mesma escolha aparece numa lista de textos fixos, como os dias da semana.
 Um vetor de ponteiros, `const char *dias[]`, gasta 8 bytes por nome mais os
 bytes de cada literal. Uma matriz `char dias[4][10]` reserva 10 bytes por
 linha, mesmo para um nome curto como "sexta" (DEITEL; DEITEL, 2011, cap. 7).
-O vetor de ponteiros economiza quando os textos têm tamanhos diferentes e
+O vetor de ponteiros gasta menos quando os textos têm tamanhos diferentes e
 não precisam mudar.
 
 > [!WARNING]
@@ -1193,10 +898,10 @@ não precisam mudar.
 > `const char *` para apontar para literal, ou `char s[]` quando precisar
 > mudar o texto. E `==` entre strings compara endereços: use `strcmp`.
 
-### Exemplos de uso
+### Exemplo
 
-No crachá, `nome` é uma cópia na pilha e o laço passa cada letra para
-maiúscula; `apelido` é só uma seta para o literal `"bia"`, na área de leitura:
+No crachá, `nome` é uma cópia na pilha, e o laço passa cada letra para
+maiúscula. `apelido` é só uma seta para o literal `"bia"`, na área de leitura:
 
 <p align="center"><img src="material/0048-ideia.svg" alt="Diagrama da ideia: Ponteiros e strings" width="858"></p>
 
@@ -1227,94 +932,15 @@ int main(void) {
 // Novo apelido: bibi
 ```
 
-É o laço clássico de string: em vez de contar posições, pergunta "a gaveta
-atual é o `'\0'`?":
+É o laço mais comum com string. Em vez de contar posições, ele testa se a
+gaveta atual é o `'\0'`:
 
 <p align="center"><img src="material/0048-fluxograma.svg" alt="Fluxograma: Ponteiros e strings" width="492"></p>
 
-**Exemplo A095 · A string começa onde o ponteiro aponta**
+Mais exemplos para rodar:
 
-```c
-#include <stdio.h>
-
-int main(void) {
-    char endereco[] = "Rua das Flores, 120 - Centro"; // vetor: dá para mudar
-
-    // procura a vírgula andando com um ponteiro
-    char *virgula = endereco;
-    while (*virgula != '\0' && *virgula != ',') {
-        virgula++;
-    }
-
-    // para o printf, a string vai do endereço recebido até o primeiro '\0'
-    printf("Inteiro:     %s\n", endereco);
-    printf("Da vírgula:  %s\n", virgula);
-    printf("Depois dela: %s\n", virgula + 2); // pula a vírgula e o espaço
-
-    // um '\0' no meio corta a string: o resto continua na memória
-    if (*virgula == ',') {
-        *virgula = '\0';
-    }
-    printf("Só a rua:    %s\n", endereco);
-    printf("O resto:     %s\n", virgula + 2); // a parte de trás segue lá
-
-    // com const char * apontando para um literal, isso não seria permitido:
-    // const char *fixo = "Rua A, 10"; fixo[5] = '\0'; não compila
-    return 0;
-}
-// Saída:
-// Inteiro:     Rua das Flores, 120 - Centro
-// Da vírgula:  , 120 - Centro
-// Depois dela: 120 - Centro
-// Só a rua:    Rua das Flores
-// O resto:     120 - Centro
-```
-
-```bash
-gcc ~/LPEDC/material/A095.c -o ~/LPEDC/material/A095 && ~/LPEDC/material/A095
-```
-
-**Exemplo A096 · Os dias da feira**
-
-```c
-#include <stdio.h>
-
-// conta os caracteres andando até o '\0': o mesmo que strlen faz
-size_t comprimento(const char *s) {
-    const char *p = s;
-    while (*p != '\0') {
-        p++;
-    }
-    return (size_t)(p - s); // distância entre o fim e o começo
-}
-
-int main(void) {
-    // vetor de ponteiros: cada posição guarda o endereço de um literal
-    const char *dias[] = {"segunda", "quarta", "sexta", "domingo"};
-    // matriz: cada linha reserva espaço para o maior nome
-    char tabela[4][10] = {"segunda", "quarta", "sexta", "domingo"};
-
-    for (int i = 0; i < 4; i++) {
-        printf("%-8s %zu letras\n", dias[i], comprimento(dias[i]));
-    }
-    printf("vetor de ponteiros: %zu bytes (só os endereços)\n", sizeof dias);
-    printf("matriz de chars:    %zu bytes (4 linhas de 10)\n", sizeof tabela);
-    printf("dias[2][0] = %c, tabela[2][0] = %c\n", dias[2][0], tabela[2][0]);
-    return 0;
-}
-// Saída:
-// segunda  7 letras
-// quarta   6 letras
-// sexta    5 letras
-// domingo  7 letras
-// vetor de ponteiros: 32 bytes (só os endereços)
-// matriz de chars:    40 bytes (4 linhas de 10)
-// dias[2][0] = s, tabela[2][0] = s
-```
-
-```bash
-gcc ~/LPEDC/material/A096.c -o ~/LPEDC/material/A096 && ~/LPEDC/material/A096
-```
+- [`A095.c`](material/A095.c): A string começa onde o ponteiro aponta
+- [`A096.c`](material/A096.c): Os dias da feira
 
 ### Exercícios
 
@@ -1401,13 +1027,13 @@ pix caiu: não
 ### Conceito
 
 Você pergunta ao porteiro onde fica o salão de festas. Ele não leva você até
-lá; aponta para o quadro de avisos, e o mapa do quadro mostra o salão. Você
+lá. Aponta para o quadro de avisos, e o mapa do quadro mostra o salão. Você
 chegou em **dois saltos**: porteiro, quadro, salão. Em C há situações em que
-é preciso andar assim, guardando não o endereço do dado, mas o endereço de
-quem guarda esse endereço.
+você precisa andar assim. Você guarda o endereço de quem guarda o endereço do
+dado, e não o endereço do dado.
 
-Um ponteiro é uma variável como outra qualquer: mora numa gaveta e tem
-endereço próprio (assunto 0045). Então dá para guardar **o endereço de um
+Um ponteiro é uma variável como outra qualquer: fica numa gaveta e tem
+endereço próprio (assunto 0045). Então você pode guardar **o endereço de um
 ponteiro** em outra variável. Essa variável é um **ponteiro para ponteiro**,
 e se declara com dois asteriscos: `int **pp;` lê-se "pp aponta para um
 `int *`" (BACKES, 2013, cap. 10).
@@ -1415,10 +1041,10 @@ e se declara com dois asteriscos: `int **pp;` lê-se "pp aponta para um
 Veja os níveis num exemplo. Com `int vagas = 40; int *p = &vagas; int **pp =
 &p;`, a variável `pp` guarda o endereço de `p`. Um salto, `*pp`, leva ao
 próprio `p`, que guarda o endereço de `vagas`. Dois saltos, `**pp`, chegam a
-`vagas`, que vale 40. A regra é contar as estrelas: cada `*` da declaração é
+`vagas`, que vale 40. A regra é contar os asteriscos: cada `*` da declaração é
 um nível, e para chegar ao dado você usa o mesmo número de `*` (BACKES,
-2013, cap. 10). Acima de dois níveis o código vira charada, e quase nunca é
-necessário.
+2013, cap. 10). Com mais de dois níveis o código fica muito difícil de ler, e
+quase nunca é necessário.
 
 ```c
 int vagas = 40;
@@ -1429,37 +1055,37 @@ printf("%d\n", vagas);  // 38
 ```
 
 O ponteiro para ponteiro tem dois usos. O primeiro é **mudar o ponteiro de
-quem chamou**. No
-assunto 0046, para uma função mudar um `int` do `main`, ela recebia um
-`int *`. Se a função precisa mudar um `int *` do `main`, fazendo-o apontar
-para outro lugar, ela recebe um `int **`. É a mesma regra, um nível acima: a
-função recebe o endereço daquilo que vai mudar (DEITEL; DEITEL, 2011,
-cap. 7). O A098 escolhe o posto de combustível mais barato assim, e as listas
+quem chamou**. No assunto 0046, para uma função mudar um `int` do `main`, ela
+recebia um `int *`. Se a função precisa mudar um `int *` do `main`, para ele
+apontar para outro lugar, ela recebe um `int **`. É a mesma regra, um nível
+acima: a função recebe o endereço daquilo que vai mudar (DEITEL; DEITEL, 2011,
+cap. 7). O A098 escolhe o posto de combustível mais barato assim. As listas
 encadeadas do módulo 11 trocam o início da lista do mesmo jeito.
 
 O segundo uso é o **vetor de ponteiros**. `const char *dias[]` (assunto 0048)
-é um vetor cujos itens são `const char *`. Pela regra do decaimento (assunto
-0047), o nome do vetor vira o endereço do primeiro item, que é um ponteiro;
-o resultado é um `const char **`. É o tipo do `char **argv`, que o `main`
-recebe com os argumentos da linha de comando (assunto 0069), e da matriz
-alocada no módulo 07 (KERNIGHAN; RITCHIE, 1989, cap. 5).
+é um vetor em que cada item é um `const char *`. Pela regra do decaimento
+(assunto 0047), o nome do vetor vira o endereço do primeiro item. Esse item é
+um ponteiro, então o resultado é um `const char **`. É o tipo do
+`char **argv`, que o `main` recebe com os argumentos da linha de comando
+(assunto 0069), e da matriz alocada no módulo 07 (KERNIGHAN; RITCHIE, 1989,
+cap. 5).
 
-Cada nível tem um custo. Cada ponteiro é uma variável de 8 bytes, e ler
-`**pp` são três leituras de memória em sequência, cada uma esperando a
-anterior para saber aonde ir. Por isso estruturas cheias de ponteiros, como
-listas e árvores, costumam ser percorridas mais devagar que um vetor com os
-itens colados, tema do módulo 10.
+Cada nível tem um custo. Cada ponteiro é uma variável de 8 bytes. E ler
+`**pp` são três leituras de memória, uma depois da outra: cada leitura
+precisa esperar a anterior para saber aonde ir. Por isso passar por
+estruturas cheias de ponteiros, como listas e árvores, costuma ser mais lento
+que passar por um vetor com os itens colados. Esse é um tema do módulo 10.
 
 > [!WARNING]
-> Estrela a menos: `*pp = 38;` não muda `vagas`; guarda o número 38 **em
+> Asterisco a menos: `*pp = 38;` não muda `vagas`. Guarda o número 38 **em
 > `p`**, como se fosse endereço, e o próximo `*p` derruba o programa. O
 > compilador avisa. Para a função mudar o seu ponteiro, passe `&posto`, não
 > `posto`: sem o `&`, ela recebe uma cópia.
 
-### Exemplos de uso
+### Exemplo
 
 O estacionamento do shopping tem 40 vagas. `p` aponta para `vagas` e `pp` para
-`p`; quando entram 2 carros, o programa atualiza `vagas` em dois saltos:
+`p`. Quando entram 2 carros, o programa atualiza `vagas` em dois saltos:
 
 <p align="center"><img src="material/0049-ideia.svg" alt="Diagrama da ideia: Ponteiro para ponteiro" width="858"></p>
 
@@ -1492,99 +1118,15 @@ int main(void) {
 // vagas  = 38
 ```
 
-`&vagas` e `p` são iguais; `&p` e `pp` também. Primeiro a corrente é montada,
-elo por elo; depois `**pp` a percorre até `vagas`:
+`&vagas` e `p` são iguais, e `&p` e `pp` também. Primeiro o programa monta a
+corrente, um elo por vez. Depois `**pp` segue a corrente até `vagas`:
 
 <p align="center"><img src="material/0049-fluxograma.svg" alt="Fluxograma: Ponteiro para ponteiro" width="1235"></p>
 
-**Exemplo A097 · A lista de chamada termina em NULL**
+Mais exemplos para rodar:
 
-```c
-#include <stdio.h>
-
-// alunos é um const char **: aponta para a primeira casa de um vetor de
-// ponteiros. A lista termina numa casa NULL, então nem precisa do tamanho
-int conta_com_letra(const char **alunos, char letra) {
-    int total = 0;
-    for (const char **p = alunos; *p != NULL; p++) { // *p: um nome
-        if (**p == letra) {                          // **p: a 1ª letra dele
-            total++;
-        }
-    }
-    return total;
-}
-
-int main(void) {
-    const char *turma[] = {"Bruna", "Caio", "Beto", "Davi", "Bia", NULL};
-
-    for (const char **p = turma; *p != NULL; p++) {
-        printf("%-6s começa com %c\n", *p, **p);
-    }
-    printf("Com B: %d alunos\n", conta_com_letra(turma, 'B'));
-    printf("Com Z: %d alunos\n", conta_com_letra(turma, 'Z'));
-
-    // caso de borda: lista vazia, só a marca do fim
-    const char *vazia[] = {NULL};
-    printf("Lista vazia, com B: %d\n", conta_com_letra(vazia, 'B'));
-
-    // p + 1 anda uma casa do vetor: 8 bytes, o tamanho de um ponteiro
-    printf("sizeof turma[0] = %zu\n", sizeof turma[0]);
-    return 0;
-}
-// Saída:
-// Bruna  começa com B
-// Caio   começa com C
-// Beto   começa com B
-// Davi   começa com D
-// Bia    começa com B
-// Com B: 3 alunos
-// Com Z: 0 alunos
-// Lista vazia, com B: 0
-// sizeof turma[0] = 8
-```
-
-```bash
-gcc ~/LPEDC/material/A097.c -o ~/LPEDC/material/A097 && ~/LPEDC/material/A097
-```
-
-**Exemplo A098 · O posto mais barato**
-
-```c
-#include <stdio.h>
-
-// precisa MUDAR o ponteiro de quem chamou: recebe o endereço dele (double **)
-void mais_barato(double *precos, int n, double **escolhido) {
-    *escolhido = &precos[0];
-    for (int i = 1; i < n; i++) {
-        if (precos[i] < **escolhido) {
-            *escolhido = &precos[i]; // o ponteiro do main passa a apontar aqui
-        }
-    }
-}
-
-int main(void) {
-    double precos[4] = {5.89, 5.74, 5.92, 5.79}; // gasolina em 4 postos
-    double *posto = NULL;
-
-    mais_barato(precos, 4, &posto);  // &posto: o endereço do ponteiro
-    if (posto != NULL) {
-        printf("Mais barato: posto %td, R$ %.2f\n", posto - precos, *posto);
-        *posto -= 0.10;              // cupom do app: 10 centavos a menos
-    }
-    for (int i = 0; i < 4; i++) {
-        printf("%.2f ", precos[i]);
-    }
-    printf("\n");
-    return 0;
-}
-// Saída:
-// Mais barato: posto 1, R$ 5.74
-// 5.89 5.64 5.92 5.79
-```
-
-```bash
-gcc ~/LPEDC/material/A098.c -o ~/LPEDC/material/A098 && ~/LPEDC/material/A098
-```
+- [`A097.c`](material/A097.c): A lista de chamada termina em NULL
+- [`A098.c`](material/A098.c): O posto mais barato
 
 ### Exercícios
 
@@ -1681,75 +1223,76 @@ Originais: j1=9 j2=7 j3=10 j4=8
 ### Conceito
 
 Às vezes uma função precisa receber **outra função**. Uma rotina que conta
-dias quentes e outra que conta dias frios fazem quase a mesma coisa: andam
+dias quentes e outra que conta dias frios fazem quase a mesma coisa: passam
 pelo vetor de temperaturas e contam quem passa num teste. Só o teste muda.
-Escrever uma função por teste repete o laço inteiro. O ideal seria uma rotina
-só, que recebesse o teste pronto e se limitasse a chamá-lo. Em C, o mecanismo
-para isso é um ponteiro.
+Escrever uma função por teste repete o laço inteiro. O melhor é ter uma rotina
+só, que recebe o teste pronto e só chama esse teste. Em C, você faz isso com
+um ponteiro.
 
-O raciocínio começa na memória. O código de uma função também fica guardado
-nela, numa área própria, a área de **código**. Se a função mora num lugar,
-ela tem endereço, e o nome da função, sem parênteses, **já é esse
-endereço**, do mesmo jeito que o nome de um vetor é o endereço do primeiro
-item. Uma variável que guarda esse endereço é um **ponteiro para função**
-(BACKES, 2013, cap. 13). Pense no número de telefone de um eletricista: você
-não carrega o eletricista no bolso, só o número, e liga quando precisa.
+O código de uma função também fica guardado na memória, numa área própria, a
+área de **código**. Como a função fica num lugar, ela tem endereço. O nome da
+função, sem parênteses, **já é esse endereço**, do mesmo jeito que o nome de
+um vetor é o endereço do primeiro item. Uma variável que guarda esse endereço
+é um **ponteiro para função** (BACKES, 2013, cap. 13). Pense no número de
+telefone de um eletricista. Você não carrega o eletricista no bolso, só o
+número, e liga quando precisa.
 
-A declaração parece estranha à primeira vista:
+A declaração parece estranha na primeira vez:
 
 ```text
 int (*criterio)(int);
 ```
 
-Leia de dentro para fora. `*criterio` diz que `criterio` é um ponteiro; o
-`(int)` à direita diz que ele aponta para uma função que recebe um `int`; o
+Leia de dentro para fora. `*criterio` diz que `criterio` é um ponteiro. O
+`(int)` à direita diz que ele aponta para uma função que recebe um `int`. O
 `int` à esquerda é o que essa função devolve. Os parênteses em volta de
 `*criterio` são obrigatórios. Sem eles, `int *criterio(int);` declara uma
 **função** chamada `criterio` que devolve `int *`, e não um ponteiro (DEITEL;
 DEITEL, 2011, cap. 7).
 
-O tipo do ponteiro inclui a **assinatura** da função, isto é, os tipos dos
+O tipo do ponteiro inclui a **assinatura** da função, quer dizer, os tipos dos
 parâmetros e do retorno. Por isso `criterio` só aceita funções que recebem um
-`int` e devolvem `int`; uma função com outro protótipo não cabe ali (BACKES,
+`int` e devolvem `int`. Uma função com outro protótipo não serve (BACKES,
 2013, cap. 13).
 
-O uso é curto. `criterio = eh_calor;` guarda o endereço da função, sem `&` e
-sem parênteses. `criterio(31)` chama a função apontada, passando 31, como se
-`criterio` fosse o próprio nome dela. A forma `(*criterio)(31)` também vale e
-aparece em código antigo; as duas fazem a mesma chamada (DEITEL; DEITEL,
-2011, cap. 7).
+Para usar, bastam duas linhas. `criterio = eh_calor;` guarda o endereço da
+função, sem `&` e sem parênteses. `criterio(31)` chama a função apontada,
+passando 31, como se `criterio` fosse o próprio nome dela. A forma
+`(*criterio)(31)` também vale e aparece em código antigo. As duas fazem a
+mesma chamada (DEITEL; DEITEL, 2011, cap. 7).
 
-O uso típico é passar o ponteiro como **parâmetro**. A função que o recebe
-fica genérica, e quem chama decide o comportamento. A função entregue assim
-se chama **callback**, porque a rotina genérica "liga de volta" para
-ela na hora certa (CELES; RANGEL, 2002). Com isso, uma única `conta_se`
-conta dias quentes ou frios, dependendo de qual teste você entrega.
+O uso mais comum é passar o ponteiro como **parâmetro**. A função que recebe
+o ponteiro fica genérica, e quem chama decide o que ela faz. A função
+entregue assim se chama **callback**, porque a rotina genérica "liga de
+volta" para ela na hora certa (CELES; RANGEL, 2002). Com isso, uma única
+`conta_se` conta dias quentes ou frios. Depende do teste que você entrega.
 
 A biblioteca padrão usa esse recurso no **`qsort`**, do `<stdlib.h>`. Ele
 ordena um vetor de qualquer tipo, desde que você entregue a função que
 compara dois elementos. Essa função recebe dois `const void *`, os endereços
-dos dois elementos (o assunto 0051 explica esse tipo), e devolve um número
+dos dois elementos (o assunto 0051 explica esse tipo). Ela devolve um número
 negativo se o primeiro vem antes, zero se empatam e positivo se o primeiro
-vem depois (LINUX MAN-PAGES PROJECT, s.d.). O A100 ordena a tabela do campeonato assim.
+vem depois (LINUX MAN-PAGES PROJECT, s.d.). O A100 ordena a tabela do
+campeonato assim.
 
 Chamar por ponteiro tem um custo pequeno. É uma **chamada indireta**: o
-processador lê o endereço guardado na variável e salta para ele. Isso impede
-o compilador de copiar o corpo da função no lugar da chamada, otimização
-chamada *inline*, então `criterio(v[i])` pode sair mais lento que escrever o
-teste `v[i] >= 30` direto no laço. Na maioria dos programas a diferença não
-aparece.
+processador lê o endereço guardado na variável e salta para ele. Com isso o
+compilador não consegue copiar o corpo da função no lugar da chamada, uma
+otimização chamada *inline*. Então `criterio(v[i])` pode sair mais lento que
+escrever o teste `v[i] >= 30` direto no laço. Na maioria dos programas a
+diferença não aparece.
 
 > [!WARNING]
-> A comparação "esperta" `return *(const int *)a - *(const int *)b;` estoura
+> A comparação curta `return *(const int *)a - *(const int *)b;` estoura
 > o `int` quando os números têm sinais opostos e são grandes (`signed integer
 > overflow`), e a ordem sai errada. Use `return (x > y) - (x < y);`. E não
 > esqueça os parênteses: `int *f(int)` é função, não ponteiro.
 
-### Exemplos de uso
+### Exemplo
 
 As máximas da semana estão num vetor. `conta_se` conta os dias que passam num
-critério que ela não conhece: recebe o endereço de `eh_calor` (ou `eh_frio`) e
-chama por ele:
+critério que ela não conhece. Ela recebe o endereço de `eh_calor` (ou
+`eh_frio`) e chama a função por esse endereço:
 
 <p align="center"><img src="material/0050-ideia.svg" alt="Diagrama da ideia: Ponteiro para função" width="858"></p>
 
@@ -1783,114 +1326,15 @@ int main(void) {
 // Dias de frio:  2
 ```
 
-É o contador do assunto 0025; a novidade é que a pergunta do losango é a
-função que chegou pelo parâmetro:
+É o contador do assunto 0025. A diferença é que o teste do losango é a função
+que chegou pelo parâmetro:
 
 <p align="center"><img src="material/0050-fluxograma.svg" alt="Fluxograma: Ponteiro para função" width="543"></p>
 
-**Exemplo A099 · A promoção do dia é um parâmetro**
+Mais exemplos para rodar:
 
-```c
-#include <stdio.h>
-
-double menos_dez(double preco) { return preco * 0.90; }
-double leve_tres(double preco) { return preco * 2.0 / 3.0; } // leve 3, pague 2
-
-// aplica a regra em cada preço; regra NULL quer dizer "sem promoção hoje"
-void aplica(double *precos, int n, double (*regra)(double)) {
-    if (regra == NULL) {
-        return; // chamar um ponteiro NULL derrubaria o programa
-    }
-    for (int i = 0; i < n; i++) {
-        precos[i] = regra(precos[i]);
-    }
-}
-
-void mostra(const char *titulo, const double *precos, int n) {
-    printf("%-10s", titulo);
-    for (int i = 0; i < n; i++) {
-        printf(" %6.2f", precos[i]);
-    }
-    printf("\n");
-}
-
-int main(void) {
-    double cesta[3] = {30.00, 12.90, 8.40}; // café, biscoito, leite
-    int dia = 3;                             // 1 = domingo ... 7 = sábado
-
-    double (*regra)(double) = NULL; // o ponteiro escolhe a regra em tempo de execução
-    if (dia == 3) {
-        regra = menos_dez;          // terça: 10% em tudo
-    } else if (dia == 5) {
-        regra = leve_tres;
-    }
-
-    mostra("Antes:", cesta, 3);
-    aplica(cesta, 3, regra);
-    mostra("Depois:", cesta, 3);
-
-    // ponteiros para função também se comparam com ==
-    printf("Regra de hoje: %s\n", regra == menos_dez ? "10% off" : "outra");
-
-    aplica(cesta, 3, NULL); // nenhuma regra: nada muda
-    mostra("Sem regra:", cesta, 3);
-    return 0;
-}
-// Saída:
-// Antes:      30.00  12.90   8.40
-// Depois:     27.00  11.61   7.56
-// Regra de hoje: 10% off
-// Sem regra:  27.00  11.61   7.56
-```
-
-```bash
-gcc ~/LPEDC/material/A099.c -o ~/LPEDC/material/A099 && ~/LPEDC/material/A099
-```
-
-**Exemplo A100 · A tabela do campeonato com qsort**
-
-```c
-#include <stdio.h>
-#include <stdlib.h>
-
-// o qsort entrega ENDEREÇOS de dois elementos como const void *; a função
-// converte para o tipo certo e diz quem vem antes (negativo, zero, positivo)
-int crescente(const void *a, const void *b) {
-    int x = *(const int *)a;
-    int y = *(const int *)b;
-    return (x > y) - (x < y);
-}
-
-int decrescente(const void *a, const void *b) {
-    return crescente(b, a); // inverte a ordem dos argumentos
-}
-
-void mostra(const char *titulo, const int *v, int n) {
-    printf("%s:", titulo);
-    for (int i = 0; i < n; i++) {
-        printf(" %d", v[i]);
-    }
-    printf("\n");
-}
-
-int main(void) {
-    int pontos[6] = {45, 61, 38, 52, 57, 40};
-
-    qsort(pontos, 6, sizeof pontos[0], crescente);
-    mostra("Crescente", pontos, 6);
-
-    qsort(pontos, 6, sizeof pontos[0], decrescente); // mesmo qsort, outra regra
-    mostra("Tabela", pontos, 6);
-    return 0;
-}
-// Saída:
-// Crescente: 38 40 45 52 57 61
-// Tabela: 61 57 52 45 40 38
-```
-
-```bash
-gcc ~/LPEDC/material/A100.c -o ~/LPEDC/material/A100 && ~/LPEDC/material/A100
-```
+- [`A099.c`](material/A099.c): A promoção do dia é um parâmetro
+- [`A100.c`](material/A100.c): A tabela do campeonato com qsort
 
 ### Exercícios
 
@@ -2001,31 +1445,31 @@ Saída esperada:
 ### Conceito
 
 A função `troca` do assunto 0046 troca dois `int`. Para trocar dois `double`,
-você escreveria outra, quase igual; para dois caracteres, mais uma. O
-`qsort` do assunto 0050 tem o mesmo problema ao contrário: ele precisa
-receber vetores de qualquer tipo sem saber qual. Falta um ponteiro que aceite
-qualquer endereço.
+você escreveria outra, quase igual. Para dois caracteres, mais uma. O
+`qsort` do assunto 0050 tem o problema inverso: ele precisa receber vetores de
+qualquer tipo sem saber qual. Você precisa de um ponteiro que aceite qualquer
+endereço.
 
-Pense no funcionário dos Correios que carimba e despacha caixas sem abri-las.
+Pense no funcionário dos Correios que carimba e despacha caixas sem abrir.
 Para ele, cada caixa tem um endereço e um peso, e só. Quem recebe abre e
 descobre se é um livro ou um tênis. Em C, essa caixa fechada é o **`void
-*`**, o **ponteiro genérico**: ele guarda o endereço de qualquer dado, seja
-`int`, `double`, vetor ou outro ponteiro, mas não diz o que mora lá (DEITEL;
+*`**, o **ponteiro genérico**. Ele guarda o endereço de qualquer dado, seja
+`int`, `double`, vetor ou outro ponteiro, mas não diz o que tem lá (DEITEL;
 DEITEL, 2011, cap. 7).
 
 A primeira regra é a da conversão livre. Em C, qualquer ponteiro para dado
-vira `void *` e volta para o tipo original sem precisar escrever nada:
-`void *p = &senha;` e depois `int *q = p;` compilam limpos (DEITEL; DEITEL,
+vira `void *` e volta para o tipo original sem você escrever nada:
+`void *p = &senha;` e depois `int *q = p;` compilam sem aviso (DEITEL; DEITEL,
 2011, cap. 7). Ponteiro para função não entra nessa regra.
 
-A segunda regra é a que dá trabalho: um `void *` **não se desreferencia**.
+A segunda regra dá mais trabalho: um `void *` **não se desreferencia**.
 Escrever `*p` com `p` do tipo `void *` não compila, porque o compilador não
-sabe quantos bytes ler nem como interpretá-los. Antes de usar o dado, você
-diz o tipo com um **cast**, um tipo entre parênteses na frente da expressão:
-`*(int *)p` primeiro trata `p` como `int *` e depois lê o `int`. Pelo mesmo
-motivo, `p + 1` não existe no C padrão, já que o compilador não sabe o
-tamanho do passo; o `gcc` aceita como extensão e o `-pedantic` avisa (BACKES,
-2013, cap. 10).
+sabe quantos bytes ler nem como interpretar esses bytes. Antes de usar o
+dado, você diz o tipo com um **cast**, que é um tipo entre parênteses na
+frente da expressão. `*(int *)p` primeiro trata `p` como `int *` e depois lê
+o `int`. Pelo mesmo motivo, `p + 1` não existe no C padrão: o compilador não
+sabe o tamanho do passo. O `gcc` aceita como extensão e o `-pedantic` avisa
+(BACKES, 2013, cap. 10).
 
 ```c
 int senha = 1234;
@@ -2033,26 +1477,25 @@ void *p = &senha;               // caixa fechada com o endereço de senha
 printf("%d\n", *(int *)p);      // 1234: o cast diz o que tem dentro
 ```
 
-O cast é uma promessa sua, e o compilador acredita nela sem conferir. Se você
-diz `(double *)` para um endereço em que mora um `int`, ele lê 8 bytes onde
-só havia 4 e mostra lixo (BACKES, 2013, cap. 10).
+No cast, é você quem garante o tipo. O compilador aceita sem conferir. Se
+você diz `(double *)` para um endereço em que há um `int`, ele lê 8 bytes
+onde só havia 4 e mostra lixo (BACKES, 2013, cap. 10).
 
-A caixa fechada permite escrever funções que trabalham com **qualquer
-tipo**. Elas recebem `void *` e, como não conhecem o tamanho do dado,
-recebem também o tamanho em bytes. Por dentro, tratam a memória como uma
-fileira de bytes, com um `unsigned char *`, o único tipo que o C deixa olhar
-qualquer objeto byte a byte. Assim funcionam `memcpy` e `memset`, o `qsort`
-e o `malloc` do módulo 07, que devolve `void *` porque não sabe o que você
-vai guardar (CELES; RANGEL, 2002).
+Com a caixa fechada você escreve funções que trabalham com **qualquer
+tipo**. Elas recebem `void *`. Como não conhecem o tamanho do dado, recebem
+também o tamanho em bytes. Por dentro, tratam a memória como uma fileira de
+bytes, com um `unsigned char *`, o único tipo que o C deixa olhar qualquer
+objeto byte a byte. Assim funcionam `memcpy` e `memset`, o `qsort` e o
+`malloc` do módulo 07, que devolve `void *` porque não sabe o que você vai
+guardar (CELES; RANGEL, 2002).
 
-Olhar os bytes ensina como o computador guarda um número. O A102 espia uma
+Olhar os bytes mostra como o computador guarda um número. O A102 olha uma
 variável com `const unsigned char *`. O `int` 1000, que em hexadecimal é
 `0x000003E8`, aparece como `e8 03 00 00`: o byte menos significativo vem
-primeiro, no endereço menor. Esse arranjo se chama **little-endian**, e é o
-dos processadores Intel, AMD e ARM. Só os tipos `char` podem fazer essa
-leitura com segurança; ler um `float` por um `int *` quebra a regra de
-*strict aliasing*, que proíbe acessar um objeto por um ponteiro de outro
-tipo.
+primeiro, no endereço menor. Essa ordem se chama **little-endian**, e é a dos
+processadores Intel, AMD e ARM. Só os tipos `char` podem fazer essa leitura
+com segurança. Ler um `float` por um `int *` quebra a regra de *strict
+aliasing*, que proíbe acessar um objeto por um ponteiro de outro tipo.
 
 > [!WARNING]
 > O `void *` desliga a conferência de tipos: `troca_generica(&senha_a,
@@ -2060,11 +1503,11 @@ tipo.
 > uma variável de 4, e o AddressSanitizer acusa `stack-buffer-overflow`. Use o
 > `sizeof` da própria variável, nunca um número digitado à mão.
 
-### Exemplos de uso
+### Exemplo
 
 A `troca` do assunto 0046 só troca `int`. A `troca_generica` recebe dois
-endereços sem tipo e o tamanho: com 4, troca duas senhas; com 8, dois preços.
-Byte a byte, ela nem sabe o que troca:
+endereços sem tipo e o tamanho. Com 4, troca duas senhas. Com 8, dois preços.
+Ela troca byte a byte e não sabe o que está trocando:
 
 <p align="center"><img src="material/0051-ideia.svg" alt="Diagrama da ideia: void * e cast" width="858"></p>
 
@@ -2099,110 +1542,17 @@ int main(void) {
 // preços: 8.50 e 12.90
 ```
 
-O A102 espia os bytes do `int` 1000 com `const unsigned char *` e mostra a
+O A102 olha os bytes do `int` 1000 com `const unsigned char *` e mostra a
 ordem **little-endian**.
 
-A função não pergunta "que tipo é?", só "ainda tem byte para trocar?":
+A função não testa o tipo. Ela só testa se ainda tem byte para trocar:
 
 <p align="center"><img src="material/0051-fluxograma.svg" alt="Fluxograma: void * e cast" width="560"></p>
 
-**Exemplo A101 · O backup que copia qualquer coisa**
+Mais exemplos para rodar:
 
-```c
-#include <stdio.h>
-#include <string.h>
-
-// copia tam bytes de origem para destino; const void *: só lê a origem.
-// Devolve destino, como o memcpy da string.h
-void *copia_bytes(void *destino, const void *origem, size_t tam) {
-    unsigned char *d = destino;
-    const unsigned char *o = origem;
-    for (size_t i = 0; i < tam; i++) {
-        d[i] = o[i];
-    }
-    return destino;
-}
-
-int main(void) {
-    int itens = 7;
-    double total = 184.35;
-    int qtd[4] = {2, 1, 6, 3}; // quantidade de cada produto no carrinho
-
-    int itens_bkp;
-    double total_bkp;
-    int qtd_bkp[4];
-
-    copia_bytes(&itens_bkp, &itens, sizeof itens);  // 4 bytes
-    copia_bytes(&total_bkp, &total, sizeof total);  // 8 bytes
-    copia_bytes(qtd_bkp, qtd, sizeof qtd);          // o vetor inteiro: 16 bytes
-
-    qtd[2] = 0; // o cliente tirou os 6 iogurtes; o backup não muda
-    printf("itens: %d, total: %.2f\n", itens_bkp, total_bkp);
-    printf("qtd agora:  %d %d %d %d\n", qtd[0], qtd[1], qtd[2], qtd[3]);
-    printf("qtd backup: %d %d %d %d\n", qtd_bkp[0], qtd_bkp[1], qtd_bkp[2], qtd_bkp[3]);
-
-    // o void * devolvido precisa voltar ao tipo certo para ser lido
-    int *volta = copia_bytes(qtd, qtd_bkp, sizeof qtd); // restaura o carrinho
-    printf("restaurado: %d (o mesmo endereço de qtd? %d)\n", volta[2], volta == qtd);
-
-    // a biblioteca já tem essa função pronta
-    memcpy(&itens, &itens_bkp, sizeof itens);
-    printf("memcpy: %d\n", itens);
-    return 0;
-}
-// Saída:
-// itens: 7, total: 184.35
-// qtd agora:  2 1 0 3
-// qtd backup: 2 1 6 3
-// restaurado: 6 (o mesmo endereço de qtd? 1)
-// memcpy: 7
-```
-
-```bash
-gcc ~/LPEDC/material/A101.c -o ~/LPEDC/material/A101 && ~/LPEDC/material/A101
-```
-
-**Exemplo A102 · Os bytes de verdade**
-
-```c
-#include <stdio.h>
-
-// mostra, em hexa, os bytes que estão a partir de um endereço qualquer
-void mostra_bytes(const char *rotulo, const void *p, size_t tam) {
-    const unsigned char *byte = p;
-    printf("%-10s", rotulo);
-    for (size_t i = 0; i < tam; i++) {
-        printf(" %02x", byte[i]);
-    }
-    printf("\n");
-}
-
-int main(void) {
-    int mil = 1000;              // 1000 = 0x000003E8
-    int menos_um = -1;
-    char pix[] = "Pix";
-    double meio = 0.5;
-
-    mostra_bytes("1000", &mil, sizeof mil);
-    mostra_bytes("-1", &menos_um, sizeof menos_um);
-    mostra_bytes("\"Pix\"", pix, sizeof pix);
-    mostra_bytes("0.5", &meio, sizeof meio);
-
-    void *qualquer = &mil;
-    printf("de volta: %d\n", *(int *)qualquer); // para ler, converta para o tipo certo
-    return 0;
-}
-// Saída (num PC Intel/AMD ou ARM, que são little-endian):
-// 1000       e8 03 00 00
-// -1         ff ff ff ff
-// "Pix"      50 69 78 00
-// 0.5        00 00 00 00 00 00 e0 3f
-// de volta: 1000
-```
-
-```bash
-gcc ~/LPEDC/material/A102.c -o ~/LPEDC/material/A102 && ~/LPEDC/material/A102
-```
+- [`A101.c`](material/A101.c): O backup que copia qualquer coisa
+- [`A102.c`](material/A102.c): Os bytes de verdade
 
 ### Exercícios
 
@@ -2295,64 +1645,64 @@ bruno no índice -1
 Sábado, fim de feira. A associação dos feirantes quer o ranking das barracas
 pelo faturamento do dia e o nome da campeã. Há uma condição: a planilha
 original não pode mudar de ordem, porque outras contas usam a posição de
-cada barraca. Ordenar sem mexer nos dados parece contraditório, e resolver
-isso usa quase tudo o que o módulo mostrou.
+cada barraca. Você precisa ordenar sem mexer nos dados. Para isso o programa
+usa quase tudo o que o módulo mostrou.
 
 Os dados ficam em **vetores paralelos**: `produtos`, `qtd` e `preco` guardam
-o nome, a quantidade vendida e o preço de cada barraca, e a mesma posição
-`i` fala da mesma barraca nos três. O faturamento sai de uma conta por
-posição, `fat[i] = qtd[i] * preco[i]`, e vai para um quarto vetor (DEITEL;
+o nome, a quantidade vendida e o preço de cada barraca. A mesma posição `i`
+fala da mesma barraca nos três. O faturamento sai de uma conta por posição,
+`fat[i] = qtd[i] * preco[i]`, e vai para um quarto vetor (DEITEL;
 DEITEL, 2011).
 
-A ideia central é ordenar **ponteiros** em vez de dados. Pense no índice
+A ideia principal é ordenar **ponteiros** em vez de dados. Pense no índice
 remissivo de um livro: as páginas não mudam de lugar, só a lista que aponta
 para elas. Aqui, o índice é um **vetor de ponteiros** `const double
 *ordem[N]` (assunto 0049), em que cada posição aponta para um elemento de
-`fat`. O programa ordena `ordem`, e `fat` continua na ordem de sempre (CELES;
+`fat`. O programa ordena `ordem`, e `fat` continua na mesma ordem (CELES;
 RANGEL, 2002).
 
 Quem ordena é o **`qsort`** (assunto 0050), com uma função de comparação
-escrita por você. Repare no que ela recebe. Os elementos de `ordem` são
-`const double *`, e o `qsort` entrega à comparação o **endereço** de cada
+que você escreve. Veja o que ela recebe. Os elementos de `ordem` são
+`const double *`. O `qsort` entrega à comparação o **endereço** de cada
 elemento, como `const void *` (assunto 0051). A função converte esse
-endereço para um ponteiro para ponteiro e dá dois saltos, `**`, até chegar
-ao faturamento (LINUX MAN-PAGES PROJECT, s.d.).
+endereço para um ponteiro para ponteiro. Depois dá dois saltos, `**`, até
+chegar ao faturamento (LINUX MAN-PAGES PROJECT, s.d.).
 
 Depois da ordenação, `ordem[0]` aponta para o maior faturamento. Para saber
-o nome dessa barraca, falta a posição dela em `fat`. A **subtração de
-ponteiros** (assunto 0047) resolve: `ordem[i] - fat` dá quantos elementos
-existem entre o começo de `fat` e o elemento apontado, que é o índice. O
-mesmo índice dá o nome em `produtos` (KERNIGHAN; RITCHIE, 1989, cap. 5).
+o nome dessa barraca, você precisa da posição dela em `fat`. A **subtração de
+ponteiros** (assunto 0047) dá essa posição: `ordem[i] - fat` conta quantos
+elementos existem entre o começo de `fat` e o elemento apontado. Esse número
+é o índice. O mesmo índice dá o nome em `produtos` (KERNIGHAN; RITCHIE, 1989,
+cap. 5).
 
 O resumo da feira usa a **passagem por referência** (assunto 0046). A função
 `resumo` devolve duas respostas: o total do dia, num `double *`, e **onde**
 está o maior faturamento, num `const double **`. O segundo parâmetro tem dois
-asteriscos porque a função muda um ponteiro do `main`, fazendo-o apontar para
+asteriscos porque a função muda um ponteiro do `main`, para ele apontar para
 a campeã (DEITEL; DEITEL, 2011, cap. 7).
 
-Com tantos `const` e `*`, as declarações ficam longas. A técnica é ler da
-direita para a esquerda: `const double * const *p` é "p é ponteiro para um
-ponteiro constante para `double` constante". Cada `const` protege o que está
-imediatamente à esquerda dele, ou o tipo, quando vem no começo (DEITEL;
-DEITEL, 2011, cap. 7).
+Com tantos `const` e `*`, as declarações ficam longas. Leia da direita para a
+esquerda: `const double * const *p` é "p é ponteiro para um ponteiro constante
+para `double` constante". Cada `const` protege o que está logo à esquerda
+dele, ou o tipo, quando vem no começo (DEITEL; DEITEL, 2011, cap. 7).
 
-Ordenar ponteiros é uma técnica clássica por dois motivos. Cada troca do
+Ordenar ponteiros é muito usado por dois motivos. Primeiro, cada troca do
 `qsort` move só 8 bytes, mesmo que cada dado seja uma struct de 200 bytes
-(módulo 08). E vários vetores de ponteiros, um por faturamento e outro por
-nome, podem existir ao mesmo tempo sobre os mesmos dados; é a ideia dos
+(módulo 08). Segundo, vários vetores de ponteiros, um por faturamento e outro
+por nome, podem existir ao mesmo tempo sobre os mesmos dados. É a ideia dos
 índices de um banco de dados.
 
 > [!WARNING]
 > `sizeof(double)` no `qsort` de `ordem` está errado: os elementos são
-> **ponteiros**. Aqui os dois têm 8 bytes e o erro se esconde; com
+> **ponteiros**. Aqui os dois têm 8 bytes e o erro não aparece. Com
 > `int *ordem[]` e `sizeof(int)`, o `qsort` trocaria meio ponteiro. Escreva
 > sempre `sizeof ordem[0]`.
 
-### Exemplos de uso
+### Exemplo
 
 Fim de feira, 4 barracas: tomate (30 × R$ 6,50), alface (45 × R$ 3,00), queijo
 (8 × R$ 32,00) e pastel (60 × R$ 9,00). Depois do `qsort`, `ordem[0]` aponta
-para o pastel e `ordem[3]` para a alface, e `fat` segue igual:
+para o pastel e `ordem[3]` para a alface. O `fat` continua igual:
 
 <p align="center"><img src="material/0052-ideia.svg" alt="Diagrama da ideia: Juntando tudo: o ranking da feira" width="858"></p>
 
@@ -2413,139 +1763,15 @@ int main(void) {
 // Total: R$ 1126.00  Campeão: pastel
 ```
 
-Três fases: calcula e aponta, ordena os ponteiros e percorre a ordem nova,
-traduzindo cada ponteiro em índice:
+São três fases. O programa calcula e aponta, ordena os ponteiros e passa pela
+ordem nova, transformando cada ponteiro em índice:
 
 <p align="center"><img src="material/0052-fluxograma.svg" alt="Fluxograma: Juntando tudo: o ranking da feira" width="548"></p>
 
-**Exemplo A103 · A lista de compras picada no lugar**
+Mais exemplos para rodar:
 
-```c
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-
-// corta a linha nos ';' (trocando cada um por '\0') e guarda em campos o
-// endereço do começo de cada pedaço. Nada é copiado: os pedaços continuam
-// morando dentro de linha. Devolve quantos pedaços achou
-int separa(char *linha, char **campos, int max) {
-    int n = 0;
-    char *p = linha;
-    while (n < max) {
-        campos[n++] = p;            // um pedaço começa aqui
-        while (*p != '\0' && *p != ';') {
-            p++;
-        }
-        if (*p == '\0') {
-            break;                  // fim da linha: último pedaço
-        }
-        *p = '\0';                  // corta
-        p++;                        // o próximo começa depois do corte
-    }
-    return n;
-}
-
-// o qsort entrega o endereço de cada char *: um char ** disfarçado de void *
-int alfabetica(const void *a, const void *b) {
-    const char *x = *(char *const *)a;
-    const char *y = *(char *const *)b;
-    return strcmp(x, y);
-}
-
-int main(void) {
-    char linha[] = "cafe;arroz;leite;banana;feijao";
-    char *itens[10];
-
-    int n = separa(linha, itens, 10);
-    qsort(itens, (size_t)n, sizeof itens[0], alfabetica); // ordena os ponteiros
-
-    for (int i = 0; i < n; i++) {
-        // a posição na linha original sai da distância entre ponteiros
-        printf("%d. %-7s (byte %2td da linha)\n", i + 1, itens[i], itens[i] - linha);
-    }
-
-    // a linha agora tem '\0' no lugar dos ';': o printf para no primeiro
-    printf("linha depois: %s\n", linha);
-
-    // caso de borda: um campo vazio entre dois ';' também vira um pedaço
-    char outra[] = "pao;;ovos";
-    n = separa(outra, itens, 10);
-    printf("%d pedaços, o do meio tem %zu letras\n", n, strlen(itens[1]));
-    return 0;
-}
-// Saída:
-// 1. arroz   (byte  5 da linha)
-// 2. banana  (byte 17 da linha)
-// 3. cafe    (byte  0 da linha)
-// 4. feijao  (byte 24 da linha)
-// 5. leite   (byte 11 da linha)
-// linha depois: cafe
-// 3 pedaços, o do meio tem 0 letras
-```
-
-```bash
-gcc ~/LPEDC/material/A103.c -o ~/LPEDC/material/A103 && ~/LPEDC/material/A103
-```
-
-**Exemplo A104 · O caixa eletrônico de comandos**
-
-```c
-#include <stdio.h>
-#include <string.h>
-
-int deposita(int *saldo, int valor) {
-    *saldo += valor;
-    return 1;
-}
-
-int saca(int *saldo, int valor) {
-    if (valor > *saldo) {
-        return 0; // negado: o saldo não muda
-    }
-    *saldo -= valor;
-    return 1;
-}
-
-// tabela de comandos: o nome na posição i corresponde à função na posição i
-const char *nomes[] = {"deposito", "saque"};
-int (*acoes[])(int *, int) = {deposita, saca};
-
-int indice_do(const char *comando) {
-    for (int i = 0; i < 2; i++) {
-        if (strcmp(nomes[i], comando) == 0) {
-            return i;
-        }
-    }
-    return -1;
-}
-
-int main(void) {
-    int saldo = 100;
-    const char *roteiro[] = {"deposito", "saque", "pix", "saque"};
-    int valores[] = {200, 50, 30, 500};
-
-    for (int i = 0; i < 4; i++) {
-        int k = indice_do(roteiro[i]);
-        if (k < 0) {
-            printf("%-9s %4d: comando desconhecido\n", roteiro[i], valores[i]);
-        } else if (acoes[k](&saldo, valores[i])) { // chama pela tabela
-            printf("%-9s %4d: ok, saldo %d\n", roteiro[i], valores[i], saldo);
-        } else {
-            printf("%-9s %4d: negado, saldo %d\n", roteiro[i], valores[i], saldo);
-        }
-    }
-    return 0;
-}
-// Saída:
-// deposito   200: ok, saldo 300
-// saque       50: ok, saldo 250
-// pix         30: comando desconhecido
-// saque      500: negado, saldo 250
-```
-
-```bash
-gcc ~/LPEDC/material/A104.c -o ~/LPEDC/material/A104 && ~/LPEDC/material/A104
-```
+- [`A103.c`](material/A103.c): A lista de compras picada no lugar
+- [`A104.c`](material/A104.c): O caixa eletrônico de comandos
 
 ### Exercícios
 
@@ -3435,7 +2661,7 @@ pp == &p: 1
 p não aponta para nada
 ```
 
-`**pp = 9` atravessa dois `*` e chega no `x`; `*pp = NULL` atravessa um só e
+`**pp = 9` atravessa dois `*` e chega no `x`. `*pp = NULL` atravessa um só e
 muda o ponteiro `p`, não o `x`. O `pp` continua guardando o endereço de `p`.
 Desenhe sempre o que cada `*` atravessa.
 
@@ -3450,8 +2676,8 @@ que houve treino.
 <details><summary>Resposta</summary>
 
 Total **260**, **4** dias acima de 40 (45, 60, 75, 50) e média **52.0** (260
-em 5 dias com treino). Caminho: um laço só, três ponteiros de saída; cuidado
-para não dividir por zero se a semana inteira for zero.
+em 5 dias com treino). Como fazer: um laço só e três ponteiros de saída.
+Cuidado para não dividir por zero se a semana inteira for zero.
 
 </details>
 
@@ -3463,8 +2689,8 @@ o fim), trocando só ponteiros. Gire duas vezes.
 <details><summary>Resposta</summary>
 
 Depois de duas rotações: **caio davi eva ana bia**. Guarde `v[0]` num `const
-char *tmp`, ande de `i = 0` a `n - 2` fazendo `v[i] = v[i + 1]` e termine
-com `v[n - 1] = tmp`. Nenhum caractere é copiado: só endereços.
+char *tmp`. Depois vá de `i = 0` a `n - 2` fazendo `v[i] = v[i + 1]`. Por fim
+faça `v[n - 1] = tmp`. Nenhum caractere é copiado, só endereços.
 
 </details>
 
@@ -3478,9 +2704,8 @@ de estudo e veja o erro que aparece.
 
 Mostra **"Campina Grande"** (14 letras + `'\0'` = 15 bytes). Com `char
 cidade[10]`, a cópia passa do fim e o AddressSanitizer acusa
-`stack-buffer-overflow`. A função não tem como saber o tamanho do destino:
-é por isso que existe `strncat`, e por isso quem chama precisa garantir o
-espaço.
+`stack-buffer-overflow`. A função não tem como saber o tamanho do destino.
+Por isso existe o `strncat`, e por isso quem chama precisa garantir o espaço.
 
 </details>
 
@@ -3491,9 +2716,10 @@ espaço e o anterior era espaço (ou é o começo). Teste com
 
 <details><summary>Resposta</summary>
 
-**4** palavras. Guarde um "estava em espaço?" (começando verdadeiro); a cada
-caractere não espaço com a marca ligada, conte e desligue a marca; a cada
-espaço, ligue de novo. Espaços repetidos e nas pontas não atrapalham.
+**4** palavras. Guarde uma marca "estava em espaço?", que começa verdadeira.
+A cada caractere que não é espaço com a marca ligada, conte uma palavra e
+desligue a marca. A cada espaço, ligue de novo. Espaços repetidos e nas pontas
+não atrapalham.
 
 </details>
 
@@ -3515,8 +2741,8 @@ printf("%d %d %d %d %d\n", v[0], v[1], v[2], v[3], v[4]);
 
 <details><summary>Resposta</summary>
 
-Duas voltas: `p=0 q=4` (vira **6** 2 3 4 5) e `p=1 q=3` (vira 6 **6** 3 4 5);
-aí `p` e `q` se encontram em `v[2]` e o laço para: **6 6 3 4 5**. Com
+São duas voltas: `p=0 q=4` (vira **6** 2 3 4 5) e `p=1 q=3` (vira 6 **6** 3 4 5).
+Aí `p` e `q` se encontram em `v[2]` e o laço para: **6 6 3 4 5**. Com
 `p <= q` há uma terceira volta com os dois em `v[2]`, que soma o elemento
 com ele mesmo: **6 6 6 4 5**.
 
@@ -3530,9 +2756,9 @@ com `scanf`, valide a opção e chame `conv[op](valor)`. Teste com opção 0 e
 
 <details><summary>Resposta</summary>
 
-10 km ≈ **6.21 milhas**. O índice lido vira direto a posição no vetor de
-funções. Valide `0 <= op && op < 3` antes de chamar: um índice fora do vetor
-"chama" um endereço qualquer, e aí nem o AddressSanitizer salva.
+10 km ≈ **6.21 milhas**. O índice lido é a posição no vetor de funções.
+Valide `0 <= op && op < 3` antes de chamar. Um índice fora do vetor "chama"
+um endereço qualquer, e nesse caso nem o AddressSanitizer ajuda.
 
 </details>
 
@@ -3544,10 +2770,10 @@ mesa e, dentro da mesma mesa, por minuto, sem mexer nos vetores originais.
 <details><summary>Resposta</summary>
 
 Ordem: mesa 1 (min 20), mesa 2 (min 5), mesa 2 (min 9), mesa 4 (min 1),
-mesa 4 (min 12), mesa 7 (min 3). Caminho: um vetor de índices `int
-ordem[6] = {0, ..., 5}` e uma comparação que lê os vetores paralelos (que
-podem ser `static` globais), ou um vetor de `const int *` para `mesa`, como
-no assunto 0052, usando `p - mesa` para achar o minuto.
+mesa 4 (min 12), mesa 7 (min 3). Há dois jeitos. O primeiro é um vetor de
+índices `int ordem[6] = {0, ..., 5}` e uma comparação que lê os vetores
+paralelos (que podem ser `static` globais). O segundo é um vetor de `const int *` para
+`mesa`, como no assunto 0052, usando `p - mesa` para achar o minuto.
 
 </details>
 
@@ -3560,10 +2786,9 @@ usando a `troca_generica` do assunto 0051 nos bytes certos.
 <details><summary>Resposta</summary>
 
 No seu PC, `little_endian()` dá **verdadeiro**: o primeiro byte do 1 é
-`01`. `inverte_bytes(0x0A0B0C0D)` dá **0x0D0C0B0A**: troque o byte 0 com o 3
+`01`. `inverte_bytes(0x0A0B0C0D)` dá **0x0D0C0B0A**. Troque o byte 0 com o 3
 e o 1 com o 2 (`troca_generica(&b[0], &b[3], 1)` e assim por diante; `b` é
-um `unsigned char *` para `x`). É o que as funções de rede (`htonl`)
-fazem.
+um `unsigned char *` para `x`). As funções de rede (`htonl`) fazem isso.
 
 </details>
 
@@ -3661,7 +2886,7 @@ Veja 0047.
 
 <details><summary>Gabarito</summary>
 
-**(A).** I é verdadeira: a aritmética de ponteiros anda em unidades do tipo apontado. II é falsa: o `++` vale para o ponteiro, e o valor lido é o antigo (para incrementar o valor, é `(*p)++`). III é falsa: é comportamento indefinido, e na prática costuma derrubar o programa. IV é verdadeira. Veja 0047.
+**(A).** I é verdadeira: a aritmética de ponteiros anda de elemento em elemento, no tamanho do tipo apontado. II é falsa: o `++` vale para o ponteiro, e o valor lido é o antigo (para incrementar o valor, é `(*p)++`). III é falsa: é comportamento indefinido, e na prática costuma derrubar o programa. IV é verdadeira. Veja 0047.
 
 </details>
 
@@ -3795,10 +3020,10 @@ q = &y;   /* IV  */
 
 <details><summary>Gabarito</summary>
 
-**(B)**. Leia da direita para a esquerda. `const int *p`: ponteiro para
-`int` constante; o ponteiro pode andar (I), mas `*p` não pode ser escrito
-(III dá `assignment of read-only location`). `int *const q`: ponteiro
-constante para `int`; `*q` pode ser escrito (II), mas `q` não pode mudar
+**(B)**. Leia da direita para a esquerda. `const int *p` é um ponteiro para
+`int` constante. O ponteiro pode andar (I), mas `*p` não pode ser escrito
+(III dá `assignment of read-only location`). `int *const q` é um ponteiro
+constante para `int`. `*q` pode ser escrito (II), mas `q` não pode mudar
 (IV dá `assignment of read-only variable`). Veja 0046 e 0047.
 
 </details>

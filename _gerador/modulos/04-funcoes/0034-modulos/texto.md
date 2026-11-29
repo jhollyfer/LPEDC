@@ -1,37 +1,37 @@
 ## 0034 · Módulos: .h, .c e compilação separada
 
-Quando várias partes de um programa precisam converter quilômetros em milhas,
-ninguém cola a conversão em cada uma. Ela mora num lugar só, e quem precisa a
-usa. Até aqui, tudo cabia num arquivo `.c`, com as funções em cima e o `main`
-embaixo. Num programa maior, esse arquivo vira centenas de linhas, e uma
-função útil fica presa a um programa só. A saída é repartir o código em
+Várias partes de um programa precisam converter quilômetros em milhas. Você
+não cola a conversão em cada uma. Ela fica num lugar só, e quem precisa usa.
+Até aqui, tudo cabia num arquivo `.c`, com as funções em cima e o `main`
+embaixo. Num programa maior, esse arquivo chega a centenas de linhas, e uma
+função útil fica presa a um programa só. A saída é dividir o código em
 arquivos.
 
 Em C, cada pedaço é um **módulo**, formado por um par de arquivos (BACKES,
 2013, cap. 13). Pense no cardápio e na cozinha de um restaurante. O cardápio
-diz **o que** a casa oferece, com nome e preço; o cliente lê o cardápio e
+diz **o que** a casa oferece, com nome e preço. O cliente lê o cardápio e
 pede, sem entrar na cozinha. A cozinha diz **como** cada prato é feito, e o
 cliente não precisa saber. No módulo, o cardápio é o arquivo **`.h`**, o
-cabeçalho (*header*), que forma a **interface**: os protótipos das funções, as
-constantes e, mais adiante, os tipos. É o contrato que quem usa o módulo
-precisa conhecer. A cozinha é o arquivo **`.c`**, a **implementação**: o
-corpo das funções e tudo o que é interno. O `.c` inclui o próprio `.h`, para o
-compilador conferir que a implementação bate com o contrato.
+cabeçalho (*header*). Ele é a **interface**: tem os protótipos das funções, as
+constantes e, mais adiante, os tipos. É o que quem usa o módulo precisa
+conhecer. A cozinha é o arquivo **`.c`**, a **implementação**: o corpo das
+funções e tudo o que é interno. O `.c` inclui o próprio `.h`. Assim o
+compilador confere se a implementação bate com o que o `.h` promete.
 
 Quem quer usar o módulo escreve `#include "conversao.h"`. O `#include` só
 **cola** o texto do arquivo naquele ponto (DEITEL; DEITEL, 2011, cap. 5). Com
 os protótipos colados, o compilador conhece as funções e confere cada chamada.
-A forma de escrever o nome muda onde o arquivo é procurado. Com aspas, a busca
-começa na pasta do seu `.c`; com `< >`, como em `<stdio.h>`, a busca vai só às
-pastas do sistema.
+O jeito de escrever o nome muda o lugar em que o arquivo é procurado. Com
+aspas, a busca começa na pasta do seu `.c`. Com `< >`, como em `<stdio.h>`, a
+busca vai só às pastas do sistema.
 
-Cada `.c` é compilado **sozinho**, sem saber dos outros, e vira um **arquivo
-objeto** (`.o`), um pedaço de código de máquina ainda incompleto (KERNIGHAN;
-RITCHIE, 1989, cap. 4). Ao ver `km_para_milhas(100)` em `viagem.c`, o
-compilador só sabe que a função existe, porque o protótipo prometeu, e deixa
-um buraco com o nome dela. Quem tapa o buraco é o **ligador** (*linker*): ele
-junta os `.o`, procura cada nome e gera o executável. Esse processo em duas
-etapas é a **compilação separada**:
+Cada `.c` é compilado **sozinho**, sem saber dos outros. O resultado é um
+**arquivo objeto** (`.o`), um pedaço de código de máquina ainda incompleto
+(KERNIGHAN; RITCHIE, 1989, cap. 4). Quando vê `km_para_milhas(100)` em
+`viagem.c`, o compilador só sabe que a função existe, porque o protótipo
+avisou. Ele deixa um buraco com o nome dela. Quem preenche o buraco é o
+**ligador** (*linker*): ele junta os `.o`, procura cada nome e gera o
+executável. Compilar em duas etapas assim é a **compilação separada**:
 
 ```bash
 gcc -std=c17 -Wall -Wextra -c conversao.c       # gera conversao.o
@@ -40,36 +40,36 @@ gcc viagem.o conversao.o -o viagem                # o ligador junta
 gcc -std=c17 -Wall -Wextra viagem.c conversao.c -o viagem   # ou tudo de uma vez
 ```
 
-A vantagem aparece no projeto grande: mudar um `.c` recompila só ele, e o
-ligador junta tudo de novo. No curso, o gcc com as flags de estudo compila
-junto todo `.c` de apoio da pasta, ou seja, todo arquivo que não se chama
-`A000.c` ou `E000.c`.
+A vantagem aparece no projeto grande. Se você muda um `.c`, só ele é
+recompilado, e o ligador junta tudo de novo. No curso, o gcc com as flags de
+estudo compila junto todo `.c` de apoio da pasta, quer dizer, todo arquivo que
+não se chama `A000.c` ou `E000.c`.
 
 Um `.h` pode acabar incluído duas vezes no mesmo `.c`, por exemplo quando
-outro `.h` também o inclui. Aí as definições dele aparecem em dobro e o
-compilador reclama. O **include guard** evita isso com três linhas:
+outro `.h` também inclui esse arquivo. Aí as definições dele aparecem duas
+vezes e o compilador reclama. O **include guard** evita isso com três linhas:
 `#ifndef CONVERSAO_H` e `#define CONVERSAO_H` no topo, `#endif` no fim (GNU,
-s.d.). Na primeira inclusão, o nome ainda não existe, o conteúdo entra e o
-nome é definido. Na segunda, o nome já existe e o conteúdo inteiro é pulado.
+s.d.). Na primeira inclusão, o nome ainda não existe. Então o conteúdo entra e
+o nome é definido. Na segunda, o nome já existe e o conteúdo inteiro é pulado.
 
 O módulo também esconde o que é interno. Uma global ou uma função marcada com
 **`static`** fora de qualquer função fica visível só dentro do seu `.c`
 (KERNIGHAN; RITCHIE, 1989, cap. 4). Assim você muda a cozinha por dentro sem
-quebrar quem usa o cardápio. O caminho oposto é o **`extern`**: ele declara
-uma global definida noutro arquivo. Você escreve `extern int limite;` no `.h`
-e `int limite = 10;` em um `.c` só, e todos os arquivos que incluem o `.h`
+quebrar quem usa o cardápio. O **`extern`** faz o contrário: declara uma
+global que foi definida em outro arquivo. Você escreve `extern int limite;` no
+`.h` e `int limite = 10;` em um `.c` só. Todos os arquivos que incluem o `.h`
 passam a enxergar a mesma variável (BACKES, 2013, cap. 13).
 
 > [!WARNING]
 > Pôr o **corpo** de uma função no `.h`. Se dois `.c` incluem esse `.h`, a
 > função existe duas vezes e o ligador reclama `multiple definition of`. O
-> include guard **não** salva: ele evita repetição dentro de um `.c`, não entre
-> arquivos. E nunca escreva `#include "conversao.c"`.
+> include guard **não** resolve: ele evita repetição dentro de um `.c`, não
+> entre arquivos. E nunca escreva `#include "conversao.c"`.
 
 {{exemplo}}
 
-A conversão de unidades mora num módulo só. O `conversao.h` é incluído pelos
-dois `.c`; cada um vira um `.o`, e o ligador junta os dois no executável
+A conversão de unidades fica num módulo só. Os dois `.c` incluem o
+`conversao.h`. Cada `.c` vira um `.o`, e o ligador junta os dois no executável
 `viagem`:
 
 {{ideia}}
@@ -111,7 +111,7 @@ int main(void) {
 // R$ 1000.00 = US$ 185.19
 ```
 
-Cada `.c` passa pelo compilador separado; o erro de "função que não existe"
+Cada `.c` passa pelo compilador separado. O erro de "função que não existe"
 só aparece no ligador:
 
 {{fluxograma}}

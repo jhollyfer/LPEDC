@@ -17,9 +17,9 @@ decisão e laços) e prepara o 05 e as estruturas de dados.
 
 ## Antes de começar
 
-Nos desenhos de pilha e recursão, cada caixa é o quadro de uma chamada; a de
-cima é a que roda. Vetores ainda não aparecem: os exemplos usam números
-soltos. O `gdb` mostra a pilha com o comando `bt`:
+Nos desenhos de pilha e recursão, cada caixa é o quadro de uma chamada. A
+caixa de cima é a que está rodando. Vetores ainda não aparecem: os exemplos
+usam números soltos. O `gdb` mostra a pilha com o comando `bt`:
 
 ```bash
 sudo pacman -S gdb          # Arch Linux
@@ -27,8 +27,8 @@ sudo apt install gdb        # Debian / Ubuntu
 ```
 
 Nos assuntos 0034 e 0036, a pasta tem arquivos de apoio (`conversao.h` e
-`conversao.c`, `cardapio.h` e `cardapio.c`), que o comando do exemplo compila
-junto.
+`conversao.c`, `cardapio.h` e `cardapio.c`). O comando do exemplo compila esses
+arquivos junto.
 
 {{indice}}
 
@@ -50,9 +50,9 @@ o dígito de 261533?
 <details><summary>Resposta</summary>
 
 Do fim para o começo: 3×2 + 3×3 + 5×4 + 1×5 + 6×6 + 2×7 = 6 + 9 + 20 + 5 + 36 +
-14 = 90. 90 % 11 = 2, e 11 - 2 = **9**. Caminho: um `while (numero > 0)` que
-pega `numero % 10`, multiplica pelo peso e faz `numero /= 10`, com o peso
-subindo a cada volta.
+14 = 90. 90 % 11 = 2, e 11 - 2 = **9**. Como fazer: use um
+`while (numero > 0)`. A cada volta, ele pega `numero % 10`, multiplica pelo
+peso, faz `numero /= 10` e aumenta o peso em 1.
 
 </details>
 
@@ -62,10 +62,10 @@ nos dois sentidos.
 
 <details><summary>Resposta</summary>
 
-Três casos: expoente 0 devolve 1; expoente positivo devolve `base *
-potencia(base, e - 1)`; expoente negativo devolve `1 / potencia(base, -e)`. O
-último caso chama o positivo uma vez só, e a recursão continua convergindo
-para 0. `potencia(2, -3)` = **0.125**.
+São três casos. Expoente 0 devolve 1. Expoente positivo devolve `base *
+potencia(base, e - 1)`. Expoente negativo devolve `1 / potencia(base, -e)`. O
+último caso chama o positivo uma vez só. Daí em diante o expoente desce até 0,
+como antes. `potencia(2, -3)` = **0.125**.
 
 </details>
 
@@ -76,9 +76,9 @@ para 27? E qual n até 100 tem mais passos?
 <details><summary>Resposta</summary>
 
 `passos(1) = 0`; senão `1 + passos(próximo)`. 27 leva **111 passos** (e passa
-por 9232 no caminho). Até 100, o campeão é o **97**, com 118 passos. Ninguém
-provou que toda sequência chega a 1: a recursão só termina porque, até hoje,
-sempre terminou.
+por 9232 no caminho). Até 100, o número com mais passos é o **97**, com 118
+passos. Ninguém provou que toda sequência chega a 1. A recursão termina
+porque, em todos os números testados até hoje, a sequência chegou a 1.
 
 </details>
 
@@ -98,11 +98,11 @@ pix: 4, boleto: 1, cartao: 2
 ```
 
 Um `static int vezes = 0;` em cada função guarda a contagem entre as
-chamadas, mas `relatorio` não enxerga o `static` de outra função: por isso o
-parâmetro "só consultar", que devolve o contador sem somar. As chamadas de
-`relatorio` não mudam nada, e a segunda linha mostra isso. Outra saída seria
-um módulo com contadores `static` de arquivo e funções de consulta, como o
-`conversoes_feitas` do assunto 0034.
+chamadas. Mas `relatorio` não enxerga o `static` de outra função. Por isso
+existe o parâmetro "só consultar", que devolve o contador sem somar. As
+chamadas de `relatorio` não mudam nada, e a segunda linha mostra isso. Outro
+jeito é um módulo com contadores `static` de arquivo e funções de consulta,
+como o `conversoes_feitas` do assunto 0034.
 
 </details>
 
@@ -112,8 +112,8 @@ A(m, n - 1))`. Calcule `A(2, 3)` e conte as chamadas. Tente `A(3, 6)`.
 <details><summary>Resposta</summary>
 
 `A(2, 3)` = **9**, com 44 chamadas. `A(3, 6)` = 509, com mais de 170 mil
-chamadas. É uma função que sempre termina, mas cresce mais rápido que qualquer
-exponencial; `A(4, 2)` já tem 19.729 dígitos. Use `long long` no contador.
+chamadas. A função sempre termina, mas cresce mais rápido que qualquer
+exponencial: `A(4, 2)` já tem 19.729 dígitos. Use `long long` no contador.
 
 </details>
 
@@ -132,11 +132,11 @@ mdc(100, 75)
 Quadros: 3
 ```
 
-`mdc(89, 55)` desce em escada por (55, 34), (34, 21), (21, 13), (13, 8),
-(8, 5), (5, 3), (3, 2), (2, 1) e (1, 0) e termina com `Quadros: 10`. Números
-de Fibonacci consecutivos são o pior caso de Euclides. O recuo é um `for` de
-0 a `nivel` mostrando dois espaços antes do `printf`, e a chamada recursiva
-passa `nivel + 1`.
+`mdc(89, 55)` desce um degrau por vez: (55, 34), (34, 21), (21, 13), (13, 8),
+(8, 5), (5, 3), (3, 2), (2, 1) e (1, 0). Termina com `Quadros: 10`. Dois
+números de Fibonacci seguidos são o pior caso de Euclides. Para o recuo, use
+um `for` de 0 a `nivel` que mostra dois espaços antes do `printf`. A chamada
+recursiva passa `nivel + 1`.
 
 </details>
 
@@ -159,7 +159,7 @@ Chame `ordena(9, 4)` e `ordena(1, 5)`.
 
 <details><summary>Resposta</summary>
 
-A versão ingênua dá `error: expected expression before 'int'`: só a primeira
+A primeira versão dá `error: expected expression before 'int'`. Só a primeira
 instrução da macro fica no `if`, e uma declaração não pode ser o corpo de um
 `if` sem chaves. Com a forma segura, `#define TROCAR(a, b) do { int t_ = (a);
 (a) = (b); (b) = t_; } while (0)`:
@@ -169,10 +169,10 @@ instrução da macro fica no `if`, e uma declaração não pode ser o corpo de u
 já em ordem: 1 5
 ```
 
-Só com chaves (`{ ... }`) o `;` depois de `TROCAR(x, y)` fecharia o `if` e
-deixaria o `else` órfão; o `do { } while (0)` engole esse `;`. Aqui a
-macro **consegue** trocar e uma função não conseguiria: ela não recebe
-cópias, ela é colada no lugar.
+Se a macro tivesse só chaves (`{ ... }`), o `;` depois de `TROCAR(x, y)`
+fecharia o `if` e deixaria o `else` sem `if`. O `do { } while (0)` aceita esse
+`;` no fim. Aqui a macro **consegue** trocar, e uma função não conseguiria: a
+macro não recebe cópias, ela é colada no lugar.
 
 </details>
 
@@ -183,9 +183,10 @@ registrar(double celsius)`, `double media(void)`, `double maxima(void)` e
 
 <details><summary>Resposta</summary>
 
-Média **24.75**, máxima **31.0**, 4 leituras. Guarde soma, máximo e contador
-(não precisa guardar cada leitura). Na primeira leitura, o máximo recebe o
-valor direto. Comando: `gcc -std=c17 -Wall -Wextra main.c clima.c -o clima`.
+Média **24.75**, máxima **31.0**, 4 leituras. Guarde a soma, o máximo e o
+contador. Você não precisa guardar cada leitura. Na primeira leitura, o máximo
+recebe o valor direto. Comando:
+`gcc -std=c17 -Wall -Wextra main.c clima.c -o clima`.
 
 </details>
 
@@ -197,8 +198,9 @@ chamadas de C(10).
 <details><summary>Resposta</summary>
 
 1, 1, 2, 5, 14, 42, 132, 429, 1430, 4862, **16796**. C(10) faz 59.049
-chamadas (3¹⁰): cada C(n) chama todos os menores, duas vezes cada. É Fibonacci
-piorado; com vetores (módulo 05) você guarda os resultados e faz em 55 somas.
+chamadas (3¹⁰), porque cada C(n) chama todos os menores, duas vezes cada. É o
+mesmo problema do Fibonacci, só que pior. Com vetores (módulo 05) você guarda
+os resultados e faz em 55 somas.
 
 </details>
 
@@ -208,8 +210,8 @@ recursiva que mostra 1234567 como `1.234.567` e 45 como `45`.
 <details><summary>Resposta</summary>
 
 Se `n < 1000`, mostre `n` e pare. Senão, chame `milhar(n / 1000)` e depois
-mostre `.%03d` com `n % 1000`. O `%03d` garante os zeros: 1000005 vira
-`1.000.005`, não `1.0.5`. É o mesmo padrão do binário recursivo: imprimir na
+mostre `.%03d` com `n % 1000`. O `%03d` completa com zeros: 1000005 vira
+`1.000.005`, não `1.0.5`. É a mesma ideia do binário recursivo: imprimir na
 volta.
 
 </details>
@@ -249,7 +251,7 @@ cada uma devolve.
 
 <details><summary>Gabarito</summary>
 
-**(D).** I é verdadeira: a passagem é por valor e o parâmetro é uma cópia. II é verdadeira: sem caso base, a recursão empilha quadros até estourar a pilha. III é falsa: a `static` local guarda o valor entre as chamadas. IV é verdadeira: é o sombreamento. Veja 0029, 0030 e 0032.
+**(D).** I é verdadeira: a passagem é por valor e o parâmetro é uma cópia. II é verdadeira: sem caso base, a recursão empilha quadros até estourar a pilha. III é falsa: a `static` local guarda o valor entre as chamadas. IV é verdadeira: o nome de dentro esconde o de fora. Veja 0029, 0030 e 0032.
 
 </details>
 
@@ -279,9 +281,9 @@ int main(void) {
 <details><summary>Gabarito</summary>
 
 **(E).** A variável `static` local é inicializada **uma vez só** e guarda o
-valor entre as chamadas. As duas primeiras deixam `c` em 2; as duas do
-`printf` devolvem 3 e 4. Sem o `static`, toda chamada devolveria 1 e a saída
-seria 2. Veja 0030.
+valor entre as chamadas. As duas primeiras chamadas deixam `c` em 2. As duas
+do `printf` devolvem 3 e 4. Sem o `static`, toda chamada devolveria 1 e a
+saída seria 2. Veja 0030.
 
 </details>
 
@@ -339,10 +341,10 @@ int g(int n) {
 <details><summary>Gabarito</summary>
 
 **(C).** `g(7) = 7 + g(5) = 7 + 5 + g(3) = 7 + 5 + 3 + g(1)`, e `g(1)` é o
-caso base, 1. Total: 16. O 15 esquece o 1 do caso base; o 28 seria a soma de
-1 a 7. Como `n` desce de 2 em 2, um caso base `n == 0` só pararia para `n`
-par: o 7 passaria de 1 para -1 e seguiria descendo. O `n <= 1` para os dois
-casos. Veja 0032.
+caso base, 1. Total: 16. O 15 esquece o 1 do caso base. O 28 seria a soma de
+1 a 7. O `n` desce de 2 em 2. Por isso um caso base `n == 0` só pararia para
+`n` par: o 7 passaria de 1 para -1 e continuaria descendo. O `n <= 1` para nos
+dois casos. Veja 0032.
 
 </details>
 
@@ -367,8 +369,8 @@ void p(int n) {
 <details><summary>Gabarito</summary>
 
 **(D).** O primeiro `printf` roda na **ida**, antes da chamada: 3, 2, 1. O
-segundo roda na **volta**, quando cada quadro retoma depois que a chamada de
-baixo terminou, do mais fundo para o mais raso: 1, 2, 3. O `p(0)` não mostra
+segundo roda na **volta**. Cada quadro continua depois que a chamada que ele
+fez termina, do mais fundo para o mais raso: 1, 2, 3. O `p(0)` não mostra
 nada. Veja 0031 e 0032.
 
 </details>
@@ -392,11 +394,11 @@ int fib(int n) {
 
 <details><summary>Gabarito</summary>
 
-**(B).** Chamando `C(n)` o número de chamadas: `C(0) = C(1) = 1` e
+**(B).** Chame de `C(n)` o número de chamadas: `C(0) = C(1) = 1` e
 `C(n) = 1 + C(n - 1) + C(n - 2)`. Fica `C(2) = 3`, `C(3) = 5`, `C(4) = 9` e
-`C(5) = 15`. O 5 é o **valor** de `fib(5)`, não o número de chamadas. Esse
-crescimento exponencial é o que a memoização resolve (assunto 0138). Veja
-0033.
+`C(5) = 15`. O 5 é o **valor** de `fib(5)`, não o número de chamadas. A
+memoização, que guarda os resultados já calculados, resolve esse crescimento
+exponencial (assunto 0138). Veja 0033.
 
 </details>
 
@@ -419,10 +421,10 @@ int main(void) {
 
 <details><summary>Gabarito</summary>
 
-**(A).** O pré-processador só troca texto: a linha vira `100 / 5 * 5`. Com
-`/` e `*` empatados, vale a esquerda primeiro: `(100 / 5) * 5`, que é 100. A
-macro certa leva parênteses em volta de tudo e de cada parâmetro:
-`#define AREA(l) ((l) * (l))`, e aí sairia 4. Veja 0035.
+**(A).** O pré-processador só troca texto: a linha vira `100 / 5 * 5`. O `/` e
+o `*` têm a mesma precedência, então a conta vai da esquerda para a direita:
+`(100 / 5) * 5`, que é 100. A macro certa leva parênteses em volta de tudo e
+de cada parâmetro: `#define AREA(l) ((l) * (l))`. Com ela sairia 4. Veja 0035.
 
 </details>
 
@@ -494,7 +496,7 @@ void teste (int i) {
 
 <details><summary>Gabarito</summary>
 
-**C.** T(1)=1, T(2)=3, T(3)=3 (3/2=1), T(5)=2·T(2)+1=7; conferido em C. Assunto 0032.
+**C.** Chame de T(i) o número de '#' de teste(i). Cada chamada imprime um '#' e, se i > 1, chama teste(i/2) duas vezes. T(1)=1, T(2)=3, T(3)=3 (3/2=1), T(5)=2·T(2)+1=7; conferido em C. Assunto 0032.
 
 </details>
 
@@ -531,7 +533,7 @@ Assinale a alternativa CORRETA:
 
 <details><summary>Gabarito</summary>
 
-**A.** A função I chama a si mesma (mesmo sem return); a II só tem laço. Assunto 0032.
+**A.** A função I chama a si mesma (mesmo sem return). A II só tem laço. Assunto 0032.
 
 </details>
 

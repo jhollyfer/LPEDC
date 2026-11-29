@@ -6,22 +6,22 @@ e das funções dos módulos 03 e 04 e prepara o 06, de ponteiros.
 
 ## O que você vai aprender
 
-- **vetores**: declarar, inicializar, percorrer, e por que o índice começa em 0
+- **vetores**: declarar, inicializar, passar por todos os itens, e por que o índice começa em 0
 - **funções com vetores**: vai o endereço, não uma cópia; `const` protege
 - **matrizes**: linhas, colunas e a memória contínua por baixo
 - **caracteres** como números: tabela ASCII e `<ctype.h>`
 - **strings**: o `'\0'`, o `<string.h>` e o estouro de buffer
-- **ler texto** com segurança: `fgets`, o `'\n'` e por que o `gets` foi banido
+- **ler texto** com segurança: `fgets`, o `'\n'` e por que o `gets` foi removido do C
 
 ## Antes de começar
 
 Nos desenhos, o índice de cada gaveta fica embaixo, em cinza. Ponteiros ainda
-não aparecem: quando o texto disser "vai o endereço do vetor", guarde a ideia
-para o módulo 06.
+não aparecem. Quando o texto disser "vai o endereço do vetor", guarde essa
+ideia: o módulo 06 explica.
 
 O **AddressSanitizer**, ativo nas flags de estudo, confere índice e tamanho de
-string. Diante de `stack-buffer-overflow`, leia a linha indicada: quase sempre
-é um `<=` no lugar de `<` ou um `'\0'` sem lugar.
+string. Se aparecer `stack-buffer-overflow`, leia a linha indicada. Quase
+sempre é um `<=` no lugar de `<` ou uma string sem lugar para o `'\0'`.
 
 {{indice}}
 
@@ -42,10 +42,10 @@ maior valor **diferente** do maior, numa passada só, sem ordenar.
 <details><summary>Resposta</summary>
 
 O maior é 27 e o segundo maior é **18** (o outro 27 não conta). Guarde
-`maior` e `segundo`. Para cada item: se for maior que `maior`, o antigo
-`maior` desce para `segundo`; senão, se for menor que `maior` e maior que
-`segundo`, ele vira o `segundo`. Comece os dois com o menor `int` possível
-(`INT_MIN`, de `<limits.h>`).
+`maior` e `segundo`. Para cada item há dois casos. Se ele for maior que
+`maior`, o antigo `maior` desce para `segundo`. Senão, se for menor que
+`maior` e maior que `segundo`, ele vira o `segundo`. Comece os dois com o
+menor `int` possível (`INT_MIN`, de `<limits.h>`).
 
 </details>
 
@@ -55,11 +55,11 @@ tamanho.
 
 <details><summary>Resposta</summary>
 
-Fica `2 3 5 8 9` e o tamanho **5**. Use dois índices: `escrita` começa em 1;
-`leitura` anda de 1 até o fim e, sempre que `v[leitura] != v[escrita - 1]`,
-copia para `v[escrita]` e avança `escrita`. Uma passada só, sem vetor extra.
-As posições depois do novo tamanho continuam com valores velhos: quem chama
-passa a usar só o tamanho devolvido.
+Fica `2 3 5 8 9` e o tamanho **5**. Use dois índices. `escrita` começa em 1.
+`leitura` vai de 1 até o fim. Sempre que `v[leitura] != v[escrita - 1]`,
+copie o valor para `v[escrita]` e avance `escrita`. É uma passada só, sem
+vetor extra. As posições depois do novo tamanho continuam com valores velhos.
+Quem chama passa a usar só o tamanho devolvido.
 
 </details>
 
@@ -68,9 +68,10 @@ Monte `c` com os 7 valores em ordem, sem ordenar `c` depois.
 
 <details><summary>Resposta</summary>
 
-`1 2 3 4 9 10 12`. Um índice em cada vetor: compare `a[i]` com `b[j]`, copie
-o menor para `c[k]` e avance quem foi copiado. Quando um acabar, copie o
-resto do outro. É o coração do *merge sort* (assunto 0094).
+`1 2 3 4 9 10 12`. Use um índice em cada vetor. Compare `a[i]` com `b[j]`,
+copie o menor para `c[k]` e avance o índice do vetor de onde ele saiu. Quando
+um vetor acabar, copie o resto do outro. Essa é a parte principal do *merge
+sort* (assunto 0094).
 
 </details>
 
@@ -103,10 +104,10 @@ ignorando maiúsculas.
 
 <details><summary>Resposta</summary>
 
-Um vetor `int conta[26] = {0}`: cada letra de `a` soma 1 em
-`conta[tolower(c) - 'a']`, cada letra de `b` subtrai 1. São anagramas se,
+Use um vetor `int conta[26] = {0}`. Cada letra de `a` soma 1 em
+`conta[tolower(c) - 'a']`, e cada letra de `b` subtrai 1. São anagramas se,
 no fim, as 26 posições forem zero. "Roma" e "amor": **sim**. Antes de usar
-o caractere como índice, confira com `isalpha`: um espaço ou um byte de "ã"
+o caractere como índice, confira com `isalpha`. Um espaço ou um byte de "ã"
 daria um índice fora do vetor.
 
 </details>
@@ -119,9 +120,9 @@ em que `busca` começa em `texto`, ou -1.
 
 `posicao("banana split", "na")` é **2**; `posicao("banana", "uva")` é **-1**.
 Para cada `i` do texto, compare `texto[i + k]` com `busca[k]` enquanto forem
-iguais e `busca[k] != '\0'`. Se chegou ao `'\0'` da busca, achou em `i`. Não
-precisa de cuidado extra com o fim do texto: o `'\0'` do texto é diferente
-de qualquer letra da busca, e a comparação para ali.
+iguais e `busca[k] != '\0'`. Se chegou ao `'\0'` da busca, achou em `i`. Você
+não precisa de cuidado extra com o fim do texto. O `'\0'` do texto é
+diferente de qualquer letra da busca, então a comparação para ali.
 
 </details>
 
@@ -131,11 +132,11 @@ como strings, dígito a dígito, como na escola.
 
 <details><summary>Resposta</summary>
 
-**111111111011111111100**. Ande do último dígito para o primeiro nas duas
-strings, some `(a[i] - '0') + (b[j] - '0') + vai_um`, guarde
-`soma % 10` e leve `soma / 10`. O resultado sai de trás para frente: inverta
-no fim (ou escreva de trás para frente num vetor com uma posição extra para o
-último "vai um").
+**111111111011111111100**. Vá do último dígito para o primeiro nas duas
+strings. Some `(a[i] - '0') + (b[j] - '0') + vai_um`, guarde
+`soma % 10` e leve `soma / 10` para a próxima volta. O resultado sai de trás
+para frente, então inverta no fim. Outro jeito é escrever de trás para frente
+num vetor com uma posição extra para o último "vai um".
 
 </details>
 
@@ -155,8 +156,8 @@ Decifrado: ATACARAGORA
 
 A letra `i` do texto anda `chave[i % strlen(chave)] - 'A'` posições: A + L =
 L, T + I = B, A + M = M, C + A = C, A + O = O, R + L = C, e assim por diante,
-sempre com `% 26`. Para decifrar, ande `26 - desloc`, o que mantém a conta
-sem número negativo.
+sempre com `% 26`. Para decifrar, ande `26 - desloc`. Assim a conta não fica
+com número negativo.
 
 </details>
 
@@ -191,11 +192,11 @@ Geração 2:
 .....
 ```
 
-A linha vira **coluna** e volta a ser linha. O cuidado: calcule tudo numa
+A linha vira **coluna** e volta a ser linha. Cuidado: calcule tudo numa
 **segunda matriz**. Se você atualizar a original enquanto conta, as células
 já mudadas atrapalham a contagem das vizinhas. A contagem de vizinhas é a do
 campo minado (E234). Para a geração 2, chame `proxima(b, a)`: as duas
-matrizes revezam.
+matrizes se revezam.
 
 </details>
 
@@ -225,7 +226,7 @@ void tam(int v[]) {
 **(C).** Um vetor passado para função chega como o **endereço** do primeiro
 item. Dentro de `tam`, `v` é um `int *`: `sizeof(v)` é 8, e 8 / 4 = 2. A
 conta `sizeof(v) / sizeof(v[0])` só funciona no bloco em que o vetor foi
-declarado; por isso o tamanho vai como parâmetro. O gcc avisa
+declarado. Por isso o tamanho vai como parâmetro. O gcc avisa
 (`-Wsizeof-array-argument`). Veja 0038.
 
 </details>
@@ -302,7 +303,7 @@ conta por colunas (`1 * 3 + 2`), que não é a do C. Veja 0039.
 
 <details><summary>Gabarito</summary>
 
-**(E).** I é verdadeira: com inicializador, o que falta vira zero. II é falsa: o C não confere índice, e `v[5]` é comportamento indefinido. III é verdadeira: a matriz tem 12 itens, no escopo em que foi declarada. IV é verdadeira: falta a gaveta do `'\0'` se o vetor for justo. Veja 0037, 0039 e 0041.
+**(E).** I é verdadeira: com inicializador, o que falta vira zero. II é falsa: o C não confere índice, e `v[5]` é comportamento indefinido. III é verdadeira: a matriz tem 12 itens, no escopo em que foi declarada. IV é verdadeira: além dos `n` caracteres, o vetor precisa de uma gaveta para o `'\0'`. Veja 0037, 0039 e 0041.
 
 </details>
 
@@ -326,7 +327,8 @@ printf("%d\n", i);
 
 **(C).** O laço para no primeiro byte zero, e o `\0` escrito no meio do
 texto é um zero de verdade, na posição 4. Para qualquer função de string, o
-`t` é só `"ufam"`; o `pg` continua na memória, mas ninguém enxerga. Veja 0041.
+`t` é só `"ufam"`. O `pg` continua na memória, mas nenhuma função de string
+chega até ele. Veja 0041.
 
 </details>
 
@@ -395,9 +397,9 @@ for (int k = 0; k < N; k++)
 
 <details><summary>Gabarito</summary>
 
-**(A).** `m[k][N - 1 - k]` percorre a **diagonal secundária**: `m[0][2]`,
+**(A).** `m[k][N - 1 - k]` passa pela **diagonal secundária**: `m[0][2]`,
 `m[1][1]` e `m[2][0]`, ou 1 + 5 + 6 = 12. O 15 é a diagonal principal
-(`m[k][k]`: 2 + 5 + 8); o 36, a matriz inteira. Veja 0039.
+(`m[k][k]`: 2 + 5 + 8). O 36 é a soma da matriz inteira. Veja 0039.
 
 </details>
 
@@ -418,8 +420,8 @@ if (fgets(lin, sizeof lin, stdin) != NULL)
 <details><summary>Gabarito</summary>
 
 **(E).** O `fgets` guarda a linha **com** o `'\n'` do Enter, quando cabe:
-`lin` fica `"Manaus\n"`, 7 caracteres antes do `'\0'`. Por isso o costume de
-tirar o `'\n'` com `lin[strcspn(lin, "\n")] = '\0';`. Veja 0042.
+`lin` fica `"Manaus\n"`, 7 caracteres antes do `'\0'`. Por isso você tira o
+`'\n'` com `lin[strcspn(lin, "\n")] = '\0';`. Veja 0042.
 
 </details>
 
@@ -445,7 +447,7 @@ Sobre as afirmações, sabe-se que:
 
 <details><summary>Gabarito</summary>
 
-**D.** I (último elemento) e II (n/2 trocas) verdadeiras; III falsa (Quicksort tem pior caso quadrático). Assunto 0038.
+**D.** I é verdadeira: num vetor ordenado, o maior é o último elemento. II é verdadeira: bastam n/2 trocas, a primeira posição com a última e assim por diante. III é falsa: o Quicksort tem pior caso quadrático. Assunto 0038.
 
 </details>
 
