@@ -155,3 +155,29 @@ A volta, partindo de `c[7][5]`, monta a resposta **de trás para a frente**:
 | (3, 1) | R, M | não | 1 / 0 | sobe | ANG |
 | (2, 1) | O, M | não | 1 / 0 | sobe | ANG |
 | (1, 1) | M, M | sim | | diagonal | MANG |
+
+{{confira}}
+
+1. Qual é o tamanho da LCS de `CASA` e `SACA`?
+
+<details><summary>Resposta</summary>
+
+É 2. `CA` e `SA` aparecem nas duas na mesma ordem. Nenhuma subsequência de 3 letras serve para as duas strings.
+
+</details>
+
+2. Na célula `(i, j)` as letras são diferentes, `c[i-1][j] = 3` e `c[i][j-1] = 5`. Quanto vale `c[i][j]`, e para onde vai a volta?
+
+<details><summary>Resposta</summary>
+
+Vale 5, o maior dos dois. A volta vai para a esquerda, que é a vizinha de onde o valor veio.
+
+</details>
+
+3. Duas strings de 5000 letras. Quantas células tem a tabela completa, e quantas bastam para saber só o tamanho da LCS?
+
+<details><summary>Resposta</summary>
+
+A tabela completa tem 5001 × 5001 = 25.010.001 células. Para o tamanho bastam duas linhas, 10.002 células. Para recuperar as letras é preciso a tabela inteira.
+
+</details>

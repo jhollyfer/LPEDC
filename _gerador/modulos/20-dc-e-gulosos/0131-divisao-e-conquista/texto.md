@@ -108,3 +108,29 @@ com o estouro: 3³⁹ cabe num `long long`, 3⁴⁰ não. O fluxograma segue a c
 com `n = 20`:
 
 {{fluxograma}}
+
+{{confira}}
+
+1. Siga `potencia(2, 13)`. Quais expoentes as chamadas recebem, e qual valor sobe de volta?
+
+<details><summary>Resposta</summary>
+
+Os expoentes são 13, 6, 3, 1 e 0. Na volta saem 1, 2, 8, 64 e 8192, que é 2¹³. Nos expoentes ímpares (13, 3 e 1) a combinação multiplica mais um `x`.
+
+</details>
+
+2. Uma função acha o maior valor de um vetor dividindo-o ao meio, achando o maior de cada metade e comparando os dois. Qual é a recorrência e o custo?
+
+<details><summary>Resposta</summary>
+
+É T(n) = 2T(n/2) + O(1), que dá O(n). São duas chamadas por nível e uma comparação para combinar. Não ganha de um laço simples, que também é O(n).
+
+</details>
+
+3. A `potencia(10, 19)` em `long long` dá o valor certo?
+
+<details><summary>Resposta</summary>
+
+Não. 10¹⁹ passa do maior `long long`, que é cerca de 9,22 · 10¹⁸. Com expoente 18 ainda cabe.
+
+</details>

@@ -160,3 +160,29 @@ O cabeçalho é um custo fixo: pesa muito em arquivo pequeno e quase nada nos gr
 no tamanho original:
 
 {{fluxograma}}
+
+{{confira}}
+
+1. Um arquivo de 500 bytes vira 300 bits de dados pelo Huffman. Quanto pesa o arquivo compactado com o cabeçalho de 1036 bytes?
+
+<details><summary>Resposta</summary>
+
+Pesa 1074 bytes, mais que os 500 do original. Os 300 bits ocupam 38 bytes, com o último completado com zeros, e o cabeçalho soma 1036.
+
+</details>
+
+2. O compactador gravou 13 bits de dados. Quantos bytes o arquivo tem para esses dados, e quantos bits de enchimento?
+
+<details><summary>Resposta</summary>
+
+São 2 bytes, com 3 bits de enchimento. 13 bits enchem um byte e mais 5 bits do segundo, que é completado com três zeros.
+
+</details>
+
+3. O descompactador lê o cabeçalho com as frequências, mas não sabe o tamanho original. O que sai de errado no fim?
+
+<details><summary>Resposta</summary>
+
+Saem bytes a mais. Os zeros de enchimento do último byte são lidos como código, e podem formar símbolos que não estavam no original.
+
+</details>

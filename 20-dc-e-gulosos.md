@@ -61,7 +61,7 @@ errada.
 ---
 
 > [!NOTE]
-> Cada assunto tem três partes: **Conceito** (a explicação), **Exemplo** (um programa que compila sozinho: rode e compare com a saída no fim do código) e **Exercícios** (cada um é um arquivo em `material/` com o esqueleto e o espaço para a resposta; resoluções em `_respostas/20-dc-e-gulosos/`).
+> Cada assunto tem estas partes: **Conceito** (a explicação), **Exemplo** (um programa que compila sozinho: rode e compare com a saída no fim do código), **Confira** (perguntas para aplicar a ideia num caso novo, com a resposta escondida) e **Exercícios** (cada um é um arquivo em `material/` com o esqueleto e o espaço para a resposta; resoluções em `_respostas/20-dc-e-gulosos/`).
 
 ## 0131 · Divisão e conquista
 
@@ -180,6 +180,32 @@ Mais exemplos para rodar:
 
 - [`A261.c`](material/A261.c): Potência rápida sem recursão: os bits do expoente
 - [`A262.c`](material/A262.c): Maior e menor de uma vez, dividindo ao meio
+
+### Confira
+
+1. Siga `potencia(2, 13)`. Quais expoentes as chamadas recebem, e qual valor sobe de volta?
+
+<details><summary>Resposta</summary>
+
+Os expoentes são 13, 6, 3, 1 e 0. Na volta saem 1, 2, 8, 64 e 8192, que é 2¹³. Nos expoentes ímpares (13, 3 e 1) a combinação multiplica mais um `x`.
+
+</details>
+
+2. Uma função acha o maior valor de um vetor dividindo-o ao meio, achando o maior de cada metade e comparando os dois. Qual é a recorrência e o custo?
+
+<details><summary>Resposta</summary>
+
+É T(n) = 2T(n/2) + O(1), que dá O(n). São duas chamadas por nível e uma comparação para combinar. Não ganha de um laço simples, que também é O(n).
+
+</details>
+
+3. A `potencia(10, 19)` em `long long` dá o valor certo?
+
+<details><summary>Resposta</summary>
+
+Não. 10¹⁹ passa do maior `long long`, que é cerca de 9,22 · 10¹⁸. Com expoente 18 ainda cabe.
+
+</details>
 
 ### Exercícios
 
@@ -417,6 +443,32 @@ Mais exemplos para rodar:
 - [`A263.c`](material/A263.c): A melhor sequência de dias, dividindo ao meio
 - [`A264.c`](material/A264.c): Kadane: a soma máxima numa passada só
 
+### Confira
+
+1. Quantas inversões tem o vetor `2 4 1 3`?
+
+<details><summary>Resposta</summary>
+
+Tem 3: os pares (2, 1), (4, 1) e (4, 3). Os pares (2, 4), (2, 3) e (1, 3) estão em ordem.
+
+</details>
+
+2. Quantas inversões tem um vetor de 6 elementos em ordem decrescente?
+
+<details><summary>Resposta</summary>
+
+Tem 15. Todos os pares estão invertidos, e `n(n - 1)/2 = 6 · 5 / 2 = 15`.
+
+</details>
+
+3. Qual é o subvetor de soma máxima de `-2 5 -1 4 -3`, e quanto soma?
+
+<details><summary>Resposta</summary>
+
+É `5 -1 4`, das posições 1 a 3, com soma 8. O `-1` entra porque o `4` que vem depois compensa. Ele cruza o meio do vetor.
+
+</details>
+
 ### Exercícios
 
 **Exercício E787** · ★☆☆
@@ -608,6 +660,32 @@ Mais exemplos para rodar:
 
 - [`A265.c`](material/A265.c): Postos na estrada: parar o mínimo de vezes
 - [`A266.c`](material/A266.c): Fila do cartório: o mais rápido primeiro
+
+### Confira
+
+1. O sistema de moedas é {1, 5, 12}. Qual é o resultado do guloso para um troco de 15, e qual é o mínimo?
+
+<details><summary>Resposta</summary>
+
+O guloso dá 12 + 1 + 1 + 1, quatro moedas. O mínimo é 5 + 5 + 5, três moedas. O sistema não é canônico.
+
+</details>
+
+2. Faça o troco guloso de R$ 0,67 com moedas de 50, 25, 10, 5 e 1 centavo. Quantas moedas saem?
+
+<details><summary>Resposta</summary>
+
+Saem 5: 50, 10, 5, 1 e 1. A moeda de 25 não cabe nos 67, e depois dos 50 sobram 17.
+
+</details>
+
+3. O vetor de moedas está `{1, 5, 10, 25}`, do menor para o maior, e o troco é de 30 centavos. O que o guloso devolve?
+
+<details><summary>Resposta</summary>
+
+Devolve 30 moedas de 1 centavo. A moeda de 1 cabe primeiro, e o guloso só funciona com o vetor do maior para o menor.
+
+</details>
 
 ### Exercícios
 
@@ -834,6 +912,32 @@ Mais exemplos para rodar:
 - [`A267.c`](material/A267.c): Quantas salas? Todas as aulas, o mínimo de salas
 - [`A268.c`](material/A268.c): Juntando horários: a agenda livre do consultório
 
+### Confira
+
+1. Os pedidos são `[9, 10)`, `[9, 12)`, `[10, 11)` e `[11, 13)`. Quantos o guloso aceita, e quais?
+
+<details><summary>Resposta</summary>
+
+Aceita 3: `[9, 10)`, `[10, 11)` e `[11, 13)`. Em ordem de fim, o `[9, 12)` começa antes de a quadra ficar livre, às 11h, e é recusado.
+
+</details>
+
+2. Os pedidos são A = `[0, 5)`, B = `[4, 6)` e C = `[5, 10)`. O que acontece com o critério "mais curto primeiro"?
+
+<details><summary>Resposta</summary>
+
+Aceita só o B, 1 pedido. O B é o mais curto, mas choca com A e com C. O ótimo é A e C, 2 pedidos, e o critério "termina primeiro" acha os dois.
+
+</details>
+
+3. Os pedidos já chegam ordenados pelo fim. Qual é o custo do restante do algoritmo?
+
+<details><summary>Resposta</summary>
+
+É O(n). A passada olha cada pedido uma vez, e o que custava O(n log n) era só a ordenação.
+
+</details>
+
 ### Exercícios
 
 **Exercício E799** · ★☆☆
@@ -1054,6 +1158,32 @@ Mais exemplos para rodar:
 
 - [`A269.c`](material/A269.c): Três critérios para a mesma carga
 - [`A270.c`](material/A270.c): Quando o item não se divide: o guloso perde
+
+### Confira
+
+1. A caçamba leva 50 kg. Os sacos são A (10 kg, R$ 100), B (20 kg, R$ 160) e C (30 kg, R$ 150). Quanto o guloso carrega, e o que fica partido?
+
+<details><summary>Resposta</summary>
+
+Carrega R$ 360, e o saco C fica partido. As razões são 10, 8 e 5 por quilo. A e B vão inteiros (30 kg, R$ 260), e sobram 20 kg de C, que valem R$ 100.
+
+</details>
+
+2. A capacidade é 50 e os itens são indivisíveis: (10 kg, R$ 60), (20 kg, R$ 100) e (30 kg, R$ 120). O guloso pela razão acha o melhor valor?
+
+<details><summary>Resposta</summary>
+
+Não. Ele leva os dois primeiros e faz R$ 160, e o terceiro não cabe nos 20 kg que sobram. O melhor é levar os dois últimos, R$ 220. Na mochila 0/1 é preciso programação dinâmica.
+
+</details>
+
+3. Os sacos pesam 50 kg no total, e a caçamba aguenta 60. O que o guloso leva?
+
+<details><summary>Resposta</summary>
+
+Leva tudo inteiro, e nenhum item fica partido. Como todos cabem, a ordem da razão não muda o valor total.
+
+</details>
 
 ### Exercícios
 
@@ -1313,6 +1443,32 @@ Mais exemplos para rodar:
 
 - [`A271.c`](material/A271.c): Decodificar descendo a árvore (e o estrago de um bit errado)
 - [`A272.c`](material/A272.c): Juntar planilhas pelo menor custo: o mesmo guloso, sem árvore
+
+### Confira
+
+1. A palavra `ABRACADABRA` tem A = 5, B = 2, R = 2, C = 1 e D = 1. Quantos bits o Huffman gasta, e quantos gastaria um código fixo?
+
+<details><summary>Resposta</summary>
+
+O Huffman gasta 23 bits. Um código fixo precisa de 3 bits por letra para 5 símbolos, então são 33. Os 23 saem da soma dos nós criados: 2 + 4 + 6 + 11.
+
+</details>
+
+2. O código A = `0`, B = `01` e C = `11` é livre de prefixo?
+
+<details><summary>Resposta</summary>
+
+Não. O código de A, `0`, é o começo do código de B, `01`. Ao ler `01`, o decodificador não sabe se é B ou um A seguido de outra coisa.
+
+</details>
+
+3. Um texto tem 8 símbolos diferentes. Quantas junções o Huffman faz, e quantos nós tem a árvore?
+
+<details><summary>Resposta</summary>
+
+Faz 7 junções, e a árvore tem 15 nós. Com `k` símbolos são `k - 1` junções e `2k - 1` nós.
+
+</details>
 
 ### Exercícios
 
@@ -1583,6 +1739,32 @@ Mais exemplos para rodar:
 
 - [`A273.c`](material/A273.c): O compactador na linha de comando
 - [`A274.c`](material/A274.c): Nem tudo encolhe
+
+### Confira
+
+1. Um arquivo de 500 bytes vira 300 bits de dados pelo Huffman. Quanto pesa o arquivo compactado com o cabeçalho de 1036 bytes?
+
+<details><summary>Resposta</summary>
+
+Pesa 1074 bytes, mais que os 500 do original. Os 300 bits ocupam 38 bytes, com o último completado com zeros, e o cabeçalho soma 1036.
+
+</details>
+
+2. O compactador gravou 13 bits de dados. Quantos bytes o arquivo tem para esses dados, e quantos bits de enchimento?
+
+<details><summary>Resposta</summary>
+
+São 2 bytes, com 3 bits de enchimento. 13 bits enchem um byte e mais 5 bits do segundo, que é completado com três zeros.
+
+</details>
+
+3. O descompactador lê o cabeçalho com as frequências, mas não sabe o tamanho original. O que sai de errado no fim?
+
+<details><summary>Resposta</summary>
+
+Saem bytes a mais. Os zeros de enchimento do último byte são lidos como código, e podem formar símbolos que não estavam no original.
+
+</details>
 
 ### Exercícios
 

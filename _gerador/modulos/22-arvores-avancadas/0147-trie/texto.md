@@ -135,3 +135,29 @@ O fluxograma mostra a inserção de "bom". O `b` e o `o` já existem. O `m` é
 novo e recebe `fim = true`:
 
 {{fluxograma}}
+
+{{confira}}
+
+1. A trie guarda `sol` e `solar`. A busca por `sola` devolve verdadeiro ou falso?
+
+<details><summary>Resposta</summary>
+
+Devolve falso. O nó de `sola` existe, porque `solar` passa por ele, mas o `fim` dele é falso.
+
+</details>
+
+2. A trie guarda `sol`, `solar`, `soldado` e `sapo`. O que o autocompletar imprime para o prefixo `sol`, e em que ordem?
+
+<details><summary>Resposta</summary>
+
+Imprime `sol`, `solar` e `soldado`, nessa ordem. Os filhos são visitados de `a` a `z`, e o `sapo` fica fora da subárvore de `sol`.
+
+</details>
+
+3. O que acontece ao inserir `Sol`, com `S` maiúsculo, numa trie com `filho[c - 'a']`?
+
+<details><summary>Resposta</summary>
+
+O índice é `'S' - 'a'`, que vale -14. Isso lê e escreve fora do vetor `filho`. A trie só aceita letras de `'a'` a `'z'`.
+
+</details>

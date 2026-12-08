@@ -132,3 +132,29 @@ A recuperação, partindo do canto `t[4][7]`:
 | 3 (suco) | 7 | 54 | 42 | sim | **leva** | 7 - 4 = 3 |
 | 2 (refri) | 3 | 24 | 18 | sim | **leva** | 3 - 3 = 0 |
 | 1 (água) | 0 | 0 | 0 | não | fica | 0 |
+
+{{confira}}
+
+1. O isopor aguenta 5 kg, e os itens são (2 kg, R$ 3), (3 kg, R$ 4) e (4 kg, R$ 5). Quanto vale `t[3][5]`?
+
+<details><summary>Resposta</summary>
+
+Vale 7. Sem o terceiro item, `t[2][5] = 3 + 4 = 7`. Com ele, o lucro seria 5 mais `t[2][1] = 0`, só 5. Fica o maior, 7.
+
+</details>
+
+2. São 100 itens e capacidade 1000. Quantas células a tabela tem?
+
+<details><summary>Resposta</summary>
+
+Tem 101 × 1001 = 101.101 células. Cada uma custa O(1), então são cerca de 100 mil operações.
+
+</details>
+
+3. São 3 itens, mas a capacidade é 2 · 10⁹. Por que a tabela não serve, se o custo é O(n × W)?
+
+<details><summary>Resposta</summary>
+
+A tabela tem 4 × (2 · 10⁹ + 1) células, uns 32 GB de `int`. O custo depende do **valor** de `W`, não de `n`. É o que se chama pseudopolinomial.
+
+</details>

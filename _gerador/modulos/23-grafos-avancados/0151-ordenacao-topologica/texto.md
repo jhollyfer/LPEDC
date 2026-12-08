@@ -134,3 +134,29 @@ fim: ele compara quantos serviços saíram da fila com V.
 | Pintura | | | (vazia) |
 
 O A302 usa o Kahn para contar o mínimo de semestres de um curso.
+
+{{confira}}
+
+1. As regras são `a -> b`, `a -> c`, `b -> d` e `c -> d`. Qual ordem o Kahn produz, se quem tem grau 0 entra na fila pelo índice?
+
+<details><summary>Resposta</summary>
+
+Produz `a, b, c, d`. Só o `a` tem grau 0. Quando ele sai, `b` e `c` ficam livres, e o `d` só fica livre depois dos dois. A ordem `a, c, b, d` também seria correta.
+
+</details>
+
+2. As regras são `x -> y`, `y -> z` e `z -> y`. O que o Kahn faz, e como ele avisa o problema?
+
+<details><summary>Resposta</summary>
+
+Ele escreve só o `x`. O `y` espera o `z` e o `z` espera o `y`, então nenhum chega a grau 0. A lista fica com 1 vértice, menos que V = 3, e isso indica ciclo.
+
+</details>
+
+3. Com as regras `a -> b` e `a -> c`, a DFS termina os vértices na ordem `b`, `c`, `a`. Qual é a ordenação topológica?
+
+<details><summary>Resposta</summary>
+
+É `a, c, b`. Basta ler a ordem de término de trás para a frente, e o `a` vem antes de tudo o que depende dele.
+
+</details>

@@ -157,3 +157,29 @@ A Casa aparece com 12 na rodada 3, que é o valor errado do Dijkstra. Na rodada
 | 5 | nada muda: para | 0 | 6 | 2 | 11 | 7 | 10 |
 
 Se as arestas da Base viessem primeiro na lista, uma rodada já bastaria (A308).
+
+{{confira}}
+
+1. Ao relaxar `u -> v` de custo -3, com `dist[u] = 5` e `dist[v] = 4`, o que acontece?
+
+<details><summary>Resposta</summary>
+
+O `dist[v]` passa a 2, porque 5 + (-3) = 2 é menor que 4. O `anterior[v]` passa a ser `u`.
+
+</details>
+
+2. As arestas são `a -> b` (1), `b -> c` (-2) e `c -> a` (0), com origem em `a`. O que o Bellman-Ford informa?
+
+<details><summary>Resposta</summary>
+
+Informa um ciclo negativo. A volta custa 1 - 2 + 0 = -1, e cada volta nova baixa as distâncias. A rodada extra ainda encontra uma aresta que melhora um valor.
+
+</details>
+
+3. Um grafo tem 100 vértices e 300 arestas. Quantos relaxamentos o Bellman-Ford faz, no máximo, antes da rodada extra?
+
+<details><summary>Resposta</summary>
+
+Faz no máximo 29.700. São V - 1 = 99 rodadas de 300 arestas. A rodada extra soma mais 300.
+
+</details>

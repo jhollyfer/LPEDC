@@ -174,3 +174,29 @@ A tag 40 desce pelo 20, pelo 50 e pelo 30. Ela vira filha direita vermelha do
 | 20 | filho direito 40 vermelho | rotação à esquerda | 40 com 20* (10, 30) e 50 |
 
 Essa inserção fez três rotações e uma inversão.
+
+{{confira}}
+
+1. Numa LLRB vazia, entram 10, 20 e 30, nessa ordem. Como fica a árvore no fim?
+
+<details><summary>Resposta</summary>
+
+Fica o 20 na raiz, com 10 e 30 como filhos, todos pretos. O 20 entra à direita do 10 e gira para a esquerda. Com o 30, os dois filhos do 20 ficam vermelhos, a inversão de cores os pinta de preto, e a raiz volta a preto.
+
+</details>
+
+2. Uma LLRB tem 1023 nós. Qual é o limite de altura que a regra garante?
+
+<details><summary>Resposta</summary>
+
+A altura não passa de `2 · log₂(1024) = 20`. Por isso a busca olha no máximo uns 20 nós, e não até 1023.
+
+</details>
+
+3. Se o nó novo entrasse preto em vez de vermelho, qual regra quebraria?
+
+<details><summary>Resposta</summary>
+
+A da altura preta. O caminho que chega ao nó novo passaria a ter um link preto a mais que os outros. Entrando vermelho, ele só pode quebrar a regra dos dois vermelhos seguidos, e os consertos cuidam disso.
+
+</details>

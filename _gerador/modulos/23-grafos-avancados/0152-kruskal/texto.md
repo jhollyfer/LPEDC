@@ -169,3 +169,29 @@ Brejo:
 
 A Lagoa-Vale também custa 7. Se viesse antes, entraria no lugar da Serra-Vale,
 com o **mesmo total**.
+
+{{confira}}
+
+1. As arestas são A-B (1), B-C (2), A-C (3), C-D (4) e B-D (5). Quais o Kruskal aceita, e qual é o custo total?
+
+<details><summary>Resposta</summary>
+
+Aceita A-B, B-C e C-D, com custo 1 + 2 + 4 = 7. A-C é recusada, porque A e C já estão ligados por B. Com 3 arestas para 4 vértices, ele para.
+
+</details>
+
+2. Um grafo completo tem 10 vértices. Quantas arestas ele tem, e quantas tem a árvore geradora?
+
+<details><summary>Resposta</summary>
+
+O grafo tem 45 arestas, que é 10 · 9 / 2. A árvore tem V - 1 = 9.
+
+</details>
+
+3. Duas arestas custam 2.000.000.000 e -2.000.000.000. O que dá errado se a comparação do `qsort` devolve `x->custo - y->custo`?
+
+<details><summary>Resposta</summary>
+
+A diferença é 4.000.000.000, que estoura o `int`. O sinal sai trocado, e a ordem fica errada. Use `(x->custo > y->custo) - (x->custo < y->custo)`.
+
+</details>

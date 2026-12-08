@@ -110,3 +110,29 @@ que fez. O laço do `j` abre os ramos, com troca e destroca em volta da chamada
 recursiva:
 
 {{fluxograma}}
+
+{{confira}}
+
+1. Cinco bandas vão se apresentar numa noite. Quantas ordens existem, e quantas existem se a banda de abertura já está decidida?
+
+<details><summary>Resposta</summary>
+
+Existem 120 ordens, que é 5!. Com a abertura fixa, sobram 4 bandas para 4 posições, então são 4! = 24.
+
+</details>
+
+2. O vetor é `{1, 2, 3}` e você chama `permuta(v, 1)`. O que a função mostra?
+
+<details><summary>Resposta</summary>
+
+Mostra `1 2 3` e `1 3 2`. A posição 0 já está decidida, e só os elementos de `v[1..2]` trocam de lugar.
+
+</details>
+
+3. Quantos passos de impressão o programa faz para listar todas as permutações de 10 elementos?
+
+<details><summary>Resposta</summary>
+
+Faz cerca de 36 milhões. São 10! = 3.628.800 folhas, e cada uma gasta 10 passos para mostrar a ordem.
+
+</details>

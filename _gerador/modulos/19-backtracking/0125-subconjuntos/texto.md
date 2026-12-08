@@ -118,3 +118,29 @@ A árvore tem 1 + 2 + 4 + 8 = 15 nós, um por chamada, e a pilha nunca passa de 
 O fluxograma não tem laço, porque quem repete é a recursão:
 
 {{fluxograma}}
+
+{{confira}}
+
+1. Uma pizzaria oferece 5 coberturas, e cada uma entra ou não. Quantas pizzas diferentes existem, e quantas chamadas a versão recursiva faz?
+
+<details><summary>Resposta</summary>
+
+Existem 32 pizzas, que é 2⁵, contando a sem cobertura. A árvore tem 2⁶ - 1 = 63 nós, e a recursão faz uma chamada por nó, então são 63 chamadas.
+
+</details>
+
+2. Com os itens 0 a 3 sendo A, B, C e D, que subconjunto o contador `m = 13` representa?
+
+<details><summary>Resposta</summary>
+
+É {A, C, D}. O 13 em binário é `1101`: os bits 0, 2 e 3 estão ligados, e o bit 1 não.
+
+</details>
+
+3. Um programa tenta enumerar os subconjuntos de 40 itens com `for (int m = 0; m < (1 << 40); m++)`. O que está errado, e a correção resolve o problema?
+
+<details><summary>Resposta</summary>
+
+Um `int` de 32 bits não comporta `1 << 40`, e o resultado é indefinido. Use `1ULL << 40`. Mesmo assim, são mais de um trilhão de subconjuntos, e o método não serve para esse `n`.
+
+</details>

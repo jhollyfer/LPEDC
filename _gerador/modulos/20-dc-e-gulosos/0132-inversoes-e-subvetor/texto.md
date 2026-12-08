@@ -147,3 +147,29 @@ soma os que sobram na esquerda:
 No subvetor de soma máxima do food truck, ganha o trecho que cruza o meio,
 `3 5 -2 6`, com soma **12**, do dia 2 ao 5. O A263 traz o algoritmo em C e o
 A264, um jeito em O(n).
+
+{{confira}}
+
+1. Quantas inversões tem o vetor `2 4 1 3`?
+
+<details><summary>Resposta</summary>
+
+Tem 3: os pares (2, 1), (4, 1) e (4, 3). Os pares (2, 4), (2, 3) e (1, 3) estão em ordem.
+
+</details>
+
+2. Quantas inversões tem um vetor de 6 elementos em ordem decrescente?
+
+<details><summary>Resposta</summary>
+
+Tem 15. Todos os pares estão invertidos, e `n(n - 1)/2 = 6 · 5 / 2 = 15`.
+
+</details>
+
+3. Qual é o subvetor de soma máxima de `-2 5 -1 4 -3`, e quanto soma?
+
+<details><summary>Resposta</summary>
+
+É `5 -1 4`, das posições 1 a 3, com soma 8. O `-1` entra porque o `4` que vem depois compensa. Ele cruza o meio do vetor.
+
+</details>

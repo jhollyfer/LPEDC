@@ -182,3 +182,29 @@ O fluxograma é o `main`. A grade passa pelo Kahn. O campus passa uma vez pelo
 Floyd-Warshall, e depois o programa só consulta a tabela:
 
 {{fluxograma}}
+
+{{confira}}
+
+1. A grade tem os pré-requisitos A -> C, B -> C e C -> D. Em quantos semestres o calouro se forma, e o que cursa em cada um?
+
+<details><summary>Resposta</summary>
+
+Em 3 semestres: A e B no primeiro, C no segundo e D no terceiro. O Kahn por rodadas tira, em cada rodada, todas as disciplinas livres.
+
+</details>
+
+2. Uma empresa quer ligar 8 prédios com o menor total de cabo, e os trechos possíveis têm custos diferentes. Que algoritmo serve, e quantos trechos ele escolhe?
+
+<details><summary>Resposta</summary>
+
+Kruskal ou Prim, que montam a árvore geradora mínima. Eles escolhem V - 1 = 7 trechos. Não é um problema de caminho mínimo.
+
+</details>
+
+3. O Floyd-Warshall melhora `d[i][j]` passando por `k`. Quanto passa a valer `prox[i][j]`?
+
+<details><summary>Resposta</summary>
+
+Passa a valer `prox[i][k]`. O primeiro passo de `i` até `j` é o mesmo de `i` até `k`, porque o caminho novo passa por `k`.
+
+</details>

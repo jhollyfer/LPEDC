@@ -171,3 +171,29 @@ A volta, partindo de `d[5][5] = 3`. Em cada célula: "de qual vizinho eu vim?"
 | (3, 2) | R, R | iguais | diagonal | nenhuma |
 | (2, 1) | A, A | iguais | diagonal | nenhuma |
 | (1, 0) | C, - | borda | cima | remove C |
+
+{{confira}}
+
+1. Qual é a distância de edição entre `GATO` e `PRATO`?
+
+<details><summary>Resposta</summary>
+
+É 2. Troque o G por P e insira um R depois dele. As letras `ATO` já coincidem.
+
+</details>
+
+2. Quanto valem `d[3][0]` e `d[0][4]`?
+
+<details><summary>Resposta</summary>
+
+Valem 3 e 4. Transformar 3 letras em nada pede 3 remoções, e transformar nada em 4 letras pede 4 inserções.
+
+</details>
+
+3. Um corretor só aceita sugestões a distância 3 no máximo. Ele precisa montar a tabela para `casa` e `paralelepipedo`?
+
+<details><summary>Resposta</summary>
+
+Não. Os tamanhos são 4 e 14, e a distância é pelo menos 10. Esse limite inferior já descarta a palavra, sem tabela.
+
+</details>

@@ -110,3 +110,29 @@ A árvore completa de 4 itens tem 31 nós, e a poda deixou 21. Com 30 itens e um
 pequeno, são alguns milhares de chamadas em vez de um bilhão:
 
 {{fluxograma}}
+
+{{confira}}
+
+1. Os preços são 10, 8 e 2, e o alvo é 10. Quais subconjuntos o backtracking da soma devolve, e onde ele poda?
+
+<details><summary>Resposta</summary>
+
+Devolve {10} e {8, 2}. A soma 10 + 8 = 18 passa do alvo, então o galho que leva os dois é podado.
+
+</details>
+
+2. Os preços são 4 e 3, e o alvo é 7. A poda foi escrita como `soma >= alvo`. O que o programa mostra?
+
+<details><summary>Resposta</summary>
+
+Não mostra nada. Com `>=`, a soma 7 é cortada antes de ser reconhecida como solução. O certo é podar só com `soma > alvo`.
+
+</details>
+
+3. A lista passa a ter um item de preço -5. A poda `soma > alvo` continua correta?
+
+<details><summary>Resposta</summary>
+
+Não. Com preço negativo, acrescentar um item pode baixar a soma, e um galho que passou do alvo ainda pode voltar a bater nele. A poda só vale quando todos os preços são positivos.
+
+</details>

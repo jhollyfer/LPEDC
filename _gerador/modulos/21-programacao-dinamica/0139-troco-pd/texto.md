@@ -127,3 +127,29 @@ vira `dp[v]`:
 
 Em `v = 6` os selos 1 e 5 empatam. Como o teste é `<`, fica o primeiro que
 achou o mínimo.
+
+{{confira}}
+
+1. Os selos são R$ 1, R$ 3 e R$ 4, e a carta custa R$ 6. Quanto vale `dp[6]`, e quais selos saem?
+
+<details><summary>Resposta</summary>
+
+Vale 2, com dois selos de R$ 3. O último selo de R$ 3 leva a `dp[3] = 1`, que dá 2. O de R$ 4 leva a `dp[2] = 2`, e o de R$ 1 leva a `dp[5] = 2`, os dois com total 3.
+
+</details>
+
+2. Só há selos de R$ 4 e R$ 5. É possível pagar R$ 11?
+
+<details><summary>Resposta</summary>
+
+Não. Nenhuma soma de 4 e 5 dá 11. Na tabela, `dp[11]` fica com o valor "infinito", porque tirar um selo leva a `dp[7]` ou `dp[6]`, que também são impossíveis.
+
+</details>
+
+3. São 2000 reais de total e 4 tipos de selo. Quantas comparações do mínimo o laço faz, e como isso se escreve?
+
+<details><summary>Resposta</summary>
+
+Faz cerca de 8000, e se escreve O(total × k). São 2000 valores, cada um testando 4 selos.
+
+</details>

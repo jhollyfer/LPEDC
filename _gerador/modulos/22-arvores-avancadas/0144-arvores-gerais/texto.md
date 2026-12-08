@@ -137,3 +137,29 @@ O fluxograma segue `ag_total` no banheiro. A função soma o box (900) e as
 louças (700). Quando `p` chega a `NULL`, ela para e devolve 1600:
 
 {{fluxograma}}
+
+{{confira}}
+
+1. No orçamento da reforma, para onde apontam `filho` e `irmao` do nó banheiro?
+
+<details><summary>Resposta</summary>
+
+O `filho` aponta para o box, o primeiro filho do banheiro. O `irmao` aponta para a pintura, o próximo filho da reforma.
+
+</details>
+
+2. Quantos ponteiros se seguem, a partir de um nó, para chegar ao sétimo filho dele?
+
+<details><summary>Resposta</summary>
+
+São 7: um `filho` e depois 6 `irmao`. O vetor de filhos chegava direto pelo índice, e esse é o custo da lista.
+
+</details>
+
+3. A raiz tem um filho `a`, e `a` tem três filhos folhas, `b`, `c` e `d`. Qual é a altura em níveis, e quanto dá a fórmula errada `1 + maior(altura(filho), altura(irmao))`?
+
+<details><summary>Resposta</summary>
+
+A altura certa é 3. A fórmula errada dá 5, porque conta cada irmão como um andar: `d` vale 1, `c` vale 2, `b` vale 3, `a` vale 4 e a raiz vale 5.
+
+</details>

@@ -146,3 +146,29 @@ em "Fia e Hugo". As raízes 4 (Edu) e 6 (Gui) têm grupos de 2. Então o Gui, co
 o Hugo embaixo dele, vira filho do Edu:
 
 {{fluxograma}}
+
+{{confira}}
+
+1. Cinco elementos, 0 a 4. Chamam-se `une(0, 1)`, `une(2, 3)` e `une(1, 3)`, e no empate a raiz de `a` continua raiz. Quais são `pai[1]`, `pai[3]` e `pai[2]` no fim?
+
+<details><summary>Resposta</summary>
+
+São `pai[1] = 0`, `pai[3] = 2` e `pai[2] = 0`. As duas primeiras uniões penduram o 1 no 0 e o 3 no 2. A terceira junta as raízes 0 e 2, com grupos de 2 cada, e a raiz 0 fica.
+
+</details>
+
+2. No mesmo caso, o teste `pai[1] == pai[3]` acusa grupos diferentes. Está certo?
+
+<details><summary>Resposta</summary>
+
+Não. O 1 e o 3 estão no mesmo grupo, mas `pai[1]` é 0 e `pai[3]` é 2. O teste certo é `acha(1) == acha(3)`, que devolve 0 nos dois.
+
+</details>
+
+3. Um grupo de 5 elementos se une a um de 3. Quem fica como raiz, e quanto vale `tam` nela?
+
+<details><summary>Resposta</summary>
+
+Fica a raiz do grupo de 5, e `tam` dela passa a 8. A raiz do grupo menor vai para baixo, e só o `tam` da raiz vale.
+
+</details>

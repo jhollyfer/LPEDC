@@ -57,7 +57,7 @@ proibida.
 ---
 
 > [!NOTE]
-> Cada assunto tem três partes: **Conceito** (a explicação), **Exemplo** (um programa que compila sozinho: rode e compare com a saída no fim do código) e **Exercícios** (cada um é um arquivo em `material/` com o esqueleto e o espaço para a resposta; resoluções em `_respostas/19-backtracking/`).
+> Cada assunto tem estas partes: **Conceito** (a explicação), **Exemplo** (um programa que compila sozinho: rode e compare com a saída no fim do código), **Confira** (perguntas para aplicar a ideia num caso novo, com a resposta escondida) e **Exercícios** (cada um é um arquivo em `material/` com o esqueleto e o espaço para a resposta; resoluções em `_respostas/19-backtracking/`).
 
 ## 0125 · Subconjuntos
 
@@ -186,6 +186,32 @@ Mais exemplos para rodar:
 
 - [`A249.c`](material/A249.c): Quem vai na carona: subconjuntos pelos bits
 - [`A250.c`](material/A250.c): Dois sabores na casquinha: só os subconjuntos de tamanho k
+
+### Confira
+
+1. Uma pizzaria oferece 5 coberturas, e cada uma entra ou não. Quantas pizzas diferentes existem, e quantas chamadas a versão recursiva faz?
+
+<details><summary>Resposta</summary>
+
+Existem 32 pizzas, que é 2⁵, contando a sem cobertura. A árvore tem 2⁶ - 1 = 63 nós, e a recursão faz uma chamada por nó, então são 63 chamadas.
+
+</details>
+
+2. Com os itens 0 a 3 sendo A, B, C e D, que subconjunto o contador `m = 13` representa?
+
+<details><summary>Resposta</summary>
+
+É {A, C, D}. O 13 em binário é `1101`: os bits 0, 2 e 3 estão ligados, e o bit 1 não.
+
+</details>
+
+3. Um programa tenta enumerar os subconjuntos de 40 itens com `for (int m = 0; m < (1 << 40); m++)`. O que está errado, e a correção resolve o problema?
+
+<details><summary>Resposta</summary>
+
+Um `int` de 32 bits não comporta `1 << 40`, e o resultado é indefinido. Use `1ULL << 40`. Mesmo assim, são mais de um trilhão de subconjuntos, e o método não serve para esse `n`.
+
+</details>
 
 ### Exercícios
 
@@ -396,6 +422,32 @@ Mais exemplos para rodar:
 - [`A251.c`](material/A251.c): Os anagramas de AMOR em ordem de dicionário
 - [`A252.c`](material/A252.c): ARARA: anagramas sem repetir quando há letras iguais
 
+### Confira
+
+1. Cinco bandas vão se apresentar numa noite. Quantas ordens existem, e quantas existem se a banda de abertura já está decidida?
+
+<details><summary>Resposta</summary>
+
+Existem 120 ordens, que é 5!. Com a abertura fixa, sobram 4 bandas para 4 posições, então são 4! = 24.
+
+</details>
+
+2. O vetor é `{1, 2, 3}` e você chama `permuta(v, 1)`. O que a função mostra?
+
+<details><summary>Resposta</summary>
+
+Mostra `1 2 3` e `1 3 2`. A posição 0 já está decidida, e só os elementos de `v[1..2]` trocam de lugar.
+
+</details>
+
+3. Quantos passos de impressão o programa faz para listar todas as permutações de 10 elementos?
+
+<details><summary>Resposta</summary>
+
+Faz cerca de 36 milhões. São 10! = 3.628.800 folhas, e cada uma gasta 10 passos para mostrar a ordem.
+
+</details>
+
 ### Exercícios
 
 **Exercício E751** · ★☆☆
@@ -596,6 +648,32 @@ Mais exemplos para rodar:
 
 - [`A253.c`](material/A253.c): Lote de 40 kg: a segunda poda, "o que falta não alcança"
 - [`A254.c`](material/A254.c): Playlist de 30 minutos: parar na primeira solução
+
+### Confira
+
+1. Os preços são 10, 8 e 2, e o alvo é 10. Quais subconjuntos o backtracking da soma devolve, e onde ele poda?
+
+<details><summary>Resposta</summary>
+
+Devolve {10} e {8, 2}. A soma 10 + 8 = 18 passa do alvo, então o galho que leva os dois é podado.
+
+</details>
+
+2. Os preços são 4 e 3, e o alvo é 7. A poda foi escrita como `soma >= alvo`. O que o programa mostra?
+
+<details><summary>Resposta</summary>
+
+Não mostra nada. Com `>=`, a soma 7 é cortada antes de ser reconhecida como solução. O certo é podar só com `soma > alvo`.
+
+</details>
+
+3. A lista passa a ter um item de preço -5. A poda `soma > alvo` continua correta?
+
+<details><summary>Resposta</summary>
+
+Não. Com preço negativo, acrescentar um item pode baixar a soma, e um galho que passou do alvo ainda pode voltar a bater nele. A poda só vale quando todos os preços são positivos.
+
+</details>
 
 ### Exercícios
 
@@ -819,6 +897,32 @@ Mais exemplos para rodar:
 - [`A255.c`](material/A255.c): Quantas soluções de 1 a 12 rainhas: o tabuleiro em bits
 - [`A256.c`](material/A256.c): A primeira solução do 8-rainhas, sem vetores auxiliares
 
+### Confira
+
+1. Num tabuleiro 5 × 5, em que posições dos vetores `diag1` e `diag2` fica marcada a rainha da casa (2, 4)?
+
+<details><summary>Resposta</summary>
+
+Fica em `diag1[6]` e em `diag2[2]`. A conta é `l + c = 6` e `l - c + N - 1 = 2 - 4 + 4 = 2`. Os dois vetores têm `2N - 1 = 9` posições.
+
+</details>
+
+2. Num tabuleiro 5 × 5, a força bruta escolhe 5 casas entre 25, e a busca por linha escolhe uma coluna em cada linha. Quantas combinações cada uma examina, antes de qualquer poda?
+
+<details><summary>Resposta</summary>
+
+A força bruta examina 53.130 combinações. A busca por linha examina 5⁵ = 3125. A regra "uma rainha por linha" já descarta quase tudo, e a poda corta mais.
+
+</details>
+
+3. Num tabuleiro 3 × 3, a busca acha alguma solução? O que a função mostra no fim?
+
+<details><summary>Resposta</summary>
+
+Não acha. Em 3 × 3 não cabem 3 rainhas sem ataque. A busca esgota todas as tentativas e termina sem mostrar nenhuma solução.
+
+</details>
+
 ### Exercícios
 
 **Exercício E763** · ★☆☆
@@ -1033,6 +1137,32 @@ Mais exemplos para rodar:
 
 - [`A257.c`](material/A257.c): Balde de tinta: o flood fill pinta a sala inteira
 - [`A258.c`](material/A258.c): Todos os caminhos da praça: desfazer de verdade para achar o menor
+
+### Confira
+
+1. O mapa é a linha `S.#.F`, e `anda` começa em `S`. A busca acha a saída?
+
+<details><summary>Resposta</summary>
+
+Não. A parede `#` bloqueia o corredor, e `anda(0, 0)` devolve `false`, sem caminho.
+
+</details>
+
+2. Se o desfazer devolvesse `'.'` em vez de `'x'`, o resultado continuaria certo? E o custo?
+
+<details><summary>Resposta</summary>
+
+O resultado continuaria certo, mas o custo explode. Os becos seriam revisitados por cada caminho que chega a eles, e o tempo deixa de ser O(L · C).
+
+</details>
+
+3. Você quer contar quantas casas tem uma mancha de `'.'` ligadas entre si numa imagem. O que muda na `anda`?
+
+<details><summary>Resposta</summary>
+
+Tire a saída e o desfazer, e conte uma casa a cada marca feita. Isso é o flood fill: a recursão se espalha pelos quatro vizinhos e para nas paredes e nas casas já marcadas.
+
+</details>
 
 ### Exercícios
 
@@ -1274,6 +1404,32 @@ Mais exemplos para rodar:
 
 - [`A259.c`](material/A259.c): Quantas grades de sudoku 4 × 4 existem?
 - [`A260.c`](material/A260.c): Sudoku com heurística: começar pela casa mais apertada
+
+### Confira
+
+1. Em que caixa do sudoku fica a casa (6, 4)?
+
+<details><summary>Resposta</summary>
+
+Na caixa 7. A conta é `b = (6 / 3) * 3 + 4 / 3 = 6 + 1 = 7`.
+
+</details>
+
+2. Em que linha e coluna fica a casa número `k = 50` na ordem de leitura?
+
+<details><summary>Resposta</summary>
+
+Na linha 5 e na coluna 5. A linha é `50 / 9 = 5` e a coluna é `50 % 9 = 5`.
+
+</details>
+
+3. A casa A tem 1 candidato, e a casa B tem 7. Qual decidir primeiro, e por quê?
+
+<details><summary>Resposta</summary>
+
+A casa A. Com um só candidato ela não abre ramo, e um erro aparece antes de a árvore crescer. Decidir B primeiro cria 7 ramos que podem estar errados por causa de A.
+
+</details>
 
 ### Exercícios
 

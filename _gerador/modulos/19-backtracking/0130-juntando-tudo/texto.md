@@ -148,3 +148,29 @@ menos candidatos reduz este jogo para 64 chamadas (exemplo A260). O fluxograma �
 esqueleto do módulo, com a regra do jogo no lugar da poda:
 
 {{fluxograma}}
+
+{{confira}}
+
+1. Em que caixa do sudoku fica a casa (6, 4)?
+
+<details><summary>Resposta</summary>
+
+Na caixa 7. A conta é `b = (6 / 3) * 3 + 4 / 3 = 6 + 1 = 7`.
+
+</details>
+
+2. Em que linha e coluna fica a casa número `k = 50` na ordem de leitura?
+
+<details><summary>Resposta</summary>
+
+Na linha 5 e na coluna 5. A linha é `50 / 9 = 5` e a coluna é `50 % 9 = 5`.
+
+</details>
+
+3. A casa A tem 1 candidato, e a casa B tem 7. Qual decidir primeiro, e por quê?
+
+<details><summary>Resposta</summary>
+
+A casa A. Com um só candidato ela não abre ramo, e um erro aparece antes de a árvore crescer. Decidir B primeiro cria 7 ramos que podem estar errados por causa de A.
+
+</details>

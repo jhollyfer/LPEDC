@@ -140,3 +140,29 @@ A tabela acompanha a posição `d[Centro][Alto]`, rodada a rodada:
 
 Cada rodada aproveita as anteriores. Na rodada da Vila, `d[Vila][Alto]` já
 vale 7, calculado na rodada do Porto.
+
+{{confira}}
+
+1. As ruas são A -> B (3), B -> C (4) e A -> C (10). Quanto vale `d[A][C]` depois de liberar o B como passagem?
+
+<details><summary>Resposta</summary>
+
+Vale 7. O caminho por B custa 3 + 4 = 7, menos que a rua direta de 10.
+
+</details>
+
+2. Quantos passos tem o Floyd-Warshall para 200 bairros?
+
+<details><summary>Resposta</summary>
+
+Tem 200³ = 8.000.000 de passos. O custo é O(V³), e dobrar V multiplica o tempo por 8.
+
+</details>
+
+3. O grafo tem só as ruas 0 -> 1 e 1 -> 2. Na versão booleana, com `&&` e `||`, `d[0][2]` fica verdadeiro ou falso?
+
+<details><summary>Resposta</summary>
+
+Fica verdadeiro. Na rodada do vértice 1, `d[0][1] && d[1][2]` é verdadeiro, e o vértice 2 passa a ser alcançável a partir do 0.
+
+</details>

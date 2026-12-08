@@ -157,3 +157,29 @@ edição (assunto 0142) para ver que a linha só foi **alterada**. O caminho mar
 das duas primeiras linhas, iguais:
 
 {{fluxograma}}
+
+{{confira}}
+
+1. A lista antiga é `pão, leite, ovo` e a nova é `pão, ovo, café`. O que o mini-diff imprime?
+
+<details><summary>Resposta</summary>
+
+Imprime `  pão`, `- leite`, `  ovo` e `+ café`, nessa ordem. A LCS é `pão, ovo`. O leite só está na antiga e o café só está na nova.
+
+</details>
+
+2. Duas listas de 3000 linhas cada. Quantos bytes tem a tabela de `int`, e onde ela deve ficar?
+
+<details><summary>Resposta</summary>
+
+Tem 3001 × 3001 × 4 = 36.024.004 bytes, uns 36 MB. Passa dos 8 MB da pilha, então vem de um `malloc`.
+
+</details>
+
+3. A tabela é um bloco único, com `m = 4` e `n = 6`. Em que posição do bloco fica a célula `(2, 3)`?
+
+<details><summary>Resposta</summary>
+
+Na posição 17. A largura é `w = n + 1 = 7`, e `i * w + j = 2 * 7 + 3 = 17`.
+
+</details>

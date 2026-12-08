@@ -111,3 +111,29 @@ O nome vai no fim da linha de propósito. O `%-10s` conta **bytes**, e em UTF-8 
 vezes e a fração uma vez, que zera o espaço:
 
 {{fluxograma}}
+
+{{confira}}
+
+1. A caçamba leva 50 kg. Os sacos são A (10 kg, R$ 100), B (20 kg, R$ 160) e C (30 kg, R$ 150). Quanto o guloso carrega, e o que fica partido?
+
+<details><summary>Resposta</summary>
+
+Carrega R$ 360, e o saco C fica partido. As razões são 10, 8 e 5 por quilo. A e B vão inteiros (30 kg, R$ 260), e sobram 20 kg de C, que valem R$ 100.
+
+</details>
+
+2. A capacidade é 50 e os itens são indivisíveis: (10 kg, R$ 60), (20 kg, R$ 100) e (30 kg, R$ 120). O guloso pela razão acha o melhor valor?
+
+<details><summary>Resposta</summary>
+
+Não. Ele leva os dois primeiros e faz R$ 160, e o terceiro não cabe nos 20 kg que sobram. O melhor é levar os dois últimos, R$ 220. Na mochila 0/1 é preciso programação dinâmica.
+
+</details>
+
+3. Os sacos pesam 50 kg no total, e a caçamba aguenta 60. O que o guloso leva?
+
+<details><summary>Resposta</summary>
+
+Leva tudo inteiro, e nenhum item fica partido. Como todos cabem, a ordem da razão não muda o valor total.
+
+</details>

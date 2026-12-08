@@ -130,3 +130,29 @@ fluxograma, três perguntas descartam as casas que não servem, e só uma casa n
 ao `'*'`:
 
 {{fluxograma}}
+
+{{confira}}
+
+1. O mapa é a linha `S.#.F`, e `anda` começa em `S`. A busca acha a saída?
+
+<details><summary>Resposta</summary>
+
+Não. A parede `#` bloqueia o corredor, e `anda(0, 0)` devolve `false`, sem caminho.
+
+</details>
+
+2. Se o desfazer devolvesse `'.'` em vez de `'x'`, o resultado continuaria certo? E o custo?
+
+<details><summary>Resposta</summary>
+
+O resultado continuaria certo, mas o custo explode. Os becos seriam revisitados por cada caminho que chega a eles, e o tempo deixa de ser O(L · C).
+
+</details>
+
+3. Você quer contar quantas casas tem uma mancha de `'.'` ligadas entre si numa imagem. O que muda na `anda`?
+
+<details><summary>Resposta</summary>
+
+Tire a saída e o desfazer, e conte uma casa a cada marca feita. Isso é o flood fill: a recursão se espalha pelos quatro vizinhos e para nas paredes e nas casas já marcadas.
+
+</details>

@@ -154,3 +154,29 @@ do B, 66):
 | 2 | B:2, 3, N:4, A:7 | B:2 e 3 | 5 |
 | 3 | N:4, 5, A:7 | N:4 e 5 | 9 |
 | 4 | A:7, 9 | A:7 e 9 | 16 (a raiz) |
+
+{{confira}}
+
+1. A palavra `ABRACADABRA` tem A = 5, B = 2, R = 2, C = 1 e D = 1. Quantos bits o Huffman gasta, e quantos gastaria um código fixo?
+
+<details><summary>Resposta</summary>
+
+O Huffman gasta 23 bits. Um código fixo precisa de 3 bits por letra para 5 símbolos, então são 33. Os 23 saem da soma dos nós criados: 2 + 4 + 6 + 11.
+
+</details>
+
+2. O código A = `0`, B = `01` e C = `11` é livre de prefixo?
+
+<details><summary>Resposta</summary>
+
+Não. O código de A, `0`, é o começo do código de B, `01`. Ao ler `01`, o decodificador não sabe se é B ou um A seguido de outra coisa.
+
+</details>
+
+3. Um texto tem 8 símbolos diferentes. Quantas junções o Huffman faz, e quantos nós tem a árvore?
+
+<details><summary>Resposta</summary>
+
+Faz 7 junções, e a árvore tem 15 nós. Com `k` símbolos são `k - 1` junções e `2k - 1` nós.
+
+</details>

@@ -160,3 +160,29 @@ O fluxograma é um laço que passa pelas palavras. Só as desconhecidas geram
 candidatos. O caminho verde é o de "fiera", seguido do fim do texto:
 
 {{fluxograma}}
+
+{{confira}}
+
+1. Para uma palavra errada de 4 letras, quantos candidatos o corretor gera, com 26 letras?
+
+<details><summary>Resposta</summary>
+
+Gera 237. São 4 remoções, 3 trocas de vizinhas, 4 × 25 = 100 trocas de letra e 5 × 26 = 130 inserções.
+
+</details>
+
+2. Você quer listar todas as palavras do dicionário que começam com `cas`. A tabela hash serve?
+
+<details><summary>Resposta</summary>
+
+Não. A hash calcula a posição de uma palavra inteira e não guarda relação entre prefixos. A trie desce até o nó de `cas` e percorre a subárvore.
+
+</details>
+
+3. O que `cor_proxima` extrai do texto `Árvore`?
+
+<details><summary>Resposta</summary>
+
+Extrai `rvore`. A maiúscula e o `Á`, que ocupa dois bytes em UTF-8, viram separadores, e só as letras de `'a'` a `'z'` ficam.
+
+</details>

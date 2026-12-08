@@ -162,3 +162,29 @@ filho 0 está cheio, então se divide, e o 20 sobe. Como 25 > 20, o `i++` leva a
 chave para a metade nova, a folha `[30]`:
 
 {{fluxograma}}
+
+{{confira}}
+
+1. Com `t = 2`, a raiz é uma folha `[10 20 30]`, e chega a chave 15. Como fica a árvore?
+
+<details><summary>Resposta</summary>
+
+A raiz cheia se divide antes da inserção. O 20 sobe e vira a nova raiz, com os filhos `[10]` e `[30]`. Como 15 < 20, a chave entra em `[10]`, que vira `[10 15]`.
+
+</details>
+
+2. Com `t = 3`, quantas chaves e quantos filhos pode ter um nó interno que não é a raiz?
+
+<details><summary>Resposta</summary>
+
+De 2 a 5 chaves, e de 3 a 6 filhos. O mínimo é `t - 1 = 2` chaves, e o máximo é `2t - 1 = 5`. Com `k` chaves, o nó tem `k + 1` filhos.
+
+</details>
+
+3. Em que situação a altura de uma árvore B aumenta?
+
+<details><summary>Resposta</summary>
+
+Só quando a raiz está cheia e se divide. A chave do meio vira uma raiz nova acima das duas metades, e todas as folhas descem um nível juntas.
+
+</details>

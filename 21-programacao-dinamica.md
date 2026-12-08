@@ -59,7 +59,7 @@ não chega a ser usado.
 ---
 
 > [!NOTE]
-> Cada assunto tem três partes: **Conceito** (a explicação), **Exemplo** (um programa que compila sozinho: rode e compare com a saída no fim do código) e **Exercícios** (cada um é um arquivo em `material/` com o esqueleto e o espaço para a resposta; resoluções em `_respostas/21-programacao-dinamica/`).
+> Cada assunto tem estas partes: **Conceito** (a explicação), **Exemplo** (um programa que compila sozinho: rode e compare com a saída no fim do código), **Confira** (perguntas para aplicar a ideia num caso novo, com a resposta escondida) e **Exercícios** (cada um é um arquivo em `material/` com o esqueleto e o espaço para a resposta; resoluções em `_respostas/21-programacao-dinamica/`).
 
 ## 0138 · Memoização
 
@@ -235,6 +235,32 @@ Mais exemplos para rodar:
 
 - [`A275.c`](material/A275.c): Quantas rotas o entregador tem até o cliente
 - [`A276.c`](material/A276.c): Duas variáveis bastam (até o long long acabar)
+
+### Confira
+
+1. Subir 6 degraus de um em um ou de dois em dois. Quantos jeitos existem?
+
+<details><summary>Resposta</summary>
+
+Existem 13. A tabela é 1, 1, 2, 3, 5, 8, 13, e cada valor é a soma dos dois anteriores.
+
+</details>
+
+2. O número de combinações `C(n, k) = C(n-1, k-1) + C(n-1, k)` é calculado por recursão pura. A memoização ajuda?
+
+<details><summary>Resposta</summary>
+
+Ajuda. Os mesmos pares `(n, k)` aparecem várias vezes na recursão, e isso são subproblemas sobrepostos. Com `memo`, cada par é calculado uma vez, e são no máximo (n + 1) × (k + 1) pares.
+
+</details>
+
+3. A função `formas(50)` pode devolver `int`?
+
+<details><summary>Resposta</summary>
+
+Não. `formas(50)` vale 20.365.011.074, e o maior `int` é 2.147.483.647. Use `long long`. O `int` já falha em `formas(46)`.
+
+</details>
 
 ### Exercícios
 
@@ -466,6 +492,32 @@ Mais exemplos para rodar:
 - [`A277.c`](material/A277.c): De quantos jeitos dá para pagar R$ 1,00 em moedas
 - [`A278.c`](material/A278.c): Os pedidos que a pastelaria não consegue fechar
 
+### Confira
+
+1. Os selos são R$ 1, R$ 3 e R$ 4, e a carta custa R$ 6. Quanto vale `dp[6]`, e quais selos saem?
+
+<details><summary>Resposta</summary>
+
+Vale 2, com dois selos de R$ 3. O último selo de R$ 3 leva a `dp[3] = 1`, que dá 2. O de R$ 4 leva a `dp[2] = 2`, e o de R$ 1 leva a `dp[5] = 2`, os dois com total 3.
+
+</details>
+
+2. Só há selos de R$ 4 e R$ 5. É possível pagar R$ 11?
+
+<details><summary>Resposta</summary>
+
+Não. Nenhuma soma de 4 e 5 dá 11. Na tabela, `dp[11]` fica com o valor "infinito", porque tirar um selo leva a `dp[7]` ou `dp[6]`, que também são impossíveis.
+
+</details>
+
+3. São 2000 reais de total e 4 tipos de selo. Quantas comparações do mínimo o laço faz, e como isso se escreve?
+
+<details><summary>Resposta</summary>
+
+Faz cerca de 8000, e se escreve O(total × k). São 2000 valores, cada um testando 4 selos.
+
+</details>
+
 ### Exercícios
 
 **Exercício E829** · ★☆☆
@@ -692,6 +744,32 @@ Mais exemplos para rodar:
 
 - [`A279.c`](material/A279.c): O pen drive com uma linha só de tabela
 - [`A280.c`](material/A280.c): A conta do mercado dividida ao meio
+
+### Confira
+
+1. O isopor aguenta 5 kg, e os itens são (2 kg, R$ 3), (3 kg, R$ 4) e (4 kg, R$ 5). Quanto vale `t[3][5]`?
+
+<details><summary>Resposta</summary>
+
+Vale 7. Sem o terceiro item, `t[2][5] = 3 + 4 = 7`. Com ele, o lucro seria 5 mais `t[2][1] = 0`, só 5. Fica o maior, 7.
+
+</details>
+
+2. São 100 itens e capacidade 1000. Quantas células a tabela tem?
+
+<details><summary>Resposta</summary>
+
+Tem 101 × 1001 = 101.101 células. Cada uma custa O(1), então são cerca de 100 mil operações.
+
+</details>
+
+3. São 3 itens, mas a capacidade é 2 · 10⁹. Por que a tabela não serve, se o custo é O(n × W)?
+
+<details><summary>Resposta</summary>
+
+A tabela tem 4 × (2 · 10⁹ + 1) células, uns 32 GB de `int`. O custo depende do **valor** de `W`, não de `n`. É o que se chama pseudopolinomial.
+
+</details>
 
 ### Exercícios
 
@@ -960,6 +1038,32 @@ Mais exemplos para rodar:
 
 - [`A281.c`](material/A281.c): DNA comparado com duas linhas de tabela
 - [`A282.c`](material/A282.c): Pedaço contíguo ou letras na ordem?
+
+### Confira
+
+1. Qual é o tamanho da LCS de `CASA` e `SACA`?
+
+<details><summary>Resposta</summary>
+
+É 2. `CA` e `SA` aparecem nas duas na mesma ordem. Nenhuma subsequência de 3 letras serve para as duas strings.
+
+</details>
+
+2. Na célula `(i, j)` as letras são diferentes, `c[i-1][j] = 3` e `c[i][j-1] = 5`. Quanto vale `c[i][j]`, e para onde vai a volta?
+
+<details><summary>Resposta</summary>
+
+Vale 5, o maior dos dois. A volta vai para a esquerda, que é a vizinha de onde o valor veio.
+
+</details>
+
+3. Duas strings de 5000 letras. Quantas células tem a tabela completa, e quantas bastam para saber só o tamanho da LCS?
+
+<details><summary>Resposta</summary>
+
+A tabela completa tem 5001 × 5001 = 25.010.001 células. Para o tamanho bastam duas linhas, 10.002 células. Para recuperar as letras é preciso a tabela inteira.
+
+</details>
 
 ### Exercícios
 
@@ -1246,6 +1350,32 @@ Mais exemplos para rodar:
 - [`A283.c`](material/A283.c): O corretor que sugere a palavra mais perto
 - [`A284.c`](material/A284.c): Letras trocadas de lugar contam como um erro só
 
+### Confira
+
+1. Qual é a distância de edição entre `GATO` e `PRATO`?
+
+<details><summary>Resposta</summary>
+
+É 2. Troque o G por P e insira um R depois dele. As letras `ATO` já coincidem.
+
+</details>
+
+2. Quanto valem `d[3][0]` e `d[0][4]`?
+
+<details><summary>Resposta</summary>
+
+Valem 3 e 4. Transformar 3 letras em nada pede 3 remoções, e transformar nada em 4 letras pede 4 inserções.
+
+</details>
+
+3. Um corretor só aceita sugestões a distância 3 no máximo. Ele precisa montar a tabela para `casa` e `paralelepipedo`?
+
+<details><summary>Resposta</summary>
+
+Não. Os tamanhos são 4 e 14, e a distância é pelo menos 10. Esse limite inferior já descarta a palavra, sem tabela.
+
+</details>
+
 ### Exercícios
 
 **Exercício E847** · ★☆☆
@@ -1508,6 +1638,32 @@ Mais exemplos para rodar:
 
 - [`A285.c`](material/A285.c): Diff palavra por palavra
 - [`A286.c`](material/A286.c): O diff que percebe uma linha só alterada
+
+### Confira
+
+1. A lista antiga é `pão, leite, ovo` e a nova é `pão, ovo, café`. O que o mini-diff imprime?
+
+<details><summary>Resposta</summary>
+
+Imprime `  pão`, `- leite`, `  ovo` e `+ café`, nessa ordem. A LCS é `pão, ovo`. O leite só está na antiga e o café só está na nova.
+
+</details>
+
+2. Duas listas de 3000 linhas cada. Quantos bytes tem a tabela de `int`, e onde ela deve ficar?
+
+<details><summary>Resposta</summary>
+
+Tem 3001 × 3001 × 4 = 36.024.004 bytes, uns 36 MB. Passa dos 8 MB da pilha, então vem de um `malloc`.
+
+</details>
+
+3. A tabela é um bloco único, com `m = 4` e `n = 6`. Em que posição do bloco fica a célula `(2, 3)`?
+
+<details><summary>Resposta</summary>
+
+Na posição 17. A largura é `w = n + 1 = 7`, e `i * w + j = 2 * 7 + 3 = 17`.
+
+</details>
 
 ### Exercícios
 

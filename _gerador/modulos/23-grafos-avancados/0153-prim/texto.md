@@ -172,3 +172,29 @@ descarta os itens velhos:
 O Dijkstra a partir do Poço ligaria o Beto direto ao Poço (6 m, contra 7 pela
 Ana) e gastaria **21 m**. O Prim gasta **18 m**. As árvores são diferentes
 porque as perguntas são diferentes.
+
+{{confira}}
+
+1. As ruas são A-B (4), A-C (1) e B-C (2). O Prim parte de A. Em que ordem as casas entram, e qual é o total?
+
+<details><summary>Resposta</summary>
+
+Entram A, C e B, e o total é 3. De A, o cano de 1 até C é o menor. Depois, o de 2 de C até B ganha do de 4 de A até B.
+
+</details>
+
+2. Na tabela do Prim, o item de 4 do B continua no heap depois de o B entrar pela rota de 2. O que acontece quando ele sai?
+
+<details><summary>Resposta</summary>
+
+Ele é descartado. O B já está na rede, e o teste `na_rede` joga o item velho fora sem somar nada ao total.
+
+</details>
+
+3. Ao tirar `v` do heap, com `dist[v] = 10`, o Prim e o Dijkstra olham um vizinho `w` ligado por um cano de 3. Que chave cada um põe no heap?
+
+<details><summary>Resposta</summary>
+
+O Prim põe 3, só o cano. O Dijkstra põe 13, a distância até `v` mais o cano.
+
+</details>

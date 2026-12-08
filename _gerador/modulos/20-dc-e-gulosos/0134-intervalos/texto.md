@@ -123,3 +123,29 @@ ordenação, o laço tem uma pergunta só. O caminho marcado mostra a Ana aceita
 recusado:
 
 {{fluxograma}}
+
+{{confira}}
+
+1. Os pedidos são `[9, 10)`, `[9, 12)`, `[10, 11)` e `[11, 13)`. Quantos o guloso aceita, e quais?
+
+<details><summary>Resposta</summary>
+
+Aceita 3: `[9, 10)`, `[10, 11)` e `[11, 13)`. Em ordem de fim, o `[9, 12)` começa antes de a quadra ficar livre, às 11h, e é recusado.
+
+</details>
+
+2. Os pedidos são A = `[0, 5)`, B = `[4, 6)` e C = `[5, 10)`. O que acontece com o critério "mais curto primeiro"?
+
+<details><summary>Resposta</summary>
+
+Aceita só o B, 1 pedido. O B é o mais curto, mas choca com A e com C. O ótimo é A e C, 2 pedidos, e o critério "termina primeiro" acha os dois.
+
+</details>
+
+3. Os pedidos já chegam ordenados pelo fim. Qual é o custo do restante do algoritmo?
+
+<details><summary>Resposta</summary>
+
+É O(n). A passada olha cada pedido uma vez, e o que custava O(n log n) era só a ordenação.
+
+</details>

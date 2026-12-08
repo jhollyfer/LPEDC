@@ -96,3 +96,29 @@ O código não sabe que errou. Só o contraexemplo mostra que 3 não é o mínim
 fluxograma não há volta a uma moeda maior:
 
 {{fluxograma}}
+
+{{confira}}
+
+1. O sistema de moedas é {1, 5, 12}. Qual é o resultado do guloso para um troco de 15, e qual é o mínimo?
+
+<details><summary>Resposta</summary>
+
+O guloso dá 12 + 1 + 1 + 1, quatro moedas. O mínimo é 5 + 5 + 5, três moedas. O sistema não é canônico.
+
+</details>
+
+2. Faça o troco guloso de R$ 0,67 com moedas de 50, 25, 10, 5 e 1 centavo. Quantas moedas saem?
+
+<details><summary>Resposta</summary>
+
+Saem 5: 50, 10, 5, 1 e 1. A moeda de 25 não cabe nos 67, e depois dos 50 sobram 17.
+
+</details>
+
+3. O vetor de moedas está `{1, 5, 10, 25}`, do menor para o maior, e o troco é de 30 centavos. O que o guloso devolve?
+
+<details><summary>Resposta</summary>
+
+Devolve 30 moedas de 1 centavo. A moeda de 1 cabe primeiro, e o guloso só funciona com o vetor do maior para o menor.
+
+</details>

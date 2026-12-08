@@ -64,7 +64,7 @@ representa o grupo.
 ---
 
 > [!NOTE]
-> Cada assunto tem três partes: **Conceito** (a explicação), **Exemplo** (um programa que compila sozinho: rode e compare com a saída no fim do código) e **Exercícios** (cada um é um arquivo em `material/` com o esqueleto e o espaço para a resposta; resoluções em `_respostas/22-arvores-avancadas/`).
+> Cada assunto tem estas partes: **Conceito** (a explicação), **Exemplo** (um programa que compila sozinho: rode e compare com a saída no fim do código), **Confira** (perguntas para aplicar a ideia num caso novo, com a resposta escondida) e **Exercícios** (cada um é um arquivo em `material/` com o esqueleto e o espaço para a resposta; resoluções em `_respostas/22-arvores-avancadas/`).
 
 ## 0144 · Árvores gerais: primeiro filho, próximo irmão
 
@@ -212,6 +212,32 @@ Mais exemplos para rodar:
 
 - [`A287.c`](material/A287.c): O sumário numerado da apostila
 - [`A288.c`](material/A288.c): A família vista como árvore binária
+
+### Confira
+
+1. No orçamento da reforma, para onde apontam `filho` e `irmao` do nó banheiro?
+
+<details><summary>Resposta</summary>
+
+O `filho` aponta para o box, o primeiro filho do banheiro. O `irmao` aponta para a pintura, o próximo filho da reforma.
+
+</details>
+
+2. Quantos ponteiros se seguem, a partir de um nó, para chegar ao sétimo filho dele?
+
+<details><summary>Resposta</summary>
+
+São 7: um `filho` e depois 6 `irmao`. O vetor de filhos chegava direto pelo índice, e esse é o custo da lista.
+
+</details>
+
+3. A raiz tem um filho `a`, e `a` tem três filhos folhas, `b`, `c` e `d`. Qual é a altura em níveis, e quanto dá a fórmula errada `1 + maior(altura(filho), altura(irmao))`?
+
+<details><summary>Resposta</summary>
+
+A altura certa é 3. A fórmula errada dá 5, porque conta cada irmão como um andar: `d` vale 1, `c` vale 2, `b` vale 3, `a` vale 4 e a raiz vale 5.
+
+</details>
 
 ### Exercícios
 
@@ -526,6 +552,32 @@ Mais exemplos para rodar:
 - [`A289.c`](material/A289.c): Mil chaves em ordem, mil ao contrário
 - [`A290.c`](material/A290.c): A árvore 2-3 escondida na rubro-negra
 
+### Confira
+
+1. Numa LLRB vazia, entram 10, 20 e 30, nessa ordem. Como fica a árvore no fim?
+
+<details><summary>Resposta</summary>
+
+Fica o 20 na raiz, com 10 e 30 como filhos, todos pretos. O 20 entra à direita do 10 e gira para a esquerda. Com o 30, os dois filhos do 20 ficam vermelhos, a inversão de cores os pinta de preto, e a raiz volta a preto.
+
+</details>
+
+2. Uma LLRB tem 1023 nós. Qual é o limite de altura que a regra garante?
+
+<details><summary>Resposta</summary>
+
+A altura não passa de `2 · log₂(1024) = 20`. Por isso a busca olha no máximo uns 20 nós, e não até 1023.
+
+</details>
+
+3. Se o nó novo entrasse preto em vez de vermelho, qual regra quebraria?
+
+<details><summary>Resposta</summary>
+
+A da altura preta. O caminho que chega ao nó novo passaria a ter um link preto a mais que os outros. Entrando vermelho, ele só pode quebrar a regra dos dois vermelhos seguidos, e os consertos cuidam disso.
+
+</details>
+
 ### Exercícios
 
 **Exercício E865** · ★☆☆
@@ -808,6 +860,32 @@ Mais exemplos para rodar:
 - [`A291.c`](material/A291.c): Quantas idas ao disco
 - [`A292.c`](material/A292.c): As notas fiscais em ordem
 
+### Confira
+
+1. Com `t = 2`, a raiz é uma folha `[10 20 30]`, e chega a chave 15. Como fica a árvore?
+
+<details><summary>Resposta</summary>
+
+A raiz cheia se divide antes da inserção. O 20 sobe e vira a nova raiz, com os filhos `[10]` e `[30]`. Como 15 < 20, a chave entra em `[10]`, que vira `[10 15]`.
+
+</details>
+
+2. Com `t = 3`, quantas chaves e quantos filhos pode ter um nó interno que não é a raiz?
+
+<details><summary>Resposta</summary>
+
+De 2 a 5 chaves, e de 3 a 6 filhos. O mínimo é `t - 1 = 2` chaves, e o máximo é `2t - 1 = 5`. Com `k` chaves, o nó tem `k + 1` filhos.
+
+</details>
+
+3. Em que situação a altura de uma árvore B aumenta?
+
+<details><summary>Resposta</summary>
+
+Só quando a raiz está cheia e se divide. A chave do meio vira uma raiz nova acima das duas metades, e todas as folhas descem um nível juntas.
+
+</details>
+
 ### Exercícios
 
 **Exercício E871** · ★☆☆
@@ -1042,6 +1120,32 @@ Mais exemplos para rodar:
 
 - [`A293.c`](material/A293.c): Quanto custa uma trie
 - [`A294.c`](material/A294.c): A trie ordena e acha o prefixo comum
+
+### Confira
+
+1. A trie guarda `sol` e `solar`. A busca por `sola` devolve verdadeiro ou falso?
+
+<details><summary>Resposta</summary>
+
+Devolve falso. O nó de `sola` existe, porque `solar` passa por ele, mas o `fim` dele é falso.
+
+</details>
+
+2. A trie guarda `sol`, `solar`, `soldado` e `sapo`. O que o autocompletar imprime para o prefixo `sol`, e em que ordem?
+
+<details><summary>Resposta</summary>
+
+Imprime `sol`, `solar` e `soldado`, nessa ordem. Os filhos são visitados de `a` a `z`, e o `sapo` fica fora da subárvore de `sol`.
+
+</details>
+
+3. O que acontece ao inserir `Sol`, com `S` maiúsculo, numa trie com `filho[c - 'a']`?
+
+<details><summary>Resposta</summary>
+
+O índice é `'S' - 'a'`, que vale -14. Isso lê e escreve fora do vetor `filho`. A trie só aceita letras de `'a'` a `'z'`.
+
+</details>
 
 ### Exercícios
 
@@ -1330,6 +1434,32 @@ Mais exemplos para rodar:
 - [`A295.c`](material/A295.c): Sem os dois truques, a árvore vira lista
 - [`A296.c`](material/A296.c): As ilhas do mapa
 
+### Confira
+
+1. Cinco elementos, 0 a 4. Chamam-se `une(0, 1)`, `une(2, 3)` e `une(1, 3)`, e no empate a raiz de `a` continua raiz. Quais são `pai[1]`, `pai[3]` e `pai[2]` no fim?
+
+<details><summary>Resposta</summary>
+
+São `pai[1] = 0`, `pai[3] = 2` e `pai[2] = 0`. As duas primeiras uniões penduram o 1 no 0 e o 3 no 2. A terceira junta as raízes 0 e 2, com grupos de 2 cada, e a raiz 0 fica.
+
+</details>
+
+2. No mesmo caso, o teste `pai[1] == pai[3]` acusa grupos diferentes. Está certo?
+
+<details><summary>Resposta</summary>
+
+Não. O 1 e o 3 estão no mesmo grupo, mas `pai[1]` é 0 e `pai[3]` é 2. O teste certo é `acha(1) == acha(3)`, que devolve 0 nos dois.
+
+</details>
+
+3. Um grupo de 5 elementos se une a um de 3. Quem fica como raiz, e quanto vale `tam` nela?
+
+<details><summary>Resposta</summary>
+
+Fica a raiz do grupo de 5, e `tam` dela passa a 8. A raiz do grupo menor vai para baixo, e só o `tam` da raiz vale.
+
+</details>
+
 ### Exercícios
 
 **Exercício E883** · ★☆☆
@@ -1599,6 +1729,32 @@ Mais exemplos para rodar:
 
 - [`A297.c`](material/A297.c): Trie, hash e BST no mesmo dicionário
 - [`A298.c`](material/A298.c): O corretor que aprende palavras novas
+
+### Confira
+
+1. Para uma palavra errada de 4 letras, quantos candidatos o corretor gera, com 26 letras?
+
+<details><summary>Resposta</summary>
+
+Gera 237. São 4 remoções, 3 trocas de vizinhas, 4 × 25 = 100 trocas de letra e 5 × 26 = 130 inserções.
+
+</details>
+
+2. Você quer listar todas as palavras do dicionário que começam com `cas`. A tabela hash serve?
+
+<details><summary>Resposta</summary>
+
+Não. A hash calcula a posição de uma palavra inteira e não guarda relação entre prefixos. A trie desce até o nó de `cas` e percorre a subárvore.
+
+</details>
+
+3. O que `cor_proxima` extrai do texto `Árvore`?
+
+<details><summary>Resposta</summary>
+
+Extrai `rvore`. A maiúscula e o `Á`, que ocupa dois bytes em UTF-8, viram separadores, e só as letras de `'a'` a `'z'` ficam.
+
+</details>
 
 ### Exercícios
 

@@ -72,7 +72,7 @@ Três convenções valem para o módulo:
 ---
 
 > [!NOTE]
-> Cada assunto tem três partes: **Conceito** (a explicação), **Exemplo** (um programa que compila sozinho: rode e compare com a saída no fim do código) e **Exercícios** (cada um é um arquivo em `material/` com o esqueleto e o espaço para a resposta; resoluções em `_respostas/23-grafos-avancados/`).
+> Cada assunto tem estas partes: **Conceito** (a explicação), **Exemplo** (um programa que compila sozinho: rode e compare com a saída no fim do código), **Confira** (perguntas para aplicar a ideia num caso novo, com a resposta escondida) e **Exercícios** (cada um é um arquivo em `material/` com o esqueleto e o espaço para a resposta; resoluções em `_respostas/23-grafos-avancados/`).
 
 ## 0150 · Componentes e ciclos
 
@@ -253,6 +253,32 @@ Mais exemplos para rodar:
 
 - [`A299.c`](material/A299.c): O laço de cabos na rede do escritório
 - [`A300.c`](material/A300.c): Grupos de corrida que se juntam
+
+### Confira
+
+1. O grafo dirigido tem as setas `a -> b`, `b -> c` e `a -> c`. A DFS a partir de `a` acusa ciclo?
+
+<details><summary>Resposta</summary>
+
+Não. Quando `a` olha `c` pela segunda vez, `c` já está preto, e uma seta para um preto leva a algo resolvido. Dois caminhos que se encontram não são ciclo.
+
+</details>
+
+2. As setas são `1 -> 2`, `2 -> 3` e `3 -> 1`. Em que momento a DFS a partir do 1 acusa o ciclo?
+
+<details><summary>Resposta</summary>
+
+Quando o 3 olha a seta para o 1. Nesse momento o 1 está cinza, ainda na pilha, e uma seta para um cinza é uma aresta de retorno.
+
+</details>
+
+3. Um grafo não dirigido tem 6 vértices (0 a 5) e as arestas 0-1, 1-2 e 3-4. Quantos componentes conexos ele tem?
+
+<details><summary>Resposta</summary>
+
+Tem 3: `{0, 1, 2}`, `{3, 4}` e `{5}`. O laço externo começa uma DFS nova em 0, em 3 e em 5.
+
+</details>
 
 ### Exercícios
 
@@ -488,6 +514,32 @@ Mais exemplos para rodar:
 
 - [`A301.c`](material/A301.c): Ordem de compilação pela DFS
 - [`A302.c`](material/A302.c): Quantos semestres até o TCC
+
+### Confira
+
+1. As regras são `a -> b`, `a -> c`, `b -> d` e `c -> d`. Qual ordem o Kahn produz, se quem tem grau 0 entra na fila pelo índice?
+
+<details><summary>Resposta</summary>
+
+Produz `a, b, c, d`. Só o `a` tem grau 0. Quando ele sai, `b` e `c` ficam livres, e o `d` só fica livre depois dos dois. A ordem `a, c, b, d` também seria correta.
+
+</details>
+
+2. As regras são `x -> y`, `y -> z` e `z -> y`. O que o Kahn faz, e como ele avisa o problema?
+
+<details><summary>Resposta</summary>
+
+Ele escreve só o `x`. O `y` espera o `z` e o `z` espera o `y`, então nenhum chega a grau 0. A lista fica com 1 vértice, menos que V = 3, e isso indica ciclo.
+
+</details>
+
+3. Com as regras `a -> b` e `a -> c`, a DFS termina os vértices na ordem `b`, `c`, `a`. Qual é a ordenação topológica?
+
+<details><summary>Resposta</summary>
+
+É `a, c, b`. Basta ler a ordem de término de trás para a frente, e o `a` vem antes de tudo o que depende dele.
+
+</details>
 
 ### Exercícios
 
@@ -780,6 +832,32 @@ Mais exemplos para rodar:
 - [`A303.c`](material/A303.c): Kruskal parado no meio: três regiões de entrega
 - [`A304.c`](material/A304.c): A árvore de MAIOR soma: o melhor sinal do Wi-Fi mesh
 
+### Confira
+
+1. As arestas são A-B (1), B-C (2), A-C (3), C-D (4) e B-D (5). Quais o Kruskal aceita, e qual é o custo total?
+
+<details><summary>Resposta</summary>
+
+Aceita A-B, B-C e C-D, com custo 1 + 2 + 4 = 7. A-C é recusada, porque A e C já estão ligados por B. Com 3 arestas para 4 vértices, ele para.
+
+</details>
+
+2. Um grafo completo tem 10 vértices. Quantas arestas ele tem, e quantas tem a árvore geradora?
+
+<details><summary>Resposta</summary>
+
+O grafo tem 45 arestas, que é 10 · 9 / 2. A árvore tem V - 1 = 9.
+
+</details>
+
+3. Duas arestas custam 2.000.000.000 e -2.000.000.000. O que dá errado se a comparação do `qsort` devolve `x->custo - y->custo`?
+
+<details><summary>Resposta</summary>
+
+A diferença é 4.000.000.000, que estoura o `int`. O sinal sai trocado, e a ordem fica errada. Use `(x->custo > y->custo) - (x->custo < y->custo)`.
+
+</details>
+
 ### Exercícios
 
 **Exercício E907** · ★☆☆
@@ -1070,6 +1148,32 @@ Mais exemplos para rodar:
 - [`A305.c`](material/A305.c): Prim sem heap: fiação dos postes de um loteamento
 - [`A306.c`](material/A306.c): Prim e Dijkstra: a mesma função, uma linha diferente
 
+### Confira
+
+1. As ruas são A-B (4), A-C (1) e B-C (2). O Prim parte de A. Em que ordem as casas entram, e qual é o total?
+
+<details><summary>Resposta</summary>
+
+Entram A, C e B, e o total é 3. De A, o cano de 1 até C é o menor. Depois, o de 2 de C até B ganha do de 4 de A até B.
+
+</details>
+
+2. Na tabela do Prim, o item de 4 do B continua no heap depois de o B entrar pela rota de 2. O que acontece quando ele sai?
+
+<details><summary>Resposta</summary>
+
+Ele é descartado. O B já está na rede, e o teste `na_rede` joga o item velho fora sem somar nada ao total.
+
+</details>
+
+3. Ao tirar `v` do heap, com `dist[v] = 10`, o Prim e o Dijkstra olham um vizinho `w` ligado por um cano de 3. Que chave cada um põe no heap?
+
+<details><summary>Resposta</summary>
+
+O Prim põe 3, só o cano. O Dijkstra põe 13, a distância até `v` mais o cano.
+
+</details>
+
 ### Exercícios
 
 **Exercício E913** · ★☆☆
@@ -1351,6 +1455,32 @@ Mais exemplos para rodar:
 - [`A307.c`](material/A307.c): Ciclo negativo no câmbio: dinheiro que se multiplica
 - [`A308.c`](material/A308.c): A ordem da lista muda o número de rodadas
 
+### Confira
+
+1. Ao relaxar `u -> v` de custo -3, com `dist[u] = 5` e `dist[v] = 4`, o que acontece?
+
+<details><summary>Resposta</summary>
+
+O `dist[v]` passa a 2, porque 5 + (-3) = 2 é menor que 4. O `anterior[v]` passa a ser `u`.
+
+</details>
+
+2. As arestas são `a -> b` (1), `b -> c` (-2) e `c -> a` (0), com origem em `a`. O que o Bellman-Ford informa?
+
+<details><summary>Resposta</summary>
+
+Informa um ciclo negativo. A volta custa 1 - 2 + 0 = -1, e cada volta nova baixa as distâncias. A rodada extra ainda encontra uma aresta que melhora um valor.
+
+</details>
+
+3. Um grafo tem 100 vértices e 300 arestas. Quantos relaxamentos o Bellman-Ford faz, no máximo, antes da rodada extra?
+
+<details><summary>Resposta</summary>
+
+Faz no máximo 29.700. São V - 1 = 99 rodadas de 300 arestas. A rodada extra soma mais 300.
+
+</details>
+
 ### Exercícios
 
 **Exercício E919** · ★☆☆
@@ -1605,6 +1735,32 @@ Mais exemplos para rodar:
 
 - [`A309.c`](material/A309.c): Floyd-Warshall com rota: o mapa do metrô
 - [`A310.c`](material/A310.c): Fecho transitivo: de qual terminal dá para chegar em qual
+
+### Confira
+
+1. As ruas são A -> B (3), B -> C (4) e A -> C (10). Quanto vale `d[A][C]` depois de liberar o B como passagem?
+
+<details><summary>Resposta</summary>
+
+Vale 7. O caminho por B custa 3 + 4 = 7, menos que a rua direta de 10.
+
+</details>
+
+2. Quantos passos tem o Floyd-Warshall para 200 bairros?
+
+<details><summary>Resposta</summary>
+
+Tem 200³ = 8.000.000 de passos. O custo é O(V³), e dobrar V multiplica o tempo por 8.
+
+</details>
+
+3. O grafo tem só as ruas 0 -> 1 e 1 -> 2. Na versão booleana, com `&&` e `||`, `d[0][2]` fica verdadeiro ou falso?
+
+<details><summary>Resposta</summary>
+
+Fica verdadeiro. Na rodada do vértice 1, `d[0][1] && d[1][2]` é verdadeiro, e o vértice 2 passa a ser alcançável a partir do 0.
+
+</details>
 
 ### Exercícios
 
@@ -1899,6 +2055,32 @@ Mais exemplos para rodar:
 
 - [`A311.c`](material/A311.c): O planejador escolhe: Dijkstra ou Bellman-Ford
 - [`A312.c`](material/A312.c): Instalar só o necessário, na ordem certa
+
+### Confira
+
+1. A grade tem os pré-requisitos A -> C, B -> C e C -> D. Em quantos semestres o calouro se forma, e o que cursa em cada um?
+
+<details><summary>Resposta</summary>
+
+Em 3 semestres: A e B no primeiro, C no segundo e D no terceiro. O Kahn por rodadas tira, em cada rodada, todas as disciplinas livres.
+
+</details>
+
+2. Uma empresa quer ligar 8 prédios com o menor total de cabo, e os trechos possíveis têm custos diferentes. Que algoritmo serve, e quantos trechos ele escolhe?
+
+<details><summary>Resposta</summary>
+
+Kruskal ou Prim, que montam a árvore geradora mínima. Eles escolhem V - 1 = 7 trechos. Não é um problema de caminho mínimo.
+
+</details>
+
+3. O Floyd-Warshall melhora `d[i][j]` passando por `k`. Quanto passa a valer `prox[i][j]`?
+
+<details><summary>Resposta</summary>
+
+Passa a valer `prox[i][k]`. O primeiro passo de `i` até `j` é o mesmo de `i` até `k`, porque o caminho novo passa por `k`.
+
+</details>
 
 ### Exercícios
 

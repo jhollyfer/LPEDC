@@ -170,3 +170,29 @@ Quando o Total olha o Frete, ele já está preto. Por isso não há alarme.
 
 O A299 faz o mesmo num grafo não dirigido. O A300 conta os grupos com o
 union-find (assunto 0148).
+
+{{confira}}
+
+1. O grafo dirigido tem as setas `a -> b`, `b -> c` e `a -> c`. A DFS a partir de `a` acusa ciclo?
+
+<details><summary>Resposta</summary>
+
+Não. Quando `a` olha `c` pela segunda vez, `c` já está preto, e uma seta para um preto leva a algo resolvido. Dois caminhos que se encontram não são ciclo.
+
+</details>
+
+2. As setas são `1 -> 2`, `2 -> 3` e `3 -> 1`. Em que momento a DFS a partir do 1 acusa o ciclo?
+
+<details><summary>Resposta</summary>
+
+Quando o 3 olha a seta para o 1. Nesse momento o 1 está cinza, ainda na pilha, e uma seta para um cinza é uma aresta de retorno.
+
+</details>
+
+3. Um grafo não dirigido tem 6 vértices (0 a 5) e as arestas 0-1, 1-2 e 3-4. Quantos componentes conexos ele tem?
+
+<details><summary>Resposta</summary>
+
+Tem 3: `{0, 1, 2}`, `{3, 4}` e `{5}`. O laço externo começa uma DFS nova em 0, em 3 e em 5.
+
+</details>

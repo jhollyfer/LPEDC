@@ -165,3 +165,29 @@ Versão de baixo para cima, para 5 degraus. Cada linha usa as duas anteriores:
 | 5 | 3 | 5 | 8 |
 
 São 8 jeitos: 11111, 2111, 1211, 1121, 1112, 221, 212, 122.
+
+{{confira}}
+
+1. Subir 6 degraus de um em um ou de dois em dois. Quantos jeitos existem?
+
+<details><summary>Resposta</summary>
+
+Existem 13. A tabela é 1, 1, 2, 3, 5, 8, 13, e cada valor é a soma dos dois anteriores.
+
+</details>
+
+2. O número de combinações `C(n, k) = C(n-1, k-1) + C(n-1, k)` é calculado por recursão pura. A memoização ajuda?
+
+<details><summary>Resposta</summary>
+
+Ajuda. Os mesmos pares `(n, k)` aparecem várias vezes na recursão, e isso são subproblemas sobrepostos. Com `memo`, cada par é calculado uma vez, e são no máximo (n + 1) × (k + 1) pares.
+
+</details>
+
+3. A função `formas(50)` pode devolver `int`?
+
+<details><summary>Resposta</summary>
+
+Não. `formas(50)` vale 20.365.011.074, e o maior `int` é 2.147.483.647. Use `long long`. O `int` já falha em `formas(46)`.
+
+</details>

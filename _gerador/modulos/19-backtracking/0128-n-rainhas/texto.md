@@ -138,3 +138,29 @@ cortou a casa antes de qualquer chamada:
 | 2 | coluna 1 | livre: marca e desce |
 | 3 | colunas 0 a 3 | todas atacadas: volta; na linha 2, as colunas 2 e 3 também estão atacadas, e a linha 1 já tentou tudo: volta à linha 0 |
 | 0 | coluna 1 | livre: desce, e o caminho 3, 0, 2 fecha a solução 1 |
+
+{{confira}}
+
+1. Num tabuleiro 5 × 5, em que posições dos vetores `diag1` e `diag2` fica marcada a rainha da casa (2, 4)?
+
+<details><summary>Resposta</summary>
+
+Fica em `diag1[6]` e em `diag2[2]`. A conta é `l + c = 6` e `l - c + N - 1 = 2 - 4 + 4 = 2`. Os dois vetores têm `2N - 1 = 9` posições.
+
+</details>
+
+2. Num tabuleiro 5 × 5, a força bruta escolhe 5 casas entre 25, e a busca por linha escolhe uma coluna em cada linha. Quantas combinações cada uma examina, antes de qualquer poda?
+
+<details><summary>Resposta</summary>
+
+A força bruta examina 53.130 combinações. A busca por linha examina 5⁵ = 3125. A regra "uma rainha por linha" já descarta quase tudo, e a poda corta mais.
+
+</details>
+
+3. Num tabuleiro 3 × 3, a busca acha alguma solução? O que a função mostra no fim?
+
+<details><summary>Resposta</summary>
+
+Não acha. Em 3 × 3 não cabem 3 rainhas sem ataque. A busca esgota todas as tentativas e termina sem mostrar nenhuma solução.
+
+</details>
