@@ -35,7 +35,7 @@
 #define L 3
 #define C 5
 
-char lab[L][C + 1] = {"S.#..", "#.#.#", "...#F"};
+char lab[L][C + 1] = {"S.#..", "#.#.#", "....F"};
 
 bool anda(int l, int c) {
     if (l &lt; 0 || l &gt;= L || c &lt; 0 || c &gt;= C) {
@@ -63,8 +63,10 @@ int main(void) {
     return 0;
 }
 // Saída:
-// sem saída
-// S.#..  (marcas: *x#..)  ver o mapa depois da busca</pre><p>A DFS acha <b>um</b> caminho, não o mais curto: aqui, 13 passos contra 11. Para o menor, use a BFS do assunto 0110 (CORMEN et al., 2024, cap. 20). Num mapa de 1000 × 1000, a recursão pode chegar a um milhão de quadros, mais que os 8 MB de pilha do Linux; troque por uma pilha explícita.</p>
+// achou
+// **#..
+// #*#.#
+// .***F</pre><p>A DFS acha <b>um</b> caminho, não o mais curto: aqui, 13 passos contra 11. Para o menor, use a BFS do assunto 0110 (CORMEN et al., 2024, cap. 20). Num mapa de 1000 × 1000, a recursão pode chegar a um milhão de quadros, mais que os 8 MB de pilha do Linux; troque por uma pilha explícita.</p>
 </section>
 
 <section style="--c:var(--purple)"><div class="rot"><i>T</i>Termos</div>
