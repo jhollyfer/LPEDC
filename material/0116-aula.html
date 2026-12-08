@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>0116 · Análise amortizada · Aula</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Oxanium:wght@600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="aula.css">
+</head>
+<body>
+<main>
+<nav class="volta"><a href="../index.html#conteudo/17-analise-avancada#0116--análise-amortizada">← Assunto 0116 no guia</a></nav>
+<h1>Análise amortizada: o custo médio de uma sequência</h1>
+<p class="promessa">Você vai mostrar que inserir num vetor que dobra custa O(1) amortizado, e dizer o que isso promete e o que não promete.</p>
+
+<figure><svg viewBox="0 0 720 110" role="img" aria-label="O vetor que cresce tem inserções caras ocasionais, analisa-se a sequência inteira e o custo total dividido por n dá O(1) amortizado"><defs><marker id="m7l" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--line2)"/></marker><marker id="m7o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--out)"/></marker><marker id="m7b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--back)"/></marker><marker id="m7e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--err)"/></marker><marker id="m7g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--ok)"/></marker></defs><rect x="10" y="35" width="120" height="50" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="70.0" y="56.5" text-anchor="middle" font-size="13" fill="var(--ink)">Vetor que</text><text x="70.0" y="72.5" text-anchor="middle" font-size="13" fill="var(--ink)">cresce</text><rect x="155" y="35" width="120" height="50" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="215.0" y="56.5" text-anchor="middle" font-size="13" fill="var(--ink)">Inserção cara</text><text x="215.0" y="72.5" text-anchor="middle" font-size="13" fill="var(--ink)">(copia tudo)</text><rect x="300" y="35" width="120" height="50" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="360.0" y="56.5" text-anchor="middle" font-size="13" fill="var(--ink)">Sequência de</text><text x="360.0" y="72.5" text-anchor="middle" font-size="13" fill="var(--ink)">operações</text><rect x="445" y="35" width="120" height="50" rx="4" fill="var(--subtle)" stroke="var(--out)" stroke-width="3"/><text x="505.0" y="56.5" text-anchor="middle" font-size="13" fill="var(--ink)">Custo total</text><text x="505.0" y="72.5" text-anchor="middle" font-size="13" fill="var(--ink)">÷ n</text><rect x="590" y="35" width="120" height="50" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="650.0" y="56.5" text-anchor="middle" font-size="13" fill="var(--ink)">O(1)</text><text x="650.0" y="72.5" text-anchor="middle" font-size="13" fill="var(--ink)">amortizado</text><line x1="130" y1="60" x2="155" y2="60" stroke="var(--out)" stroke-width="2" marker-end="url(#m7o)"/><line x1="275" y1="60" x2="300" y2="60" stroke="var(--out)" stroke-width="2" marker-end="url(#m7o)"/><line x1="420" y1="60" x2="445" y2="60" stroke="var(--out)" stroke-width="2" marker-end="url(#m7o)"/><line x1="565" y1="60" x2="590" y2="60" stroke="var(--back)" stroke-width="2" marker-end="url(#m7b)"/></svg></figure>
+<section style="--c:var(--blue)"><div class="rot"><i>1</i>Cenário</div><h2>O histórico de Pix do app</h2>
+<p>O app do banco guarda o histórico de Pix num vetor que começa com 1 posição e dobra ao encher. Chegam 16 Pix. Inserir no fim custa uma escrita, até o vetor encher. Quando enche, você aloca um vetor maior e copia tudo.</p>
+</section>
+<section style="--c:var(--amber)"><div class="rot"><i>2</i>O que quebra</div><h2>Uma inserção cara não é a conta toda</h2>
+<p>A inserção 9 custa 9: 1 escrita e 8 cópias. Uma conta pessimista pega essa pior inserção e multiplica por 16: 144. O custo real das 16 inserções é 31. As inserções caras (2, 3, 5 e 9) não vêm em sequência: depois de uma cópia grande, vêm muitas baratas.</p><figure><svg viewBox="0 0 720 205" role="img" aria-label="Custo de cada uma das dezesseis inserções: picos nas inserções 2, 3, 5 e 9, e o total é 31"><defs><marker id="m8l" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--line2)"/></marker><marker id="m8o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--out)"/></marker><marker id="m8b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--back)"/></marker><marker id="m8e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--err)"/></marker><marker id="m8g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--ok)"/></marker></defs><rect x="24" y="136" width="32" height="14" rx="3" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="40.0" y="131" text-anchor="middle" class="mono" font-size="11" fill="var(--ink)">1</text><rect x="66" y="122" width="32" height="28" rx="3" fill="var(--err-bg)" stroke="var(--err)" stroke-width="2"/><text x="82.0" y="117" text-anchor="middle" class="mono" font-size="11" fill="var(--ink)">2</text><rect x="108" y="108" width="32" height="42" rx="3" fill="var(--err-bg)" stroke="var(--err)" stroke-width="2"/><text x="124.0" y="103" text-anchor="middle" class="mono" font-size="11" fill="var(--ink)">3</text><rect x="150" y="136" width="32" height="14" rx="3" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="166.0" y="131" text-anchor="middle" class="mono" font-size="11" fill="var(--ink)">1</text><rect x="192" y="80" width="32" height="70" rx="3" fill="var(--err-bg)" stroke="var(--err)" stroke-width="2"/><text x="208.0" y="75" text-anchor="middle" class="mono" font-size="11" fill="var(--ink)">5</text><rect x="234" y="136" width="32" height="14" rx="3" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="250.0" y="131" text-anchor="middle" class="mono" font-size="11" fill="var(--ink)">1</text><rect x="276" y="136" width="32" height="14" rx="3" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="292.0" y="131" text-anchor="middle" class="mono" font-size="11" fill="var(--ink)">1</text><rect x="318" y="136" width="32" height="14" rx="3" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="334.0" y="131" text-anchor="middle" class="mono" font-size="11" fill="var(--ink)">1</text><rect x="360" y="24" width="32" height="126" rx="3" fill="var(--err-bg)" stroke="var(--err)" stroke-width="2"/><text x="376.0" y="19" text-anchor="middle" class="mono" font-size="11" fill="var(--ink)">9</text><rect x="402" y="136" width="32" height="14" rx="3" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="418.0" y="131" text-anchor="middle" class="mono" font-size="11" fill="var(--ink)">1</text><rect x="444" y="136" width="32" height="14" rx="3" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="460.0" y="131" text-anchor="middle" class="mono" font-size="11" fill="var(--ink)">1</text><rect x="486" y="136" width="32" height="14" rx="3" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="502.0" y="131" text-anchor="middle" class="mono" font-size="11" fill="var(--ink)">1</text><rect x="528" y="136" width="32" height="14" rx="3" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="544.0" y="131" text-anchor="middle" class="mono" font-size="11" fill="var(--ink)">1</text><rect x="570" y="136" width="32" height="14" rx="3" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="586.0" y="131" text-anchor="middle" class="mono" font-size="11" fill="var(--ink)">1</text><rect x="612" y="136" width="32" height="14" rx="3" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="628.0" y="131" text-anchor="middle" class="mono" font-size="11" fill="var(--ink)">1</text><rect x="654" y="136" width="32" height="14" rx="3" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="670.0" y="131" text-anchor="middle" class="mono" font-size="11" fill="var(--ink)">1</text><text x="40" y="166" text-anchor="middle" class="mono" font-size="11" fill="var(--faint)">1</text><text x="82" y="166" text-anchor="middle" class="mono" font-size="11" fill="var(--faint)">2</text><text x="124" y="166" text-anchor="middle" class="mono" font-size="11" fill="var(--faint)">3</text><text x="166" y="166" text-anchor="middle" class="mono" font-size="11" fill="var(--faint)">4</text><text x="208" y="166" text-anchor="middle" class="mono" font-size="11" fill="var(--faint)">5</text><text x="250" y="166" text-anchor="middle" class="mono" font-size="11" fill="var(--faint)">6</text><text x="292" y="166" text-anchor="middle" class="mono" font-size="11" fill="var(--faint)">7</text><text x="334" y="166" text-anchor="middle" class="mono" font-size="11" fill="var(--faint)">8</text><text x="376" y="166" text-anchor="middle" class="mono" font-size="11" fill="var(--faint)">9</text><text x="418" y="166" text-anchor="middle" class="mono" font-size="11" fill="var(--faint)">10</text><text x="460" y="166" text-anchor="middle" class="mono" font-size="11" fill="var(--faint)">11</text><text x="502" y="166" text-anchor="middle" class="mono" font-size="11" fill="var(--faint)">12</text><text x="544" y="166" text-anchor="middle" class="mono" font-size="11" fill="var(--faint)">13</text><text x="586" y="166" text-anchor="middle" class="mono" font-size="11" fill="var(--faint)">14</text><text x="628" y="166" text-anchor="middle" class="mono" font-size="11" fill="var(--faint)">15</text><text x="670" y="166" text-anchor="middle" class="mono" font-size="11" fill="var(--faint)">16</text><text x="360" y="192" text-anchor="middle" font-size="13" fill="var(--err)">pior inserção: 9. Conta pessimista: 16 × 9 = 144. Total real: 31.</text></svg></figure>
+</section>
+<section style="--c:var(--purple)"><div class="rot"><i>3</i>Por que quebra</div><h2>O pior caso de uma operação não vale para todas</h2>
+<p>A conta pessimista supõe que toda inserção é a pior. Mas a cópia grande só acontece quando o vetor enche, e depois dela o vetor tem espaço de sobra. O custo de uma inserção depende do que as anteriores fizeram. Medir uma operação isolada erra, e é a sequência que precisa ser medida.</p>
+</section>
+<section style="--c:var(--green)"><div class="rot"><i>4</i>O nome</div><h2>Custo amortizado</h2>
+<p>A <b>análise amortizada</b> mede o custo de uma <b>sequência</b> de operações no pior caso e divide pelo número de operações. O resultado é o <b>custo amortizado</b> (CORMEN et al., 2024, cap. 16). É uma garantia sobre o total, sem sorteio: ela não é o caso médio. E não promete que cada operação seja rápida.</p><div class="chave"><b>Ideia-chave:</b> inserções baratas pagam adiantado pelas caras. Cada inserção paga 3 moedas: 1 pela escrita e 2 para o cofrinho.</div>
+</section>
+<section style="--c:var(--teal)"><div class="rot"><i>5</i>Como se resolve</div><h2>Três contas que chegam ao mesmo número</h2>
+<p>No <b>método agregado</b>, as cópias somam 1 + 2 + 4 + ..., menos que 2n, e as escritas somam n: o total é menor que 3n, então O(1) por inserção. No <b>método contábil</b>, quando a capacidade <code>c</code> enche, os <code>c/2</code> elementos novos guardaram 2 moedas cada, <code>c</code> no total, e isso paga as <code>c</code> cópias (SZWARCFITER; MARKENZON, 2010). No <b>método do potencial</b>, define-se Φ = 2n - capacidade, e o custo amortizado é o real mais a variação de Φ. Crescer por tamanho fixo (<code>cap + 10</code>) acaba com isso: 100.000 inserções fazem quase 500 milhões de cópias, contra 131.071 dobrando. Qualquer fator maior que 1 serve, e somar uma constante não. Com <code>realloc</code>, guarde o resultado num ponteiro separado e confira <code>NULL</code>.</p><figure><svg viewBox="0 0 720 215" role="img" aria-label="Saldo do cofrinho depois de cada inserção: cai nas inserções 2, 3, 5 e 9 e nunca fica negativo"><defs><marker id="m9l" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--line2)"/></marker><marker id="m9o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--out)"/></marker><marker id="m9b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--back)"/></marker><marker id="m9e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--err)"/></marker><marker id="m9g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--ok)"/></marker></defs><rect x="24" y="144" width="32" height="16" rx="3" fill="var(--ok-bg)" stroke="var(--ok)" stroke-width="2"/><text x="40.0" y="139" text-anchor="middle" class="mono" font-size="11" fill="var(--ink)">2</text><rect x="66" y="136" width="32" height="24" rx="3" fill="var(--err-bg)" stroke="var(--err)" stroke-width="2"/><text x="82.0" y="131" text-anchor="middle" class="mono" font-size="11" fill="var(--ink)">3</text><rect x="108" y="136" width="32" height="24" rx="3" fill="var(--err-bg)" stroke="var(--err)" stroke-width="2"/><text x="124.0" y="131" text-anchor="middle" class="mono" font-size="11" fill="var(--ink)">3</text><rect x="150" y="120" width="32" height="40" rx="3" fill="var(--ok-bg)" stroke="var(--ok)" stroke-width="2"/><text x="166.0" y="115" text-anchor="middle" class="mono" font-size="11" fill="var(--ink)">5</text><rect x="192" y="136" width="32" height="24" rx="3" fill="var(--err-bg)" stroke="var(--err)" stroke-width="2"/><text x="208.0" y="131" text-anchor="middle" class="mono" font-size="11" fill="var(--ink)">3</text><rect x="234" y="120" width="32" height="40" rx="3" fill="var(--ok-bg)" stroke="var(--ok)" stroke-width="2"/><text x="250.0" y="115" text-anchor="middle" class="mono" font-size="11" fill="var(--ink)">5</text><rect x="276" y="104" width="32" height="56" rx="3" fill="var(--ok-bg)" stroke="var(--ok)" stroke-width="2"/><text x="292.0" y="99" text-anchor="middle" class="mono" font-size="11" fill="var(--ink)">7</text><rect x="318" y="88" width="32" height="72" rx="3" fill="var(--ok-bg)" stroke="var(--ok)" stroke-width="2"/><text x="334.0" y="83" text-anchor="middle" class="mono" font-size="11" fill="var(--ink)">9</text><rect x="360" y="136" width="32" height="24" rx="3" fill="var(--err-bg)" stroke="var(--err)" stroke-width="2"/><text x="376.0" y="131" text-anchor="middle" class="mono" font-size="11" fill="var(--ink)">3</text><rect x="402" y="120" width="32" height="40" rx="3" fill="var(--ok-bg)" stroke="var(--ok)" stroke-width="2"/><text x="418.0" y="115" text-anchor="middle" class="mono" font-size="11" fill="var(--ink)">5</text><rect x="444" y="104" width="32" height="56" rx="3" fill="var(--ok-bg)" stroke="var(--ok)" stroke-width="2"/><text x="460.0" y="99" text-anchor="middle" class="mono" font-size="11" fill="var(--ink)">7</text><rect x="486" y="88" width="32" height="72" rx="3" fill="var(--ok-bg)" stroke="var(--ok)" stroke-width="2"/><text x="502.0" y="83" text-anchor="middle" class="mono" font-size="11" fill="var(--ink)">9</text><rect x="528" y="72" width="32" height="88" rx="3" fill="var(--ok-bg)" stroke="var(--ok)" stroke-width="2"/><text x="544.0" y="67" text-anchor="middle" class="mono" font-size="11" fill="var(--ink)">11</text><rect x="570" y="56" width="32" height="104" rx="3" fill="var(--ok-bg)" stroke="var(--ok)" stroke-width="2"/><text x="586.0" y="51" text-anchor="middle" class="mono" font-size="11" fill="var(--ink)">13</text><rect x="612" y="40" width="32" height="120" rx="3" fill="var(--ok-bg)" stroke="var(--ok)" stroke-width="2"/><text x="628.0" y="35" text-anchor="middle" class="mono" font-size="11" fill="var(--ink)">15</text><rect x="654" y="24" width="32" height="136" rx="3" fill="var(--ok-bg)" stroke="var(--ok)" stroke-width="2"/><text x="670.0" y="19" text-anchor="middle" class="mono" font-size="11" fill="var(--ink)">17</text><text x="40" y="176" text-anchor="middle" class="mono" font-size="11" fill="var(--faint)">1</text><text x="82" y="176" text-anchor="middle" class="mono" font-size="11" fill="var(--faint)">2</text><text x="124" y="176" text-anchor="middle" class="mono" font-size="11" fill="var(--faint)">3</text><text x="166" y="176" text-anchor="middle" class="mono" font-size="11" fill="var(--faint)">4</text><text x="208" y="176" text-anchor="middle" class="mono" font-size="11" fill="var(--faint)">5</text><text x="250" y="176" text-anchor="middle" class="mono" font-size="11" fill="var(--faint)">6</text><text x="292" y="176" text-anchor="middle" class="mono" font-size="11" fill="var(--faint)">7</text><text x="334" y="176" text-anchor="middle" class="mono" font-size="11" fill="var(--faint)">8</text><text x="376" y="176" text-anchor="middle" class="mono" font-size="11" fill="var(--faint)">9</text><text x="418" y="176" text-anchor="middle" class="mono" font-size="11" fill="var(--faint)">10</text><text x="460" y="176" text-anchor="middle" class="mono" font-size="11" fill="var(--faint)">11</text><text x="502" y="176" text-anchor="middle" class="mono" font-size="11" fill="var(--faint)">12</text><text x="544" y="176" text-anchor="middle" class="mono" font-size="11" fill="var(--faint)">13</text><text x="586" y="176" text-anchor="middle" class="mono" font-size="11" fill="var(--faint)">14</text><text x="628" y="176" text-anchor="middle" class="mono" font-size="11" fill="var(--faint)">15</text><text x="670" y="176" text-anchor="middle" class="mono" font-size="11" fill="var(--faint)">16</text><text x="360" y="200" text-anchor="middle" font-size="12" fill="var(--ink)">cofrinho depois de cada Pix (3 moedas por inserção): cai nas mudanças e nunca fica negativo</text></svg></figure><pre><code>#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+#include &lt;string.h&gt;
+
+typedef struct {
+    int *dados;
+    int n, cap;
+    long copias;
+} Vetor;
+
+// insere no fim e devolve o custo: 1 escrita + as cópias, se precisou crescer
+int insere(Vetor *v, int x) {
+    int custo = 1;
+    if (v-&gt;n == v-&gt;cap) {
+        int *novo = malloc((size_t)(2 * v-&gt;cap) * sizeof(int));
+        if (novo == NULL) exit(1);
+        memcpy(novo, v-&gt;dados, (size_t)v-&gt;n * sizeof(int));
+        custo += v-&gt;n;                 // copiou n elementos
+        v-&gt;copias += v-&gt;n;
+        free(v-&gt;dados);
+        v-&gt;dados = novo;
+        v-&gt;cap *= 2;
+    }
+    v-&gt;dados[v-&gt;n++] = x;
+    return custo;
+}
+
+int main(void) {
+    Vetor v = {malloc(sizeof(int)), 0, 1, 0};
+    if (v.dados == NULL) return 1;
+    long total = 0;
+    printf("Pix  custo  cofrinho\n");
+    int cofre = 0;
+    for (int i = 1; i &lt;= 16; i++) {
+        int c = insere(&amp;v, i);
+        total += c;
+        cofre += 3 - c;                // cada inserção paga 3 moedas
+        printf("%3d %6d %9d\n", i, c, cofre);
+    }
+    printf("total: %ld para 16 inserções (%.2f por inserção)\n", total, total / 16.0);
+    free(v.dados);
+    return 0;
+}
+// Saída:
+// Pix  custo  cofrinho
+//   1      1         2
+//   2      2         3
+//   3      3         3
+//   4      1         5
+//   5      5         3
+//   6      1         5
+//   7      1         7
+//   8      1         9
+//   9      9         3
+//  10      1         5
+//  11      1         7
+//  12      1         9
+//  13      1        11
+//  14      1        13
+//  15      1        15
+//  16      1        17
+// total: 31 para 16 inserções (1.94 por inserção)</code></pre>
+</section>
+<section style="--c:var(--purple)"><div class="rot"><i>T</i>Termos</div>
+<dl class="termos"><dt>custo amortizado</dt><dd>custo médio por operação de uma sequência, no pior caso da sequência.</dd><dt>caso médio</dt><dd>média sobre entradas sorteadas; não é o mesmo que amortizado. <span class="evite">Evite: amortizado = médio</span></dd><dt>método agregado</dt><dd>soma o custo da sequência inteira e divide por n.</dd><dt>método contábil</dt><dd>cada operação paga um preço fixo; o excesso vai para um cofrinho.</dd><dt>potencial</dt><dd>função Φ do estado da estrutura; amortizado = real + variação de Φ.</dd></dl></section>
+<section style="--c:var(--amber)"><div class="rot"><i>?</i>Confira</div>
+<div class="check"><p>1. Um vetor começa com capacidade 1 e dobra ao encher. Para 16 inserções, quantos elementos são copiados no total?</p>
+<button data-certo>15</button><button>16</button><button>31</button>
+<div class="porque">As cópias são 1 + 2 + 4 + 8 = 15. Com as 16 escritas, o total é 31, menos de 3n.</div></div>
+<div class="check"><p>2. Um contador binário de 3 bits parte de 000 e soma 1 sete vezes. Quantos bits trocam no total?</p>
+<button data-certo>11</button><button>7</button><button>21</button>
+<div class="porque">Os bits que trocam em cada soma são 1, 2, 1, 3, 1, 2 e 1: total 11, menos de 2 × 7 = 14.</div></div>
+<div class="check"><p>3. Alguém diz: "a inserção é O(1) amortizado, então cada inserção leva tempo constante". Está certo?</p>
+<button data-certo>não: só o total é garantido, e uma inserção pode custar O(n)</button><button>sim, nenhuma inserção passa de O(1)</button><button>sim, mas só em média sorteada</button>
+<div class="porque">O amortizado vale para a sequência. Um sistema que não pode travar nem por um instante precisa de outra solução.</div></div>
+<div class="check"><p>4. O vetor cresce com <code>nova = cap + 10</code>. O que acontece com o custo amortizado?</p>
+<button data-certo>deixa de ser O(1)</button><button>continua O(1)</button><button>vira O(log n)</button>
+<div class="porque">As cópias passam a ser 10, 20, 30, ... e somam cerca de n²/20. Só um fator multiplicativo (1,5 ou 2) mantém O(1).</div></div>
+</section>
+<section style="--c:var(--sandc)"><div class="rot"><i>F</i>Fontes</div>
+<ul class="fontes"><li class="proxima">CORMEN et al., 2024, cap. 16.</li><li>SZWARCFITER; MARKENZON, 2010.</li><li>ROVAI, 2018.</li><li>CORTÉS, 2015.</li></ul></section>
+</main>
+<script src="aula.js"></script>
+</body>
+</html>

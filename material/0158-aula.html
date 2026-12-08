@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>0158 · KMP · Aula</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Oxanium:wght@600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="aula.css">
+</head>
+<body>
+<main>
+<nav class="volta"><a href="../index.html#conteudo/24-busca-de-padroes#0158--kmp">← Assunto 0158 no guia</a></nav>
+<h1>KMP: nunca voltar no texto</h1>
+<p class="promessa">Você vai saber usar a borda do padrão para não reler o texto depois de uma falha.</p>
+
+<figure><svg viewBox="0 0 720 130" role="img" aria-label="Mapa: senha na central, falha depois de casar, tabela pi de bordas, busca com k, O(n + m)"><defs><marker id="m-out-1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--out)"/></marker><marker id="m-back-1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--back)"/></marker><marker id="m-err-1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--err)"/></marker><marker id="m-ink-1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker><marker id="m-ok-1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--ok)"/></marker></defs><rect x="10" y="40" width="100" height="50" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="60.0" y="62" text-anchor="middle">Senha 12123</text><text x="60.0" y="78" text-anchor="middle">no teclado</text><line x1="110" y1="65" x2="140" y2="65" stroke="var(--out)" stroke-width="2" marker-end="url(#m-out-1)"/><rect x="140" y="40" width="100" height="50" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="190.0" y="62" text-anchor="middle">Falha depois</text><text x="190.0" y="78" text-anchor="middle">de casar k</text><line x1="240" y1="65" x2="270" y2="65" stroke="var(--out)" stroke-width="2" marker-end="url(#m-out-1)"/><rect x="270" y="40" width="170" height="50" rx="4" fill="var(--subtle)" stroke="var(--out)" stroke-width="3"/><text x="355.0" y="62" text-anchor="middle">Tabela π (bordas)</text><text x="355.0" y="78" text-anchor="middle">e busca com k</text><line x1="440" y1="65" x2="470" y2="65" stroke="var(--out)" stroke-width="2" marker-end="url(#m-out-1)"/><rect x="470" y="40" width="110" height="50" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="525.0" y="62" text-anchor="middle">Nunca volta</text><text x="525.0" y="78" text-anchor="middle">no texto</text><line x1="580" y1="65" x2="610" y2="65" stroke="var(--back)" stroke-width="2" marker-end="url(#m-back-1)"/><rect x="610" y="40" width="100" height="50" rx="4" fill="var(--sand-bg)" stroke="var(--sand-line)" stroke-width="1.2"/><text x="660.0" y="62" text-anchor="middle">Custo</text><text x="660.0" y="78" text-anchor="middle">O(n + m)</text></svg></figure>
+
+<section style="--c:var(--blue)"><div class="rot"><i>1</i>Cenário</div><h2>A senha da central de alarme</h2>
+<p>A central do alarme desarma quando a senha <code>12123</code> aparece no teclado. Ela não guarda o histórico das teclas. Só lembra quanto da senha já foi digitado. As teclas chegam: <code>1 2 1 2 1 2 3</code>.</p>
+</section>
+
+<section style="--c:var(--amber)"><div class="rot"><i>2</i>O que quebra</div><h2>Voltar e reler o que já foi lido</h2>
+<p>Pela força bruta, a central casa <code>1 2 1 2</code> e falha na quinta tecla: o <code>1</code> não é o <code>3</code> esperado. Ela volta no texto, testa o alinhamento seguinte e falha de novo na primeira comparação (<code>2</code> contra <code>1</code>). Só no alinhamento 2 a senha se completa. São 5 + 1 + 5 = 11 comparações, para 7 teclas. A central relê as teclas 2, 3 e 4, que já tinha lido.</p><figure><svg viewBox="0 0 720 190" role="img" aria-label="Força bruta com a senha 12123 no texto 1212123: falha no 5º caractere e volta"><defs><marker id="m-out-2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--out)"/></marker><marker id="m-back-2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--back)"/></marker><marker id="m-err-2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--err)"/></marker><marker id="m-ink-2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker><marker id="m-ok-2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--ok)"/></marker></defs><text x="20" y="20" text-anchor="start" fill="var(--muted)">texto</text><rect x="40" y="30" width="40" height="32" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="60.0" y="50" text-anchor="middle" class="mono">1</text><rect x="84" y="30" width="40" height="32" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="104.0" y="50" text-anchor="middle" class="mono">2</text><rect x="128" y="30" width="40" height="32" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="148.0" y="50" text-anchor="middle" class="mono">1</text><rect x="172" y="30" width="40" height="32" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="192.0" y="50" text-anchor="middle" class="mono">2</text><rect x="216" y="30" width="40" height="32" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="236.0" y="50" text-anchor="middle" class="mono">1</text><rect x="260" y="30" width="40" height="32" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="280.0" y="50" text-anchor="middle" class="mono">2</text><rect x="304" y="30" width="40" height="32" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="324.0" y="50" text-anchor="middle" class="mono">3</text><text x="20" y="105" text-anchor="start" class="mono">0</text><rect x="40" y="85" width="40" height="32" rx="4" fill="var(--ok-bg)" stroke="var(--ok)" stroke-width="1.2"/><text x="60.0" y="106" text-anchor="middle" class="mono">1</text><rect x="84" y="85" width="40" height="32" rx="4" fill="var(--ok-bg)" stroke="var(--ok)" stroke-width="1.2"/><text x="104.0" y="106" text-anchor="middle" class="mono">2</text><rect x="128" y="85" width="40" height="32" rx="4" fill="var(--ok-bg)" stroke="var(--ok)" stroke-width="1.2"/><text x="148.0" y="106" text-anchor="middle" class="mono">1</text><rect x="172" y="85" width="40" height="32" rx="4" fill="var(--ok-bg)" stroke="var(--ok)" stroke-width="1.2"/><text x="192.0" y="106" text-anchor="middle" class="mono">2</text><rect x="216" y="85" width="40" height="32" rx="4" fill="var(--err-bg)" stroke="var(--err)" stroke-width="1.2"/><text x="236.0" y="106" text-anchor="middle" class="mono">3</text><text x="300" y="105" text-anchor="start" fill="var(--err)">casa 4 letras, falha na 5ª</text><text x="20" y="160" text-anchor="start" class="mono">2</text><rect x="128" y="145" width="40" height="32" rx="4" fill="var(--ok-bg)" stroke="var(--ok)" stroke-width="1.2"/><text x="148.0" y="166" text-anchor="middle" class="mono">1</text><rect x="172" y="145" width="40" height="32" rx="4" fill="var(--ok-bg)" stroke="var(--ok)" stroke-width="1.2"/><text x="192.0" y="166" text-anchor="middle" class="mono">2</text><rect x="216" y="145" width="40" height="32" rx="4" fill="var(--ok-bg)" stroke="var(--ok)" stroke-width="1.2"/><text x="236.0" y="166" text-anchor="middle" class="mono">1</text><rect x="260" y="145" width="40" height="32" rx="4" fill="var(--ok-bg)" stroke="var(--ok)" stroke-width="1.2"/><text x="280.0" y="166" text-anchor="middle" class="mono">2</text><rect x="304" y="145" width="40" height="32" rx="4" fill="var(--ok-bg)" stroke="var(--ok)" stroke-width="1.2"/><text x="324.0" y="166" text-anchor="middle" class="mono">3</text><text x="400" y="165" text-anchor="start" fill="var(--ok)">se completa aqui</text><text x="300" y="138" text-anchor="start" fill="var(--err)">volta no texto e relê as teclas 2, 3 e 4</text></svg></figure>
+</section>
+
+<section style="--c:var(--purple)"><div class="rot"><i>3</i>Por que quebra</div><h2>As letras lidas já dizem muito</h2>
+<p>Se <code>k</code> letras já casaram e a próxima falhou, você sabe exatamente o que acabou de ler: as últimas <code>k</code> letras do texto são <code>padrao[0..k-1]</code>. Então "quanto do que li ainda serve?" depende só do padrão. Dá para responder antes de olhar o texto. Reler é desperdício, porque a resposta já existe.</p>
+</section>
+
+<section style="--c:var(--green)"><div class="rot"><i>4</i>O nome</div><h2>Borda, tabela π e KMP</h2>
+<p>Um <b>prefixo próprio</b> é um pedaço do começo da string que não é ela inteira. Um <b>sufixo</b> é um pedaço do fim. A <b>borda</b> é o maior prefixo próprio que também é sufixo (SZWARCFITER; MARKENZON, 2010). Em <code>1212</code> a borda é <code>12</code>. A <b>tabela π</b> guarda a borda de cada começo do padrão: <code>pi[j]</code> é o tamanho da borda de <code>padrao[0..j]</code>. Para <code>12123</code>, <code>pi = [0, 0, 1, 2, 0]</code>. O <b>KMP</b> (de Knuth, Morris e Pratt) nunca volta no texto e custa O(n + m) em qualquer caso (KNUTH; MORRIS; PRATT, 1977).</p>
+<div class="chave"><b>Ideia-chave:</b> depois de uma falha, o casamento não zera. Ele diminui para a borda, <code>k = pi[k - 1]</code>.</div>
+</section>
+
+<section style="--c:var(--teal)"><div class="rot"><i>5</i>Como se resolve</div><h2>A tabela e o laço com k</h2>
+<p>Com a tabela pronta, a busca guarda um único número, <code>k</code>, as letras do padrão já casadas. Para cada letra do texto (CORMEN et al., 2024, cap. 32): se a letra não é <code>padrao[k]</code> e <code>k &gt; 0</code>, faz <code>k = pi[k - 1]</code> e testa a mesma letra de novo (um <code>while</code>, não um <code>if</code>); se é <code>padrao[k]</code>, faz <code>k++</code>; se <code>k</code> chega a <code>m</code>, achou, e <code>k</code> volta para <code>pi[m - 1]</code>, para não perder as sobrepostas. Na senha, <code>pi[3] = 2</code>: o <code>12</code> do fim vale, <code>k</code> vira 2, e a central não releu nenhuma tecla.</p>
+<p>O <code>k</code> sobe no máximo 1 por letra do texto e cada recuo o diminui, então os recuos não passam das subidas. A busca faz no máximo <code>2n</code> comparações, e a tabela custa O(m).</p><figure><svg viewBox="0 0 720 150" role="img" aria-label="Tabela pi da senha 12123: bordas de tamanho 0, 0, 1, 2 e 0"><defs><marker id="m-out-3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--out)"/></marker><marker id="m-back-3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--back)"/></marker><marker id="m-err-3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--err)"/></marker><marker id="m-ink-3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker><marker id="m-ok-3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--ok)"/></marker></defs><text x="110" y="18" text-anchor="middle" class="mono">1</text><text x="220" y="18" text-anchor="middle" class="mono">12</text><text x="330" y="18" text-anchor="middle" class="mono">121</text><text x="440" y="18" text-anchor="middle" class="mono">1212</text><text x="550" y="18" text-anchor="middle" class="mono">12123</text><rect x="80" y="28" width="60" height="36" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="110.0" y="50" text-anchor="middle" class="mono">0</text><rect x="190" y="28" width="60" height="36" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="220.0" y="50" text-anchor="middle" class="mono">0</text><rect x="300" y="28" width="60" height="36" rx="4" fill="var(--ok-bg)" stroke="var(--ok)" stroke-width="1.2"/><text x="330.0" y="50" text-anchor="middle" class="mono">1</text><rect x="410" y="28" width="60" height="36" rx="4" fill="var(--ok-bg)" stroke="var(--ok)" stroke-width="1.2"/><text x="440.0" y="50" text-anchor="middle" class="mono">2</text><rect x="520" y="28" width="60" height="36" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="550.0" y="50" text-anchor="middle" class="mono">0</text><text x="110" y="92" text-anchor="middle">sem borda</text><text x="220" y="92" text-anchor="middle">sem borda</text><text x="330" y="92" text-anchor="middle">borda 1</text><text x="440" y="92" text-anchor="middle">borda 12</text><text x="550" y="92" text-anchor="middle">sem borda</text><text x="360" y="130" text-anchor="middle" fill="var(--muted)">pi[j] = tamanho da maior borda de p[0..j]</text></svg></figure><pre>#include &lt;stdio.h&gt;
+#include &lt;string.h&gt;
+
+int main(void) {
+    const char *texto = &quot;1212123&quot;, *p = &quot;12123&quot;;
+    int n = (int)strlen(texto), m = (int)strlen(p), pi[16];
+
+    pi[0] = 0;
+    for (int j = 1, k = 0; j &lt; m; j++) {       // tabela π: o padrão procura a si mesmo
+        while (k &gt; 0 &amp;&amp; p[j] != p[k]) k = pi[k - 1];
+        if (p[j] == p[k]) k++;
+        pi[j] = k;
+    }
+    printf(&quot;pi:&quot;);
+    for (int j = 0; j &lt; m; j++) printf(&quot; %d&quot;, pi[j]);
+    printf(&quot;\n&quot;);
+
+    int k = 0;                                  // letras do padrão já casadas
+    for (int i = 0; i &lt; n; i++) {               // o i nunca anda para trás
+        while (k &gt; 0 &amp;&amp; texto[i] != p[k]) k = pi[k - 1];
+        if (texto[i] == p[k]) k++;
+        if (k == m) {
+            printf(&quot;ocorrência em %d\n&quot;, i - m + 1);
+            k = pi[k - 1];                      // aceita ocorrências sobrepostas
+        }
+    }
+    return 0;
+}</pre>
+</section>
+
+<section style="--c:var(--purple)"><div class="rot"><i>T</i>Termos</div>
+<dl class="termos"><dt>prefixo próprio</dt><dd>pedaço do começo de uma string que não é ela inteira.</dd>
+<dt>sufixo</dt><dd>pedaço do fim de uma string.</dd>
+<dt>borda</dt><dd>maior prefixo próprio que também é sufixo.</dd>
+<dt>tabela π</dt><dd>vetor em que <code>pi[j]</code> é o tamanho da borda de <code>padrao[0..j]</code>. <span class="evite">Evite: "tabela de falhas" solta, sem dizer que guarda bordas.</span></dd>
+<dt><code>k</code></dt><dd>quantas letras do padrão já casaram.</dd>
+<dt>KMP</dt><dd>busca que nunca volta no texto, de custo O(n + m). <span class="evite">Evite: "busca inteligente".</span></dd>
+</dl></section>
+
+<section style="--c:var(--amber)"><div class="rot"><i>?</i>Confira</div>
+<div class="check"><p>1. Calcule a tabela π do padrão <code>abab</code>.</p>
+<button data-certo><code>[0, 0, 1, 2]</code></button><button><code>[0, 1, 2, 3]</code></button><button><code>[0, 0, 0, 0]</code></button>
+<div class="porque">Os pedaços são <code>a</code>, <code>ab</code>, <code>aba</code> e <code>abab</code>. As bordas são vazia, vazia, <code>a</code> e <code>ab</code>, de tamanhos 0, 0, 1 e 2.</div></div>
+<div class="check"><p>2. Com o padrão <code>abab</code>, a busca casou 3 letras (<code>k = 3</code>) e a próxima letra do texto é <code>a</code>. Quanto vale <code>k</code> no fim?</p>
+<button>4</button><button data-certo>1</button><button>0</button>
+<div class="porque">O <code>a</code> não é <code>padrao[3]</code>, que é <code>b</code>, então <code>k = pi[2] = 1</code>. Em <code>padrao[1]</code>, que é <code>b</code>, o <code>a</code> falha, e <code>k = pi[0] = 0</code>. Em <code>padrao[0]</code> ele casa, e <code>k</code> vira 1.</div></div>
+<div class="check"><p>3. Num texto de 500 letras, no máximo quantas comparações a fase de busca do KMP faz, sem contar a tabela?</p>
+<button>500</button><button data-certo>1000</button><button>250.000</button>
+<div class="porque">O <code>k</code> sobe no máximo 1 por letra, e os recuos nunca passam das subidas. Somando, são no máximo <code>2n = 1000</code>.</div></div>
+<div class="check"><p>4. Quando <code>k</code> chega a <code>m</code>, para onde ele vai, e por quê?</p>
+<button>para 0, porque o padrão acabou</button><button data-certo>para <code>pi[m - 1]</code>, para não perder as ocorrências sobrepostas</button><button>para <code>m + 1</code>, para seguir em frente</button>
+<div class="porque">A borda do padrão inteiro ainda pode ser o começo de outra ocorrência. Em <code>aa</code> no texto <code>aaa</code>, voltar a 0 perderia a ocorrência em 1.</div></div>
+</section>
+
+<section style="--c:var(--sandc)"><div class="rot"><i>F</i>Fontes</div>
+<ul class="fontes"><li class="proxima">KNUTH; MORRIS; PRATT, 1977.</li><li>CORMEN et al., 2024, cap. 32.</li><li>SZWARCFITER; MARKENZON, 2010.</li></ul></section>
+</main>
+<script src="aula.js"></script>
+</body>
+</html>

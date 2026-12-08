@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>0135 · Mochila fracionária · Aula</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Oxanium:wght@600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="aula.css">
+</head>
+<body>
+<main>
+<nav class="volta"><a href="../index.html#conteudo/20-dc-e-gulosos#0135--mochila-fracionária">← Assunto 0135 no guia</a></nav>
+<h1>Mochila fracionária: o que rende mais por quilo</h1>
+<p class="promessa">Você vai explicar por que ordenar pela razão valor por peso enche a mochila da melhor forma quando os itens podem ser partidos.</p>
+
+<figure><svg viewBox="0 0 720 110" role="img" aria-label="Mapa: sacos, razão valor por peso, ordenar, levar inteiro, fração"><defs><marker id="aO" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--out)"/></marker><marker id="aB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--back)"/></marker><marker id="aE" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--err)"/></marker><marker id="aM" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--muted)"/></marker></defs><rect x="2" y="30" width="118" height="48" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="61.0" y="50.5" text-anchor="middle" fill="var(--ink)">Sacos:</text><text x="61.0" y="66.5" text-anchor="middle" fill="var(--ink)">peso e preço</text><line x1="120" y1="54.0" x2="152" y2="54.0" stroke="var(--muted)" stroke-width="2" marker-end="url(#aM)"/><rect x="152" y="30" width="118" height="48" rx="4" fill="var(--subtle)" stroke="var(--out)" stroke-width="3"/><text x="211.0" y="50.5" text-anchor="middle" fill="var(--ink)">Razão:</text><text x="211.0" y="66.5" text-anchor="middle" fill="var(--ink)">valor / peso</text><line x1="270" y1="54.0" x2="302" y2="54.0" stroke="var(--muted)" stroke-width="2" marker-end="url(#aM)"/><rect x="302" y="30" width="118" height="48" rx="4" fill="var(--subtle)" stroke="var(--out)" stroke-width="3"/><text x="361.0" y="50.5" text-anchor="middle" fill="var(--ink)">Ordenar da maior</text><text x="361.0" y="66.5" text-anchor="middle" fill="var(--ink)">para a menor</text><line x1="420" y1="54.0" x2="452" y2="54.0" stroke="var(--muted)" stroke-width="2" marker-end="url(#aM)"/><rect x="452" y="30" width="118" height="48" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="511.0" y="50.5" text-anchor="middle" fill="var(--ink)">Levar inteiro</text><text x="511.0" y="66.5" text-anchor="middle" fill="var(--ink)">enquanto couber</text><line x1="570" y1="54.0" x2="602" y2="54.0" stroke="var(--muted)" stroke-width="2" marker-end="url(#aM)"/><rect x="602" y="30" width="118" height="48" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="661.0" y="50.5" text-anchor="middle" fill="var(--ink)">Fração do</text><text x="661.0" y="66.5" text-anchor="middle" fill="var(--ink)">último saco</text></svg></figure>
+<section style="--c:var(--blue)"><div class="rot"><i>1</i>Cenário</div><h2>A caminhonete do feirante</h2>
+<p>Um feirante leva 60 kg na caminhonete. Ele tem café, castanha, feijão, açafrão e arroz a granel, cada um num saco com peso e preço, e pode levar parte de um saco, porque grão se divide. Ele quer voltar da feira com o máximo de dinheiro.</p>
+</section>
+<section style="--c:var(--amber)"><div class="rot"><i>2</i>O que quebra</div><h2>Encher com o saco mais pesado rende pouco</h2>
+<p>Se ele levar primeiro o saco mais pesado, o arroz (40 kg, R$ 200), e depois o café (20 kg, R$ 600), a caçamba enche com R$ 800. Um critério que olha só o peso, ou só o preço do saco, ignora o que importa: quanto cada quilo rende.</p><figure><svg viewBox="0 0 720 110" role="img" aria-label="Levar o saco mais pesado primeiro enche a caçamba com R$ 800"><defs><marker id="aO" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--out)"/></marker><marker id="aB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--back)"/></marker><marker id="aE" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--err)"/></marker><marker id="aM" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--muted)"/></marker></defs><rect x="60" y="16" width="400" height="44" rx="4" fill="var(--err-bg)" stroke="var(--err)" stroke-width="2.5"/><text x="260.0" y="34.5" text-anchor="middle" fill="var(--ink)" font-size="11">arroz, 40 kg</text><text x="260.0" y="50.5" text-anchor="middle" fill="var(--ink)" font-size="11">R$ 200</text><rect x="460" y="16" width="200" height="44" rx="4" fill="var(--bg)" stroke="var(--line2)" stroke-width="1"/><text x="560.0" y="34.5" text-anchor="middle" fill="var(--faint)" font-size="11">café, 20 kg</text><text x="560.0" y="50.5" text-anchor="middle" fill="var(--faint)" font-size="11">R$ 600</text><text x="360" y="82" text-anchor="middle" fill="var(--err)" font-size="13">mais pesado primeiro: 60 kg cheios, mas só R$ 800</text><text x="360" y="102" text-anchor="middle" fill="var(--muted)" font-size="12">o saco mais pesado ocupa muito espaço para pouco dinheiro</text></svg></figure>
+</section>
+<section style="--c:var(--purple)"><div class="rot"><i>3</i>Por que quebra</div><h2>O recurso escasso é o espaço, não o item</h2>
+<p>A caçamba tem poucos quilos, e cada quilo deve ir para o produto que paga mais por quilo. O açafrão pode custar pouco por saco e mesmo assim render muito mais por quilo. Para comparar, você precisa de uma medida por unidade de espaço.</p>
+</section>
+<section style="--c:var(--green)"><div class="rot"><i>4</i>O nome</div><h2>Mochila fracionária e razão</h2>
+<p>Na <b>mochila fracionária</b> há uma capacidade W e n itens com peso e valor, e dá para levar qualquer <b>fração</b> de cada um, com valor proporcional. O objetivo é o maior valor sem passar de W (CORMEN et al., 2024, cap. 15). A medida é a <b>razão</b> <code>valor / peso</code>. Na <b>mochila 0/1</b>, cada item vai inteiro ou não vai, e o guloso pela razão pode errar.</p><div class="chave"><b>Ideia-chave:</b> leve primeiro o que paga mais por quilo, e no máximo um item fica partido: o último (ZIVIANI, 2010, cap. 2).</div>
+</section>
+<section style="--c:var(--teal)"><div class="rot"><i>5</i>Como se resolve</div><h2>Ordenar pela razão, levar inteiro, partir o último</h2>
+<p>Cada passo remove uma parte do problema: a razão compara itens de tamanhos diferentes; a ordenação, O(n log n), fixa quem entra primeiro; a passada, O(n), leva cada item inteiro enquanto couber e, no primeiro que não cabe, leva só a fração que completa o espaço. A prova é por troca: trocar 1 kg de feijão (R$ 9) por 1 kg de castanha (R$ 50) mantém o peso e ganha R$ 41 (KLEINBERG; TARDOS, 2006, cap. 4).</p><figure><svg viewBox="0 0 720 120" role="img" aria-label="Carga ótima da caminhonete: açafrão, castanha, café e dois terços do feijão"><defs><marker id="aO" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--out)"/></marker><marker id="aB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--back)"/></marker><marker id="aE" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--err)"/></marker><marker id="aM" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--muted)"/></marker></defs><rect x="60" y="14" width="50" height="44" rx="4" fill="var(--ok-bg)" stroke="var(--ok)" stroke-width="2"/><text x="85.0" y="32.5" text-anchor="middle" fill="var(--ink)" font-size="11">açafrão</text><text x="85.0" y="48.5" text-anchor="middle" fill="var(--ink)" font-size="11">5 kg</text><rect x="110" y="14" width="150" height="44" rx="4" fill="var(--ok-bg)" stroke="var(--ok)" stroke-width="2"/><text x="185.0" y="32.5" text-anchor="middle" fill="var(--ink)" font-size="11">castanha, 15 kg</text><text x="185.0" y="48.5" text-anchor="middle" fill="var(--ink)" font-size="11">R$ 750</text><rect x="260" y="14" width="200" height="44" rx="4" fill="var(--ok-bg)" stroke="var(--ok)" stroke-width="2"/><text x="360.0" y="32.5" text-anchor="middle" fill="var(--ink)" font-size="11">café, 20 kg</text><text x="360.0" y="48.5" text-anchor="middle" fill="var(--ink)" font-size="11">R$ 600</text><rect x="460" y="14" width="200" height="44" rx="4" fill="var(--subtle)" stroke="var(--back)" stroke-width="2.5"/><text x="560.0" y="32.5" text-anchor="middle" fill="var(--ink)" font-size="11">feijão, 20 de 30 kg</text><text x="560.0" y="48.5" text-anchor="middle" fill="var(--ink)" font-size="11">R$ 180</text><text x="360" y="86" text-anchor="middle" fill="var(--ink)" font-size="13">R$ 80/kg, R$ 50/kg, R$ 30/kg e R$ 9/kg: total R$ 1930, e o arroz fica de fora</text><text x="360" y="106" text-anchor="middle" fill="var(--muted)" font-size="12">o feijão é o único saco partido: dois terços dele</text></svg></figure><pre>#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+
+typedef struct {
+    const char *nome;
+    double peso, valor;      // kg e R$ do estoque inteiro
+} Produto;
+
+int por_razao(const void *a, const void *b) {
+    const Produto *x = a;
+    const Produto *y = b;
+    double rx = x-&gt;valor / x-&gt;peso;
+    double ry = y-&gt;valor / y-&gt;peso;
+    return (rx &lt; ry) - (rx &gt; ry);       // decrescente, sem (int)(ry - rx)
+}
+
+int main(void) {
+    Produto p[] = {
+        {"café", 20, 600}, {"castanha", 15, 750}, {"feijão", 30, 270},
+        {"açafrão", 5, 400}, {"arroz", 40, 200},
+    };
+    int n = 5;
+    double livre = 60, total = 0;
+    qsort(p, n, sizeof p[0], por_razao);
+    for (int i = 0; i &lt; n &amp;&amp; livre &gt; 0; i++) {
+        double leva = p[i].peso &lt;= livre ? p[i].peso : livre;
+        total += p[i].valor * (leva / p[i].peso);
+        livre -= leva;
+    }
+    printf("Total: R$ %.2f\n", total);
+    return 0;
+}
+// Saída: Total: R$ 1930.00</pre><p>Esse guloso só vale na versão fracionária. Com capacidade 10 e itens indivisíveis (6 kg, R$ 30), (5 kg, R$ 20) e (5 kg, R$ 20), ele leva o primeiro e faz R$ 30, mas os dois de 5 dão R$ 40. A mochila 0/1 se resolve com programação dinâmica (módulo 21) (CORMEN et al., 2024, cap. 15).</p>
+</section>
+
+<section style="--c:var(--purple)"><div class="rot"><i>T</i>Termos</div>
+<dl class="termos"><dt>mochila fracionária</dt><dd>problema de levar frações de itens, com capacidade W, para o maior valor.</dd>
+<dt>mochila 0/1</dt><dd>versão em que cada item vai inteiro ou não vai; o guloso pela razão pode errar.</dd>
+<dt>razão</dt><dd>valor por unidade de peso: <code>valor / peso</code>. <span class="evite">Evite: "preço" (é do saco inteiro).</span></dd>
+<dt>fração</dt><dd>parte de um item, com valor proporcional à parte levada.</dd>
+<dt>capacidade</dt><dd>o peso máximo que a mochila ou a caçamba aguenta.</dd>
+<dt>indivisível</dt><dd>item que não se parte; é o caso da mochila 0/1.</dd>
+</dl></section>
+
+<section style="--c:var(--amber)"><div class="rot"><i>?</i>Confira</div>
+<div class="check"><p>A caçamba leva 50 kg. Os sacos são A (10 kg, R$ 100), B (20 kg, R$ 160) e C (30 kg, R$ 150). Quanto o guloso carrega, e o que fica partido?</p>
+<button data-certo>R$ 360, e o saco C fica partido</button><button>R$ 410, e o saco A fica partido</button><button>R$ 260, sem nada partido</button>
+<div class="porque">As razões são 10, 8 e 5 por quilo. A e B vão inteiros (30 kg, R$ 260), e sobram 20 kg de C, que valem R$ 100.</div></div>
+<div class="check"><p>A capacidade é 50 e os itens são indivisíveis: (10 kg, R$ 60), (20 kg, R$ 100) e (30 kg, R$ 120). O guloso pela razão acha o melhor valor?</p>
+<button>Sim, R$ 220</button><button data-certo>Não: faz R$ 160, e o melhor é levar os dois últimos, R$ 220</button><button>Sim, R$ 160</button>
+<div class="porque">Ele leva os dois primeiros (R$ 160), e o terceiro não cabe nos 20 kg que sobram. Na mochila 0/1 é preciso programação dinâmica.</div></div>
+<div class="check"><p>Os sacos pesam 50 kg no total, e a caçamba aguenta 60. O que o guloso leva?</p>
+<button>Só os mais caros por quilo</button><button data-certo>Tudo inteiro, sem partir nenhum item</button><button>Metade de cada</button>
+<div class="porque">Como todos cabem, a ordem da razão não muda o valor total.</div></div>
+</section>
+
+<section style="--c:var(--sandc)"><div class="rot"><i>F</i>Fontes</div>
+<ul class="fontes"><li class="proxima">CORMEN et al., 2024, cap. 15.</li><li>KLEINBERG; TARDOS, 2006, cap. 4.</li><li>ZIVIANI, 2010, cap. 2.</li></ul></section>
+</main>
+<script src="aula.js"></script>
+</body>
+</html>

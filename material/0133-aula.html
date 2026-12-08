@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>0133 · Algoritmos gulosos · Aula</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Oxanium:wght@600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="aula.css">
+</head>
+<body>
+<main>
+<nav class="volta"><a href="../index.html#conteudo/20-dc-e-gulosos#0133--algoritmos-gulosos">← Assunto 0133 no guia</a></nav>
+<h1>Algoritmos gulosos: a melhor escolha agora</h1>
+<p class="promessa">Você vai explicar como o guloso monta a solução sem voltar atrás, quando ele acerta e por que um contraexemplo o derruba.</p>
+
+<figure><svg viewBox="0 0 720 110" role="img" aria-label="Mapa: problema, escolha gulosa, sem voltar atrás, propriedades, prova"><defs><marker id="aO" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--out)"/></marker><marker id="aB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--back)"/></marker><marker id="aE" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--err)"/></marker><marker id="aM" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--muted)"/></marker></defs><rect x="2" y="30" width="118" height="48" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="61.0" y="50.5" text-anchor="middle" fill="var(--ink)">Problema de</text><text x="61.0" y="66.5" text-anchor="middle" fill="var(--ink)">otimização</text><line x1="120" y1="54.0" x2="152" y2="54.0" stroke="var(--muted)" stroke-width="2" marker-end="url(#aM)"/><rect x="152" y="30" width="118" height="48" rx="4" fill="var(--subtle)" stroke="var(--out)" stroke-width="3"/><text x="211.0" y="50.5" text-anchor="middle" fill="var(--ink)">Escolha gulosa:</text><text x="211.0" y="66.5" text-anchor="middle" fill="var(--ink)">a melhor agora</text><line x1="270" y1="54.0" x2="302" y2="54.0" stroke="var(--muted)" stroke-width="2" marker-end="url(#aM)"/><rect x="302" y="30" width="118" height="48" rx="4" fill="var(--subtle)" stroke="var(--out)" stroke-width="3"/><text x="361.0" y="50.5" text-anchor="middle" fill="var(--ink)">Nunca volta</text><text x="361.0" y="66.5" text-anchor="middle" fill="var(--ink)">atrás</text><line x1="420" y1="54.0" x2="452" y2="54.0" stroke="var(--muted)" stroke-width="2" marker-end="url(#aM)"/><rect x="452" y="30" width="118" height="48" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="511.0" y="50.5" text-anchor="middle" fill="var(--ink)">Escolha gulosa +</text><text x="511.0" y="66.5" text-anchor="middle" fill="var(--ink)">subestrutura ótima</text><line x1="570" y1="54.0" x2="602" y2="54.0" stroke="var(--muted)" stroke-width="2" marker-end="url(#aM)"/><rect x="602" y="30" width="118" height="48" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="661.0" y="50.5" text-anchor="middle" fill="var(--ink)">Prova por troca</text><text x="661.0" y="66.5" text-anchor="middle" fill="var(--ink)">ou contraexemplo</text></svg></figure>
+<section style="--c:var(--blue)"><div class="rot"><i>1</i>Cenário</div><h2>O troco na padaria</h2>
+<p>O pão deu R$ 3,10 e você pagou com uma nota de 5. O caixa devolve R$ 1,90 com o menor número de moedas. Ninguém testa todas as combinações. Ele pega a maior moeda que cabe no que falta, depois a maior que cabe no resto: 100, 50, 25, 10 e 5 centavos. São cinco moedas, o mínimo possível.</p>
+</section>
+<section style="--c:var(--amber)"><div class="rot"><i>2</i>O que quebra</div><h2>No fliperama, a melhor escolha agora estraga o resto</h2>
+<p>Num fliperama com fichas de 1, 3 e 4 créditos, o troco de 6 créditos começa pela maior ficha que cabe, a de 4. Sobram 2, que só dá para pagar com 1 + 1. São três fichas. Mas 3 + 3 resolve com duas.</p><figure><svg viewBox="0 0 720 150" role="img" aria-label="Troco de 6 com fichas 1, 3 e 4: o guloso usa três fichas, e duas bastariam"><defs><marker id="aO" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--out)"/></marker><marker id="aB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--back)"/></marker><marker id="aE" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--err)"/></marker><marker id="aM" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--muted)"/></marker></defs><text x="10" y="40" text-anchor="start" fill="var(--ink)" font-size="12">guloso</text><rect x="90" y="20" width="100" height="36" rx="4" fill="var(--err-bg)" stroke="var(--err)" stroke-width="2.5"/><text x="140.0" y="42.5" text-anchor="middle" fill="var(--ink)" class="mono">ficha 4</text><rect x="200" y="20" width="100" height="36" rx="4" fill="var(--err-bg)" stroke="var(--err)" stroke-width="2.5"/><text x="250.0" y="42.5" text-anchor="middle" fill="var(--ink)" class="mono">ficha 1</text><rect x="310" y="20" width="100" height="36" rx="4" fill="var(--err-bg)" stroke="var(--err)" stroke-width="2.5"/><text x="360.0" y="42.5" text-anchor="middle" fill="var(--ink)" class="mono">ficha 1</text><text x="430" y="43" text-anchor="start" fill="var(--err)">3 fichas</text><text x="10" y="100" text-anchor="start" fill="var(--ink)" font-size="12">melhor</text><rect x="90" y="80" width="100" height="36" rx="4" fill="var(--ok-bg)" stroke="var(--ok)" stroke-width="2"/><text x="140.0" y="102.5" text-anchor="middle" fill="var(--ink)" class="mono">ficha 3</text><rect x="200" y="80" width="100" height="36" rx="4" fill="var(--ok-bg)" stroke="var(--ok)" stroke-width="2"/><text x="250.0" y="102.5" text-anchor="middle" fill="var(--ink)" class="mono">ficha 3</text><text x="320" y="103" text-anchor="start" fill="var(--ok)">2 fichas</text><text x="360" y="140" text-anchor="middle" fill="var(--muted)" font-size="13">troco de 6 créditos com fichas de 1, 3 e 4: o 4 parecia a melhor escolha</text></svg></figure>
+</section>
+<section style="--c:var(--purple)"><div class="rot"><i>3</i>Por que quebra</div><h2>O guloso não revê o que já escolheu</h2>
+<p>Uma escolha boa agora pode estragar o resto, e o guloso não percebe, porque nunca volta atrás. O código não sabe que errou. Só um contraexemplo mostra que três fichas não é o mínimo.</p>
+</section>
+<section style="--c:var(--green)"><div class="rot"><i>4</i>O nome</div><h2>Algoritmo guloso, escolha gulosa e subestrutura ótima</h2>
+<p>Um <b>algoritmo guloso</b> (<i>greedy</i>) monta a solução passo a passo, fazendo a cada passo a escolha que parece a melhor agora, e nunca volta atrás (CORMEN et al., 2024, cap. 15). Para saber se acerta, o Cormen pede duas propriedades. A <b>propriedade da escolha gulosa</b>: existe uma solução ótima que começa pela escolha do guloso. A <b>subestrutura ótima</b>: o que sobra é um problema menor do mesmo tipo, e a solução ótima do todo contém uma solução ótima dele. Um sistema de moedas em que o guloso sempre acha o mínimo é <b>canônico</b>: o Real é, o {1, 3, 4} não (KOZEN; ZAKS, 1994).</p><div class="chave"><b>Ideia-chave:</b> um contraexemplo derruba um guloso, e só uma prova o garante (KLEINBERG; TARDOS, 2006, cap. 4).</div>
+</section>
+<section style="--c:var(--teal)"><div class="rot"><i>5</i>Como se resolve</div><h2>Maior moeda que cabe, e prova por troca</h2>
+<p>No troco, o laço passa pelas moedas do maior para o menor, e o custo é O(k + moedas dadas). A prova é por troca: pegue uma solução ótima, troque um pedaço dela pela escolha gulosa e mostre que ela não piora (KLEINBERG; TARDOS, 2006, cap. 4). No Real, duas moedas de 25 no lugar de uma de 50 pioram a contagem. Com {1, 3, 4}, duas fichas de 3 não viram uma de 4, e a troca falha.</p><figure><svg viewBox="0 0 720 160" role="img" aria-label="Troco de 190 centavos: 100, 50, 25, 10 e 5"><defs><marker id="aO" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--out)"/></marker><marker id="aB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--back)"/></marker><marker id="aE" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--err)"/></marker><marker id="aM" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--muted)"/></marker></defs><rect x="20" y="30" width="100" height="40" rx="4" fill="var(--subtle)" stroke="var(--out)" stroke-width="2"/><text x="70.0" y="54.5" text-anchor="middle" fill="var(--ink)" class="mono" font-size="12">moeda 100</text><text x="70" y="100" text-anchor="middle" fill="var(--muted)" class="mono" font-size="12">falta 90</text><line x1="120" y1="50" x2="158" y2="50" stroke="var(--muted)" stroke-width="2" marker-end="url(#aM)"/><rect x="158" y="30" width="100" height="40" rx="4" fill="var(--subtle)" stroke="var(--out)" stroke-width="2"/><text x="208.0" y="54.5" text-anchor="middle" fill="var(--ink)" class="mono" font-size="12">moeda 50</text><text x="208" y="100" text-anchor="middle" fill="var(--muted)" class="mono" font-size="12">falta 40</text><line x1="258" y1="50" x2="296" y2="50" stroke="var(--muted)" stroke-width="2" marker-end="url(#aM)"/><rect x="296" y="30" width="100" height="40" rx="4" fill="var(--subtle)" stroke="var(--out)" stroke-width="2"/><text x="346.0" y="54.5" text-anchor="middle" fill="var(--ink)" class="mono" font-size="12">moeda 25</text><text x="346" y="100" text-anchor="middle" fill="var(--muted)" class="mono" font-size="12">falta 15</text><line x1="396" y1="50" x2="434" y2="50" stroke="var(--muted)" stroke-width="2" marker-end="url(#aM)"/><rect x="434" y="30" width="100" height="40" rx="4" fill="var(--subtle)" stroke="var(--out)" stroke-width="2"/><text x="484.0" y="54.5" text-anchor="middle" fill="var(--ink)" class="mono" font-size="12">moeda 10</text><text x="484" y="100" text-anchor="middle" fill="var(--muted)" class="mono" font-size="12">falta 5</text><line x1="534" y1="50" x2="572" y2="50" stroke="var(--muted)" stroke-width="2" marker-end="url(#aM)"/><rect x="572" y="30" width="100" height="40" rx="4" fill="var(--subtle)" stroke="var(--out)" stroke-width="2"/><text x="622.0" y="54.5" text-anchor="middle" fill="var(--ink)" class="mono" font-size="12">moeda 5</text><text x="622" y="100" text-anchor="middle" fill="var(--muted)" class="mono" font-size="12">falta 0</text><text x="20" y="20" text-anchor="start" fill="var(--muted)" class="mono" font-size="12">falta 190</text><text x="360" y="140" text-anchor="middle" fill="var(--muted)" font-size="13">sempre a maior moeda que cabe no que falta; cinco moedas, o mínimo</text></svg></figure><pre>#include &lt;stdio.h&gt;
+
+int troco_guloso(const int moedas[], int k, int valor) {
+    int quantas = 0;
+    int i = 0;
+    while (valor &gt; 0 &amp;&amp; i &lt; k) {
+        if (moedas[i] &lt;= valor) {
+            valor -= moedas[i];         // escolhe e nunca volta atrás
+            quantas++;
+        } else {
+            i++;                        // não cabe mais: próxima moeda
+        }
+    }
+    return quantas;
+}
+
+int main(void) {
+    int real[] = {100, 50, 25, 10, 5};
+    int fichas[] = {4, 3, 1};
+    printf("%d moedas\n", troco_guloso(real, 5, 190));
+    printf("%d fichas\n", troco_guloso(fichas, 3, 6));
+    return 0;
+}
+// Saída:
+// 5 moedas
+// 3 fichas   (o ótimo é 2)</pre><p>O troco guloso depende da ordem do vetor: com <code>{5, 10, 25, 50, 100}</code> a função daria 38 moedas de 5 centavos. Use centavos em <code>int</code>, não <code>double</code>. Quando o guloso não serve, a programação dinâmica (módulo 21) resolve o troco de qualquer sistema (CORMEN et al., 2024, cap. 15).</p>
+</section>
+
+<section style="--c:var(--purple)"><div class="rot"><i>T</i>Termos</div>
+<dl class="termos"><dt>algoritmo guloso</dt><dd>monta a solução passo a passo com a melhor escolha do momento, sem voltar atrás.</dd>
+<dt>escolha gulosa</dt><dd>a opção que parece melhor agora.</dd>
+<dt>propriedade da escolha gulosa</dt><dd>existe solução ótima que começa pela escolha do guloso.</dd>
+<dt>subestrutura ótima</dt><dd>depois da escolha, o resto é um problema menor do mesmo tipo.</dd>
+<dt>sistema canônico</dt><dd>sistema de moedas em que o guloso sempre dá o mínimo.</dd>
+<dt>contraexemplo</dt><dd>um caso em que o algoritmo erra; basta um para derrubá-lo.</dd>
+<dt>prova por troca</dt><dd>troca um pedaço de uma solução ótima pela escolha gulosa e mostra que não piora.</dd>
+</dl></section>
+
+<section style="--c:var(--amber)"><div class="rot"><i>?</i>Confira</div>
+<div class="check"><p>O sistema de moedas é {1, 5, 12}. Qual o resultado do guloso para um troco de 15, e qual o mínimo?</p>
+<button data-certo>Guloso: 12 + 1 + 1 + 1 (4 moedas); mínimo: 5 + 5 + 5 (3 moedas)</button><button>Guloso e mínimo dão 3 moedas</button><button>Guloso: 5 + 5 + 5; mínimo: 12 + 1 + 1 + 1</button>
+<div class="porque">O guloso pega o 12 e fica com 3 moedas de 1. O sistema não é canônico.</div></div>
+<div class="check"><p>O troco guloso de R$ 0,67 com moedas de 50, 25, 10, 5 e 1 centavo. Quantas moedas saem?</p>
+<button>4</button><button data-certo>5</button><button>6</button>
+<div class="porque">Saem 5: 50, 10, 5, 1 e 1. A moeda de 25 não cabe nos 17 que sobram depois dos 50.</div></div>
+<div class="check"><p>O vetor de moedas está {1, 5, 10, 25}, do menor para o maior, e o troco é de 30 centavos. O que o guloso devolve?</p>
+<button>2 moedas</button><button data-certo>30 moedas de 1 centavo</button><button>1 moeda de 25 e 1 de 5</button>
+<div class="porque">A moeda de 1 cabe primeiro, e o guloso só funciona com o vetor do maior para o menor.</div></div>
+</section>
+
+<section style="--c:var(--sandc)"><div class="rot"><i>F</i>Fontes</div>
+<ul class="fontes"><li class="proxima">CORMEN et al., 2024, cap. 15.</li><li>KLEINBERG; TARDOS, 2006, cap. 4.</li><li>KOZEN; ZAKS, 1994.</li><li>ZIVIANI, 2010, cap. 2.</li></ul></section>
+</main>
+<script src="aula.js"></script>
+</body>
+</html>

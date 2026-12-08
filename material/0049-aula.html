@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>0049 · Ponteiro para ponteiro · Aula</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Oxanium:wght@600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="aula.css">
+</head>
+<body>
+<main>
+<nav class="volta"><a href="../index.html#conteudo/06-ponteiros#0049--ponteiro-para-ponteiro">← Assunto 0049 no guia</a></nav>
+<h1>Ponteiro para ponteiro: dois saltos até o dado</h1>
+<p class="promessa">Você vai ler <code>**pp</code> contando os asteriscos e escrever uma função que faz um ponteiro do <code>main</code> apontar para outro lugar.</p>
+<figure><svg viewBox="0 0 720 150" role="img" aria-label="Onde o ponteiro para ponteiro vive: a função recebe o endereço do ponteiro do main para fazê-lo apontar de novo"><defs><marker id="aout" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--out)"/></marker><marker id="aback" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--back)"/></marker><marker id="aerr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--err)"/></marker></defs><rect x="20" y="40" width="120" height="70" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="80.0" y="72.0" text-anchor="middle" fill="var(--ink)">main</text><text x="80.0" y="89.0" text-anchor="middle" fill="var(--muted)" font-size="12" class="mono">melhor</text><line x1="140" y1="75" x2="185" y2="75" stroke="var(--out)" stroke-width="2" marker-end="url(#aout)"/><text x="162.5" y="69.0" text-anchor="middle" fill="var(--muted)" font-size="12" class="mono">&amp;melhor</text><rect x="185" y="35" width="160" height="80" rx="4" fill="var(--subtle)" stroke="var(--out)" stroke-width="3"/><text x="265.0" y="72.0" text-anchor="middle" fill="var(--ink)" font-weight="600">mais_barato</text><text x="265.0" y="89.0" text-anchor="middle" fill="var(--muted)" font-size="12" class="mono">double **melhor</text><line x1="345" y1="75" x2="390" y2="75" stroke="var(--back)" stroke-width="2" marker-end="url(#aback)"/><text x="367.5" y="69.0" text-anchor="middle" fill="var(--muted)" font-size="12" class="mono">*melhor</text><rect x="390" y="40" width="150" height="70" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="465.0" y="72.0" text-anchor="middle" fill="var(--ink)">melhor</text><text x="465.0" y="89.0" text-anchor="middle" fill="var(--muted)" font-size="12" class="mono">ponteiro do main</text><line x1="540" y1="75" x2="575" y2="75" stroke="var(--out)" stroke-width="2" marker-end="url(#aout)"/><rect x="575" y="45" width="125" height="60" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="637.5" y="72.0" text-anchor="middle" fill="var(--ink)">precos[1]</text><text x="637.5" y="89.0" text-anchor="middle" fill="var(--muted)" font-size="12" class="mono">5.79</text></svg></figure>
+<section style="--c:var(--blue)"><div class="rot"><i>1</i>Cenário</div><h2>O porteiro, o quadro e o salão</h2>
+<p>Você pergunta ao porteiro onde fica o salão de festas. Ele não leva você até lá: aponta para o quadro de avisos, e o mapa do quadro mostra o salão. Dois saltos: porteiro, quadro, salão.</p>
+</section>
+<section style="--c:var(--amber)"><div class="rot"><i>2</i>O que quebra</div><h2>O melhor posto que não muda</h2>
+<p>Três postos cobram 5.89, 5.79 e 5.95. No <code>main</code>, <code>melhor</code> aponta para <code>precos[0]</code>. Você chama <code>mais_barato(melhor, precos, 3)</code>, e a função faz <code>melhor = &amp;precos[1]</code>.</p><p>Passo 1: a função recebe uma cópia do ponteiro. Passo 2: ela muda a cópia para apontar para 5.79. Passo 3: ao voltar, o <code>melhor</code> do <code>main</code> ainda aponta para 5.89.</p><figure><svg viewBox="0 0 720 200" role="img" aria-label="A função muda a cópia do ponteiro para precos[1]; o melhor do main continua em precos[0]"><defs><marker id="aout" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--out)"/></marker><marker id="aback" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--back)"/></marker><marker id="aerr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--err)"/></marker></defs><rect x="20" y="20" width="200" height="56" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="120.0" y="45.0" text-anchor="middle" fill="var(--ink)" class="mono">precos[0]</text><text x="120.0" y="62.0" text-anchor="middle" fill="var(--muted)" font-size="12" class="mono">5.89</text><rect x="250" y="20" width="200" height="56" rx="4" fill="var(--subtle)" stroke="var(--out)" stroke-width="3"/><text x="350.0" y="45.0" text-anchor="middle" fill="var(--ink)" font-weight="600" class="mono">precos[1]</text><text x="350.0" y="62.0" text-anchor="middle" fill="var(--muted)" font-size="12" class="mono">5.79</text><rect x="480" y="20" width="200" height="56" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="580.0" y="45.0" text-anchor="middle" fill="var(--ink)" class="mono">precos[2]</text><text x="580.0" y="62.0" text-anchor="middle" fill="var(--muted)" font-size="12" class="mono">5.95</text><rect x="20" y="125" width="200" height="44" rx="4" fill="var(--subtle)" stroke="var(--err)" stroke-width="3"/><text x="120.0" y="152.0" text-anchor="middle" fill="var(--ink)" class="mono">melhor (main)</text><line x1="120" y1="125" x2="120" y2="78" stroke="var(--err)" stroke-width="2" marker-end="url(#aerr)"/><rect x="250" y="125" width="200" height="44" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="350.0" y="152.0" text-anchor="middle" fill="var(--ink)" class="mono">cópia de melhor</text><line x1="350" y1="125" x2="350" y2="78" stroke="var(--out)" stroke-width="2" marker-end="url(#aout)"/><text x="130" y="190" text-anchor="start" fill="var(--err)" font-size="13">continua em [0]: 5.89</text></svg></figure>
+</section>
+<section style="--c:var(--purple)"><div class="rot"><i>3</i>Por que quebra</div><h2>Mudar um ponteiro também pede o endereço dele</h2>
+<p>É a mesma regra do assunto 0046, um nível acima: para mudar um <code>int</code> a função recebe <code>int *</code>; para mudar um <code>int *</code>, recebe <code>int **</code>. Sem o endereço do ponteiro, ela só altera uma cópia.</p>
+</section>
+<section style="--c:var(--green)"><div class="rot"><i>4</i>O nome</div><h2>Ponteiro para ponteiro</h2>
+<p>O <b>ponteiro para ponteiro</b> guarda o endereço de um ponteiro: <code>int **pp;</code> lê-se "pp aponta para um <code>int *</code>" (BACKES, 2013, cap. 10). Conte os asteriscos: <code>*pp</code> é o próprio <code>p</code>, e <code>**pp</code> chega ao dado. Os dois usos são mudar o ponteiro de quem chamou (DEITEL; DEITEL, 2011, cap. 7) e o <b>vetor de ponteiros</b>, como o <code>char **argv</code> do <code>main</code> (KERNIGHAN; RITCHIE, 1989, cap. 5).</p><div class="chave"><b>Ideia-chave:</b> cada <code>*</code> é um salto. Para a função mudar um ponteiro seu, passe <code>&amp;ponteiro</code> e receba <code>tipo **</code>.</div>
+</section>
+<section style="--c:var(--teal)"><div class="rot"><i>5</i>Como se resolve</div><h2>double ** e *melhor</h2>
+<p>O parâmetro <b><code>double **melhor</code></b> remove a cópia: a função escreve em <code>*melhor</code>, o ponteiro do <code>main</code>. O <b><code>&amp;melhor</code></b> na chamada entrega esse endereço. E <code>**melhor</code> lê o preço apontado.</p><pre>#include &lt;stdio.h&gt;
+
+void mais_barato(double precos[], int n, double **melhor) {
+    *melhor = &amp;precos[0];                    /* muda o ponteiro do main */
+    for (int i = 1; i &lt; n; i++) {
+        if (precos[i] &lt; **melhor) *melhor = &amp;precos[i];
+    }
+}
+
+int main(void) {
+    double precos[3] = {5.89, 5.79, 5.95};
+    double *melhor = NULL;
+    mais_barato(precos, 3, &amp;melhor);         /* endereço do ponteiro */
+    printf("%.2f\n", *melhor);               /* 5.79 */
+    return 0;
+}</pre><figure><svg viewBox="0 0 720 150" role="img" aria-label="pp guarda o endereço de p, p guarda o endereço de vagas: dois saltos"><defs><marker id="aout" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--out)"/></marker><marker id="aback" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--back)"/></marker><marker id="aerr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--err)"/></marker></defs><rect x="20" y="40" width="170" height="70" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="105.0" y="72.0" text-anchor="middle" fill="var(--ink)">pp</text><text x="105.0" y="89.0" text-anchor="middle" fill="var(--muted)" font-size="12" class="mono">&amp;p = 0x…40</text><line x1="190" y1="75" x2="265" y2="75" stroke="var(--out)" stroke-width="2" marker-end="url(#aout)"/><text x="227.5" y="69.0" text-anchor="middle" fill="var(--muted)" font-size="12" class="mono">*pp</text><rect x="265" y="40" width="170" height="70" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="350.0" y="72.0" text-anchor="middle" fill="var(--ink)">p</text><text x="350.0" y="89.0" text-anchor="middle" fill="var(--muted)" font-size="12" class="mono">&amp;vagas = 0x…30</text><line x1="435" y1="75" x2="510" y2="75" stroke="var(--out)" stroke-width="2" marker-end="url(#aout)"/><text x="472.5" y="69.0" text-anchor="middle" fill="var(--muted)" font-size="12" class="mono">*p</text><rect x="510" y="40" width="190" height="70" rx="4" fill="var(--subtle)" stroke="var(--out)" stroke-width="3"/><text x="605.0" y="72.0" text-anchor="middle" fill="var(--ink)" font-weight="600">vagas</text><text x="605.0" y="89.0" text-anchor="middle" fill="var(--muted)" font-size="12" class="mono">40 → 38</text><text x="360" y="140" text-anchor="middle" fill="var(--muted)" font-size="13" class="mono">**pp = **pp - 2 chega a vagas em dois saltos</text></svg></figure><p>Saída: <code>5.79</code>. Cuidado com o asterisco a menos: <code>*pp = 38;</code> grava 38 em <code>p</code> como se fosse endereço, e o próximo <code>*p</code> derruba o programa.</p>
+</section>
+
+<section style="--c:var(--purple)"><div class="rot"><i>T</i>Termos</div>
+<dl class="termos"><dt>ponteiro para ponteiro</dt><dd>variável que guarda o endereço de outro ponteiro, como <code>int **pp</code>.</dd><dt>salto</dt><dd>um <code>*</code> aplicado: segue um endereço até o que está lá.</dd><dt>vetor de ponteiros</dt><dd>vetor em que cada item é um ponteiro; o nome dele decai para um ponteiro para ponteiro.</dd><dt><code>argv</code></dt><dd>vetor de strings com os argumentos da linha de comando, do tipo <code>char **</code>.</dd></dl></section>
+
+<section style="--c:var(--amber)"><div class="rot"><i>?</i>Confira</div>
+<div class="check"><p>1. Com <code>int v = 7; int *p = &amp;v; int **pp = &amp;p;</code>, quanto vale <code>**pp</code> e o que é <code>*pp</code>?</p>
+<button data-certo>7; o próprio <code>p</code></button><button>7; o endereço de <code>pp</code></button><button>o endereço de <code>v</code>; 7</button>
+<div class="porque"><code>*pp</code> é o <code>p</code>, que guarda o endereço de <code>v</code>.</div></div>
+<div class="check"><p>2. Uma função precisa fazer o <code>int *melhor</code> do <code>main</code> apontar para outro lugar. Qual o tipo do parâmetro?</p>
+<button><code>int *</code></button><button data-certo><code>int **</code></button><button><code>int</code></button>
+<div class="porque">A chamada é <code>f(&amp;melhor)</code>: a função recebe o endereço daquilo que vai mudar.</div></div>
+<div class="check"><p>3. Em <code>int main(int argc, char **argv)</code>, qual o tipo de <code>argv[1]</code>?</p>
+<button><code>char</code></button><button data-certo><code>char *</code></button><button><code>char **</code></button>
+<div class="porque">Um texto, o primeiro argumento depois do nome do programa. O <code>argv</code> é um vetor de strings.</div></div>
+</section>
+
+<section style="--c:var(--sandc)"><div class="rot"><i>F</i>Fontes</div>
+<ul class="fontes"><li class="proxima">BACKES, 2013, cap. 10.</li><li>DEITEL; DEITEL, 2011, cap. 7.</li><li>KERNIGHAN; RITCHIE, 1989, cap. 5.</li></ul></section>
+</main>
+<script src="aula.js"></script>
+</body>
+</html>

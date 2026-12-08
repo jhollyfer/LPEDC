@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>0117 · Limite inferior da ordenação · Aula</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Oxanium:wght@600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="aula.css">
+</head>
+<body>
+<main>
+<nav class="volta"><a href="../index.html#conteudo/17-analise-avancada#0117--limite-inferior-da-ordenação">← Assunto 0117 no guia</a></nav>
+<h1>Limite inferior: nenhuma ordenação por comparação faz melhor</h1>
+<p class="promessa">Você vai provar, com uma árvore de decisão, que ordenar comparando exige Ω(n log n) comparações no pior caso.</p>
+
+<figure><svg viewBox="0 0 720 110" role="img" aria-label="A ordenação por comparação gera uma árvore de decisão com ao menos n fatorial folhas, cuja altura é pelo menos log de n fatorial, dando Omega de n log n"><defs><marker id="m10l" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--line2)"/></marker><marker id="m10o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--out)"/></marker><marker id="m10b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--back)"/></marker><marker id="m10e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--err)"/></marker><marker id="m10g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--ok)"/></marker></defs><rect x="10" y="35" width="120" height="50" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="70.0" y="56.5" text-anchor="middle" font-size="13" fill="var(--ink)">Ordenar por</text><text x="70.0" y="72.5" text-anchor="middle" font-size="13" fill="var(--ink)">comparação</text><rect x="155" y="35" width="120" height="50" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="215.0" y="56.5" text-anchor="middle" font-size="13" fill="var(--ink)">Árvore de</text><text x="215.0" y="72.5" text-anchor="middle" font-size="13" fill="var(--ink)">decisão</text><rect x="300" y="35" width="120" height="50" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="360.0" y="56.5" text-anchor="middle" font-size="13" fill="var(--ink)">n! folhas</text><text x="360.0" y="72.5" text-anchor="middle" font-size="13" fill="var(--ink)">no mínimo</text><rect x="445" y="35" width="120" height="50" rx="4" fill="var(--subtle)" stroke="var(--out)" stroke-width="3"/><text x="505.0" y="56.5" text-anchor="middle" font-size="13" fill="var(--ink)">Altura ≥</text><text x="505.0" y="72.5" text-anchor="middle" font-size="13" fill="var(--ink)">log₂(n!)</text><rect x="590" y="35" width="120" height="50" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="650.0" y="64.5" text-anchor="middle" font-size="13" fill="var(--ink)">Ω(n log n)</text><line x1="130" y1="60" x2="155" y2="60" stroke="var(--out)" stroke-width="2" marker-end="url(#m10o)"/><line x1="275" y1="60" x2="300" y2="60" stroke="var(--out)" stroke-width="2" marker-end="url(#m10o)"/><line x1="420" y1="60" x2="445" y2="60" stroke="var(--out)" stroke-width="2" marker-end="url(#m10o)"/><line x1="565" y1="60" x2="590" y2="60" stroke="var(--back)" stroke-width="2" marker-end="url(#m10b)"/></svg></figure>
+<section style="--c:var(--blue)"><div class="rot"><i>1</i>Cenário</div><h2>Três encomendas e uma balança</h2>
+<p>Nos Correios, há três encomendas, A, B e C, e uma balança de dois pratos. A balança só diz qual lado pesa mais. Você não lê o peso: só compara duas encomendas por vez. Quer pô-las em ordem de peso com o menor número de pesagens.</p>
+</section>
+<section style="--c:var(--amber)"><div class="rot"><i>2</i>O que quebra</div><h2>Duas pesagens não bastam</h2>
+<p>Duas pesagens têm 2 × 2 = 4 respostas possíveis. Mas três encomendas podem estar em 3! = 6 ordens diferentes. Com 4 respostas, duas ordens ficam sem resposta própria, e uma delas sairia errada. Nenhum método dá a ordem certa com 2 pesagens, por mais esperto que seja.</p><figure><svg viewBox="0 0 720 270" role="img" aria-label="Uma árvore de altura 2 tem quatro folhas, mas três encomendas têm seis ordens possíveis"><defs><marker id="m11l" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--line2)"/></marker><marker id="m11o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--out)"/></marker><marker id="m11b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--back)"/></marker><marker id="m11e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--err)"/></marker><marker id="m11g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--ok)"/></marker></defs><line x1="360" y1="30" x2="200" y2="95" stroke="var(--line2)" stroke-width="1.8"/><line x1="360" y1="30" x2="520" y2="95" stroke="var(--line2)" stroke-width="1.8"/><line x1="200" y1="95" x2="110" y2="160" stroke="var(--line2)" stroke-width="1.8"/><line x1="200" y1="95" x2="290" y2="160" stroke="var(--line2)" stroke-width="1.8"/><line x1="520" y1="95" x2="430" y2="160" stroke="var(--line2)" stroke-width="1.8"/><line x1="520" y1="95" x2="610" y2="160" stroke="var(--line2)" stroke-width="1.8"/><rect x="325.0" y="16.0" width="70" height="28" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="360.0" y="34.5" text-anchor="middle" class="mono" font-size="12" fill="var(--ink)">A&gt;B?</text><rect x="175.0" y="81.0" width="50" height="28" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="200.0" y="99.5" text-anchor="middle" class="mono" font-size="12" fill="var(--ink)">?</text><rect x="495.0" y="81.0" width="50" height="28" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="520.0" y="99.5" text-anchor="middle" class="mono" font-size="12" fill="var(--ink)">?</text><rect x="72.0" y="146.0" width="76" height="28" rx="4" fill="var(--subtle)" stroke="var(--out)" stroke-width="3"/><text x="110.0" y="164.5" text-anchor="middle" class="mono" font-size="12" fill="var(--ink)">folha 1</text><rect x="252.0" y="146.0" width="76" height="28" rx="4" fill="var(--subtle)" stroke="var(--out)" stroke-width="3"/><text x="290.0" y="164.5" text-anchor="middle" class="mono" font-size="12" fill="var(--ink)">folha 2</text><rect x="392.0" y="146.0" width="76" height="28" rx="4" fill="var(--subtle)" stroke="var(--out)" stroke-width="3"/><text x="430.0" y="164.5" text-anchor="middle" class="mono" font-size="12" fill="var(--ink)">folha 3</text><rect x="572.0" y="146.0" width="76" height="28" rx="4" fill="var(--subtle)" stroke="var(--out)" stroke-width="3"/><text x="610.0" y="164.5" text-anchor="middle" class="mono" font-size="12" fill="var(--ink)">folha 4</text><rect x="30.0" y="201.0" width="100" height="28" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="80.0" y="219.5" text-anchor="middle" class="mono" font-size="12" fill="var(--ink)">A B C</text><rect x="142.0" y="201.0" width="100" height="28" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="192.0" y="219.5" text-anchor="middle" class="mono" font-size="12" fill="var(--ink)">A C B</text><rect x="254.0" y="201.0" width="100" height="28" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="304.0" y="219.5" text-anchor="middle" class="mono" font-size="12" fill="var(--ink)">B A C</text><rect x="366.0" y="201.0" width="100" height="28" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="416.0" y="219.5" text-anchor="middle" class="mono" font-size="12" fill="var(--ink)">B C A</text><rect x="478.0" y="201.0" width="100" height="28" rx="4" fill="var(--err-bg)" stroke="var(--err)" stroke-width="2.5"/><text x="528.0" y="219.5" text-anchor="middle" class="mono" font-size="12" fill="var(--ink)">C A B</text><rect x="590.0" y="201.0" width="100" height="28" rx="4" fill="var(--err-bg)" stroke="var(--err)" stroke-width="2.5"/><text x="640.0" y="219.5" text-anchor="middle" class="mono" font-size="12" fill="var(--ink)">C B A</text><text x="360" y="255" text-anchor="middle" font-size="13" fill="var(--err)">altura 2: só 4 folhas para 6 ordens. Duas ordens ficam sem lugar.</text></svg></figure>
+</section>
+<section style="--c:var(--purple)"><div class="rot"><i>3</i>Por que quebra</div><h2>Cada resposta separa no máximo dois casos</h2>
+<p>Cada pergunta tem 2 respostas, então <code>h</code> perguntas distinguem no máximo <code>2^h</code> casos. Para ordenar, o algoritmo precisa distinguir todas as ordens possíveis. O argumento não depende do algoritmo: vale para o insertion sort, para o merge sort e para os que ninguém inventou ainda, desde que só comparem.</p>
+</section>
+<section style="--c:var(--green)"><div class="rot"><i>4</i>O nome</div><h2>Limite inferior e árvore de decisão</h2>
+<p>Um <b>limite inferior</b> diz que nenhum método resolve o problema gastando menos que certa quantidade (SZWARCFITER; MARKENZON, 2010). A <b>ordenação por comparação</b> só descobre a ordem perguntando "x é maior que y?" (CORMEN et al., 2024, cap. 8). A <b>árvore de decisão</b> tem uma pergunta em cada nó interno, uma resposta em cada aresta e uma ordem final em cada folha. O pior caso é a <b>altura</b>: o caminho mais longo da raiz a uma folha.</p><div class="chave"><b>Ideia-chave:</b> são n! ordens e cada uma precisa de uma folha. Uma árvore de altura h tem no máximo 2^h folhas, então 2^h ≥ n!, ou seja, h ≥ log₂(n!).</div>
+</section>
+<section style="--c:var(--teal)"><div class="rot"><i>5</i>Como se resolve</div><h2>Quanto vale log₂(n!)</h2>
+<p>O fatorial é um produto de <code>n</code> números, e metade deles é pelo menos <code>n/2</code>. Então <code>n!</code> passa de <code>(n/2)^(n/2)</code>, e <code>log₂(n!)</code> cresce como <code>n log₂ n</code>: toda ordenação por comparação faz <b>Ω(n log n)</b> comparações no pior caso. O <b>Ω</b> (ômega) é o piso (TENENBAUM; LANGSAM; AUGENSTEIN, 1995, cap. 6). Para <code>n = 1000</code>, o piso é 8.530 comparações, e o merge sort faz 8.977 no pior caso. O merge sort e o heapsort são <b>assintoticamente ótimos</b> (CORMEN et al., 2024, cap. 8). Para 3 encomendas, o piso é 3, e o insertion sort faz 3 no pior caso. O limite vale para o pior caso de quem só compara: o counting sort usa o valor como índice e escapa dele.</p><figure><svg viewBox="0 0 720 262" role="img" aria-label="Árvore de decisão do insertion sort com três encomendas: seis folhas, altura três; o caminho verde termina em C A B"><defs><marker id="m12l" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--line2)"/></marker><marker id="m12o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--out)"/></marker><marker id="m12b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--back)"/></marker><marker id="m12e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--err)"/></marker><marker id="m12g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--ok)"/></marker></defs><line x1="360" y1="25" x2="190" y2="85" stroke="var(--ok)" stroke-width="3.2"/><line x1="360" y1="25" x2="530" y2="85" stroke="var(--line2)" stroke-width="1.8"/><line x1="190" y1="85" x2="100" y2="145" stroke="var(--line2)" stroke-width="1.8"/><line x1="190" y1="85" x2="280" y2="145" stroke="var(--ok)" stroke-width="3.2"/><line x1="530" y1="85" x2="440" y2="145" stroke="var(--line2)" stroke-width="1.8"/><line x1="530" y1="85" x2="620" y2="145" stroke="var(--line2)" stroke-width="1.8"/><line x1="280" y1="145" x2="220" y2="205" stroke="var(--line2)" stroke-width="1.8"/><line x1="280" y1="145" x2="340" y2="205" stroke="var(--ok)" stroke-width="3.2"/><line x1="620" y1="145" x2="560" y2="205" stroke="var(--line2)" stroke-width="1.8"/><line x1="620" y1="145" x2="680" y2="205" stroke="var(--line2)" stroke-width="1.8"/><rect x="328.0" y="11.0" width="64" height="28" rx="4" fill="var(--ok-bg)" stroke="var(--ok)" stroke-width="2.5"/><text x="360.0" y="29.5" text-anchor="middle" class="mono" font-size="12" fill="var(--ink)">A&gt;B?</text><rect x="158.0" y="71.0" width="64" height="28" rx="4" fill="var(--ok-bg)" stroke="var(--ok)" stroke-width="2.5"/><text x="190.0" y="89.5" text-anchor="middle" class="mono" font-size="12" fill="var(--ink)">B&gt;C?</text><rect x="498.0" y="71.0" width="64" height="28" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="530.0" y="89.5" text-anchor="middle" class="mono" font-size="12" fill="var(--ink)">A&gt;C?</text><rect x="65.0" y="131.0" width="70" height="28" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="100.0" y="149.5" text-anchor="middle" class="mono" font-size="12" fill="var(--ink)">A B C</text><rect x="248.0" y="131.0" width="64" height="28" rx="4" fill="var(--ok-bg)" stroke="var(--ok)" stroke-width="2.5"/><text x="280.0" y="149.5" text-anchor="middle" class="mono" font-size="12" fill="var(--ink)">A&gt;C?</text><rect x="405.0" y="131.0" width="70" height="28" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="440.0" y="149.5" text-anchor="middle" class="mono" font-size="12" fill="var(--ink)">B A C</text><rect x="588.0" y="131.0" width="64" height="28" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="620.0" y="149.5" text-anchor="middle" class="mono" font-size="12" fill="var(--ink)">B&gt;C?</text><rect x="185.0" y="191.0" width="70" height="28" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="220.0" y="209.5" text-anchor="middle" class="mono" font-size="12" fill="var(--ink)">A C B</text><rect x="305.0" y="191.0" width="70" height="28" rx="4" fill="var(--ok-bg)" stroke="var(--ok)" stroke-width="2.5"/><text x="340.0" y="209.5" text-anchor="middle" class="mono" font-size="12" fill="var(--ink)">C A B</text><rect x="525.0" y="191.0" width="70" height="28" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="560.0" y="209.5" text-anchor="middle" class="mono" font-size="12" fill="var(--ink)">B C A</text><rect x="645.0" y="191.0" width="70" height="28" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="680.0" y="209.5" text-anchor="middle" class="mono" font-size="12" fill="var(--ink)">C B A</text><text x="262" y="60" text-anchor="middle" font-size="11" fill="var(--faint)">não</text><text x="458" y="60" text-anchor="middle" font-size="11" fill="var(--faint)">sim</text><text x="360" y="248" text-anchor="middle" font-size="12" fill="var(--ink)">caminho verde: A = 5, B = 9, C = 2 kg termina em C A B, com 3 pesagens</text></svg></figure><pre><code>#include &lt;stdio.h&gt;
+
+int perguntas;                         // pesagens feitas nesta ordenação
+
+// a balança de dois pratos: x é mais pesada que y?
+int mais_pesada(int x, int y) {
+    perguntas++;
+    return x &gt; y;
+}
+
+// insertion sort de 3 encomendas, só com a balança
+void ordena(int v[3]) {
+    for (int i = 1; i &lt; 3; i++) {
+        int x = v[i], j = i - 1;
+        while (j &gt;= 0 &amp;&amp; mais_pesada(v[j], x)) {
+            v[j + 1] = v[j];
+            j--;
+        }
+        v[j + 1] = x;
+    }
+}
+
+int main(void) {
+    int ordens[6][3] = {{5, 9, 2}, {2, 5, 9}, {2, 9, 5}, {5, 2, 9}, {9, 2, 5}, {9, 5, 2}};
+    int pior = 0;
+    for (int i = 0; i &lt; 6; i++) {
+        int v[3] = {ordens[i][0], ordens[i][1], ordens[i][2]};
+        perguntas = 0;
+        ordena(v);
+        printf("%d %d %d -&gt; %d %d %d: %d pesagens\n", ordens[i][0], ordens[i][1], ordens[i][2], v[0], v[1], v[2], perguntas);
+        if (perguntas &gt; pior) pior = perguntas;
+    }
+    printf("pior caso: %d pesagens\n", pior);
+    return 0;
+}
+// Saída:
+// 5 9 2 -&gt; 2 5 9: 3 pesagens
+// 2 5 9 -&gt; 2 5 9: 2 pesagens
+// 2 9 5 -&gt; 2 5 9: 3 pesagens
+// 5 2 9 -&gt; 2 5 9: 2 pesagens
+// 9 2 5 -&gt; 2 5 9: 3 pesagens
+// 9 5 2 -&gt; 2 5 9: 3 pesagens
+// pior caso: 3 pesagens</code></pre>
+</section>
+<section style="--c:var(--purple)"><div class="rot"><i>T</i>Termos</div>
+<dl class="termos"><dt>limite inferior</dt><dd>quantidade mínima de trabalho que todo algoritmo do problema gasta.</dd><dt>ordenação por comparação</dt><dd>ordenação que só descobre a ordem perguntando se um elemento é maior que outro.</dd><dt>árvore de decisão</dt><dd>árvore em que cada nó é uma pergunta e cada folha é uma ordem final.</dd><dt>Ω (ômega)</dt><dd>piso: o custo não fica abaixo daquele ritmo.</dd><dt>assintoticamente ótimo</dt><dd>que atinge o limite inferior, sem contar constantes.</dd></dl></section>
+<section style="--c:var(--amber)"><div class="rot"><i>?</i>Confira</div>
+<div class="check"><p>1. Qual o mínimo de comparações, no pior caso, para ordenar 4 elementos por comparação?</p>
+<button data-certo>5</button><button>4</button><button>6</button>
+<div class="porque">Há 4! = 24 ordens. Com 4 perguntas há só 16 folhas, e com 5 há 32. O piso é ⌈log₂ 24⌉ = 5.</div></div>
+<div class="check"><p>2. Aproximadamente, quantas comparações faz, no mínimo, uma ordenação por comparação de 1 milhão de números?</p>
+<button data-certo>cerca de 18 milhões</button><button>cerca de 1 milhão</button><button>cerca de 1 bilhão</button>
+<div class="porque">log₂(10⁶!) é perto de n log₂ n menos 1,44 n: 20 milhões menos 1,4 milhão, uns 18 milhões.</div></div>
+<div class="check"><p>3. Você ordena mil notas inteiras de 0 a 10 contando quantas vezes cada nota aparece. Isso viola o limite Ω(n log n)?</p>
+<button data-certo>não: o método não compara, usa a nota como índice</button><button>sim, e por isso é impossível</button><button>sim, mas só em média</button>
+<div class="porque">O limite vale para quem só compara. O counting sort usa o valor como índice e custa O(n + k).</div></div>
+<div class="check"><p>4. O insertion sort ordena um vetor já em ordem com n - 1 comparações. Isso contradiz o limite?</p>
+<button data-certo>não: o limite vale para o pior caso, não para toda entrada</button><button>sim</button><button>só para n pequeno</button>
+<div class="porque">O Ω(n log n) é o pior caso do algoritmo. Para uma entrada favorável, ele pode fazer menos.</div></div>
+</section>
+<section style="--c:var(--sandc)"><div class="rot"><i>F</i>Fontes</div>
+<ul class="fontes"><li class="proxima">CORMEN et al., 2024, cap. 8.</li><li>SZWARCFITER; MARKENZON, 2010.</li><li>TENENBAUM; LANGSAM; AUGENSTEIN, 1995, cap. 6.</li><li>LINTZMAYER; MOTA, 2023.</li></ul></section>
+</main>
+<script src="aula.js"></script>
+</body>
+</html>

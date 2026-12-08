@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>0118 · Juntando tudo · Aula</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Oxanium:wght@600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="aula.css">
+</head>
+<body>
+<main>
+<nav class="volta"><a href="../index.html#conteudo/17-analise-avancada#0118--juntando-tudo">← Assunto 0118 no guia</a></nav>
+<h1>Prever o custo antes de rodar</h1>
+<p class="promessa">Você vai usar a classe de custo e duas medidas para prever o custo de um tamanho grande, e conferir a previsão.</p>
+
+<figure><svg viewBox="0 0 720 110" role="img" aria-label="Conhece-se a classe, mede-se em dois tamanhos, a razão confirma a classe, extrapola-se para o tamanho grande e confere-se se der"><defs><marker id="m13l" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--line2)"/></marker><marker id="m13o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--out)"/></marker><marker id="m13b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--back)"/></marker><marker id="m13e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--err)"/></marker><marker id="m13g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--ok)"/></marker></defs><rect x="10" y="35" width="120" height="50" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="70.0" y="56.5" text-anchor="middle" font-size="13" fill="var(--ink)">Classe do</text><text x="70.0" y="72.5" text-anchor="middle" font-size="13" fill="var(--ink)">algoritmo</text><rect x="155" y="35" width="120" height="50" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="215.0" y="56.5" text-anchor="middle" font-size="13" fill="var(--ink)">Medir em n</text><text x="215.0" y="72.5" text-anchor="middle" font-size="13" fill="var(--ink)">e em 2n</text><rect x="300" y="35" width="120" height="50" rx="4" fill="var(--subtle)" stroke="var(--out)" stroke-width="3"/><text x="360.0" y="56.5" text-anchor="middle" font-size="13" fill="var(--ink)">Razão entre</text><text x="360.0" y="72.5" text-anchor="middle" font-size="13" fill="var(--ink)">as medidas</text><rect x="445" y="35" width="120" height="50" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="505.0" y="56.5" text-anchor="middle" font-size="13" fill="var(--ink)">Extrapolar</text><text x="505.0" y="72.5" text-anchor="middle" font-size="13" fill="var(--ink)">para N</text><rect x="590" y="35" width="120" height="50" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="650.0" y="56.5" text-anchor="middle" font-size="13" fill="var(--ink)">Conferir</text><text x="650.0" y="72.5" text-anchor="middle" font-size="13" fill="var(--ink)">se der</text><line x1="130" y1="60" x2="155" y2="60" stroke="var(--out)" stroke-width="2" marker-end="url(#m13o)"/><line x1="275" y1="60" x2="300" y2="60" stroke="var(--out)" stroke-width="2" marker-end="url(#m13o)"/><line x1="420" y1="60" x2="445" y2="60" stroke="var(--out)" stroke-width="2" marker-end="url(#m13o)"/><line x1="565" y1="60" x2="590" y2="60" stroke="var(--back)" stroke-width="2" marker-end="url(#m13b)"/></svg></figure>
+<section style="--c:var(--blue)"><div class="rot"><i>1</i>Cenário</div><h2>O relatório da loja virtual</h2>
+<p>O relatório de uma loja virtual vai ordenar 1 milhão de pedidos, e o programador só testou com 16 mil. Rodar para ver pode levar meia hora, ou nunca terminar. Ele quer saber antes qual algoritmo escolher.</p>
+</section>
+<section style="--c:var(--amber)"><div class="rot"><i>2</i>O que quebra</div><h2>Extrapolar sem a classe dá o número errado</h2>
+<p>O insertion sort fez 64 milhões de comparações com 16 mil pedidos. Se você achar que o custo é proporcional ao tamanho, vai multiplicar por 62,5 e prever 4 bilhões. Na classe n², o fator é 62,5² = 3.906, e o valor é 250 bilhões. A estimativa errou por um fator de cerca de 60, e o relatório nunca terminaria.</p><figure><svg viewBox="0 0 720 185" role="img" aria-label="A estimativa linear dá 4 bilhões de comparações para 1 milhão de pedidos, e a classe n ao quadrado dá 250 bilhões"><defs><marker id="m14l" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--line2)"/></marker><marker id="m14o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--out)"/></marker><marker id="m14b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--back)"/></marker><marker id="m14e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--err)"/></marker><marker id="m14g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--ok)"/></marker></defs><text x="10" y="20" text-anchor="start" font-size="12" fill="var(--ink)">insertion sort com 16 mil pedidos: 64 milhões de comparações</text><text x="10" y="52" text-anchor="start" font-size="12" fill="var(--ink)">estimativa linear (×62,5)</text><rect x="10" y="60" width="12.1" height="22" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="16.05" y="75.5" text-anchor="middle" font-size="13" fill="var(--ink)"></text><text x="40" y="76" text-anchor="start" font-size="12" fill="var(--ink)">4 bilhões de comparações</text><text x="10" y="108" text-anchor="start" font-size="12" fill="var(--ink)">classe n² (×3 906)</text><rect x="10" y="116" width="560" height="22" rx="4" fill="var(--err-bg)" stroke="var(--err)" stroke-width="2.5"/><text x="290.0" y="131.5" text-anchor="middle" font-size="13" fill="var(--ink)"></text><text x="580" y="132" text-anchor="start" font-size="12" fill="var(--err)">250 bilhões</text><text x="10" y="168" text-anchor="start" font-size="13" fill="var(--err)">a estimativa linear erra por um fator de cerca de 60</text></svg></figure>
+</section>
+<section style="--c:var(--purple)"><div class="rot"><i>3</i>Por que quebra</div><h2>A medida pequena só vale com a classe</h2>
+<p>Uma medida isolada não diz como o custo cresce. O que faz a ponte do tamanho pequeno ao grande é a classe de custo: ela diz por qual fator o custo multiplica quando <code>n</code> cresce. Sem a classe, qualquer extrapolação é um chute.</p>
+</section>
+<section style="--c:var(--green)"><div class="rot"><i>4</i>O nome</div><h2>Razão e extrapolação</h2>
+<p>A classe sai das ferramentas do módulo: o insertion sort tem <code>T(n) = T(n-1) + n</code>, Θ(n²); o merge sort tem <code>2 T(n/2) + n</code>, caso 2 do teorema mestre, Θ(n log n) (CORMEN et al., 2024, cap. 4). A <b>razão</b> entre as medidas de <code>n</code> e <code>2n</code> confirma a classe: ×4 em n², pouco mais de ×2 em n log n. <b>Extrapolar</b> é usar a medida pequena para estimar a grande (ZIVIANI, 2010, cap. 1).</p><div class="chave"><b>Ideia-chave:</b> meça em dois tamanhos, olhe a razão para confirmar a classe e só então multiplique pelo fator da classe.</div>
+</section>
+<section style="--c:var(--teal)"><div class="rot"><i>5</i>Como se resolve</div><h2>Receita em quatro passos</h2>
+<p>Na classe n², multiplique a medida por <code>(N/n)²</code>. Na classe n log n, por <code>(N log N)/(n log n)</code> (ZIVIANI, 2010, cap. 1). De 16 mil para 1 milhão, o fator é 3.906 em n² e 89,2 em n log n. No programa, o merge sort fez 203.266 comparações com 16 mil. A previsão para 1 milhão é 203.266 × 89,2 ≈ 18,1 milhões, e o medido foi 18,7 milhões, uns 3% acima. A <b>contagem de comparações</b> é igual em qualquer computador. O <b>tempo</b> varia de máquina para máquina e de execução para execução (TENENBAUM; LANGSAM; AUGENSTEIN, 1995, cap. 6). Com <code>clock()</code>, a conta <code>(clock() - ini) / CLOCKS_PER_SEC</code> é divisão inteira e dá 0 abaixo de um segundo: escreva <code>1000.0 * (clock() - ini) / CLOCKS_PER_SEC</code> para ter milissegundos (CPPREFERENCE, s.d.). Com n pequeno, as razões se distorcem: meça em tamanhos grandes e com a mesma entrada.</p><figure><svg viewBox="0 0 720 150" role="img" aria-label="Receita de previsão em cinco passos, de classe a conferência, com os fatores de 16 mil para 1 milhão"><defs><marker id="m15l" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--line2)"/></marker><marker id="m15o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--out)"/></marker><marker id="m15b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--back)"/></marker><marker id="m15e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--err)"/></marker><marker id="m15g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--ok)"/></marker></defs><rect x="10" y="20" width="112" height="56" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="66.0" y="44.5" text-anchor="middle" font-size="12" fill="var(--ink)">1. Classe</text><text x="66.0" y="60.5" text-anchor="middle" font-size="12" fill="var(--ink)">n² ou n log n</text><rect x="157" y="20" width="112" height="56" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="213.0" y="44.5" text-anchor="middle" font-size="12" fill="var(--ink)">2. Medir</text><text x="213.0" y="60.5" text-anchor="middle" font-size="12" fill="var(--ink)">n = 8 000 e 16 000</text><rect x="304" y="20" width="112" height="56" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="360.0" y="44.5" text-anchor="middle" font-size="12" fill="var(--ink)">3. Razão</text><text x="360.0" y="60.5" text-anchor="middle" font-size="12" fill="var(--ink)">×4 ou ×2,1</text><rect x="451" y="20" width="112" height="56" rx="4" fill="var(--subtle)" stroke="var(--out)" stroke-width="3"/><text x="507.0" y="44.5" text-anchor="middle" font-size="12" fill="var(--ink)">4. Extrapolar</text><text x="507.0" y="60.5" text-anchor="middle" font-size="12" fill="var(--ink)">para N</text><rect x="598" y="20" width="112" height="56" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="654.0" y="44.5" text-anchor="middle" font-size="12" fill="var(--ink)">5. Conferir</text><text x="654.0" y="60.5" text-anchor="middle" font-size="12" fill="var(--ink)">rodando N</text><line x1="122" y1="48" x2="157" y2="48" stroke="var(--out)" stroke-width="2" marker-end="url(#m15o)"/><line x1="269" y1="48" x2="304" y2="48" stroke="var(--out)" stroke-width="2" marker-end="url(#m15o)"/><line x1="416" y1="48" x2="451" y2="48" stroke="var(--out)" stroke-width="2" marker-end="url(#m15o)"/><line x1="563" y1="48" x2="598" y2="48" stroke="var(--out)" stroke-width="2" marker-end="url(#m15o)"/><text x="360" y="108" text-anchor="middle" font-size="13" fill="var(--ink)">n²: custo × (N/n)²   n log n: custo × (N log N) / (n log n)</text><text x="360" y="132" text-anchor="middle" font-size="13" fill="var(--ink)">de 16 mil para 1 milhão: N/n = 62,5 → ×3 906 em n², ×89,2 em n log n</text></svg></figure><pre><code>#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+
+long comps;                            // comparações feitas
+
+static unsigned semente = 12345;
+unsigned prox(void) {                  // gerador próprio: mesma entrada em qualquer máquina
+    semente = semente * 1103515245u + 12345u;
+    return (semente &gt;&gt; 8) &amp; 0xFFFFFF;
+}
+
+void insertion(int v[], int n) {
+    for (int i = 1; i &lt; n; i++) {
+        int x = v[i], j = i - 1;
+        while (j &gt;= 0 &amp;&amp; (comps++, v[j] &gt; x)) {
+            v[j + 1] = v[j];
+            j--;
+        }
+        v[j + 1] = x;
+    }
+}
+
+static void intercala(int v[], int tmp[], int ini, int meio, int fim) {
+    int i = ini, j = meio, k = ini;
+    while (i &lt; meio &amp;&amp; j &lt; fim) {
+        comps++;
+        tmp[k++] = v[i] &lt;= v[j] ? v[i++] : v[j++];
+    }
+    while (i &lt; meio) tmp[k++] = v[i++];
+    while (j &lt; fim) tmp[k++] = v[j++];
+    for (k = ini; k &lt; fim; k++) v[k] = tmp[k];
+}
+
+void merge(int v[], int tmp[], int ini, int fim) {
+    if (fim - ini &lt; 2) return;
+    int meio = ini + (fim - ini) / 2;
+    merge(v, tmp, ini, meio);
+    merge(v, tmp, meio, fim);
+    intercala(v, tmp, ini, meio, fim);
+}
+
+long conta(int n, int usa_merge) {
+    int *v = malloc((size_t)n * sizeof(int));
+    int *tmp = malloc((size_t)n * sizeof(int));
+    if (v == NULL || tmp == NULL) exit(1);
+    semente = 12345;
+    for (int i = 0; i &lt; n; i++) v[i] = (int)prox();
+    comps = 0;
+    if (usa_merge) merge(v, tmp, 0, n); else insertion(v, n);
+    free(v);
+    free(tmp);
+    return comps;
+}
+
+int main(void) {
+    long i1 = conta(8000, 0), i2 = conta(16000, 0);
+    long m1 = conta(8000, 1), m2 = conta(16000, 1);
+    printf("insertion: %ld -&gt; %ld comparações (x%.2f)\n", i1, i2, (double)i2 / (double)i1);
+    printf("merge:     %ld -&gt; %ld comparações (x%.2f)\n", m1, m2, (double)m2 / (double)m1);
+    double f = (1e6 * 19.9316) / (16000 * 13.9658);   // fator n log n: 16 mil -&gt; 1 milhão
+    printf("previsão merge para 1 milhão: %.1f milhões\n", (double)m2 * f / 1e6);
+    printf("medido   merge para 1 milhão: %.1f milhões\n", (double)conta(1000000, 1) / 1e6);
+    printf("previsão insertion para 1 milhão: %.0f bilhões\n", (double)i2 * 62.5 * 62.5 / 1e9);
+    return 0;
+}
+// Saída:
+// insertion: 16089652 -&gt; 64032538 comparações (x3.98)
+// merge:     93655 -&gt; 203266 comparações (x2.17)
+// previsão merge para 1 milhão: 18.1 milhões
+// medido   merge para 1 milhão: 18.7 milhões
+// previsão insertion para 1 milhão: 250 bilhões</code></pre>
+</section>
+<section style="--c:var(--purple)"><div class="rot"><i>T</i>Termos</div>
+<dl class="termos"><dt>classe de custo</dt><dd>ritmo de crescimento do custo, como n², n log n ou n.</dd><dt>razão</dt><dd>custo em 2n dividido pelo custo em n; confirma a classe.</dd><dt>extrapolar</dt><dd>usar uma medida pequena para estimar um tamanho maior.</dd><dt>contagem de comparações</dt><dd>medida independente da máquina; depende só do algoritmo e da entrada.</dd><dt><code>CLOCKS_PER_SEC</code></dt><dd>tiques de <code>clock()</code> por segundo; no Linux, 1.000.000.</dd></dl></section>
+<section style="--c:var(--amber)"><div class="rot"><i>?</i>Confira</div>
+<div class="check"><p>1. Um algoritmo Θ(n²) levou 0,2 s com <code>n = 10.000</code>. Que tempo se espera para <code>n = 40.000</code>?</p>
+<button data-certo>cerca de 3,2 s</button><button>cerca de 0,8 s</button><button>cerca de 6,4 s</button>
+<div class="porque">N/n = 4, e na classe n² o custo multiplica por 4² = 16: 0,2 × 16 = 3,2 s.</div></div>
+<div class="check"><p>2. Um algoritmo Θ(n log n) levou 1 s com <code>n = 100.000</code>. Que tempo se espera para <code>n = 1.000.000</code>?</p>
+<button data-certo>cerca de 12 s</button><button>cerca de 10 s</button><button>cerca de 100 s</button>
+<div class="porque">O fator é (10⁶ · 19,93) / (10⁵ · 16,61) ≈ 12. O ×10 só do tamanho subestima o log.</div></div>
+<div class="check"><p>3. Por que <code>(clock() - ini) / CLOCKS_PER_SEC</code> mostra 0 para um trecho que levou 0,3 s?</p>
+<button data-certo>é divisão inteira; use <code>1000.0 *</code> na frente</button><button>o relógio do processador falhou</button><button><code>CLOCKS_PER_SEC</code> vale 0</button>
+<div class="porque">Os dois operandos são inteiros, e a divisão trunca para 0. Com <code>1000.0 *</code> a conta vira <code>double</code> e dá milissegundos.</div></div>
+<div class="check"><p>4. Você esperava razão 2 ao dobrar <code>n</code> num algoritmo n log n e mediu 4. O que isso sugere?</p>
+<button data-certo>a classe é n², e não n log n</button><button>a máquina é lenta</button><button>o compilador errou</button>
+<div class="porque">×4 ao dobrar n é a assinatura de n². Confira a classe antes de extrapolar.</div></div>
+</section>
+<section style="--c:var(--sandc)"><div class="rot"><i>F</i>Fontes</div>
+<ul class="fontes"><li class="proxima">ZIVIANI, 2010, cap. 1.</li><li>CORMEN et al., 2024, cap. 4.</li><li>TENENBAUM; LANGSAM; AUGENSTEIN, 1995, cap. 6.</li><li>CPPREFERENCE, s.d.</li></ul></section>
+</main>
+<script src="aula.js"></script>
+</body>
+</html>

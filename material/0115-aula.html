@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>0115 · Teorema mestre · Aula</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Oxanium:wght@600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="aula.css">
+</head>
+<body>
+<main>
+<nav class="volta"><a href="../index.html#conteudo/17-analise-avancada#0115--teorema-mestre">← Assunto 0115 no guia</a></nav>
+<h1>Teorema mestre: a tabela das recorrências de divisão</h1>
+<p class="promessa">Você vai ler a, b e k numa recorrência, comparar a com b^k e dizer o Θ sem montar a árvore.</p>
+
+<figure><svg viewBox="0 0 720 110" role="img" aria-label="Lê-se a, b e k na recorrência, compara-se a com b elevado a k, escolhe-se o caso e obtém-se o Theta"><defs><marker id="m4l" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--line2)"/></marker><marker id="m4o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--out)"/></marker><marker id="m4b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--back)"/></marker><marker id="m4e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--err)"/></marker><marker id="m4g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--ok)"/></marker></defs><rect x="10" y="35" width="120" height="50" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="70.0" y="56.5" text-anchor="middle" font-size="13" fill="var(--ink)">T(n) =</text><text x="70.0" y="72.5" text-anchor="middle" font-size="13" fill="var(--ink)">a T(n/b) + n^k</text><rect x="155" y="35" width="120" height="50" rx="4" fill="var(--subtle)" stroke="var(--out)" stroke-width="3"/><text x="215.0" y="56.5" text-anchor="middle" font-size="13" fill="var(--ink)">Comparar</text><text x="215.0" y="72.5" text-anchor="middle" font-size="13" fill="var(--ink)">a com b^k</text><rect x="300" y="35" width="120" height="50" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="360.0" y="64.5" text-anchor="middle" font-size="13" fill="var(--ink)">Três casos</text><rect x="445" y="35" width="120" height="50" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="505.0" y="56.5" text-anchor="middle" font-size="13" fill="var(--ink)">Folhas, todos</text><text x="505.0" y="72.5" text-anchor="middle" font-size="13" fill="var(--ink)">ou a raiz pesam</text><rect x="590" y="35" width="120" height="50" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="650.0" y="56.5" text-anchor="middle" font-size="13" fill="var(--ink)">Θ do</text><text x="650.0" y="72.5" text-anchor="middle" font-size="13" fill="var(--ink)">algoritmo</text><line x1="130" y1="60" x2="155" y2="60" stroke="var(--out)" stroke-width="2" marker-end="url(#m4o)"/><line x1="275" y1="60" x2="300" y2="60" stroke="var(--out)" stroke-width="2" marker-end="url(#m4o)"/><line x1="420" y1="60" x2="445" y2="60" stroke="var(--out)" stroke-width="2" marker-end="url(#m4o)"/><line x1="565" y1="60" x2="590" y2="60" stroke="var(--back)" stroke-width="2" marker-end="url(#m4b)"/></svg></figure>
+<section style="--c:var(--blue)"><div class="rot"><i>1</i>Cenário</div><h2>O revisor e os estagiários</h2>
+<p>Um revisor lê as <code>n</code> páginas de um contrato e repassa a <b>metade</b> do contrato a <code>a</code> estagiários, que fazem o mesmo. Você testa com 1, 2 e 4 estagiários.</p>
+</section>
+<section style="--c:var(--amber)"><div class="rot"><i>2</i>O que quebra</div><h2>O palpite "duas chamadas, n log n" falha com quatro</h2>
+<p>Para 1024 páginas, com 2 estagiários o custo é 11 264, igual a n log₂ n + n. Com 1, é 2 047. Com 4, é 2 096 128, quase 200 vezes mais. Montar a árvore de recursão para cada caso funciona, mas dá trabalho, e o palpite pelo "número de chamadas" erra.</p><figure><svg viewBox="0 0 720 180" role="img" aria-label="Para n igual a 1024, o custo com a igual a 1, 2 e 4 é 2 047, 11 264 e 2 096 128"><defs><marker id="m5l" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--line2)"/></marker><marker id="m5o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--out)"/></marker><marker id="m5b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--back)"/></marker><marker id="m5e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--err)"/></marker><marker id="m5g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--ok)"/></marker></defs><text x="10" y="42" text-anchor="start" class="mono" font-size="13" fill="var(--ink)">a = 1</text><rect x="80" y="20" width="281.44501662631296" height="32" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="220.72250831315648" y="40.5" text-anchor="middle" class="mono" font-size="12" fill="var(--ink)">T(1024) = 2 047</text><text x="10" y="86" text-anchor="start" class="mono" font-size="13" fill="var(--ink)">a = 2</text><rect x="80" y="64" width="344.39387455283315" height="32" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="252.19693727641658" y="84.5" text-anchor="middle" class="mono" font-size="12" fill="var(--ink)">T(1024) = 11 264</text><text x="10" y="130" text-anchor="start" class="mono" font-size="13" fill="var(--ink)">a = 4</text><rect x="80" y="108" width="537.320512940697" height="32" rx="4" fill="var(--err-bg)" stroke="var(--err)" stroke-width="2.5"/><text x="348.6602564703485" y="128.5" text-anchor="middle" class="mono" font-size="12" fill="var(--ink)">T(1024) = 2 096 128</text><text x="80" y="162" text-anchor="start" font-size="12" fill="var(--err)">a = 4 não é "n log n": 11 264 era o palpite, o valor real é quase 200 vezes maior</text><text x="700" y="16" text-anchor="end" font-size="11" fill="var(--faint)">largura em escala logarítmica</text></svg></figure>
+</section>
+<section style="--c:var(--purple)"><div class="rot"><i>3</i>Por que quebra</div><h2>O que decide é o ritmo entre os níveis</h2>
+<p>De um nível para o seguinte, o custo é multiplicado sempre pela mesma razão, <code>a / b^k</code>. Com 4 estagiários, o número de chamadas dobra duas vezes mais rápido que o trabalho por chamada encolhe, e o custo cresce. Com 1, o trabalho encolhe mais rápido que as chamadas crescem, e o custo cai. Com 2, os dois ritmos se igualam.</p>
+</section>
+<section style="--c:var(--green)"><div class="rot"><i>4</i>O nome</div><h2>Teorema mestre</h2>
+<p>O <b>teorema mestre</b> resolve <code>T(n) = a T(n/b) + n^k</code>, com <code>a ≥ 1</code> chamadas, cada uma com <code>n/b</code> (<code>b &gt; 1</code>), e trabalho <code>n^k</code> fora delas (CORMEN et al., 2024, cap. 4). Compare <code>a</code> com <code>b^k</code>: se <code>a &gt; b^k</code>, Θ(n^(log_b a)); se <code>a = b^k</code>, Θ(n^k log n); se <code>a &lt; b^k</code>, Θ(n^k) (LINTZMAYER; MOTA, 2023).</p><div class="chave"><b>Ideia-chave:</b> cresce, fica igual ou cai. As folhas pesam no primeiro caso, todos os níveis no segundo e a raiz no terceiro.</div>
+</section>
+<section style="--c:var(--teal)"><div class="rot"><i>5</i>Como se resolve</div><h2>Ler a, b e k, e comparar</h2>
+<p>Leia <code>a</code>, <code>b</code> e <code>k</code> no código e calcule <code>b^k</code>. Aqui <code>b = 2</code> e <code>k = 1</code>, então <code>b^k = 2</code>. Com <code>a = 4</code>, caso 1: Θ(n²). Com <code>a = 2</code>, caso 2: Θ(n log n). Com <code>a = 1</code>, caso 3: Θ(n). A busca binária tem <code>a = 1</code> e <code>b^k = 1</code>: caso 2, Θ(log n). O teorema não cobre <code>T(n) = T(n-1) + n</code> (o tamanho cai por subtração) nem pedaços de tamanhos diferentes: volte à árvore. No C, <code>n / 2</code> é divisão inteira, o que não muda o Θ, mas o caso base deve ser <code>n &lt;= 1</code>, não <code>n == 1</code>, ou <code>n = 0</code> se chama sem parar.</p><figure><svg viewBox="0 0 720 230" role="img" aria-label="Custo por nível para a igual a 4, 2 e 1: crescente, constante e decrescente"><defs><marker id="m6l" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--line2)"/></marker><marker id="m6o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--out)"/></marker><marker id="m6b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--back)"/></marker><marker id="m6e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--err)"/></marker><marker id="m6g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--ok)"/></marker></defs><text x="20" y="20" text-anchor="start" font-size="13" fill="var(--ink)">a = 4 &gt; 2: cresce</text><rect x="20" y="163.6" width="32" height="6.4" rx="3" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><rect x="60" y="157.2" width="32" height="12.8" rx="3" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><rect x="100" y="144.4" width="32" height="25.6" rx="3" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><rect x="140" y="118.8" width="32" height="51.2" rx="3" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><rect x="180" y="67.6" width="32" height="102.4" rx="3" fill="var(--sand-bg)" stroke="var(--back)" stroke-width="2"/><text x="20" y="192" text-anchor="start" font-size="12" fill="var(--ok)">folhas pesam: Θ(n²)</text><text x="260" y="20" text-anchor="start" font-size="13" fill="var(--ink)">a = 2 = 2: igual</text><rect x="260" y="163.6" width="32" height="6.4" rx="3" fill="var(--sand-bg)" stroke="var(--back)" stroke-width="2"/><rect x="300" y="163.6" width="32" height="6.4" rx="3" fill="var(--sand-bg)" stroke="var(--back)" stroke-width="2"/><rect x="340" y="163.6" width="32" height="6.4" rx="3" fill="var(--sand-bg)" stroke="var(--back)" stroke-width="2"/><rect x="380" y="163.6" width="32" height="6.4" rx="3" fill="var(--sand-bg)" stroke="var(--back)" stroke-width="2"/><rect x="420" y="163.6" width="32" height="6.4" rx="3" fill="var(--sand-bg)" stroke="var(--back)" stroke-width="2"/><text x="260" y="192" text-anchor="start" font-size="12" fill="var(--ok)">todos pesam: Θ(n log n)</text><text x="500" y="20" text-anchor="start" font-size="13" fill="var(--ink)">a = 1 &lt; 2: cai</text><rect x="500" y="163.6" width="32" height="6.4" rx="3" fill="var(--sand-bg)" stroke="var(--back)" stroke-width="2"/><rect x="540" y="166.8" width="32" height="3.2" rx="3" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><rect x="580" y="168.4" width="32" height="1.6" rx="3" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><rect x="620" y="169.2" width="32" height="0.8" rx="3" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><rect x="660" y="169.6" width="32" height="0.4" rx="3" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="500" y="192" text-anchor="start" font-size="12" fill="var(--ok)">a raiz pesa: Θ(n)</text><text x="360" y="218" text-anchor="middle" font-size="11" fill="var(--faint)">custo de cada nível para n = 16, b = 2, k = 1 (mesma escala nos três)</text></svg></figure><pre><code>#include &lt;stdio.h&gt;
+
+// custo do revisor: lê n páginas e repassa metade para 'a' estagiários
+long custo(int n, int a) {
+    if (n &lt;= 1) return 1;                // T(1) = 1
+    long total = n;                      // lê as n páginas
+    for (int i = 0; i &lt; a; i++) total += custo(n / 2, a);
+    return total;
+}
+
+int main(void) {
+    int n = 1024;
+    printf("n = %d\n", n);
+    for (int a = 1; a &lt;= 4; a *= 2)
+        printf("a = %d: T(n) = %ld\n", a, custo(n, a));
+    printf("palpite n log n + n = %d\n", n * 10 + n);
+    return 0;
+}
+// Saída:
+// n = 1024
+// a = 1: T(n) = 2047
+// a = 2: T(n) = 11264
+// a = 4: T(n) = 2096128
+// palpite n log n + n = 11264</code></pre>
+</section>
+<section style="--c:var(--purple)"><div class="rot"><i>T</i>Termos</div>
+<dl class="termos"><dt>teorema mestre</dt><dd>tabela que resolve T(n) = a T(n/b) + n^k comparando a com b^k.</dd><dt>a</dt><dd>quantas chamadas cada chamada faz.</dd><dt>b</dt><dd>quanto o tamanho encolhe: cada chamada recebe n/b.</dd><dt>k</dt><dd>expoente do trabalho fora das chamadas, n^k.</dd><dt>razão a / b^k</dt><dd>fator pelo qual o custo de um nível multiplica o do anterior.</dd></dl></section>
+<section style="--c:var(--amber)"><div class="rot"><i>?</i>Confira</div>
+<div class="check"><p>1. Pelo teorema mestre, quanto vale <code>T(n) = 4 T(n/2) + n</code>?</p>
+<button data-certo>Θ(n²)</button><button>Θ(n log n)</button><button>Θ(n)</button>
+<div class="porque">a = 4 e b^k = 2. Como 4 > 2, é o caso 1: Θ(n^(log₂ 4)) = Θ(n²).</div></div>
+<div class="check"><p>2. Quanto vale <code>T(n) = 3 T(n/3) + n</code>?</p>
+<button data-certo>Θ(n log n)</button><button>Θ(n)</button><button>Θ(n²)</button>
+<div class="porque">a = 3 e b^k = 3^1 = 3. São iguais: caso 2, Θ(n log n).</div></div>
+<div class="check"><p>3. Quanto vale <code>T(n) = T(n/2) + n²</code>?</p>
+<button data-certo>Θ(n²)</button><button>Θ(n² log n)</button><button>Θ(n)</button>
+<div class="porque">a = 1 e b^k = 2² = 4. Como 1 < 4, é o caso 3: Θ(n²).</div></div>
+<div class="check"><p>4. Por que o teorema mestre não resolve <code>T(n) = T(n-1) + n</code>?</p>
+<button data-certo>o tamanho cai por subtração, e não existe b</button><button>porque a vale 0</button><button>porque n^k vale 0</button>
+<div class="porque">Não há divisão do tamanho por uma constante. Use a árvore de recursão, que dá Θ(n²).</div></div>
+</section>
+<section style="--c:var(--sandc)"><div class="rot"><i>F</i>Fontes</div>
+<ul class="fontes"><li class="proxima">CORMEN et al., 2024, cap. 4.</li><li>LINTZMAYER; MOTA, 2023.</li></ul></section>
+</main>
+<script src="aula.js"></script>
+</body>
+</html>

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>0160 · Rabin-Karp · Aula</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Oxanium:wght@600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="aula.css">
+</head>
+<body>
+<main>
+<nav class="volta"><a href="../index.html#conteudo/24-busca-de-padroes#0160--rabin-karp">← Assunto 0160 no guia</a></nav>
+<h1>Rabin-Karp: comparar números antes de letras</h1>
+<p class="promessa">Você vai saber rolar um hash pela janela do texto e conferir letra a letra só quando ele bate.</p>
+
+<figure><svg viewBox="0 0 720 130" role="img" aria-label="Mapa: dois arquivos, hash como impressão digital, hash rolante, conferência só se o hash bate, O(n + m)"><defs><marker id="m-out-1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--out)"/></marker><marker id="m-back-1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--back)"/></marker><marker id="m-err-1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--err)"/></marker><marker id="m-ink-1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker><marker id="m-ok-1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--ok)"/></marker></defs><rect x="10" y="40" width="100" height="50" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="60.0" y="62" text-anchor="middle">Dois arquivos</text><text x="60.0" y="78" text-anchor="middle">de 1 GB</text><line x1="110" y1="65" x2="140" y2="65" stroke="var(--out)" stroke-width="2" marker-end="url(#m-out-1)"/><rect x="140" y="40" width="100" height="50" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="190.0" y="62" text-anchor="middle">Hash: a</text><text x="190.0" y="78" text-anchor="middle">impressão digital</text><line x1="240" y1="65" x2="270" y2="65" stroke="var(--out)" stroke-width="2" marker-end="url(#m-out-1)"/><rect x="270" y="40" width="170" height="50" rx="4" fill="var(--subtle)" stroke="var(--out)" stroke-width="3"/><text x="355.0" y="62" text-anchor="middle">Hash rolante,</text><text x="355.0" y="78" text-anchor="middle">módulo primo q</text><line x1="440" y1="65" x2="470" y2="65" stroke="var(--out)" stroke-width="2" marker-end="url(#m-out-1)"/><rect x="470" y="40" width="110" height="50" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="525.0" y="62" text-anchor="middle">Hash igual?</text><text x="525.0" y="78" text-anchor="middle">confere</text><line x1="580" y1="65" x2="610" y2="65" stroke="var(--back)" stroke-width="2" marker-end="url(#m-back-1)"/><rect x="610" y="40" width="100" height="50" rx="4" fill="var(--sand-bg)" stroke="var(--sand-line)" stroke-width="1.2"/><text x="660.0" y="62" text-anchor="middle">O(n + m)</text><text x="660.0" y="78" text-anchor="middle">na média</text></svg></figure>
+
+<section style="--c:var(--blue)"><div class="rot"><i>1</i>Cenário</div><h2>Dois arquivos de 1 GB</h2>
+<p>Você tem dois arquivos de 1 GB e quer saber se são iguais. Comparar byte a byte funciona, mas existe um atalho. Você calcula um <b>hash</b> de cada um, um número pequeno que resume o conteúdo (assunto 0105). Ele funciona como uma impressão digital. Se os hashes são diferentes, os arquivos com certeza são diferentes. Se são iguais, os arquivos provavelmente são iguais, e só nesse caso você confere byte a byte.</p>
+</section>
+
+<section style="--c:var(--amber)"><div class="rot"><i>2</i>O que quebra</div><h2>Hash de cada janela do zero</h2>
+<p>Aplique a ideia na busca de padrão. Procure <code>182</code> em <code>2718281828459</code>. Você calcula o hash do padrão uma vez e o de cada <b>janela</b> do texto, um trecho de 3 dígitos seguidos. São 11 janelas, e cada uma custa 3 passos para calcular do zero: 33 passos só nos hashes. Com padrão de 1000 letras e texto de 1 milhão, cada janela custa 1000 passos, e o custo volta ao O(n·m) da força bruta.</p><figure><svg viewBox="0 0 720 130" role="img" aria-label="Janelas 271, 718 e 182 do texto 2718281828459, cada uma com hash calculado do zero em 3 passos"><defs><marker id="m-out-2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--out)"/></marker><marker id="m-back-2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--back)"/></marker><marker id="m-err-2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--err)"/></marker><marker id="m-ink-2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker><marker id="m-ok-2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--ok)"/></marker></defs><rect x="40" y="25" width="170" height="40" rx="4" fill="var(--err-bg)" stroke="var(--err)" stroke-width="1.2"/><text x="125.0" y="42" text-anchor="middle">janela 271</text><text x="125.0" y="58" text-anchor="middle">3 passos do zero</text><rect x="260" y="25" width="170" height="40" rx="4" fill="var(--err-bg)" stroke="var(--err)" stroke-width="1.2"/><text x="345.0" y="42" text-anchor="middle">janela 718</text><text x="345.0" y="58" text-anchor="middle">3 passos do zero</text><rect x="480" y="25" width="170" height="40" rx="4" fill="var(--err-bg)" stroke="var(--err)" stroke-width="1.2"/><text x="565.0" y="42" text-anchor="middle">janela 182</text><text x="565.0" y="58" text-anchor="middle">3 passos do zero</text><text x="360" y="100" text-anchor="middle" fill="var(--muted)">cada janela refaz a conta inteira, embora duas janelas vizinhas compartilhem 2 dígitos</text></svg></figure>
+</section>
+
+<section style="--c:var(--purple)"><div class="rot"><i>3</i>Por que quebra</div><h2>A janela seguinte quase repete a atual</h2>
+<p>A janela <code>271</code> e a janela <code>718</code> têm dois dígitos em comum: 7 e 1. A segunda só perde o 2 da esquerda e ganha o 8 da direita. Calcular do zero joga fora o trabalho que a janela anterior já fez.</p>
+</section>
+
+<section style="--c:var(--green)"><div class="rot"><i>4</i>O nome</div><h2>Hash rolante, módulo e colisão</h2>
+<p>O <b>algoritmo de Rabin-Karp</b> calcula o hash do padrão uma vez e compara com o hash de cada janela; só confere letra a letra quando os dois são iguais (KARP; RABIN, 1987). O <b>hash rolante</b> calcula o hash da janela seguinte a partir do anterior em O(1): tira o dígito que sai, multiplicado pelo peso dele, desloca uma casa e soma o dígito que entra (CORMEN et al., 2024, cap. 32). Como o número estoura, toda conta é feita <b>módulo um primo <code>q</code></b> (SEDGEWICK; WAYNE, 2011). Duas janelas diferentes podem deixar o mesmo resto: é uma <b>colisão</b>, ou <b>falso positivo</b>.</p>
+<div class="chave"><b>Ideia-chave:</b> hash diferente garante janela diferente. Hash igual só diz "talvez", e a conferência letra a letra nunca pode ser pulada.</div>
+</section>
+
+<section style="--c:var(--teal)"><div class="rot"><i>5</i>Como se resolve</div><h2>Rolar o hash e conferir só quando bate</h2>
+<p>Com <code>q = 13</code>, o hash de <code>182</code> é 0. O peso do dígito que sai é <code>10² % 13 = 9</code>. Para ir de <code>271</code> (hash 11) a <code>718</code>: tira o 2, <code>2 · 9 % 13 = 5</code>, e <code>(11 - 5 + 13) % 13 = 6</code>; desloca e põe o 8, <code>(6 · 10 + 8) % 13 = 3</code>. Conferindo do zero, <code>718 % 13 = 3</code>. São duas operações por janela, com qualquer <code>m</code>. Com <code>q</code> grande, quase nenhuma janela pede conferência, e o custo é O(n + m) na média. No pior caso, toda janela colide, e o custo volta a O(n·m).</p><figure><svg viewBox="0 0 720 150" role="img" aria-label="Hash mod 13 das 11 janelas: zero em três delas, duas são 182 e uma é 845, falso positivo"><defs><marker id="m-out-3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--out)"/></marker><marker id="m-back-3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--back)"/></marker><marker id="m-err-3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--err)"/></marker><marker id="m-ink-3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker><marker id="m-ok-3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--ok)"/></marker></defs><text x="46" y="22" text-anchor="middle" class="mono">271</text><text x="106" y="22" text-anchor="middle" class="mono">718</text><text x="166" y="22" text-anchor="middle" class="mono">182</text><text x="226" y="22" text-anchor="middle" class="mono">828</text><text x="286" y="22" text-anchor="middle" class="mono">281</text><text x="346" y="22" text-anchor="middle" class="mono">818</text><text x="406" y="22" text-anchor="middle" class="mono">182</text><text x="466" y="22" text-anchor="middle" class="mono">828</text><text x="526" y="22" text-anchor="middle" class="mono">284</text><text x="586" y="22" text-anchor="middle" class="mono">845</text><text x="646" y="22" text-anchor="middle" class="mono">459</text><rect x="20" y="32" width="52" height="34" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="46.0" y="54" text-anchor="middle" class="mono">11</text><rect x="80" y="32" width="52" height="34" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="106.0" y="54" text-anchor="middle" class="mono">3</text><rect x="140" y="32" width="52" height="34" rx="4" fill="var(--ok-bg)" stroke="var(--ok)" stroke-width="1.2"/><text x="166.0" y="54" text-anchor="middle" class="mono">0</text><rect x="200" y="32" width="52" height="34" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="226.0" y="54" text-anchor="middle" class="mono">9</text><rect x="260" y="32" width="52" height="34" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="286.0" y="54" text-anchor="middle" class="mono">8</text><rect x="320" y="32" width="52" height="34" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="346.0" y="54" text-anchor="middle" class="mono">12</text><rect x="380" y="32" width="52" height="34" rx="4" fill="var(--ok-bg)" stroke="var(--ok)" stroke-width="1.2"/><text x="406.0" y="54" text-anchor="middle" class="mono">0</text><rect x="440" y="32" width="52" height="34" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="466.0" y="54" text-anchor="middle" class="mono">9</text><rect x="500" y="32" width="52" height="34" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="526.0" y="54" text-anchor="middle" class="mono">11</text><rect x="560" y="32" width="52" height="34" rx="4" fill="var(--err-bg)" stroke="var(--err)" stroke-width="1.2"/><text x="586.0" y="54" text-anchor="middle" class="mono">0</text><rect x="620" y="32" width="52" height="34" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="646.0" y="54" text-anchor="middle" class="mono">4</text><text x="360" y="100" text-anchor="middle" fill="var(--muted)">hash 0 = hash do padrão: confere 182 (ok), 182 (ok) e 845 (falso positivo)</text><text x="360" y="125" text-anchor="middle" fill="var(--muted)">as outras 8 janelas são descartadas com uma comparação de números</text></svg></figure><pre>#include &lt;stdio.h&gt;
+#include &lt;string.h&gt;
+
+#define Q 13
+
+int main(void) {
+    const char *t = &quot;2718281828459&quot;, *p = &quot;182&quot;;
+    int n = (int)strlen(t), m = (int)strlen(p), pot = 1, hp = 0, ht = 0, falsos = 0;
+
+    for (int i = 0; i &lt; m - 1; i++) pot = pot * 10 % Q;   // peso do dígito que sai
+    for (int i = 0; i &lt; m; i++) {
+        hp = (hp * 10 + (p[i] - &#x27;0&#x27;)) % Q;
+        ht = (ht * 10 + (t[i] - &#x27;0&#x27;)) % Q;
+    }
+    for (int i = 0; i &lt;= n - m; i++) {
+        if (hp == ht) {                                    // hash igual: só &quot;talvez&quot;
+            if (strncmp(t + i, p, (size_t)m) == 0) printf(&quot;ocorrência em %d\n&quot;, i);
+            else falsos++;
+        }
+        if (i &lt; n - m)                                     // rola: tira, desloca, põe
+            ht = ((ht - (t[i] - &#x27;0&#x27;) * pot % Q + Q) % Q * 10 + (t[i + m] - &#x27;0&#x27;)) % Q;
+    }
+    printf(&quot;falsos positivos: %d\n&quot;, falsos);
+    return 0;
+}</pre><p>O ponto forte do Rabin-Karp é tratar o texto como números: procurar vários padrões de mesmo tamanho ao mesmo tempo custa quase o mesmo que procurar um.</p>
+</section>
+
+<section style="--c:var(--purple)"><div class="rot"><i>T</i>Termos</div>
+<dl class="termos"><dt>hash</dt><dd>número pequeno que resume um conteúdo.</dd>
+<dt>janela</dt><dd>trecho de <code>m</code> letras seguidas do texto.</dd>
+<dt>hash rolante</dt><dd>hash da janela seguinte calculado a partir do anterior em O(1).</dd>
+<dt>módulo <code>q</code></dt><dd>guardar só o resto da divisão por um primo <code>q</code>, para o número não estourar.</dd>
+<dt>colisão</dt><dd>duas janelas diferentes com o mesmo hash. <span class="evite">Evite: "falso alarme"; o nome técnico é falso positivo.</span></dd>
+<dt>falso positivo</dt><dd>hash igual com janela diferente do padrão; só a conferência letra a letra desfaz.</dd>
+</dl></section>
+
+<section style="--c:var(--amber)"><div class="rot"><i>?</i>Confira</div>
+<div class="check"><p>1. Com <code>q = 11</code>, as janelas <code>14</code> e <code>36</code> colidem? Qual o nome disso, se o padrão for <code>14</code>?</p>
+<button>não colidem, porque os números são diferentes</button><button data-certo>colidem, os dois deixam resto 3; é um falso positivo</button><button>colidem, mas só se <code>q</code> for par</button>
+<div class="porque"><code>14 % 11 = 3</code> e <code>36 % 11 = 3</code>. Com o padrão 14 e a janela 36, o hash diz "talvez", mas só a conferência letra a letra mostra que são diferentes.</div></div>
+<div class="check"><p>2. Sem módulo, base 10 e <code>m = 3</code>, calcule o hash da janela <code>165</code> a partir da janela <code>416</code> no texto <code>4165</code>.</p>
+<button data-certo><code>(416 - 4 · 100) · 10 + 5 = 165</code></button><button><code>416 · 10 + 5 = 4165</code></button><button><code>416 - 4 + 5 = 417</code></button>
+<div class="porque">Tira o 4 com o peso 100, desloca uma casa e soma o 5 que entrou. Tudo em O(1), sem reler os dígitos do meio.</div></div>
+<div class="check"><p>3. Em C, com <code>Q = 13</code>, quanto vale <code>(4 - 9) % 13</code> e como evitar o problema?</p>
+<button>8, porque o resto é sempre positivo</button><button data-certo>-5; some <code>Q</code> antes: <code>(4 - 9 + 13) % 13</code> dá 8</button><button>5, porque o sinal é descartado</button>
+<div class="porque">O resto de um negativo é negativo em C. Um hash negativo nunca bate com o do padrão, e a busca perde ocorrências sem erro.</div></div>
+<div class="check"><p>4. Os hashes do padrão e da janela são iguais. O que o Rabin-Karp faz?</p>
+<button>declara ocorrência</button><button data-certo>confere letra a letra</button><button>descarta a janela</button>
+<div class="porque">Hash igual só diz "talvez". Colisões existem, e só a conferência letra a letra decide.</div></div>
+</section>
+
+<section style="--c:var(--sandc)"><div class="rot"><i>F</i>Fontes</div>
+<ul class="fontes"><li class="proxima">KARP; RABIN, 1987.</li><li>CORMEN et al., 2024, cap. 32.</li><li>SEDGEWICK; WAYNE, 2011, busca de substring.</li></ul></section>
+</main>
+<script src="aula.js"></script>
+</body>
+</html>

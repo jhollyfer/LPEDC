@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>0137 · Juntando tudo · Aula</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Oxanium:wght@600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="aula.css">
+</head>
+<body>
+<main>
+<nav class="volta"><a href="../index.html#conteudo/20-dc-e-gulosos#0137--juntando-tudo">← Assunto 0137 no guia</a></nav>
+<h1>Compactador: do código de Huffman ao arquivo .huf</h1>
+<p class="promessa">Você vai explicar como transformar os códigos do Huffman em bits de verdade num arquivo, com cabeçalho e descompactação.</p>
+
+<figure><svg viewBox="0 0 720 110" role="img" aria-label="Mapa: arquivo, contar frequências, codificar em bits, arquivo compactado, descompactar"><defs><marker id="aO" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--out)"/></marker><marker id="aB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--back)"/></marker><marker id="aE" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--err)"/></marker><marker id="aM" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--muted)"/></marker></defs><rect x="2" y="30" width="118" height="48" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="61.0" y="50.5" text-anchor="middle" fill="var(--ink)">Arquivo</text><text x="61.0" y="66.5" text-anchor="middle" fill="var(--ink)">original</text><line x1="120" y1="54.0" x2="152" y2="54.0" stroke="var(--muted)" stroke-width="2" marker-end="url(#aM)"/><rect x="152" y="30" width="118" height="48" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="211.0" y="50.5" text-anchor="middle" fill="var(--ink)">1ª passada:</text><text x="211.0" y="66.5" text-anchor="middle" fill="var(--ink)">frequências</text><line x1="270" y1="54.0" x2="302" y2="54.0" stroke="var(--muted)" stroke-width="2" marker-end="url(#aM)"/><rect x="302" y="30" width="118" height="48" rx="4" fill="var(--subtle)" stroke="var(--out)" stroke-width="3"/><text x="361.0" y="50.5" text-anchor="middle" fill="var(--ink)">2ª passada:</text><text x="361.0" y="66.5" text-anchor="middle" fill="var(--ink)">código em bits</text><line x1="420" y1="54.0" x2="452" y2="54.0" stroke="var(--muted)" stroke-width="2" marker-end="url(#aM)"/><rect x="452" y="30" width="118" height="48" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="511.0" y="50.5" text-anchor="middle" fill="var(--ink)">Arquivo .huf:</text><text x="511.0" y="66.5" text-anchor="middle" fill="var(--ink)">cabeçalho + bits</text><line x1="570" y1="54.0" x2="602" y2="54.0" stroke="var(--muted)" stroke-width="2" marker-end="url(#aM)"/><rect x="602" y="30" width="118" height="48" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="661.0" y="50.5" text-anchor="middle" fill="var(--ink)">Descompactador:</text><text x="661.0" y="66.5" text-anchor="middle" fill="var(--ink)">volta ao original</text></svg></figure>
+<section style="--c:var(--blue)"><div class="rot"><i>1</i>Cenário</div><h2>O rádio lento da feira</h2>
+<p>A feira do bairro manda a lista de preços para as barracas por um rádio lento. Cada byte economizado é tempo de transmissão a menos. Dois programas trabalham juntos: o <b>compactador</b> grava uma versão menor do arquivo, e o <b>descompactador</b> devolve o original, idêntico byte por byte (SZWARCFITER; MARKENZON, 2010). Eles se apoiam no Huffman do assunto 0136.</p>
+</section>
+<section style="--c:var(--amber)"><div class="rot"><i>2</i>O que quebra</div><h2>Códigos em texto não economizam, e os zeros enganam</h2>
+<p>No assunto 0136, os códigos eram textos como <code>"1110"</code>, um caractere por bit, e cada <code>'1'</code> ocupa um byte inteiro. Num arquivo real, o código precisa virar bits de verdade, mas o arquivo só grava bytes. O último byte quase nunca enche, e é completado com zeros.</p><figure><svg viewBox="0 0 720 140" role="img" aria-label="Um código escrito como texto gasta um byte por bit, e o último byte é completado com zeros"><defs><marker id="aO" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--out)"/></marker><marker id="aB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--back)"/></marker><marker id="aE" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--err)"/></marker><marker id="aM" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--muted)"/></marker></defs><rect x="30" y="25" width="300" height="44" rx="4" fill="var(--err-bg)" stroke="var(--err)" stroke-width="2.5"/><text x="180.0" y="43.5" text-anchor="middle" fill="var(--ink)">"1110" como texto:</text><text x="180.0" y="59.5" text-anchor="middle" fill="var(--ink)">4 caracteres, 4 bytes, 32 bits</text><rect x="390" y="25" width="300" height="44" rx="4" fill="var(--ok-bg)" stroke="var(--ok)" stroke-width="2"/><text x="540.0" y="43.5" text-anchor="middle" fill="var(--ink)">1110 em bits de verdade:</text><text x="540.0" y="59.5" text-anchor="middle" fill="var(--ink)">4 bits</text><text x="360" y="100" text-anchor="middle" fill="var(--muted)" font-size="13">grave os bits de 8 em 8 num unsigned char; o último byte vai completado com zeros</text><text x="360" y="122" text-anchor="middle" fill="var(--err)" font-size="13">e esses zeros parecem dados na leitura</text></svg></figure>
+</section>
+<section style="--c:var(--purple)"><div class="rot"><i>3</i>Por que quebra</div><h2>O descompactador não tem o texto nem sabe onde parar</h2>
+<p>O descompactador lê bits até o fim do arquivo, e os zeros de enchimento parecem dados: um <code>0</code> pode ser o código do A. Ele também precisa da mesma árvore do compactador, mas não tem o texto original para contar as frequências.</p>
+</section>
+<section style="--c:var(--green)"><div class="rot"><i>4</i>O nome</div><h2>Cabeçalho, entropia e bits de verdade</h2>
+<p>O <b>cabeçalho</b> vai no começo do arquivo: a assinatura <code>HUF1</code>, o tamanho original e as 256 frequências (TENENBAUM; LANGSAM; AUGENSTEIN, 1995, seção 5.3). Com <code>uint64_t</code> e <code>uint32_t</code> de <code>stdint.h</code>, ele tem sempre 4 + 8 + 1024 = 1036 bytes em qualquer máquina (CPPREFERENCE, s.d.). A <b>entropia</b> mede quanta incerteza cada símbolo carrega em média, e nenhum código sem perda comprime abaixo dela (SHANNON, 1948).</p><div class="chave"><b>Ideia-chave:</b> grave bits empurrando com <code>&lt;&lt;</code> e acendendo com <code>|</code>; guarde no cabeçalho o que o descompactador precisa: as frequências e o tamanho original.</div>
+</section>
+<section style="--c:var(--teal)"><div class="rot"><i>5</i>Como se resolve</div><h2>Duas passadas, bits de 8 em 8, e parar no tamanho original</h2>
+<p>Cada peça remove um problema:</p><ul><li>duas passadas: a primeira conta frequências e monta a árvore; o <code>rewind</code> volta ao começo; a segunda troca cada byte pelo código (KERNIGHAN; RITCHIE, 1989);</li><li>o cabeçalho dá a árvore ao descompactador, que chama o mesmo <code>huf_constroi</code>;</li><li>o tamanho original faz o laço parar antes dos zeros de enchimento;</li><li>o descompactador anda na árvore bit a bit: 0 desce para a esquerda, 1 para a direita, e numa folha escreve o byte e volta à raiz (CORMEN et al., 2024, cap. 15).</li></ul><figure><svg viewBox="0 0 720 150" role="img" aria-label="Formato do arquivo compactado: cabeçalho de 1036 bytes seguido dos bits"><defs><marker id="aO" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--out)"/></marker><marker id="aB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--back)"/></marker><marker id="aE" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--err)"/></marker><marker id="aM" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--muted)"/></marker></defs><rect x="10" y="30" width="90" height="50" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="55.0" y="51.5" text-anchor="middle" fill="var(--ink)">HUF1</text><text x="55.0" y="67.5" text-anchor="middle" fill="var(--ink)">4 bytes</text><rect x="100" y="30" width="110" height="50" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="155.0" y="51.5" text-anchor="middle" fill="var(--ink)">tamanho original</text><text x="155.0" y="67.5" text-anchor="middle" fill="var(--ink)">8 bytes</text><rect x="210" y="30" width="200" height="50" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="310.0" y="51.5" text-anchor="middle" fill="var(--ink)">256 frequências</text><text x="310.0" y="67.5" text-anchor="middle" fill="var(--ink)">1024 bytes</text><rect x="410" y="30" width="300" height="50" rx="4" fill="var(--subtle)" stroke="var(--back)" stroke-width="2.5"/><text x="560.0" y="51.5" text-anchor="middle" fill="var(--ink)">bits dos códigos</text><text x="560.0" y="67.5" text-anchor="middle" fill="var(--ink)">5120 bytes</text><text x="205" y="106" text-anchor="middle" fill="var(--muted)" font-size="13">cabeçalho: 1036 bytes</text><text x="560" y="106" text-anchor="middle" fill="var(--muted)" font-size="13">dados</text><text x="360" y="134" text-anchor="middle" fill="var(--ink)" font-size="13">arquivo .huf de 6156 bytes para os 9560 bytes da lista de preços</text></svg></figure><pre>#include &lt;stdio.h&gt;
+
+typedef struct {
+    unsigned char saida[16];
+    int bytes;
+    unsigned char byte;     // byte em construção
+    int n;                  // quantos bits ele já tem
+} Bits;
+
+void escreve_bit(Bits *b, int bit) {
+    b-&gt;byte = (unsigned char) ((b-&gt;byte &lt;&lt; 1) | bit);   // entra pela direita
+    b-&gt;n++;
+    if (b-&gt;n == 8) {
+        b-&gt;saida[b-&gt;bytes++] = b-&gt;byte;
+        b-&gt;byte = 0;
+        b-&gt;n = 0;
+    }
+}
+
+void descarrega(Bits *b) {
+    if (b-&gt;n &gt; 0) {                                    // completa com zeros
+        b-&gt;saida[b-&gt;bytes++] = (unsigned char) (b-&gt;byte &lt;&lt; (8 - b-&gt;n));
+        b-&gt;byte = 0;
+        b-&gt;n = 0;
+    }
+}
+
+int main(void) {
+    Bits b = {0};
+    const char *codigos = "1110101100100";             // 13 bits
+    for (const char *p = codigos; *p != '\0'; p++) {
+        escreve_bit(&amp;b, *p - '0');
+    }
+    descarrega(&amp;b);
+    for (int i = 0; i &lt; b.bytes; i++) {
+        printf("%02X ", b.saida[i]);
+    }
+    printf("(%d bytes)\n", b.bytes);
+    return 0;
+}
+// Saída: EB 20 (2 bytes)</pre><p>Sem o <code>descarrega</code> no fim, os bits do byte incompleto se perdem. Abra os arquivos em modo binário (<code>"rb"</code>, <code>"wb"</code>) e teste a ida e a volta comparando byte a byte. O cabeçalho é custo fixo: num arquivo de 500 bytes com 300 bits de dados, o compactado pesa 1074 bytes, mais que o original.</p>
+</section>
+
+<section style="--c:var(--purple)"><div class="rot"><i>T</i>Termos</div>
+<dl class="termos"><dt>compactador</dt><dd>programa que grava uma versão menor de um arquivo.</dd>
+<dt>descompactador</dt><dd>programa que devolve o original, idêntico byte por byte.</dd>
+<dt>cabeçalho</dt><dd>dados no começo do arquivo compactado que o descompactador precisa: assinatura, tamanho e frequências.</dd>
+<dt>bits de enchimento</dt><dd>zeros que completam o último byte; o tamanho original diz onde parar.</dd>
+<dt>entropia</dt><dd>medida de incerteza média por símbolo; o limite da compressão sem perda.</dd>
+<dt><code>uint32_t</code> e <code>uint64_t</code></dt><dd>inteiros de 4 e 8 bytes em qualquer máquina; deixam o cabeçalho com tamanho fixo. <span class="evite">Evite: <code>long</code> (varia de 4 a 8 bytes).</span></dd>
+<dt><code>rewind</code></dt><dd>volta a leitura do arquivo ao começo, entre a primeira e a segunda passada.</dd>
+</dl></section>
+
+<section style="--c:var(--amber)"><div class="rot"><i>?</i>Confira</div>
+<div class="check"><p>Um arquivo de 500 bytes vira 300 bits de dados pelo Huffman. Quanto pesa o compactado, com o cabeçalho de 1036 bytes?</p>
+<button>38 bytes</button><button data-certo>1074 bytes, mais que o original</button><button>300 bytes</button>
+<div class="porque">Os 300 bits ocupam 38 bytes (o último completado com zeros), e o cabeçalho soma 1036: 1074.</div></div>
+<div class="check"><p>O compactador gravou 13 bits de dados. Quantos bytes ocupam, e quantos bits de enchimento?</p>
+<button>1 byte e 0 bits</button><button data-certo>2 bytes e 3 bits de enchimento</button><button>2 bytes e 5 bits de enchimento</button>
+<div class="porque">13 bits enchem um byte e mais 5 bits do segundo, que é completado com 3 zeros.</div></div>
+<div class="check"><p>O descompactador lê o cabeçalho com as frequências, mas não sabe o tamanho original. O que sai de errado no fim?</p>
+<button>Nada</button><button data-certo>Saem bytes a mais: os zeros de enchimento são lidos como código</button><button>Falta o último byte</button>
+<div class="porque">Os zeros do último byte parecem dados e podem formar símbolos que não estavam no original.</div></div>
+</section>
+
+<section style="--c:var(--sandc)"><div class="rot"><i>F</i>Fontes</div>
+<ul class="fontes"><li class="proxima">SZWARCFITER; MARKENZON, 2010.</li><li>TENENBAUM; LANGSAM; AUGENSTEIN, 1995, seção 5.3.</li><li>SHANNON, 1948.</li><li>KERNIGHAN; RITCHIE, 1989.</li><li>CPPREFERENCE, s.d.</li></ul></section>
+</main>
+<script src="aula.js"></script>
+</body>
+</html>
