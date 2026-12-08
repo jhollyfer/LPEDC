@@ -231,5 +231,39 @@
   "Cormen et al., *Algoritmos: teoria e prática*, 4. ed., cap. 11 (endereçamento aberto: sondagem linear, quadrática e hash duplo; análise).",
   "Tenenbaum, Langsam e Augenstein, *Estruturas de dados usando C*, cap. 7 (métodos de hashing: sondagem e dispersão dupla).",
   "Knuth, *The art of computer programming*, v. 3, 2. ed., seção 6.4 (hashing)."
+ ],
+ "problema": "Num guarda-volumes de 13 armários, os cartões 18, 31, 44 e 57 começam todos pelo armário 5. Andando um armário por vez, o segundo cartão ocupa o 6, o terceiro o 7 e o quarto o 8. Qualquer cartão novo que comece no 6, no 7 ou no 8 encontra tudo ocupado por culpa dos outros. Quebra porque passos curtos formam blocos de armários ocupados, que só crescem.",
+ "termos": [
+  {
+   "termo": "sondagem quadrática",
+   "def": "`h(k, i) = (h'(k) + c₁·i + c₂·i²) mod m`: o passo cresce com o quadrado da tentativa `i`"
+  },
+  {
+   "termo": "dispersão dupla",
+   "def": "`h(k, i) = (h₁(k) + i · h₂(k)) mod m`: uma segunda função hash define o passo",
+   "evite": "hash duplo"
+  },
+  {
+   "termo": "agrupamento primário",
+   "def": "blocos contínuos de posições ocupadas, que são do problema da sondagem linear"
+  },
+  {
+   "termo": "agrupamento secundário",
+   "def": "chaves com a mesma posição inicial seguem a mesma sequência; é o que sobra na quadrática"
+  }
+ ],
+ "confira": [
+  {
+   "p": "Com `h(k, i) = (h'(k) + i²) mod 13`, uma chave com `h'(k) = 5` tenta a posição 5, depois a 6 e a 9. Qual a quarta tentativa?",
+   "r": "**1**: `(5 + 3²) mod 13 = 14 mod 13 = 1`. Sem ocupar posições vizinhas em bloco, o passo foi aumentando."
+  },
+  {
+   "p": "Com `m = 13`, `h₁(k) = k mod 13` e `h₂(k) = 1 + (k mod 11)`, onde está a segunda tentativa das chaves 18 e 31?",
+   "r": "Do 18: `h₂ = 1 + 7 = 8` e `(5 + 8) mod 13 =` **0**. Do 31: `h₂ = 1 + 9 = 10` e `(5 + 10) mod 13 =` **2**. Mesmo começo, caminhos diferentes."
+  },
+  {
+   "p": "Por que `h₂(k)` precisa ser coprimo com `m`? Dê um exemplo.",
+   "r": "Senão a sequência visita só parte das posições. Com `m = 12` e `h₂ = 4`, a partir do 5 a sequência é 5, 9, 1, 5, ...: só **3** das 12 posições. Com `m` primo, todo `h₂` entre 1 e `m - 1` serve."
+  }
  ]
 }

@@ -307,5 +307,38 @@
   "Ziviani, *Projeto de algoritmos*, 3. ed., cap. 6 (pesquisa em memória secundária: árvores B e B*).",
   "Szwarcfiter e Markenzon, *Estruturas de dados e seus algoritmos*, 3. ed. (árvores B).",
   "Tenenbaum, Langsam e Augenstein, *Estruturas de dados usando C*, cap. 7 (árvores B)."
+ ],
+ "problema": "Um banco guarda 1 bilhão de registros em disco. Numa árvore de busca equilibrada com uma chave por nó, a altura é cerca de 30, e cada nó visitado é uma leitura de disco. Cada leitura traz um bloco inteiro de 4 KB, mas a árvore aproveita uma chave desse bloco. Quebra porque o disco lê em blocos e a árvore usa um bloco para uma chave só.",
+ "termos": [
+  {
+   "termo": "árvore B",
+   "def": "árvore de busca balanceada com várias chaves por nó e todas as folhas no mesmo nível"
+  },
+  {
+   "termo": "grau mínimo `t`",
+   "def": "todo nó, menos a raiz, tem de `t - 1` a `2t - 1` chaves"
+  },
+  {
+   "termo": "divisão (split)",
+   "def": "um nó cheio, de `2t - 1` chaves, é partido em dois de `t - 1`, e a chave do meio sobe para o pai"
+  },
+  {
+   "termo": "bloco",
+   "def": "a unidade que o disco lê de uma vez; cada nó da árvore B cabe num bloco"
+  }
+ ],
+ "confira": [
+  {
+   "p": "Numa árvore B com `t = 3`, quantas chaves um nó pode ter e quantos filhos?",
+   "r": "De 2 a 5 chaves (`t - 1` a `2t - 1`) e, para um nó interno, de 3 a 6 filhos."
+  },
+  {
+   "p": "Um nó interno tem 4 chaves. Quantos filhos ele tem?",
+   "r": "**5 filhos**: um a mais que o número de chaves."
+  },
+  {
+   "p": "Numa árvore B de `t = 2`, a raiz é `[10 20 30]` e você insere o 40. O que acontece?",
+   "r": "A raiz está cheia e é dividida antes da descida: o **20 sobe**, formando a nova raiz `[20]`, com filhos `[10]` e `[30]`. O 40 entra em `[30]` e dá `[30 40]`."
+  }
  ]
 }

@@ -133,5 +133,38 @@
   "Ziviani, *Projeto de algoritmos*, 3. ed., cap. 1 (dominação assintótica e as notações O, Ω e Θ).",
   "Szwarcfiter e Markenzon, *Estruturas de dados e seus algoritmos*, 3. ed., cap. 1 (complexidade de pior, melhor caso e média).",
   "Feofiloff, *Análise de algoritmos* (livrinho, IME-USP), capítulos sobre ordens O, Ω e Θ."
+ ],
+ "problema": "O fechamento de um caixa custa `f(n) = 3n² + 10n + 20` passos para `n` vendas: para 100 vendas são 31.020 passos, para 1.000 são 3.010.020. Dizer \"é da ordem de `n²`\" parece certo, e \"é menos que `n³`\" também. Falta dizer o que cada frase promete, se é teto, piso ou exatamente esse ritmo. Quebra porque, sem definição, duas frases diferentes parecem a mesma.",
+ "termos": [
+  {
+   "termo": "O (teto)",
+   "def": "`f` não cresce mais rápido que `g`: `f(n) <= c · g(n)` para `n >= n₀`"
+  },
+  {
+   "termo": "Ω (piso)",
+   "def": "`f` cresce pelo menos como `g`: `f(n) >= c · g(n)` para `n >= n₀`"
+  },
+  {
+   "termo": "Θ (justo)",
+   "def": "teto e piso ao mesmo tempo: `f` cresce no mesmo ritmo que `g`"
+  },
+  {
+   "termo": "constantes `c` e `n₀`",
+   "def": "o fator e o ponto de partida; não são únicos, e basta achar um par que sirva"
+  }
+ ],
+ "confira": [
+  {
+   "p": "`5n + 100` é `O(n²)`? E é `Θ(n²)`?",
+   "r": "É `O(n²)`, porque `n²` é teto folgado. **Não** é `Θ(n²)`: falta o piso, pois `5n + 100` não cresce tão rápido quanto `n²`. É `Θ(n)`."
+  },
+  {
+   "p": "\"O insertion sort é `O(n²)`\" quer dizer que ele sempre gasta cerca de `n²` passos?",
+   "r": "Não. `O` é **teto**, não caso. No vetor ordenado ele gasta `n - 1` comparações, e o teto `n²` continua valendo."
+  },
+  {
+   "p": "Mostre que `2n + 3` é `O(n)` achando `c` e `n₀`.",
+   "r": "Com **`c = 3` e `n₀ = 3`**: `2n + 3 <= 3n` quando `n >= 3`. Outros pares também servem, como `c = 5` e `n₀ = 1`."
+  }
  ]
 }

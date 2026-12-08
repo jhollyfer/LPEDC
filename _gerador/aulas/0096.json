@@ -156,5 +156,38 @@
   "Ziviani, *Projeto de algoritmos*, 3. ed., cap. 4 (ordenação: comparação dos métodos e estabilidade).",
   "Feofiloff, *Algoritmos em linguagem C*, capítulos de ordenação.",
   "Cormen et al., *Algoritmos: teoria e prática*, 4. ed., caps. 2, 7 e 8 (custos, quicksort e estabilidade)."
+ ],
+ "problema": "Pedidos chegam na ordem R1, M2, R3, N4, M5, R6, e a letra é a cidade. Você quer ordenar por cidade (M, N, R) e manter a ordem de chegada dentro de cada uma: M2 M5, N4, R1 R3 R6. Um método que troca elementos distantes pode entregar M5 M2 ou R3 R1 R6. Outro método acerta a ordem, mas pede um vetor extra do tamanho dos pedidos. Quebra porque cada método garante umas coisas e não outras.",
+ "termos": [
+  {
+   "termo": "estável",
+   "def": "mantém a ordem original de chaves iguais"
+  },
+  {
+   "termo": "in-place",
+   "def": "ordena no próprio vetor, com memória extra `O(1)`"
+  },
+  {
+   "termo": "adaptativo",
+   "def": "gasta menos quando o vetor já está quase ordenado"
+  },
+  {
+   "termo": "pior caso",
+   "def": "a entrada que dá mais trabalho ao método; é nele que se compara o custo de garantia"
+  }
+ ],
+ "confira": [
+  {
+   "p": "Preciso de memória extra `O(1)` e de pior caso `O(n log n)`. Qual método serve?",
+   "r": "O **heapsort**. O merge sort tem o pior caso, mas usa `O(n)` de memória; o quick sort é in-place, mas o pior caso é `O(n²)`."
+  },
+  {
+   "p": "Um vetor de 100 mil elementos está ordenado, menos 2 elementos fora do lugar. Qual método escolho?",
+   "r": "O **insertion sort**: é adaptativo, e o custo é `O(n + inversões)`, quase linear aqui. Merge, quick e heap não ganhariam nada com a ordem."
+  },
+  {
+   "p": "Quero ordenar alunos por turma e, dentro da turma, por nota. Como usar um método estável?",
+   "r": "Ordene **primeiro por nota** e depois **por turma**, com método estável nos dois. A segunda ordenação preserva a ordem de nota dentro de cada turma."
+  }
  ]
 }

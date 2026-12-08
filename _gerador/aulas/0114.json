@@ -144,5 +144,38 @@
   "Ziviani, *Projeto de algoritmos*, 3. ed., cap. 2 (recursividade e divisão e conquista).",
   "Lintzmayer e Mota, *Análise de algoritmos e de estruturas de dados* (UFABC/IME-USP), partes sobre recorrências.",
   "Feofiloff, *Algoritmos em linguagem C*, capítulos de recursão e mergesort."
+ ],
+ "problema": "Uma chefe confere um lote de notas dividindo-o em duas metades, uma para cada auditor, que fazem o mesmo. Isso parece só \"duas chamadas\", mas depende do tamanho de cada pedaço. Se cada auditor recebesse o lote com uma nota a menos, em vez de metade, o trabalho dobraria a cada nível: com 30 notas seriam mais de 1 bilhão de passos. Quebra porque o número de chamadas não decide o custo, e o tamanho que cada chamada recebe decide.",
+ "termos": [
+  {
+   "termo": "recorrência",
+   "def": "equação que dá o custo `T(n)` de uma função recursiva em termos do custo para entradas menores"
+  },
+  {
+   "termo": "caso base",
+   "def": "a entrada pequena que a recursão resolve direto, sem nova chamada"
+  },
+  {
+   "termo": "árvore de recursão",
+   "def": "desenho em que cada chamada é um nó com o trabalho que faz sozinha; o custo é a soma nível por nível"
+  },
+  {
+   "termo": "substituição",
+   "def": "método que prova por indução o chute que a árvore de recursão sugeriu"
+  }
+ ],
+ "confira": [
+  {
+   "p": "Resolva `T(n) = 2T(n/2) + n` com a árvore de recursão.",
+   "r": "**`Θ(n log n)`**. Cada nível soma `n` e há `log₂ n + 1` níveis."
+  },
+  {
+   "p": "Resolva `T(n) = T(n - 1) + 1` com `T(1) = 1`.",
+   "r": "**`Θ(n)`**. A árvore é uma cadeia de `n` níveis, e cada nível custa 1."
+  },
+  {
+   "p": "Resolva `T(n) = T(n/2) + 1`.",
+   "r": "**`Θ(log n)`**. Há `log₂ n + 1` níveis, uma chamada por nível, custo 1 cada. É a recorrência da busca binária."
+  }
  ]
 }

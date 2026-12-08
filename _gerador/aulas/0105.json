@@ -152,5 +152,39 @@
   "Tenenbaum, Langsam e Augenstein, *Estruturas de dados usando C*, cap. 7 (busca: espalhamento).",
   "Ziviani, *Projeto de algoritmos*, 3. ed., cap. 5 (transformação de chave).",
   "Knuth, *The art of computer programming*, v. 3, 2. ed., seção 6.4 (hashing)."
+ ],
+ "problema": "Uma escola tem 1.000 alunos, e a matrícula vai até 99.999. Usar a matrícula como índice de um vetor gasta 100 mil posições para guardar 1.000 alunos. Procurar numa lista passa por até 1.000 nomes. Quebra porque o vetor desperdiça espaço e a lista gasta tempo comparando.",
+ "termos": [
+  {
+   "termo": "função hash",
+   "def": "calcula a posição de uma chave: `h(k)` devolve um índice de `0` a `m - 1`",
+   "evite": "função de espalhamento"
+  },
+  {
+   "termo": "balde",
+   "def": "cada posição da tabela, onde cabem as chaves de mesmo `h(k)`"
+  },
+  {
+   "termo": "colisão",
+   "def": "duas chaves diferentes com o mesmo `h(k)`; é inevitável quando há mais chaves possíveis que baldes"
+  },
+  {
+   "termo": "fator de carga",
+   "def": "`α = n / m`: quantas chaves há por balde, em média"
+  }
+ ],
+ "confira": [
+  {
+   "p": "Com `m = 7` e `h(k) = k mod 7`, o que acontece ao guardar 15 e 29?",
+   "r": "Colidem: `15 mod 7 = 1` e `29 mod 7 = 1`. As duas chaves caem no **balde 1**."
+  },
+  {
+   "p": "Uma tabela com 100 baldes guarda 50 chaves. Quanto vale o fator de carga?",
+   "r": "**`α = 0,5`**, porque `50 / 100`. Em média há meia chave por balde."
+  },
+  {
+   "p": "Dá para achar a menor chave de uma tabela hash sem olhar todos os baldes?",
+   "r": "Não. A tabela **não mantém ordem**: chaves vizinhas caem em baldes espalhados, então é preciso olhar todos os baldes."
+  }
  ]
 }

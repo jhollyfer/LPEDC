@@ -219,5 +219,39 @@
   "Tenenbaum, Langsam e Augenstein, *Estruturas de dados usando C*, cap. 7 (espalhamento: encadeamento separado).",
   "Celes e Rangel, *Apostila de estruturas de dados*, PUC-Rio, 2002 (tabelas de dispersão).",
   "Ziviani, *Projeto de algoritmos*, 3. ed., cap. 5 (transformação de chave: listas encadeadas)."
+ ],
+ "problema": "Uma tabela tem 5 baldes e você guarda 6 chaves. Pelo menos dois baldes recebem mais de uma chave, não importa a função que você escolha. Se cada balde guarda uma chave só, a sexta não tem onde ficar. Quebra porque há mais chaves que lugares, e a colisão é inevitável.",
+ "termos": [
+  {
+   "termo": "encadeamento",
+   "def": "cada balde guarda a cabeça de uma lista encadeada com as chaves que caíram nele",
+   "evite": "encadeamento separado"
+  },
+  {
+   "termo": "fator de carga",
+   "def": "`α = n / m`; no encadeamento pode passar de 1, e o custo médio da busca é `Θ(1 + α)`"
+  },
+  {
+   "termo": "colisão",
+   "def": "duas chaves diferentes com o mesmo `h(k)`; aqui só entram na mesma lista"
+  },
+  {
+   "termo": "pior caso",
+   "def": "todas as chaves no mesmo balde formam uma lista só e a busca custa `Θ(n)`"
+  }
+ ],
+ "confira": [
+  {
+   "p": "Com `m = 5` e `h(k) = k mod 5`, insira 3, 8 e 13, cada nova chave no início da lista. Quantas comparações custa buscar o 3?",
+   "r": "**3 comparações**. As três vão para o balde 3 e a lista fica `13, 8, 3`: o 3 é o último."
+  },
+  {
+   "p": "Uma tabela encadeada tem 200 chaves e 50 baldes. Quanto vale o custo médio de uma busca?",
+   "r": "`α = 200 / 50 = 4`, então cerca de **`1 + 4 = 5`** passos: `Θ(1 + α)`."
+  },
+  {
+   "p": "Para remover uma chave, o encadeamento precisa de lápide?",
+   "r": "Não. Basta **tirar o nó da lista** do balde dela, e as outras chaves não são afetadas."
+  }
  ]
 }

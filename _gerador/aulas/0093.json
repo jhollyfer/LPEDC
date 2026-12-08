@@ -172,5 +172,38 @@
   "Cormen et al., *Algoritmos: teoria e prática*, 4. ed., cap. 2 (insertion sort).",
   "Feofiloff, *Algoritmos em linguagem C*, capítulo de ordenação elementar.",
   "Ziviani, *Projeto de algoritmos*, 3. ed., cap. 4 (ordenação por inserção)."
+ ],
+ "problema": "Você recebe cartas uma de cada vez e mantém a mão em ordem. A mão tem 2, 5 e 9 e chega o 4. Se você juntasse tudo e ordenasse a mão do zero, jogaria fora o fato de que 2, 5 e 9 já estavam em ordem. A cada carta nova você refaria todo o trabalho. Quebra porque o esforço não usa a parte que já está arrumada.",
+ "termos": [
+  {
+   "termo": "parte ordenada",
+   "def": "o trecho à esquerda, em ordem entre si, que cresce de um elemento a cada volta"
+  },
+  {
+   "termo": "deslocamento",
+   "def": "passar um elemento da parte ordenada uma casa para a direita para abrir lugar ao que entra"
+  },
+  {
+   "termo": "inversão",
+   "def": "par de elementos fora de ordem; o número de deslocamentos é o número de inversões"
+  },
+  {
+   "termo": "adaptativo",
+   "def": "método que gasta menos quando o vetor já está quase ordenado; o insertion sort é"
+  }
+ ],
+ "confira": [
+  {
+   "p": "Quantas comparações o insertion sort faz no vetor `1 2 3 4 5`?",
+   "r": "**4 comparações**, `n - 1`. Cada elemento é comparado só com o vizinho da esquerda, que já é menor, e o laço de deslocamento para na hora."
+  },
+  {
+   "p": "Quantos deslocamentos o insertion sort faz no vetor `5 4 3 2 1`?",
+   "r": "**10 deslocamentos**, `n(n - 1)/2` com `n = 5`. O vetor invertido tem todos os 10 pares fora de ordem e cada deslocamento desfaz um."
+  },
+  {
+   "p": "Por que trocar `v[j] > x` por `v[j] >= x` no laço de deslocamento faz o método perder a estabilidade?",
+   "r": "Porque `x` passaria a andar por cima de elementos **iguais** a ele, e assim chegaria antes de um igual que estava à sua esquerda. Com `>`, o laço para no primeiro igual e `x` entra depois dele."
+  }
  ]
 }

@@ -111,5 +111,38 @@
   "Cormen et al., *Algoritmos: teoria e prática*, 4. ed., cap. 11 (funções hash: método da divisão e da multiplicação).",
   "Knuth, *The art of computer programming*, v. 3, 2. ed., seção 6.4 (hashing: o método da multiplicação e a razão áurea).",
   "Ziviani, *Projeto de algoritmos*, 3. ed., cap. 5 (transformação de chave)."
+ ],
+ "problema": "Um atacadão registra fardos de 16 em 16 e guarda 16 deles numa tabela de 16 baldes, com `h(k) = k mod 16`. As chaves 16, 32, 48 e 64 caem todas no balde 0. Quebra porque o espaçamento das chaves e o tamanho da tabela têm fator em comum, e todo múltiplo de 16 deixa resto 0.",
+ "termos": [
+  {
+   "termo": "método da divisão",
+   "def": "`h(k) = k mod m`; funciona bem com `m` primo e longe de uma potência de 2"
+  },
+  {
+   "termo": "método da multiplicação",
+   "def": "`h(k) = ⌊m · (k·A mod 1)⌋`, com `0 < A < 1`; o valor de `m` não é crítico"
+  },
+  {
+   "termo": "parte fracionária",
+   "def": "o que sobra de `k·A` depois de tirar a parte inteira: `k·A mod 1`"
+  },
+  {
+   "termo": "constante `A`",
+   "def": "fator entre 0 e 1; Knuth sugere `(√5 − 1)/2 ≈ 0,618`"
+  }
+ ],
+ "confira": [
+  {
+   "p": "As chaves 20, 40, 60 e 80 vão para uma tabela pelo método da divisão. Como se espalham com `m = 20` e com `m = 19`?",
+   "r": "Com `m = 20` caem todas no balde **0**. Com `m = 19` caem em **1, 2, 3 e 4**, porque 19 é primo e não tem fator em comum com 20."
+  },
+  {
+   "p": "`k mod 8` para `k = 100`: a que operação de bits equivale e quanto vale?",
+   "r": "A `k & 7`, os 3 bits de baixo de `k`, e vale **4**. Por isso `m` potência de 2 só usa os bits de baixo da chave."
+  },
+  {
+   "p": "Com `m = 10` e `A = 0,6`, quanto valem `h(3)` e `h(7)` na multiplicação?",
+   "r": "`h(3)`: `3 · 0,6 = 1,8`, fração 0,8, vale **8**. `h(7)`: `7 · 0,6 = 4,2`, fração 0,2, vale **2**."
+  }
  ]
 }

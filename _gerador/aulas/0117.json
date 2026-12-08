@@ -105,5 +105,38 @@
   "Szwarcfiter e Markenzon, *Estruturas de dados e seus algoritmos*, 3. ed., cap. 7 (ordenação e árvore de decisão).",
   "Tenenbaum, Langsam e Augenstein, *Estruturas de dados usando C*, cap. 6 (o limite de log₂ n! comparações).",
   "Lintzmayer e Mota, *Análise de algoritmos e de estruturas de dados* (notas de aula), limite inferior para ordenação."
+ ],
+ "problema": "Você tem 3 encomendas, A, B e C, e uma balança de dois pratos, que só diz qual lado pesa mais. Há 6 ordens possíveis (3 · 2 · 1). Cada pesagem tem 2 resultados, então 2 pesagens separam no máximo 4 casos, e com 4 casos não se distinguem 6 ordens. Para ordenar sempre são precisas 3 pesagens, no pior caso. Quebra porque cada comparação responde só sim ou não, e a quantidade de respostas possíveis limita quantas ordens se distinguem.",
+ "termos": [
+  {
+   "termo": "limite inferior",
+   "def": "quantidade mínima de trabalho que nenhum algoritmo pode evitar para resolver o problema"
+  },
+  {
+   "termo": "ordenação por comparação",
+   "def": "método que só obtém informação comparando duas chaves"
+  },
+  {
+   "termo": "árvore de decisão",
+   "def": "árvore em que cada nó interno é uma comparação e cada folha é uma ordem possível; precisa de `n!` folhas"
+  },
+  {
+   "termo": "assintoticamente ótimo",
+   "def": "algoritmo cujo custo no pior caso encosta no limite inferior; merge sort e heapsort são"
+  }
+ ],
+ "confira": [
+  {
+   "p": "Quantas comparações, no mínimo, são necessárias no pior caso para ordenar 4 elementos por comparação?",
+   "r": "**5 comparações**. Há `4! = 24` ordens e `⌈log₂ 24⌉ = 5`, porque `2⁴ = 16 < 24 ≤ 32 = 2⁵`."
+  },
+  {
+   "p": "O insertion sort ordena `1 2 3 ... n` com `n - 1` comparações. Isso viola o limite `Ω(n log n)`?",
+   "r": "Não. O limite fala do **pior caso**: existe alguma entrada que exige `Ω(n log n)` comparações. Uma entrada fácil pode custar menos."
+  },
+  {
+   "p": "Por que o counting sort consegue custar `Θ(n + k)`, abaixo de `n log n`?",
+   "r": "Porque ele **não compara chaves**. Usa o valor da chave como índice, e o limite vale só para métodos que obtêm informação comparando."
+  }
  ]
 }

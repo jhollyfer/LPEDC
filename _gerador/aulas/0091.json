@@ -147,5 +147,38 @@
   "Celes e Rangel, *Apostila de estruturas de dados* (PUC-Rio), parte III (ordenação).",
   "Tenenbaum, Langsam e Augenstein, *Estruturas de dados usando C*, cap. 6 (classificação).",
   "Cormen et al., *Algoritmos: teoria e prática*, 4. ed., cap. 2 (inversões)."
+ ],
+ "problema": "Cinco crianças estão numa fila e você quer pô-las da mais baixa para a mais alta, mas só pode trocar duas que estão lado a lado. A mais baixa de todas está no fim da fila. Em cada rodada pela fila ela anda uma única casa para a frente, então só chega ao começo na quarta rodada. Quebra porque cada troca entre vizinhas corrige um par fora de ordem e nada mais.",
+ "termos": [
+  {
+   "termo": "passada",
+   "def": "uma varredura do vetor comparando vizinhos; leva o maior que sobrou até o fim"
+  },
+  {
+   "termo": "inversão",
+   "def": "par de elementos fora de ordem; cada troca de vizinhos desfaz exatamente uma"
+  },
+  {
+   "termo": "bandeira",
+   "def": "variável `trocou` que avisa se a passada trocou algo; sem troca, o vetor está ordenado e o laço para"
+  },
+  {
+   "termo": "estável",
+   "def": "método que mantém a ordem original de chaves iguais"
+  }
+ ],
+ "confira": [
+  {
+   "p": "Com bandeira, quantas comparações o bubble sort faz no vetor `1 2 3 4 5`?",
+   "r": "**4 comparações**, ou seja, `n - 1`. A primeira passada não troca nada, a bandeira fica falsa e o laço para: é o caso `O(n)`."
+  },
+  {
+   "p": "No vetor `2 3 4 5 1`, quantas passadas o código com bandeira faz?",
+   "r": "**4 passadas**, que é o máximo `n - 1`. O 1 anda uma casa para a esquerda por passada e só chega ao início na quarta."
+  },
+  {
+   "p": "Quantas trocas o bubble sort faz no vetor `3 2 1`?",
+   "r": "**3 trocas**, o número de inversões do vetor: os pares (3,2), (3,1) e (2,1). Cada troca de vizinhos desfaz uma inversão."
+  }
  ]
 }

@@ -305,5 +305,38 @@
   "Cormen et al., *Algoritmos: teoria e prática*, 4. ed., cap. 6 (heapsort e filas de prioridade).",
   "Feofiloff, *Algoritmos em linguagem C*, capítulo sobre heapsort (heap guardado em vetor).",
   "Tenenbaum, Langsam e Augenstein, *Estruturas de dados usando C*, cap. 6 (classificação: heapsort)."
+ ],
+ "problema": "Num pronto-socorro, os pacientes chegam com gravidade 40, 70, 20, 90, 50 e 30, e o mais grave deve ser atendido primeiro. Numa fila por ordem de chegada, o paciente de gravidade 90 espera os outros três à frente. Varrer a lista toda para achar o mais grave a cada atendimento custa `n` vezes. Quebra porque a fila só sabe quem chegou primeiro, não quem é mais urgente.",
+ "termos": [
+  {
+   "termo": "heap de máximo",
+   "def": "árvore binária completa em que todo pai é maior ou igual aos filhos; o maior fica na raiz"
+  },
+  {
+   "termo": "árvore completa",
+   "def": "todos os níveis cheios, menos talvez o último, que se enche da esquerda para a direita"
+  },
+  {
+   "termo": "fila de prioridade",
+   "def": "estrutura em que sai sempre o item de maior prioridade, não o primeiro que chegou"
+  },
+  {
+   "termo": "sobe-heap e desce-heap",
+   "def": "as trocas que restauram a regra após inserir no fim ou tirar a raiz"
+  }
+ ],
+ "confira": [
+  {
+   "p": "O heap `[90, 70, 20, 40, 50, 30]` recebe o 80. Como fica o vetor?",
+   "r": "`[90, 70, 80, 40, 50, 30, 20]`. O 80 entra no índice 6, filho do índice 2 (o 20). Sobe, troca com o 20 e para, porque o pai seguinte, 90, é maior."
+  },
+  {
+   "p": "Qual o custo de achar o maior elemento de um heap de máximo? E de achar uma chave qualquer?",
+   "r": "O maior está na raiz, `v[0]`: **`O(1)`**. Uma chave qualquer exige olhar o vetor todo, **`O(n)`**, porque o heap não ordena os filhos entre si."
+  },
+  {
+   "p": "Que mudança faz o heap entregar sempre o menor elemento?",
+   "r": "Inverter as comparações, o que dá o **heap de mínimo**: todo pai é menor ou igual aos filhos, e a descida troca com o **menor** dos filhos."
+  }
  ]
 }

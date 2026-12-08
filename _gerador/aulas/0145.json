@@ -274,5 +274,42 @@
   "Sedgewick, *Left-leaning red-black trees*, Princeton, 2008.",
   "Sedgewick e Wayne, *Algorithms*, 4. ed., seção 3.3 (árvores balanceadas: 2-3 e rubro-negras).",
   "Cormen et al., *Algoritmos: teoria e prática*, 4. ed., cap. 13 (árvores vermelho-preto)."
+ ],
+ "problema": "Você quer a garantia de altura da árvore 2-3, em que todas as folhas ficam no mesmo nível, mas só tem nós de uma chave e dois filhos. Um nó 2-3 com duas chaves, `[20 40]`, precisa virar dois nós. O 40 pode ficar como filho direito do 20, ou o 20 como filho esquerdo do 40. Quebra porque há duas formas de escrever o mesmo nó, e o código teria de tratar as duas.",
+ "termos": [
+  {
+   "termo": "árvore 2-3",
+   "def": "árvore de busca com nós de 1 ou 2 chaves, com todas as folhas no mesmo nível"
+  },
+  {
+   "termo": "link vermelho",
+   "def": "ligação que junta duas chaves num só nó 2-3; na LLRB aparece só à esquerda"
+  },
+  {
+   "termo": "rotação à esquerda",
+   "def": "corrige um link vermelho à direita, deitando-o para a esquerda"
+  },
+  {
+   "termo": "inversão de cores",
+   "def": "pinta os dois filhos de preto e o pai de vermelho, quando o nó de 3 chaves estoura"
+  },
+  {
+   "termo": "equilíbrio negro perfeito",
+   "def": "todo caminho da raiz até um `NULL` tem o mesmo número de links pretos"
+  }
+ ],
+ "confira": [
+  {
+   "p": "Insira 10 e depois 20 numa LLRB vazia. Qual o resultado?",
+   "r": "O 20 entra como vermelho à direita do 10. Há link vermelho à direita, então **rotação à esquerda**: o **20** vira a raiz, com o 10 como filho esquerdo vermelho."
+  },
+  {
+   "p": "Insira 30, 20, 10 numa LLRB vazia. Que correções acontecem?",
+   "r": "O 20 é vermelho à esquerda do 30 e o 10 é vermelho à esquerda do 20: **rotação à direita** no 30. O 20 sobe com os filhos 10 e 30 vermelhos, e a **inversão de cores** os deixa pretos. A raiz 20 volta a ser preta."
+  },
+  {
+   "p": "Qual a altura máxima, aproximada, de uma LLRB com 1.023 chaves?",
+   "r": "Cerca de **20**. A altura é no máximo `2 log₂ n`, porque o caminho mais longo alterna preto e vermelho, e `log₂ 1023 ≈ 10`."
+  }
  ]
 }

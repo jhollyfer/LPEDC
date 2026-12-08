@@ -8,8 +8,10 @@ Mudanças do LPEDC que quem estuda percebe. Formato
 
 ### Adicionado
 
-- Seção **Confira** nos assuntos do módulo 01: três perguntas para aplicar a ideia num caso novo,
-  com a resposta escondida, entre o exemplo e os exercícios.
+- Seção **Confira** em todos os assuntos: três perguntas para aplicar a ideia num caso novo, com a
+  resposta escondida, entre o exemplo e os exercícios.
+- Aula do painel do quiz com **O problema** (o cenário e o que quebra, antes do nome), **Termos**
+  (uma linha por termo) e **Confira**.
 
 ### Corrigido
 

@@ -293,5 +293,38 @@
   "Tenenbaum, Langsam e Augenstein, *Estruturas de dados usando C*, cap. 7 (busca: remoção em árvore binária de busca).",
   "Feofiloff, *Algoritmos em linguagem C*, capítulo sobre árvores binárias de busca.",
   "Celes e Rangel, *Apostila de estruturas de dados*, capítulo sobre árvores binárias de busca."
+ ],
+ "problema": "Na árvore das matrículas, o aluno 30 tem dois filhos, o 20 e o 40, e sai da escola. Se você apagar o nó 30 e subir o 20, o 40 e a família dele ficam sem pai, soltos. Se subir o 40, acontece o mesmo com o 20. Quebra porque o nó apagado era o elo que prendia os dois lados e a árvore precisa de um substituto.",
+ "termos": [
+  {
+   "termo": "sucessor",
+   "def": "o nó com a menor chave maior que a do nó dado; numa subárvore direita, é o mais à esquerda"
+  },
+  {
+   "termo": "antecessor",
+   "def": "o nó com a maior chave menor que a do nó dado; é o espelho do sucessor"
+  },
+  {
+   "termo": "folha",
+   "def": "nó sem filhos; removê-la só zera o ponteiro do pai"
+  },
+  {
+   "termo": "regra de ordem",
+   "def": "esquerda menor e direita maior em todo nó; a remoção não pode quebrá-la"
+  }
+ ],
+ "confira": [
+  {
+   "p": "Na árvore 50 (esquerda 30 com filhos 20 e 40, direita 70), remova a raiz usando o sucessor. Como fica?",
+   "r": "A raiz vira **70**, o sucessor, e o 70 sai de onde estava. O resultado é 70 com o 30 (e seus filhos 20 e 40) à esquerda e nada à direita."
+  },
+  {
+   "p": "Na mesma árvore, remova a raiz usando o antecessor. Quem sobe?",
+   "r": "O **40**, o maior da subárvore esquerda. O 40 vira a raiz, o 30 fica só com o filho 20 e o 70 continua à direita."
+  },
+  {
+   "p": "Por que o sucessor de um nó com dois filhos nunca tem filho esquerdo?",
+   "r": "Porque ele é o **menor** da subárvore direita, achado descendo sempre pela esquerda. Se tivesse filho esquerdo, esse filho seria menor e a descida continuaria."
+  }
  ]
 }

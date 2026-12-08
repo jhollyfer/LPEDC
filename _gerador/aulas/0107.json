@@ -212,5 +212,42 @@
   "Knuth, *The art of computer programming*, v. 3, 2. ed., seção 6.4 (hashing: análise da sondagem linear).",
   "Tenenbaum, Langsam e Augenstein, *Estruturas de dados usando C*, cap. 7 (espalhamento: endereçamento aberto).",
   "Ziviani, *Projeto de algoritmos*, 3. ed., cap. 5 (transformação de chave: endereçamento aberto)."
+ ],
+ "problema": "Um estacionamento tem 7 vagas numeradas, e cada carro tem vaga reservada por `placa mod 7`. Se a vaga está ocupada, o motorista segue para a próxima livre. Depois que um carro do meio sai e deixa a vaga vazia, quem procura o carro estacionado depois dele chega à vaga vazia, conclui que o carro não está lá e desiste, errado. Quebra porque a vaga vazia, que antes era um sinal de fim, agora aparece no meio do caminho.",
+ "termos": [
+  {
+   "termo": "endereçamento aberto",
+   "def": "todas as chaves ficam dentro do próprio vetor, sem listas; `α` nunca passa de 1"
+  },
+  {
+   "termo": "sequência de sondagem",
+   "def": "a ordem de posições testadas para uma chave até achar uma livre"
+  },
+  {
+   "termo": "sondagem linear",
+   "def": "a sequência `h'(k)`, `h'(k) + 1`, `h'(k) + 2`, ..., módulo `m`"
+  },
+  {
+   "termo": "lápide",
+   "def": "marca de posição removida: a busca continua passando por ela, e a inserção pode reusá-la"
+  },
+  {
+   "termo": "agrupamento primário",
+   "def": "blocos contínuos de posições ocupadas que crescem na sondagem linear"
+  }
+ ],
+ "confira": [
+  {
+   "p": "Com `m = 7`, `h'(k) = k mod 7` e sondagem linear, insira 3, 10 e 17. Onde fica o 17?",
+   "r": "No **índice 5**. O 3 fica em 3; o 10 também começa em 3, que está ocupado, e vai para 4; o 17 testa 3 e 4 e para no 5."
+  },
+  {
+   "p": "Na mesma tabela, o 10 é removido esvaziando o índice 4, sem lápide. O que acontece na busca pelo 17?",
+   "r": "A busca dá **resposta errada**: começa em 3 (ocupado pelo 3), chega ao 4 vazio e conclui que o 17 não existe, embora esteja no 5."
+  },
+  {
+   "p": "Uma tabela de `m = 7` está cheia e sem lápides. Quantas posições a busca por uma chave ausente testa?",
+   "r": "**7 posições**, todas. Sem posição vazia para interromper a busca, ela só para depois de `m` sondagens."
+  }
  ]
 }

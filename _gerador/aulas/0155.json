@@ -41,5 +41,38 @@
   "Cormen et al., *Algoritmos: teoria e prática*, 4. ed., cap. 23 (caminhos mínimos entre todos os pares).",
   "Floyd, \"Algorithm 97: Shortest path\", *Communications of the ACM*, 1962.",
   "Sedgewick e Wayne, *Algorithms*, 4. ed., seção 4.4."
+ ],
+ "problema": "Três bairros estão ligados assim: do 0 para o 1 a rua direta custa 4, mas do 0 ao 2 custa 1 e do 2 ao 1 custa 2. A tabela de menor custo entre cada par deveria dizer 3 de 0 para 1, e a tabela só com as ruas diretas diz 4. Quebra porque as ruas diretas ignoram caminhos que passam por outro bairro.",
+ "termos": [
+  {
+   "termo": "matriz de distâncias",
+   "def": "tabela `d[i][j]` com a menor distância de `i` até `j`"
+  },
+  {
+   "termo": "vértice intermediário",
+   "def": "vértice por onde o caminho passa, entre a origem e o destino"
+  },
+  {
+   "termo": "programação dinâmica",
+   "def": "cada rodada reaproveita o resultado da anterior; aqui, `d` com os intermediários `0..k`"
+  },
+  {
+   "termo": "diagonal negativa",
+   "def": "`d[i][i] < 0` indica ciclo negativo passando por `i`"
+  }
+ ],
+ "confira": [
+  {
+   "p": "Qual o custo de tempo e de memória do Floyd-Warshall com `V` vértices?",
+   "r": "**`Θ(V³)`** de tempo, pelos três laços, e **`Θ(V²)`** de memória, pela matriz. Com `V = 100`, são 1 milhão de passos."
+  },
+  {
+   "p": "Depois da rodada `k`, o que `d[i][j]` guarda?",
+   "r": "A menor distância de `i` até `j` usando como intermediários **só os vértices `0..k`**."
+  },
+  {
+   "p": "Ao fim, `d[2][2] = -1`. O que isso significa?",
+   "r": "Há um **ciclo negativo** passando pelo vértice 2: ir de 2 até 2 custa menos que ficar parado, e as distâncias deixam de valer."
+  }
  ]
 }

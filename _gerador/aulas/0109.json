@@ -115,5 +115,44 @@
   "Ziviani, *Projeto de algoritmos*, 3. ed., cap. 7 (algoritmos em grafos).",
   "Tenenbaum, Langsam e Augenstein, *Estruturas de dados usando C*, cap. 8 (grafos e suas aplicações).",
   "Feofiloff, *Algoritmos para grafos* (IME-USP)."
+ ],
+ "problema": "Uma cidade tem 5 pontos ligados por ciclovias de mão dupla: Centro, Praia, Feira, Parque e Estádio. Um cartaz precisa mostrar quais pontos se ligam. Numa lista de nomes em fila, não aparece que a Feira liga com Centro, Praia e Parque. Uma árvore também não serve, porque há dois caminhos do Centro à Feira, direto e pela Praia. Quebra porque lista e árvore não representam ligações que formam ciclos.",
+ "termos": [
+  {
+   "termo": "grafo",
+   "def": "`G = (V, E)`: um conjunto de vértices e um conjunto de arestas entre pares de vértices"
+  },
+  {
+   "termo": "vértice",
+   "def": "cada ponto do grafo",
+   "evite": "nó"
+  },
+  {
+   "termo": "aresta",
+   "def": "a ligação entre dois vértices",
+   "evite": "linha"
+  },
+  {
+   "termo": "grau",
+   "def": "número de arestas que tocam o vértice"
+  },
+  {
+   "termo": "ciclo",
+   "def": "caminho que volta ao vértice de onde saiu; é o que o grafo pode ter e a árvore não"
+  }
+ ],
+ "confira": [
+  {
+   "p": "Um grafo não dirigido tem 6 vértices de graus 3, 3, 2, 2, 1 e 1. Quantas arestas ele tem?",
+   "r": "**6 arestas**. A soma dos graus é 12 e é igual a `2E`."
+  },
+  {
+   "p": "Qual o número máximo de arestas num grafo não dirigido simples com 5 vértices?",
+   "r": "**10 arestas**, `V(V - 1)/2 = 5 × 4 / 2`: todo par de vértices ligado."
+  },
+  {
+   "p": "Um grafo conexo tem 8 vértices e 7 arestas. Ele é uma árvore?",
+   "r": "**Sim**. Conexo com `V - 1` arestas não tem ciclo, e conexo sem ciclo é a definição de árvore."
+  }
  ]
 }

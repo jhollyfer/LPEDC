@@ -196,5 +196,38 @@
   "Cormen et al., *Algoritmos: teoria e prática*, 4. ed., cap. 2 (merge sort e dividir e conquistar).",
   "Feofiloff, *Algoritmos em linguagem C*, capítulo de mergesort.",
   "Ziviani, *Projeto de algoritmos*, 3. ed., cap. 4 (mergesort)."
+ ],
+ "problema": "Duas turmas têm a lista de chamada em ordem alfabética. Juntar as duas numa só é rápido: olhe o primeiro nome de cada lista e passe o menor para a lista nova. Mas com 1.000 nomes numa lista bagunçada, comparar cada nome com todos os outros dá cerca de 500 mil comparações. Quebra porque comparar tudo com tudo não usa o fato de que juntar listas já ordenadas custa pouco.",
+ "termos": [
+  {
+   "termo": "dividir e conquistar",
+   "def": "partir o problema em partes menores do mesmo tipo, resolver cada uma e juntar as respostas"
+  },
+  {
+   "termo": "intercalação",
+   "def": "juntar duas partes já ordenadas numa só, passando sempre o menor dos dois primeiros"
+  },
+  {
+   "termo": "rascunho",
+   "def": "vetor auxiliar do tamanho do vetor onde a intercalação escreve; é a memória extra `O(n)`"
+  },
+  {
+   "termo": "estável",
+   "def": "método que mantém a ordem original de chaves iguais; o merge sort é, por causa do `<=`"
+  }
+ ],
+ "confira": [
+  {
+   "p": "Intercale `[2, 9]` com `[4, 5, 7]`. Quantas comparações saem?",
+   "r": "**4 comparações**: 2 com 4, 9 com 4, 9 com 5 e 9 com 7. Depois o 9 é copiado sem comparar. O resultado é `2 4 5 7 9`, e o limite é `n - 1 = 4`."
+  },
+  {
+   "p": "O merge sort recebe um vetor que já está ordenado. Ele fica mais rápido?",
+   "r": "Não: continua **`Θ(n log n)`**. A divisão não depende dos valores e a intercalação ainda percorre todos os elementos, então ele não é adaptativo."
+  },
+  {
+   "p": "Quanta memória extra o merge sort usa para ordenar 1 milhão de `int` de 4 bytes?",
+   "r": "Cerca de **4 MB**: o rascunho tem o tamanho do vetor, `O(n)`. Por isso o merge sort não é in-place."
+  }
  ]
 }

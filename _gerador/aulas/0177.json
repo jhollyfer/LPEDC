@@ -339,5 +339,38 @@
   "Cormen et al., *Algoritmos: teoria e prática*, 4. ed., cap. 13 (árvores vermelho-preto: propriedades, rotações, inserção e remoção).",
   "Szwarcfiter e Markenzon, *Estruturas de dados e seus algoritmos*, 3. ed. (árvores rubro-negras).",
   "Guibas e Sedgewick, *A dichromatic framework for balanced trees*, FOCS, 1978, p. 8-21."
+ ],
+ "problema": "Uma biblioteca insere 1 milhão de códigos de livros numa árvore de busca. Se um ramo ficar muito mais fundo que o outro, buscar nele custa muito. Exigir que as duas subárvores de cada nó tenham quase a mesma altura obriga a rotações a cada inserção e remoção. O que de fato importa é só que nenhum caminho seja mais que o dobro de outro. Quebra porque a regra rígida paga mais do que a garantia de altura pede.",
+ "termos": [
+  {
+   "termo": "árvore rubro-negra (vermelho-preto)",
+   "def": "BST em que cada nó tem uma cor e as regras de cor limitam a altura a `2 log₂(n + 1)`"
+  },
+  {
+   "termo": "altura negra",
+   "def": "número de nós pretos do caminho de `x` até uma folha, sem contar `x`"
+  },
+  {
+   "termo": "tio",
+   "def": "irmão do pai de `z`; sua cor decide qual caso da inserção usar"
+  },
+  {
+   "termo": "recoloração",
+   "def": "trocar as cores de pai, tio e avô, sem rotação; é o caso 1 da inserção"
+  }
+ ],
+ "confira": [
+  {
+   "p": "Uma rubro-negra pode ter dois nós vermelhos seguidos?",
+   "r": "Não. **Nó vermelho tem os dois filhos pretos**: é a propriedade 4. Quando uma inserção a quebra, o conserto olha o tio."
+  },
+  {
+   "p": "Qual a altura máxima de uma rubro-negra com 1.000.000 de chaves?",
+   "r": "No máximo **39**: `h <= 2 log₂(n + 1) ≈ 2 × 19,93 = 39,86`, e a altura é um inteiro."
+  },
+  {
+   "p": "Qual a cor do primeiro nó inserido numa rubro-negra vazia?",
+   "r": "**Preta**. O nó novo entra vermelho, mas a raiz é sempre preta, e o fim da inserção a pinta de preto."
+  }
  ]
 }

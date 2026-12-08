@@ -233,5 +233,39 @@
   "Cormen et al., *Algoritmos: teoria e prática*, 4. ed., cap. 12 (árvores de busca binária).",
   "Ziviani, *Projeto de algoritmos*, 3. ed., cap. 5 (árvores de pesquisa).",
   "Celes, Cerqueira e Rangel, *Introdução a estruturas de dados*, capítulo de árvores binárias de busca."
+ ],
+ "problema": "Uma agenda guarda 1.000 matrículas numa lista encadeada. Achar uma matrícula pode exigir passar por até 1.000 nós. Num vetor ordenado a busca é rápida, mas inserir uma matrícula nova obriga a deslocar até 1.000 itens. Quebra porque ou a busca ou a inserção custa `n`, e você quer as duas baratas.",
+ "termos": [
+  {
+   "termo": "árvore binária de busca (BST)",
+   "def": "árvore binária em que, em todo nó, as chaves da esquerda são menores e as da direita são maiores",
+   "evite": "árvore de pesquisa"
+  },
+  {
+   "termo": "subárvore",
+   "def": "um nó com todos os seus descendentes; a regra de ordem vale para a subárvore inteira"
+  },
+  {
+   "termo": "percurso em ordem",
+   "def": "esquerda, raiz, direita; numa BST entrega as chaves em ordem crescente"
+  },
+  {
+   "termo": "árvore degenerada",
+   "def": "BST em forma de cadeia, com altura `n - 1`; a busca vira `O(n)`"
+  }
+ ],
+ "confira": [
+  {
+   "p": "Insira 40, 20, 60, 50, 55 numa BST vazia. Onde fica o 55?",
+   "r": "Como **filho direito do 50**. Desce: 55 > 40 (direita), 55 < 60 (esquerda), 55 > 50 (direita, vaga)."
+  },
+  {
+   "p": "Insira 1, 2, 3, 4, 5, nessa ordem, numa BST vazia. Quantas comparações custa buscar o 5?",
+   "r": "**5 comparações**. A árvore vira uma cadeia, só com filhos à direita, de altura 4: a busca é `O(n)`."
+  },
+  {
+   "p": "Como achar o maior elemento de uma BST?",
+   "r": "Desça sempre pelo **filho direito** até um nó sem filho direito: esse é o maior. O custo é `O(h)`."
+  }
  ]
 }

@@ -1,5 +1,16 @@
 {
   "arquivos": {
+    ".claude/skills/aula/SKILL": "name: aula\ndescription: Melhora um assunto do LPEDC pela escada da aula (cenário, o que quebra, por quê, nome, solução) e escreve o Confira; com --html, gera também uma aula visual em HTML do assunto.\ndisable-model-invocation: true\nargument-hint: \"<NNNN | módulo, ex.: 0005 ou 02-> [--html] [--dark]\"",
+    ".claude/skills/aula/STYLE": "Lesson style",
+    ".claude/skills/mapas/LLD": "LLD and flow maps",
+    ".claude/skills/mapas/README-IMAGES": "HLD and banner",
+    ".claude/skills/mapas/SKILL": "name: mapas\ndescription: Draw a system's architecture maps from a script (LLD, one map per flow, HLD, README banner), render them to PNG and check every image. Use to diagram an architecture, a flow, a system or a repo banner, for a README, ARCHITECTURE.md, artifact, slide or doc.\nargument-hint: \"[lld | flows | hld | banner]\"",
+    ".claude/skills/quiz/SKILL": "name: quiz\ndescription: Quiz socrático sobre um assunto do LPEDC, um módulo, uma questão de prova do PPGI ou um arquivo, uma pergunta com nota por vez. Use para \"/quiz\", \"me testa sobre…\". Ensinar do zero é a skill aula.\nargument-hint: \"<NNNN | módulo | prova, ex.: 2026-070 q12 | caminho>\"",
+    ".claude/skills/quiz/SOURCES": "What to ask about a pull request",
+    ".claude/skills/revisao-espacada/CARDS": "Writing a card",
+    ".claude/skills/revisao-espacada/SKILL": "name: revisao-espacada\ndescription: Spaced repetition with active recall. Short questions on what you have learned, brought back by FSRS (the Anki scheduler) right before you forget.\ndisable-model-invocation: true\nargument-hint: \"[add  | list | ]\"",
+    ".claude/skills/video-aula/SKILL": "name: video-aula\ndescription: Explain any concept or source as a narrated, animated ~4 min video.\ndisable-model-invocation: true\nargument-hint: \"<concept, link, file or lesson slug> [--tts kokoro] [--voice pm_alex]\"",
+    ".claude/skills/video-aula/STYLE": "Video style",
     "01-fundamentos": "Módulo 01 · Fundamentos de C",
     "02-condicionais": "Módulo 02 · Decisões",
     "03-repeticoes": "Módulo 03 · Laços",

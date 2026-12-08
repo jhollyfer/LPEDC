@@ -198,5 +198,38 @@
   "Cormen et al., *Algoritmos: teoria e prática*, 4. ed., problema 13-3 (árvores AVL).",
   "Tenenbaum, Langsam e Augenstein, *Estruturas de dados usando C*, cap. 7 (busca: árvores balanceadas).",
   "Ziviani, *Projeto de algoritmos*, 3. ed., cap. 5 (árvores de pesquisa)."
+ ],
+ "problema": "Uma loja insere os códigos 10, 20 e 30 numa árvore de busca, nessa ordem, e cada código vai para a direita do anterior. A árvore vira uma cadeia: achar o 30 custa 3 comparações. Com mil códigos crescentes seriam mil comparações, como numa lista. Quebra porque a árvore de busca não controla o formato e a ordem de inserção decide a altura.",
+ "termos": [
+  {
+   "termo": "AVL",
+   "def": "árvore binária de busca em que, em todo nó, as alturas das duas subárvores diferem de no máximo 1"
+  },
+  {
+   "termo": "fator de balanceamento",
+   "def": "altura da subárvore esquerda menos a da direita; na AVL só pode ser -1, 0 ou +1"
+  },
+  {
+   "termo": "rotação",
+   "def": "troca de três ponteiros que muda o formato e as alturas, mas mantém a ordem da BST"
+  },
+  {
+   "termo": "rotação dupla",
+   "def": "duas rotações em sequência, para quando a chave entrou no lado oposto ao do filho pesado"
+  }
+ ],
+ "confira": [
+  {
+   "p": "Insira 30, 20, 10 numa AVL vazia. Qual rotação conserta e quem vira a raiz?",
+   "r": "Rotação **simples à direita** no 30 (caso Esquerda-Esquerda). O **20** vira a raiz, com o 10 à esquerda e o 30 à direita."
+  },
+  {
+   "p": "Insira 10, 30, 20 numa AVL vazia. Qual rotação conserta?",
+   "r": "Rotação **dupla** (caso Direita-Esquerda): direita no 30 e esquerda no 10. O **20** vira a raiz. Uma rotação simples não resolveria, porque o 20 entrou à esquerda do filho direito."
+  },
+  {
+   "p": "Qual a altura máxima, aproximada, de uma AVL com 1.000 chaves?",
+   "r": "Cerca de **14**. A altura fica abaixo de `1,44 · log₂ n`, e `1,44 × 9,97 ≈ 14,4`."
+  }
  ]
 }

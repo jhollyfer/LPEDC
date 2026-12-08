@@ -221,5 +221,39 @@
     "titulo": "ini=2 fim=1: vazio"
    }
   }
+ ],
+ "problema": "Você procura a ficha 23 num fichário de 1.000 fichas numeradas em ordem crescente. Começa pela ficha 1 e vai conferindo uma a uma. No pior caso confere as 1.000, mesmo que a numeração já dissesse para que lado ir a cada olhada. Quebra porque cada conferência descarta uma ficha só e ignora a ordem que o fichário já tem.",
+ "termos": [
+  {
+   "termo": "busca binária",
+   "def": "procura uma chave num vetor ordenado e descarta metade do trecho a cada comparação",
+   "evite": "busca por divisão"
+  },
+  {
+   "termo": "vetor ordenado",
+   "def": "vetor em que cada elemento é menor ou igual ao seguinte; é a condição para a busca binária funcionar"
+  },
+  {
+   "termo": "chave",
+   "def": "o valor que se procura no vetor"
+  },
+  {
+   "termo": "`O(log n)`",
+   "def": "o trecho cai pela metade a cada passo, então o número de passos cresce como o logaritmo de `n`"
+  }
+ ],
+ "confira": [
+  {
+   "p": "Um vetor ordenado tem 1.000 elementos. Quantas comparações a busca binária faz, no máximo?",
+   "r": "No máximo **10**. O pior caso é `⌊log₂ 1000⌋ + 1 = 9 + 1 = 10`."
+  },
+  {
+   "p": "No vetor `{3, 8, 14, 20, 31}`, procure o 20. Quais são os valores de `meio` e quantas comparações saem?",
+   "r": "Os `meio` são 2 e 3, com **2 comparações**. Primeiro `v[2] = 14` e 20 > 14, então `ini = 3`. Depois `meio = 3 + (4 - 3) / 2 = 3` e `v[3] = 20`: achou no índice 3."
+  },
+  {
+   "p": "No vetor fora de ordem `{9, 2, 7, 4, 5}`, a busca binária procura o 2, que existe. O que ela devolve?",
+   "r": "Devolve **-1**, uma resposta errada. `meio = 2`, `v[2] = 7` e 2 < 7, então `fim = 1`. Depois `meio = 0`, `v[0] = 9` e `fim = -1`: o laço acaba sem achar o 2, porque a ordem que justifica jogar metade fora não existe."
+  }
  ]
 }

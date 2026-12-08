@@ -56,5 +56,38 @@
   "Cormen et al., *Algoritmos: teoria e prática*, 4. ed., cap. 22 (caminhos mínimos de fonte única).",
   "Bellman, \"On a routing problem\", *Quarterly of Applied Mathematics*, 1958.",
   "Sedgewick e Wayne, *Algorithms*, 4. ed., seção 4.4 (shortest paths)."
+ ],
+ "problema": "Um entregador tem duas rotas até o ponto `a`: direto custa 2 reais, ou passando por `b` custa 5, com um trecho de `b` até `a` que dá crédito de 4 reais. A rota por `b` custa só 1, mas quem fixa o ponto mais próximo e não volta atrás fica com o 2. Se houver um ciclo de trechos cujo total dá crédito, cada volta no ciclo diminui o custo e não existe menor rota. Quebra porque o peso negativo pode melhorar uma distância já considerada definitiva.",
+ "termos": [
+  {
+   "termo": "relaxamento",
+   "def": "testar se passar por `u` encurta a distância de `v` e, se sim, atualizá-la"
+  },
+  {
+   "termo": "peso negativo",
+   "def": "custo menor que zero, como um desconto ou um crédito"
+  },
+  {
+   "termo": "ciclo negativo",
+   "def": "ciclo cuja soma de pesos é negativa; se alcançável da origem, não existe caminho mínimo"
+  },
+  {
+   "termo": "rodada",
+   "def": "uma passada que relaxa todas as arestas do grafo; são `V - 1` rodadas, mais uma de teste"
+  }
+ ],
+ "confira": [
+  {
+   "p": "Um grafo tem 5 vértices. Quantas rodadas o Bellman-Ford faz e qual o custo?",
+   "r": "**4 rodadas** de relaxamento (`V - 1`) mais **1** de teste do ciclo negativo. O custo é `O(V · E)`."
+  },
+  {
+   "p": "Com `s -> a` (0) e o ciclo `a -> b` (1), `b -> c` (-3), `c -> a` (1), existe caminho mínimo de `s` até `a`?",
+   "r": "Não: o ciclo soma `1 - 3 + 1 = -1`, e cada volta reduz o custo em 1. O Bellman-Ford acusa o **ciclo negativo**."
+  },
+  {
+   "p": "Num grafo não dirigido, uma aresta u-v de peso -2 é um problema para o Bellman-Ford?",
+   "r": "Sim. Ela vale como duas arestas dirigidas, `u -> v` e `v -> u`, e ir e voltar soma **-4**: é um ciclo negativo."
+  }
  ]
 }

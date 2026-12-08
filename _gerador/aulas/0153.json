@@ -53,5 +53,38 @@
   "Cormen et al., *Algoritmos: teoria e prática*, 4. ed., cap. 21 (árvores geradoras mínimas).",
   "Prim, \"Shortest connection networks and some generalizations\", *Bell System Technical Journal*, 1957.",
   "Sedgewick e Wayne, *Algorithms*, 4. ed., seção 4.3 (minimum spanning trees)."
+ ],
+ "problema": "Uma empresa quer ligar 4 prédios com cabo de rede, gastando o mínimo de cabo. Com 4 prédios bastam 3 cabos. Qualquer cabo a mais fecha um laço e liga prédios que já estavam ligados, e dinheiro jogado fora. Escolher as ligações mais baratas sem olhar o que já está ligado pode fechar laços e deixar prédios soltos. Quebra porque a escolha precisa considerar o que a rede já liga.",
+ "termos": [
+  {
+   "termo": "árvore geradora mínima",
+   "def": "conjunto de arestas que liga todos os vértices, sem ciclo, com a menor soma de pesos"
+  },
+  {
+   "termo": "corte",
+   "def": "divisão dos vértices em dois grupos: os que já estão na árvore e o resto"
+  },
+  {
+   "termo": "aresta leve",
+   "def": "a aresta de menor peso que cruza o corte; sempre cabe numa árvore mínima"
+  },
+  {
+   "termo": "guloso",
+   "def": "cada aresta escolhida nunca sai da solução"
+  }
+ ],
+ "confira": [
+  {
+   "p": "Quantas arestas tem a árvore geradora mínima de um grafo com 10 vértices?",
+   "r": "**9 arestas**, `V - 1`."
+  },
+  {
+   "p": "No triângulo A-B (3), B-C (4), A-C (5), qual o peso da árvore geradora mínima?",
+   "r": "**7**, com as arestas A-B e B-C. A A-C (5) fecharia um ciclo e não entra."
+  },
+  {
+   "p": "Com A-B (2), B-C (2) e A-C (3), a origem é A. As árvores do Prim e do Dijkstra são a mesma?",
+   "r": "Não. O Prim fica com A-B e B-C (peso total 4). O Dijkstra dá `d[C] = 3`, pela aresta A-C: ele soma a distância acumulada, e o Prim olha só o peso da aresta."
+  }
  ]
 }

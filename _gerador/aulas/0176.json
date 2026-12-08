@@ -440,5 +440,38 @@
   "Szwarcfiter e Markenzon, *Estruturas de dados e seus algoritmos*, 3. ed., capítulo de árvores balanceadas (AVL: inserção e remoção).",
   "Ziviani, *Projeto de algoritmos*, 3. ed., cap. 5 (árvores de pesquisa balanceadas).",
   "Cormen et al., *Algoritmos: teoria e prática*, 4. ed., problema 13-3 (árvores AVL)."
+ ],
+ "problema": "Uma lanchonete guarda 16 pedidos numa árvore equilibrada, e o pedido 30, uma folha no fundo do lado direito, é cancelado. O ramo desse lado fica um nível mais curto, e o nó 28, acima dele, passa a pender para a esquerda além do permitido. Consertar o 28 encurta esse ramo de novo, e agora o 20, que está acima, é que fica torto. Quebra porque o conserto de um nó de baixo pode criar o desequilíbrio de cima, e o problema sobe.",
+ "termos": [
+  {
+   "termo": "fator de balanceamento",
+   "def": "altura da subárvore esquerda menos a da direita; vira `+2` ou `-2` quando o nó desequilibra"
+  },
+  {
+   "termo": "rotação simples",
+   "def": "uma rotação, quando o filho pesado pende para o mesmo lado do nó"
+  },
+  {
+   "termo": "rotação dupla",
+   "def": "duas rotações, quando o filho pesado pende para o lado contrário"
+  },
+  {
+   "termo": "rebalanceia",
+   "def": "a função que confere o fator do nó e rotaciona se preciso; roda em cada ancestral, na volta da recursão"
+  }
+ ],
+ "confira": [
+  {
+   "p": "Depois de uma remoção, um nó está com fator `+2` e o filho pesado com fator 0. Qual rotação?",
+   "r": "Uma rotação **simples**. Só o sinal contrário ao do nó pede a dupla. E, com o filho de fator 0, a altura da subárvore se mantém e o conserto para ali."
+  },
+  {
+   "p": "Por que a remoção na AVL pode precisar de rotações em vários ancestrais, e a inserção não?",
+   "r": "Porque na remoção a rotação pode **encurtar** a subárvore e desequilibrar o nó de cima. Na inserção, a rotação devolve a subárvore à altura que tinha antes, então uma rotação resolve tudo."
+  },
+  {
+   "p": "Quantas rotações a remoção faz, no pior caso, numa AVL com `n` chaves?",
+   "r": "Até **`O(log n)`**, uma por nível do caminho até a raiz. O custo total da remoção continua `O(log n)`."
+  }
  ]
 }

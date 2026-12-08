@@ -269,5 +269,42 @@
   "Tenenbaum, Langsam e Augenstein, *Estruturas de dados usando C*, cap. 5 (árvores: terminologia, estritamente binária, completa e quase completa).",
   "Celes e Rangel, *Apostila de estruturas de dados*, capítulo sobre árvores (profundidade e altura).",
   "Feofiloff, *Algoritmos em linguagem C*, capítulo sobre árvores binárias (altura e definição recursiva)."
+ ],
+ "problema": "Uma empresa guarda o organograma numa lista de nomes: diretor, gerentes e funcionários. A Ana está na posição 5 da lista e nada diz quem é a chefe dela. Para achar os subordinados de um gerente, você teria de ler a lista toda e perguntar de cada nome quem o chefia. Quebra porque a lista só tem uma ordem e a empresa tem hierarquia.",
+ "termos": [
+  {
+   "termo": "nó",
+   "def": "cada elemento da árvore; tem um pai e zero ou mais filhos"
+  },
+  {
+   "termo": "raiz",
+   "def": "o único nó sem pai"
+  },
+  {
+   "termo": "folha",
+   "def": "nó sem filhos"
+  },
+  {
+   "termo": "profundidade",
+   "def": "número de arestas da raiz até o nó"
+  },
+  {
+   "termo": "altura",
+   "def": "número de arestas do maior caminho do nó descendo até uma folha; a altura da árvore é a da raiz"
+  }
+ ],
+ "confira": [
+  {
+   "p": "Uma árvore tem 12 nós. Quantas arestas ela tem?",
+   "r": "**11 arestas**, `n - 1`. Cada nó, menos a raiz, tem uma aresta até o pai."
+  },
+  {
+   "p": "Qual o número máximo de nós numa árvore binária de altura 3?",
+   "r": "**15 nós**, `2^(3+1) - 1`. É a árvore cheia: 1 + 2 + 4 + 8."
+  },
+  {
+   "p": "Uma árvore binária tem 4 nós. Quais são a menor e a maior altura possíveis?",
+   "r": "A menor é **2** (`⌊log₂ 4⌋`), com a raiz, dois filhos e um neto. A maior é **3**, quando os 4 nós formam uma cadeia."
+  }
  ]
 }

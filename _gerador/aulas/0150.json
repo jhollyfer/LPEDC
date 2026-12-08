@@ -135,5 +135,38 @@
   "Ziviani, *Projeto de algoritmos*, 3. ed., cap. 7 (busca em profundidade e componentes).",
   "Sedgewick e Wayne, *Algorithms*, 4. ed., seção 4.2 (grafos dirigidos).",
   "Feofiloff, *Algoritmos para grafos* (IME-USP)."
+ ],
+ "problema": "A fórmula de Saldo, numa planilha, usa Juros, e a de Juros usa Saldo. Nenhuma das duas pode ser calculada primeiro: a planilha acusa referência circular. Já na planilha em que Total usa Obra e Frete, e Obra também usa Frete, o Frete é lido duas vezes e não há problema. Quebra porque um teste simples, \"já passei por esta célula?\", confunde as duas situações e dá alarme falso.",
+ "termos": [
+  {
+   "termo": "componente conexo",
+   "def": "grupo máximo de vértices em que todo vértice alcança todo outro"
+  },
+  {
+   "termo": "ciclo",
+   "def": "caminho que volta ao vértice de onde saiu"
+  },
+  {
+   "termo": "aresta de retorno",
+   "def": "aresta que, na DFS, leva a um vértice que ainda está em andamento; indica um ciclo"
+  },
+  {
+   "termo": "árvore",
+   "def": "grafo não dirigido conexo e sem ciclos; tem `V - 1` arestas"
+  }
+ ],
+ "confira": [
+  {
+   "p": "Um grafo não dirigido tem 7 vértices, 4 arestas e nenhum ciclo. Quantos componentes ele tem?",
+   "r": "**3 componentes**: `V - E = 7 - 4`. Sem ciclos, cada aresta liga duas partes e diminui em um o número de componentes."
+  },
+  {
+   "p": "No grafo dirigido `a -> b`, `a -> c`, `b -> c`, existe ciclo?",
+   "r": "Não. A DFS chega ao `c` por dois caminhos, mas na segunda vez o `c` já terminou: não está em andamento, então não há aresta de retorno."
+  },
+  {
+   "p": "No grafo dirigido `a -> b`, `b -> c`, `c -> a`, onde a DFS acusa o ciclo?",
+   "r": "Na aresta **`c -> a`**: ao olhar o `a`, que ainda está em andamento (é o início da busca), a DFS tem uma aresta de retorno."
+  }
  ]
 }

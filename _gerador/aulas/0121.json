@@ -151,5 +151,39 @@
   "Sedgewick, *Algorithms in C, parts 1-4*, 3. ed., cap. 10 (radix sort).",
   "Knuth, *The art of computer programming*, v. 3, 2. ed., seção 5.2.5 (ordenação por distribuição).",
   "Tenenbaum, Langsam e Augenstein, *Estruturas de dados usando C*, cap. 6 (radix sort)."
+ ],
+ "problema": "Para ordenar números de pedido de até 9 dígitos, o counting sort pediria um contador por valor possível: 1 bilhão de contadores. Cada dígito a mais multiplica o intervalo por 10, mas o número só ganha 1 dígito. Quebra porque o tamanho do intervalo cresce muito mais rápido que o número de dígitos.",
+ "termos": [
+  {
+   "termo": "radix sort (LSD)",
+   "def": "ordena dígito a dígito, do menos significativo para o mais significativo, uma passada por dígito",
+   "evite": "ordenação digital"
+  },
+  {
+   "termo": "passada estável",
+   "def": "ordenação por um dígito que mantém a ordem anterior de chaves com o mesmo dígito; sem isso o método erra"
+  },
+  {
+   "termo": "base",
+   "def": "quantidade de valores que um dígito pode ter, por exemplo 10 no sistema decimal"
+  },
+  {
+   "termo": "dígito menos significativo",
+   "def": "o da direita, o das unidades; é o primeiro a ser ordenado"
+  }
+ ],
+ "confira": [
+  {
+   "p": "Quantas passadas o radix sort faz em `25 7 130`?",
+   "r": "**3 passadas**. O número de passadas vem do maior elemento, 130, que tem 3 dígitos."
+  },
+  {
+   "p": "Ordene `53 51 22` pelo radix sort. Como fica depois de cada passada?",
+   "r": "Pela unidade: `51 22 53`. Pela dezena: **`22 51 53`**. O 51 fica antes do 53 porque a passada da dezena é estável e o 51 já estava antes."
+  },
+  {
+   "p": "Se a passada da dezena não for estável, o que pode dar errado em `51 22 53`?",
+   "r": "Os dois de dezena 5 podem sair trocados, como `22 53 51`, e o resultado **não está ordenado**: a ordem que a passada anterior deu pela unidade foi perdida."
+  }
  ]
 }

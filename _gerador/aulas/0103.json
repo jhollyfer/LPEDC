@@ -273,5 +273,38 @@
   "Cormen et al., *Algoritmos: teoria e prática*, 4. ed., cap. 6 (heapsort).",
   "Tenenbaum, Langsam e Augenstein, *Estruturas de dados usando C*, cap. 6 (classificação: heapsort).",
   "Feofiloff, *Algoritmos em linguagem C*, capítulo sobre heapsort."
+ ],
+ "problema": "Você quer ordenar 1 milhão de tempos de corrida. A cada volta, procura o maior entre os que sobraram e o manda para o fim. Cada procura varre tudo o que resta, e no total são cerca de 500 bilhões de comparações. Quebra porque achar o maior de novo, do zero, a cada volta, jogou fora o que a volta anterior já tinha descoberto.",
+ "termos": [
+  {
+   "termo": "heap de máximo",
+   "def": "árvore completa guardada no vetor em que todo pai é maior ou igual aos filhos"
+  },
+  {
+   "termo": "construir o heap",
+   "def": "aplicar o desce-heap em cada pai, do último até a raiz, para formar o heap no próprio vetor"
+  },
+  {
+   "termo": "desce-heap",
+   "def": "troca o elemento com o maior filho enquanto ele for menor, para restaurar a regra"
+  },
+  {
+   "termo": "parte ordenada",
+   "def": "o trecho no fim do vetor, onde os maiores já ficaram em posição final"
+  }
+ ],
+ "confira": [
+  {
+   "p": "Logo depois de construir o heap de máximo, onde está o maior elemento? O que o primeiro passo do heapsort faz com ele?",
+   "r": "Está na raiz, no **índice 0**. O primeiro passo o troca com o último elemento, que passa a ser a parte ordenada, e depois restaura o heap com o resto."
+  },
+  {
+   "p": "O heapsort recebe um vetor já ordenado. O custo cai?",
+   "r": "Não: continua **`Θ(n log n)`**. Construir o heap e extrair cada máximo custa o mesmo, qualquer que seja a ordem inicial."
+  },
+  {
+   "p": "Com `2a 2b 1`, como fica a ordem dos dois 2 depois do heapsort?",
+   "r": "Fica `1 2b 2a`. A troca da raiz com o fim leva o `2a` para o fim, por cima do `2b`. Por isso o heapsort **não é estável**."
+  }
  ]
 }

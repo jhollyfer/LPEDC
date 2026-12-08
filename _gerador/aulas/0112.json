@@ -179,5 +179,38 @@
   "Ziviani, *Projeto de algoritmos*, 3. ed., cap. 7 (caminhos mais curtos).",
   "Dijkstra, \"A note on two problems in connexion with graphs\", *Numerische Mathematik*, v. 1, 1959.",
   "Feofiloff, *Algoritmos para grafos* (IME-USP)."
+ ],
+ "problema": "Para ir de casa à praia, a rota Casa-Praia tem uma rua só, mas leva 10 minutos. A rota Casa-Escola-Mercado-Praia tem 3 ruas, de 1, 2 e 3 minutos, e leva 6. Contar ruas escolheria o caminho mais lento. Quebra porque o que importa é a soma dos tempos, e a BFS só enxerga o número de arestas.",
+ "termos": [
+  {
+   "termo": "peso",
+   "def": "o custo de uma aresta (minutos, reais, metros)"
+  },
+  {
+   "termo": "relaxar uma aresta",
+   "def": "testar se passar por `u` encurta a distância de `v` e, se sim, atualizá-la"
+  },
+  {
+   "termo": "algoritmo guloso",
+   "def": "faz a escolha que parece a melhor agora e nunca volta atrás; no Dijkstra, fixa o vértice mais próximo ainda livre"
+  },
+  {
+   "termo": "distância mínima",
+   "def": "menor soma de pesos de um caminho da origem até o vértice"
+  }
+ ],
+ "confira": [
+  {
+   "p": "Com A-B (4), A-C (1) e C-B (2), qual a distância de A até B?",
+   "r": "**3**, pela rota A-C-B. O Dijkstra fixa o C com 1 e relaxa o B: `1 + 2 = 3 < 4`."
+  },
+  {
+   "p": "Com s-a (2), s-b (3) e b-a (-2), por que o Dijkstra erra a distância até `a`?",
+   "r": "Ele fixa o `a` com **2**, por ser o mais perto, e nunca revê. Mas a rota s-b-a custa `3 - 2 = 1`. O peso negativo quebra a ideia de que fixado é definitivo."
+  },
+  {
+   "p": "Um grafo esparso tem `V = 100.000` e `E = 300.000`. Vale usar vetor ou heap no Dijkstra?",
+   "r": "**Heap**: `O((V + E) log V)` é da ordem de 7 milhões de passos, contra `O(V²)` = 10 bilhões com vetor."
+  }
  ]
 }

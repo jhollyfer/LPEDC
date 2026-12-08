@@ -223,5 +223,39 @@
   "Cormen et al., *Algoritmos: teoria e prática*, 4. ed., cap. 7 (quicksort e `PARTITION`).",
   "Feofiloff, *Algoritmos em linguagem C*, capítulo de quicksort.",
   "Ziviani, *Projeto de algoritmos*, 3. ed., cap. 4 (quicksort e a partição com dois índices)."
+ ],
+ "problema": "Uma prateleira tem 5 produtos já em ordem de preço: 5, 6, 7, 8 e 9 reais. Você escolhe o último, o de 9, e separa os mais baratos dos mais caros. Os 4 mais baratos vão para um lado e o outro lado fica vazio. Na rodada seguinte, o mesmo acontece com o de 8, e assim por diante: cada rodada resolve um produto só. Quebra porque a escolha do produto que separa os dois lados decide se a divisão é boa ou inútil.",
+ "termos": [
+  {
+   "termo": "pivô",
+   "def": "o elemento escolhido para separar o vetor em menores e maiores; fica na posição final"
+  },
+  {
+   "termo": "partição",
+   "def": "a separação do vetor em torno do pivô: `<=` pivô à esquerda, `>` pivô à direita",
+   "evite": "divisão"
+  },
+  {
+   "termo": "posição final",
+   "def": "o índice que o pivô terá no vetor ordenado; depois da partição ele não se move mais"
+  },
+  {
+   "termo": "recursão",
+   "def": "cada monte é ordenado pela própria função, com o mesmo método"
+  }
+ ],
+ "confira": [
+  {
+   "p": "O quick sort com pivô no último elemento recebe `5 6 7 8 9`. Quantas comparações ele faz?",
+   "r": "**10 comparações**, `4 + 3 + 2 + 1`. Toda partição deixa um lado vazio e o outro com um elemento a menos: é o pior caso, `Θ(n²)`."
+  },
+  {
+   "p": "Em `4 9 2 7 5`, com pivô 5 (o último), em que índice o 5 fica depois da partição?",
+   "r": "No **índice 2**. Há dois elementos menores que 5, o 4 e o 2, e eles ficam à esquerda. No vetor ordenado `2 4 5 7 9` o 5 também está no índice 2."
+  },
+  {
+   "p": "Com `2a 2b 1` e pivô 1, como ficam os dois 2 depois da partição?",
+   "r": "Fica `1 2b 2a`. O pivô vai para a primeira posição trocando com o `2a`, que pula por cima do `2b`. Por isso o quick sort **não é estável**."
+  }
  ]
 }

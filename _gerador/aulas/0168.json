@@ -149,5 +149,39 @@
   "Tenenbaum, Langsam e Augenstein, *Estruturas de dados usando C*, cap. 3 (recursão e o custo da pilha) e cap. 6 (eficiência da classificação).",
   "Cormen et al., *Algoritmos: teoria e prática*, 4. ed., cap. 2 (análise do insertion sort e do merge sort).",
   "Lintzmayer e Mota, *Análise de algoritmos e de estruturas de dados* (UFABC/IME-USP), notação assintótica."
+ ],
+ "problema": "Um motorista quer a rota do dia ao contrário: as paradas 12, 7, 30, 5, 18, 9 viram 9, 18, 5, 30, 7, 12. Copiar para uma rota nova pede 6 posições a mais, 24 bytes com `int`. Trocar as pontas dentro da própria rota não pede nenhuma posição a mais. Com 1 milhão de paradas, a cópia pediria 4 MB. Quebra porque dois programas dão a mesma resposta e gastam memória muito diferente.",
+ "termos": [
+  {
+   "termo": "espaço extra",
+   "def": "a memória que o algoritmo usa além da entrada que recebeu; é o que a análise conta",
+   "evite": "espaço auxiliar"
+  },
+  {
+   "termo": "in-place",
+   "def": "algoritmo que usa só `Θ(1)` de espaço extra"
+  },
+  {
+   "termo": "frame",
+   "def": "o registro de cada chamada de função na pilha; a recursão empilha um por chamada aberta"
+  },
+  {
+   "termo": "profundidade da recursão",
+   "def": "o máximo de chamadas abertas ao mesmo tempo; decide o espaço da pilha"
+  }
+ ],
+ "confira": [
+  {
+   "p": "Uma função soma recursivamente `n` elementos, um por chamada. Qual o espaço extra?",
+   "r": "**`Θ(n)`**: as `n` chamadas ficam abertas ao mesmo tempo, cada uma com um frame."
+  },
+  {
+   "p": "Qual o espaço extra da busca binária recursiva, e o da iterativa?",
+   "r": "A recursiva usa **`Θ(log n)`** de pilha, porque a profundidade é `log₂ n`. A iterativa usa **`Θ(1)`**."
+  },
+  {
+   "p": "Qual o espaço extra do merge sort?",
+   "r": "**`Θ(n)`**, do vetor rascunho. A pilha acrescenta só `Θ(log n)`, que fica dentro de `Θ(n)`."
+  }
  ]
 }

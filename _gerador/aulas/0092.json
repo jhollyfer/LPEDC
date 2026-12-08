@@ -214,5 +214,38 @@
   "Feofiloff, *Algoritmos em linguagem C*, capítulo de ordenação elementar.",
   "Ziviani, *Projeto de algoritmos*, 3. ed., cap. 4 (ordenação por seleção).",
   "Tenenbaum, Langsam e Augenstein, *Estruturas de dados usando C*, cap. 6 (classificação)."
+ ],
+ "problema": "Você tem uma pilha de 8 provas e quer a pilha em ordem de nota. Cada vez, varre todas as provas que sobraram para achar a de menor nota e a leva para o topo. Se a pilha já estiver em ordem, você varre do mesmo jeito: são 28 comparações, as mesmas de uma pilha bagunçada. Quebra porque a busca pelo menor não aproveita nenhuma ordem que já exista.",
+ "termos": [
+  {
+   "termo": "passada",
+   "def": "uma rodada que acha o menor entre os que sobraram e o põe na posição `i`"
+  },
+  {
+   "termo": "adaptativo",
+   "def": "método que gasta menos quando o vetor já está quase ordenado; o selection sort não é"
+  },
+  {
+   "termo": "estável",
+   "def": "método que mantém a ordem original de chaves iguais; o selection sort não é"
+  },
+  {
+   "termo": "in-place",
+   "def": "método que ordena no próprio vetor, com memória extra `O(1)`"
+  }
+ ],
+ "confira": [
+  {
+   "p": "Quantas comparações o selection sort faz num vetor já ordenado de 10 elementos?",
+   "r": "**45 comparações**, `n(n - 1)/2` com `n = 10`. É o mesmo número de qualquer outro vetor de 10 elementos: ele não é adaptativo."
+  },
+  {
+   "p": "No vetor `3a 3b 1` (dois 3, o `3a` primeiro), como fica a ordem dos dois 3 depois do selection sort?",
+   "r": "Fica `1 3b 3a`: os 3 trocaram de ordem. Na primeira passada o menor, o 1, está no fim e a troca o leva para o início, jogando o `3a` para a posição do 1. Por isso o método **não é estável**."
+  },
+  {
+   "p": "Cada elemento é um registro enorme e mover custa caro. O selection sort ajuda?",
+   "r": "Ajuda: faz **no máximo `n - 1` trocas**, uma por passada. O bubble sort pode chegar a `n(n - 1)/2` trocas."
+  }
  ]
 }

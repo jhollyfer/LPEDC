@@ -293,5 +293,38 @@
   "Cormen et al., *Algoritmos: teoria e prática*, 4. ed., cap. 12 (árvores de busca binária: sucessor e antecessor).",
   "Szwarcfiter e Markenzon, *Estruturas de dados e seus algoritmos*, 3. ed., capítulo de árvores (grau, nível e altura).",
   "Feofiloff, *Algoritmos em linguagem C*, capítulo sobre árvores de busca."
+ ],
+ "problema": "Os horários de ônibus de um ponto estão numa árvore de busca. Você está olhando o ônibus das 7h30, uma folha, e quer saber o próximo horário. O 7h30 não tem filhos, então o próximo não está abaixo dele. Percorrer a árvore toda para listar os horários em ordem custaria `n`. Quebra porque o \"próximo\" às vezes está num ancestral, e é preciso saber subir.",
+ "termos": [
+  {
+   "termo": "sucessor",
+   "def": "o nó com a menor chave maior que a do nó dado"
+  },
+  {
+   "termo": "antecessor",
+   "def": "o nó com a maior chave menor que a do nó dado"
+  },
+  {
+   "termo": "percurso em ordem",
+   "def": "esquerda, raiz, direita; o sucessor é o próximo da lista e o antecessor o anterior"
+  },
+  {
+   "termo": "altura",
+   "def": "número de arestas do maior caminho descendente; o custo de achar sucessor e antecessor é `O(h)`"
+  }
+ ],
+ "confira": [
+  {
+   "p": "Na BST com raiz 50, esquerda 30 (filhos 20 e 40) e direita 70 (filho esquerdo 60), qual o sucessor de 40?",
+   "r": "**50**. O 40 não tem filho direito, então se sobe: o 40 é filho direito do 30, e o 30 é filho esquerdo do 50, o primeiro ancestral maior."
+  },
+  {
+   "p": "Na mesma árvore, qual o sucessor de 50?",
+   "r": "**60**, o menor da subárvore direita: desce ao 70 e depois sempre à esquerda."
+  },
+  {
+   "p": "Na mesma árvore, qual o antecessor de 60?",
+   "r": "**50**. O 60 não tem filho esquerdo; sobe: é filho esquerdo do 70, e o 70 é filho direito do 50, o primeiro ancestral menor."
+  }
  ]
 }

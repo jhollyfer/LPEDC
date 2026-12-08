@@ -264,5 +264,42 @@
   "Tenenbaum, Langsam e Augenstein, *Estruturas de dados usando C*, cap. 5 (árvores binárias e percursos).",
   "Feofiloff, *Algoritmos em linguagem C*, capítulo sobre árvores binárias.",
   "Celes e Rangel, *Apostila de estruturas de dados*, capítulo sobre árvores."
+ ],
+ "problema": "A conta `(8-3)*(4+2)` vale 30. Escrita numa lista sem parênteses, `8 - 3 * 4 + 2`, ela vale -2, porque a multiplicação ganha da subtração e da soma. A lista não guarda quem é operando de quem. Quebra porque ordem de leitura sozinha não mostra a estrutura da conta.",
+ "termos": [
+  {
+   "termo": "filho esquerdo e filho direito",
+   "def": "os dois lugares de um nó binário; o lado importa"
+  },
+  {
+   "termo": "percurso",
+   "def": "visitar cada nó da árvore exatamente uma vez, numa ordem definida"
+  },
+  {
+   "termo": "pré-ordem",
+   "def": "raiz, subárvore esquerda, subárvore direita"
+  },
+  {
+   "termo": "em ordem",
+   "def": "subárvore esquerda, raiz, subárvore direita"
+  },
+  {
+   "termo": "pós-ordem",
+   "def": "subárvore esquerda, subárvore direita, raiz"
+  }
+ ],
+ "confira": [
+  {
+   "p": "A raiz é 10, com filho esquerdo 5 (que tem filho direito 7) e filho direito 12. Qual é o percurso em pós-ordem?",
+   "r": "**7 5 12 10**. Primeiro a subárvore esquerda (7, depois o 5), depois a direita (12) e por último a raiz."
+  },
+  {
+   "p": "Uma árvore binária tem 9 nós. Quantos ponteiros `NULL` ela tem?",
+   "r": "**10 ponteiros**, `n + 1`. São 18 ponteiros no total e só 8 apontam para um nó."
+  },
+  {
+   "p": "Para liberar a memória de todos os nós de uma árvore, qual percurso é seguro?",
+   "r": "A **pós-ordem**: os filhos são liberados antes do pai. Na pré-ordem, o pai seria liberado antes de você chegar aos filhos."
+  }
  ]
 }

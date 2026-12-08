@@ -206,5 +206,38 @@
   "Cormen et al., *Algoritmos: teoria e prática*, 4. ed., cap. 8 (counting sort).",
   "Sedgewick e Wayne, *Algorithms*, 4. ed., seção 5.1 (contagem indexada pela chave).",
   "Szwarcfiter e Markenzon, *Estruturas de dados e seus algoritmos*, 3. ed., caps. de ordenação (ordenação por distribuição)."
+ ],
+ "problema": "Uma lanchonete tem 1 milhão de avaliações com nota de 0 a 4 estrelas e quer ordená-las. Ordenar por comparação custa cerca de 20 milhões de comparações. Mas só existem 5 valores possíveis, e comparar uma avaliação com outra é perguntar o que já se sabe de antemão. Quebra porque a comparação ignora que o conjunto de valores é minúsculo.",
+ "termos": [
+  {
+   "termo": "contador",
+   "def": "posição de um vetor que guarda quantas chaves têm um certo valor"
+  },
+  {
+   "termo": "soma acumulada",
+   "def": "contador somado ao anterior; diz em que posição termina o grupo de cada valor na saída"
+  },
+  {
+   "termo": "vetor de saída",
+   "def": "vetor de `n` posições onde as chaves são colocadas já em ordem"
+  },
+  {
+   "termo": "estável",
+   "def": "mantém a ordem original de chaves iguais; aqui, desde que a distribuição ande de trás para a frente"
+  }
+ ],
+ "confira": [
+  {
+   "p": "Notas `2 0 2 1 0` com `K = 3`. Quais são os contadores e a soma acumulada?",
+   "r": "Contadores `[2, 1, 2]`, soma acumulada `[2, 3, 5]`. A saída é `0 0 1 2 2`."
+  },
+  {
+   "p": "Há 10 números inteiros entre 0 e 1.000.000. O counting sort vale a pena?",
+   "r": "Não. O custo `Θ(n + k)` é de cerca de **1 milhão**, por causa dos `k` contadores, e uma ordenação por comparação gastaria umas 33 comparações para 10 elementos."
+  },
+  {
+   "p": "Por que o laço de distribuição anda de trás para a frente?",
+   "r": "Para o método ser **estável**: o último elemento de um valor vai para a última posição daquele grupo, e os iguais mantêm a ordem em que chegaram."
+  }
  ]
 }
