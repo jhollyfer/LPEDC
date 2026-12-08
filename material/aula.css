@@ -1,0 +1,28 @@
+/* Aulas visuais (skill aula, estilo de .claude/skills/aula/STYLE.md). Um arquivo para as 189 aulas. */
+:root{color-scheme:light;--bg:#FFFFFF;--subtle:#F5F7F9;--ink:#1B2632;--body:#263444;--muted:#4A5D72;--faint:#677A8E;--line:#E3E8ED;--line2:#CBD3DB;--sand-bg:#FCFAF7;--sand-line:#E6D5C1;--sand:#5B4630;--term:#5A4BD1;--term-bg:#ECEAFB;--ok:#2F8A5B;--ok-bg:#E3F3EA;--err:#B83A31;--err-bg:#FBE6E3;--focus:#3767A8;--out:#3767A8;--back:#C9A96E;--blue:#3767A8;--amber:#B87A12;--purple:#5A4BD1;--green:#2F8A5B;--teal:#0E7C86;--sandc:#8A6A3F}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--body);font:16px/1.65 Onest,system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:760px;margin:0 auto;padding:40px 16px 80px}
+h1,h2{color:var(--ink);letter-spacing:-.03em;text-wrap:balance;margin:0}
+h1{font-size:clamp(24px,3.4vw,30px);font-weight:700}
+.promessa{color:var(--muted);margin:.4em 0 1.6em}
+section{border-top:1px solid var(--line);padding-top:22px;margin-top:28px}
+.rot{display:flex;align-items:center;gap:10px;font:600 12px/1 Oxanium,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.08em;color:var(--c,var(--blue));margin-bottom:10px}
+.rot i{width:26px;height:26px;border-radius:4px;background:color-mix(in srgb,var(--c,var(--blue)) 12%,transparent);display:grid;place-items:center;font-style:normal;font-size:13px}
+h2{font-size:20px;font-weight:600;margin-bottom:8px}
+code,pre,.num{font-family:"JetBrains Mono",ui-monospace,monospace;font-variant-numeric:tabular-nums}
+:not(pre)>code{background:var(--subtle);border:1px solid var(--line);border-radius:4px;padding:0 4px;font-size:.9em}
+pre{background:#0F161E;color:#D9DFE5;border-radius:4px;padding:14px 16px;overflow:auto;font-size:14px;line-height:1.5}
+table{border-collapse:collapse;width:100%;margin:10px 0;font-size:15px}th,td{border:1px solid var(--line);padding:6px 10px;text-align:left}th{background:var(--subtle);color:var(--ink);font-weight:600}
+figure{margin:16px 0}figure svg{width:100%;height:auto;display:block}figcaption{color:var(--faint);font-size:13px;margin-top:6px}
+svg text{font-family:Onest,system-ui,sans-serif;font-size:13px;fill:var(--ink)}svg .mono{font-family:"JetBrains Mono",monospace}
+.chave{background:var(--sand-bg);border:1px solid var(--sand-line);border-radius:4px;padding:14px 16px;margin:16px 0}.chave b{color:var(--sand)}
+dl.termos dt{color:var(--term);font-weight:600;margin-top:10px}dl.termos dd{margin:2px 0 0}dl.termos .evite{color:var(--faint);font-size:14px}
+.check{margin:16px 0}.check p{margin:0 0 8px;color:var(--ink);font-weight:500}
+.check button{display:block;width:100%;text-align:left;background:var(--bg);border:1px solid var(--line2);border-radius:4px;padding:9px 12px;margin:6px 0;font:inherit;color:var(--body);cursor:pointer}
+.check button:hover{background:var(--subtle)}.check button:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.check button.certo{border-color:var(--ok);background:var(--ok-bg);color:var(--ok)}.check button.errado{border-color:var(--err);background:var(--err-bg);color:var(--err)}
+.check .porque{display:none;border:1px solid var(--line);border-radius:4px;padding:10px 12px;background:var(--subtle)}.check.feito .porque{display:block}
+.fontes li.proxima::after{content:" · próxima leitura";color:var(--sandc);font-weight:500}
+nav.volta{font-size:14px;margin-bottom:18px}a{color:var(--focus)}
+@media print{.check .porque{display:block}.check button{break-inside:avoid}}
