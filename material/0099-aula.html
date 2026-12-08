@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>0099 · BST: busca e inserção · Aula</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Oxanium:wght@600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="aula.css">
+</head>
+<body>
+<main>
+<nav class="volta"><a href="../index.html#conteudo/14-arvores#0099--bst-busca-e-inserção">← Assunto 0099 no guia</a></nav>
+<h1>BST: buscar descartando metade da árvore</h1>
+<p class="promessa">Você vai buscar e inserir numa árvore binária de busca e dizer quantas comparações cada operação faz.</p>
+
+<figure><svg viewBox="0 0 720 110" role="img" aria-label="A matrícula entra numa árvore com a regra da BST, desce comparando, acha ou chega ao NULL e a inserção pendura uma folha"><defs><marker id="m4l" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--line2)"/></marker><marker id="m4o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--out)"/></marker><marker id="m4b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--back)"/></marker><marker id="m4e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--err)"/></marker><marker id="m4g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--ok)"/></marker></defs><rect x="10" y="35" width="120" height="50" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="70.0" y="56.5" text-anchor="middle" font-size="13" fill="var(--ink)">Matrícula</text><text x="70.0" y="72.5" text-anchor="middle" font-size="13" fill="var(--ink)">na catraca</text><rect x="155" y="35" width="120" height="50" rx="4" fill="var(--subtle)" stroke="var(--out)" stroke-width="3"/><text x="215.0" y="56.5" text-anchor="middle" font-size="13" fill="var(--ink)">Regra da BST</text><text x="215.0" y="72.5" text-anchor="middle" font-size="13" fill="var(--ink)">esq &lt; nó &lt; dir</text><rect x="300" y="35" width="120" height="50" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="360.0" y="56.5" text-anchor="middle" font-size="13" fill="var(--ink)">Comparar</text><text x="360.0" y="72.5" text-anchor="middle" font-size="13" fill="var(--ink)">e descer</text><rect x="445" y="35" width="120" height="50" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="505.0" y="56.5" text-anchor="middle" font-size="13" fill="var(--ink)">Achou ou</text><text x="505.0" y="72.5" text-anchor="middle" font-size="13" fill="var(--ink)">chegou ao NULL</text><rect x="590" y="35" width="120" height="50" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="650.0" y="56.5" text-anchor="middle" font-size="13" fill="var(--ink)">Inserir:</text><text x="650.0" y="72.5" text-anchor="middle" font-size="13" fill="var(--ink)">nova folha</text><line x1="130" y1="60" x2="155" y2="60" stroke="var(--out)" stroke-width="2" marker-end="url(#m4o)"/><line x1="275" y1="60" x2="300" y2="60" stroke="var(--out)" stroke-width="2" marker-end="url(#m4o)"/><line x1="420" y1="60" x2="445" y2="60" stroke="var(--out)" stroke-width="2" marker-end="url(#m4o)"/><line x1="565" y1="60" x2="590" y2="60" stroke="var(--back)" stroke-width="2" marker-end="url(#m4b)"/></svg></figure>
+<section style="--c:var(--blue)"><div class="rot"><i>1</i>Cenário</div><h2>A catraca da academia</h2>
+<p>A catraca precisa achar a matrícula na hora, e alunos novos se matriculam todo dia. Sete alunos estão cadastrados: 20, 30, 40, 50, 60, 70 e 80. Chega o aluno 45, e o 80 passa na catraca.</p>
+</section>
+<section style="--c:var(--amber)"><div class="rot"><i>2</i>O que quebra</div><h2>Cada estrutura que você já tem falha numa das duas</h2>
+<p>No vetor ordenado, a busca binária é rápida, mas o 45 precisa entrar entre o 40 e o 50. Para abrir esse espaço, o 50, o 60, o 70 e o 80 andam uma casa: 4 passos. Na lista encadeada, inserir é barato, mas achar o 80 exige 7 comparações, uma por nó. Com um milhão de alunos, são um milhão.</p><figure><svg viewBox="0 0 720 190" role="img" aria-label="O vetor ordenado empurra quatro elementos para inserir o 45 e a lista compara sete nós para achar o 80"><defs><marker id="m5l" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--line2)"/></marker><marker id="m5o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--out)"/></marker><marker id="m5b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--back)"/></marker><marker id="m5e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--err)"/></marker><marker id="m5g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--ok)"/></marker></defs><text x="10" y="18" text-anchor="start" font-size="12" fill="var(--ink)">Vetor ordenado: inserir 45</text><rect x="10" y="28" width="56" height="30" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="38.0" y="47.5" text-anchor="middle" class="mono" font-size="13" fill="var(--ink)">20</text><rect x="66" y="28" width="56" height="30" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="94.0" y="47.5" text-anchor="middle" class="mono" font-size="13" fill="var(--ink)">30</text><rect x="122" y="28" width="56" height="30" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="150.0" y="47.5" text-anchor="middle" class="mono" font-size="13" fill="var(--ink)">40</text><rect x="178" y="28" width="56" height="30" rx="4" fill="var(--err-bg)" stroke="var(--err)" stroke-width="2.5"/><text x="206.0" y="47.5" text-anchor="middle" class="mono" font-size="13" fill="var(--ink)">50</text><rect x="234" y="28" width="56" height="30" rx="4" fill="var(--err-bg)" stroke="var(--err)" stroke-width="2.5"/><text x="262.0" y="47.5" text-anchor="middle" class="mono" font-size="13" fill="var(--ink)">60</text><rect x="290" y="28" width="56" height="30" rx="4" fill="var(--err-bg)" stroke="var(--err)" stroke-width="2.5"/><text x="318.0" y="47.5" text-anchor="middle" class="mono" font-size="13" fill="var(--ink)">70</text><rect x="346" y="28" width="56" height="30" rx="4" fill="var(--err-bg)" stroke="var(--err)" stroke-width="2.5"/><text x="374.0" y="47.5" text-anchor="middle" class="mono" font-size="13" fill="var(--ink)">80</text><text x="410" y="48" text-anchor="start" font-size="12" fill="var(--err)">empurrar 50, 60, 70 e 80: 4 passos</text><text x="10" y="108" text-anchor="start" font-size="12" fill="var(--ink)">Lista encadeada: buscar 80</text><rect x="10" y="118" width="56" height="30" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="38.0" y="137.5" text-anchor="middle" class="mono" font-size="13" fill="var(--ink)">20</text><rect x="82" y="118" width="56" height="30" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="110.0" y="137.5" text-anchor="middle" class="mono" font-size="13" fill="var(--ink)">30</text><rect x="154" y="118" width="56" height="30" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="182.0" y="137.5" text-anchor="middle" class="mono" font-size="13" fill="var(--ink)">40</text><rect x="226" y="118" width="56" height="30" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="254.0" y="137.5" text-anchor="middle" class="mono" font-size="13" fill="var(--ink)">50</text><rect x="298" y="118" width="56" height="30" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="326.0" y="137.5" text-anchor="middle" class="mono" font-size="13" fill="var(--ink)">60</text><rect x="370" y="118" width="56" height="30" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="398.0" y="137.5" text-anchor="middle" class="mono" font-size="13" fill="var(--ink)">70</text><rect x="442" y="118" width="56" height="30" rx="4" fill="var(--subtle)" stroke="var(--out)" stroke-width="3"/><text x="470.0" y="137.5" text-anchor="middle" class="mono" font-size="13" fill="var(--ink)">80</text><text x="10" y="176" text-anchor="start" font-size="12" fill="var(--err)">7 comparações, uma por nó</text></svg></figure>
+</section>
+<section style="--c:var(--purple)"><div class="rot"><i>3</i>Por que quebra</div><h2>Falta uma ordem que não obrigue a mover nada</h2>
+<p>O vetor ordenado guarda a ordem na <b>posição</b>, e abrir um lugar obriga todos a andar. A lista guarda a ordem no <b>encadeamento</b>, mas só dá para entrar por uma ponta e andar um por um. Você quer a ordem guardada de um jeito em que cada comparação jogue fora uma grande parte dos dados, e em que um nó novo apenas se pendure.</p>
+</section>
+<section style="--c:var(--green)"><div class="rot"><i>4</i>O nome</div><h2>A árvore binária de busca</h2>
+<p>A <b>árvore binária de busca</b>, ou <b>BST</b> (<i>binary search tree</i>), é uma árvore binária em que, em todo nó, as chaves da subárvore esquerda são menores e as da direita são maiores (CORMEN et al., 2024, cap. 12). A regra vale para a subárvore inteira, não só para os filhos. O percurso em ordem lista as chaves em ordem crescente.</p><div class="chave"><b>Ideia-chave:</b> comparar a chave com o nó diz de que lado ela está. A outra subárvore inteira fica para trás.</div>
+</section>
+<section style="--c:var(--teal)"><div class="rot"><i>5</i>Como se resolve</div><h2>Descer comparando e pendurar no NULL</h2>
+<p>A busca compara com o nó atual e vai para a esquerda ou para a direita até achar ou chegar ao <code>NULL</code>. Cada comparação remove uma subárvore inteira da busca. A inserção é a mesma descida: no <code>NULL</code> em que a busca falharia, pendura-se o nó novo. Isso remove a necessidade de empurrar elementos, porque nenhum nó antigo muda de lugar (FEOFILOFF, 2009). O custo é no máximo altura + 1 comparações; numa árvore cheia, 7 chaves ocupam 3 níveis e um milhão ocupa uns 20 (ZIVIANI, 2010, cap. 5).</p><figure><svg viewBox="0 0 720 280" role="img" aria-label="BST com sete matrículas; o caminho verde acha o 60 e a busca do 45 termina no NULL à direita do 40"><defs><marker id="m6l" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--line2)"/></marker><marker id="m6o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--out)"/></marker><marker id="m6b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--back)"/></marker><marker id="m6e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--err)"/></marker><marker id="m6g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--ok)"/></marker></defs><line x1="360" y1="30" x2="210" y2="100" stroke="var(--line2)" stroke-width="1.8"/><line x1="360" y1="30" x2="510" y2="100" stroke="var(--ok)" stroke-width="3"/><line x1="210" y1="100" x2="135" y2="170" stroke="var(--line2)" stroke-width="1.8"/><line x1="210" y1="100" x2="285" y2="170" stroke="var(--line2)" stroke-width="1.8"/><line x1="510" y1="100" x2="435" y2="170" stroke="var(--ok)" stroke-width="3"/><line x1="510" y1="100" x2="585" y2="170" stroke="var(--line2)" stroke-width="1.8"/><line x1="285" y1="170" x2="330" y2="235" stroke="var(--err)" stroke-width="2.5" stroke-dasharray="5 4"/><rect x="300" y="235" width="60" height="26" rx="4" fill="var(--err-bg)" stroke="var(--err)" stroke-width="2.5"/><text x="330.0" y="252.5" text-anchor="middle" class="mono" font-size="13" fill="var(--ink)">NULL</text><circle cx="360" cy="30" r="18" fill="var(--ok-bg)" stroke="var(--ok)" stroke-width="2.5"/><text x="360" y="34.5" text-anchor="middle" class="mono" font-size="13" fill="var(--ink)">50</text><circle cx="210" cy="100" r="18" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="210" y="104.5" text-anchor="middle" class="mono" font-size="13" fill="var(--ink)">30</text><circle cx="510" cy="100" r="18" fill="var(--ok-bg)" stroke="var(--ok)" stroke-width="2.5"/><text x="510" y="104.5" text-anchor="middle" class="mono" font-size="13" fill="var(--ink)">70</text><circle cx="135" cy="170" r="18" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="135" y="174.5" text-anchor="middle" class="mono" font-size="13" fill="var(--ink)">20</text><circle cx="285" cy="170" r="18" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="285" y="174.5" text-anchor="middle" class="mono" font-size="13" fill="var(--ink)">40</text><circle cx="435" cy="170" r="18" fill="var(--ok-bg)" stroke="var(--ok)" stroke-width="2.5"/><text x="435" y="174.5" text-anchor="middle" class="mono" font-size="13" fill="var(--ink)">60</text><circle cx="585" cy="170" r="18" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="585" y="174.5" text-anchor="middle" class="mono" font-size="13" fill="var(--ink)">80</text><text x="35" y="50" text-anchor="start" font-size="12" fill="var(--ok)">busca 60: 50, 70, 60</text><text x="400" y="255" text-anchor="start" font-size="12" fill="var(--err)">busca 45: 50, 30, 40, NULL</text></svg></figure><pre><code>#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+
+typedef struct No {
+    int chave;
+    struct No *esq, *dir;
+} No;
+
+No *novo_no(int chave) {
+    No *n = malloc(sizeof(No));
+    if (n == NULL) exit(1);
+    n-&gt;chave = chave;
+    n-&gt;esq = n-&gt;dir = NULL;
+    return n;
+}
+
+No *bst_insere(No *r, int chave) {
+    if (r == NULL) return novo_no(chave); // lugar vazio: vira folha
+    if (chave &lt; r-&gt;chave) r-&gt;esq = bst_insere(r-&gt;esq, chave);
+    else if (chave &gt; r-&gt;chave) r-&gt;dir = bst_insere(r-&gt;dir, chave);
+    return r;                             // igual: já existe
+}
+
+No *bst_busca(No *r, int chave) {
+    while (r != NULL &amp;&amp; r-&gt;chave != chave) {
+        r = chave &lt; r-&gt;chave ? r-&gt;esq : r-&gt;dir;
+    }
+    return r;
+}
+
+int main(void) {
+    int m[] = {50, 30, 70, 20, 40, 60, 80};
+    No *raiz = NULL;
+    for (int i = 0; i &lt; 7; i++) raiz = bst_insere(raiz, m[i]);
+    printf("60: %s\n", bst_busca(raiz, 60) ? "achou" : "não existe");
+    printf("45: %s\n", bst_busca(raiz, 45) ? "achou" : "não existe");
+    return 0;
+}
+// Saída:
+// 60: achou
+// 45: não existe</code></pre>
+</section>
+<section style="--c:var(--purple)"><div class="rot"><i>T</i>Termos</div>
+<dl class="termos"><dt>BST</dt><dd>árvore binária de busca: esquerda menor, direita maior, em todo nó. <span class="evite">Evite: "árvore ordenada" solta</span></dd><dt>chave</dt><dd>o campo que decide a posição do nó na árvore.</dd><dt>sucessor</dt><dd>o nó que vem logo depois de outro no percurso em ordem.</dd><dt>antecessor</dt><dd>o nó que vem logo antes de outro no percurso em ordem.</dd><dt>árvore cheia</dt><dd>árvore com todos os níveis completos; a altura fica perto de log₂ n.</dd></dl></section>
+<section style="--c:var(--amber)"><div class="rot"><i>?</i>Confira</div>
+<div class="check"><p>1. Você insere 15, 8, 20 e 12, nessa ordem, numa BST vazia. Quantas comparações a descida do 12 faz?</p>
+<button>1</button><button data-certo>2</button><button>3</button>
+<div class="porque">O 12 é comparado com o 15 (menor, vai à esquerda) e com o 8 (maior, vai à direita) e cai num <code>NULL</code>. O 12 vira filho direito do 8.</div></div>
+<div class="check"><p>2. Você insere 1, 2, 3 e 4, nessa ordem. Qual a altura da BST?</p>
+<button>2</button><button data-certo>3</button><button>1</button>
+<div class="porque">Cada chave é maior que a anterior e vira filho direito dela. A árvore é uma lista, com altura 3, e buscar o 4 custa 4 comparações.</div></div>
+<div class="check"><p>3. Na BST que tem 15 na raiz, 8 e 20 de filhos, e o 12 como filho direito do 8, qual o sucessor do 8?</p>
+<button>o 15</button><button data-certo>o 12</button><button>o 20</button>
+<div class="porque">O sucessor é o menor da subárvore direita: desce-se uma vez à direita e depois à esquerda enquanto der. Aqui o 12 já é folha.</div></div>
+<div class="check"><p>4. A chave <code>45</code> chega e já existe na árvore. O que <code>bst_insere</code> faz?</p>
+<button>pendura um segundo 45 à direita</button><button data-certo>devolve a árvore sem mudar nada</button><button>dá erro</button>
+<div class="porque">Uma chave repetida é ignorada. A árvore não guarda duplicatas.</div></div>
+</section>
+<section style="--c:var(--sandc)"><div class="rot"><i>F</i>Fontes</div>
+<ul class="fontes"><li class="proxima">CORMEN et al., 2024, cap. 12.</li><li>FEOFILOFF, 2009 (busca e inserção em BST).</li><li>ZIVIANI, 2010, cap. 5.</li></ul></section>
+</main>
+<script src="aula.js"></script>
+</body>
+</html>

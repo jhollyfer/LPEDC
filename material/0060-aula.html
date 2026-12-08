@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>0060 · Typedef · Aula</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Oxanium:wght@600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="aula.css">
+</head>
+<body>
+<main>
+<nav class="volta"><a href="../index.html#conteudo/08-structs#0060--typedef">← Assunto 0060 no guia</a></nav>
+<h1>Typedef: um nome mais curto ou mais claro para um tipo</h1>
+<p class="promessa">Ao final você sabe criar um apelido de tipo, usá-lo com struct e dizer o que ele não faz.</p>
+
+<figure><svg viewBox="0 0 720 110" role="img" aria-label="Mapa: o typedef liga um apelido a um tipo que já existe, e o compilador continua vendo o tipo original"><defs><marker id="mout" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="var(--out)"/></marker><marker id="mback" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="var(--back)"/></marker><marker id="merr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="var(--err)"/></marker><marker id="mn" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="var(--muted)"/></marker></defs><rect x="10" y="23" width="112" height="64" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="66.0" y="52.0" text-anchor="middle">Tipo que já existe</text><text x="66.0" y="68.0" text-anchor="middle">double, struct</text><line x1="124" y1="55" x2="154" y2="55" stroke="var(--out)" stroke-width="2" marker-end="url(#mout)"/><rect x="156" y="23" width="112" height="64" rx="4" fill="var(--subtle)" stroke="var(--out)" stroke-width="2.8"/><text x="212.0" y="52.0" text-anchor="middle" font-weight="600">typedef</text><text x="212.0" y="68.0" text-anchor="middle" font-weight="600">(dá apelido)</text><line x1="270" y1="55" x2="300" y2="55" stroke="var(--out)" stroke-width="2" marker-end="url(#mout)"/><rect x="302" y="23" width="112" height="64" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="358.0" y="52.0" text-anchor="middle">Apelido</text><text x="358.0" y="68.0" text-anchor="middle">Reais, Pix</text><line x1="416" y1="55" x2="446" y2="55" stroke="var(--out)" stroke-width="2" marker-end="url(#mout)"/><rect x="448" y="23" width="112" height="64" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="504.0" y="52.0" text-anchor="middle">Variável</text><text x="504.0" y="68.0" text-anchor="middle">Pix p;</text><line x1="562" y1="55" x2="592" y2="55" stroke="var(--out)" stroke-width="2" marker-end="url(#mout)"/><rect x="594" y="23" width="112" height="64" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="650.0" y="52.0" text-anchor="middle">Compilador</text><text x="650.0" y="68.0" text-anchor="middle">(vê o tipo original)</text></svg></figure>
+<section style="--c:var(--blue)"><div class="rot"><i>1</i>Cenário</div><h2>O apelido do tio</h2>
+<p>No grupo da família, ninguém chama o seu tio de "José Carlos da Silva". É "Zé". O apelido não cria outra pessoa: é o mesmo tio, com um nome mais prático.</p>
+</section>
+<section style="--c:var(--amber)"><div class="rot"><i>2</i>O que quebra</div><h2>A palavra struct em toda declaração</h2>
+<p>No assunto 0059 todo pedido era declarado como <code>struct pedido p1;</code>. Em programa grande, o nome do tipo fica mais comprido que a ideia. E o valor em dinheiro é só um <code>double</code>: quem lê <code>double saldo</code> não sabe se é real, dólar ou metro.</p><figure><svg viewBox="0 0 720 170" role="img" aria-label="Escrever struct pix em toda declaração; e dois apelidos do mesmo double que o compilador deixa misturar"><defs><marker id="mout" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="var(--out)"/></marker><marker id="mback" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="var(--back)"/></marker><marker id="merr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="var(--err)"/></marker><marker id="mn" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="var(--muted)"/></marker></defs><rect x="20" y="24" width="320" height="40" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="180.0" y="49.0" text-anchor="middle" class="mono">struct pix p1;  struct pix p2;  struct pix p3;</text><text x="180" y="97" text-anchor="middle" fill="var(--muted)">a palavra struct se repete em tudo</text><rect x="380" y="24" width="150" height="40" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="455.0" y="49.0" text-anchor="middle" class="mono">Reais r</text><rect x="550" y="24" width="150" height="40" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="625.0" y="49.0" text-anchor="middle" class="mono">Dolares d</text><line x1="540" y1="70" x2="540" y2="100" stroke="var(--err)" stroke-width="2" marker-end="url(#merr)"/><rect x="380" y="104" width="320" height="36" rx="4" fill="var(--subtle)" stroke="var(--err)" stroke-width="2"/><text x="540.0" y="127.0" text-anchor="middle" class="mono">d = r;  compila: os dois são double</text></svg></figure>
+</section>
+<section style="--c:var(--purple)"><div class="rot"><i>3</i>Por que quebra</div><h2>O nome do tipo não diz a intenção</h2>
+<p>O C amarra o nome ao tipo original: <code>struct pedido</code> e <code>double</code> são os únicos nomes disponíveis. Falta um jeito de dar um segundo nome, mais curto ou mais claro, ao mesmo tipo.</p>
+</section>
+<section style="--c:var(--green)"><div class="rot"><i>4</i>O nome</div><h2>O nome: typedef e tipo definido pelo programador</h2>
+<p><b>typedef</b> dá um <b>apelido</b> a um tipo que já existe. O apelido é sinônimo, não tipo novo (BACKES, 2013, cap. 8). Para escrever, declare uma variável como sempre e ponha <code>typedef</code> na frente: o nome que seria da variável passa a ser o do tipo (FEOFILOFF, 2009, ap. J). Struct, union e enum, com ou sem typedef, são <b>tipos definidos pelo programador</b> (CELES; CERQUEIRA; RANGEL, 2016).</p><div class="chave"><b>Ideia-chave:</b> o typedef melhora a leitura e não cria barreira: com <code>typedef double Reais;</code> e <code>typedef double Dolares;</code>, <code>Reais r = dolares;</code> compila. Para o compilador barrar a mistura, embrulhe o valor numa struct.</div>
+</section>
+<section style="--c:var(--teal)"><div class="rot"><i>5</i>Como se resolve</div><h2>Apelido simples e apelido de struct</h2>
+<p><code>typedef double Reais;</code> remove a dúvida sobre o que o <code>double</code> guarda. <code>typedef struct { ... } Pix;</code> remove a palavra <code>struct</code> de toda declaração. Um typedef pode usar outro (<code>Reais</code> dentro de <code>Pix</code>). Tipos da biblioteca, como <code>size_t</code>, <code>uint8_t</code> e <code>FILE</code>, também são typedefs (KERNIGHAN; RITCHIE, 1988, cap. 6).</p><pre>typedef double Reais;       // Reais é o mesmo que double
+
+typedef struct {            // struct sem nome, batizada de Pix
+    char chave[40];
+    Reais valor;
+    int hora;               // 0 a 23
+} Pix;
+
+Pix p = {&quot;ana@email.com&quot;, 1500.00, 22};  // sem a palavra struct</pre><figure><svg viewBox="0 0 720 170" role="img" aria-label="typedef double Reais liga Reais a double; typedef struct {...} Pix liga Pix à struct sem nome"><defs><marker id="mout" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="var(--out)"/></marker><marker id="mback" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="var(--back)"/></marker><marker id="merr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="var(--err)"/></marker><marker id="mn" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="var(--muted)"/></marker></defs><rect x="20" y="24" width="160" height="50" rx="4" fill="var(--subtle)" stroke="var(--out)" stroke-width="1.6"/><text x="100.0" y="54.0" text-anchor="middle" class="mono">Reais</text><rect x="260" y="24" width="160" height="50" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="340.0" y="54.0" text-anchor="middle">double</text><line x1="182" y1="49" x2="258" y2="49" stroke="var(--back)" stroke-width="2" marker-end="url(#mback)"/><rect x="20" y="100" width="160" height="50" rx="4" fill="var(--subtle)" stroke="var(--out)" stroke-width="1.6"/><text x="100.0" y="130.0" text-anchor="middle" class="mono">Pix</text><rect x="260" y="100" width="300" height="50" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="410.0" y="122.0" text-anchor="middle" class="mono">struct { char chave[40];</text><text x="410.0" y="138.0" text-anchor="middle" class="mono">Reais valor; int hora; }</text><line x1="182" y1="125" x2="258" y2="125" stroke="var(--back)" stroke-width="2" marker-end="url(#mback)"/><text x="600" y="54" text-anchor="start" fill="var(--muted)">mesmo tipo</text><text x="600" y="130" text-anchor="start" fill="var(--muted)">mesmo tipo</text></svg></figure>
+</section>
+
+<section style="--c:var(--purple)"><div class="rot"><i>T</i>Termos</div>
+<dl class="termos"><dt>typedef</dt><dd>dá um segundo nome a um tipo que já existe. <span class="evite">Evite: "criar um tipo novo".</span></dd><dt>apelido (sinônimo)</dt><dd>outro nome para o mesmo tipo. O compilador não distingue os dois.</dd><dt>tipo definido pelo programador</dt><dd>struct, union ou enum, descritos pelo próprio programa.</dd><dt><code>size_t</code></dt><dd>apelido, definido nos cabeçalhos, do tipo que o <code>sizeof</code> devolve.</dd></dl></section>
+
+<section style="--c:var(--amber)"><div class="rot"><i>?</i>Confira</div>
+<div class="check"><p>1. Com <code>typedef double Reais;</code> e <code>typedef double Dolares;</code>, <code>Dolares d = r;</code> compila quando <code>r</code> é <code>Reais</code>?</p>
+<button>Não, os tipos são diferentes</button><button data-certo>Sim, os dois apelidos são <code>double</code></button><button>Só com um cast</button>
+<div class="porque">O typedef cria sinônimo, não tipo novo. Embrulhe cada valor numa struct para o compilador barrar a mistura.</div></div>
+<div class="check"><p>2. Como dar o apelido <code>Byte</code> ao tipo <code>unsigned char</code>?</p>
+<button><code>typedef Byte unsigned char;</code></button><button data-certo><code>typedef unsigned char Byte;</code></button><button><code>unsigned char typedef Byte;</code></button>
+<div class="porque">Escreva a declaração de uma variável (<code>unsigned char Byte;</code>) e ponha <code>typedef</code> na frente.</div></div>
+<div class="check"><p>3. Dado <code>typedef struct { int dia; int mes; } Data;</code>, a declaração <code>struct Data d2;</code> compila?</p>
+<button>Sim</button><button data-certo>Não: só o apelido <code>Data</code> existe</button><button>Só com <code>-std=c17</code></button>
+<div class="porque">A struct foi declarada sem nome. Escreva <code>Data d2;</code>.</div></div>
+</section>
+
+<section style="--c:var(--sandc)"><div class="rot"><i>F</i>Fontes</div>
+<ul class="fontes"><li class="proxima">BACKES, A. <i>Linguagem C: completa e descomplicada</i>. Elsevier, 2013. Cap. 8.</li><li>DEITEL, P.; DEITEL, H. <i>C: como programar</i>. 6. ed. Pearson, 2011. Cap. 10.</li><li>FEOFILOFF, P. <i>Algoritmos em linguagem C</i>. Elsevier, 2009. Apêndice J.</li><li>KERNIGHAN, B. W.; RITCHIE, D. M. <i>The C programming language</i>. 2. ed. Prentice Hall, 1988. Cap. 6.</li></ul></section>
+</main>
+<script src="aula.js"></script>
+</body>
+</html>

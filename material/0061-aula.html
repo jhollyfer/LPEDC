@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>0061 · Vetor de structs · Aula</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Oxanium:wght@600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="aula.css">
+</head>
+<body>
+<main>
+<nav class="volta"><a href="../index.html#conteudo/08-structs#0061--vetor-de-structs">← Assunto 0061 no guia</a></nav>
+<h1>Vetor de structs: uma tabela com uma struct por linha</h1>
+<p class="promessa">Ao final você sabe declarar, percorrer e procurar o melhor elemento num vetor de structs.</p>
+
+<figure><svg viewBox="0 0 720 110" role="img" aria-label="Mapa: o vetor tabela guarda structs Time, o índice escolhe um time e o ponto escolhe um campo"><defs><marker id="mout" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="var(--out)"/></marker><marker id="mback" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="var(--back)"/></marker><marker id="merr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="var(--err)"/></marker><marker id="mn" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="var(--muted)"/></marker></defs><rect x="10" y="23" width="112" height="64" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="66.0" y="52.0" text-anchor="middle">Tabela do</text><text x="66.0" y="68.0" text-anchor="middle">campeonato</text><line x1="124" y1="55" x2="154" y2="55" stroke="var(--out)" stroke-width="2" marker-end="url(#mout)"/><rect x="156" y="23" width="112" height="64" rx="4" fill="var(--subtle)" stroke="var(--out)" stroke-width="2.8"/><text x="212.0" y="52.0" text-anchor="middle" font-weight="600">Time tabela[4]</text><text x="212.0" y="68.0" text-anchor="middle" font-weight="600">(vetor)</text><line x1="270" y1="55" x2="300" y2="55" stroke="var(--out)" stroke-width="2" marker-end="url(#mout)"/><rect x="302" y="23" width="112" height="64" rx="4" fill="var(--subtle)" stroke="var(--out)" stroke-width="2.8"/><text x="358.0" y="52.0" text-anchor="middle" font-weight="600">tabela[2]</text><text x="358.0" y="68.0" text-anchor="middle" font-weight="600">(uma struct Time)</text><line x1="416" y1="55" x2="446" y2="55" stroke="var(--out)" stroke-width="2" marker-end="url(#mout)"/><rect x="448" y="23" width="112" height="64" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="504.0" y="52.0" text-anchor="middle">tabela[2].nome</text><text x="504.0" y="68.0" text-anchor="middle">(um campo)</text><line x1="562" y1="55" x2="592" y2="55" stroke="var(--out)" stroke-width="2" marker-end="url(#mout)"/><rect x="594" y="23" width="112" height="64" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="650.0" y="52.0" text-anchor="middle">Laço for</text><text x="650.0" y="68.0" text-anchor="middle">0 a n-1</text></svg></figure>
+<section style="--c:var(--blue)"><div class="rot"><i>1</i>Cenário</div><h2>A tabela do campeonato no jornal</h2>
+<p>Cada linha é um time e todas têm as mesmas colunas: nome, vitórias, empates, derrotas. Uma linha é uma struct. A tabela inteira é o que falta juntar.</p>
+</section>
+<section style="--c:var(--amber)"><div class="rot"><i>2</i>O que quebra</div><h2>Vinte times, vinte variáveis</h2>
+<p>Uma struct guarda um time. Um campeonato tem vinte. Declarar <code>Time t1, t2, t3...</code> traz de volta o problema das variáveis soltas: nenhum laço passa por elas, e achar o líder exige escrever as comparações uma a uma.</p><figure><svg viewBox="0 0 720 150" role="img" aria-label="Vinte times como variáveis soltas t1, t2, t3 e assim por diante: nenhum laço consegue passar por elas"><defs><marker id="mout" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="var(--out)"/></marker><marker id="mback" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="var(--back)"/></marker><marker id="merr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="var(--err)"/></marker><marker id="mn" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="var(--muted)"/></marker></defs><rect x="20" y="24" width="90" height="40" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="65.0" y="49.0" text-anchor="middle" class="mono">t1</text><rect x="120" y="24" width="90" height="40" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="165.0" y="49.0" text-anchor="middle" class="mono">t2</text><rect x="220" y="24" width="90" height="40" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="265.0" y="49.0" text-anchor="middle" class="mono">t3</text><rect x="320" y="24" width="90" height="40" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="365.0" y="49.0" text-anchor="middle" class="mono">t4</text><rect x="420" y="24" width="90" height="40" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="465.0" y="49.0" text-anchor="middle" class="mono">t5</text><rect x="520" y="24" width="90" height="40" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="565.0" y="49.0" text-anchor="middle" class="mono">t6</text><rect x="630" y="24" width="70" height="40" rx="4" fill="var(--subtle)" stroke="var(--err)" stroke-width="2"/><text x="665.0" y="49.0" text-anchor="middle" class="mono">... t20</text><text x="360" y="105" text-anchor="middle" fill="var(--err)">achar o líder pede 19 comparações escritas à mão</text></svg></figure>
+</section>
+<section style="--c:var(--purple)"><div class="rot"><i>3</i>Por que quebra</div><h2>A struct sozinha não repete</h2>
+<p>A struct agrupa os dados de um time, mas não repete o time. O vetor repete, mas só do mesmo tipo. Juntar os dois resolve: um vetor em que cada posição guarda uma struct completa.</p>
+</section>
+<section style="--c:var(--green)"><div class="rot"><i>4</i>O nome</div><h2>O nome: vetor de structs</h2>
+<p><b>Vetor de structs</b> é um vetor em que cada posição guarda uma struct completa. <code>Time tabela[4];</code> reserva quatro <code>Time</code> seguidos na memória (BACKES, 2013, cap. 8). Em <code>tabela[2].nome</code>, <code>tabela</code> é um vetor, <code>tabela[2]</code> é um <code>Time</code> e o <code>Time</code> tem o campo <code>nome</code>. Por isso o índice vem antes do ponto.</p><div class="chave"><b>Ideia-chave:</b> um elemento do vetor é uma struct inteira. <code>tabela[i] = tabela[j]</code> copia o time todo. Ao procurar, guarde o <b>índice</b>, não uma cópia: só o índice permite mudar o time que está no vetor.</div>
+</section>
+<section style="--c:var(--teal)"><div class="rot"><i>5</i>Como se resolve</div><h2>Laço, índice e sizeof</h2>
+<p>O <code>for</code> de 0 a <code>n - 1</code> passa por todos os times. A conta <code>sizeof tabela / sizeof tabela[0]</code> dá o número de times (128 / 32 = 4), mas só no bloco em que o vetor foi declarado, porque numa função o vetor já virou ponteiro (DEITEL; DEITEL, 2011, cap. 10). O índice <code>lider</code> guarda o melhor até agora.</p><pre>Time tabela[] = {
+    {&quot;Bahia&quot;, 8, 5, 3},
+    {&quot;Flamengo&quot;, 9, 6, 1},
+    {&quot;Palmeiras&quot;, 10, 4, 2},
+    {&quot;Vasco&quot;, 7, 7, 2},
+};
+int n = sizeof tabela / sizeof tabela[0];   // 4
+int lider = 0;
+for (int i = 0; i &lt; n; i++) {
+    if (pontos(tabela[i]) &gt; pontos(tabela[lider])) {
+        lider = i;
+    }
+}</pre><figure><svg viewBox="0 0 720 220" role="img" aria-label="Quatro times em sequência, cada um com 32 bytes; lider guarda o índice 2 do Palmeiras"><defs><marker id="mout" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="var(--out)"/></marker><marker id="mback" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="var(--back)"/></marker><marker id="merr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="var(--err)"/></marker><marker id="mn" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="var(--muted)"/></marker></defs><rect x="20" y="20" width="230" height="32" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="135.0" y="41.0" text-anchor="middle" class="mono">[0] Bahia 8 5 3  29 pts</text><rect x="20" y="58" width="230" height="32" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="135.0" y="79.0" text-anchor="middle" class="mono">[1] Flamengo 9 6 1  33 pts</text><rect x="20" y="96" width="230" height="32" rx="4" fill="var(--subtle)" stroke="var(--back)" stroke-width="2"/><text x="135.0" y="117.0" text-anchor="middle" class="mono">[2] Palmeiras 10 4 2  34 pts</text><rect x="20" y="134" width="230" height="32" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="135.0" y="155.0" text-anchor="middle" class="mono">[3] Vasco 7 7 2  28 pts</text><rect x="400" y="86" width="130" height="40" rx="4" fill="var(--subtle)" stroke="var(--out)" stroke-width="1.6"/><text x="465.0" y="111.0" text-anchor="middle" class="mono">lider = 2</text><line x1="398" y1="106" x2="254" y2="106" stroke="var(--out)" stroke-width="2" marker-end="url(#mout)"/><text x="20" y="195" text-anchor="start" fill="var(--muted)">4 times * 32 bytes = 128 bytes; a tabela inteira é um bloco só</text></svg></figure>
+</section>
+
+<section style="--c:var(--purple)"><div class="rot"><i>T</i>Termos</div>
+<dl class="termos"><dt>vetor de structs</dt><dd>vetor em que cada posição é uma struct completa.</dd><dt>índice</dt><dd>a posição de um elemento no vetor. Guardá-lo permite mexer no elemento original.</dd><dt><code>sizeof v / sizeof v[0]</code></dt><dd>número de elementos de um vetor, no bloco em que ele foi declarado.</dd><dt>cópia</dt><dd>outra struct, separada do vetor. Mudar a cópia não muda o vetor.</dd></dl></section>
+
+<section style="--c:var(--amber)"><div class="rot"><i>?</i>Confira</div>
+<div class="check"><p>1. Um <code>Time</code> ocupa 32 bytes e <code>Time tabela[3];</code> está no mesmo bloco da conta. Quanto dá <code>sizeof tabela / sizeof tabela[0]</code>?</p>
+<button data-certo>3</button><button>96</button><button>32</button>
+<div class="porque">96 bytes divididos por 32 bytes são 3 times.</div></div>
+<div class="check"><p>2. O que faz <code>tabela[0] = tabela[2];</code>?</p>
+<button>Troca os dois times de lugar</button><button data-certo>Copia o time 2 para a posição 0 e o time 0 se perde</button><button>Só copia o nome</button>
+<div class="porque">Para trocar de lugar, guarde um deles antes numa variável auxiliar <code>Time</code>.</div></div>
+<div class="check"><p>3. Dentro de <code>void f(Time t[])</code>, a conta <code>sizeof t / sizeof t[0]</code> conta os times?</p>
+<button>Sim, dá o número de times</button><button data-certo>Não: <code>t</code> é um ponteiro e a conta dá <code>8 / 32</code>, que é 0</button><button>Dá 32</button>
+<div class="porque">Passe o número de elementos como parâmetro.</div></div>
+</section>
+
+<section style="--c:var(--sandc)"><div class="rot"><i>F</i>Fontes</div>
+<ul class="fontes"><li class="proxima">BACKES, A. <i>Linguagem C: completa e descomplicada</i>. Elsevier, 2013. Cap. 8.</li><li>DEITEL, P.; DEITEL, H. <i>C: como programar</i>. 6. ed. Pearson, 2011. Cap. 10.</li></ul></section>
+</main>
+<script src="aula.js"></script>
+</body>
+</html>

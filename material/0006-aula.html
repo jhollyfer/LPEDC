@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>0006 · scanf · Aula</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Oxanium:wght@600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="aula.css">
+</head>
+<body>
+<main>
+<nav class="volta"><a href="../index.html#conteudo/01-fundamentos#0006--scanf">← Assunto 0006 no guia</a></nav>
+<h1>scanf: o teclado chega à variável</h1>
+<p class="promessa">No fim você lê um <code>double</code> e um <code>int</code> do teclado, explica o <code>&amp;</code> e o <code>%lf</code> e sabe o que o <code>scanf</code> devolve.</p>
+
+<figure><svg viewBox="0 0 720 94" role="img" aria-label="As teclas vão para o buffer, o scanf tira da fila e guarda na variável"><defs><marker id="m1o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--out)"/></marker><marker id="m1b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--back)"/></marker><marker id="m1e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--err)"/></marker><marker id="m1n" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--line2)"/></marker></defs><rect x="10.0" y="12" width="109.6" height="70" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="64.8" y="41.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">teclado</text><text class="mono" x="64.8" y="61.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">150.75 Enter</text><line x1="122.6" y1="47.0" x2="154.6" y2="47.0" stroke="var(--out)" stroke-width="2" marker-end="url(#m1o)"/><rect x="157.6" y="12" width="109.6" height="70" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="212.4" y="41.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">buffer</text><text class="mono" x="212.4" y="61.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">fila de teclas</text><line x1="270.2" y1="47.0" x2="302.2" y2="47.0" stroke="var(--out)" stroke-width="2" marker-end="url(#m1o)"/><rect x="305.2" y="12" width="109.6" height="70" rx="4" fill="var(--subtle)" stroke="var(--out)" stroke-width="2.8"/><text x="360.0" y="41.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">scanf</text><text class="mono" x="360.0" y="61.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">formato + &amp;</text><line x1="417.8" y1="47.0" x2="449.8" y2="47.0" stroke="var(--out)" stroke-width="2" marker-end="url(#m1o)"/><rect x="452.8" y="12" width="109.6" height="70" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="507.6" y="41.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">variável</text><text class="mono" x="507.6" y="61.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">valor</text><line x1="565.4" y1="47.0" x2="597.4" y2="47.0" stroke="var(--out)" stroke-width="2" marker-end="url(#m1o)"/><rect x="600.4" y="12" width="109.6" height="70" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="655.2" y="41.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">programa</text><text class="mono" x="655.2" y="61.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">usa o valor</text></svg></figure>
+<section style="--c:var(--blue)"><div class="rot"><i>1</i>Cenário</div><h2>O app do banco pergunta o valor do Pix</h2>
+<p>Você agenda um Pix. O app pergunta o valor e você digita R$ 150,75. Ele pergunta o dia e você digita 12. Cada resposta vai para o campo certo.</p>
+<p>O <code>scanf</code> faz o mesmo: o formato diz o que esperar, e os argumentos dizem <b>onde guardar</b> cada valor lido (BACKES, 2013, cap. 2).</p>
+</section>
+<section style="--c:var(--amber)"><div class="rot"><i>2</i>O que quebra</div><h2>O valor chega errado ou o programa cai</h2>
+<p>Você escreve <code>scanf("%d", dia);</code> sem o <code>&amp;</code>. O <code>scanf</code> usa o lixo de <code>dia</code> como endereço e grava num lugar qualquer: <code>Segmentation fault</code>.</p>
+<p>Em outro teste, você lê o <code>double valor</code> com <code>%f</code>. Digita 150.75 e o <code>printf</code> mostra um número sem sentido, porque só 4 bytes dos 8 foram escritos.</p>
+<figure><svg viewBox="0 0 720 94" role="img" aria-label="Com %f, o scanf escreve 4 bytes num double de 8"><defs><marker id="m2o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--out)"/></marker><marker id="m2b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--back)"/></marker><marker id="m2e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--err)"/></marker><marker id="m2n" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--line2)"/></marker></defs><rect x="10.0" y="12" width="146.5" height="70" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="83.2" y="41.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">digita</text><text class="mono" x="83.2" y="61.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">150.75</text><line x1="159.5" y1="47.0" x2="191.5" y2="47.0" stroke="var(--out)" stroke-width="2" marker-end="url(#m2o)"/><rect x="194.5" y="12" width="146.5" height="70" rx="4" fill="var(--err-bg)" stroke="var(--err)" stroke-width="2.4"/><text x="267.8" y="41.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">scanf</text><text class="mono" x="267.8" y="61.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">"%f", &amp;valor</text><line x1="344.0" y1="47.0" x2="376.0" y2="47.0" stroke="var(--err)" stroke-width="2" marker-end="url(#m2e)"/><rect x="379.0" y="12" width="146.5" height="70" rx="4" fill="var(--err-bg)" stroke="var(--err)" stroke-width="2.4"/><text x="452.2" y="41.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">escreve</text><text class="mono" x="452.2" y="61.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">4 bytes</text><line x1="528.5" y1="47.0" x2="560.5" y2="47.0" stroke="var(--err)" stroke-width="2" marker-end="url(#m2e)"/><rect x="563.5" y="12" width="146.5" height="70" rx="4" fill="var(--err-bg)" stroke="var(--err)" stroke-width="2.4"/><text x="636.8" y="41.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">valor</text><text class="mono" x="636.8" y="61.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">8 bytes: errado</text></svg></figure></section>
+<section style="--c:var(--purple)"><div class="rot"><i>3</i>Por que quebra</div><h2>O scanf recebe um endereço, não um valor</h2>
+<p>O <code>scanf</code> precisa saber <b>em que bytes escrever</b>. Por isso recebe o endereço da variável, que sai com <code>&amp;</code>. Sem o <code>&amp;</code>, ele recebe o lixo da variável e usa como endereço.</p>
+<p>E o tamanho do lugar vem do formato. <code>%f</code> escreve 4 bytes, no formato de <code>float</code>. <code>%lf</code> escreve 8, no formato de <code>double</code>. No <code>printf</code> os dois servem porque o valor chega por cópia e o <code>float</code> já vira <code>double</code>, mas um endereço não é convertido (DEITEL; DEITEL, 2011).</p>
+</section>
+<section style="--c:var(--green)"><div class="rot"><i>4</i>O nome</div><h2>Buffer, <code>&amp;</code> e valor de retorno</h2>
+<p>O que você digita entra numa fila, o <b>buffer</b>, e só chega ao programa no Enter. O <code>scanf</code> tira da fila só o que o formato pede, e o resto, inclusive o <code>'\n'</code>, fica para a próxima leitura (LINUX MAN-PAGES PROJECT, s.d.). O <code>%c</code> não pula brancos; <code>" %c"</code> pula.</p>
+<p>O <b><code>&amp;</code></b> dá o endereço da variável. O <code>scanf</code> também <b>devolve</b> quantos itens guardou: 1 no caso do <code>%d</code> lido com sucesso, 0 se a entrada não serve e <code>EOF</code> (-1) se ela acabou (DEITEL; DEITEL, 2011, cap. 9).</p>
+<div class="chave"><b>Ideia-chave:</b> o <code>scanf</code> quer o endereço (<code>&amp;</code>) e o <code>%lf</code> para <code>double</code>. O número que ele devolve diz se a leitura deu certo.</div>
+</section>
+<section style="--c:var(--teal)"><div class="rot"><i>5</i>Como se resolve</div><h2>Formato certo, endereço certo, resultado conferido</h2>
+<p>Cada peça remove uma parte do problema. O <b><code>&amp;</code></b> remove a escrita em lugar errado. O <b><code>%lf</code></b> remove o corte de 8 para 4 bytes. O <b>espaço</b> em <code>" %c"</code> remove a leitura do <code>'\n'</code> que sobrou. O <b>valor devolvido</b> remove a dúvida se a leitura funcionou.</p>
+<figure><svg viewBox="0 0 720 94" role="img" aria-label="O %lf e o %d tiram da fila; o último \n continua nela"><defs><marker id="m3o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--out)"/></marker><marker id="m3b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--back)"/></marker><marker id="m3e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--err)"/></marker><marker id="m3n" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--line2)"/></marker></defs><rect x="10.0" y="12" width="146.5" height="70" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="83.2" y="41.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">buffer</text><text class="mono" x="83.2" y="61.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">150.75\n12\n</text><line x1="159.5" y1="47.0" x2="191.5" y2="47.0" stroke="var(--out)" stroke-width="2" marker-end="url(#m3o)"/><rect x="194.5" y="12" width="146.5" height="70" rx="4" fill="var(--subtle)" stroke="var(--out)" stroke-width="2.8"/><text x="267.8" y="41.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">%lf</text><text class="mono" x="267.8" y="61.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">tira 150.75</text><line x1="344.0" y1="47.0" x2="376.0" y2="47.0" stroke="var(--out)" stroke-width="2" marker-end="url(#m3o)"/><rect x="379.0" y="12" width="146.5" height="70" rx="4" fill="var(--subtle)" stroke="var(--out)" stroke-width="2.8"/><text x="452.2" y="41.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">%d</text><text class="mono" x="452.2" y="61.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">pula \n, tira 12</text><line x1="528.5" y1="47.0" x2="560.5" y2="47.0" stroke="var(--out)" stroke-width="2" marker-end="url(#m3o)"/><rect x="563.5" y="12" width="146.5" height="70" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="636.8" y="41.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">sobra</text><text class="mono" x="636.8" y="61.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">\n</text></svg></figure><pre>#include &lt;stdio.h&gt;
+
+int main(void) {
+    double valor;
+    int dia;
+
+    printf("Valor do Pix: R$ ");
+    scanf("%lf", &amp;valor);          // %lf: double no scanf
+    printf("Dia do mês: ");
+    int lidos = scanf("%d", &amp;dia); // devolve quantos itens leu
+
+    printf("Pix de R$ %.2f para o dia %d\n", valor, dia);
+    printf("O último scanf leu %d item\n", lidos);
+    return 0;
+}
+</pre>
+<p>Teste sem digitar: <code>printf '150.75\n12\n' | ./pix</code>. A saída é <code>Pix de R$ 150.75 para o dia 12</code> e <code>O último scanf leu 1 item</code>.</p>
+</section>
+
+<section style="--c:var(--purple)"><div class="rot"><i>T</i>Termos</div>
+<dl class="termos">
+<dt>scanf</dt><dd>a função que lê do teclado e guarda nas variáveis.</dd>
+<dt>&amp;</dt><dd>o operador que dá o endereço de uma variável. <span class="evite">Evite: "ponteiro"</span></dd>
+<dt>buffer</dt><dd>a fila onde ficam as teclas até o programa ler.</dd>
+<dt>%lf</dt><dd>o especificador de <code>double</code> no <code>scanf</code>.</dd>
+<dt>valor de retorno</dt><dd>quantos itens o <code>scanf</code> guardou; <code>EOF</code> se a entrada acabou.</dd>
+<dt>EOF</dt><dd>o valor -1 que sinaliza o fim da entrada.</dd>
+</dl></section>
+
+<section style="--c:var(--amber)"><div class="rot"><i>?</i>Confira</div>
+<div class="check"><p><code>int idade; scanf("%d", idade);</code> compila com aviso. O que está errado?</p>
+<button data-certo>Falta o <code>&amp;</code></button><button>O <code>%d</code> devia ser <code>%i</code></button><button>Falta o <code>\n</code></button>
+<div class="porque">O <code>scanf</code> precisa do endereço para escrever o valor lido. Use <code>scanf("%d", &amp;idade);</code>.</div></div>
+<div class="check"><p>Depois de <code>scanf("%d", &amp;n);</code>, o <code>scanf("%c", &amp;op);</code> não espera a tecla. Como resolver?</p>
+<button>Trocar por <code>%s</code></button><button data-certo>Escrever <code>scanf(" %c", &amp;op);</code></button><button>Digitar mais rápido</button>
+<div class="porque">O <code>\n</code> do Enter ficou na fila e o <code>%c</code> leu esse caractere. O espaço antes do <code>%c</code> manda pular brancos.</div></div>
+<div class="check"><p>Por que o <code>scanf</code> usa <code>%lf</code> para <code>double</code>, mas o <code>printf</code> aceita <code>%f</code>?</p>
+<button data-certo>O <code>scanf</code> recebe endereço e precisa do tamanho do lugar</button><button>O <code>printf</code> é mais antigo</button><button>Os dois exigem <code>%lf</code></button>
+<div class="porque">O <code>printf</code> recebe o valor, e todo <code>float</code> chega como <code>double</code>. O <code>scanf</code> recebe um endereço, e <code>%f</code> é <code>float *</code>, <code>%lf</code> é <code>double *</code>.</div></div>
+</section>
+
+<section style="--c:var(--sandc)"><div class="rot"><i>F</i>Fontes</div>
+<ul class="fontes"><li class="proxima">BACKES, 2013, cap. 2.</li><li>DEITEL; DEITEL, 2011, cap. 9.</li><li>LINUX MAN-PAGES PROJECT, s.d. (scanf).</li></ul></section>
+</main>
+<script src="aula.js"></script>
+</body>
+</html>

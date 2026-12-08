@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>0078 · Lista ordenada · Aula</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Oxanium:wght@600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="aula.css">
+</head>
+<body>
+<main>
+<nav class="volta"><a href="../index.html#conteudo/11-listas#0078--lista-ordenada">← Assunto 0078 no guia</a></nav>
+<h1>Lista ordenada: cada nó entra já no lugar certo</h1>
+<p class="promessa">Ao fim, você explica por que a inserção ordenada religa duas setas em uma ordem fixa e por que o menor de todos é um caso à parte.</p>
+<figure><svg viewBox="0 0 720 110" role="img" aria-label="Mapa: main chama a inserção ordenada, que anda com ant e p e encaixa o nó novo na lista"><defs><marker id="a1out" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--out)"/></marker><marker id="a1back" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--back)"/></marker><marker id="a1err" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--err)"/></marker><marker id="a1ok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--ok)"/></marker><marker id="a1line" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--line2)"/></marker></defs><rect x="10" y="35" width="100" height="44" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="60.0" y="61.5" text-anchor="middle" fill="var(--ink)">main</text><rect x="150" y="35" width="150" height="44" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="225.0" y="53.5" text-anchor="middle" fill="var(--ink)">lista.h</text><text x="225.0" y="69.5" text-anchor="middle" fill="var(--ink)">insere_ordenado</text><rect x="340" y="35" width="170" height="44" rx="4" fill="var(--subtle)" stroke="var(--out)" stroke-width="3"/><text x="425.0" y="53.5" text-anchor="middle" fill="var(--ink)">ant e p</text><text x="425.0" y="69.5" text-anchor="middle" fill="var(--ink)">achar o lugar</text><rect x="550" y="35" width="160" height="44" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="630.0" y="53.5" text-anchor="middle" fill="var(--ink)">lista em ordem</text><text x="630.0" y="69.5" text-anchor="middle" fill="var(--ink)">nós no heap</text><line x1="110" y1="57" x2="150" y2="57" stroke="var(--out)" stroke-width="2" marker-end="url(#a1out)"/><line x1="300" y1="57" x2="340" y2="57" stroke="var(--out)" stroke-width="2" marker-end="url(#a1out)"/><line x1="510" y1="57" x2="550" y2="57" stroke="var(--out)" stroke-width="2" marker-end="url(#a1out)"/></svg></figure>
+<section style="--c:var(--blue)"><div class="rot"><i>1</i>Cenário</div><h2>Agenda da clínica</h2>
+<p>As ligações chegam fora de ordem: primeiro alguém marca 14:30, depois 09:00, depois 16:00. A recepcionista precisa da agenda sempre em ordem de horário, a qualquer momento. É como as cartas na mão: cada carta nova vai direto para o seu lugar.</p>
+</section>
+<section style="--c:var(--amber)"><div class="rot"><i>2</i>O que quebra</div><h2>Sem ordem, toda consulta varre tudo</h2>
+<p>Se cada marcação entra na frente, a lista fica 16:00, 09:00, 14:30. Para saber o primeiro horário, a recepcionista olha todos. Juntar tudo e ordenar no fim não serve, porque a agenda é consultada o tempo todo.</p><figure><svg viewBox="0 0 720 150" role="img" aria-label="Agenda montada pela ordem de chegada: 16:00, 09:00, 14:30, fora de ordem"><defs><marker id="a2out" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--out)"/></marker><marker id="a2back" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--back)"/></marker><marker id="a2err" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--err)"/></marker><marker id="a2ok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--ok)"/></marker><marker id="a2line" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--line2)"/></marker></defs><rect x="20" y="50" width="80" height="38" fill="var(--subtle)" stroke="var(--err)" stroke-width="3"/><text x="60.0" y="73.5" text-anchor="middle" class="mono" fill="var(--ink)">16:00</text><rect x="100" y="50" width="50" height="38" fill="var(--subtle)" stroke="var(--err)" stroke-width="3"/><line x1="125.0" y1="69.0" x2="220" y2="69.0" stroke="var(--out)" stroke-width="2" marker-end="url(#a2out)"/><rect x="220" y="50" width="80" height="38" fill="var(--subtle)" stroke="var(--err)" stroke-width="3"/><text x="260.0" y="73.5" text-anchor="middle" class="mono" fill="var(--ink)">09:00</text><rect x="300" y="50" width="50" height="38" fill="var(--subtle)" stroke="var(--err)" stroke-width="3"/><line x1="325.0" y1="69.0" x2="420" y2="69.0" stroke="var(--out)" stroke-width="2" marker-end="url(#a2out)"/><rect x="420" y="50" width="80" height="38" fill="var(--subtle)" stroke="var(--err)" stroke-width="3"/><text x="460.0" y="73.5" text-anchor="middle" class="mono" fill="var(--ink)">14:30</text><rect x="500" y="50" width="50" height="38" fill="var(--subtle)" stroke="var(--err)" stroke-width="3"/><text x="558" y="73.5" text-anchor="start" class="mono" fill="var(--ink)">NULL</text><text x="20" y="125" text-anchor="start" fill="var(--err)">o recepcionista teria de procurar o menor horário a cada consulta</text></svg></figure>
+</section>
+<section style="--c:var(--purple)"><div class="rot"><i>3</i>Por que quebra</div><h2>Quem não ordena na entrada paga depois</h2>
+<p>A ordem não surge sozinha: ela depende de onde cada nó é ligado. Se a inserção ignora o valor, o desvio se acumula. Para a lista continuar em ordem, a inserção precisa olhar os valores e escolher o ponto de encaixe.</p>
+</section>
+<section style="--c:var(--green)"><div class="rot"><i>4</i>O nome</div><h2>O nome: lista ordenada e inserção ordenada</h2>
+<p>Uma <b>lista ordenada</b> mantém os nós em ordem a cada inserção, em vez de reordenar tudo depois (CELES; RANGEL, 2002). A <b>inserção ordenada</b> usa o par <code>ant</code>/<code>p</code> do assunto 0077: anda enquanto os valores forem menores que o novo, e o novo entra <b>entre</b> <code>ant</code> e <code>p</code> (FEOFILOFF, 2009, cap. 4).</p><div class="chave"><b>Ideia-chave:</b> a lista encadeada encaixa o nó mexendo em duas setas, sem mover nenhum nó. Achar o lugar custa O(n); religar custa O(1).</div>
+</section>
+<section style="--c:var(--teal)"><div class="rot"><i>5</i>Como se resolve</div><h2>Achar o lugar e religar nesta ordem</h2>
+<p>Cada peça remove uma parte do problema. O laço <code>p-&gt;valor &lt; valor</code> acha o ponto de encaixe. Primeiro <code>novo-&gt;prox = p</code>, com o anterior ainda segurando a lista. Depois <code>ant-&gt;prox = novo</code>. Se <code>ant</code> ficou <code>NULL</code>, o novo é o menor e vira o início. O fim não é caso especial: <code>p</code> chega a <code>NULL</code> e o novo aponta para <code>NULL</code>.</p><figure><svg viewBox="0 0 720 230" role="img" aria-label="Entra 10:15 entre 09:00 e 14:30: o novo aponta para o 14:30 e o 09:00 aponta para o novo"><defs><marker id="a3out" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--out)"/></marker><marker id="a3back" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--back)"/></marker><marker id="a3err" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--err)"/></marker><marker id="a3ok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--ok)"/></marker><marker id="a3line" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--line2)"/></marker></defs><rect x="20" y="150" width="80" height="38" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="60.0" y="173.5" text-anchor="middle" class="mono" fill="var(--ink)">09:00</text><rect x="100" y="150" width="50" height="38" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><line x1="125.0" y1="169.0" x2="240" y2="169.0" stroke="var(--out)" stroke-width="2" marker-end="url(#a3out)"/><rect x="240" y="150" width="80" height="38" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="280.0" y="173.5" text-anchor="middle" class="mono" fill="var(--ink)">14:30</text><rect x="320" y="150" width="50" height="38" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><line x1="345.0" y1="169.0" x2="460" y2="169.0" stroke="var(--out)" stroke-width="2" marker-end="url(#a3out)"/><rect x="460" y="150" width="80" height="38" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="500.0" y="173.5" text-anchor="middle" class="mono" fill="var(--ink)">16:00</text><rect x="540" y="150" width="50" height="38" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="598" y="173.5" text-anchor="start" class="mono" fill="var(--ink)">NULL</text><text x="60" y="138" text-anchor="middle" class="mono" fill="var(--ink)">ant</text><text x="340" y="138" text-anchor="middle" class="mono" fill="var(--ink)">p</text><rect x="140" y="30" width="80" height="38" fill="var(--subtle)" stroke="var(--out)" stroke-width="3"/><text x="180.0" y="53.5" text-anchor="middle" class="mono" fill="var(--ink)">10:15</text><rect x="220" y="30" width="50" height="38" fill="var(--subtle)" stroke="var(--out)" stroke-width="3"/><text x="245.0" y="53.5" text-anchor="middle" class="mono" fill="var(--ink)">prox</text><path d="M 245 68 C 245 110 270 110 270 148" fill="none" stroke="var(--back)" stroke-width="2" marker-end="url(#a3back)"/><text x="285" y="100" text-anchor="start" class="mono" fill="var(--ink)">1º: novo-&gt;prox = p</text><path d="M 125 150 C 125 110 130 80 140 52" fill="none" stroke="var(--out)" stroke-width="2" marker-end="url(#a3out)"/><text x="20" y="100" text-anchor="start" class="mono" fill="var(--ink)">2º: ant-&gt;prox = novo</text></svg></figure><pre><code>No *lista_insere_ordenado(No *inicio, int valor) {
+    No *novo = cria_no(valor);
+    No *ant = NULL;
+    No *p = inicio;
+    while (p != NULL &amp;&amp; p-&gt;valor &lt; valor) { // anda enquanto os de lá são menores
+        ant = p;
+        p = p-&gt;prox;
+    }
+    novo-&gt;prox = p;         // o novo aponta para o primeiro maior (ou NULL)
+    if (ant == NULL) {
+        return novo;        // é o menor de todos: vira o início
+    }
+    ant-&gt;prox = novo;       // o anterior passa a apontar para o novo
+    return inicio;
+}</code></pre><p>A ordem também ajuda a busca: ela pode parar ao passar do valor procurado (FEOFILOFF, 2009, cap. 4). Mas continua O(n), e a lista não permite busca binária, porque não tem acesso direto ao meio (ZIVIANI, 2010, cap. 3). Com <code>&lt;</code> no laço, o repetido entra antes dos iguais; com <code>&lt;=</code>, depois.</p>
+</section>
+<section style="--c:var(--purple)"><div class="rot"><i>T</i>Termos</div>
+<dl class="termos"><dt>lista ordenada</dt><dd>lista encadeada cujos nós ficam sempre em ordem.</dd><dt>inserção ordenada</dt><dd>insere o nó já no lugar certo, entre <code>ant</code> e <code>p</code>. <span class="evite">Evite: "ordenar depois" (outro custo)</span></dd><dt>ponto de encaixe</dt><dd>par <code>ant</code>/<code>p</code> em que o laço para: <code>p</code> é o primeiro maior ou igual, ou <code>NULL</code>.</dd><dt>menor de todos</dt><dd>caso em que <code>ant</code> fica <code>NULL</code> e o novo vira o início.</dd></dl></section>
+<section style="--c:var(--amber)"><div class="rot"><i>?</i>Confira</div>
+<div class="check"><p>1. A lista é <code>10 -&gt; 20 -&gt; 30</code> e entra o 25. Onde o laço para?</p>
+<button><code>p</code> no 20, <code>ant</code> no 10</button>
+<button data-certo><code>p</code> no 30, <code>ant</code> no 20</button>
+<button><code>p</code> em <code>NULL</code></button>
+<div class="porque">O 20 é menor que 25, então o laço anda; o 30 não é, e ele para. Religa-se primeiro <code>novo-&gt;prox = p</code>, depois <code>ant-&gt;prox = novo</code>.</div></div>
+<div class="check"><p>2. Na mesma lista, entra o 5. O que acontece com <code>ant</code> e com o início?</p>
+<button data-certo><code>ant</code> fica <code>NULL</code> e o novo vira o início</button>
+<button><code>ant</code> vai ao 30</button>
+<button>O início continua no 10</button>
+<div class="porque">O laço nem anda. Sem anterior, o nó novo aponta para o 10 e vira o início.</div></div>
+<div class="check"><p>3. Na lista <code>10 -&gt; 20 -&gt; 20 -&gt; 30</code>, onde entra um novo 20 com <code>&lt;</code> no laço?</p>
+<button data-certo>Antes dos dois 20</button>
+<button>Depois dos dois 20</button>
+<button>Entre os dois 20</button>
+<div class="porque">Com <code>&lt;</code> o laço para no primeiro 20. Com <code>&lt;=</code> entraria depois deles.</div></div>
+<div class="check"><p>4. Por que a busca numa lista ordenada ainda é O(n) no pior caso?</p>
+<button data-certo>Porque a lista não tem acesso direto ao meio</button>
+<button>Porque o laço usa <code>&lt;</code></button>
+<button>Porque o vetor é mais lento</button>
+<div class="porque">Parar ao passar do valor ajuda, mas o valor pode estar no fim. Sem acesso ao meio, não há busca binária.</div></div>
+</section>
+<section style="--c:var(--sandc)"><div class="rot"><i>F</i>Fontes</div>
+<ul class="fontes"><li class="proxima">CELES, W.; RANGEL, J. L. Apostila de estruturas de dados. PUC-Rio, 2002, cap. 10.</li><li>FEOFILOFF, P. Algoritmos em linguagem C. Elsevier, 2009, cap. 4.</li><li>ZIVIANI, N. Projeto de algoritmos. 3. ed. Cengage, 2010, cap. 3.</li></ul></section>
+</main>
+<script src="aula.js"></script>
+</body>
+</html>

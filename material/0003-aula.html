@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>0003 · Tipos e limites · Aula</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Oxanium:wght@600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="aula.css">
+</head>
+<body>
+<main>
+<nav class="volta"><a href="../index.html#conteudo/01-fundamentos#0003--tipos-e-limites">← Assunto 0003 no guia</a></nav>
+<h1>Tipos e limites: todo tipo tem uma faixa</h1>
+<p class="promessa">No fim você explica por que um número não cabe, o que o C guarda quando estoura e como escolher o tipo certo.</p>
+
+<figure><svg viewBox="0 0 720 94" role="img" aria-label="O valor passa pelo tipo, que tem 16 bits, e estoura"><defs><marker id="m1o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--out)"/></marker><marker id="m1b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--back)"/></marker><marker id="m1e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--err)"/></marker><marker id="m1n" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--line2)"/></marker></defs><rect x="10.0" y="12" width="109.6" height="70" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="64.8" y="41.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">valor</text><text class="mono" x="64.8" y="61.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">65536</text><line x1="122.6" y1="47.0" x2="154.6" y2="47.0" stroke="var(--out)" stroke-width="2" marker-end="url(#m1o)"/><rect x="157.6" y="12" width="109.6" height="70" rx="4" fill="var(--subtle)" stroke="var(--out)" stroke-width="2.8"/><text x="212.4" y="41.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">tipo</text><text class="mono" x="212.4" y="61.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">unsigned short</text><line x1="270.2" y1="47.0" x2="302.2" y2="47.0" stroke="var(--out)" stroke-width="2" marker-end="url(#m1o)"/><rect x="305.2" y="12" width="109.6" height="70" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="360.0" y="41.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">bits</text><text class="mono" x="360.0" y="61.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">16 casas</text><line x1="417.8" y1="47.0" x2="449.8" y2="47.0" stroke="var(--out)" stroke-width="2" marker-end="url(#m1o)"/><rect x="452.8" y="12" width="109.6" height="70" rx="4" fill="var(--err-bg)" stroke="var(--err)" stroke-width="2.4"/><text x="507.6" y="41.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">estouro</text><text class="mono" x="507.6" y="61.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">sobra 1 bit</text><line x1="565.4" y1="47.0" x2="597.4" y2="47.0" stroke="var(--err)" stroke-width="2" marker-end="url(#m1e)"/><rect x="600.4" y="12" width="109.6" height="70" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="655.2" y="41.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">painel</text><text class="mono" x="655.2" y="61.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">0</text></svg></figure>
+<section style="--c:var(--blue)"><div class="rot"><i>1</i>Cenário</div><h2>O odômetro de cinco rodinhas</h2>
+<p>Um carro antigo tem um odômetro de cinco rodinhas, de 0 a 9. Ele mede até 99.999 km. No quilômetro seguinte, todas voltam a zero e o painel mostra 00000.</p>
+<p>O carro andou, mas o mostrador não tem casa para o número novo. A memória do computador funciona assim, só que cada rodinha tem duas posições em vez de dez.</p>
+</section>
+<section style="--c:var(--amber)"><div class="rot"><i>2</i>O que quebra</div><h2>A catraca volta a zero</h2>
+<p>A catraca de um estádio conta torcedores num <code>unsigned short</code>. Ela está em 65535 e entra mais um torcedor. Você espera 65536, mas o painel mostra 0.</p>
+<p>Com um <code>int</code>, o público de 78838 cabe sem problema. O mesmo número num <code>unsigned short</code> não caberia.</p>
+<figure><svg viewBox="0 0 720 94" role="img" aria-label="A soma 65535 mais 1 não cabe em 16 bits e o painel mostra 0"><defs><marker id="m2o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--out)"/></marker><marker id="m2b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--back)"/></marker><marker id="m2e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--err)"/></marker><marker id="m2n" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--line2)"/></marker></defs><rect x="10.0" y="12" width="146.5" height="70" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="83.2" y="41.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">contador</text><text class="mono" x="83.2" y="61.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">65535</text><line x1="159.5" y1="47.0" x2="191.5" y2="47.0" stroke="var(--out)" stroke-width="2" marker-end="url(#m2o)"/><rect x="194.5" y="12" width="146.5" height="70" rx="4" fill="var(--subtle)" stroke="var(--out)" stroke-width="2.8"/><text x="267.8" y="41.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">+ 1</text><text class="mono" x="267.8" y="61.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">65536</text><line x1="344.0" y1="47.0" x2="376.0" y2="47.0" stroke="var(--out)" stroke-width="2" marker-end="url(#m2o)"/><rect x="379.0" y="12" width="146.5" height="70" rx="4" fill="var(--err-bg)" stroke="var(--err)" stroke-width="2.4"/><text x="452.2" y="41.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">16 bits</text><text class="mono" x="452.2" y="61.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">só cabem 0 a 65535</text><line x1="528.5" y1="47.0" x2="560.5" y2="47.0" stroke="var(--err)" stroke-width="2" marker-end="url(#m2e)"/><rect x="563.5" y="12" width="146.5" height="70" rx="4" fill="var(--err-bg)" stroke="var(--err)" stroke-width="2.4"/><text x="636.8" y="41.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">painel</text><text class="mono" x="636.8" y="61.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">0</text></svg></figure></section>
+<section style="--c:var(--purple)"><div class="rot"><i>3</i>Por que quebra</div><h2>Com n bits, só 2 elevado a n combinações</h2>
+<p>Cada rodinha é um <b>bit</b>, que vale 0 ou 1. Com 16 bits há 2¹⁶ = 65.536 combinações, de 0 a 65.535. Com todos os bits ligados, somar 1 pede um 17º bit que não existe.</p>
+<p>O hardware guarda só os 16 bits de baixo e não avisa. Num tipo sem sinal, o C garante a volta ao zero. Num tipo com sinal, o padrão não promete nada (ISO/IEC, 2018).</p>
+</section>
+<section style="--c:var(--green)"><div class="rot"><i>4</i>O nome</div><h2>Faixa, overflow e complemento de dois</h2>
+<p>A <b>faixa</b> é o menor e o maior valor de um tipo. <b>Overflow</b> é passar do limite. Oito bits formam um <b>byte</b> e guardam 256 valores (FEOFILOFF, 2009, ap. C). Cada casa binária vale o dobro da direita: <code>00001101</code> é 8 + 4 + 1 = 13.</p>
+<p>Os inteiros com sinal usam <b>complemento de dois</b>: o bit da esquerda vale um número negativo, e a faixa de um byte vai de -128 a 127. O mesmo byte <code>0xFF</code> vale 255 em <code>unsigned char</code> e -1 em <code>char</code>; o tipo decide como ler (FEOFILOFF, 2009, ap. C).</p>
+<div class="chave"><b>Ideia-chave:</b> o tamanho do tipo fixa a faixa, e o padrão só garante tamanhos mínimos. Estourar um tipo com sinal é comportamento indefinido.</div>
+</section>
+<section style="--c:var(--teal)"><div class="rot"><i>5</i>Como se resolve</div><h2>Escolha o tipo que cabe e consulte os limites</h2>
+<p>Cada peça remove uma parte do problema. O <b>tipo maior</b> (<code>int</code>, <code>long long</code>) remove o estouro, porque dá mais bits. O <b><code>&lt;limits.h&gt;</code></b> remove o palpite sobre os limites, pois traz <code>INT_MAX</code> e <code>USHRT_MAX</code> da sua máquina. O <b><code>&lt;stdint.h&gt;</code></b> remove a dúvida sobre o tamanho, com nomes como <code>int32_t</code> e <code>uint16_t</code> (ISO/IEC, 2018).</p>
+<figure><svg viewBox="0 0 720 94" role="img" aria-label="Cada tipo maior amplia a faixa"><defs><marker id="m3o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--out)"/></marker><marker id="m3b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--back)"/></marker><marker id="m3e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--err)"/></marker><marker id="m3n" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--line2)"/></marker></defs><rect x="10.0" y="12" width="208.0" height="70" rx="4" fill="var(--err-bg)" stroke="var(--err)" stroke-width="2.4"/><text x="114.0" y="41.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">unsigned short</text><text class="mono" x="114.0" y="61.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">0 a 65.535</text><line x1="221.0" y1="47.0" x2="253.0" y2="47.0" stroke="var(--out)" stroke-width="2" marker-end="url(#m3o)"/><rect x="256.0" y="12" width="208.0" height="70" rx="4" fill="var(--subtle)" stroke="var(--out)" stroke-width="2.8"/><text x="360.0" y="41.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">int</text><text class="mono" x="360.0" y="61.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">até 2.147.483.647</text><line x1="467.0" y1="47.0" x2="499.0" y2="47.0" stroke="var(--out)" stroke-width="2" marker-end="url(#m3o)"/><rect x="502.0" y="12" width="208.0" height="70" rx="4" fill="var(--subtle)" stroke="var(--out)" stroke-width="2.8"/><text x="606.0" y="41.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">long long</text><text class="mono" x="606.0" y="61.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">até 9,2 quintilhões</text></svg></figure><pre>#include &lt;stdio.h&gt;
+#include &lt;limits.h&gt;
+
+int main(void) {
+    unsigned short catraca = 65535; // 16 bits, todos ligados
+    printf("Maior unsigned short: %d\n", USHRT_MAX);
+    catraca = catraca + 1;          // 65536 não cabe em 16 bits
+    printf("Mais um torcedor: %d\n", catraca);
+
+    int publico = 78838;            // o int tem 32 bits: sobra espaço
+    printf("Público: %d (o int vai até %d)\n", publico, INT_MAX);
+    return 0;
+}
+</pre>
+<p>Saída: <code>Maior unsigned short: 65535</code>, <code>Mais um torcedor: 0</code> e <code>Público: 78838 (o int vai até 2147483647)</code>.</p>
+</section>
+
+<section style="--c:var(--purple)"><div class="rot"><i>T</i>Termos</div>
+<dl class="termos">
+<dt>bit</dt><dd>uma chave que vale 0 ou 1.</dd>
+<dt>byte</dt><dd>oito bits; guarda 256 valores.</dd>
+<dt>faixa</dt><dd>o menor e o maior valor que um tipo guarda. <span class="evite">Evite: "tamanho" do número</span></dd>
+<dt>overflow</dt><dd>passar do limite do tipo. <span class="evite">Evite: "estouro de memória"</span></dd>
+<dt>unsigned</dt><dd>modificador que troca os negativos por mais positivos.</dd>
+<dt>complemento de dois</dt><dd>a forma de guardar inteiros com sinal: o bit da esquerda vale negativo.</dd>
+<dt>comportamento indefinido</dt><dd>o padrão não diz o que acontece; o programa pode fazer qualquer coisa.</dd>
+</dl></section>
+
+<section style="--c:var(--amber)"><div class="rot"><i>?</i>Confira</div>
+<div class="check"><p>Um contador <code>int</code> está em 2147483647 e alguém soma 1. O que acontece?</p>
+<button>O valor vira 2147483648</button><button data-certo>Estouro com sinal: comportamento indefinido</button><button>O programa para com erro de compilação</button>
+<div class="porque">O estouro de inteiro com sinal é indefinido. Na prática costuma virar -2147483648. Se pode passar do limite, use <code>long long</code>.</div></div>
+<div class="check"><p>Qual <code>printf</code> mostra o maior <code>int</code> da sua máquina?</p>
+<button data-certo><code>printf("%d", INT_MAX);</code> com <code>&lt;limits.h&gt;</code></button><button><code>printf("%d", 2147483647);</code> sempre</button><button><code>printf("%d", int);</code></button>
+<div class="porque">O <code>&lt;limits.h&gt;</code> traz o limite real da máquina onde o programa é compilado, sem depender de um número decorado.</div></div>
+<div class="check"><p>Que tipo serve para a letra do conceito (A a E), a quantidade de alunos e o saldo?</p>
+<button data-certo><code>char</code>, <code>int</code>, <code>double</code></button><button><code>int</code>, <code>char</code>, <code>char</code></button><button><code>double</code> para os três</button>
+<div class="porque">A letra cabe num <code>char</code>, a contagem num <code>int</code> e o saldo com centavos num <code>double</code> (ou <code>long long</code> em centavos).</div></div>
+</section>
+
+<section style="--c:var(--sandc)"><div class="rot"><i>F</i>Fontes</div>
+<ul class="fontes"><li class="proxima">FEOFILOFF, 2009, ap. C.</li><li>ISO/IEC, 2018 (C17).</li><li>BACKES, 2013.</li><li>DEITEL; DEITEL, 2011.</li></ul></section>
+</main>
+<script src="aula.js"></script>
+</body>
+</html>

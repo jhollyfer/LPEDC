@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>0057 · Erros de memória · Aula</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Oxanium:wght@600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="aula.css">
+</head>
+<body>
+<main>
+<nav class="volta"><a href="../index.html#conteudo/07-memoria-dinamica#0057--erros-de-memória">← Assunto 0057 no guia</a></nav>
+<h1>Erros de memória: quatro falhas que o C não avisa</h1>
+<p class="promessa">Ao final você reconhece vazamento, uso depois do free, free duplo e estouro, e sabe achar cada um com o ASan.</p>
+
+<figure><svg viewBox="0 0 720 110" role="img" aria-label="Mapa: o programa pede e usa um bloco e o devolve; o ASan e o valgrind vigiam todo o caminho"><defs><marker id="mout" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="var(--out)"/></marker><marker id="mback" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="var(--back)"/></marker><marker id="merr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="var(--err)"/></marker><marker id="mn" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="var(--muted)"/></marker></defs><rect x="10" y="23" width="112" height="64" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="66.0" y="60.0" text-anchor="middle">Programa</text><line x1="124" y1="55" x2="154" y2="55" stroke="var(--out)" stroke-width="2" marker-end="url(#mout)"/><rect x="156" y="23" width="112" height="64" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="212.0" y="52.0" text-anchor="middle">malloc</text><text x="212.0" y="68.0" text-anchor="middle">(bloco)</text><line x1="270" y1="55" x2="300" y2="55" stroke="var(--out)" stroke-width="2" marker-end="url(#mout)"/><rect x="302" y="23" width="112" height="64" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="358.0" y="52.0" text-anchor="middle">Uso</text><text x="358.0" y="68.0" text-anchor="middle">leitura e escrita</text><line x1="416" y1="55" x2="446" y2="55" stroke="var(--out)" stroke-width="2" marker-end="url(#mout)"/><rect x="448" y="23" width="112" height="64" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="504.0" y="52.0" text-anchor="middle">free</text><text x="504.0" y="68.0" text-anchor="middle">(devolução)</text><line x1="562" y1="55" x2="592" y2="55" stroke="var(--out)" stroke-width="2" marker-end="url(#mout)"/><rect x="594" y="23" width="112" height="64" rx="4" fill="var(--subtle)" stroke="var(--out)" stroke-width="2.8"/><text x="650.0" y="52.0" text-anchor="middle" font-weight="600">ASan /</text><text x="650.0" y="68.0" text-anchor="middle" font-weight="600">valgrind</text></svg></figure>
+<section style="--c:var(--blue)"><div class="rot"><i>1</i>Cenário</div><h2>O caixa da padaria que trava no sábado</h2>
+<p>O sistema do caixa funciona de manhã. Às seis da tarde está lento, e no sábado trava. Ninguém mexeu no código. A cada venda, um pedacinho de memória ficava para trás.</p>
+</section>
+<section style="--c:var(--amber)"><div class="rot"><i>2</i>O que quebra</div><h2>Cada venda deixa 16 bytes</h2>
+<p>A função <code>total_do_pedido</code> copia 4 preços para um bloco de 16 bytes, soma e retorna, sem <code>free</code>. Três pedidos deixam 48 bytes no heap. Milhares de vendas esgotam a memória. A saída na tela estava sempre certa (R$ 95), e por isso ninguém percebeu.</p><figure><svg viewBox="0 0 720 190" role="img" aria-label="Três pedidos, cada um deixa 16 bytes no heap sem dono, e o total vazado é 48 bytes"><defs><marker id="mout" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="var(--out)"/></marker><marker id="mback" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="var(--back)"/></marker><marker id="merr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="var(--err)"/></marker><marker id="mn" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="var(--muted)"/></marker></defs><rect x="20" y="30" width="200" height="56" rx="4" fill="var(--subtle)" stroke="var(--err)" stroke-width="2"/><text x="120.0" y="55.0" text-anchor="middle">pedido 1</text><text x="120.0" y="71.0" text-anchor="middle">copia = 16 bytes</text><rect x="250" y="30" width="200" height="56" rx="4" fill="var(--subtle)" stroke="var(--err)" stroke-width="2"/><text x="350.0" y="55.0" text-anchor="middle">pedido 2</text><text x="350.0" y="71.0" text-anchor="middle">copia = 16 bytes</text><rect x="480" y="30" width="200" height="56" rx="4" fill="var(--subtle)" stroke="var(--err)" stroke-width="2"/><text x="580.0" y="55.0" text-anchor="middle">pedido 3</text><text x="580.0" y="71.0" text-anchor="middle">copia = 16 bytes</text><text x="360" y="125" text-anchor="middle" fill="var(--err)">o quadro some no return, o endereço some junto, o bloco fica</text><text x="360" y="165" text-anchor="middle" fill="var(--muted)">16 + 16 + 16 = 48 bytes vazados</text></svg></figure>
+</section>
+<section style="--c:var(--purple)"><div class="rot"><i>3</i>Por que quebra</div><h2>O C não confere o heap</h2>
+<p>Quando você usa o heap, o C não confere nada. O <code>return</code> destrói a variável <code>copia</code>, a única que sabia onde o bloco estava. O programa costuma funcionar com o erro, e só quebra na máquina do cliente, dias depois (DEITEL; DEITEL, 2011, cap. 12).</p>
+</section>
+<section style="--c:var(--green)"><div class="rot"><i>4</i>O nome</div><h2>O nome: os quatro erros e as duas ferramentas</h2>
+<p><b>Vazamento</b>: bloco que ninguém liberou e que ninguém mais acha. <b>Uso depois do free</b>: usar um <b>ponteiro solto</b>, que guarda o endereço de um bloco devolvido. <b>Free duplo</b>: liberar o mesmo bloco duas vezes. <b>Estouro</b>: ler ou escrever além do fim do bloco, o que estraga o cabeçalho do vizinho (KERNIGHAN; RITCHIE, 1989, seção 8.7).</p><p>O <b>AddressSanitizer</b> (ASan, <code>-fsanitize=address -g</code>) para no primeiro erro e mostra a linha do erro, a da alocação e a da liberação. O <b>valgrind</b> roda o executável sem recompilar e também acusa leitura de memória sem valor (GOOGLE, s.d.; VALGRIND DEVELOPERS, s.d.).</p><div class="chave"><b>Ideia-chave:</b> rodar e dar a saída certa não prova nada em C. Os quatro erros são comportamento indefinido, e o ASan é quem vigia por você.</div>
+</section>
+<section style="--c:var(--teal)"><div class="rot"><i>5</i>Como se resolve</div><h2>Devolver antes do return e vigiar</h2>
+<p>O <code>free</code> antes do <code>return</code> remove o vazamento. <code>p = NULL</code> depois do <code>free</code> remove o uso do ponteiro solto e o free duplo, pois <code>free(NULL)</code> não faz nada. Conferir o índice remove o estouro. O ASan confere o que sobrou, e as flags de estudo do curso já o ligam.</p><pre>int total_do_pedido(const int *precos, int itens) {
+    int *copia = malloc(itens * sizeof *copia);
+    if (copia == NULL) {
+        return -1;
+    }
+    int total = 0;
+    for (int i = 0; i &lt; itens; i++) {
+        copia[i] = precos[i];
+        total += copia[i];
+    }
+    free(copia);   // sem esta linha, 16 bytes vazam por pedido
+    return total;
+}</pre><figure><svg viewBox="0 0 720 170" role="img" aria-label="Com o free antes do return, cada bloco volta ao heap e o relatório do LeakSanitizer fica vazio"><defs><marker id="mout" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="var(--out)"/></marker><marker id="mback" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="var(--back)"/></marker><marker id="merr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="var(--err)"/></marker><marker id="mn" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="var(--muted)"/></marker></defs><rect x="20" y="40" width="170" height="56" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="105.0" y="65.0" text-anchor="middle">malloc(16)</text><text x="105.0" y="81.0" text-anchor="middle">copia</text><line x1="192" y1="68" x2="266" y2="68" stroke="var(--out)" stroke-width="2" marker-end="url(#mout)"/><rect x="268" y="40" width="170" height="56" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="353.0" y="65.0" text-anchor="middle">soma os 4 preços</text><text x="353.0" y="81.0" text-anchor="middle">30+12+45+8 = 95</text><line x1="440" y1="68" x2="514" y2="68" stroke="var(--back)" stroke-width="2" marker-end="url(#mback)"/><rect x="516" y="40" width="170" height="56" rx="4" fill="var(--subtle)" stroke="var(--out)" stroke-width="2.8"/><text x="601.0" y="65.0" text-anchor="middle" font-weight="600">free(copia)</text><text x="601.0" y="81.0" text-anchor="middle" font-weight="600">return 95</text><text x="360" y="135" text-anchor="middle" fill="var(--muted)">sem vazamento: All heap blocks were freed</text></svg></figure>
+</section>
+
+<section style="--c:var(--purple)"><div class="rot"><i>T</i>Termos</div>
+<dl class="termos"><dt>vazamento (<i>memory leak</i>)</dt><dd>bloco ocupado que ninguém libera nem acha mais.</dd><dt>ponteiro solto (<i>dangling pointer</i>)</dt><dd>ponteiro que guarda o endereço de um bloco já devolvido.</dd><dt>uso depois do free</dt><dd>ler ou escrever por um ponteiro solto.</dd><dt>free duplo</dt><dd>liberar o mesmo bloco duas vezes.</dd><dt>estouro (<i>buffer overflow</i>)</dt><dd>acessar além do fim ou antes do começo de um bloco.</dd><dt>comportamento indefinido</dt><dd>situação em que o C não diz o que acontece. Pode funcionar hoje e quebrar amanhã. <span class="evite">Evite: "erro aleatório".</span></dd><dt>AddressSanitizer</dt><dd>vigia de memória do <code>gcc</code> (<code>-fsanitize=address</code>) que para no primeiro erro.</dd></dl></section>
+
+<section style="--c:var(--amber)"><div class="rot"><i>?</i>Confira</div>
+<div class="check"><p>1. Uma função faz <code>char *b = malloc(32);</code>, usa o bloco e retorna sem <code>free</code>. Chamada 1000 vezes, quanto vaza?</p>
+<button>32 bytes</button><button data-certo>32000 bytes</button><button>Nada, o bloco some no <code>return</code></button>
+<div class="porque">São 32 bytes por chamada. O endereço some com o quadro, mas o bloco fica, e o LeakSanitizer reporta <code>detected memory leaks</code>.</div></div>
+<div class="check"><p>2. <code>int *p = malloc(4); *p = 7; free(p); printf("%d", *p);</code>. Que erro é esse?</p>
+<button data-certo>Uso depois do free</button><button>Free duplo</button><button>Vazamento</button>
+<div class="porque">O ASan para com <code>heap-use-after-free</code>. O programa pode mostrar 7, mas só por sorte.</div></div>
+<div class="check"><p>3. <code>int *v = malloc(3 * sizeof *v); v[3] = 1;</code>. Qual é o problema?</p>
+<button>Falta zerar o bloco</button><button data-certo><code>v[3]</code> escreve depois do fim do bloco</button><button>O <code>sizeof</code> está errado</button>
+<div class="porque">Os índices válidos são 0, 1 e 2. O ASan diz <code>heap-buffer-overflow</code>.</div></div>
+</section>
+
+<section style="--c:var(--sandc)"><div class="rot"><i>F</i>Fontes</div>
+<ul class="fontes"><li class="proxima">DEITEL, P.; DEITEL, H. <i>C: como programar</i>. 6. ed. Pearson, 2011. Cap. 12.</li><li>BACKES, A. <i>Linguagem C: completa e descomplicada</i>. Elsevier, 2013. Cap. 11.</li><li>GOOGLE. <i>AddressSanitizer</i>.</li><li>VALGRIND DEVELOPERS. <i>Valgrind user manual: Memcheck</i>.</li><li>KERNIGHAN, B. W.; RITCHIE, D. M. <i>C: a linguagem de programação padrão ANSI</i>. Campus, 1989. Seção 8.7.</li></ul></section>
+</main>
+<script src="aula.js"></script>
+</body>
+</html>

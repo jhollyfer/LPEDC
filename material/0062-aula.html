@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>0062 · Ponteiro para struct · Aula</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Oxanium:wght@600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="aula.css">
+</head>
+<body>
+<main>
+<nav class="volta"><a href="../index.html#conteudo/08-structs#0062--ponteiro-para-struct">← Assunto 0062 no guia</a></nav>
+<h1>Ponteiro para struct: mudar o original, não uma cópia</h1>
+<p class="promessa">Ao final você sabe passar uma struct por ponteiro, usar a seta e decidir entre valor e ponteiro.</p>
+
+<figure><svg viewBox="0 0 720 110" role="img" aria-label="Mapa: o main passa o endereço do cartão, a função recebe um ponteiro e muda o saldo do original"><defs><marker id="mout" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="var(--out)"/></marker><marker id="mback" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="var(--back)"/></marker><marker id="merr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="var(--err)"/></marker><marker id="mn" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="var(--muted)"/></marker></defs><rect x="10" y="23" width="112" height="64" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="66.0" y="52.0" text-anchor="middle">main</text><text x="66.0" y="68.0" text-anchor="middle">meu cartão</text><line x1="124" y1="55" x2="154" y2="55" stroke="var(--out)" stroke-width="2" marker-end="url(#mout)"/><rect x="156" y="23" width="112" height="64" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="212.0" y="52.0" text-anchor="middle">&amp;cartao</text><text x="212.0" y="68.0" text-anchor="middle">(o endereço)</text><line x1="270" y1="55" x2="300" y2="55" stroke="var(--out)" stroke-width="2" marker-end="url(#mout)"/><rect x="302" y="23" width="112" height="64" rx="4" fill="var(--subtle)" stroke="var(--out)" stroke-width="2.8"/><text x="358.0" y="52.0" text-anchor="middle" font-weight="600">cobrar_passagem</text><text x="358.0" y="68.0" text-anchor="middle" font-weight="600">Cartao *c</text><line x1="416" y1="55" x2="446" y2="55" stroke="var(--out)" stroke-width="2" marker-end="url(#mout)"/><rect x="448" y="23" width="112" height="64" rx="4" fill="var(--subtle)" stroke="var(--out)" stroke-width="2.8"/><text x="504.0" y="60.0" text-anchor="middle" font-weight="600">c-&gt;saldo</text><line x1="562" y1="55" x2="592" y2="55" stroke="var(--out)" stroke-width="2" marker-end="url(#mout)"/><rect x="594" y="23" width="112" height="64" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="650.0" y="52.0" text-anchor="middle">Cartão original</text><text x="650.0" y="68.0" text-anchor="middle">saldo muda</text></svg></figure>
+<section style="--c:var(--blue)"><div class="rot"><i>1</i>Cenário</div><h2>A catraca do ônibus</h2>
+<p>Você passa o cartão e o validador desconta R$ 4,40. Ele mexe no saldo do cartão <b>de verdade</b>. Se descontasse numa cópia, seu saldo nunca baixaria.</p>
+</section>
+<section style="--c:var(--amber)"><div class="rot"><i>2</i>O que quebra</div><h2>A função desconta numa cópia</h2>
+<p>Em C todo parâmetro vai por valor, e com struct é igual: a função recebe uma cópia dos bytes. Com <code>void recarregar(Cartao c, double v) { c.saldo += v; }</code> o código compila, roda e não recarrega nada: o saldo mudou só na cópia.</p><figure><svg viewBox="0 0 720 200" role="img" aria-label="Passagem por valor: a função desconta numa cópia de R$ 10,00 e o original continua com R$ 10,00"><defs><marker id="mout" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="var(--out)"/></marker><marker id="mback" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="var(--back)"/></marker><marker id="merr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="var(--err)"/></marker><marker id="mn" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="var(--muted)"/></marker></defs><rect x="20" y="30" width="200" height="56" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="120.0" y="55.0" text-anchor="middle">main: cartao</text><text x="120.0" y="71.0" text-anchor="middle">saldo 10.00</text><rect x="300" y="30" width="200" height="56" rx="4" fill="var(--subtle)" stroke="var(--err)" stroke-width="2"/><text x="400.0" y="55.0" text-anchor="middle">função: cópia</text><text x="400.0" y="71.0" text-anchor="middle">saldo 5.60</text><line x1="222" y1="58" x2="298" y2="58" stroke="var(--out)" stroke-width="2" marker-end="url(#mout)"/><text x="260" y="55" text-anchor="middle" fill="var(--muted)">cópia</text><text x="400" y="121" text-anchor="middle" fill="var(--err)">a cópia some no return</text><text x="120" y="121" text-anchor="middle" fill="var(--err)">continua em 10.00</text></svg></figure>
+</section>
+<section style="--c:var(--purple)"><div class="rot"><i>3</i>Por que quebra</div><h2>Valor copia, endereço aponta</h2>
+<p>A cópia nasce na chamada e some no <code>return</code>. O original nunca é tocado. Para a função chegar ao original ela precisa saber onde ele mora, e isso é um endereço. Um endereço copiado ainda aponta para o mesmo lugar (DEITEL; DEITEL, 2011, cap. 10).</p>
+</section>
+<section style="--c:var(--green)"><div class="rot"><i>4</i>O nome</div><h2>O nome: ponteiro para struct e a seta</h2>
+<p><b>Ponteiro para struct</b> é uma variável do tipo <code>Cartao *</code>, que guarda o endereço de uma struct. Para chegar a um campo: <code>(*c).saldo</code>, com parênteses porque o ponto tem prioridade maior que o <code>*</code> (FEOFILOFF, 2009, ap. E). A <b>seta</b> <code>-&gt;</code> é o atalho: <code>c-&gt;saldo</code> é o mesmo que <code>(*c).saldo</code> (BACKES, 2013, cap. 8).</p><div class="chave"><b>Ideia-chave:</b> variável struct usa ponto, ponteiro para struct usa seta. Struct grande vai por ponteiro, e <code>const Cartao *c</code> avisa que a função só lê.</div>
+</section>
+<section style="--c:var(--teal)"><div class="rot"><i>5</i>Como se resolve</div><h2>Endereço, seta, heap e const</h2>
+<p>Passar o endereço remove o problema da cópia: a função muda o original. A seta remove os parênteses. A struct no heap (<code>malloc(sizeof *c)</code>) sobrevive ao <code>return</code> da função que a criou. O ponteiro também evita copiar a struct a cada chamada: uma com <code>double leituras[1000]</code> copiaria mais de 8000 bytes, contra os 8 de um ponteiro (CELES; RANGEL, 2002).</p><pre>bool cobrar_passagem(Cartao *c) {
+    if (c-&gt;saldo &lt; TARIFA) {     // TARIFA vale 4.40
+        return false;
+    }
+    c-&gt;saldo -= TARIFA;          // muda o cartão do main
+    c-&gt;viagens++;
+    return true;
+}
+
+Cartao *c = malloc(sizeof *c);   // um Cartao no heap
+// ... c-&gt;saldo = 10.00;
+cobrar_passagem(c);              // saldo 5.60, viagens 1</pre><figure><svg viewBox="0 0 720 200" role="img" aria-label="main e a função apontam para o mesmo cartão no heap, que passa de 10.00 para 5.60 na primeira viagem"><defs><marker id="mout" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="var(--out)"/></marker><marker id="mback" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="var(--back)"/></marker><marker id="merr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="var(--err)"/></marker><marker id="mn" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="var(--muted)"/></marker></defs><rect x="20" y="20" width="150" height="44" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="95.0" y="39.0" text-anchor="middle" class="mono">c (no main)</text><text x="95.0" y="55.0" text-anchor="middle" class="mono">0x6000</text><rect x="20" y="110" width="150" height="44" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="95.0" y="129.0" text-anchor="middle" class="mono">c (na função)</text><text x="95.0" y="145.0" text-anchor="middle" class="mono">0x6000</text><rect x="400" y="50" width="240" height="70" rx="4" fill="var(--subtle)" stroke="var(--back)" stroke-width="2"/><text x="520.0" y="74.0" text-anchor="middle">Cartao no heap</text><text x="520.0" y="90.0" text-anchor="middle">saldo 10.00 → 5.60</text><text x="520.0" y="106.0" text-anchor="middle">viagens 0 → 1</text><line x1="172" y1="42" x2="396" y2="76" stroke="var(--out)" stroke-width="2" marker-end="url(#mout)"/><line x1="172" y1="132" x2="396" y2="96" stroke="var(--out)" stroke-width="2" marker-end="url(#mout)"/><text x="280" y="190" text-anchor="middle" fill="var(--muted)">dois ponteiros com o mesmo endereço: um só cartão</text></svg></figure>
+</section>
+
+<section style="--c:var(--purple)"><div class="rot"><i>T</i>Termos</div>
+<dl class="termos"><dt>passagem por valor</dt><dd>a função recebe uma cópia dos bytes. O que ela muda fica na cópia.</dd><dt>ponteiro para struct</dt><dd>variável <code>Cartao *</code> que guarda o endereço de uma struct.</dd><dt>seta (<code>-&gt;</code>)</dt><dd>atalho: <code>c-&gt;saldo</code> é <code>(*c).saldo</code>.</dd><dt><code>const Cartao *</code></dt><dd>ponteiro por onde a função lê a struct mas não a muda.</dd></dl></section>
+
+<section style="--c:var(--amber)"><div class="rot"><i>?</i>Confira</div>
+<div class="check"><p>1. <code>void zerar(Cartao c) { c.saldo = 0; }</code> e <code>zerar(meu);</code>. O saldo de <code>meu</code> muda?</p>
+<button>Sim, vira 0</button><button data-certo>Não, só a cópia foi zerada</button><button>Só se o <code>main</code> usar <code>return</code></button>
+<div class="porque">Receba <code>Cartao *c</code> e escreva <code>c-&gt;saldo = 0;</code>.</div></div>
+<div class="check"><p>2. Sendo <code>c</code> um <code>Cartao *</code>, como escrever <code>c-&gt;saldo</code> sem a seta?</p>
+<button><code>*c.saldo</code></button><button data-certo><code>(*c).saldo</code></button><button><code>&amp;c.saldo</code></button>
+<div class="porque">Os parênteses são obrigatórios: o ponto tem prioridade maior que o <code>*</code>.</div></div>
+<div class="check"><p>3. Uma struct tem <code>double leituras[1000]</code>. Quantos bytes uma chamada por valor copia, e por ponteiro?</p>
+<button data-certo>8000 por valor e 8 por ponteiro (ou mais, no valor)</button><button>8 nos dois</button><button>8000 nos dois</button>
+<div class="porque">São 1000 <code>double</code> de 8 bytes por valor, e só o endereço (8 bytes) por ponteiro. Se a função só lê, use <code>const</code>.</div></div>
+</section>
+
+<section style="--c:var(--sandc)"><div class="rot"><i>F</i>Fontes</div>
+<ul class="fontes"><li class="proxima">BACKES, A. <i>Linguagem C: completa e descomplicada</i>. Elsevier, 2013. Cap. 8.</li><li>DEITEL, P.; DEITEL, H. <i>C: como programar</i>. 6. ed. Pearson, 2011. Cap. 10.</li><li>CELES, W.; RANGEL, J. L. <i>Apostila de estruturas de dados</i>. PUC-Rio, 2002.</li><li>FEOFILOFF, P. <i>Algoritmos em linguagem C</i>. Elsevier, 2009. Apêndice E.</li></ul></section>
+</main>
+<script src="aula.js"></script>
+</body>
+</html>

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>0056 · Matriz dinâmica · Aula</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Oxanium:wght@600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="aula.css">
+</head>
+<body>
+<main>
+<nav class="volta"><a href="../index.html#conteudo/07-memoria-dinamica#0056--matriz-dinâmica">← Assunto 0056 no guia</a></nav>
+<h1>Matriz dinâmica: linhas e colunas escolhidas na execução</h1>
+<p class="promessa">Ao final você sabe montar, usar e liberar uma matriz cujo tamanho só se conhece com o programa rodando.</p>
+
+<figure><svg viewBox="0 0 720 110" role="img" aria-label="Mapa: o programa pede um vetor de ponteiros, cada ponteiro guarda uma linha, e o free vai das linhas para o vetor"><defs><marker id="mout" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="var(--out)"/></marker><marker id="mback" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="var(--back)"/></marker><marker id="merr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="var(--err)"/></marker><marker id="mn" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="var(--muted)"/></marker></defs><rect x="10" y="23" width="112" height="64" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="66.0" y="60.0" text-anchor="middle">Programa</text><line x1="124" y1="55" x2="154" y2="55" stroke="var(--out)" stroke-width="2" marker-end="url(#mout)"/><rect x="156" y="23" width="112" height="64" rx="4" fill="var(--subtle)" stroke="var(--out)" stroke-width="2.8"/><text x="212.0" y="52.0" text-anchor="middle" font-weight="600">m (int **)</text><text x="212.0" y="68.0" text-anchor="middle" font-weight="600">vetor de ponteiros</text><line x1="270" y1="55" x2="300" y2="55" stroke="var(--out)" stroke-width="2" marker-end="url(#mout)"/><rect x="302" y="23" width="112" height="64" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="358.0" y="52.0" text-anchor="middle">m[i]</text><text x="358.0" y="68.0" text-anchor="middle">linha i</text><line x1="416" y1="55" x2="446" y2="55" stroke="var(--out)" stroke-width="2" marker-end="url(#mout)"/><rect x="448" y="23" width="112" height="64" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="504.0" y="52.0" text-anchor="middle">m[i][j]</text><text x="504.0" y="68.0" text-anchor="middle">elemento</text><line x1="562" y1="55" x2="592" y2="55" stroke="var(--out)" stroke-width="2" marker-end="url(#mout)"/><rect x="594" y="23" width="112" height="64" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="650.0" y="52.0" text-anchor="middle">free</text><text x="650.0" y="68.0" text-anchor="middle">linhas, depois m</text></svg></figure>
+<section style="--c:var(--blue)"><div class="rot"><i>1</i>Cenário</div><h2>A planilha de vendas das lojas</h2>
+<p>Uma rede de lojas quer uma planilha: uma linha por loja, uma coluna por semana. Este mês são 3 lojas e 4 semanas. No mês que vem abre a quarta loja, e o relatório do trimestre tem 13 semanas.</p>
+</section>
+<section style="--c:var(--amber)"><div class="rot"><i>2</i>O que quebra</div><h2>A matriz fixa não acompanha</h2>
+<p><code>int vendas[3][4];</code> tem as dimensões gravadas na compilação. Para 4 lojas e 13 semanas você teria de reescrever e recompilar. E o <code>malloc</code> não ajuda de imediato: ele entrega uma fila de bytes, sem linhas nem colunas.</p><figure><svg viewBox="0 0 720 170" role="img" aria-label="A matriz fixa vendas[3][4] não serve quando o mês seguinte tem 4 lojas e 13 semanas"><defs><marker id="mout" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="var(--out)"/></marker><marker id="mback" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="var(--back)"/></marker><marker id="merr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="var(--err)"/></marker><marker id="mn" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="var(--muted)"/></marker></defs><rect x="20" y="30" width="200" height="56" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="120.0" y="55.0" text-anchor="middle">int vendas[3][4]</text><text x="120.0" y="71.0" text-anchor="middle">3 lojas, 4 semanas</text><rect x="300" y="30" width="240" height="56" rx="4" fill="var(--subtle)" stroke="var(--err)" stroke-width="2"/><text x="420.0" y="55.0" text-anchor="middle">mês seguinte:</text><text x="420.0" y="71.0" text-anchor="middle">4 lojas, 13 semanas</text><line x1="222" y1="58" x2="298" y2="58" stroke="var(--err)" stroke-width="2" marker-end="url(#merr)"/><text x="20" y="125" text-anchor="start" fill="var(--muted)">as dimensões foram fixadas na compilação</text></svg></figure>
+</section>
+<section style="--c:var(--purple)"><div class="rot"><i>3</i>Por que quebra</div><h2>O malloc só conhece uma dimensão</h2>
+<p>O <code>malloc</code> devolve um bloco de uma dimensão (CELES; RANGEL, 2002). A matriz precisa ser montada a partir de vetores. Há dois jeitos de fazer isso, e cada um troca simplicidade por conforto de escrita.</p>
+</section>
+<section style="--c:var(--green)"><div class="rot"><i>4</i>O nome</div><h2>O nome: bloco único e vetor de ponteiros</h2>
+<p>No <b>bloco único</b> você aloca <code>linhas * colunas</code> elementos de uma vez e calcula a posição: a célula da linha <code>i</code>, coluna <code>j</code> fica em <code>v[i * colunas + j]</code>. Um <code>malloc</code>, um <code>free</code>, mas <code>v[i][j]</code> não funciona (BACKES, 2013, cap. 11).</p><p>No <b>vetor de ponteiros</b> você aloca um vetor de <code>linhas</code> ponteiros (<code>int **m</code>) e depois um <code>malloc</code> por linha. Agora <code>m[i][j]</code> funciona e as linhas podem ter tamanhos diferentes, como no triângulo de Pascal (FEOFILOFF, 2009, ap. F).</p><div class="chave"><b>Ideia-chave:</b> o que você aloca tem um <code>*</code> a menos que o ponteiro que recebe. Escreva <code>sizeof *m</code> e <code>sizeof *m[i]</code> e o compilador faz a conta. Libere primeiro cada linha, depois <code>m</code> (CELES; RANGEL, 2002).</div>
+</section>
+<section style="--c:var(--teal)"><div class="rot"><i>5</i>Como se resolve</div><h2>Cada passo remove um risco</h2>
+<p>O <code>sizeof *m</code> remove o erro de usar o tamanho de <code>int</code> no lugar de <code>int *</code> (4 contra 8 bytes num PC de 64 bits). O <code>if</code> depois de cada <code>malloc</code> com <code>liberar_matriz(m, i)</code> remove o vazamento quando uma linha falha. A ordem do <code>free</code> remove as linhas perdidas.</p><pre>void liberar_matriz(int **m, int linhas) {
+    for (int i = 0; i &lt; linhas; i++) {
+        free(m[i]);                  // primeiro cada linha
+    }
+    free(m);                         // depois o vetor de ponteiros
+
+int **criar_matriz(int linhas, int colunas) {
+    int **m = malloc(linhas * sizeof *m);
+    if (m == NULL) {
+        return NULL;
+    }
+    for (int i = 0; i &lt; linhas; i++) {
+        m[i] = malloc(colunas * sizeof *m[i]);
+        if (m[i] == NULL) {
+            liberar_matriz(m, i);   // desfaz as linhas prontas
+            return NULL;
+        }
+    }
+    return m;
+}
+}</pre><figure><svg viewBox="0 0 720 230" role="img" aria-label="m é um vetor de 3 ponteiros; cada um aponta para uma linha de 4 inteiros no heap"><defs><marker id="mout" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="var(--out)"/></marker><marker id="mback" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="var(--back)"/></marker><marker id="merr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="var(--err)"/></marker><marker id="mn" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="var(--muted)"/></marker></defs><rect x="20" y="20" width="110" height="44" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="75.0" y="47.0" text-anchor="middle" class="mono">m[0]</text><rect x="20" y="80" width="110" height="44" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="75.0" y="107.0" text-anchor="middle" class="mono">m[1]</text><rect x="20" y="140" width="110" height="44" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="75.0" y="167.0" text-anchor="middle" class="mono">m[2]</text><rect x="260" y="20" width="70" height="44" rx="4" fill="var(--subtle)" stroke="var(--back)" stroke-width="2"/><text x="295.0" y="47.0" text-anchor="middle" class="mono">12</text><rect x="330" y="20" width="70" height="44" rx="4" fill="var(--subtle)" stroke="var(--back)" stroke-width="2"/><text x="365.0" y="47.0" text-anchor="middle" class="mono">15</text><rect x="400" y="20" width="70" height="44" rx="4" fill="var(--subtle)" stroke="var(--back)" stroke-width="2"/><text x="435.0" y="47.0" text-anchor="middle" class="mono">11</text><rect x="470" y="20" width="70" height="44" rx="4" fill="var(--subtle)" stroke="var(--back)" stroke-width="2"/><text x="505.0" y="47.0" text-anchor="middle" class="mono">18</text><rect x="260" y="80" width="70" height="44" rx="4" fill="var(--subtle)" stroke="var(--back)" stroke-width="2"/><text x="295.0" y="107.0" text-anchor="middle" class="mono">9</text><rect x="330" y="80" width="70" height="44" rx="4" fill="var(--subtle)" stroke="var(--back)" stroke-width="2"/><text x="365.0" y="107.0" text-anchor="middle" class="mono">10</text><rect x="400" y="80" width="70" height="44" rx="4" fill="var(--subtle)" stroke="var(--back)" stroke-width="2"/><text x="435.0" y="107.0" text-anchor="middle" class="mono">14</text><rect x="470" y="80" width="70" height="44" rx="4" fill="var(--subtle)" stroke="var(--back)" stroke-width="2"/><text x="505.0" y="107.0" text-anchor="middle" class="mono">13</text><rect x="260" y="140" width="70" height="44" rx="4" fill="var(--subtle)" stroke="var(--back)" stroke-width="2"/><text x="295.0" y="167.0" text-anchor="middle" class="mono">20</text><rect x="330" y="140" width="70" height="44" rx="4" fill="var(--subtle)" stroke="var(--back)" stroke-width="2"/><text x="365.0" y="167.0" text-anchor="middle" class="mono">17</text><rect x="400" y="140" width="70" height="44" rx="4" fill="var(--subtle)" stroke="var(--back)" stroke-width="2"/><text x="435.0" y="167.0" text-anchor="middle" class="mono">19</text><rect x="470" y="140" width="70" height="44" rx="4" fill="var(--subtle)" stroke="var(--back)" stroke-width="2"/><text x="505.0" y="167.0" text-anchor="middle" class="mono">22</text><line x1="132" y1="42" x2="256" y2="42" stroke="var(--out)" stroke-width="2" marker-end="url(#mout)"/><line x1="132" y1="102" x2="256" y2="102" stroke="var(--out)" stroke-width="2" marker-end="url(#mout)"/><line x1="132" y1="162" x2="256" y2="162" stroke="var(--out)" stroke-width="2" marker-end="url(#mout)"/><text x="580" y="47" text-anchor="start" fill="var(--muted)">loja 1: R$ 56 mil</text><text x="580" y="107" text-anchor="start" fill="var(--muted)">loja 2: R$ 46 mil</text><text x="580" y="167" text-anchor="start" fill="var(--muted)">loja 3: R$ 78 mil</text><text x="20" y="215" text-anchor="start" fill="var(--muted)">4 mallocs no total: 1 para m e 1 por linha (3)</text></svg></figure>
+</section>
+
+<section style="--c:var(--purple)"><div class="rot"><i>T</i>Termos</div>
+<dl class="termos"><dt>bloco único</dt><dd>matriz guardada numa fila só de <code>linhas * colunas</code> elementos, acessada por <code>v[i * colunas + j]</code>.</dd><dt>vetor de ponteiros</dt><dd><code>int **m</code>: um vetor em que cada item aponta para uma linha alocada à parte. <span class="evite">Evite: "ponteiro de ponteiro" para o conceito.</span></dd><dt><code>sizeof *m</code></dt><dd>tamanho do que <code>m</code> aponta. Acompanha o tipo sozinho.</dd><dt>VLA</dt><dd>vetor de tamanho variável do C99, que mora na pilha e não avisa quando estoura.</dd></dl></section>
+
+<section style="--c:var(--amber)"><div class="rot"><i>?</i>Confira</div>
+<div class="check"><p>1. Matriz de 2 linhas e 3 colunas em bloco único. Em que posição fica a linha 1, coluna 2?</p>
+<button data-certo>5</button><button>3</button><button>6</button>
+<div class="porque"><code>i * colunas + j</code> vale <code>1 * 3 + 2 = 5</code>, o último dos 6 elementos.</div></div>
+<div class="check"><p>2. Uma matriz <code>int **m</code> de 4 linhas e 5 colunas, por vetor de ponteiros. Quantos <code>malloc</code> são feitos?</p>
+<button>2</button><button data-certo>5</button><button>20</button>
+<div class="porque">Um para o vetor de 4 ponteiros e um por linha: 5 <code>malloc</code> e 5 <code>free</code>.</div></div>
+<div class="check"><p>3. Por que <code>free(m)</code> antes de liberar cada <code>m[i]</code> é erro?</p>
+<button data-certo>As linhas perdem o endereço e ficam sem dono no heap</button><button>O <code>free</code> só aceita vetores</button><button><code>m</code> deixa de ser um <code>int **</code></button>
+<div class="porque">Depois do <code>free(m)</code> os endereços das linhas se perdem, e ler <code>m[i]</code> é uso depois do free.</div></div>
+</section>
+
+<section style="--c:var(--sandc)"><div class="rot"><i>F</i>Fontes</div>
+<ul class="fontes"><li class="proxima">BACKES, A. <i>Linguagem C: completa e descomplicada</i>. Elsevier, 2013. Cap. 11.</li><li>CELES, W.; RANGEL, J. L. <i>Apostila de estruturas de dados</i>. PUC-Rio, 2002.</li><li>FEOFILOFF, P. <i>Algoritmos em linguagem C</i>. Elsevier, 2009. Apêndice F.</li></ul></section>
+</main>
+<script src="aula.js"></script>
+</body>
+</html>

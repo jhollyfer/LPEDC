@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>0077 · Busca e remoção · Aula</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Oxanium:wght@600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="aula.css">
+</head>
+<body>
+<main>
+<nav class="volta"><a href="../index.html#conteudo/11-listas#0077--busca-e-remoção">← Assunto 0077 no guia</a></nav>
+<h1>Busca e remoção: achar o nó e religar a seta</h1>
+<p class="promessa">Ao fim, você explica por que a remoção anda com dois ponteiros e por que o primeiro nó é um caso à parte.</p>
+<figure><svg viewBox="0 0 720 110" role="img" aria-label="Mapa: main chama busca e remoção, que andam pelos nós com ant e p até religar a seta"><defs><marker id="a1out" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--out)"/></marker><marker id="a1back" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--back)"/></marker><marker id="a1err" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--err)"/></marker><marker id="a1ok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--ok)"/></marker><marker id="a1line" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--line2)"/></marker></defs><rect x="10" y="35" width="100" height="44" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="60.0" y="61.5" text-anchor="middle" fill="var(--ink)">main</text><rect x="150" y="35" width="140" height="44" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="220.0" y="53.5" text-anchor="middle" fill="var(--ink)">lista.h</text><text x="220.0" y="69.5" text-anchor="middle" fill="var(--ink)">busca, remove</text><rect x="330" y="35" width="170" height="44" rx="4" fill="var(--subtle)" stroke="var(--out)" stroke-width="3"/><text x="415.0" y="53.5" text-anchor="middle" fill="var(--ink)">ant e p</text><text x="415.0" y="69.5" text-anchor="middle" fill="var(--ink)">andam juntos</text><rect x="540" y="35" width="170" height="44" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="625.0" y="53.5" text-anchor="middle" fill="var(--ink)">nós no heap</text><text x="625.0" y="69.5" text-anchor="middle" fill="var(--ink)">free no removido</text><line x1="110" y1="57" x2="150" y2="57" stroke="var(--out)" stroke-width="2" marker-end="url(#a1out)"/><line x1="290" y1="57" x2="330" y2="57" stroke="var(--out)" stroke-width="2" marker-end="url(#a1out)"/><line x1="500" y1="57" x2="540" y2="57" stroke="var(--out)" stroke-width="2" marker-end="url(#a1out)"/></svg></figure>
+<section style="--c:var(--blue)"><div class="rot"><i>1</i>Cenário</div><h2>Senhas na barbearia</h2>
+<p>Na barbearia, as senhas esperam numa fila: 31, 17, 42, 8. O cliente da senha 42 desiste e vai embora. Os outros não trocam de cadeira. Só o 17 passa a ter o 8 como próximo a ser chamado.</p>
+</section>
+<section style="--c:var(--amber)"><div class="rot"><i>2</i>O que quebra</div><h2>Parado no nó, você não volta</h2>
+<p>A lista encadeada do assunto 0076 já tem os nós 31, 17, 42 e 8. Você achou o 42 e quer tirá-lo. Para o 17 pular o 42, a seta do 17 precisa mudar. Mas você está no 42, e a seta só vai para a frente: não há como descobrir quem é o 17.</p><figure><svg viewBox="0 0 720 170" role="img" aria-label="Parado no nó 42, não há seta para voltar ao 17"><defs><marker id="a2out" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--out)"/></marker><marker id="a2back" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--back)"/></marker><marker id="a2err" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--err)"/></marker><marker id="a2ok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--ok)"/></marker><marker id="a2line" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--line2)"/></marker></defs><rect x="20" y="50" width="56" height="38" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="48.0" y="73.5" text-anchor="middle" class="mono" fill="var(--ink)">31</text><rect x="76" y="50" width="56" height="38" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><line x1="104.0" y1="69.0" x2="190" y2="69.0" stroke="var(--out)" stroke-width="2" marker-end="url(#a2out)"/><rect x="190" y="50" width="56" height="38" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="218.0" y="73.5" text-anchor="middle" class="mono" fill="var(--ink)">17</text><rect x="246" y="50" width="56" height="38" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><line x1="274.0" y1="69.0" x2="360" y2="69.0" stroke="var(--out)" stroke-width="2" marker-end="url(#a2out)"/><rect x="360" y="50" width="56" height="38" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="388.0" y="73.5" text-anchor="middle" class="mono" fill="var(--ink)">42</text><rect x="416" y="50" width="56" height="38" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><line x1="444.0" y1="69.0" x2="530" y2="69.0" stroke="var(--out)" stroke-width="2" marker-end="url(#a2out)"/><rect x="530" y="50" width="56" height="38" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="558.0" y="73.5" text-anchor="middle" class="mono" fill="var(--ink)">8</text><rect x="586" y="50" width="56" height="38" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="650" y="73.5" text-anchor="start" class="mono" fill="var(--ink)">NULL</text><text x="388" y="38" text-anchor="middle" class="mono" fill="var(--err)">p</text><path d="M 364 100 C 340 130 250 130 274 92" fill="none" stroke="var(--err)" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#a2err)"/><text x="360" y="125" text-anchor="start" fill="var(--err)">quem aponta para o 42? não dá para voltar</text></svg></figure><p>Se o 42 for o primeiro nó, o problema é outro: ele não tem anterior, e quem muda é o próprio <code>inicio</code>.</p>
+</section>
+<section style="--c:var(--purple)"><div class="rot"><i>3</i>Por que quebra</div><h2>Por que não dá para voltar</h2>
+<p>Cada nó guarda só o endereço do seguinte. Quem aponta para o 42 é o 17, e o 42 não guarda esse endereço. Se você já passou pelo 17 sem anotar, a informação se perdeu. A saída é anotar: um segundo ponteiro que anda um passo atrás.</p>
+</section>
+<section style="--c:var(--green)"><div class="rot"><i>4</i>O nome</div><h2>O nome: busca, dois ponteiros e nó-cabeça</h2>
+<p><b>Buscar</b> é passar pelos nós comparando até achar o valor: O(n) no pior caso. A função devolve o <b>endereço do nó</b> ou <code>NULL</code> (FEOFILOFF, 2009, cap. 4). Para <b>remover</b>, andam <b>dois ponteiros</b>, <code>ant</code> e <code>p</code>, com <code>ant</code> um passo atrás (CELES; RANGEL, 2002). O <b>nó-cabeça</b> é um nó de mentira no começo, que acaba com o caso do primeiro nó; o Cormen o chama de <b>sentinela</b>, <code>L.nil</code> (CORMEN et al., 2024, cap. 10).</p><div class="chave"><b>Ideia-chave:</b> religar as setas custa O(1). O que custa é achar o nó, O(n). Se <code>ant</code> ainda é <code>NULL</code>, o nó era o primeiro e muda o início.</div>
+</section>
+<section style="--c:var(--teal)"><div class="rot"><i>5</i>Como se resolve</div><h2>Achar, religar e liberar</h2>
+<p>Cada peça remove uma parte do problema. O par <code>ant</code>/<code>p</code> resolve o "não volta". O teste <code>ant == NULL</code> separa o primeiro nó. O <code>No **inicio</code> deixa a função mudar o início de quem chamou (<code>*inicio = p-&gt;prox</code>). O <code>free</code> vem depois de religar, porque você ainda precisa ler <code>p-&gt;prox</code>.</p><figure><svg viewBox="0 0 720 190" role="img" aria-label="ant no 17 e p no 42: o prox do 17 passa a apontar para o 8 e o nó 42 é liberado"><defs><marker id="a3out" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--out)"/></marker><marker id="a3back" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--back)"/></marker><marker id="a3err" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--err)"/></marker><marker id="a3ok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--ok)"/></marker><marker id="a3line" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--line2)"/></marker></defs><rect x="20" y="60" width="56" height="38" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="48.0" y="83.5" text-anchor="middle" class="mono" fill="var(--ink)">31</text><rect x="76" y="60" width="56" height="38" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><line x1="104.0" y1="79.0" x2="190" y2="79.0" stroke="var(--out)" stroke-width="2" marker-end="url(#a3out)"/><rect x="190" y="60" width="56" height="38" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="218.0" y="83.5" text-anchor="middle" class="mono" fill="var(--ink)">17</text><rect x="246" y="60" width="56" height="38" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><line x1="274.0" y1="79.0" x2="360" y2="79.0" stroke="var(--out)" stroke-width="2" marker-end="url(#a3out)"/><rect x="360" y="60" width="56" height="38" fill="var(--subtle)" stroke="var(--out)" stroke-width="3"/><text x="388.0" y="83.5" text-anchor="middle" class="mono" fill="var(--ink)">42</text><rect x="416" y="60" width="56" height="38" fill="var(--subtle)" stroke="var(--out)" stroke-width="3"/><line x1="444.0" y1="79.0" x2="530" y2="79.0" stroke="var(--out)" stroke-width="2" marker-end="url(#a3out)"/><rect x="530" y="60" width="56" height="38" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="558.0" y="83.5" text-anchor="middle" class="mono" fill="var(--ink)">8</text><rect x="586" y="60" width="56" height="38" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="650" y="83.5" text-anchor="start" class="mono" fill="var(--ink)">NULL</text><text x="218" y="48" text-anchor="middle" class="mono" fill="var(--ink)">ant</text><text x="388" y="48" text-anchor="middle" class="mono" fill="var(--ink)">p</text><path d="M 274 62 C 300 20 500 20 530 62" fill="none" stroke="var(--back)" stroke-width="2" marker-end="url(#a3back)"/><text x="388" y="130" text-anchor="middle" class="mono" fill="var(--ink)">free(p) depois de religar</text><line x1="388" y1="136" x2="388" y2="150" stroke="var(--err)" stroke-width="2" marker-end="url(#a3err)"/><text x="388" y="168" text-anchor="middle" fill="var(--err)">nó 42 volta ao heap</text></svg></figure><pre><code>No *lista_busca(No *inicio, int valor) {
+    No *p = inicio;
+    while (p != NULL &amp;&amp; p-&gt;valor != valor) { // o NULL vem primeiro
+        p = p-&gt;prox;
+    }
+    return p; // o nó, ou NULL se a lista acabou
+}
+
+bool lista_remove(No **inicio, int valor) {
+    No *ant = NULL;    // sempre um passo atrás de p
+    No *p = *inicio;
+    while (p != NULL &amp;&amp; p-&gt;valor != valor) {
+        ant = p;
+        p = p-&gt;prox;
+    }
+    if (p == NULL) return false; // não achou
+    if (ant == NULL) {
+        *inicio = p-&gt;prox;       // era o primeiro: o início anda
+    } else {
+        ant-&gt;prox = p-&gt;prox;     // o anterior pula o p
+    }
+    free(p);
+    return true;
+}</code></pre><p>A ordem do <code>&amp;&amp;</code> importa: com <code>p != NULL</code> primeiro, o curto-circuito evita ler <code>p-&gt;valor</code> de um <code>NULL</code>. Quem chama passa <code>&amp;fila</code>.</p>
+</section>
+<section style="--c:var(--purple)"><div class="rot"><i>T</i>Termos</div>
+<dl class="termos"><dt>busca</dt><dd>passar pelos nós comparando até achar o valor; devolve o nó ou <code>NULL</code>.</dd><dt><code>ant</code></dt><dd>ponteiro auxiliar que fica um nó atrás de <code>p</code>. <span class="evite">Evite: "anterior" sem dizer que é um auxiliar</span></dd><dt><code>No **inicio</code></dt><dd>endereço da variável que guarda o início, para a função poder mudá-la.</dd><dt>nó-cabeça</dt><dd>nó de mentira no começo, sem dado, que nunca sai; no Cormen, sentinela. <span class="evite">Evite: "cabeça" para o primeiro nó de verdade</span></dd><dt>curto-circuito</dt><dd>no <code>&amp;&amp;</code>, o segundo teste só roda se o primeiro der verdadeiro.</dd></dl></section>
+<section style="--c:var(--amber)"><div class="rot"><i>?</i>Confira</div>
+<div class="check"><p>1. A lista é <code>31 -&gt; 17 -&gt; 42 -&gt; 8</code> e você remove o 42. Qual seta muda?</p>
+<button>O <code>prox</code> do 42 passa a apontar para o 17</button>
+<button data-certo>O <code>prox</code> do 17 passa a apontar para o 8</button>
+<button>O <code>inicio</code> passa a apontar para o 8</button>
+<div class="porque">O anterior pula o nó: <code>ant-&gt;prox = p-&gt;prox</code>. Só depois vem o <code>free</code> do 42.</div></div>
+<div class="check"><p>2. Ao remover o 31, o primeiro nó, <code>ant</code> vale <code>NULL</code>. O que muda no lugar da seta do anterior?</p>
+<button data-certo>O próprio início: <code>*inicio = p-&gt;prox</code></button>
+<button>Nada, o nó fica</button>
+<button>O valor do nó 17</button>
+<div class="porque">Sem anterior, quem muda é a variável início. Por isso a função recebe <code>No **inicio</code>.</div></div>
+<div class="check"><p>3. O que está errado em <code>while (p-&gt;valor != valor &amp;&amp; p != NULL)</code>?</p>
+<button>Nada</button>
+<button data-certo><code>p-&gt;valor</code> é lido antes de testar <code>p</code></button>
+<button>O <code>&amp;&amp;</code> devia ser <code>||</code></button>
+<div class="porque">Quando o valor não está na lista, <code>p</code> vira <code>NULL</code> e a leitura derruba o programa. Troque a ordem.</div></div>
+<div class="check"><p>4. Qual é o custo de remover um nó quando você já tem o anterior na mão?</p>
+<button data-certo>O(1)</button>
+<button>O(n)</button>
+<button>O(log n)</button>
+<div class="porque">Religar duas setas e dar <code>free</code> não depende do tamanho da lista. O que custa é achar o nó.</div></div>
+</section>
+<section style="--c:var(--sandc)"><div class="rot"><i>F</i>Fontes</div>
+<ul class="fontes"><li class="proxima">FEOFILOFF, P. Algoritmos em linguagem C. Elsevier, 2009, cap. 4.</li><li>CELES, W.; RANGEL, J. L. Apostila de estruturas de dados. PUC-Rio, 2002, cap. 10.</li><li>CORMEN, T. H. et al. Algoritmos: teoria e prática. 4. ed. GEN LTC, 2024, cap. 10.</li></ul></section>
+</main>
+<script src="aula.js"></script>
+</body>
+</html>

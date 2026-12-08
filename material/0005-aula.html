@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>0005 · printf · Aula</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Oxanium:wght@600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="aula.css">
+</head>
+<body>
+<main>
+<nav class="volta"><a href="../index.html#conteudo/01-fundamentos#0005--printf">← Assunto 0005 no guia</a></nav>
+<h1>printf: o molde que vira texto na tela</h1>
+<p class="promessa">No fim você escreve um <code>printf</code> com colunas alinhadas e explica por que o formato precisa combinar com o tipo.</p>
+
+<figure><svg viewBox="0 0 720 94" role="img" aria-label="O printf lê valores da memória e escreve texto na saída padrão"><defs><marker id="m7o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--out)"/></marker><marker id="m7b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--back)"/></marker><marker id="m7e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--err)"/></marker><marker id="m7n" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--line2)"/></marker></defs><rect x="10.0" y="12" width="109.6" height="70" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="64.8" y="41.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">programa</text><text class="mono" x="64.8" y="61.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">variáveis</text><line x1="122.6" y1="47.0" x2="154.6" y2="47.0" stroke="var(--out)" stroke-width="2" marker-end="url(#m7o)"/><rect x="157.6" y="12" width="109.6" height="70" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="212.4" y="41.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">memória</text><text class="mono" x="212.4" y="61.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">bytes</text><line x1="270.2" y1="47.0" x2="302.2" y2="47.0" stroke="var(--out)" stroke-width="2" marker-end="url(#m7o)"/><rect x="305.2" y="12" width="109.6" height="70" rx="4" fill="var(--subtle)" stroke="var(--out)" stroke-width="2.8"/><text x="360.0" y="41.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">printf</text><text class="mono" x="360.0" y="61.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">molde + valores</text><line x1="417.8" y1="47.0" x2="449.8" y2="47.0" stroke="var(--out)" stroke-width="2" marker-end="url(#m7o)"/><rect x="452.8" y="12" width="109.6" height="70" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="507.6" y="41.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">stdout</text><text class="mono" x="507.6" y="61.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">saída padrão</text><line x1="565.4" y1="47.0" x2="597.4" y2="47.0" stroke="var(--out)" stroke-width="2" marker-end="url(#m7o)"/><rect x="600.4" y="12" width="109.6" height="70" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="655.2" y="41.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">terminal</text><text class="mono" x="655.2" y="61.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">texto</text></svg></figure>
+<section style="--c:var(--blue)"><div class="rot"><i>1</i>Cenário</div><h2>O formulário com lacunas</h2>
+<p>Um formulário de papel traz o texto fixo e deixa espaços: "Nome: ______  Idade: ___". Quem preenche só põe os dados.</p>
+<p>No <code>printf</code> o formulário é o primeiro argumento, a <b>string de formato</b>. Cada lacuna é um <b>especificador</b>, que começa com <code>%</code>, e os valores vêm depois, na ordem (BACKES, 2013, cap. 2).</p>
+</section>
+<section style="--c:var(--amber)"><div class="rot"><i>2</i>O que quebra</div><h2>O total vira lixo</h2>
+<p>O cupom de um mercado tem <code>double total = 131.17;</code>. Você escreve <code>printf("%d\n", total);</code>. Não sai 131 nem 132: sai um número sem sentido.</p>
+<p>Em outra linha, <code>printf("%-10s %3d %9.2f\n", "Banana", 1, 7.49)</code> sai alinhada, mas se você trocar <code>%9.2f</code> por <code>%d</code>, a coluna do total vira lixo.</p>
+<figure><svg viewBox="0 0 720 94" role="img" aria-label="O especificador %d lê um double como se fosse int"><defs><marker id="m8o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--out)"/></marker><marker id="m8b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--back)"/></marker><marker id="m8e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--err)"/></marker><marker id="m8n" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--line2)"/></marker></defs><rect x="10.0" y="12" width="146.5" height="70" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="83.2" y="41.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">total</text><text class="mono" x="83.2" y="61.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">131.17 (double)</text><line x1="159.5" y1="47.0" x2="191.5" y2="47.0" stroke="var(--out)" stroke-width="2" marker-end="url(#m8o)"/><rect x="194.5" y="12" width="146.5" height="70" rx="4" fill="var(--err-bg)" stroke="var(--err)" stroke-width="2.4"/><text x="267.8" y="41.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">molde</text><text class="mono" x="267.8" y="61.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">%d (int)</text><line x1="344.0" y1="47.0" x2="376.0" y2="47.0" stroke="var(--err)" stroke-width="2" marker-end="url(#m8e)"/><rect x="379.0" y="12" width="146.5" height="70" rx="4" fill="var(--err-bg)" stroke="var(--err)" stroke-width="2.4"/><text x="452.2" y="41.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">printf</text><text class="mono" x="452.2" y="61.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">lê como int</text><line x1="528.5" y1="47.0" x2="560.5" y2="47.0" stroke="var(--err)" stroke-width="2" marker-end="url(#m8e)"/><rect x="563.5" y="12" width="146.5" height="70" rx="4" fill="var(--err-bg)" stroke="var(--err)" stroke-width="2.4"/><text x="636.8" y="41.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">tela</text><text class="mono" x="636.8" y="61.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">número sem sentido</text></svg></figure></section>
+<section style="--c:var(--purple)"><div class="rot"><i>3</i>Por que quebra</div><h2>O printf só recebe bytes</h2>
+<p>O <code>printf</code> não sabe o tipo das variáveis. Ele recebe bytes e confia no molde para saber o que eles são. Se a letra do molde não combina com o tipo, ele lê os bytes do jeito errado.</p>
+<p>O <code>-Wall</code> avisa (<code>format '%d' expects argument of type 'int'</code>), mas o programa compila. Por isso o aviso nunca pode ser ignorado.</p>
+</section>
+<section style="--c:var(--green)"><div class="rot"><i>4</i>O nome</div><h2>Especificador, largura, flag e precisão</h2>
+<p>O <b>especificador</b> é a lacuna: <code>%d</code> (inteiro), <code>%f</code> (real), <code>%c</code> (caractere), <code>%s</code> (texto). A ordem dos ajustes é <code>%[flags][largura][.precisão]letra</code> (LINUX MAN-PAGES PROJECT, s.d.).</p>
+<p>A <b>largura</b> é o mínimo de caracteres e nunca corta. A <b>flag</b> <code>-</code> encosta à esquerda e <code>0</code> preenche com zeros. A <b>precisão</b> é o número de casas num real e arredonda só na tela: <code>%.2f</code> de 7.499 mostra <code>7.50</code>, mas a variável continua 7.499 (DEITEL; DEITEL, 2011, cap. 9).</p>
+<div class="chave"><b>Ideia-chave:</b> a letra do molde precisa combinar com o tipo do valor, e o printf nunca recebe <code>&amp;</code>.</div>
+</section>
+<section style="--c:var(--teal)"><div class="rot"><i>5</i>Como se resolve</div><h2>Um molde por linha, com as colunas fixas</h2>
+<p>Cada peça remove uma parte do problema. A <b>letra</b> certa remove a leitura errada dos bytes. A <b>largura</b> <code>%9</code> remove o desalinhamento. O <b><code>-</code></b> em <code>%-10s</code> encosta o nome à esquerda. A <b>precisão</b> <code>.2</code> remove as casas a mais do real.</p>
+<figure><svg viewBox="0 0 720 94" role="img" aria-label="Cada especificador reserva uma coluna do cupom"><defs><marker id="m9o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--out)"/></marker><marker id="m9b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--back)"/></marker><marker id="m9e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--err)"/></marker><marker id="m9n" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--line2)"/></marker></defs><rect x="10.0" y="12" width="146.5" height="70" rx="4" fill="var(--subtle)" stroke="var(--out)" stroke-width="2.8"/><text x="83.2" y="41.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">%-10s</text><text class="mono" x="83.2" y="61.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">Arroz 5kg</text><line x1="159.5" y1="47.0" x2="191.5" y2="47.0" stroke="var(--out)" stroke-width="2" marker-end="url(#m9o)"/><rect x="194.5" y="12" width="146.5" height="70" rx="4" fill="var(--subtle)" stroke="var(--out)" stroke-width="2.8"/><text x="267.8" y="41.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">%3d</text><text class="mono" x="267.8" y="61.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">2</text><line x1="344.0" y1="47.0" x2="376.0" y2="47.0" stroke="var(--out)" stroke-width="2" marker-end="url(#m9o)"/><rect x="379.0" y="12" width="146.5" height="70" rx="4" fill="var(--subtle)" stroke="var(--out)" stroke-width="2.8"/><text x="452.2" y="41.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">%9.2f</text><text class="mono" x="452.2" y="61.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">51.80</text><line x1="528.5" y1="47.0" x2="560.5" y2="47.0" stroke="var(--out)" stroke-width="2" marker-end="url(#m9o)"/><rect x="563.5" y="12" width="146.5" height="70" rx="4" fill="var(--sand-bg)" stroke="var(--back)" stroke-width="2"/><text x="636.8" y="41.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">linha</text><text class="mono" x="636.8" y="61.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">alinhada</text></svg></figure><pre>#include &lt;stdio.h&gt;
+
+int main(void) {
+    printf("%-10s %3s %9s\n", "Item", "Qtd", "Total");
+    printf("%-10s %3d %9.2f\n", "Arroz 5kg", 2, 51.80);
+    printf("%-10s %3d %9.2f\n", "Leite", 12, 71.88);
+    printf("%-10s %3d %9.2f\n", "Banana", 1, 7.49);
+    printf("%-10s %13.2f\n", "TOTAL", 131.17);
+    return 0;
+}
+</pre>
+<p>A saída é a tabela <code>Item Qtd Total</code> com as quatro linhas alinhadas; o <code>TOTAL</code> sai com <code>131.17</code> na última coluna.</p>
+</section>
+
+<section style="--c:var(--purple)"><div class="rot"><i>T</i>Termos</div>
+<dl class="termos">
+<dt>string de formato</dt><dd>o primeiro argumento do <code>printf</code>, com texto fixo e lacunas. <span class="evite">Evite: "máscara"</span></dd>
+<dt>especificador</dt><dd>a lacuna que começa com <code>%</code> e diz como ler o valor. <span class="evite">Evite: "código de formato"</span></dd>
+<dt>largura</dt><dd>o número mínimo de caracteres que o valor ocupa.</dd>
+<dt>flag</dt><dd>ajuste de preenchimento: <code>-</code> (esquerda), <code>0</code> (zeros), <code>+</code> (sinal).</dd>
+<dt>precisão</dt><dd>depois do ponto: casas decimais num real ou máximo de caracteres num texto.</dd>
+<dt>saída padrão</dt><dd>o <code>stdout</code>, normalmente o terminal.</dd>
+</dl></section>
+
+<section style="--c:var(--amber)"><div class="rot"><i>?</i>Confira</div>
+<div class="check"><p><code>double total = 131.17;</code> e <code>printf("%d\n", total);</code>. O que sai e o que avisa?</p>
+<button>131, sem aviso</button><button data-certo>Lixo, e o <code>-Wall</code> avisa do formato</button><button>Erro de compilação</button>
+<div class="porque">O <code>%d</code> lê os bytes como <code>int</code>, mas o valor é <code>double</code>. O <code>-Wall</code> avisa. Use <code>%.2f</code>.</div></div>
+<div class="check"><p>Qual <code>printf</code> mostra 7 como <code>007</code>?</p>
+<button data-certo><code>printf("%03d", 7);</code></button><button><code>printf("%3d", 7);</code></button><button><code>printf("%-3d", 7);</code></button>
+<div class="porque">O <code>0</code> preenche com zeros até a largura 3. O <code>%3d</code> preencheria com espaços.</div></div>
+<div class="check"><p>Depois de <code>printf("%.2f", 7.499)</code> mostrar <code>7.50</code>, quanto vale a variável?</p>
+<button>7.50</button><button data-certo>7.499</button><button>7.5</button>
+<div class="porque">A precisão só arredonda o que vai para a tela. A memória não muda.</div></div>
+</section>
+
+<section style="--c:var(--sandc)"><div class="rot"><i>F</i>Fontes</div>
+<ul class="fontes"><li class="proxima">BACKES, 2013, cap. 2.</li><li>DEITEL; DEITEL, 2011, cap. 9.</li><li>LINUX MAN-PAGES PROJECT, s.d. (printf).</li></ul></section>
+</main>
+<script src="aula.js"></script>
+</body>
+</html>

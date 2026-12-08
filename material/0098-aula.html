@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>0098 · Árvore binária e percursos · Aula</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Oxanium:wght@600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="aula.css">
+</head>
+<body>
+<main>
+<nav class="volta"><a href="../index.html#conteudo/14-arvores#0098--árvore-binária-e-percursos">← Assunto 0098 no guia</a></nav>
+<h1>Árvore binária: visitar cada nó na ordem certa</h1>
+<p class="promessa">Você vai escrever os três percursos recursivos e dizer, sem rodar, o que cada um mostra.</p>
+
+<figure><svg viewBox="0 0 720 110" role="img" aria-label="A conta vira árvore binária, um percurso recursivo a visita em certa ordem e o resultado aparece na tela"><defs><marker id="m1l" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--line2)"/></marker><marker id="m1o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--out)"/></marker><marker id="m1b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--back)"/></marker><marker id="m1e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--err)"/></marker><marker id="m1g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--ok)"/></marker></defs><rect x="10" y="35" width="120" height="50" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="70.0" y="56.5" text-anchor="middle" font-size="13" fill="var(--ink)">Conta</text><text x="70.0" y="72.5" text-anchor="middle" font-size="13" fill="var(--ink)">(8-3)*(4+2)</text><rect x="155" y="35" width="120" height="50" rx="4" fill="var(--subtle)" stroke="var(--out)" stroke-width="3"/><text x="215.0" y="56.5" text-anchor="middle" font-size="13" fill="var(--ink)">Árvore binária</text><text x="215.0" y="72.5" text-anchor="middle" font-size="13" fill="var(--ink)">esq e dir</text><rect x="300" y="35" width="120" height="50" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="360.0" y="56.5" text-anchor="middle" font-size="13" fill="var(--ink)">Percurso</text><text x="360.0" y="72.5" text-anchor="middle" font-size="13" fill="var(--ink)">recursivo</text><rect x="445" y="35" width="120" height="50" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="505.0" y="56.5" text-anchor="middle" font-size="13" fill="var(--ink)">Ordem da</text><text x="505.0" y="72.5" text-anchor="middle" font-size="13" fill="var(--ink)">visita</text><rect x="590" y="35" width="120" height="50" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="650.0" y="56.5" text-anchor="middle" font-size="13" fill="var(--ink)">Resultado</text><text x="650.0" y="72.5" text-anchor="middle" font-size="13" fill="var(--ink)">na tela</text><line x1="130" y1="60" x2="155" y2="60" stroke="var(--out)" stroke-width="2" marker-end="url(#m1o)"/><line x1="275" y1="60" x2="300" y2="60" stroke="var(--out)" stroke-width="2" marker-end="url(#m1o)"/><line x1="420" y1="60" x2="445" y2="60" stroke="var(--out)" stroke-width="2" marker-end="url(#m1o)"/><line x1="565" y1="60" x2="590" y2="60" stroke="var(--back)" stroke-width="2" marker-end="url(#m1b)"/></svg></figure>
+<section style="--c:var(--blue)"><div class="rot"><i>1</i>Cenário</div><h2>A conta do churrasco</h2>
+<p>São 8 pessoas, 3 não bebem, e cada uma paga R$ 4 de cerveja e R$ 2 de gelo. A planilha recebe <code>=(8-3)*(4+2)</code> e dá R$ 30. Para chegar lá, ela precisa saber qual conta fazer primeiro.</p>
+</section>
+<section style="--c:var(--amber)"><div class="rot"><i>2</i>O que quebra</div><h2>Sem os parênteses, a conta muda</h2>
+<p>Você guarda a conta como uma árvore: os operadores nos nós de cima e os números nas folhas. Para mostrar a conta, você visita a árvore pela esquerda, pela raiz e pela direita. Sai <code>8 - 3 * 4 + 2</code>. Pela precedência, isso é 8 - 12 + 2 = -2. A conta tinha valor 30.</p><figure><svg viewBox="0 0 720 300" role="img" aria-label="Árvore da conta e a leitura em ordem sem parênteses, que dá -2"><defs><marker id="m2l" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--line2)"/></marker><marker id="m2o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--out)"/></marker><marker id="m2b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--back)"/></marker><marker id="m2e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--err)"/></marker><marker id="m2g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--ok)"/></marker></defs><line x1="360" y1="30" x2="220" y2="100" stroke="var(--line2)" stroke-width="1.8"/><line x1="360" y1="30" x2="500" y2="100" stroke="var(--line2)" stroke-width="1.8"/><line x1="220" y1="100" x2="150" y2="170" stroke="var(--line2)" stroke-width="1.8"/><line x1="220" y1="100" x2="290" y2="170" stroke="var(--line2)" stroke-width="1.8"/><line x1="500" y1="100" x2="430" y2="170" stroke="var(--line2)" stroke-width="1.8"/><line x1="500" y1="100" x2="570" y2="170" stroke="var(--line2)" stroke-width="1.8"/><circle cx="360" cy="30" r="18" fill="var(--term-bg)" stroke="var(--term)" stroke-width="2"/><text x="360" y="34.5" text-anchor="middle" class="mono" font-size="13" fill="var(--ink)">*</text><circle cx="220" cy="100" r="18" fill="var(--term-bg)" stroke="var(--term)" stroke-width="2"/><text x="220" y="104.5" text-anchor="middle" class="mono" font-size="13" fill="var(--ink)">-</text><circle cx="500" cy="100" r="18" fill="var(--term-bg)" stroke="var(--term)" stroke-width="2"/><text x="500" y="104.5" text-anchor="middle" class="mono" font-size="13" fill="var(--ink)">+</text><circle cx="150" cy="170" r="18" fill="var(--subtle)" stroke="var(--out)" stroke-width="3"/><text x="150" y="174.5" text-anchor="middle" class="mono" font-size="13" fill="var(--ink)">8</text><circle cx="290" cy="170" r="18" fill="var(--subtle)" stroke="var(--out)" stroke-width="3"/><text x="290" y="174.5" text-anchor="middle" class="mono" font-size="13" fill="var(--ink)">3</text><circle cx="430" cy="170" r="18" fill="var(--subtle)" stroke="var(--out)" stroke-width="3"/><text x="430" y="174.5" text-anchor="middle" class="mono" font-size="13" fill="var(--ink)">4</text><circle cx="570" cy="170" r="18" fill="var(--subtle)" stroke="var(--out)" stroke-width="3"/><text x="570" y="174.5" text-anchor="middle" class="mono" font-size="13" fill="var(--ink)">2</text><rect x="110" y="215" width="500" height="36" rx="4" fill="var(--err-bg)" stroke="var(--err)" stroke-width="2.5"/><text x="360.0" y="237.5" text-anchor="middle" class="mono" font-size="13" fill="var(--ink)">em ordem: 8 - 3 * 4 + 2  =  8 - 12 + 2  =  -2</text><text x="360" y="285" text-anchor="middle" font-size="12" fill="var(--err)">a conta certa vale 30, não -2</text></svg></figure>
+</section>
+<section style="--c:var(--purple)"><div class="rot"><i>3</i>Por que quebra</div><h2>A árvore guarda a estrutura, o texto linear não</h2>
+<p>Cada operador tem exatamente dois operandos, e a árvore guarda isso pela posição: a esquerda e a direita são lugares diferentes. Ao escrever os nós em fila, a posição se perde. Os parênteses eram o que sobrava da estrutura, e a visita em ordem não os escreve. Quando você visita, a <b>ordem entre a raiz e as duas subárvores</b> decide o texto que sai.</p>
+</section>
+<section style="--c:var(--green)"><div class="rot"><i>4</i>O nome</div><h2>Árvore binária e percurso</h2>
+<p>Uma <b>árvore binária</b> ou é vazia (<code>NULL</code> em C) ou é um nó com uma subárvore esquerda e uma direita, e cada uma também é uma árvore binária (CORMEN et al., 2024, cap. 12). Um <b>percurso</b> visita cada nó exatamente uma vez. Na <b>pré-ordem</b> a raiz vem antes das subárvores, na <b>em ordem</b> entre elas e na <b>pós-ordem</b> depois das duas (FEOFILOFF, 2009).</p><div class="chave"><b>Ideia-chave:</b> os três percursos têm o mesmo código. Só muda a linha do <code>printf</code> em relação às duas chamadas recursivas.</div>
+</section>
+<section style="--c:var(--teal)"><div class="rot"><i>5</i>Como se resolve</div><h2>A pós-ordem calcula o que as subárvores devolvem</h2>
+<p>O caso base, <code>r == NULL</code>, remove o risco de seguir um ponteiro que não existe. A recursão remove a necessidade de saber a altura: cada chamada trata só um nó. A pós-ordem remove o problema do churrasco, porque o <code>*</code> só é aplicado depois que as duas subárvores foram calculadas, e ela visita a raiz depois das duas (TENENBAUM; LANGSAM; AUGENSTEIN, 1995, cap. 5). A saída <code>8 3 - 4 2 + *</code> é a notação pós-fixa do assunto 0084.</p><figure><svg viewBox="0 0 720 320" role="img" aria-label="Os três percursos da mesma árvore e o texto que cada um produz"><defs><marker id="m3l" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--line2)"/></marker><marker id="m3o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--out)"/></marker><marker id="m3b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--back)"/></marker><marker id="m3e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--err)"/></marker><marker id="m3g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--ok)"/></marker></defs><line x1="360" y1="30" x2="220" y2="100" stroke="var(--line2)" stroke-width="1.8"/><line x1="360" y1="30" x2="500" y2="100" stroke="var(--line2)" stroke-width="1.8"/><line x1="220" y1="100" x2="150" y2="170" stroke="var(--line2)" stroke-width="1.8"/><line x1="220" y1="100" x2="290" y2="170" stroke="var(--line2)" stroke-width="1.8"/><line x1="500" y1="100" x2="430" y2="170" stroke="var(--line2)" stroke-width="1.8"/><line x1="500" y1="100" x2="570" y2="170" stroke="var(--line2)" stroke-width="1.8"/><circle cx="360" cy="30" r="18" fill="var(--term-bg)" stroke="var(--term)" stroke-width="2"/><text x="360" y="34.5" text-anchor="middle" class="mono" font-size="13" fill="var(--ink)">*</text><circle cx="220" cy="100" r="18" fill="var(--term-bg)" stroke="var(--term)" stroke-width="2"/><text x="220" y="104.5" text-anchor="middle" class="mono" font-size="13" fill="var(--ink)">-</text><circle cx="500" cy="100" r="18" fill="var(--term-bg)" stroke="var(--term)" stroke-width="2"/><text x="500" y="104.5" text-anchor="middle" class="mono" font-size="13" fill="var(--ink)">+</text><circle cx="150" cy="170" r="18" fill="var(--subtle)" stroke="var(--out)" stroke-width="3"/><text x="150" y="174.5" text-anchor="middle" class="mono" font-size="13" fill="var(--ink)">8</text><circle cx="290" cy="170" r="18" fill="var(--subtle)" stroke="var(--out)" stroke-width="3"/><text x="290" y="174.5" text-anchor="middle" class="mono" font-size="13" fill="var(--ink)">3</text><circle cx="430" cy="170" r="18" fill="var(--subtle)" stroke="var(--out)" stroke-width="3"/><text x="430" y="174.5" text-anchor="middle" class="mono" font-size="13" fill="var(--ink)">4</text><circle cx="570" cy="170" r="18" fill="var(--subtle)" stroke="var(--out)" stroke-width="3"/><text x="570" y="174.5" text-anchor="middle" class="mono" font-size="13" fill="var(--ink)">2</text><rect x="60" y="215" width="600" height="28" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="360.0" y="233.5" text-anchor="middle" class="mono" font-size="12" fill="var(--ink)">pré-ordem:  * - 8 3 + 4 2</text><rect x="60" y="247" width="600" height="28" rx="4" fill="var(--err-bg)" stroke="var(--err)" stroke-width="2.5"/><text x="360.0" y="265.5" text-anchor="middle" class="mono" font-size="12" fill="var(--ink)">em ordem:   8 - 3 * 4 + 2   (perde os parênteses)</text><rect x="60" y="279" width="600" height="28" rx="4" fill="var(--ok-bg)" stroke="var(--ok)" stroke-width="2.5"/><text x="360.0" y="297.5" text-anchor="middle" class="mono" font-size="12" fill="var(--ink)">pós-ordem: 8 3 - 4 2 + *   (a pós-fixa)</text></svg></figure><pre><code>#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+
+typedef struct No {
+    char info;
+    struct No *esq, *dir; // NULL quando o filho não existe
+} No;
+
+No *cria(char info, No *esq, No *dir) {
+    No *n = malloc(sizeof(No));
+    if (n == NULL) exit(1);
+    n-&gt;info = info;
+    n-&gt;esq = esq;
+    n-&gt;dir = dir;
+    return n;
+}
+
+void pos_ordem(const No *r) {
+    if (r == NULL) return;   // árvore vazia: caso base
+    pos_ordem(r-&gt;esq);
+    pos_ordem(r-&gt;dir);
+    printf(" %c", r-&gt;info);  // a raiz por último
+}
+
+int avalia(const No *r) {
+    if (r-&gt;esq == NULL) return r-&gt;info - '0'; // folha: um número
+    int a = avalia(r-&gt;esq);
+    int b = avalia(r-&gt;dir);
+    return r-&gt;info == '*' ? a * b : r-&gt;info == '+' ? a + b : a - b;
+}
+
+void libera(No *r) {
+    if (r == NULL) return;
+    libera(r-&gt;esq);
+    libera(r-&gt;dir);
+    free(r);
+}
+
+int main(void) {
+    No *raiz = cria('*', cria('-', cria('8', NULL, NULL), cria('3', NULL, NULL)),
+                         cria('+', cria('4', NULL, NULL), cria('2', NULL, NULL)));
+    pos_ordem(raiz);
+    printf("\n= %d\n", avalia(raiz));
+    libera(raiz);
+    return 0;
+}
+// Saída:
+//  8 3 - 4 2 + *
+// = 30</code></pre>
+</section>
+<section style="--c:var(--purple)"><div class="rot"><i>T</i>Termos</div>
+<dl class="termos"><dt>árvore binária</dt><dd>árvore em que cada nó tem no máximo dois filhos, um à esquerda e um à direita.</dd><dt>subárvore esquerda / direita</dt><dd>a árvore pendurada no filho esquerdo ou direito de um nó.</dd><dt>percurso</dt><dd>jeito de visitar cada nó exatamente uma vez. <span class="evite">Evite: "varredura" solta</span></dd><dt>pré-ordem</dt><dd>raiz, esquerda, direita.</dd><dt>em ordem</dt><dd>esquerda, raiz, direita.</dd><dt>pós-ordem</dt><dd>esquerda, direita, raiz.</dd><dt>árvore de expressão</dt><dd>árvore em que os operadores ficam nos nós internos e os números nas folhas.</dd></dl></section>
+<section style="--c:var(--amber)"><div class="rot"><i>?</i>Confira</div>
+<div class="check"><p>1. Uma árvore binária tem raiz 1, filho esquerdo 2, filho direito 3, e o 2 tem o filho esquerdo 4. Qual a saída em pós-ordem?</p>
+<button data-certo><code>4 2 3 1</code></button><button><code>1 2 4 3</code></button><button><code>4 2 1 3</code></button>
+<div class="porque">Pós-ordem é esquerda, direita, raiz. Em <code>2</code>: o 4, depois o 2. Depois o 3 e, por último, o 1. A segunda opção é a pré-ordem e a terceira é a em ordem.</div></div>
+<div class="check"><p>2. A conta <code>2+3*4</code> vira uma árvore com <code>+</code> na raiz, o 2 à esquerda e o <code>*</code> (3 e 4) à direita. O que a pós-ordem mostra?</p>
+<button><code>2 3 + 4 *</code></button><button data-certo><code>2 3 4 * +</code></button><button><code>+ 2 * 3 4</code></button>
+<div class="porque">Pós-ordem: o 2, depois a subárvore do <code>*</code> (3, 4, *) e por último o <code>+</code>. A conta vale 14. A terceira opção é a pré-ordem.</div></div>
+<div class="check"><p>3. Uma árvore binária tem 10 nós. Quantos ponteiros <code>NULL</code> ela tem?</p>
+<button>9</button><button>10</button><button data-certo>11</button>
+<div class="porque">São 20 ponteiros (2 por nó). Só 9 apontam para um nó, porque todo nó menos a raiz tem pai. Sobram 11.</div></div>
+<div class="check"><p>4. Numa árvore de um milhão de nós em forma de fila indiana (cada nó com um filho só), o que acontece com um percurso recursivo?</p>
+<button data-certo>a pilha de chamadas chega a um milhão de quadros e pode estourar</button><button>o percurso fica mais rápido</button><button>nada, a recursão sempre gasta cerca de 20 quadros</button>
+<div class="porque">A recursão empilha até altura + 2 chamadas. Numa árvore equilibrada são cerca de 20. Na fila indiana, a altura é de um milhão.</div></div>
+</section>
+<section style="--c:var(--sandc)"><div class="rot"><i>F</i>Fontes</div>
+<ul class="fontes"><li class="proxima">CORMEN et al., 2024, cap. 12.</li><li>FEOFILOFF, 2009 (percursos).</li><li>TENENBAUM; LANGSAM; AUGENSTEIN, 1995, caps. 5 e 7.</li></ul></section>
+</main>
+<script src="aula.js"></script>
+</body>
+</html>

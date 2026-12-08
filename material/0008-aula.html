@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>0008 · Conversão e cast · Aula</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Oxanium:wght@600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="aula.css">
+</head>
+<body>
+<main>
+<nav class="volta"><a href="../index.html#conteudo/01-fundamentos#0008--conversão-e-cast">← Assunto 0008 no guia</a></nav>
+<h1>Conversão e cast: o tipo decide a conta</h1>
+<p class="promessa">No fim você prevê o tipo de uma expressão, sabe o que o C converte sozinho e usa o cast no lugar certo.</p>
+
+<figure><svg viewBox="0 0 720 94" role="img" aria-label="Os operandos são convertidos para um tipo comum, e a atribuição converte para o tipo da variável"><defs><marker id="m7o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--out)"/></marker><marker id="m7b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--back)"/></marker><marker id="m7e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--err)"/></marker><marker id="m7n" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--line2)"/></marker></defs><rect x="10.0" y="12" width="109.6" height="70" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="64.8" y="41.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">operandos</text><text class="mono" x="64.8" y="61.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">int e double</text><line x1="122.6" y1="47.0" x2="154.6" y2="47.0" stroke="var(--out)" stroke-width="2" marker-end="url(#m7o)"/><rect x="157.6" y="12" width="109.6" height="70" rx="4" fill="var(--subtle)" stroke="var(--out)" stroke-width="2.8"/><text x="212.4" y="41.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">conversão</text><text class="mono" x="212.4" y="61.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">automática</text><line x1="270.2" y1="47.0" x2="302.2" y2="47.0" stroke="var(--out)" stroke-width="2" marker-end="url(#m7o)"/><rect x="305.2" y="12" width="109.6" height="70" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="360.0" y="41.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">expressão</text><text class="mono" x="360.0" y="61.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">um só tipo</text><line x1="417.8" y1="47.0" x2="449.8" y2="47.0" stroke="var(--out)" stroke-width="2" marker-end="url(#m7o)"/><rect x="452.8" y="12" width="109.6" height="70" rx="4" fill="var(--subtle)" stroke="var(--out)" stroke-width="2.8"/><text x="507.6" y="41.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">atribuição</text><text class="mono" x="507.6" y="61.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">tipo da esquerda</text><line x1="565.4" y1="47.0" x2="597.4" y2="47.0" stroke="var(--out)" stroke-width="2" marker-end="url(#m7o)"/><rect x="600.4" y="12" width="109.6" height="70" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="655.2" y="41.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">variável</text><text class="mono" x="655.2" y="61.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">valor final</text></svg></figure>
+<section style="--c:var(--blue)"><div class="rot"><i>1</i>Cenário</div><h2>O consumo do carro</h2>
+<p>Um carro rodou 523 km e gastou 41 litros para encher o tanque. A calculadora diz que o consumo é 523 ÷ 41, cerca de 12,76 km por litro.</p>
+<p>O programa em C precisa chegar nesse mesmo resultado, com os dois valores guardados em variáveis inteiras.</p>
+</section>
+<section style="--c:var(--amber)"><div class="rot"><i>2</i>O que quebra</div><h2>O C responde 12</h2>
+<p>Com <code>int km = 523, litros = 41;</code>, a conta <code>double consumo = km / litros;</code> guarda 12.0. Com <code>(double) (km / litros)</code>, também 12.0.</p>
+<p>E <code>int i = 12.76;</code> guarda 12: a parte decimal não é arredondada, é cortada. O compilador não avisa nenhum desses cortes.</p>
+<figure><svg viewBox="0 0 720 94" role="img" aria-label="A divisão inteira corta antes de o resultado virar double"><defs><marker id="m8o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--out)"/></marker><marker id="m8b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--back)"/></marker><marker id="m8e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--err)"/></marker><marker id="m8n" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--line2)"/></marker></defs><rect x="10.0" y="12" width="146.5" height="70" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="83.2" y="41.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">km</text><text class="mono" x="83.2" y="61.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">523 (int)</text><line x1="159.5" y1="47.0" x2="191.5" y2="47.0" stroke="var(--out)" stroke-width="2" marker-end="url(#m8o)"/><rect x="194.5" y="12" width="146.5" height="70" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="267.8" y="41.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">/ litros</text><text class="mono" x="267.8" y="61.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">41 (int)</text><line x1="344.0" y1="47.0" x2="376.0" y2="47.0" stroke="var(--out)" stroke-width="2" marker-end="url(#m8o)"/><rect x="379.0" y="12" width="146.5" height="70" rx="4" fill="var(--err-bg)" stroke="var(--err)" stroke-width="2.4"/><text x="452.2" y="41.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">divisão</text><text class="mono" x="452.2" y="61.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">12 (int)</text><line x1="528.5" y1="47.0" x2="560.5" y2="47.0" stroke="var(--err)" stroke-width="2" marker-end="url(#m8e)"/><rect x="563.5" y="12" width="146.5" height="70" rx="4" fill="var(--err-bg)" stroke="var(--err)" stroke-width="2.4"/><text x="636.8" y="41.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">double</text><text class="mono" x="636.8" y="61.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">12.0</text></svg></figure></section>
+<section style="--c:var(--purple)"><div class="rot"><i>3</i>Por que quebra</div><h2>O tipo do resultado vem dos operandos</h2>
+<p>Toda expressão tem um <b>tipo</b>. Quando os dois operandos são <code>int</code>, o resultado é <code>int</code>, e a divisão é inteira. A variável da esquerda só entra <b>depois</b> da conta, na atribuição.</p>
+<p>Na atribuição, o valor vira o tipo da variável: <code>double d = 12;</code> guarda 12.0 sem problema, mas <code>int i = 12.76;</code> perde a parte decimal.</p>
+</section>
+<section style="--c:var(--green)"><div class="rot"><i>4</i>O nome</div><h2>Conversão automática, atribuição e cast</h2>
+<p>Quando os tipos são diferentes, o C faz a <b>conversão automática</b>: o operando "menor" sobe para o tipo do "maior", na escada <code>char</code>, <code>short</code>, <code>int</code>, <code>long</code>, <code>float</code>, <code>double</code> (DEITEL; DEITEL, 2011). Em <code>523 / 41.0</code>, o 523 vira <code>double</code>.</p>
+<p>O <b>cast</b>, ou conversão explícita, escreve o tipo entre parênteses: <code>(double) km</code>. Ele cria uma cópia temporária convertida e não muda a variável. A precedência do cast é maior que a da divisão (BACKES, 2013, cap. 3).</p>
+<div class="chave"><b>Ideia-chave:</b> o cast precisa chegar antes da divisão. <code>(double) km / litros</code> converte o <code>km</code> e depois divide.</div>
+</section>
+<section style="--c:var(--teal)"><div class="rot"><i>5</i>Como se resolve</div><h2>Converta um operando antes de dividir</h2>
+<p>Cada peça remove uma parte do problema. O <b>cast</b> <code>(double) km</code> remove a divisão inteira. A <b>conversão automática</b> sobe o <code>litros</code> sozinha. A atribuição a um <code>double</code> guarda o valor sem cortar. O <b><code>%.2f</code></b> mostra duas casas.</p>
+<figure><svg viewBox="0 0 720 94" role="img" aria-label="O cast antes da divisão mantém a parte decimal"><defs><marker id="m9o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--out)"/></marker><marker id="m9b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--back)"/></marker><marker id="m9e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--err)"/></marker><marker id="m9n" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--line2)"/></marker></defs><rect x="10.0" y="12" width="146.5" height="70" rx="4" fill="var(--subtle)" stroke="var(--out)" stroke-width="2.8"/><text x="83.2" y="41.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">(double) km</text><text class="mono" x="83.2" y="61.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">523.0</text><line x1="159.5" y1="47.0" x2="191.5" y2="47.0" stroke="var(--out)" stroke-width="2" marker-end="url(#m9o)"/><rect x="194.5" y="12" width="146.5" height="70" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="267.8" y="41.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">/ litros</text><text class="mono" x="267.8" y="61.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">41 sobe a 41.0</text><line x1="344.0" y1="47.0" x2="376.0" y2="47.0" stroke="var(--out)" stroke-width="2" marker-end="url(#m9o)"/><rect x="379.0" y="12" width="146.5" height="70" rx="4" fill="var(--sand-bg)" stroke="var(--back)" stroke-width="2"/><text x="452.2" y="41.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">divisão real</text><text class="mono" x="452.2" y="61.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">12.756</text><line x1="528.5" y1="47.0" x2="560.5" y2="47.0" stroke="var(--out)" stroke-width="2" marker-end="url(#m9o)"/><rect x="563.5" y="12" width="146.5" height="70" rx="4" fill="var(--sand-bg)" stroke="var(--back)" stroke-width="2"/><text x="636.8" y="41.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">%.2f</text><text class="mono" x="636.8" y="61.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">12.76</text></svg></figure><pre>#include &lt;stdio.h&gt;
+
+int main(void) {
+    int km = 523;     // rodados desde o último tanque
+    int litros = 41;  // para encher de novo
+
+    double errado = km / litros;           // int / int = 12; depois vira 12.0
+    double certo = (double) km / litros;   // 523.0 / 41 = 12.756...
+    double tarde = (double) (km / litros); // o cast chegou depois da divisão
+
+    printf("Sem cast:      %.2f km/l\n", errado);
+    printf("Com cast:      %.2f km/l\n", certo);
+    printf("Cast atrasado: %.2f km/l\n", tarde);
+    return 0;
+}
+</pre>
+<p>Saída: <code>Sem cast: 12.00 km/l</code>, <code>Com cast: 12.76 km/l</code> e <code>Cast atrasado: 12.00 km/l</code>.</p>
+</section>
+
+<section style="--c:var(--purple)"><div class="rot"><i>T</i>Termos</div>
+<dl class="termos">
+<dt>tipo da expressão</dt><dd>o tipo do resultado, decidido pelos tipos dos operandos.</dd>
+<dt>conversão automática</dt><dd>a troca de tipo que o C faz sozinho, do "menor" para o "maior". <span class="evite">Evite: conversão implícita é aceitável</span></dd>
+<dt>cast</dt><dd>a conversão pedida por você, com o tipo entre parênteses. <span class="evite">Evite: "casting"</span></dd>
+<dt>truncar</dt><dd>cortar a parte decimal ao converter real para inteiro, sem arredondar. <span class="evite">Evite: arredondar</span></dd>
+<dt>divisão inteira</dt><dd>a divisão entre dois inteiros, que dá inteiro.</dd>
+</dl></section>
+
+<section style="--c:var(--amber)"><div class="rot"><i>?</i>Confira</div>
+<div class="check"><p><code>int i = 3.99;</code> guarda quanto?</p>
+<button>4</button><button data-certo>3</button><button>3.99</button>
+<div class="porque">A conversão de real para inteiro corta a parte fracionária, sem arredondar.</div></div>
+<div class="check"><p>Com <code>int acertos = 7, total = 9;</code>, qual dá 0.777...?</p>
+<button data-certo><code>(double) acertos / total</code></button><button><code>(double) (acertos / total)</code></button><button><code>acertos / total</code></button>
+<div class="porque">Na primeira, o cast vem antes e a divisão é real. Nas outras, a divisão inteira dá 0.</div></div>
+<div class="check"><p><code>char c = 'A' + 2;</code> O que <code>printf("%c", c)</code> mostra?</p>
+<button><code>A2</code></button><button data-certo><code>C</code></button><button><code>67</code></button>
+<div class="porque">O <code>char</code> é um inteiro pequeno: <code>'A'</code> vale 65 e 67 é <code>'C'</code>.</div></div>
+</section>
+
+<section style="--c:var(--sandc)"><div class="rot"><i>F</i>Fontes</div>
+<ul class="fontes"><li class="proxima">DEITEL; DEITEL, 2011.</li><li>BACKES, 2013, caps. 2 e 3.</li><li>ISO/IEC, 2018.</li></ul></section>
+</main>
+<script src="aula.js"></script>
+</body>
+</html>
