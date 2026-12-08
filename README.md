@@ -5,6 +5,8 @@ dados, escrito para a Prova de Conhecimentos do Mestrado do PPGI/UFAM (edital 07
 27/11/2026). Começa no primeiro programa em C e vai até grafos, programação dinâmica e problemas
 NP-completos, sempre no nível que a prova cobra.
 
+<img src="docs/assets/hld-light.png" width="720" alt="Visão geral: o gerador Node transforma as fontes em Markdown, SVG e quiz, e o leitor no navegador os mostra">
+
 > [!IMPORTANT]
 > Para estudar até a prova, comece pelo [plano dia a dia](PPGI.md#comece-aqui) do
 > [guia do PPGI](PPGI.md). A [trilha de estudo](TRILHA.md) mostra o que vem antes de quê.

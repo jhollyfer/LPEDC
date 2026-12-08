@@ -2,6 +2,8 @@
 
 **LPEDC** · como o material está montado e como o texto vira `.md`
 
+<img src="architecture/v1.png" width="900" alt="Mapa da arquitetura do LPEDC">
+
 ## 1. Peças
 
 ```
@@ -110,3 +112,15 @@ Sempre 3 dígitos (4 a partir de 1000: `E1000.c`). Sempre 2 exemplos e 4 exercí
 | exercício (E) | esqueleto vazio para a pessoa codificar, com enunciado e saída esperada |
 | lista prática (P) | 30 exercícios por módulo no estilo da prova |
 | prova | Prova de Conhecimentos do Mestrado do PPGI/UFAM (`PRD.md`) |
+
+## Fluxos
+
+Gerados por `docs/architecture/draw_flows.py` (`docs/architecture/render.sh` redesenha tudo).
+
+<img src="architecture/flows/1-gerar-modulo.png" width="760" alt="Fluxo 1: gerar um módulo">
+
+<img src="architecture/flows/2-gerar-quiz.png" width="760" alt="Fluxo 2: gerar o quiz">
+
+<img src="architecture/flows/3-ler-navegador.png" width="760" alt="Fluxo 3: ler o guia no navegador">
+
+<img src="architecture/flows/4-publicar.png" width="760" alt="Fluxo 4: publicar no GitHub Pages">
