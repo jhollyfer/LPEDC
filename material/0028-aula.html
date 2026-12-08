@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>0028 · Funções · Aula</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Oxanium:wght@600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="aula.css">
+</head>
+<body>
+<main>
+<nav class="volta"><a href="../index.html#conteudo/04-funcoes#0028--funções">← Assunto 0028 no guia</a></nav>
+<h1>Função: escrever a conta uma vez e chamar pelo nome</h1>
+<p class="promessa">Você vai explicar o que é uma função, ler cada parte da definição e saber por que o protótipo vem antes do <code>main</code>.</p>
+<figure><svg viewBox="0 0 720 150" role="img" aria-label="Onde a função vive: main chama preco_corrida, que devolve o preço para o printf mostrar"><defs><marker id="aout" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--out)"/></marker><marker id="aback" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--back)"/></marker><marker id="aerr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--err)"/></marker></defs><rect x="20" y="45" width="116" height="60" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="78.0" y="80.0" text-anchor="middle" fill="var(--ink)">main</text><line x1="136" y1="75" x2="161" y2="75" stroke="var(--out)" stroke-width="2" marker-end="url(#aout)"/><rect x="161" y="45" width="116" height="60" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="219.0" y="72.0" text-anchor="middle" fill="var(--ink)">chamada</text><text x="219.0" y="89.0" text-anchor="middle" fill="var(--muted)" font-size="12" class="mono">(4.0)</text><line x1="277" y1="75" x2="302" y2="75" stroke="var(--out)" stroke-width="2" marker-end="url(#aout)"/><rect x="302" y="40" width="130" height="70" rx="4" fill="var(--subtle)" stroke="var(--out)" stroke-width="3"/><text x="367.0" y="72.0" text-anchor="middle" fill="var(--ink)" font-weight="600">preco_corrida</text><text x="367.0" y="89.0" text-anchor="middle" fill="var(--muted)" font-size="12" class="mono">double km</text><line x1="432" y1="75" x2="457" y2="75" stroke="var(--back)" stroke-width="2" marker-end="url(#aback)"/><rect x="457" y="45" width="116" height="60" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="515.0" y="72.0" text-anchor="middle" fill="var(--ink)">return</text><text x="515.0" y="89.0" text-anchor="middle" fill="var(--muted)" font-size="12" class="mono">15.00</text><line x1="573" y1="75" x2="598" y2="75" stroke="var(--back)" stroke-width="2" marker-end="url(#aback)"/><rect x="598" y="45" width="102" height="60" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="649.0" y="80.0" text-anchor="middle" fill="var(--ink)">printf</text><text x="367" y="135" text-anchor="middle" fill="var(--muted)" font-size="12">a função recebe 4.0 e devolve 15.00 a quem chamou</text></svg></figure>
+<section style="--c:var(--blue)"><div class="rot"><i>1</i>Cenário</div><h2>A mesma conta em três telas</h2>
+<p>O app de corrida cobra R$ 5,00 de bandeirada mais R$ 2,50 por quilômetro. Para 4 km, o preço é 5,00 + 2,50 × 4 = R$ 15,00. Essa conta aparece na tela de estimativa, no recibo e no histórico.</p>
+</section>
+<section style="--c:var(--amber)"><div class="rot"><i>2</i>O que quebra</div><h2>A tarifa muda e uma tela fica para trás</h2>
+<p>A empresa sobe a tarifa para R$ 3,00 por km. Você troca a fórmula na estimativa. Troca no histórico. Esquece o recibo.</p><p>Passo 1: a estimativa mostra 5,00 + 3,00 × 4 = R$ 17,00. Passo 2: o cliente confirma. Passo 3: o recibo ainda calcula 5,00 + 2,50 × 4 = R$ 15,00. O cliente vê um preço e recebe outro.</p><figure><svg viewBox="0 0 720 210" role="img" aria-label="Tarifa mudou para 3,00: estimativa e histórico atualizados, recibo esquecido com 2,50"><defs><marker id="aout" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--out)"/></marker><marker id="aback" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--back)"/></marker><marker id="aerr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--err)"/></marker></defs><rect x="20" y="15" width="330" height="44" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="185.0" y="42.0" text-anchor="middle" fill="var(--ink)" class="mono">estimativa: 5,00 + 3,00 × km</text><text x="560" y="43" text-anchor="middle" fill="var(--ink)" class="mono">R$ 17,00</text><rect x="20" y="83" width="330" height="44" rx="4" fill="var(--subtle)" stroke="var(--err)" stroke-width="3"/><text x="185.0" y="110.0" text-anchor="middle" fill="var(--ink)" class="mono">recibo: 5,00 + 2,50 × km</text><text x="560" y="111" text-anchor="middle" fill="var(--err)" font-weight="600" class="mono">R$ 15,00</text><rect x="20" y="151" width="330" height="44" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="185.0" y="178.0" text-anchor="middle" fill="var(--ink)" class="mono">histórico: 5,00 + 3,00 × km</text><text x="560" y="179" text-anchor="middle" fill="var(--ink)" class="mono">R$ 17,00</text><text x="650" y="111" text-anchor="middle" fill="var(--err)" font-size="12">diferente</text></svg></figure>
+</section>
+<section style="--c:var(--purple)"><div class="rot"><i>3</i>Por que quebra</div><h2>Nada liga as cópias</h2>
+<p>A fórmula foi escrita três vezes, e nada avisa que as três precisam andar juntas. Quem garante isso é a sua memória. Quanto mais lugares usam a conta, mais fácil é esquecer um.</p>
+</section>
+<section style="--c:var(--green)"><div class="rot"><i>4</i>O nome</div><h2>Função: um bloco com nome</h2>
+<p>A <b>função</b> é um bloco de código com nome que recebe dados, faz uma tarefa e devolve um resultado (DEITEL; DEITEL, 2011, cap. 5). Quatro nomes para falar dela sem confusão:</p><ul><li><b>definição</b>: a função inteira, cabeçalho e corpo;</li><li><b>chamada</b>: o uso, como <code>preco_corrida(4.0)</code>;</li><li><b>argumento</b>: o valor da chamada, o <code>4.0</code>;</li><li><b>parâmetro</b>: a variável da definição que recebe o valor, o <code>km</code>.</li></ul><p>O <code>return</code> devolve o valor e encerra a função na hora (KERNIGHAN; RITCHIE, 1989, cap. 4). A função que devolve valor é a <b>função</b>; a que só executa uma tarefa é o <b>procedimento</b>, escrito em C como função <code>void</code> (ROCHA; BORGES, s.d.). As duas são <b>sub-rotinas</b>.</p><div class="chave"><b>Ideia-chave:</b> escreva a regra uma vez, dê um nome e chame esse nome. Mudar a regra é mudar um lugar só.</div>
+</section>
+<section style="--c:var(--teal)"><div class="rot"><i>5</i>Como se resolve</div><h2>Definição, protótipo e chamada</h2>
+<p>A <b>definição</b> concentra a fórmula: a tarifa passa a existir num lugar só e o problema das três cópias desaparece. O <b>parâmetro</b> <code>km</code> deixa a mesma fórmula servir para qualquer distância. O <b>protótipo</b> avisa ao compilador, que lê o arquivo de cima para baixo, que a função existe e como chamá-la; sem ele, chamar antes da definição é erro (ROCHA; BORGES, s.d.). Cada <b>chamada</b> devolve o resultado no ponto de onde saiu.</p><pre>#include &lt;stdio.h&gt;
+
+double preco_corrida(double km);   /* protótipo */
+
+int main(void) {
+    printf("Corrida 1: R$ %.2f\n", preco_corrida(4.0));
+    printf("Corrida 2: R$ %.2f\n", preco_corrida(10.0));
+    return 0;
+}
+
+double preco_corrida(double km) {  /* definição */
+    return 5.00 + 2.50 * km;
+}</pre><figure><svg viewBox="0 0 720 190" role="img" aria-label="Três chamadas à mesma função: km vai, preço volta"><defs><marker id="aout" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--out)"/></marker><marker id="aback" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--back)"/></marker><marker id="aerr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--err)"/></marker></defs><rect x="20" y="20" width="150" height="150" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="95.0" y="100.0" text-anchor="middle" fill="var(--ink)">main</text><rect x="550" y="20" width="150" height="150" rx="4" fill="var(--subtle)" stroke="var(--out)" stroke-width="3"/><text x="625.0" y="100.0" text-anchor="middle" fill="var(--ink)" font-weight="600">preco_corrida</text><line x1="170" y1="50" x2="550" y2="50" stroke="var(--out)" stroke-width="2" marker-end="url(#aout)"/><text x="360.0" y="44.0" text-anchor="middle" fill="var(--muted)" font-size="12" class="mono">km = 4.0</text><line x1="550" y1="70" x2="170" y2="70" stroke="var(--back)" stroke-width="2" marker-end="url(#aback)"/><text x="360.0" y="64.0" text-anchor="middle" fill="var(--muted)" font-size="12" class="mono">15.00</text><line x1="170" y1="95" x2="550" y2="95" stroke="var(--out)" stroke-width="2" marker-end="url(#aout)"/><text x="360.0" y="89.0" text-anchor="middle" fill="var(--muted)" font-size="12" class="mono">km = 10.0</text><line x1="550" y1="115" x2="170" y2="115" stroke="var(--back)" stroke-width="2" marker-end="url(#aback)"/><text x="360.0" y="109.0" text-anchor="middle" fill="var(--muted)" font-size="12" class="mono">30.00</text><line x1="170" y1="140" x2="550" y2="140" stroke="var(--out)" stroke-width="2" marker-end="url(#aout)"/><text x="360.0" y="134.0" text-anchor="middle" fill="var(--muted)" font-size="12" class="mono">km = 2.5</text><line x1="550" y1="160" x2="170" y2="160" stroke="var(--back)" stroke-width="2" marker-end="url(#aback)"/><text x="360.0" y="154.0" text-anchor="middle" fill="var(--muted)" font-size="12" class="mono">11.25</text></svg></figure><p>Saída: 15.00 e 30.00. Se a tarifa mudar, você edita uma linha.</p>
+</section>
+
+<section style="--c:var(--purple)"><div class="rot"><i>T</i>Termos</div>
+<dl class="termos"><dt>função</dt><dd>bloco de código com nome que recebe dados, faz uma tarefa e devolve um resultado.</dd><dt>definição</dt><dd>a função inteira: cabeçalho e corpo.</dd><dt>chamada</dt><dd>o uso da função, pelo nome, com os argumentos entre parênteses.</dd><dt>argumento</dt><dd>o valor escrito na chamada. <span class="evite">Evite: "parâmetro" para esse valor.</span></dd><dt>parâmetro</dt><dd>a variável da definição que recebe o argumento.</dd><dt><code>return</code></dt><dd>devolve o valor a quem chamou e encerra a função.</dd><dt>protótipo</dt><dd>o cabeçalho da função terminado em <code>;</code>, escrito antes do uso. <span class="evite">Evite: "declaração de cabeçalho".</span></dd><dt>procedimento</dt><dd>sub-rotina que faz uma tarefa e não devolve valor; em C é a função <code>void</code>.</dd><dt>sub-rotina</dt><dd>nome geral de função ou procedimento. <span class="evite">Evite: "subprograma" misturado com "programa".</span></dd><dt>modularização</dt><dd>dividir o programa em sub-rotinas, cada uma com uma tarefa.</dd></dl></section>
+
+<section style="--c:var(--amber)"><div class="rot"><i>?</i>Confira</div>
+<div class="check"><p>1. Qual é o erro de <code>int soma(int a, b) { return a + b; }</code>?</p>
+<button>falta o <code>return</code></button><button data-certo>o parâmetro <code>b</code> está sem tipo</button><button><code>int</code> não pode ser retorno</button>
+<div class="porque">Cada parâmetro leva o próprio tipo: <code>int soma(int a, int b)</code>. O <code>return</code> existe e <code>int</code> é retorno válido.</div></div>
+<div class="check"><p>2. Em <code>int sinal(int n) { if (n &gt; 0) return 1; if (n &lt; 0) return -1; return 0; }</code>, o que <code>sinal(5)</code> faz com o último <code>return 0</code>?</p>
+<button>roda depois de devolver 1</button><button data-certo>não roda, porque o primeiro <code>return</code> alcançado encerra a função</button><button>roda e substitui o 1 por 0</button>
+<div class="porque">O <code>return</code> devolve e encerra na hora. Devolve 1 e o <code>return 0</code> não roda.</div></div>
+<div class="check"><p>3. O <code>main</code> chama <code>media(4.0, 6.0)</code>, mas a definição de <code>media</code> está depois do <code>main</code>. O que falta?</p>
+<button data-certo>o protótipo antes do <code>main</code></button><button>trocar <code>double</code> por <code>int</code></button><button>um segundo <code>main</code></button>
+<div class="porque">O compilador lê de cima para baixo. Sem <code>double media(double a, double b);</code> antes do <code>main</code>, ele não conhece a função na chamada.</div></div>
+<div class="check"><p>4. Em <code>preco_corrida(10.0)</code>, o que é <code>10.0</code>?</p>
+<button>o parâmetro</button><button data-certo>o argumento</button><button>o protótipo</button>
+<div class="porque">O valor escrito na chamada é o argumento. O parâmetro é o <code>km</code> da definição, que recebe esse valor.</div></div>
+</section>
+
+<section style="--c:var(--sandc)"><div class="rot"><i>F</i>Fontes</div>
+<ul class="fontes"><li class="proxima">DEITEL; DEITEL, 2011, cap. 5.</li><li>KERNIGHAN; RITCHIE, 1989, cap. 4.</li><li>ROCHA; BORGES, s.d.</li><li>BACKES, 2013, cap. 9.</li></ul></section>
+</main>
+<script src="aula.js"></script>
+</body>
+</html>

@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>0145 · Rubro-negra esquerdista (LLRB): inserção · Aula</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Oxanium:wght@600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="aula.css">
+</head>
+<body>
+<main>
+<nav class="volta"><a href="../index.html#conteudo/22-arvores-avancadas#0145--rubro-negra-esquerdista-llrb-inserção">← Assunto 0145 no guia</a></nav>
+<h1>Rubro-negra esquerdista: a BST que não vira fila</h1>
+<p class="promessa">Você vai saber dizer por que a LLRB fica baixa e quais três consertos ela aplica na volta da inserção.</p>
+
+<figure><svg viewBox="0 0 720 130" role="img" aria-label="Mapa: tag nova, BST, volta da recursão com os três consertos, árvore 2-3, busca"><defs><marker id="m-out-1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--out)"/></marker><marker id="m-back-1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--back)"/></marker><marker id="m-err-1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--err)"/></marker><marker id="m-ink-1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker><marker id="m-ok-1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--ok)"/></marker></defs><rect x="10" y="40" width="100" height="50" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="60.0" y="62" text-anchor="middle">Tag nova</text><text x="60.0" y="78" text-anchor="middle">(nó vermelho)</text><line x1="110" y1="65" x2="140" y2="65" stroke="var(--out)" stroke-width="2" marker-end="url(#m-out-1)"/><rect x="140" y="40" width="100" height="50" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="190.0" y="62" text-anchor="middle">Descida</text><text x="190.0" y="78" text-anchor="middle">como na BST</text><line x1="240" y1="65" x2="270" y2="65" stroke="var(--out)" stroke-width="2" marker-end="url(#m-out-1)"/><rect x="270" y="40" width="170" height="50" rx="4" fill="var(--subtle)" stroke="var(--out)" stroke-width="3"/><text x="355.0" y="62" text-anchor="middle">Volta: 3 consertos</text><text x="355.0" y="78" text-anchor="middle">nesta ordem</text><line x1="440" y1="65" x2="470" y2="65" stroke="var(--out)" stroke-width="2" marker-end="url(#m-out-1)"/><rect x="470" y="40" width="110" height="50" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="525.0" y="62" text-anchor="middle">Árvore 2-3</text><text x="525.0" y="78" text-anchor="middle">por trás</text><line x1="580" y1="65" x2="610" y2="65" stroke="var(--back)" stroke-width="2" marker-end="url(#m-back-1)"/><rect x="610" y="40" width="100" height="50" rx="4" fill="var(--sand-bg)" stroke="var(--sand-line)" stroke-width="1.2"/><text x="660.0" y="62" text-anchor="middle">Busca</text><text x="660.0" y="78" text-anchor="middle">O(log n)</text></svg></figure>
+
+<section style="--c:var(--blue)"><div class="rot"><i>1</i>Cenário</div><h2>Achar a tag na cancela</h2>
+<p>O síndico cadastra as tags da cancela do condomínio a qualquer hora. Quando um carro chega, o sistema precisa achar a tag rápido, antes de o motorista buzinar.</p>
+</section>
+
+<section style="--c:var(--amber)"><div class="rot"><i>2</i>O que quebra</div><h2>A árvore vira uma fila</h2>
+<p>Você guarda as tags numa árvore binária de busca. As tags chegam em ordem crescente: 10, 20, 30, 40, 50. Cada tag é maior que todas as anteriores e vai para a direita da última. A árvore fica com 5 nós em fila. Achar a tag 50 custa 5 comparações. Com 1000 tags em ordem, custa 1000.</p><figure><svg viewBox="0 0 720 110" role="img" aria-label="BST com tags 10 a 50 em ordem: uma fila inclinada para a direita"><defs><marker id="m-out-2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--out)"/></marker><marker id="m-back-2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--back)"/></marker><marker id="m-err-2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--err)"/></marker><marker id="m-ink-2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker><marker id="m-ok-2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--ok)"/></marker></defs><rect x="20" y="35" width="70" height="38" rx="4" fill="var(--err-bg)" stroke="var(--err)" stroke-width="1.2"/><text x="55.0" y="58" text-anchor="middle" class="mono">10</text><rect x="155" y="35" width="70" height="38" rx="4" fill="var(--err-bg)" stroke="var(--err)" stroke-width="1.2"/><text x="190.0" y="58" text-anchor="middle" class="mono">20</text><rect x="290" y="35" width="70" height="38" rx="4" fill="var(--err-bg)" stroke="var(--err)" stroke-width="1.2"/><text x="325.0" y="58" text-anchor="middle" class="mono">30</text><rect x="425" y="35" width="70" height="38" rx="4" fill="var(--err-bg)" stroke="var(--err)" stroke-width="1.2"/><text x="460.0" y="58" text-anchor="middle" class="mono">40</text><rect x="560" y="35" width="70" height="38" rx="4" fill="var(--err-bg)" stroke="var(--err)" stroke-width="1.2"/><text x="595.0" y="58" text-anchor="middle" class="mono">50</text><line x1="90" y1="54" x2="155" y2="54" stroke="var(--err)" stroke-width="2" marker-end="url(#m-err-2)"/><line x1="225" y1="54" x2="290" y2="54" stroke="var(--err)" stroke-width="2" marker-end="url(#m-err-2)"/><line x1="360" y1="54" x2="425" y2="54" stroke="var(--err)" stroke-width="2" marker-end="url(#m-err-2)"/><line x1="495" y1="54" x2="560" y2="54" stroke="var(--err)" stroke-width="2" marker-end="url(#m-err-2)"/><text x="360" y="100" text-anchor="middle" fill="var(--err)">achar 50: 5 comparações</text></svg></figure>
+</section>
+
+<section style="--c:var(--purple)"><div class="rot"><i>3</i>Por que quebra</div><h2>A forma depende da ordem de chegada</h2>
+<p>Na BST, a posição de cada nó é decidida só pela chave. Quem controla a ordem de chegada controla a forma. Nada na inserção impede o caminho de crescer. Para a busca ficar rápida, a inserção precisa consertar a árvore quando ela começa a pender.</p>
+</section>
+
+<section style="--c:var(--green)"><div class="rot"><i>4</i>O nome</div><h2>Rubro-negra esquerdista</h2>
+<p>A <b>árvore 2-3</b> tem nós de uma chave e 2 filhos, ou de duas chaves e 3 filhos, e todas as folhas no mesmo nível (SEDGEWICK; WAYNE, 2011). A <b>rubro-negra esquerdista</b> (<i>left-leaning red-black</i>, LLRB) guarda essa árvore usando só nós binários. O nó de duas chaves vira dois nós, ligados por um <b>link vermelho</b> à esquerda. Os outros links são pretos (SEDGEWICK, 2008).</p>
+<p>As regras são três: link vermelho só à esquerda, nunca dois vermelhos seguidos, e o mesmo número de links pretos de qualquer caminho até <code>NULL</code>. Esse número é a <b>altura preta</b>. A raiz é preta. Com isso, a altura fica abaixo de 2 · log₂(n + 1) (CORMEN et al., 2024, cap. 13).</p>
+<div class="chave"><b>Ideia-chave:</b> as cores são a árvore 2-3 escrita em nós binários, e o equilíbrio vem dela.</div>
+</section>
+
+<section style="--c:var(--teal)"><div class="rot"><i>5</i>Como se resolve</div><h2>Três consertos na volta da recursão</h2>
+<p>O nó novo entra vermelho. Na volta da recursão, cada ancestral <code>h</code> aplica os consertos nesta ordem. Cada um remove uma quebra de regra:</p>
+<table><tr><th>Situação em <code>h</code></th><th>Conserto</th><th>Que quebra remove</th></tr>
+<tr><td>filho direito vermelho, esquerdo preto</td><td>rotação à esquerda</td><td>link vermelho à direita</td></tr>
+<tr><td>filho e neto esquerdos vermelhos</td><td>rotação à direita</td><td>dois vermelhos seguidos</td></tr>
+<tr><td>dois filhos vermelhos</td><td>inversão de cores</td><td>nó de 3 chaves (estoura)</td></tr></table>
+<p>Veja as tags 10, 20 e 30 entrando. A segunda gira para a esquerda. A terceira inverte as cores:</p><figure><svg viewBox="0 0 720 190" role="img" aria-label="Inserção de 10, 20 e 30: rotação à esquerda e inversão de cores"><defs><marker id="m-out-3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--out)"/></marker><marker id="m-back-3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--back)"/></marker><marker id="m-err-3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--err)"/></marker><marker id="m-ink-3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker><marker id="m-ok-3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--ok)"/></marker></defs><rect x="60" y="20" width="44" height="28" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="82.0" y="38" text-anchor="middle" class="mono">10</text><text x="82" y="70" text-anchor="middle">insere 10</text><rect x="255" y="20" width="44" height="28" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="277.0" y="38" text-anchor="middle" class="mono">10</text><rect x="300" y="60" width="44" height="28" rx="4" fill="var(--err-bg)" stroke="var(--err)" stroke-width="1.2"/><text x="322.0" y="78" text-anchor="middle" class="mono">20*</text><line x1="290" y1="48" x2="310" y2="60" stroke="var(--err)" stroke-width="2" marker-end="url(#m-err-3)"/><text x="300" y="110" text-anchor="middle" fill="var(--err)">20 vermelho à direita</text><line x1="100" y1="34" x2="160" y2="34" stroke="var(--out)" stroke-width="2" marker-end="url(#m-out-3)"/><rect x="520" y="60" width="44" height="28" rx="4" fill="var(--err-bg)" stroke="var(--err)" stroke-width="1.2"/><text x="542.0" y="78" text-anchor="middle" class="mono">10*</text><rect x="560" y="20" width="44" height="28" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="582.0" y="38" text-anchor="middle" class="mono">20</text><line x1="552" y1="34" x2="540" y2="60" stroke="var(--muted)" stroke-width="2" marker-end="url(#m-ink-3)"/><text x="560" y="110" text-anchor="middle">gira à esquerda</text><line x1="360" y1="74" x2="430" y2="74" stroke="var(--out)" stroke-width="2" marker-end="url(#m-out-3)"/><rect x="110" y="135" width="44" height="28" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="132.0" y="154" text-anchor="middle" class="mono">20</text><rect x="60" y="168" width="44" height="28" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="82.0" y="186" text-anchor="middle" class="mono">10</text><rect x="160" y="168" width="44" height="28" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="182.0" y="186" text-anchor="middle" class="mono">30</text><text x="110" y="160" text-anchor="middle"></text><text x="600" y="170" text-anchor="middle">inverte: 10 e 30 pretos</text><rect x="520" y="138" width="44" height="28" rx="4" fill="var(--err-bg)" stroke="var(--err)" stroke-width="1.2"/><text x="542.0" y="156" text-anchor="middle" class="mono">20*</text><rect x="488" y="176" width="44" height="28" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="510.0" y="194" text-anchor="middle" class="mono">10</text><rect x="560" y="176" width="44" height="28" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="582.0" y="194" text-anchor="middle" class="mono">30</text></svg></figure><pre>#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+#include &lt;stdbool.h&gt;
+
+typedef struct No { int chave; bool vermelho; struct No *esq, *dir; } No;
+
+static bool verm(const No *h) { return h != NULL &amp;&amp; h-&gt;vermelho; }
+
+static No *gira_esq(No *h) {
+    No *x = h-&gt;dir;
+    h-&gt;dir = x-&gt;esq;
+    x-&gt;esq = h;
+    x-&gt;vermelho = h-&gt;vermelho; // quem sobe herda a cor
+    h-&gt;vermelho = true;
+    return x;
+}
+
+static No *gira_dir(No *h) {
+    No *x = h-&gt;esq;
+    h-&gt;esq = x-&gt;dir;
+    x-&gt;dir = h;
+    x-&gt;vermelho = h-&gt;vermelho;
+    h-&gt;vermelho = true;
+    return x;
+}
+
+static No *insere(No *h, int chave) {
+    if (h == NULL) {
+        No *n = calloc(1, sizeof *n);
+        if (n == NULL) exit(1);
+        n-&gt;chave = chave;
+        n-&gt;vermelho = true; // todo nó novo chega vermelho
+        return n;
+    }
+    if (chave &lt; h-&gt;chave) h-&gt;esq = insere(h-&gt;esq, chave);
+    else if (chave &gt; h-&gt;chave) h-&gt;dir = insere(h-&gt;dir, chave);
+    if (verm(h-&gt;dir) &amp;&amp; !verm(h-&gt;esq)) h = gira_esq(h);
+    if (verm(h-&gt;esq) &amp;&amp; verm(h-&gt;esq-&gt;esq)) h = gira_dir(h);
+    if (verm(h-&gt;esq) &amp;&amp; verm(h-&gt;dir)) {
+        h-&gt;vermelho = true;
+        h-&gt;esq-&gt;vermelho = h-&gt;dir-&gt;vermelho = false;
+    }
+    return h;
+}
+
+static void pre(const No *h) {
+    if (h == NULL) return;
+    printf(&quot; %d%s&quot;, h-&gt;chave, h-&gt;vermelho ? &quot;*&quot; : &quot;&quot;);
+    pre(h-&gt;esq);
+    pre(h-&gt;dir);
+}
+
+int main(void) {
+    No *raiz = NULL;
+    for (int c = 10; c &lt;= 30; c += 10) {
+        raiz = insere(raiz, c);
+        raiz-&gt;vermelho = false; // a raiz é sempre preta
+    }
+    pre(raiz); // 20 10 30
+    printf(&quot;\n&quot;);
+    return 0;
+}</pre>
+</section>
+
+<section style="--c:var(--purple)"><div class="rot"><i>T</i>Termos</div>
+<dl class="termos"><dt>BST</dt><dd>árvore binária de busca: menores à esquerda, maiores à direita.</dd>
+<dt>árvore 2-3</dt><dd>árvore de nós com uma ou duas chaves, todas as folhas no mesmo nível.</dd>
+<dt>rubro-negra esquerdista (LLRB)</dt><dd>árvore binária que guarda uma árvore 2-3 usando cores nos links. <span class="evite">Evite: "árvore vermelho e preto" solta, sem dizer que é a variante esquerdista.</span></dd>
+<dt>link vermelho</dt><dd>link que prende um nó ao pai para formar um nó de duas chaves da 2-3.</dd>
+<dt>altura preta</dt><dd>número de links pretos de um caminho da raiz até <code>NULL</code>; é igual em todos os caminhos.</dd>
+<dt>rotação</dt><dd>troca local de pai e filho que mantém a ordem das chaves.</dd>
+<dt>inversão de cores</dt><dd>pinta os dois filhos de preto e o pai de vermelho; é o estouro da 2-3.</dd>
+</dl></section>
+
+<section style="--c:var(--amber)"><div class="rot"><i>?</i>Confira</div>
+<div class="check"><p>1. Numa LLRB vazia, entram 5, 3 e 1, nessa ordem. Como fica a árvore no fim?</p>
+<button>5 na raiz, com 3 e 1 em fila à esquerda</button><button data-certo>3 na raiz, com 1 e 5 como filhos pretos</button><button>1 na raiz, com 3 e 5 em fila à direita</button>
+<div class="porque">O 3 entra vermelho à esquerda do 5. O 1 forma dois vermelhos seguidos, e a rotação à direita sobe o 3. Com os dois filhos vermelhos, a inversão os pinta de preto, e a raiz volta a preto.</div></div>
+<div class="check"><p>2. Uma LLRB tem 4095 nós. Qual é o limite de altura que a regra garante?</p>
+<button>12</button><button data-certo>24</button><button>4095</button>
+<div class="porque">A altura não passa de <code>2 · log₂(4096) = 24</code>. A busca olha no máximo uns 24 nós, e não até 4095.</div></div>
+<div class="check"><p>3. Em <code>h</code>, o filho direito é vermelho e o esquerdo é preto. Qual conserto se aplica?</p>
+<button>inversão de cores</button><button>rotação à direita</button><button data-certo>rotação à esquerda</button>
+<div class="porque">Link vermelho só pode ficar à esquerda. A rotação à esquerda deita o nó de duas chaves para o lado certo.</div></div>
+<div class="check"><p>4. Se o nó novo entrasse preto em vez de vermelho, qual regra quebraria?</p>
+<button>a dos dois vermelhos seguidos</button><button data-certo>a da altura preta</button><button>a da raiz preta</button>
+<div class="porque">O caminho que chega ao nó novo teria um link preto a mais que os outros. Entrando vermelho, ele só pode quebrar a regra dos dois vermelhos, e os consertos cuidam disso.</div></div>
+</section>
+
+<section style="--c:var(--sandc)"><div class="rot"><i>F</i>Fontes</div>
+<ul class="fontes"><li>SEDGEWICK, 2008, árvores rubro-negras esquerdistas.</li><li class="proxima">SEDGEWICK; WAYNE, 2011, árvores de busca balanceadas.</li><li>CORMEN et al., 2024, cap. 13.</li></ul></section>
+</main>
+<script src="aula.js"></script>
+</body>
+</html>

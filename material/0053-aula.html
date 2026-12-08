@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>0053 · Pilha e heap · Aula</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Oxanium:wght@600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="aula.css">
+</head>
+<body>
+<main>
+<nav class="volta"><a href="../index.html#conteudo/07-memoria-dinamica#0053--pilha-e-heap">← Assunto 0053 no guia</a></nav>
+<h1>Pilha e heap: onde cada dado mora e por quanto tempo</h1>
+<p class="promessa">Ao final você sabe dizer em que região da memória cada variável de um programa mora e quem a apaga.</p>
+
+<figure><svg viewBox="0 0 720 110" role="img" aria-label="Mapa: o programa usa a região de dados, a pilha e o heap; o heap só devolve o bloco com free"><defs><marker id="mout" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="var(--out)"/></marker><marker id="mback" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="var(--back)"/></marker><marker id="merr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="var(--err)"/></marker><marker id="mn" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="var(--muted)"/></marker></defs><rect x="10" y="23" width="112" height="64" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="66.0" y="52.0" text-anchor="middle">Programa</text><text x="66.0" y="68.0" text-anchor="middle">rodando</text><line x1="124" y1="55" x2="154" y2="55" stroke="var(--out)" stroke-width="2" marker-end="url(#mout)"/><rect x="156" y="23" width="112" height="64" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="212.0" y="52.0" text-anchor="middle">Dados</text><text x="212.0" y="68.0" text-anchor="middle">(globais)</text><line x1="270" y1="55" x2="300" y2="55" stroke="var(--out)" stroke-width="2" marker-end="url(#mout)"/><rect x="302" y="23" width="112" height="64" rx="4" fill="var(--subtle)" stroke="var(--out)" stroke-width="2.8"/><text x="358.0" y="52.0" text-anchor="middle" font-weight="600">Pilha</text><text x="358.0" y="68.0" text-anchor="middle" font-weight="600">(quadros)</text><line x1="416" y1="55" x2="446" y2="55" stroke="var(--out)" stroke-width="2" marker-end="url(#mout)"/><rect x="448" y="23" width="112" height="64" rx="4" fill="var(--subtle)" stroke="var(--out)" stroke-width="2.8"/><text x="504.0" y="52.0" text-anchor="middle" font-weight="600">Heap</text><text x="504.0" y="68.0" text-anchor="middle" font-weight="600">(blocos)</text><line x1="562" y1="55" x2="592" y2="55" stroke="var(--out)" stroke-width="2" marker-end="url(#mout)"/><rect x="594" y="23" width="112" height="64" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="650.0" y="52.0" text-anchor="middle">free</text><text x="650.0" y="68.0" text-anchor="middle">(devolve)</text></svg></figure>
+<section style="--c:var(--blue)"><div class="rot"><i>1</i>Cenário</div><h2>O bloquinho do garçom e a comanda no balcão</h2>
+<p>Sexta à noite, restaurante cheio. O garçom anota o pedido da mesa 4 no bloquinho, arranca a folha e prende a comanda no balcão da cozinha. O bloquinho volta limpo para o bolso. A comanda fica no balcão até alguém pagar a conta.</p><p>Um programa também tem os dois tipos de papel: o rascunho, que dura enquanto uma função trabalha, e o dado que precisa continuar vivo depois que a função termina.</p>
+</section>
+<section style="--c:var(--amber)"><div class="rot"><i>2</i>O que quebra</div><h2>A função devolve um endereço que não vale mais</h2>
+<p>Veja uma função que guarda o 5 numa variável local e devolve o endereço dela:</p><pre>int *f(void) {
+    int x = 5;
+    return &amp;x;   // endereço de uma variável local
+}</pre><p>O <code>main</code> chama <code>f</code>, recebe o endereço e tenta ler <code>*p</code>. O gcc avisa <code>function returns address of local variable</code> e devolve <code>NULL</code> no lugar. O 5 que você guardou não está mais ali.</p><figure><svg viewBox="0 0 720 170" role="img" aria-label="O quadro de f some no return e o ponteiro do main fica apontando para ele"><defs><marker id="mout" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="var(--out)"/></marker><marker id="mback" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="var(--back)"/></marker><marker id="merr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="var(--err)"/></marker><marker id="mn" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="var(--muted)"/></marker></defs><rect x="20" y="20" width="200" height="60" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="120.0" y="47.0" text-anchor="middle">quadro de main</text><text x="120.0" y="63.0" text-anchor="middle">p = ?</text><rect x="300" y="20" width="230" height="60" rx="4" fill="var(--subtle)" stroke="var(--err)" stroke-width="2"/><text x="415.0" y="47.0" text-anchor="middle">quadro de f</text><text x="415.0" y="63.0" text-anchor="middle">x = 5</text><line x1="222" y1="50" x2="298" y2="50" stroke="var(--err)" stroke-width="2" marker-end="url(#merr)"/><text x="415" y="110" text-anchor="middle" fill="var(--err)">some no return</text><text x="120" y="110" text-anchor="middle" fill="var(--muted)">p guarda o endereço de x</text></svg></figure>
+</section>
+<section style="--c:var(--purple)"><div class="rot"><i>3</i>Por que quebra</div><h2>O quadro some, a necessidade continua</h2>
+<p>A variável <code>x</code> mora no quadro de <code>f</code>. No <code>return</code> o quadro é desempilhado e aquele espaço é reaproveitado pela próxima chamada. O endereço continua existindo, mas a memória já não é sua.</p><p>Há um segundo limite: o quadro é pequeno. No Linux a pilha tem 8 MiB por padrão (<code>ulimit -s</code> mostra <code>8192</code>, em KiB). Um vetor local de 12 MB não cabe (CELES; RANGEL, 2002).</p>
+</section>
+<section style="--c:var(--green)"><div class="rot"><i>4</i>O nome</div><h2>O nome: regiões, pilha e heap</h2>
+<p>A memória de um programa é dividida em <b>regiões</b>, cada uma com dono e tempo de vida próprios (CELES; RANGEL, 2002). A <b>pilha</b> (<i>stack</i>) guarda um <b>quadro</b> (<i>frame</i>) por chamada, com locais e parâmetros, e o desempilha no <code>return</code>. O <b>heap</b> é um depósito do tamanho da memória livre: você pede N bytes, recebe o endereço, e o bloco vive até o <code>free</code> (BACKES, 2013, cap. 11).</p><p>As alocações têm nome. A <b>estática</b> fica na região de dados e vale do começo ao fim do programa. A <b>automática</b> fica na pilha. A <b>dinâmica</b> fica no heap, pedida com o programa rodando.</p><div class="chave"><b>Ideia-chave:</b> o que precisa sobreviver ao <code>return</code> mora no heap, e quem pede o bloco é quem o devolve. O C não tem coletor de lixo (FEOFILOFF, 2009, ap. F).</div>
+</section>
+<section style="--c:var(--teal)"><div class="rot"><i>5</i>Como se resolve</div><h2>Cada peça guarda o que cabe nela</h2>
+<p>A função <code>abrir_comanda</code> usa as três regiões. O contador mora nos dados (existe sempre), <code>itens</code> mora na pilha (some no <code>return</code>, e tudo bem) e os três preços moram num bloco do heap (sobrevivem). O <code>malloc</code> remove o problema do quadro que some. O <code>free</code> remove o problema do bloco que ficaria ocupado para sempre.</p><pre>int pedidos_do_dia = 0;               // DADOS
+
+int *abrir_comanda(void) {
+    int itens = 3;                     // PILHA
+    int *c = malloc(itens * sizeof *c); // bloco no HEAP
+    if (c == NULL) {
+        return NULL;
+    }
+    c[0] = 18; c[1] = 25; c[2] = 7;    // R$ 18, 25 e 7
+    pedidos_do_dia++;
+    return c;                          // o bloco continua vivo
+}</pre><figure><svg viewBox="0 0 720 190" role="img" aria-label="main guarda o endereço de um bloco de 3 inteiros no heap, e o quadro de abrir_comanda já foi desempilhado"><defs><marker id="mout" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="var(--out)"/></marker><marker id="mback" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="var(--back)"/></marker><marker id="merr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="var(--err)"/></marker><marker id="mn" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="var(--muted)"/></marker></defs><text x="110" y="23" text-anchor="middle" fill="var(--muted)">PILHA</text><text x="560" y="23" text-anchor="middle" fill="var(--muted)">HEAP</text><rect x="20" y="30" width="190" height="56" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="115.0" y="55.0" text-anchor="middle">quadro de main</text><text x="115.0" y="71.0" text-anchor="middle">comanda = 0x...</text><rect x="20" y="110" width="190" height="56" rx="4" fill="none" stroke="var(--line2)" stroke-width="1"/><text x="115.0" y="135.0" text-anchor="middle">quadro de abrir_comanda</text><text x="115.0" y="151.0" text-anchor="middle">(já desempilhado)</text><rect x="380" y="40" width="60" height="44" rx="4" fill="var(--subtle)" stroke="var(--back)" stroke-width="2"/><text x="410.0" y="67.0" text-anchor="middle" class="mono">18</text><rect x="440" y="40" width="60" height="44" rx="4" fill="var(--subtle)" stroke="var(--back)" stroke-width="2"/><text x="470.0" y="67.0" text-anchor="middle" class="mono">25</text><rect x="500" y="40" width="60" height="44" rx="4" fill="var(--subtle)" stroke="var(--back)" stroke-width="2"/><text x="530.0" y="67.0" text-anchor="middle" class="mono">7</text><line x1="212" y1="58" x2="376" y2="58" stroke="var(--out)" stroke-width="2" marker-end="url(#mout)"/><text x="470" y="115" text-anchor="middle" fill="var(--muted)">3 * 4 = 12 bytes, vivos até o free</text><rect x="580" y="110" width="130" height="50" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="645.0" y="132.0" text-anchor="middle">pedidos_do_dia = 1</text><text x="645.0" y="148.0" text-anchor="middle">(dados)</text></svg></figure>
+</section>
+
+<section style="--c:var(--purple)"><div class="rot"><i>T</i>Termos</div>
+<dl class="termos"><dt>região</dt><dd>uma faixa da memória do programa com dono e tempo de vida próprios (código, dados, pilha, heap).</dd><dt>pilha (<i>stack</i>)</dt><dd>a região dos quadros: um por chamada, desempilhado no <code>return</code>.</dd><dt>quadro (<i>frame</i>)</dt><dd>o espaço das locais e dos parâmetros de uma chamada de função.</dd><dt>heap</dt><dd>a região dos blocos pedidos com <code>malloc</code>, que duram até o <code>free</code>. <span class="evite">Evite: "monte".</span></dd><dt>alocação dinâmica</dt><dd>pedir memória ao heap com o programa já rodando.</dd><dt>coletor de lixo</dt><dd>mecanismo que apaga sozinho o que ninguém usa mais. O C não tem.</dd></dl></section>
+
+<section style="--c:var(--amber)"><div class="rot"><i>?</i>Confira</div>
+<div class="check"><p>1. <code>int *f(void) { int x = 5; return &amp;x; }</code> e, no <code>main</code>, <code>printf("%d", *f());</code>. Por que é erro?</p>
+<button data-certo>O <code>x</code> mora no quadro de <code>f</code>, que some no <code>return</code></button><button>O <code>printf</code> não imprime ponteiros</button><button><code>f</code> deveria devolver <code>void</code></button>
+<div class="porque">O endereço aponta para um quadro desempilhado. Para o valor sobreviver, peça o bloco ao heap com <code>malloc</code>.</div></div>
+<div class="check"><p>2. Em <code>int v = 3; int *p = malloc(sizeof *p); *p = v;</code>, onde mora o bloco apontado por <code>p</code>?</p>
+<button>Na pilha, junto com <code>v</code></button><button data-certo>No heap, e só ele precisa de <code>free</code></button><button>Na região de código</button>
+<div class="porque"><code>v</code> e <code>p</code> moram na pilha. O bloco de 4 bytes mora no heap. O quadro se desfaz sozinho, o bloco não.</div></div>
+<div class="check"><p>3. Um programa precisa de um vetor de 3 milhões de <code>int</code> (12 MB). Declarar como variável local resolve?</p>
+<button>Sim, o compilador aumenta a pilha</button><button>Sim, desde que seja <code>static</code> e <code>const</code></button><button data-certo>Não: a pilha tem 8 MiB, então peça o bloco ao heap</button>
+<div class="porque">No Linux a pilha tem 8 MiB por padrão. Use <code>malloc(3000000 * sizeof(int))</code>.</div></div>
+</section>
+
+<section style="--c:var(--sandc)"><div class="rot"><i>F</i>Fontes</div>
+<ul class="fontes"><li class="proxima">CELES, W.; RANGEL, J. L. <i>Apostila de estruturas de dados</i>. PUC-Rio, 2002. Alocação dinâmica.</li><li>BACKES, A. <i>Linguagem C: completa e descomplicada</i>. Elsevier, 2013. Cap. 11.</li><li>FEOFILOFF, P. <i>Algoritmos em linguagem C</i>. Elsevier, 2009. Apêndice F.</li></ul></section>
+</main>
+<script src="aula.js"></script>
+</body>
+</html>

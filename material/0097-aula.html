@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>0097 · Árvores · Aula</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Oxanium:wght@600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="aula.css">
+</head>
+<body>
+<main>
+<nav class="volta"><a href="../index.html#conteudo/14-arvores#0097--árvores">← Assunto 0097 no guia</a></nav>
+<h1>Árvore: dados que se ramificam</h1>
+<p class="promessa">Você vai ler uma árvore pelo vocabulário (raiz, folha, altura) e escrever a função recursiva que a percorre.</p>
+
+<figure><svg viewBox="0 0 720 110" role="img" aria-label="Pastas viram árvore, o nó vira struct com malloc, a função é recursiva e o free libera os filhos primeiro"><defs><marker id="m1l" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--line2)"/></marker><marker id="m1o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--out)"/></marker><marker id="m1b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--back)"/></marker><marker id="m1e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--err)"/></marker><marker id="m1g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--ok)"/></marker></defs><rect x="10" y="35" width="120" height="50" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="70.0" y="56.5" text-anchor="middle" font-size="13" fill="var(--ink)">Pastas</text><text x="70.0" y="72.5" text-anchor="middle" font-size="13" fill="var(--ink)">do disco</text><rect x="155" y="35" width="120" height="50" rx="4" fill="var(--subtle)" stroke="var(--out)" stroke-width="3"/><text x="215.0" y="56.5" text-anchor="middle" font-size="13" fill="var(--ink)">Árvore</text><text x="215.0" y="72.5" text-anchor="middle" font-size="13" fill="var(--ink)">(raiz e filhos)</text><rect x="300" y="35" width="120" height="50" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="360.0" y="56.5" text-anchor="middle" font-size="13" fill="var(--ink)">struct No</text><text x="360.0" y="72.5" text-anchor="middle" font-size="13" fill="var(--ink)">+ malloc</text><rect x="445" y="35" width="120" height="50" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="505.0" y="56.5" text-anchor="middle" font-size="13" fill="var(--ink)">Função</text><text x="505.0" y="72.5" text-anchor="middle" font-size="13" fill="var(--ink)">recursiva</text><rect x="590" y="35" width="120" height="50" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="650.0" y="56.5" text-anchor="middle" font-size="13" fill="var(--ink)">free:</text><text x="650.0" y="72.5" text-anchor="middle" font-size="13" fill="var(--ink)">filhos antes</text><line x1="130" y1="60" x2="155" y2="60" stroke="var(--out)" stroke-width="2" marker-end="url(#m1o)"/><line x1="275" y1="60" x2="300" y2="60" stroke="var(--out)" stroke-width="2" marker-end="url(#m1o)"/><line x1="420" y1="60" x2="445" y2="60" stroke="var(--out)" stroke-width="2" marker-end="url(#m1o)"/><line x1="565" y1="60" x2="590" y2="60" stroke="var(--out)" stroke-width="2" marker-end="url(#m1o)"/></svg></figure>
+<section style="--c:var(--blue)"><div class="rot"><i>1</i>Cenário</div><h2>A pasta que guarda pastas</h2>
+<p>No gerenciador de arquivos, a pasta <code>casa</code> tem <code>fotos</code>, <code>contas</code> e <code>musica</code>. <code>fotos</code> tem <code>praia</code> e <code>natal</code>. <code>contas</code> tem <code>agua</code> e <code>luz</code>, e <code>luz</code> tem a pasta <code>2025</code>. Você quer guardar essa organização num programa.</p>
+</section>
+<section style="--c:var(--amber)"><div class="rot"><i>2</i>O que quebra</div><h2>Nove nomes numa fila não dizem nada</h2>
+<p>Você põe os nove nomes num vetor, na ordem em que aparecem: <code>casa</code>, <code>fotos</code>, <code>praia</code>, <code>natal</code>, <code>contas</code>, <code>agua</code>, <code>luz</code>, <code>2025</code>, <code>musica</code>. Agora pergunte: o <code>2025</code> está dentro de quê? O vetor só diz que ele vem depois de <code>luz</code>. <code>musica</code> também vem depois de <code>2025</code>, e não está dentro dele.</p><figure><svg viewBox="0 0 720 150" role="img" aria-label="Nove nomes em fila: nada indica quem está dentro de quem"><defs><marker id="m2l" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--line2)"/></marker><marker id="m2o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--out)"/></marker><marker id="m2b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--back)"/></marker><marker id="m2e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--err)"/></marker><marker id="m2g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--ok)"/></marker></defs><rect x="45" y="30" width="70" height="30" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="80.0" y="49.5" text-anchor="middle" class="mono" font-size="13" fill="var(--ink)">casa</text><rect x="115" y="30" width="70" height="30" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="150.0" y="49.5" text-anchor="middle" class="mono" font-size="13" fill="var(--ink)">fotos</text><rect x="185" y="30" width="70" height="30" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="220.0" y="49.5" text-anchor="middle" class="mono" font-size="13" fill="var(--ink)">praia</text><rect x="255" y="30" width="70" height="30" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="290.0" y="49.5" text-anchor="middle" class="mono" font-size="13" fill="var(--ink)">natal</text><rect x="325" y="30" width="70" height="30" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="360.0" y="49.5" text-anchor="middle" class="mono" font-size="13" fill="var(--ink)">contas</text><rect x="395" y="30" width="70" height="30" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="430.0" y="49.5" text-anchor="middle" class="mono" font-size="13" fill="var(--ink)">agua</text><rect x="465" y="30" width="70" height="30" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="500.0" y="49.5" text-anchor="middle" class="mono" font-size="13" fill="var(--ink)">luz</text><rect x="535" y="30" width="70" height="30" rx="4" fill="var(--err-bg)" stroke="var(--err)" stroke-width="2.5"/><text x="570.0" y="49.5" text-anchor="middle" class="mono" font-size="13" fill="var(--ink)">2025</text><rect x="605" y="30" width="70" height="30" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="640.0" y="49.5" text-anchor="middle" class="mono" font-size="13" fill="var(--ink)">musica</text><rect x="400" y="95" width="260" height="40" rx="4" fill="var(--err-bg)" stroke="var(--err)" stroke-width="2.5"/><text x="530.0" y="119.5" text-anchor="middle" font-size="12" fill="var(--ink)">nada diz que 2025 está dentro de luz</text><line x1="530" y1="95" x2="575" y2="62" stroke="var(--err)" stroke-width="2" marker-end="url(#m2e)"/></svg></figure>
+</section>
+<section style="--c:var(--purple)"><div class="rot"><i>3</i>Por que quebra</div><h2>A fila tem um "depois", a pasta tem vários "dentro"</h2>
+<p>Lista, pilha, fila e vetor põem um elemento depois do outro. Cada elemento tem um único "próximo". Uma pasta tem <b>várias</b> subpastas, e cada uma pode ter as suas. A relação "está dentro de" não cabe em "vem depois de". Você precisa que o próprio dado guarde para onde ele se ramifica.</p>
+</section>
+<section style="--c:var(--green)"><div class="rot"><i>4</i>O nome</div><h2>Árvore, nó, raiz, folha e altura</h2>
+<p>A <b>árvore</b> é uma estrutura em que cada elemento tem um único elemento acima, menos o primeiro, e pode ter vários abaixo (TENENBAUM; LANGSAM; AUGENSTEIN, 1995, cap. 5). Cada elemento é um <b>nó</b>. O do topo é a <b>raiz</b> (<code>casa</code>). Os ligados logo abaixo de um nó são os seus <b>filhos</b>, e ele é o <b>pai</b>. Quem não tem filhos é <b>folha</b>. A <b>profundidade</b> de um nó é o número de arestas até a raiz, e a <b>altura</b> é o número de arestas do caminho mais longo dele até uma folha (FEOFILOFF, 2009).</p><div class="chave"><b>Ideia-chave:</b> uma árvore é um nó com zero ou mais árvores penduradas embaixo. Cada filho é a raiz de uma árvore menor.</div>
+</section>
+<section style="--c:var(--teal)"><div class="rot"><i>5</i>Como se resolve</div><h2>Cada nó aponta para os seus filhos</h2>
+<p>O nó vira uma <code>struct</code> com o nome e um vetor de ponteiros para os filhos. Cada peça tira uma parte do problema. O vetor de ponteiros guarda "quem está dentro de quem". A recursão trata cada filho como uma árvore menor, e por isso a <code>altura</code> é 1 mais a maior altura dos filhos. O <code>malloc</code> cria cada nó, e o <code>free</code> vem <b>depois</b> dos filhos, porque é o nó que guarda os endereços deles (CELES; RANGEL, 2002).</p><figure><svg viewBox="0 0 720 300" role="img" aria-label="Árvore das pastas com folhas em verde e altura 3"><defs><marker id="m3l" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--line2)"/></marker><marker id="m3o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--out)"/></marker><marker id="m3b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--back)"/></marker><marker id="m3e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--err)"/></marker><marker id="m3g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--ok)"/></marker></defs><line x1="360" y1="40" x2="150" y2="110" stroke="var(--line2)" stroke-width="1.8"/><line x1="360" y1="40" x2="360" y2="110" stroke="var(--line2)" stroke-width="1.8"/><line x1="360" y1="40" x2="570" y2="110" stroke="var(--line2)" stroke-width="1.8"/><line x1="150" y1="110" x2="90" y2="180" stroke="var(--line2)" stroke-width="1.8"/><line x1="150" y1="110" x2="210" y2="180" stroke="var(--line2)" stroke-width="1.8"/><line x1="360" y1="110" x2="300" y2="180" stroke="var(--line2)" stroke-width="1.8"/><line x1="360" y1="110" x2="420" y2="180" stroke="var(--line2)" stroke-width="1.8"/><line x1="420" y1="180" x2="420" y2="250" stroke="var(--line2)" stroke-width="1.8"/><rect x="328.0" y="26.0" width="64" height="28" rx="4" fill="var(--subtle)" stroke="var(--out)" stroke-width="3"/><text x="360.0" y="44.5" text-anchor="middle" class="mono" font-size="12" fill="var(--ink)">casa</text><rect x="118.0" y="96.0" width="64" height="28" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="150.0" y="114.5" text-anchor="middle" class="mono" font-size="12" fill="var(--ink)">fotos</text><rect x="328.0" y="96.0" width="64" height="28" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="360.0" y="114.5" text-anchor="middle" class="mono" font-size="12" fill="var(--ink)">contas</text><rect x="538.0" y="96.0" width="64" height="28" rx="4" fill="var(--ok-bg)" stroke="var(--ok)" stroke-width="2.5"/><text x="570.0" y="114.5" text-anchor="middle" class="mono" font-size="12" fill="var(--ink)">musica</text><rect x="58.0" y="166.0" width="64" height="28" rx="4" fill="var(--ok-bg)" stroke="var(--ok)" stroke-width="2.5"/><text x="90.0" y="184.5" text-anchor="middle" class="mono" font-size="12" fill="var(--ink)">praia</text><rect x="178.0" y="166.0" width="64" height="28" rx="4" fill="var(--ok-bg)" stroke="var(--ok)" stroke-width="2.5"/><text x="210.0" y="184.5" text-anchor="middle" class="mono" font-size="12" fill="var(--ink)">natal</text><rect x="268.0" y="166.0" width="64" height="28" rx="4" fill="var(--ok-bg)" stroke="var(--ok)" stroke-width="2.5"/><text x="300.0" y="184.5" text-anchor="middle" class="mono" font-size="12" fill="var(--ink)">agua</text><rect x="388.0" y="166.0" width="64" height="28" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="420.0" y="184.5" text-anchor="middle" class="mono" font-size="12" fill="var(--ink)">luz</text><rect x="388.0" y="236.0" width="64" height="28" rx="4" fill="var(--ok-bg)" stroke="var(--ok)" stroke-width="2.5"/><text x="420.0" y="254.5" text-anchor="middle" class="mono" font-size="12" fill="var(--ink)">2025</text><text x="470" y="254" text-anchor="start" font-size="12" fill="var(--ink)">altura 3: casa, contas, luz, 2025</text><text x="40" y="40" text-anchor="start" font-size="12" fill="var(--ink)">nível 0</text><text x="40" y="110" text-anchor="start" font-size="12" fill="var(--ink)">nível 1</text><text x="40" y="180" text-anchor="start" font-size="12" fill="var(--ink)">nível 2</text></svg></figure><pre><code>#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+#include &lt;string.h&gt;
+
+#define MAX_FILHOS 4
+
+typedef struct No {
+    char nome[16];
+    struct No *filhos[MAX_FILHOS];
+    int qtd;
+} No;
+
+No *novo(const char *nome) {
+    No *n = malloc(sizeof(No));
+    if (n == NULL) exit(1);
+    strcpy(n-&gt;nome, nome);
+    n-&gt;qtd = 0;
+    return n;
+}
+
+No *adiciona(No *pai, const char *nome) {
+    No *filho = novo(nome);
+    pai-&gt;filhos[pai-&gt;qtd++] = filho;
+    return filho;
+}
+
+int altura(const No *n) {
+    int maior = -1;
+    for (int i = 0; i &lt; n-&gt;qtd; i++) {
+        int h = altura(n-&gt;filhos[i]);
+        if (h &gt; maior) maior = h;
+    }
+    return maior + 1; // folha: -1 + 1 = 0
+}
+
+void libera(No *n) {
+    for (int i = 0; i &lt; n-&gt;qtd; i++) libera(n-&gt;filhos[i]); // filhos primeiro
+    free(n);
+}
+
+int main(void) {
+    No *casa = novo("casa");
+    No *contas = adiciona(casa, "contas");
+    No *luz = adiciona(contas, "luz");
+    adiciona(luz, "2025");
+    printf("Altura: %d\n", altura(casa));
+    libera(casa);
+    return 0;
+}
+// Saída: Altura: 3</code></pre>
+</section>
+<section style="--c:var(--purple)"><div class="rot"><i>T</i>Termos</div>
+<dl class="termos"><dt>árvore</dt><dd>estrutura em que cada elemento tem um pai e vários filhos, menos a raiz.</dd><dt>nó</dt><dd>cada elemento da árvore. <span class="evite">Evite: "elemento", "item" (em árvore, diga nó)</span></dd><dt>raiz</dt><dd>o nó do topo, o único sem pai.</dd><dt>folha</dt><dd>nó sem filhos. <span class="evite">Evite: "nó final"</span></dd><dt>profundidade</dt><dd>número de arestas entre o nó e a raiz. <span class="evite">Evite: "nível" misturado com altura</span></dd><dt>altura</dt><dd>número de arestas do caminho mais longo entre o nó e uma folha; a folha tem altura 0. <span class="evite">Evite: contar nós em vez de arestas</span></dd></dl></section>
+<section style="--c:var(--amber)"><div class="rot"><i>?</i>Confira</div>
+<div class="check"><p>1. Uma árvore tem a raiz <code>A</code> com filhos <code>B</code>, <code>C</code> e <code>D</code>. <code>C</code> tem o filho <code>E</code>, e <code>E</code> tem o filho <code>F</code>. Qual a altura da árvore?</p>
+<button>2</button><button data-certo>3</button><button>4</button>
+<div class="porque">O caminho mais longo é <code>A</code>, <code>C</code>, <code>E</code>, <code>F</code>: 3 arestas. Quem responde 4 conta nós, e quem responde 2 parou em <code>E</code>.</div></div>
+<div class="check"><p>2. Na mesma árvore, quantas são as folhas?</p>
+<button>2</button><button data-certo>3</button><button>6</button>
+<div class="porque">As folhas são <code>B</code>, <code>D</code> e <code>F</code>. <code>A</code>, <code>C</code> e <code>E</code> têm filhos.</div></div>
+<div class="check"><p>3. Uma árvore tem raiz, um filho e um neto, todos criados com <code>malloc</code>. Qual a ordem certa dos <code>free</code>?</p>
+<button>raiz, filho, neto</button><button data-certo>neto, filho, raiz</button><button>a ordem não importa</button>
+<div class="porque">O pai guarda o endereço do filho. Se a raiz sai primeiro, o endereço do filho se perde (vazamento) ou é lido de memória já devolvida.</div></div>
+<div class="check"><p>4. Qual a altura de uma árvore com um nó só, contando arestas?</p>
+<button data-certo>0</button><button>1</button><button>-1</button>
+<div class="porque">Não há aresta nenhuma, então a altura é 0. O -1 é da árvore vazia.</div></div>
+</section>
+<section style="--c:var(--sandc)"><div class="rot"><i>F</i>Fontes</div>
+<ul class="fontes"><li class="proxima">FEOFILOFF, 2009 (árvores e recursão).</li><li>TENENBAUM; LANGSAM; AUGENSTEIN, 1995, cap. 5.</li><li>CELES; RANGEL, 2002 (liberação de árvores).</li></ul></section>
+</main>
+<script src="aula.js"></script>
+</body>
+</html>

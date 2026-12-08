@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>0055 · calloc e realloc · Aula</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Oxanium:wght@600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="aula.css">
+</head>
+<body>
+<main>
+<nav class="volta"><a href="../index.html#conteudo/07-memoria-dinamica#0055--calloc-e-realloc">← Assunto 0055 no guia</a></nav>
+<h1>calloc e realloc: bloco zerado e bloco que cresce</h1>
+<p class="promessa">Ao final você sabe zerar um bloco na criação e fazê-lo crescer sem perder os dados nem o endereço dele.</p>
+
+<figure><svg viewBox="0 0 720 110" role="img" aria-label="Mapa: calloc entrega o bloco zerado no heap e realloc muda o tamanho e devolve o endereço novo"><defs><marker id="mout" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="var(--out)"/></marker><marker id="mback" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="var(--back)"/></marker><marker id="merr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="var(--err)"/></marker><marker id="mn" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="var(--muted)"/></marker></defs><rect x="10" y="23" width="112" height="64" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="66.0" y="60.0" text-anchor="middle">Programa</text><line x1="124" y1="55" x2="154" y2="55" stroke="var(--out)" stroke-width="2" marker-end="url(#mout)"/><rect x="156" y="23" width="112" height="64" rx="4" fill="var(--subtle)" stroke="var(--out)" stroke-width="2.8"/><text x="212.0" y="52.0" text-anchor="middle" font-weight="600">calloc</text><text x="212.0" y="68.0" text-anchor="middle" font-weight="600">(bloco zerado)</text><line x1="270" y1="55" x2="300" y2="55" stroke="var(--out)" stroke-width="2" marker-end="url(#mout)"/><rect x="302" y="23" width="112" height="64" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="358.0" y="60.0" text-anchor="middle">Heap</text><line x1="416" y1="55" x2="446" y2="55" stroke="var(--out)" stroke-width="2" marker-end="url(#mout)"/><rect x="448" y="23" width="112" height="64" rx="4" fill="var(--subtle)" stroke="var(--out)" stroke-width="2.8"/><text x="504.0" y="52.0" text-anchor="middle" font-weight="600">realloc</text><text x="504.0" y="68.0" text-anchor="middle" font-weight="600">(cresce o bloco)</text><line x1="562" y1="55" x2="592" y2="55" stroke="var(--out)" stroke-width="2" marker-end="url(#mout)"/><rect x="594" y="23" width="112" height="64" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="650.0" y="52.0" text-anchor="middle">Ponteiro</text><text x="650.0" y="68.0" text-anchor="middle">atualizado</text></svg></figure>
+<section style="--c:var(--blue)"><div class="rot"><i>1</i>Cenário</div><h2>A vaquinha do churrasco</h2>
+<p>Você abriu uma vaquinha e os Pix vão chegando: R$ 50, R$ 120, R$ 35. Você não sabe quantos serão. Só descobre o total no fim.</p>
+</section>
+<section style="--c:var(--amber)"><div class="rot"><i>2</i>O que quebra</div><h2>O vetor enche no terceiro Pix</h2>
+<p>Você pediu um bloco para 2 valores com <code>malloc</code>. Entram o 50 e o 120. O 35 não tem lugar, e escrever na posição 2 grava fora do bloco. Fora isso, se você tivesse pedido o bloco com <code>malloc</code> e fosse somar sem preencher, leria lixo.</p><figure><svg viewBox="0 0 720 200" role="img" aria-label="Vaquinha com capacidade 2: o terceiro Pix não tem lugar"><defs><marker id="mout" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="var(--out)"/></marker><marker id="mback" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="var(--back)"/></marker><marker id="merr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="var(--err)"/></marker><marker id="mn" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="var(--muted)"/></marker></defs><rect x="20" y="30" width="100" height="50" rx="4" fill="var(--subtle)" stroke="var(--back)" stroke-width="2"/><text x="70.0" y="60.0" text-anchor="middle" class="mono">R$ 50</text><rect x="120" y="30" width="100" height="50" rx="4" fill="var(--subtle)" stroke="var(--back)" stroke-width="2"/><text x="170.0" y="60.0" text-anchor="middle" class="mono">R$ 120</text><rect x="220" y="30" width="100" height="50" rx="4" fill="var(--subtle)" stroke="var(--err)" stroke-width="2"/><text x="270.0" y="60.0" text-anchor="middle" class="mono">R$ 35</text><text x="270" y="115" text-anchor="middle" fill="var(--err)">sem lugar</text><text x="20" y="155" text-anchor="start" fill="var(--muted)">capacidade 2, quantidade 2: o bloco não cresce sozinho</text></svg></figure>
+</section>
+<section style="--c:var(--purple)"><div class="rot"><i>3</i>Por que quebra</div><h2>O bloco tem tamanho fixo depois de pedido</h2>
+<p>O <code>malloc</code> pede um tamanho certo, mas o tamanho precisa ser conhecido na hora do pedido. O bloco não cresce sozinho: quem decide crescer é você. E o <code>malloc</code> não zera, então quando o zero inicial importa (contadores, placares) você teria de escrever um laço só para limpar.</p>
+</section>
+<section style="--c:var(--green)"><div class="rot"><i>4</i>O nome</div><h2>O nome: calloc, realloc, capacidade</h2>
+<p><b><code>calloc</code></b> recebe a quantidade e o tamanho de cada item e entrega o bloco zerado (BACKES, 2013, cap. 11). <b><code>realloc(p, novo)</code></b> muda o tamanho de um bloco do heap e preserva o conteúdo até o menor dos dois tamanhos. Se não há espaço no lugar, ele aloca um bloco novo, copia, libera o antigo e devolve o <b>endereço novo</b>. Se falhar, devolve <code>NULL</code> e deixa o bloco antigo intacto (BACKES, 2013, cap. 11).</p><p>A <b>quantidade</b> diz quantos elementos você usou. A <b>capacidade</b> diz quantos cabem no bloco.</p><div class="chave"><b>Ideia-chave:</b> depois de um <code>realloc</code> o endereço pode mudar, e o resultado nunca vai direto para o único ponteiro que você tem. Guarde num temporário, confira e só então copie (CELES; RANGEL, 2002).</div>
+</section>
+<section style="--c:var(--teal)"><div class="rot"><i>5</i>Como se resolve</div><h2>Temporário, capacidade e dobra</h2>
+<p>O <code>calloc</code> remove o lixo inicial. O ponteiro temporário remove a perda do bloco quando o <code>realloc</code> falha. O par quantidade e capacidade remove o <code>realloc</code> a cada Pix: ele só roda quando a quantidade alcança a capacidade. Dobrar a capacidade deixa os <code>realloc</code> raros: de 1 a 1024 são 10 dobras.</p><pre>int capacidade = 2, quantidade = 0;
+int *pix = malloc(capacidade * sizeof *pix);
+// ... para cada Pix recebido:
+if (quantidade == capacidade) {
+    int *maior = realloc(pix, 2 * capacidade * sizeof *pix);
+    if (maior == NULL) {
+        free(pix);          // o bloco antigo ainda vale
+        return 1;
+    }
+    pix = maior;            // só agora troca o ponteiro
+    capacidade *= 2;
+}
+pix[quantidade++] = valor;</pre><figure><svg viewBox="0 0 720 220" role="img" aria-label="O realloc move o bloco de capacidade 2 para um bloco novo de capacidade 4 e devolve o endereço novo"><defs><marker id="mout" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="var(--out)"/></marker><marker id="mback" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="var(--back)"/></marker><marker id="merr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="var(--err)"/></marker><marker id="mn" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="var(--muted)"/></marker></defs><text x="20" y="21" text-anchor="start" fill="var(--muted)">antes: pix = 0x1000, capacidade 2</text><rect x="20" y="28" width="80" height="44" rx="4" fill="var(--subtle)" stroke="var(--back)" stroke-width="2"/><text x="60.0" y="55.0" text-anchor="middle" class="mono">50</text><rect x="100" y="28" width="80" height="44" rx="4" fill="var(--subtle)" stroke="var(--back)" stroke-width="2"/><text x="140.0" y="55.0" text-anchor="middle" class="mono">120</text><text x="20" y="117" text-anchor="start" fill="var(--muted)">depois: maior = 0x2000, capacidade 4</text><rect x="20" y="124" width="80" height="44" rx="4" fill="var(--subtle)" stroke="var(--back)" stroke-width="2"/><text x="60.0" y="151.0" text-anchor="middle" class="mono">50</text><rect x="100" y="124" width="80" height="44" rx="4" fill="var(--subtle)" stroke="var(--back)" stroke-width="2"/><text x="140.0" y="151.0" text-anchor="middle" class="mono">120</text><rect x="180" y="124" width="80" height="44" rx="4" fill="var(--subtle)" stroke="var(--back)" stroke-width="2"/><text x="220.0" y="151.0" text-anchor="middle" class="mono">35</text><rect x="260" y="124" width="80" height="44" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="300.0" y="151.0" text-anchor="middle" class="mono">lixo</text><line x1="140" y1="74" x2="140" y2="120" stroke="var(--out)" stroke-width="2" marker-end="url(#mout)"/><text x="300" y="57" text-anchor="start" fill="var(--muted)">copia o conteúdo, libera o bloco de 0x1000</text><text x="20" y="201" text-anchor="start" class="mono" fill="var(--muted)">pix = maior;  capacidade = nova;</text></svg></figure>
+</section>
+
+<section style="--c:var(--purple)"><div class="rot"><i>T</i>Termos</div>
+<dl class="termos"><dt><code>calloc</code></dt><dd>pede um bloco de itens e entrega todos os bytes valendo 0.</dd><dt><code>realloc</code></dt><dd>muda o tamanho de um bloco do heap, preservando o conteúdo, e devolve o endereço (talvez novo).</dd><dt>quantidade</dt><dd>quantos elementos do vetor estão em uso.</dd><dt>capacidade</dt><dd>quantos elementos cabem no bloco. <span class="evite">Evite: "tamanho" sem dizer qual.</span></dd><dt>ponteiro solto (<i>dangling pointer</i>)</dt><dd>ponteiro que aponta para memória já devolvida, como o endereço velho depois de um <code>realloc</code> que moveu o bloco.</dd><dt>ponteiro temporário</dt><dd>variável que recebe o resultado do <code>realloc</code> até ele ser conferido.</dd></dl></section>
+
+<section style="--c:var(--amber)"><div class="rot"><i>?</i>Confira</div>
+<div class="check"><p>1. Depois de <code>int *c = calloc(4, sizeof(int));</code>, quanto vale <code>c[3]</code>?</p>
+<button>Lixo</button><button data-certo>0</button><button>4</button>
+<div class="porque">O <code>calloc</code> zera o bloco. Com <code>malloc</code> seria lixo.</div></div>
+<div class="check"><p>2. <code>p = realloc(p, 400);</code> falha por falta de memória. O que acontece?</p>
+<button data-certo><code>p</code> vira <code>NULL</code> e o bloco antigo vaza</button><button><code>p</code> continua válido e intacto</button><button>O programa para sozinho</button>
+<div class="porque">O <code>realloc</code> devolve <code>NULL</code> e o bloco antigo fica no heap sem dono. Use um temporário.</div></div>
+<div class="check"><p>3. O vetor começa com capacidade 1 e dobra ao encher. Quantos <code>realloc</code> até guardar 9 elementos?</p>
+<button>3</button><button data-certo>4</button><button>8</button>
+<div class="porque">A capacidade vai 1, 2, 4, 8 e 16. O 2º, o 3º, o 5º e o 9º elemento acham o bloco cheio.</div></div>
+</section>
+
+<section style="--c:var(--sandc)"><div class="rot"><i>F</i>Fontes</div>
+<ul class="fontes"><li class="proxima">BACKES, A. <i>Linguagem C: completa e descomplicada</i>. Elsevier, 2013. Cap. 11.</li><li>CELES, W.; RANGEL, J. L. <i>Apostila de estruturas de dados</i>. PUC-Rio, 2002.</li><li>LINUX MAN-PAGES PROJECT. <i>malloc(3)</i>.</li></ul></section>
+</main>
+<script src="aula.js"></script>
+</body>
+</html>

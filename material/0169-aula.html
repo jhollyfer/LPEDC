@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>0169 · Juntando tudo: passos e bytes conferidos · Aula</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Oxanium:wght@600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="aula.css">
+</head>
+<body>
+<main>
+<nav class="volta"><a href="../index.html#conteudo/26-analise-formal#0169--juntando-tudo-passos-e-bytes-conferidos">← Assunto 0169 no guia</a></nav>
+<h1>Conferir uma ficha de complexidade com contadores</h1>
+<p class="promessa">Você vai conferir o tempo e o espaço de cinco funções comparando fórmula, contadores e a razão ao dobrar n.</p>
+
+<figure><svg viewBox="0 0 720 130" role="img" aria-label="Mapa: ficha de complexidade, ler o código, instrumentar, medir, dobrar n"><defs><marker id="a-line-10" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker><marker id="a-out-10" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--out)"/></marker><marker id="a-back-10" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--back)"/></marker><marker id="a-err-10" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--err)"/></marker><marker id="a-ok-10" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--ok)"/></marker></defs><rect x="10" y="40" width="120" height="50" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="70.0" y="61.5" text-anchor="middle" fill="var(--ink)" font-size="13"><tspan x="70.0" dy="0">ficha</tspan><tspan x="70.0" dy="16">(promessa)</tspan></text><line x1="130" y1="65" x2="165" y2="65" stroke="var(--muted)" stroke-width="2" marker-end="url(#a-line-10)"/><rect x="165" y="40" width="115" height="50" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="222.5" y="61.5" text-anchor="middle" fill="var(--ink)" font-size="13"><tspan x="222.5" dy="0">ler o código</tspan><tspan x="222.5" dy="16">(0167, 0168)</tspan></text><line x1="280" y1="65" x2="315" y2="65" stroke="var(--muted)" stroke-width="2" marker-end="url(#a-line-10)"/><rect x="315" y="40" width="115" height="50" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="372.5" y="61.5" text-anchor="middle" fill="var(--ink)" font-size="13"><tspan x="372.5" dy="0">instrumentar</tspan><tspan x="372.5" dy="16">contadores</tspan></text><line x1="430" y1="65" x2="465" y2="65" stroke="var(--muted)" stroke-width="2" marker-end="url(#a-line-10)"/><rect x="465" y="40" width="115" height="50" rx="4" fill="var(--subtle)" stroke="var(--out)" stroke-width="3.5"/><text x="522.5" y="61.5" text-anchor="middle" fill="var(--ink)" font-size="13"><tspan x="522.5" dy="0">medir e</tspan><tspan x="522.5" dy="16">comparar</tspan></text><line x1="580" y1="65" x2="610" y2="65" stroke="var(--muted)" stroke-width="2" marker-end="url(#a-line-10)"/><rect x="610" y="40" width="100" height="50" rx="4" fill="var(--subtle)" stroke="var(--out)" stroke-width="1.5"/><text x="660.0" y="61.9" text-anchor="middle" fill="var(--ink)" font-size="11"><tspan x="660.0" dy="0">dobrar n</tspan><tspan x="660.0" dy="14">razão f(2n)/f(n)</tspan></text></svg><figcaption>Fórmula exata primeiro, classe depois.</figcaption></figure>
+<section style="--c:var(--blue)"><div class="rot"><i>1</i>Cenário</div><h2>A ficha do fornecedor</h2>
+<p>O fornecedor do caixa de uma loja de material de construção entregou cinco funções sobre o vetor de preços, em centavos. Cada uma veio com uma <b>ficha de complexidade</b>: tempo e espaço extra, cada um com sua classe Θ e o caso (ZIVIANI, 2010, cap. 1). A ficha é uma promessa.</p>
+</section>
+<section style="--c:var(--amber)"><div class="rot"><i>2</i>O que quebra</div><h2>Confiar na ficha custa caro</h2>
+<p>Uma função diz Θ(n) e é Θ(n²) porque um laço escondido testa pares. Outra diz Θ(1) de espaço, mas é recursiva e empilha 2049 quadros com <code>n = 2048</code>. Ler a ficha não mostra isso. E a busca binária que acha o preço do meio faz 1 passo, que não desmente o Θ(log n) do pior caso.</p>
+</section>
+<section style="--c:var(--purple)"><div class="rot"><i>3</i>Por que quebra</div><h2>Classe sem número esconde erro</h2>
+<p>Uma fórmula errada pode ter a classe certa. Se a conta é <code>n(n-1)/2</code> e você escreveu <code>n²/2</code>, a classe Θ(n²) bate e o erro passa. E a medida só vale para a entrada testada: o pior caso da busca exige um preço que não está no vetor.</p>
+</section>
+<section style="--c:var(--green)"><div class="rot"><i>4</i>O nome</div><h2>O nome: instrumentar</h2>
+<p><b>Instrumentar</b> é acrescentar contadores ao código que registram o trabalho feito: <code>custo_passos</code> no laço mais interno, <code>custo_bytes</code> a cada <code>malloc</code> e <code>custo_prof_max</code> para o maior número de quadros vivos. Em cada função, o passo é a operação que domina o custo. A razão <code>f(2n)/f(n)</code> é a versão prática do Θ (FEOFILOFF, 2009).</p><div class="chave"><b>Ideia-chave:</b> compare o número exato com a fórmula antes de olhar a classe, e diga qual caso a entrada representa.</div>
+</section>
+<section style="--c:var(--teal)"><div class="rot"><i>5</i>Como se resolve</div><h2>Como se resolve: ler, contar, medir, dobrar</h2>
+<p>Ler dá duas fórmulas por função (somatórios do 0167, espaço do 0168). O contador mede os passos e a pilha em quadros, porque o <code>custo_bytes</code> só vê o heap e ferramentas como o AddressSanitizer mudam o tamanho dos quadros. Dobrar <code>n</code>: Θ(n) multiplica por 2, Θ(n²) por 4, Θ(n log n) um pouco acima de 2, Θ(log n) soma 1 (CORMEN et al., 2024, apêndice A).</p><figure><svg viewBox="0 0 720 145" role="img" aria-label="Fluxo de conferência: primeiro a fórmula exata, depois a razão ao dobrar n"><defs><marker id="a-line-12" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker><marker id="a-out-12" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--out)"/></marker><marker id="a-back-12" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--back)"/></marker><marker id="a-err-12" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--err)"/></marker><marker id="a-ok-12" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--ok)"/></marker></defs><rect x="10" y="10" width="170" height="40" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="95.0" y="26.6" text-anchor="middle" fill="var(--ink)" font-size="13"><tspan x="95.0" dy="0">A medida bate</tspan><tspan x="95.0" dy="16">com a fórmula?</tspan></text><line x1="180" y1="30" x2="230" y2="30" stroke="var(--ok)" stroke-width="2" marker-end="url(#a-ok-12)"/><text x="205" y="22" text-anchor="middle" fill="var(--ok)" font-size="13"><tspan x="205" dy="0">sim</tspan></text><rect x="230" y="10" width="170" height="40" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="315.0" y="26.6" text-anchor="middle" fill="var(--ink)" font-size="13"><tspan x="315.0" dy="0">Dobrar n: razão</tspan><tspan x="315.0" dy="16">bate com a classe?</tspan></text><line x1="400" y1="30" x2="450" y2="30" stroke="var(--ok)" stroke-width="2" marker-end="url(#a-ok-12)"/><text x="425" y="22" text-anchor="middle" fill="var(--ok)" font-size="13"><tspan x="425" dy="0">sim</tspan></text><rect x="450" y="10" width="150" height="40" rx="4" fill="var(--ok-bg)" stroke="var(--ok)" stroke-width="2"/><text x="525.0" y="34.5" text-anchor="middle" fill="var(--ink)" font-size="13"><tspan x="525.0" dy="0">ficha confere</tspan></text><line x1="95" y1="50" x2="95" y2="90" stroke="var(--err)" stroke-width="2" marker-end="url(#a-err-12)"/><text x="105" y="76" text-anchor="start" fill="var(--err)" font-size="13"><tspan x="105" dy="0">não</tspan></text><rect x="10" y="90" width="170" height="40" rx="4" fill="var(--err-bg)" stroke="var(--err)" stroke-width="2"/><text x="95.0" y="106.5" text-anchor="middle" fill="var(--ink)" font-size="13"><tspan x="95.0" dy="0">corrigir fórmula</tspan><tspan x="95.0" dy="16">ou código</tspan></text><line x1="315" y1="50" x2="315" y2="90" stroke="var(--err)" stroke-width="2" marker-end="url(#a-err-12)"/><text x="325" y="76" text-anchor="start" fill="var(--err)" font-size="13"><tspan x="325" dy="0">não</tspan></text><rect x="230" y="90" width="170" height="40" rx="4" fill="var(--err-bg)" stroke="var(--err)" stroke-width="2"/><text x="315.0" y="106.5" text-anchor="middle" fill="var(--ink)" font-size="13"><tspan x="315.0" dy="0">a ficha está</tspan><tspan x="315.0" dy="16">errada</tspan></text></svg></figure><pre>long custo_passos = 0;
+
+long soma(const long v[], int n) {
+    long s = 0;
+    for (int i = 0; i &lt; n; i++) {
+        s += v[i];
+        custo_passos++;          // um passo: um elemento somado
+    }
+    return s;
+}</pre>
+</section>
+<section style="--c:var(--purple)"><div class="rot"><i>T</i>Termos</div>
+<dl class="termos"><dt>ficha de complexidade</dt><dd>tempo e espaço extra de uma função, com classe Θ e o caso a que se refere.</dd><dt>instrumentar</dt><dd>acrescentar contadores ao código para medir o trabalho feito.</dd><dt>passo</dt><dd>a operação que domina o custo, definida função a função.</dd><dt>razão f(2n)/f(n)</dt><dd>quanto o custo multiplica ao dobrar a entrada: 2 em Θ(n), 4 em Θ(n²).</dd><dt>quadro vivo</dt><dd>chamada de função ainda aberta; o maior número deles é a profundidade máxima.</dd><dt>heap</dt><dd>memória do malloc, a única que custo_bytes mede. <span class="evite">Evite: dizer que mede "toda a memória".</span></dd></dl></section>
+<section style="--c:var(--amber)"><div class="rot"><i>?</i>Confira</div>
+<div class="check"><p>Uma função mede 12.500 passos com n = 500 e 50.000 com n = 1000. Qual a classe provável?</p>
+<button>Θ(n)</button><button data-certo>Θ(n²)</button><button>Θ(log n)</button>
+<div class="porque">A razão é 4, o comportamento de n². Confirme também a fórmula exata.</div></div>
+<div class="check"><p>Por que custo_bytes não mede a recursão funda?</p>
+<button data-certo>Porque soma só os bytes do malloc, e os quadros ficam na pilha</button><button>Porque a recursão não usa memória</button><button>Porque mede em bits</button>
+<div class="porque">Só o heap passa pelo contador. Por isso o módulo conta quadros vivos.</div></div>
+<div class="check"><p>A busca binária achou o preço do meio em 1 passo. Isso desmente o Θ(log n)?</p>
+<button>Sim, a ficha está errada</button><button data-certo>Não: é o melhor caso, e a ficha fala do pior</button><button>Sim, porque 1 é menor que log n</button>
+<div class="porque">O pior caso só se confere com uma entrada que o represente, como um preço que não está no vetor.</div></div>
+</section>
+<section style="--c:var(--sandc)"><div class="rot"><i>F</i>Fontes</div>
+<ul class="fontes"><li class="proxima">ZIVIANI, N. <i>Projeto de algoritmos</i>. 2010, cap. 1.</li><li>CORMEN, T. H. et al. <i>Algoritmos: teoria e prática</i>. 2024, apêndice A.</li><li>FEOFILOFF, P. <i>Análise de algoritmos</i>. 2009.</li></ul></section>
+</main>
+<script src="aula.js"></script>
+</body>
+</html>

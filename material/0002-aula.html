@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>0002 · Variáveis · Aula</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Oxanium:wght@600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="aula.css">
+</head>
+<body>
+<main>
+<nav class="volta"><a href="../index.html#conteudo/01-fundamentos#0002--variáveis">← Assunto 0002 no guia</a></nav>
+<h1>Variáveis: um nome para um pedaço da memória</h1>
+<p class="promessa">No fim você explica o que são nome, tipo, valor e endereço de uma variável e o que acontece quando ela não é inicializada.</p>
+
+<figure><svg viewBox="0 0 720 94" role="img" aria-label="Uma variável liga o nome, o tipo e o valor ao lugar na memória"><defs><marker id="m4o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--out)"/></marker><marker id="m4b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--back)"/></marker><marker id="m4e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--err)"/></marker><marker id="m4n" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--line2)"/></marker></defs><rect x="10.0" y="12" width="109.6" height="70" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="64.8" y="41.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">código</text><text class="mono" x="64.8" y="61.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">int idade = 25;</text><line x1="122.6" y1="47.0" x2="154.6" y2="47.0" stroke="var(--out)" stroke-width="2" marker-end="url(#m4o)"/><rect x="157.6" y="12" width="109.6" height="70" rx="4" fill="var(--subtle)" stroke="var(--out)" stroke-width="2.8"/><text x="212.4" y="41.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">nome</text><text class="mono" x="212.4" y="61.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">idade</text><line x1="270.2" y1="47.0" x2="302.2" y2="47.0" stroke="var(--out)" stroke-width="2" marker-end="url(#m4o)"/><rect x="305.2" y="12" width="109.6" height="70" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="360.0" y="41.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">tipo</text><text class="mono" x="360.0" y="61.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">int, 4 bytes</text><line x1="417.8" y1="47.0" x2="449.8" y2="47.0" stroke="var(--out)" stroke-width="2" marker-end="url(#m4o)"/><rect x="452.8" y="12" width="109.6" height="70" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="507.6" y="41.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">memória</text><text class="mono" x="507.6" y="61.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">endereço + valor</text><line x1="565.4" y1="47.0" x2="597.4" y2="47.0" stroke="var(--back)" stroke-width="2" marker-end="url(#m4b)"/><rect x="600.4" y="12" width="109.6" height="70" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="655.2" y="41.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">printf</text><text class="mono" x="655.2" y="61.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">mostra 25</text></svg></figure>
+<section style="--c:var(--blue)"><div class="rot"><i>1</i>Cenário</div><h2>A ficha de matrícula</h2>
+<p>A recepcionista de uma academia preenche uma ficha com campos rotulados: idade, altura, peso e plano. Cada campo aceita um tipo de informação. Um mês depois, ela apaga o peso e escreve o novo.</p>
+<p>A ficha continua a mesma, só o conteúdo de um campo mudou. O programa precisa de algo parecido para guardar números enquanto trabalha.</p>
+</section>
+<section style="--c:var(--amber)"><div class="rot"><i>2</i>O que quebra</div><h2>O peso aparece como lixo</h2>
+<p>Você declara <code>double peso;</code> e logo mostra <code>peso</code> com <code>printf("%.1f", peso)</code>. Era para sair 72.5, mas sai <code>0.0</code> num dia e <code>-1.3e+38</code> no outro.</p>
+<p>Em outro teste, você escreve <code>peso = 72,5;</code> e o programa nem compila. E depois de <code>peso = 71.8;</code> o 72.5 não existe mais em lugar nenhum.</p>
+<figure><svg viewBox="0 0 720 94" role="img" aria-label="Variável sem valor guarda lixo; a atribuição troca o valor"><defs><marker id="m5o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--out)"/></marker><marker id="m5b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--back)"/></marker><marker id="m5e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--err)"/></marker><marker id="m5n" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--line2)"/></marker></defs><rect x="10.0" y="12" width="109.6" height="70" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="64.8" y="41.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">declara</text><text class="mono" x="64.8" y="61.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">double peso;</text><line x1="122.6" y1="47.0" x2="154.6" y2="47.0" stroke="var(--out)" stroke-width="2" marker-end="url(#m5o)"/><rect x="157.6" y="12" width="109.6" height="70" rx="4" fill="var(--err-bg)" stroke="var(--err)" stroke-width="2.4"/><text x="212.4" y="41.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">memória</text><text class="mono" x="212.4" y="61.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">8 bytes: lixo</text><line x1="270.2" y1="47.0" x2="302.2" y2="47.0" stroke="var(--err)" stroke-width="2" marker-end="url(#m5e)"/><rect x="305.2" y="12" width="109.6" height="70" rx="4" fill="var(--err-bg)" stroke="var(--err)" stroke-width="2.4"/><text x="360.0" y="41.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">printf</text><text class="mono" x="360.0" y="61.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">mostra lixo</text><line x1="417.8" y1="47.0" x2="449.8" y2="47.0" stroke="var(--line2)" stroke-width="2" marker-end="url(#m5n)"/><rect x="452.8" y="12" width="109.6" height="70" rx="4" fill="var(--subtle)" stroke="var(--out)" stroke-width="2.8"/><text x="507.6" y="41.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">atribui</text><text class="mono" x="507.6" y="61.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">peso = 71.8;</text><line x1="565.4" y1="47.0" x2="597.4" y2="47.0" stroke="var(--out)" stroke-width="2" marker-end="url(#m5o)"/><rect x="600.4" y="12" width="109.6" height="70" rx="4" fill="var(--sand-bg)" stroke="var(--back)" stroke-width="2"/><text x="655.2" y="41.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">memória</text><text class="mono" x="655.2" y="61.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">71.8</text></svg></figure></section>
+<section style="--c:var(--purple)"><div class="rot"><i>3</i>Por que quebra</div><h2>A memória não é zerada</h2>
+<p>Declarar só reserva bytes. Os bytes guardam o que o programa anterior deixou ali, e o C não limpa por você. Por isso o valor depende do dia.</p>
+<p>O ponto decimal é outra regra do C: a vírgula separa argumentos, então <code>72,5</code> não é um número. E atribuir não guarda histórico: o valor novo ocupa os mesmos bytes e apaga o antigo.</p>
+</section>
+<section style="--c:var(--green)"><div class="rot"><i>4</i>O nome</div><h2>Nome, tipo, valor e endereço</h2>
+<p>Uma <b>variável</b> é um lugar na memória com <b>nome</b>, <b>tipo</b> e <b>valor</b>, e o valor pode mudar durante a execução (DEITEL; DEITEL, 2011, cap. 2). O <b>tipo</b> diz quantos bytes ela ocupa e como ler esses bytes (BACKES, 2013). O <b>endereço</b> é o número do primeiro byte que o valor ocupa.</p>
+<p><b>Declarar</b> cria a variável. <b>Inicializar</b> dá o primeiro valor. <b>Atribuir</b> guarda um valor novo numa variável que já existe. O operador <b><code>sizeof</code></b> dá o tamanho em bytes (KERNIGHAN; RITCHIE, 1988, cap. 2).</p>
+<div class="chave"><b>Ideia-chave:</b> variável sem valor inicial guarda lixo. Declare e inicialize no mesmo comando.</div>
+</section>
+<section style="--c:var(--teal)"><div class="rot"><i>5</i>Como se resolve</div><h2>Declare com valor e atribua com <code>=</code></h2>
+<p>Cada peça remove uma parte do problema. O <b>tipo</b> remove a dúvida sobre como ler os bytes. A <b>inicialização</b> <code>= 72.5</code> remove o lixo. O <b>ponto</b> remove o erro de sintaxe. A <b>atribuição</b> troca o valor sem criar outra variável.</p>
+<figure><svg viewBox="0 0 720 94" role="img" aria-label="Declarar com valor, mostrar, atribuir e mostrar de novo"><defs><marker id="m6o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--out)"/></marker><marker id="m6b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--back)"/></marker><marker id="m6e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--err)"/></marker><marker id="m6n" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--line2)"/></marker></defs><rect x="10.0" y="12" width="146.5" height="70" rx="4" fill="var(--subtle)" stroke="var(--out)" stroke-width="2.8"/><text x="83.2" y="41.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">double peso = 72.5;</text><text class="mono" x="83.2" y="61.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">8 bytes</text><line x1="159.5" y1="47.0" x2="191.5" y2="47.0" stroke="var(--out)" stroke-width="2" marker-end="url(#m6o)"/><rect x="194.5" y="12" width="146.5" height="70" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="267.8" y="41.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">printf</text><text class="mono" x="267.8" y="61.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">72.5</text><line x1="344.0" y1="47.0" x2="376.0" y2="47.0" stroke="var(--back)" stroke-width="2" marker-end="url(#m6b)"/><rect x="379.0" y="12" width="146.5" height="70" rx="4" fill="var(--subtle)" stroke="var(--out)" stroke-width="2.8"/><text x="452.2" y="41.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">peso = 71.8;</text><text class="mono" x="452.2" y="61.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">troca</text><line x1="528.5" y1="47.0" x2="560.5" y2="47.0" stroke="var(--out)" stroke-width="2" marker-end="url(#m6o)"/><rect x="563.5" y="12" width="146.5" height="70" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="636.8" y="41.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">printf</text><text class="mono" x="636.8" y="61.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">71.8</text></svg></figure><pre>#include &lt;stdio.h&gt;
+
+int main(void) {
+    int idade = 25;
+    double peso = 72.5;
+
+    printf("Peso: %.1f kg\n", peso);
+    peso = 71.8; // um mês depois: o 72.5 some
+    printf("Peso novo: %.1f kg\n", peso);
+    printf("Bytes: %zu e %zu\n", sizeof idade, sizeof peso);
+    return 0;
+}
+</pre>
+<p>Saída: <code>Peso: 72.5 kg</code>, <code>Peso novo: 71.8 kg</code> e <code>Bytes: 4 e 8</code>. O <code>%zu</code> mostra o resultado do <code>sizeof</code>.</p>
+</section>
+
+<section style="--c:var(--purple)"><div class="rot"><i>T</i>Termos</div>
+<dl class="termos">
+<dt>variável</dt><dd>um lugar na memória com nome, tipo e valor; o valor pode mudar.</dd>
+<dt>tipo</dt><dd>diz quantos bytes a variável ocupa e como ler esses bytes.</dd>
+<dt>endereço</dt><dd>o número do primeiro byte que o valor ocupa; sai com <code>&amp;</code> e <code>%p</code>.</dd>
+<dt>declarar</dt><dd>criar a variável: <code>int idade;</code>.</dd>
+<dt>inicializar</dt><dd>dar o primeiro valor, na declaração: <code>int idade = 25;</code>.</dd>
+<dt>atribuir</dt><dd>guardar um valor novo, com <code>=</code>, numa variável que já existe. <span class="evite">Evite: "passar valor" ou "setar"</span></dd>
+<dt>sizeof</dt><dd>operador que dá o tamanho em bytes de um tipo ou variável.</dd>
+</dl></section>
+
+<section style="--c:var(--amber)"><div class="rot"><i>?</i>Confira</div>
+<div class="check"><p>Em <code>int caixas;</code> seguido de <code>printf("%d\n", caixas);</code>, o que sai?</p>
+<button>Sempre 0</button><button data-certo>Um valor imprevisível</button><button>Um erro de compilação</button>
+<div class="porque">A variável local sem valor guarda o que já estava na memória. Inicialize: <code>int caixas = 0;</code>.</div></div>
+<div class="check"><p><code>int preco = 5; preco = preco + 2; preco = 10;</code> Quanto vale <code>preco</code> no fim?</p>
+<button data-certo>10, e o 7 se perdeu</button><button>17</button><button>7</button>
+<div class="porque">A variável guarda um valor por vez. Cada atribuição apaga o anterior.</div></div>
+<div class="check"><p>Qual nome o C aceita?</p>
+<button><code>2via</code></button><button data-certo><code>valor_total</code></button><button><code>float</code></button>
+<div class="porque">Nome não começa com dígito e não pode ser palavra reservada como <code>float</code>.</div></div>
+</section>
+
+<section style="--c:var(--sandc)"><div class="rot"><i>F</i>Fontes</div>
+<ul class="fontes"><li class="proxima">DEITEL; DEITEL, 2011, cap. 2.</li><li>BACKES, 2013.</li><li>KERNIGHAN; RITCHIE, 1988, cap. 2.</li></ul></section>
+</main>
+<script src="aula.js"></script>
+</body>
+</html>
