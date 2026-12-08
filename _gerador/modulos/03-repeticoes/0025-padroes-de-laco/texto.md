@@ -141,3 +141,29 @@ Há **duas** caixas de leitura: "Ler temp", antes do losango, e "Ler a próxima
 temp", no fim do corpo, de onde sai a seta de volta:
 
 {{fluxograma}}
+
+{{confira}}
+
+1. As máximas são 12, 8 e 15, e o programa começa com `menor = 0`. Que valor ele mostra como menor?
+
+<details><summary>Resposta</summary>
+
+Mostra 0, um valor que ninguém digitou. Nenhuma máxima é menor que 0. O recorde deve começar no primeiro valor lido.
+
+</details>
+
+2. Com os valores 10 e 5, `int soma = 15, dias = 2;` e `double media = soma / dias;`. Que valor `media` guarda, e como corrigir?
+
+<details><summary>Resposta</summary>
+
+Guarda 7.0, porque a divisão é entre dois `int` e joga fora o 0,5. Corrija com `(double) soma / dias`, que dá `7.5`.
+
+</details>
+
+3. Para calcular o fatorial de 4 com um acumulador, qual é o valor inicial, e que resultado dá se ele for 0?
+
+<details><summary>Resposta</summary>
+
+O valor inicial é 1, e o resultado é 24. Começando em 0, todo produto dá 0.
+
+</details>

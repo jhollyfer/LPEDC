@@ -92,3 +92,43 @@ São dois losangos, cada um com sua seta de volta. A volta pequena fica
 que o laço de dentro recomeça:
 
 {{fluxograma}}
+
+{{confira}}
+
+1. Quantas vezes roda o corpo de dentro em `for (i = 1; i <= 3; i++) for (j = 1; j <= 4; j++)`?
+
+<details><summary>Resposta</summary>
+
+Roda 12 vezes, porque 3 × 4 = 12.
+
+</details>
+
+2. Quantos asteriscos saem no total?
+
+```c
+for (int i = 1; i <= 4; i++)
+    for (int j = 1; j <= i; j++)
+        printf("*");
+```
+
+<details><summary>Resposta</summary>
+
+Saem 10. O laço de dentro dá 1, 2, 3 e 4 voltas, e 1 + 2 + 3 + 4 = 10.
+
+</details>
+
+3. O que sai, se o `break` fica no laço de dentro?
+
+```c
+for (int i = 0; i < 3; i++)
+    for (int j = 0; j < 3; j++) {
+        if (j == 1) break;
+        printf("%d%d ", i, j);
+    }
+```
+
+<details><summary>Resposta</summary>
+
+Sai `00 10 20`. O `break` encerra só o laço de dentro, e o de fora segue para o próximo `i`.
+
+</details>

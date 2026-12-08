@@ -145,3 +145,29 @@ Dentro do laço há uma decisão: achou o candidato ou não. O resultado só sai
 quando a entrada acaba:
 
 {{fluxograma}}
+
+{{confira}}
+
+1. Sem normalizar, o que `strcmp("Boto", "boto")` devolve, e o que isso faz com o voto?
+
+<details><summary>Resposta</summary>
+
+Devolve um número negativo, porque `'B'` (66) vem antes de `'b'` (98). O voto não bate com nenhum candidato e conta como inválido.
+
+</details>
+
+2. Em `char nomes[3][12]`, quantos bytes depois do começo da matriz fica o início de `nomes[2]`?
+
+<details><summary>Resposta</summary>
+
+24 bytes, porque 2 × 12.
+
+</details>
+
+3. Os votos são 4, 4 e 2. Com `votos[i] > votos[vencedor]`, quem é o vencedor?
+
+<details><summary>Resposta</summary>
+
+O de posição 0. Com `>`, o empate mantém quem apareceu primeiro.
+
+</details>

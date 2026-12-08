@@ -96,3 +96,29 @@ int main(void) {
 corrente, um elo por vez. Depois `**pp` segue a corrente até `vagas`:
 
 {{fluxograma}}
+
+{{confira}}
+
+1. Com `int v = 7; int *p = &v; int **pp = &p;`, quanto vale `**pp`, e o que é `*pp`?
+
+<details><summary>Resposta</summary>
+
+`**pp` vale 7. O `*pp` é o próprio `p`, o ponteiro que guarda o endereço de `v`.
+
+</details>
+
+2. Uma função precisa fazer o `int *melhor` do `main` apontar para outro lugar. Qual é o tipo do parâmetro, e como se chama?
+
+<details><summary>Resposta</summary>
+
+O parâmetro é `int **`, e a chamada é `f(&melhor)`. A função recebe o endereço daquilo que vai mudar.
+
+</details>
+
+3. Em `int main(int argc, char **argv)`, qual é o tipo de `argv[1]`?
+
+<details><summary>Resposta</summary>
+
+`char *`, o texto do primeiro argumento depois do nome do programa. O `argv` é um vetor de strings.
+
+</details>

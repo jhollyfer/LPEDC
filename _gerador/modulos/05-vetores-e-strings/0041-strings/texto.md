@@ -105,3 +105,29 @@ O `strcat` acha o `'\0'` do destino, escreve por cima e põe um novo no fim.
 Toda função de string é um laço "até achar o `'\0'`":
 
 {{fluxograma}}
+
+{{confira}}
+
+1. Em `char s[] = "Bruna";`, quanto valem `sizeof(s)` e `strlen(s)`?
+
+<details><summary>Resposta</summary>
+
+`sizeof(s)` vale 6 e `strlen(s)` vale 5. O `'\0'` ocupa um byte, mas o `strlen` não conta.
+
+</details>
+
+2. Com `char a[] = "gato", b[] = "gato";`, o teste `a == b` dá verdade?
+
+<details><summary>Resposta</summary>
+
+Dá falso. O `==` compara os endereços dos dois vetores, não as letras. Use `strcmp(a, b) == 0`.
+
+</details>
+
+3. `strcmp("casa", "casaco")` devolve positivo, negativo ou zero?
+
+<details><summary>Resposta</summary>
+
+Devolve negativo. Nas quatro primeiras letras os textos são iguais, e depois o `'\0'` de "casa" vale menos que o `'c'` de "casaco".
+
+</details>

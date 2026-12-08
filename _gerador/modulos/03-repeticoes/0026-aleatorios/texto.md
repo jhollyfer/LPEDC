@@ -97,3 +97,29 @@ O `srand` fica **fora** do laço e roda uma vez. O sorteio fica dentro, e a
 seta do Sim volta do losango para ele:
 
 {{fluxograma}}
+
+{{confira}}
+
+1. Escreva a expressão que sorteia um inteiro de 5 a 12.
+
+<details><summary>Resposta</summary>
+
+`5 + rand() % 8`. São `12 - 5 + 1 = 8` valores possíveis, a partir do 5.
+
+</details>
+
+2. Um programa chama `srand(7)` e sorteia 3 números. Rodando duas vezes, os números mudam?
+
+<details><summary>Resposta</summary>
+
+Não mudam. A mesma semente dá sempre a mesma sequência.
+
+</details>
+
+3. Por que o `rand()` não serve para gerar uma senha?
+
+<details><summary>Resposta</summary>
+
+Porque a sequência inteira sai da semente. Quem descobre a semente prevê todos os números.
+
+</details>

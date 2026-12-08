@@ -117,3 +117,29 @@ A pilha em cada momento, de baixo para cima (o topo é o último):
 | `total_com_entrega` devolveu 57.90 | `main` (total = 57.90) | `main` |
 
 Há dois `valor` e dois `total`, um em cada quadro.
+
+{{confira}}
+
+1. Num `bt` do `gdb`, aparecem `main`, `f` e `g`, nessa ordem de baixo para cima. Qual função estava rodando?
+
+<details><summary>Resposta</summary>
+
+A `g`, a de cima. As outras duas esperavam um retorno.
+
+</details>
+
+2. Por que `g` não enxerga as variáveis locais de `f`, que a chamou?
+
+<details><summary>Resposta</summary>
+
+Porque cada função tem o próprio quadro na pilha. As locais de `f` estão num quadro mais embaixo, fora do escopo de `g`.
+
+</details>
+
+3. Uma função chama a si mesma sem nunca parar. Que erro aparece no Linux, e por quê?
+
+<details><summary>Resposta</summary>
+
+`Segmentation fault`, por stack overflow. Cada chamada empilha um quadro, e a pilha tem tamanho fixo (8 MB).
+
+</details>

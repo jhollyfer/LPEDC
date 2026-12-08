@@ -12,6 +12,8 @@ faixas terminam em 72 e 90 km/h. O agente olha a velocidade e procura a
 primeira faixa em que ela cabe, começando pela menor. São quatro caminhos,
 e só um vale.
 
+Com só `if/else`, o radar teria duas saídas: multa ou não. Quem passou a 65 km/h e quem passou a 120 km/h pagariam o mesmo valor, o que não é justo. Faltam saídas, e cada uma precisa da sua pergunta.
+
 Para isso, o C liga uma pergunta na outra com **`else if`**. Cada `else`
 traz uma nova pergunta, e só um bloco da cadeia roda (DEITEL; DEITEL, 2011,
 cap. 3).
@@ -112,3 +114,42 @@ O fluxograma é uma escada de losangos, cada um no Não do anterior. Os
 losangos que ficam abaixo do primeiro Sim não são visitados:
 
 {{fluxograma}}
+
+{{confira}}
+
+1. Com nota 75, qual letra sai?
+
+```c
+if (nota >= 90) c = 'A';
+else if (nota >= 70) c = 'B';
+else if (nota >= 50) c = 'C';
+else c = 'D';
+```
+
+<details><summary>Resposta</summary>
+
+Sai `B`. O teste `75 >= 90` dá Não e `75 >= 70` dá Sim, então a cadeia para ali.
+
+</details>
+
+2. Se a cadeia começasse por `nota >= 50` (depois `>= 70`, depois `>= 90`), qual letra sairia para 95?
+
+<details><summary>Resposta</summary>
+
+Sairia `C`. O `95 >= 50` dá Sim já no primeiro teste, e os outros nunca rodam. A ordem importa.
+
+</details>
+
+3. Com `a = 5`, o que aparece?
+
+```c
+if (a > 0)
+    if (a > 10) puts("grande");
+else puts("negativo");
+```
+
+<details><summary>Resposta</summary>
+
+Aparece `negativo`. O `else` é do `if` mais próximo, `a > 10`, que deu falso. O recuo não conta.
+
+</details>

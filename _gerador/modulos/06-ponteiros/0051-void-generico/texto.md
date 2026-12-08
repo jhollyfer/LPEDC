@@ -40,7 +40,7 @@ onde só havia 4 e mostra lixo (BACKES, 2013, cap. 10).
 Com a caixa fechada você escreve funções que trabalham com **qualquer
 tipo**. Elas recebem `void *`. Como não conhecem o tamanho do dado, recebem
 também o tamanho em bytes. Por dentro, tratam a memória como uma fileira de
-bytes, com um `unsigned char *`, o único tipo que o C deixa olhar qualquer
+bytes, com um `unsigned char *`, um dos tipos `char`, os únicos que o C deixa olhar qualquer
 objeto byte a byte. Assim funcionam `memcpy` e `memset`, o `qsort` e o
 `malloc` do módulo 07, que devolve `void *` porque não sabe o que você vai
 guardar (CELES; RANGEL, 2002).
@@ -104,3 +104,29 @@ ordem **little-endian**.
 A função não testa o tipo. Ela só testa se ainda tem byte para trocar:
 
 {{fluxograma}}
+
+{{confira}}
+
+1. Por que `void *p = &x; printf("%d", *p);` não compila, e como corrigir?
+
+<details><summary>Resposta</summary>
+
+O `void *` não se desreferencia, porque o compilador não sabe quantos bytes ler. Corrija com o cast: `*(int *)p`.
+
+</details>
+
+2. Num PC (little-endian), o `int` 1000 é `0x000003E8`. Que byte aparece primeiro na memória?
+
+<details><summary>Resposta</summary>
+
+O `e8`, o byte menos significativo, no endereço menor.
+
+</details>
+
+3. Por que o `memcpy` recebe um tamanho em bytes, além dos dois `void *`?
+
+<details><summary>Resposta</summary>
+
+Porque o `void *` não diz o tamanho do dado. A função só vê uma fileira de bytes e precisa saber quantos copiar.
+
+</details>

@@ -122,3 +122,29 @@ vez**. O laço começa em "soma = novo lançamento" e volta pelo Não de
 "soma == 7?":
 
 {{fluxograma}}
+
+{{confira}}
+
+1. No craps, a soma do primeiro lançamento é 9, e os próximos são 4 e 7. Qual é o resultado?
+
+<details><summary>Resposta</summary>
+
+Perde, no terceiro lançamento. O 9 vira o ponto, o 4 não faz nada e o 7 faz perder.
+
+</details>
+
+2. Primeiro lançamento com soma 12. O jogo continua?
+
+<details><summary>Resposta</summary>
+
+Não. O 12 perde na hora, e o laço dos relançamentos nem roda.
+
+</details>
+
+3. Com `situacao` valendo 0 (continua), 1 (ganhou) e -1 (perdeu), qual é a condição do `while` dos relançamentos?
+
+<details><summary>Resposta</summary>
+
+`while (situacao == 0)`. O laço continua enquanto ninguém ganhou nem perdeu.
+
+</details>

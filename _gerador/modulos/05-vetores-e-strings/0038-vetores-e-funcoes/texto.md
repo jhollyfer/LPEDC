@@ -103,3 +103,35 @@ A função é `void`, mas o `main` enxerga os preços novos, porque ela escreveu
 direto no vetor dele:
 
 {{fluxograma}}
+
+{{confira}}
+
+1. Depois de `zera(notas, 3);`, as notas do `main` mudam?
+
+```c
+void zera(int v[], int n) {
+    for (int i = 0; i < n; i++) v[i] = 0;
+}
+```
+
+<details><summary>Resposta</summary>
+
+Mudam, e as três ficam 0. A função recebeu o endereço do vetor e escreveu nas gavetas do original.
+
+</details>
+
+2. Num `int v[10]` do `main`, quanto `sizeof(v)` mostra dentro de `void f(int v[])`, num sistema de 64 bits?
+
+<details><summary>Resposta</summary>
+
+Mostra 8, o tamanho de um endereço, e não 40. Por isso o tamanho vai como parâmetro.
+
+</details>
+
+3. O que acontece com `v[0] = 1;` dentro de `void mostrar(const int v[], int n)`?
+
+<details><summary>Resposta</summary>
+
+A compilação falha. O `const` proíbe a função de alterar o vetor.
+
+</details>

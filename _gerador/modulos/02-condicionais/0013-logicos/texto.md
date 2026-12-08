@@ -102,3 +102,29 @@ idade. Se `estudante` fosse verdade, ele pularia direto para a pré-estreia.
 O fluxograma mostra esse curto-circuito:
 
 {{fluxograma}}
+
+{{confira}}
+
+1. Com `n = 0` e `total = 10`, a condição `n != 0 && total / n > 3` vale quanto? A divisão acontece?
+
+<details><summary>Resposta</summary>
+
+Vale 0, e a divisão não acontece. `n != 0` já deu falso, então o `&&` para e não calcula o lado direito.
+
+</details>
+
+2. Escreva o contrário de `idade < 18 || !tem_cnh` usando De Morgan.
+
+<details><summary>Resposta</summary>
+
+`idade >= 18 && tem_cnh`. O NÃO entra nos parênteses, o OU vira E, e cada parte se inverte.
+
+</details>
+
+3. Com `a = 1`, `b = 0` e `c = 0`, quanto vale `a || b && c`?
+
+<details><summary>Resposta</summary>
+
+Vale 1. O `&&` vem antes: `b && c` dá 0, e depois `1 || 0` dá 1. É o mesmo que `a || (b && c)`.
+
+</details>

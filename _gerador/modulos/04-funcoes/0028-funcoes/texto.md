@@ -108,3 +108,37 @@ A chamada é um desvio. O programa sai do `main`, roda a função e volta ao mes
 ponto com o valor. Isso acontece uma vez por corrida:
 
 {{fluxograma}}
+
+{{confira}}
+
+1. Qual é o erro desta definição? `int soma(int a, b) { return a + b; }`
+
+<details><summary>Resposta</summary>
+
+O parâmetro `b` está sem tipo, e isso é erro de compilação. Cada parâmetro leva o próprio tipo: `int soma(int a, int b)`.
+
+</details>
+
+2. O que `sinal(5)` devolve, e o `return 0` do fim chega a rodar?
+
+```c
+int sinal(int n) {
+    if (n > 0) return 1;
+    if (n < 0) return -1;
+    return 0;
+}
+```
+
+<details><summary>Resposta</summary>
+
+Devolve 1, e o `return 0` não roda. O primeiro `return` alcançado devolve o valor e encerra a função.
+
+</details>
+
+3. O `main` chama `media(4.0, 6.0)`, e a definição de `media` está depois do `main`. O que falta para compilar?
+
+<details><summary>Resposta</summary>
+
+Falta o protótipo antes do `main`: `double media(double a, double b);`. Sem ele, o compilador ainda não conhece a função na hora da chamada.
+
+</details>

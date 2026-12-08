@@ -108,3 +108,29 @@ int main(void) {
 que chegou pelo parâmetro:
 
 {{fluxograma}}
+
+{{confira}}
+
+1. Declare `f`, um ponteiro para função que recebe dois `int` e devolve `double`.
+
+<details><summary>Resposta</summary>
+
+`double (*f)(int, int);`. Os parênteses em volta de `*f` são obrigatórios.
+
+</details>
+
+2. O que declara `int *g(int);`?
+
+<details><summary>Resposta</summary>
+
+Declara uma função `g`, que recebe um `int` e devolve um `int *`. Não é um ponteiro para função.
+
+</details>
+
+3. Escreva uma comparação de `int` para o `qsort` em ordem crescente, sem risco de estouro.
+
+<details><summary>Resposta</summary>
+
+`int cmp(const void *a, const void *b) { int x = *(const int *)a, y = *(const int *)b; return (x > y) - (x < y); }`. Ela devolve -1, 0 ou 1, sem subtrair.
+
+</details>

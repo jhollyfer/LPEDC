@@ -108,3 +108,36 @@ O teste de mesa de `fatorial(5)`. As chamadas descem e os retornos sobem:
 | `fatorial(3)` | 3 | Não | `3 * fatorial(2)` | 3 × 2 = 6 |
 | `fatorial(2)` | 2 | Não | `2 * fatorial(1)` | 2 × 1 = 2 |
 | `fatorial(1)` | 1 | Sim | nada | 1 |
+
+{{confira}}
+
+1. Quantos quadros de `fatorial` existem ao mesmo tempo no ponto mais fundo de `fatorial(4)`?
+
+<details><summary>Resposta</summary>
+
+Quatro, de `fatorial(4)` até `fatorial(1)`. Todos esperam, menos o do topo.
+
+</details>
+
+2. Escreva uma função recursiva `soma(n)` para 1 + 2 + ... + n.
+
+<details><summary>Resposta</summary>
+
+`int soma(int n) { if (n <= 0) return 0; return n + soma(n - 1); }`. O caso base é `n <= 0`, e cada chamada diminui o problema em 1.
+
+</details>
+
+3. Esta função termina com `f(5)`?
+
+```c
+int f(int n) {
+    if (n == 0) return 0;
+    return f(n - 2);
+}
+```
+
+<details><summary>Resposta</summary>
+
+Não termina. O `n` passa por 5, 3, 1, -1... e nunca vale 0. A pilha acaba, e o programa morre por stack overflow.
+
+</details>

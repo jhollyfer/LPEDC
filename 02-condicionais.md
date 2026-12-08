@@ -65,7 +65,7 @@ avisos; o enunciado avisa quando é o caso. Nos demais, **zero avisos**.
 ---
 
 > [!NOTE]
-> Cada assunto tem três partes: **Conceito** (a explicação), **Exemplo** (um programa que compila sozinho: rode e compare com a saída no fim do código) e **Exercícios** (cada um é um arquivo em `material/` com o esqueleto e o espaço para a resposta; resoluções em `_respostas/02-condicionais/`).
+> Cada assunto tem estas partes: **Conceito** (a explicação), **Exemplo** (um programa que compila sozinho: rode e compare com a saída no fim do código), **Confira** (perguntas para aplicar a ideia num caso novo, com a resposta escondida) e **Exercícios** (cada um é um arquivo em `material/` com o esqueleto e o espaço para a resposta; resoluções em `_respostas/02-condicionais/`).
 
 ## 0012 · Relacionais e a verdade em C
 
@@ -182,6 +182,32 @@ Mais exemplos para rodar:
 
 - [`A023.c`](material/A023.c): A nota no limite e a contagem sem if
 - [`A024.c`](material/A024.c): Zero é falso, o resto é verdade
+
+### Confira
+
+1. `int a = 5, b = 5;` e `printf("%d\n", a != b);`. O que sai?
+
+<details><summary>Resposta</summary>
+
+Sai 0. Os dois valem 5, então "diferente?" é mentira, e a comparação dá 0.
+
+</details>
+
+2. Com `int x = 25;`, quanto vale `10 < x < 20`, e por quê?
+
+<details><summary>Resposta</summary>
+
+Vale 1, mesmo com 25 fora do intervalo. Primeiro `10 < 25` dá 1, depois `1 < 20` dá 1. Para o intervalo, use `x > 10 && x < 20`.
+
+</details>
+
+3. Depois de `bool b = -5;`, o que `printf("%d\n", b);` mostra?
+
+<details><summary>Resposta</summary>
+
+Mostra 1. O `bool` guarda 1 para qualquer valor diferente de zero, e -5 é diferente de zero.
+
+</details>
 
 ### Exercícios
 
@@ -364,6 +390,32 @@ Mais exemplos para rodar:
 - [`A025.c`](material/A025.c): Dentro, fora e "só um dos dois"
 - [`A026.c`](material/A026.c): O curto-circuito protege a divisão
 
+### Confira
+
+1. Com `n = 0` e `total = 10`, a condição `n != 0 && total / n > 3` vale quanto? A divisão acontece?
+
+<details><summary>Resposta</summary>
+
+Vale 0, e a divisão não acontece. `n != 0` já deu falso, então o `&&` para e não calcula o lado direito.
+
+</details>
+
+2. Escreva o contrário de `idade < 18 || !tem_cnh` usando De Morgan.
+
+<details><summary>Resposta</summary>
+
+`idade >= 18 && tem_cnh`. O NÃO entra nos parênteses, o OU vira E, e cada parte se inverte.
+
+</details>
+
+3. Com `a = 1`, `b = 0` e `c = 0`, quanto vale `a || b && c`?
+
+<details><summary>Resposta</summary>
+
+Vale 1. O `&&` vem antes: `b && c` dá 0, e depois `1 || 0` dá 1. É o mesmo que `a || (b && c)`.
+
+</details>
+
 ### Exercícios
 
 **Exercício E073** · ★☆☆
@@ -453,6 +505,11 @@ Pense no caixa do mercado com a placa: compras a partir de R$ 200 ganham
 R$ 200, ela faz um passo a mais e aplica o desconto. Se não passou, não faz
 nada de especial e segue para o pagamento. O passo a mais depende da
 resposta. O resto acontece de qualquer jeito.
+
+Sem esse recurso, o programa só teria dois jeitos, e os dois erram. Se aplicar o
+desconto sempre, o cliente de R$ 150 paga R$ 135 e a loja perde R$ 15. Se
+nunca aplicar, o cliente de R$ 230 paga R$ 230 em vez de R$ 207. O programa
+precisa olhar o total antes de decidir.
 
 Esse "só se" é o **`if`**, a **seleção simples**. Quando a condição é
 verdadeira, o programa executa o bloco do `if`. Quando é falsa, ele pula o
@@ -545,6 +602,45 @@ Mais exemplos para rodar:
 - [`A027.c`](material/A027.c): Avisos independentes no painel do carro
 - [`A028.c`](material/A028.c): Dois preços em ordem
 
+### Confira
+
+1. Com `int n = 8;`, o que aparece na tela?
+
+```c
+if (n < 5)
+    printf("pequeno\n");
+    printf("fim\n");
+```
+
+<details><summary>Resposta</summary>
+
+Aparece só `fim`. Sem chaves, o `if` controla uma instrução, e o `printf("fim")` roda sempre, apesar do recuo.
+
+</details>
+
+2. Com `int pontos = 2;`, o `printf` do bloco roda?
+
+```c
+if (pontos > 100);
+{
+    printf("Prêmio\n");
+}
+```
+
+<details><summary>Resposta</summary>
+
+Roda e escreve `Prêmio`. O `;` depois do `if` é uma instrução vazia, e o bloco passa a rodar sempre.
+
+</details>
+
+3. `int saldo = -3;` e `if (saldo) { ... }`. O bloco roda?
+
+<details><summary>Resposta</summary>
+
+Roda. Só o zero é falso, e -3 é diferente de zero.
+
+</details>
+
 ### Exercícios
 
 **Exercício E079** · ★☆☆
@@ -624,6 +720,8 @@ Pense na catraca do metrô. Você encosta o cartão, e ela faz uma pergunta:
 há saldo para a tarifa de R$ 5,00? Se há, ela libera a passagem e
 desconta. Se não há, ela barra e mostra quanto falta. Não existe terceira
 saída, e as duas nunca acontecem juntas.
+
+Com dois `if` separados, o erro aparece com valores. O cartão tem R$ 6,00. O primeiro `if (saldo >= 5)` libera e desconta, e o saldo cai para R$ 1,00. O segundo `if (saldo < 5)` testa o saldo novo, dá Sim e barra o mesmo passageiro que acabou de passar.
 
 Esse segundo caminho é o **`else`**, "senão" em inglês. Junto com o `if`,
 ele forma a **seleção dupla**: exatamente um dos dois blocos roda, nunca os
@@ -708,6 +806,36 @@ Mais exemplos para rodar:
 
 - [`A029.c`](material/A029.c): O estacionamento e a constante à esquerda
 - [`A030.c`](material/A030.c): Par ou ímpar no palitinho
+
+### Confira
+
+1. `int op = 2;` e `if (op = 1) printf("um\n"); else printf("outro\n");`. O que sai, e quanto vale `op` depois?
+
+<details><summary>Resposta</summary>
+
+Sai `um`, e `op` passa a valer 1. O `=` guarda 1 em `op`, e esse 1 é verdade.
+
+</details>
+
+2. Por que `else (x > 3)` não compila? Como escrever a segunda pergunta?
+
+<details><summary>Resposta</summary>
+
+O `else` não tem condição, ele pega todo o resto. A segunda pergunta vira `else if (x > 3)`.
+
+</details>
+
+3. O `;` depois do `if` aqui impede a compilação ou só muda o resultado?
+
+```c
+if (c > 0); { puts("a"); } else { puts("b"); }
+```
+
+<details><summary>Resposta</summary>
+
+Impede a compilação. O `;` fecha o `if`, o bloco fica solto e o `else` aparece sem `if` antes dele.
+
+</details>
 
 ### Exercícios
 
@@ -798,6 +926,8 @@ divide o excesso em faixas: até 20% acima do limite, infração média; de
 faixas terminam em 72 e 90 km/h. O agente olha a velocidade e procura a
 primeira faixa em que ela cabe, começando pela menor. São quatro caminhos,
 e só um vale.
+
+Com só `if/else`, o radar teria duas saídas: multa ou não. Quem passou a 65 km/h e quem passou a 120 km/h pagariam o mesmo valor, o que não é justo. Faltam saídas, e cada uma precisa da sua pergunta.
 
 Para isso, o C liga uma pergunta na outra com **`else if`**. Cada `else`
 traz uma nova pergunta, e só um bloco da cadeia roda (DEITEL; DEITEL, 2011,
@@ -904,6 +1034,45 @@ Mais exemplos para rodar:
 
 - [`A031.c`](material/A031.c): FizzBuzz e a ordem que importa
 - [`A032.c`](material/A032.c): Login com if aninhado
+
+### Confira
+
+1. Com nota 75, qual letra sai?
+
+```c
+if (nota >= 90) c = 'A';
+else if (nota >= 70) c = 'B';
+else if (nota >= 50) c = 'C';
+else c = 'D';
+```
+
+<details><summary>Resposta</summary>
+
+Sai `B`. O teste `75 >= 90` dá Não e `75 >= 70` dá Sim, então a cadeia para ali.
+
+</details>
+
+2. Se a cadeia começasse por `nota >= 50` (depois `>= 70`, depois `>= 90`), qual letra sairia para 95?
+
+<details><summary>Resposta</summary>
+
+Sairia `C`. O `95 >= 50` dá Sim já no primeiro teste, e os outros nunca rodam. A ordem importa.
+
+</details>
+
+3. Com `a = 5`, o que aparece?
+
+```c
+if (a > 0)
+    if (a > 10) puts("grande");
+else puts("negativo");
+```
+
+<details><summary>Resposta</summary>
+
+Aparece `negativo`. O `else` é do `if` mais próximo, `a > 10`, que deu falso. O recuo não conta.
+
+</details>
 
 ### Exercícios
 
@@ -1120,6 +1289,32 @@ Mais exemplos para rodar:
 - [`A033.c`](material/A033.c): O ternário que protege a divisão
 - [`A034.c`](material/A034.c): Maior, distância do zero e verdade em texto
 
+### Confira
+
+1. Com `int n = 1;`, o que mostra `printf("%d %s\n", n, n == 1 ? "ponto" : "pontos");`?
+
+<details><summary>Resposta</summary>
+
+Mostra `1 ponto`. A condição `n == 1` é verdade, e o ternário devolve o primeiro texto.
+
+</details>
+
+2. Com `int est = 0;`, o que `printf("%d\n", 50 - est ? 25 : 0);` mostra? Era 50 que se esperava.
+
+<details><summary>Resposta</summary>
+
+Mostra 25. O `?:` tem precedência baixa, e a conta vira `(50 - est) ? 25 : 0`. Para o resultado esperado, escreva `50 - (est ? 25 : 0)`.
+
+</details>
+
+3. Com `int b = 0;`, a divisão acontece em `int r = b != 0 ? 100 / b : -1;`?
+
+<details><summary>Resposta</summary>
+
+Não acontece. Só o lado escolhido é calculado, e `r` recebe -1.
+
+</details>
+
 ### Exercícios
 
 **Exercício E097** · ★☆☆
@@ -1314,6 +1509,41 @@ Mais exemplos para rodar:
 
 - [`A035.c`](material/A035.c): Faixas de nota com a divisão inteira
 - [`A036.c`](material/A036.c): Quantos dias tem o mês
+
+### Confira
+
+1. Com `int mes = 2;`, o que sai? Não há `break` nos dois primeiros.
+
+```c
+switch (mes) {
+case 1: puts("jan");
+case 2: puts("fev");
+case 3: puts("mar"); break;
+default: puts("outro");
+}
+```
+
+<details><summary>Resposta</summary>
+
+Saem `fev` e `mar`, nesta ordem. O `case 2` é só o ponto de entrada, e o fluxo cai no `case 3` até o `break`.
+
+</details>
+
+2. Como aceitar `'S'` e `'s'` como sim, sem repetir o código?
+
+<details><summary>Resposta</summary>
+
+Ponha os dois `case` seguidos, sem nada entre eles: `case 'S': case 's':` e depois o código. É um fall-through de propósito.
+
+</details>
+
+3. O `switch` serve para separar a nota em faixas (0 a 4, 5 a 7, 8 a 10)?
+
+<details><summary>Resposta</summary>
+
+Não é a ferramenta certa. O `case` compara um valor exato e constante. Faixas pedem `else if`.
+
+</details>
 
 ### Exercícios
 
@@ -1548,6 +1778,32 @@ Mais exemplos para rodar:
 
 - [`A037.c`](material/A037.c): A situação no fim do semestre
 - [`A038.c`](material/A038.c): Pedra, papel e tesoura
+
+### Confira
+
+1. Qual ferramenta escolher para "estacionamento: R$ 8 acima de 15 minutos, senão grátis"?
+
+<details><summary>Resposta</summary>
+
+O ternário, como em `minutos > 15 ? 8.0 : 0.0`. A decisão só escolhe um valor entre dois.
+
+</details>
+
+2. O `scanf("%d", &consumo)` recebe `abc`. O que ele devolve, e o que a guarda faz?
+
+<details><summary>Resposta</summary>
+
+Devolve 0, porque nenhum valor foi lido. O teste `!= 1` vira verdade, o programa avisa e sai com `return 1`.
+
+</details>
+
+3. Com 100 kWh, bandeira R, tarifa social, qual é o total no programa do exemplo?
+
+<details><summary>Resposta</summary>
+
+R$ 56.00. Energia 80,00 mais bandeira 5,00, menos 34,00 de desconto (40% de 85), mais 5,00 de iluminação, porque 100 não passa de 100.
+
+</details>
 
 ### Exercícios
 

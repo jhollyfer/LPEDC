@@ -52,7 +52,7 @@ sempre é um `<=` no lugar de `<` ou uma string sem lugar para o `'\0'`.
 ---
 
 > [!NOTE]
-> Cada assunto tem três partes: **Conceito** (a explicação), **Exemplo** (um programa que compila sozinho: rode e compare com a saída no fim do código) e **Exercícios** (cada um é um arquivo em `material/` com o esqueleto e o espaço para a resposta; resoluções em `_respostas/05-vetores-e-strings/`).
+> Cada assunto tem estas partes: **Conceito** (a explicação), **Exemplo** (um programa que compila sozinho: rode e compare com a saída no fim do código), **Confira** (perguntas para aplicar a ideia num caso novo, com a resposta escondida) e **Exercícios** (cada um é um arquivo em `material/` com o esqueleto e o espaço para a resposta; resoluções em `_respostas/05-vetores-e-strings/`).
 
 ## 0037 · Vetores
 
@@ -180,6 +180,32 @@ Mais exemplos para rodar:
 
 - [`A073.c`](material/A073.c): O hidrômetro e a gaveta vizinha
 - [`A074.c`](material/A074.c): Inicializar, contar e copiar
+
+### Confira
+
+1. Com `int v[5] = {1, 2};`, quanto vale `v[4]`?
+
+<details><summary>Resposta</summary>
+
+Vale 0. As gavetas que sobram na inicialização recebem 0.
+
+</details>
+
+2. O que está errado em `for (i = 0; i <= 5; i++)` percorrendo um `int v[5]`?
+
+<details><summary>Resposta</summary>
+
+O laço dá uma volta a mais e mexe em `v[5]`, que não existe (os índices vão de 0 a 4). O C não confere, e o comportamento é indefinido. O certo é `i < 5`.
+
+</details>
+
+3. Com `double d[10];` declarado no mesmo bloco, quanto vale `sizeof(d) / sizeof(d[0])`?
+
+<details><summary>Resposta</summary>
+
+Vale 10. São 80 bytes do vetor divididos pelos 8 bytes de um item.
+
+</details>
 
 ### Exercícios
 
@@ -383,6 +409,38 @@ Mais exemplos para rodar:
 
 - [`A075.c`](material/A075.c): Um vetor entra, outro sai cheio
 - [`A076.c`](material/A076.c): Um elemento vai por valor, o vetor vai pelo endereço
+
+### Confira
+
+1. Depois de `zera(notas, 3);`, as notas do `main` mudam?
+
+```c
+void zera(int v[], int n) {
+    for (int i = 0; i < n; i++) v[i] = 0;
+}
+```
+
+<details><summary>Resposta</summary>
+
+Mudam, e as três ficam 0. A função recebeu o endereço do vetor e escreveu nas gavetas do original.
+
+</details>
+
+2. Num `int v[10]` do `main`, quanto `sizeof(v)` mostra dentro de `void f(int v[])`, num sistema de 64 bits?
+
+<details><summary>Resposta</summary>
+
+Mostra 8, o tamanho de um endereço, e não 40. Por isso o tamanho vai como parâmetro.
+
+</details>
+
+3. O que acontece com `v[0] = 1;` dentro de `void mostrar(const int v[], int n)`?
+
+<details><summary>Resposta</summary>
+
+A compilação falha. O `const` proíbe a função de alterar o vetor.
+
+</details>
 
 ### Exercícios
 
@@ -610,6 +668,32 @@ Mais exemplos para rodar:
 - [`A077.c`](material/A077.c): O primeiro horário livre da agenda
 - [`A078.c`](material/A078.c): O tabuleiro do jogo da velha
 
+### Confira
+
+1. Com `int m[2][3] = {{1, 2, 3}, {4, 5}};`, quanto vale `m[1][2]`?
+
+<details><summary>Resposta</summary>
+
+Vale 0. O que não foi listado na linha vira 0.
+
+</details>
+
+2. Em `int t[3][5]`, em que posição da fila de memória fica `t[2][1]`?
+
+<details><summary>Resposta</summary>
+
+Na posição 11, contando de 0. A conta é linha × colunas + coluna: 2 × 5 + 1.
+
+</details>
+
+3. Como se escreve o parâmetro de uma função que recebe `int t[3][5]`?
+
+<details><summary>Resposta</summary>
+
+`int t[][5]`. Só a primeira dimensão pode ficar vazia, porque a função precisa das colunas para a conta de posição.
+
+</details>
+
 ### Exercícios
 
 **Exercício E229** · ★☆☆
@@ -836,6 +920,32 @@ Mais exemplos para rodar:
 - [`A079.c`](material/A079.c): O dígito '7' não vale 7
 - [`A080.c`](material/A080.c): Contando o que foi digitado, letra por letra
 
+### Confira
+
+1. Quanto valem `'8' - '0'` e `'c' - 'a'`?
+
+<details><summary>Resposta</summary>
+
+Valem 8 e 2. Os dígitos e as letras minúsculas estão em ordem na tabela ASCII.
+
+</details>
+
+2. O que `printf("%c %d\n", 'A' + 2, 'A' + 2);` mostra?
+
+<details><summary>Resposta</summary>
+
+Mostra `C 67`. O `%c` mostra o símbolo do código 67, e o `%d` mostra o próprio código.
+
+</details>
+
+3. Por que `char c = getchar();` é arriscado num laço que lê até o `EOF`?
+
+<details><summary>Resposta</summary>
+
+Porque o `EOF` é um número negativo que não cabe como um caractere a mais. Num `char` ele pode se confundir com um byte de verdade, ou nunca aparecer. Guarde o resultado num `int`.
+
+</details>
+
 ### Exercícios
 
 **Exercício E235** · ★☆☆
@@ -1055,6 +1165,32 @@ Mais exemplos para rodar:
 - [`A081.c`](material/A081.c): A etiqueta que não pode estourar
 - [`A082.c`](material/A082.c): Percorrendo até o '\0'
 
+### Confira
+
+1. Em `char s[] = "Bruna";`, quanto valem `sizeof(s)` e `strlen(s)`?
+
+<details><summary>Resposta</summary>
+
+`sizeof(s)` vale 6 e `strlen(s)` vale 5. O `'\0'` ocupa um byte, mas o `strlen` não conta.
+
+</details>
+
+2. Com `char a[] = "gato", b[] = "gato";`, o teste `a == b` dá verdade?
+
+<details><summary>Resposta</summary>
+
+Dá falso. O `==` compara os endereços dos dois vetores, não as letras. Use `strcmp(a, b) == 0`.
+
+</details>
+
+3. `strcmp("casa", "casaco")` devolve positivo, negativo ou zero?
+
+<details><summary>Resposta</summary>
+
+Devolve negativo. Nas quatro primeiras letras os textos são iguais, e depois o `'\0'` de "casa" vale menos que o `'c'` de "casaco".
+
+</details>
+
 ### Exercícios
 
 **Exercício E241** · ★☆☆
@@ -1264,6 +1400,32 @@ Mais exemplos para rodar:
 
 - [`A083.c`](material/A083.c): O recado que termina numa linha vazia
 - [`A084.c`](material/A084.c): Número, depois texto, e a linha que não coube
+
+### Confira
+
+1. O usuário digita `Maria Clara` e o programa usa `scanf("%s", nome)`. O que `nome` guarda, e onde fica "Clara"?
+
+<details><summary>Resposta</summary>
+
+`nome` guarda `Maria`. O "Clara" fica no buffer de entrada, esperando a próxima leitura.
+
+</details>
+
+2. Com `char nome[20]` e `fgets(nome, sizeof(nome), stdin)`, o usuário digita `Ana` e Enter. O que `nome` guarda?
+
+<details><summary>Resposta</summary>
+
+Guarda `"Ana\n"`, com o `'\0'` depois do `'\n'`. O `fgets` mantém o Enter quando ele cabe.
+
+</details>
+
+3. Um `scanf("%d", &n)` vem antes de um `fgets`, e o `fgets` devolve uma linha vazia. Por quê, e como evitar?
+
+<details><summary>Resposta</summary>
+
+O `scanf` deixa o Enter no buffer, e o `fgets` lê esse Enter como uma linha. Descarte o resto da linha com `while ((c = getchar()) != '\n' && c != EOF) {}`.
+
+</details>
 
 ### Exercícios
 
@@ -1526,6 +1688,32 @@ Mais exemplos para rodar:
 
 - [`A085.c`](material/A085.c): Os logins da empresa nova
 - [`A086.c`](material/A086.c): A lista de chamada em ordem alfabética
+
+### Confira
+
+1. Sem normalizar, o que `strcmp("Boto", "boto")` devolve, e o que isso faz com o voto?
+
+<details><summary>Resposta</summary>
+
+Devolve um número negativo, porque `'B'` (66) vem antes de `'b'` (98). O voto não bate com nenhum candidato e conta como inválido.
+
+</details>
+
+2. Em `char nomes[3][12]`, quantos bytes depois do começo da matriz fica o início de `nomes[2]`?
+
+<details><summary>Resposta</summary>
+
+24 bytes, porque 2 × 12.
+
+</details>
+
+3. Os votos são 4, 4 e 2. Com `votos[i] > votos[vencedor]`, quem é o vencedor?
+
+<details><summary>Resposta</summary>
+
+O de posição 0. Com `>`, o empate mantém quem apareceu primeiro.
+
+</details>
 
 ### Exercícios
 

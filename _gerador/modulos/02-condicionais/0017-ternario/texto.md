@@ -108,3 +108,29 @@ O desenho é um `if/else` em que cada lado só guarda um valor na mesma
 variável. Um ternário faz isso em uma linha:
 
 {{fluxograma}}
+
+{{confira}}
+
+1. Com `int n = 1;`, o que mostra `printf("%d %s\n", n, n == 1 ? "ponto" : "pontos");`?
+
+<details><summary>Resposta</summary>
+
+Mostra `1 ponto`. A condição `n == 1` é verdade, e o ternário devolve o primeiro texto.
+
+</details>
+
+2. Com `int est = 0;`, o que `printf("%d\n", 50 - est ? 25 : 0);` mostra? Era 50 que se esperava.
+
+<details><summary>Resposta</summary>
+
+Mostra 25. O `?:` tem precedência baixa, e a conta vira `(50 - est) ? 25 : 0`. Para o resultado esperado, escreva `50 - (est ? 25 : 0)`.
+
+</details>
+
+3. Com `int b = 0;`, a divisão acontece em `int r = b != 0 ? 100 / b : -1;`?
+
+<details><summary>Resposta</summary>
+
+Não acontece. Só o lado escolhido é calculado, e `r` recebe -1.
+
+</details>

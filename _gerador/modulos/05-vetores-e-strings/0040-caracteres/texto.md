@@ -116,3 +116,29 @@ O vetor `placa` ainda não é string: falta o marcador de fim (próximo assunto)
 Uma posição errada invalida a placa, mas o laço continua até o fim:
 
 {{fluxograma}}
+
+{{confira}}
+
+1. Quanto valem `'8' - '0'` e `'c' - 'a'`?
+
+<details><summary>Resposta</summary>
+
+Valem 8 e 2. Os dígitos e as letras minúsculas estão em ordem na tabela ASCII.
+
+</details>
+
+2. O que `printf("%c %d\n", 'A' + 2, 'A' + 2);` mostra?
+
+<details><summary>Resposta</summary>
+
+Mostra `C 67`. O `%c` mostra o símbolo do código 67, e o `%d` mostra o próprio código.
+
+</details>
+
+3. Por que `char c = getchar();` é arriscado num laço que lê até o `EOF`?
+
+<details><summary>Resposta</summary>
+
+Porque o `EOF` é um valor negativo, fora dos códigos dos caracteres. Num `char`, ele pode se confundir com um byte de verdade, ou nunca ser igual. Guarde o resultado num `int`.
+
+</details>

@@ -109,3 +109,29 @@ Com os endereços inventados do desenho (`kwh` em `0x1000`):
 | 4 | 0x100C | 198 | 833 | sim |
 | 5 | 0x1010 | 225 | 1058 | sim |
 | fim | 0x1014 | (não lê) | 1058 | **não**: para |
+
+{{confira}}
+
+1. Com `int v[4] = {10, 20, 30, 40};` e `int *p = v;`, quanto valem `*(p + 2)` e `*p + 2`?
+
+<details><summary>Resposta</summary>
+
+Valem 30 e 12. O `*(p + 2)` anda duas gavetas e lê o 30, e o `*p + 2` soma 2 ao 10.
+
+</details>
+
+2. Com `int *p = &v[1];` e `int *q = &v[3];`, quanto vale `q - p`?
+
+<details><summary>Resposta</summary>
+
+Vale 2, o número de elementos entre os dois, e não de bytes.
+
+</details>
+
+3. Em `int m[2][5]`, quantos bytes `m + 1` e `m[0] + 1` avançam?
+
+<details><summary>Resposta</summary>
+
+`m + 1` avança 20 bytes, uma linha inteira de 5 `int`. `m[0] + 1` avança 4 bytes, um `int`.
+
+</details>

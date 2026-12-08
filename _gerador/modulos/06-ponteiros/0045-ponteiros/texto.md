@@ -100,3 +100,35 @@ onde o próprio ponteiro fica. Antes de desreferenciar, vem o teste contra
 `NULL`:
 
 {{fluxograma}}
+
+{{confira}}
+
+1. Quanto vale `x` depois destas linhas?
+
+```c
+int x = 5;
+int *p = &x;
+*p = 9;
+```
+
+<details><summary>Resposta</summary>
+
+Vale 9. O `*p = 9;` vai ao endereço guardado em `p`, que é o de `x`, e escreve lá.
+
+</details>
+
+2. Em `int *a, b;`, quais variáveis são ponteiros?
+
+<details><summary>Resposta</summary>
+
+Só `a`. O `b` é um `int` comum. Para dois ponteiros, escreva `int *a, *b;`.
+
+</details>
+
+3. O que acontece em `int *p = NULL; *p = 3;`?
+
+<details><summary>Resposta</summary>
+
+O programa cai na hora, com `Segmentation fault`. Desreferenciar `NULL` é proibido, e isso evita estragar um dado sem ninguém perceber.
+
+</details>

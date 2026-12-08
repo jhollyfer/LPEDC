@@ -112,3 +112,44 @@ a soma, e a do fim normal do corpo. A saída do desenho é o Sim de
 falha, e ele sai pelo mesmo lugar:
 
 {{fluxograma}}
+
+{{confira}}
+
+1. O que sai?
+
+```c
+for (int i = 1; i <= 5; i++) {
+    if (i == 3) continue;
+    printf("%d ", i);
+}
+```
+
+<details><summary>Resposta</summary>
+
+Sai `1 2 4 5`. O `continue` pula só a volta do 3, e o passo `i++` ainda roda.
+
+</details>
+
+2. Com `break` no lugar do `continue` do código anterior, o que sai?
+
+<details><summary>Resposta</summary>
+
+Sai `1 2`. O `break` encerra o laço inteiro quando `i` vale 3.
+
+</details>
+
+3. Este `while` termina?
+
+```c
+int i = 0;
+while (i < 4) {
+    if (i == 2) continue;
+    i++;
+}
+```
+
+<details><summary>Resposta</summary>
+
+Não termina. Com `i` valendo 2, o `continue` volta à condição sem passar pelo `i++`, e `i` fica 2 para sempre.
+
+</details>

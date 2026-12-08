@@ -119,3 +119,29 @@ O laço de dentro dá 4 voltas para cada volta do de fora. Por isso o corpo roda
 3 × 4 = 12 vezes:
 
 {{fluxograma}}
+
+{{confira}}
+
+1. Com `int m[2][3] = {{1, 2, 3}, {4, 5}};`, quanto vale `m[1][2]`?
+
+<details><summary>Resposta</summary>
+
+Vale 0. O que não foi listado na linha vira 0.
+
+</details>
+
+2. Em `int t[3][5]`, em que posição da fila de memória fica `t[2][1]`?
+
+<details><summary>Resposta</summary>
+
+Na posição 11, contando de 0. A conta é linha × colunas + coluna: 2 × 5 + 1.
+
+</details>
+
+3. Como se escreve o parâmetro de uma função que recebe `int t[3][5]`?
+
+<details><summary>Resposta</summary>
+
+`int t[][5]`. Só a primeira dimensão pode ficar vazia, porque a função precisa das colunas para a conta de posição.
+
+</details>

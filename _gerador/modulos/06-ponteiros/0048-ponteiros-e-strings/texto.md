@@ -95,3 +95,34 @@ int main(void) {
 gaveta atual é o `'\0'`:
 
 {{fluxograma}}
+
+{{confira}}
+
+1. Qual destas duas linhas cai na execução?
+
+```c
+char a[] = "ola";  a[0] = 'O';
+char *b = "ola";   b[0] = 'O';
+```
+
+<details><summary>Resposta</summary>
+
+A segunda cai, com `segmentation fault`. O vetor `a` é cópia do literal e pode mudar, mas `b` aponta para o literal, que é só de leitura.
+
+</details>
+
+2. Com `char nome[] = "ana";` e `const char *apelido = "bia";`, quanto valem `sizeof nome` e `sizeof apelido`?
+
+<details><summary>Resposta</summary>
+
+Valem 4 e 8. O vetor tem 3 letras mais o `'\0'`, e o ponteiro guarda um endereço de 8 bytes.
+
+</details>
+
+3. Em `const char *dias[] = {"seg", "ter"};`, o que são `dias[1]` e `sizeof dias`?
+
+<details><summary>Resposta</summary>
+
+`dias[1]` é o texto `"ter"`, ou melhor, o endereço dele. O `sizeof dias` vale 16, dois ponteiros de 8 bytes.
+
+</details>

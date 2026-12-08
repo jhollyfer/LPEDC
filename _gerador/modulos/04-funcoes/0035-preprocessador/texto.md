@@ -108,3 +108,29 @@ A compilação condicional, com `#define DEPURAR` no topo ou `gcc -DDEPURAR`:
     printf("[debug] total = %d\n", total);
 #endif
 ```
+
+{{confira}}
+
+1. Com `#define DOBRO(x) x * 2`, quanto vale `DOBRO(3 + 1)`? Como corrigir a macro?
+
+<details><summary>Resposta</summary>
+
+Vale 5, porque vira `3 + 1 * 2`. Corrija com parênteses: `#define DOBRO(x) ((x) * 2)`.
+
+</details>
+
+2. Com `#define MAIOR(a, b) ((a) > (b) ? (a) : (b))` e `int x = 1;`, quanto valem `m` e `x` depois de `int m = MAIOR(x++, 0);`?
+
+<details><summary>Resposta</summary>
+
+`m` vale 2 e `x` vale 3. A macro troca o texto, e o `x++` aparece duas vezes.
+
+</details>
+
+3. O que muda ao compilar com `gcc -DDEPURAR` um arquivo que tem um trecho entre `#ifdef DEPURAR` e `#endif`?
+
+<details><summary>Resposta</summary>
+
+O trecho passa a ser compilado, sem mexer no arquivo. Sem o `-D`, o pré-processador o descarta.
+
+</details>

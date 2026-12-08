@@ -86,3 +86,29 @@ sistema sorteia onde o programa fica). Para cada variável, o programa mostra
 as mesmas três coisas: o que tem dentro, onde fica e quanto ocupa:
 
 {{fluxograma}}
+
+{{confira}}
+
+1. Com `char c; int n; double d;`, quantas gavetas cada variável ocupa, e `&n` é o endereço de qual gaveta?
+
+<details><summary>Resposta</summary>
+
+Ocupam 1, 4 e 8 gavetas. O `&n` é o endereço da primeira das 4 gavetas do `n`.
+
+</details>
+
+2. Como mostrar corretamente o endereço de uma variável `x`?
+
+<details><summary>Resposta</summary>
+
+`printf("%p\n", (void *)&x);`. O `%d` leria só 4 dos 8 bytes do endereço.
+
+</details>
+
+3. Você roda o mesmo programa duas vezes e o `&x` sai diferente. Há erro no programa?
+
+<details><summary>Resposta</summary>
+
+Não há erro. O sistema sorteia a região da memória a cada execução (ASLR), então os endereços mudam.
+
+</details>

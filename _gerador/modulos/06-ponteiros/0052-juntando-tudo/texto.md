@@ -125,3 +125,29 @@ São três fases. O programa calcula e aponta, ordena os ponteiros e passa pela
 ordem nova, transformando cada ponteiro em índice:
 
 {{fluxograma}}
+
+{{confira}}
+
+1. Se `ordem[i]` aponta para `fat[3]`, quanto vale `ordem[i] - fat`?
+
+<details><summary>Resposta</summary>
+
+Vale 3, o número de elementos entre o começo de `fat` e o elemento apontado. É o índice para o nome em `produtos`.
+
+</details>
+
+2. O `qsort` ordena `const double *ordem[N]`. Para qual tipo a função de comparação converte os `const void *` que recebe?
+
+<details><summary>Resposta</summary>
+
+Para `const double * const *`. Cada argumento é o endereço de um elemento de `ordem`, e esse elemento é um ponteiro. Depois, dois `*` chegam ao faturamento.
+
+</details>
+
+3. Por que usar `sizeof ordem[0]` no `qsort`, e não `sizeof(double)`?
+
+<details><summary>Resposta</summary>
+
+Porque os elementos de `ordem` são ponteiros, e não `double`. Com `sizeof ordem[0]`, o tamanho acompanha o tipo do vetor.
+
+</details>

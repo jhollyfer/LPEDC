@@ -115,3 +115,29 @@ Cada `.c` passa pelo compilador separado. O erro de "função que não existe"
 só aparece no ligador:
 
 {{fluxograma}}
+
+{{confira}}
+
+1. Por que um `.h` precisa de include guard?
+
+<details><summary>Resposta</summary>
+
+Porque o mesmo `.h` pode ser incluído duas vezes no mesmo `.c`, e as definições apareceriam duas vezes. Com o guard, a segunda inclusão é pulada.
+
+</details>
+
+2. Uma função com corpo está em `util.h`, e dois `.c` incluem o `util.h`. O que acontece, e o include guard ajuda?
+
+<details><summary>Resposta</summary>
+
+O ligador reclama `multiple definition of`, porque a função existe em dois `.o`. O guard não ajuda: ele age dentro de um `.c`, não entre arquivos.
+
+</details>
+
+3. O que faz `gcc -c viagem.c`, e quem resolve a chamada a `km_para_milhas`?
+
+<details><summary>Resposta</summary>
+
+Gera `viagem.o`, sem executável. O ligador resolve a chamada ao juntar os `.o`.
+
+</details>

@@ -103,3 +103,34 @@ O valor vai por cópia e só volta pelo `return`. O `main` só fica sabendo do
 resultado se guardar o retorno:
 
 {{fluxograma}}
+
+{{confira}}
+
+1. Quanto `x` vale no `main` depois da chamada?
+
+```c
+void zerar(int n) { n = 0; }
+/* no main: */ int x = 7; zerar(x);
+```
+
+<details><summary>Resposta</summary>
+
+Continua 7. A função recebeu uma cópia, e zerou só o parâmetro `n`.
+
+</details>
+
+2. Com `int dobro(int n) { return n * 2; }`, quanto vale `dobro(2.9)`?
+
+<details><summary>Resposta</summary>
+
+Vale 4. O `2.9` vira `2` na cópia para o parâmetro `int`, e 2 × 2 dá 4.
+
+</details>
+
+3. Dada `void sair(void)`, a chamada `sair(3)` compila?
+
+<details><summary>Resposta</summary>
+
+Não compila. O `(void)` diz que a função não aceita argumento nenhum.
+
+</details>

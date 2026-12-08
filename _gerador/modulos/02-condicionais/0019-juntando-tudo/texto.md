@@ -148,3 +148,29 @@ A guarda tem uma saída direta para o Fim. Depois dela, o caminho é quase reto,
 com um único desvio opcional para o desconto:
 
 {{fluxograma}}
+
+{{confira}}
+
+1. Qual ferramenta escolher para "estacionamento: R$ 8 acima de 15 minutos, senão grátis"?
+
+<details><summary>Resposta</summary>
+
+O ternário, como em `minutos > 15 ? 8.0 : 0.0`. A decisão só escolhe um valor entre dois.
+
+</details>
+
+2. O `scanf("%d", &consumo)` recebe `abc`. O que ele devolve, e o que a guarda faz?
+
+<details><summary>Resposta</summary>
+
+Devolve 0, porque nenhum valor foi lido. O teste `!= 1` vira verdade, o programa avisa e sai com `return 1`.
+
+</details>
+
+3. Com 100 kWh, bandeira R, tarifa social, qual é o total no programa do exemplo?
+
+<details><summary>Resposta</summary>
+
+R$ 56.00. Energia 80,00 mais bandeira 5,00, menos 34,00 de desconto (40% de 85), mais 5,00 de iluminação, porque 100 não passa de 100.
+
+</details>

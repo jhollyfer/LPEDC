@@ -181,3 +181,29 @@ O laço dos pedidos termina com o código 0. Depois vêm a conta, o pagamento e 
 troco, que é a recursão de `dar_troco`:
 
 {{fluxograma}}
+
+{{confira}}
+
+1. Com `total = 705` centavos, o que `printf("%d.%02d", total / 100, total % 100);` mostra?
+
+<details><summary>Resposta</summary>
+
+Mostra `7.05`. O `705 / 100` dá 7, e o resto 5 sai com dois dígitos por causa do `%02d`.
+
+</details>
+
+2. Qual é o caso base do troco recursivo?
+
+<details><summary>Resposta</summary>
+
+O troco zerado. Aí não há mais nota para dar, e a função termina.
+
+</details>
+
+3. Se `preco_centavos` soma 1 em `vendidos` a cada chamada, quanto vale `vendidos` depois de chamá-la duas vezes para o mesmo pedido?
+
+<details><summary>Resposta</summary>
+
+Vale 2, e o item foi contado em dobro. Uma função que muda estado deve avisar no nome ou ser separada em duas.
+
+</details>

@@ -109,3 +109,45 @@ A local nasce de novo com 0 a cada chamada. A `static` já está lá com o valor
 anterior:
 
 {{fluxograma}}
+
+{{confira}}
+
+1. Quanto vale `n` devolvido na terceira chamada de `contar()`?
+
+```c
+int contar(void) {
+    static int n = 0;
+    n++;
+    return n;
+}
+```
+
+<details><summary>Resposta</summary>
+
+Vale 3. O `static int n = 0;` roda uma vez, e `n` guarda o valor entre as chamadas: 1, 2, 3.
+
+</details>
+
+2. Num programa há `int total;` fora de qualquer função e `int soma;` dentro de `main`, nenhuma com valor inicial. Com que valor cada uma começa?
+
+<details><summary>Resposta</summary>
+
+`total` começa em 0, porque a global fica numa região zerada. `soma` começa com lixo, porque a local ocupa memória usada antes.
+
+</details>
+
+3. Que valor aparece?
+
+```c
+int x = 5;
+{
+    int x = 9;
+}
+printf("%d\n", x);
+```
+
+<details><summary>Resposta</summary>
+
+Aparece 5. O `x` de dentro esconde o de fora só até o bloco acabar, e não muda o de fora.
+
+</details>

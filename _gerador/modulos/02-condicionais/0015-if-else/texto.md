@@ -11,6 +11,8 @@ há saldo para a tarifa de R$ 5,00? Se há, ela libera a passagem e
 desconta. Se não há, ela barra e mostra quanto falta. Não existe terceira
 saída, e as duas nunca acontecem juntas.
 
+Com dois `if` separados, o erro aparece com valores. O cartão tem R$ 6,00. O primeiro `if (saldo >= 5)` libera e desconta, e o saldo cai para R$ 1,00. O segundo `if (saldo < 5)` testa o saldo novo, dá Sim e barra o mesmo passageiro que acabou de passar.
+
 Esse segundo caminho é o **`else`**, "senão" em inglês. Junto com o `if`,
 ele forma a **seleção dupla**: exatamente um dos dois blocos roda, nunca os
 dois e nunca nenhum (DEITEL; DEITEL, 2011, cap. 3). Se a condição é
@@ -89,3 +91,33 @@ int main(void) {
 Cada lado do losango tem seu bloco, e os dois se juntam de novo no Fim:
 
 {{fluxograma}}
+
+{{confira}}
+
+1. `int op = 2;` e `if (op = 1) printf("um\n"); else printf("outro\n");`. O que sai, e quanto vale `op` depois?
+
+<details><summary>Resposta</summary>
+
+Sai `um`, e `op` passa a valer 1. O `=` guarda 1 em `op`, e esse 1 é verdade.
+
+</details>
+
+2. Por que `else (x > 3)` não compila? Como escrever a segunda pergunta?
+
+<details><summary>Resposta</summary>
+
+O `else` não tem condição, ele pega todo o resto. A segunda pergunta vira `else if (x > 3)`.
+
+</details>
+
+3. O `;` depois do `if` aqui impede a compilação ou só muda o resultado?
+
+```c
+if (c > 0); { puts("a"); } else { puts("b"); }
+```
+
+<details><summary>Resposta</summary>
+
+Impede a compilação. O `;` fecha o `if`, o bloco fica solto e o `else` aparece sem `if` antes dele.
+
+</details>

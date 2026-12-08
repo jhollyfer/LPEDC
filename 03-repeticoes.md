@@ -60,7 +60,7 @@ ela.
 ---
 
 > [!NOTE]
-> Cada assunto tem três partes: **Conceito** (a explicação), **Exemplo** (um programa que compila sozinho: rode e compare com a saída no fim do código) e **Exercícios** (cada um é um arquivo em `material/` com o esqueleto e o espaço para a resposta; resoluções em `_respostas/03-repeticoes/`).
+> Cada assunto tem estas partes: **Conceito** (a explicação), **Exemplo** (um programa que compila sozinho: rode e compare com a saída no fim do código), **Confira** (perguntas para aplicar a ideia num caso novo, com a resposta escondida) e **Exercícios** (cada um é um arquivo em `material/` com o esqueleto e o espaço para a resposta; resoluções em `_respostas/03-repeticoes/`).
 
 ## 0020 · While
 
@@ -197,6 +197,39 @@ Mais exemplos para rodar:
 
 - [`A039.c`](material/A039.c): Dividindo pizzas sem usar a divisão
 - [`A040.c`](material/A040.c): Desmontando um número, dígito por dígito
+
+### Confira
+
+1. O que acontece com este laço?
+
+```c
+int n = 5;
+while (n > 0) {
+    printf("%d ", n);
+}
+```
+
+<details><summary>Resposta</summary>
+
+Ele nunca acaba e escreve `5 5 5 ...`. O corpo não muda `n`, então a condição dá sempre verdade. Falta `n--`.
+
+</details>
+
+2. Com `int x = 1;` e `while (x < 20) x *= 3;`, quantas voltas o laço dá e quanto vale `x` no fim?
+
+<details><summary>Resposta</summary>
+
+Dá 3 voltas e `x` vale 27. O `x` passa por 1, 3, 9 e 27. Na quarta pergunta, `27 < 20` dá falso.
+
+</details>
+
+3. Com `int n = 1;`, quantas vezes roda o corpo de `while (n < 0) { ... }`?
+
+<details><summary>Resposta</summary>
+
+Zero vezes. O `while` pergunta antes, e `1 < 0` dá falso na primeira pergunta.
+
+</details>
 
 ### Exercícios
 
@@ -359,6 +392,39 @@ Mais exemplos para rodar:
 
 - [`A041.c`](material/A041.c): Quantos dígitos tem o zero?
 - [`A042.c`](material/A042.c): O menu do caixa eletrônico
+
+### Confira
+
+1. Com `int x = 50;`, o que aparece na tela?
+
+```c
+do {
+    printf("%d\n", x);
+    x++;
+} while (x < 10);
+```
+
+<details><summary>Resposta</summary>
+
+Aparece só `50`. O corpo roda uma vez antes da primeira pergunta, e depois `51 < 10` dá falso.
+
+</details>
+
+2. Escreva a condição do `while` do fim para repetir a leitura de uma idade que deve ficar entre 0 e 120.
+
+<details><summary>Resposta</summary>
+
+`while (idade < 0 || idade > 120);`. A condição descreve o valor inválido, que é o que faz perguntar de novo.
+
+</details>
+
+3. Como fica em C o pseudocódigo `repita ... até n == 0`?
+
+<details><summary>Resposta</summary>
+
+`do { ... } while (n != 0);`. O `até` é condição de parar, então você inverte para a condição de continuar.
+
+</details>
 
 ### Exercícios
 
@@ -578,6 +644,37 @@ Mais exemplos para rodar:
 - [`A043.c`](material/A043.c): Postes e vãos: o erro por um na cerca
 - [`A044.c`](material/A044.c): De 10 em 10, para trás e com letras
 
+### Confira
+
+1. Quais valores `i` mostra em `for (int i = 2; i <= 10; i += 3) printf("%d ", i);`?
+
+<details><summary>Resposta</summary>
+
+Mostra `2 5 8`. Depois do 8, o passo leva `i` a 11, e `11 <= 10` dá falso.
+
+</details>
+
+2. Quantas voltas dá `for (int i = 3; i < 8; i++)`?
+
+<details><summary>Resposta</summary>
+
+Dá 5 voltas, de 3 a 7. Com `<`, são `8 - 3` voltas.
+
+</details>
+
+3. Quantas vezes `x` aparece na tela?
+
+```c
+for (int i = 0; i < 3; i++);
+printf("x\n");
+```
+
+<details><summary>Resposta</summary>
+
+Uma vez. O `;` depois do `for` é o corpo vazio, e o `printf` fica fora do laço.
+
+</details>
+
 ### Exercícios
 
 **Exercício E128** · ★☆☆
@@ -783,6 +880,47 @@ Mais exemplos para rodar:
 - [`A045.c`](material/A045.c): Poltronas da excursão: continue com o passo no topo
 - [`A046.c`](material/A046.c): É primo? Para no primeiro divisor
 
+### Confira
+
+1. O que sai?
+
+```c
+for (int i = 1; i <= 5; i++) {
+    if (i == 3) continue;
+    printf("%d ", i);
+}
+```
+
+<details><summary>Resposta</summary>
+
+Sai `1 2 4 5`. O `continue` pula só a volta do 3, e o passo `i++` ainda roda.
+
+</details>
+
+2. Com `break` no lugar do `continue` do código anterior, o que sai?
+
+<details><summary>Resposta</summary>
+
+Sai `1 2`. O `break` encerra o laço inteiro quando `i` vale 3.
+
+</details>
+
+3. Este `while` termina?
+
+```c
+int i = 0;
+while (i < 4) {
+    if (i == 2) continue;
+    i++;
+}
+```
+
+<details><summary>Resposta</summary>
+
+Não termina. Com `i` valendo 2, o `continue` volta à condição sem passar pelo `i++`, e `i` fica 2 para sempre.
+
+</details>
+
 ### Exercícios
 
 **Exercício E134** · ★☆☆
@@ -987,6 +1125,46 @@ Mais exemplos para rodar:
 
 - [`A047.c`](material/A047.c): As horas capicua do relógio digital
 - [`A048.c`](material/A048.c): Triângulos de asteriscos: o de dentro depende do de fora
+
+### Confira
+
+1. Quantas vezes roda o corpo de dentro em `for (i = 1; i <= 3; i++) for (j = 1; j <= 4; j++)`?
+
+<details><summary>Resposta</summary>
+
+Roda 12 vezes, porque 3 × 4 = 12.
+
+</details>
+
+2. Quantos asteriscos saem no total?
+
+```c
+for (int i = 1; i <= 4; i++)
+    for (int j = 1; j <= i; j++)
+        printf("*");
+```
+
+<details><summary>Resposta</summary>
+
+Saem 10. O laço de dentro dá 1, 2, 3 e 4 voltas, e 1 + 2 + 3 + 4 = 10.
+
+</details>
+
+3. O que sai, se o `break` fica no laço de dentro?
+
+```c
+for (int i = 0; i < 3; i++)
+    for (int j = 0; j < 3; j++) {
+        if (j == 1) break;
+        printf("%d%d ", i, j);
+    }
+```
+
+<details><summary>Resposta</summary>
+
+Sai `00 10 20`. O `break` encerra só o laço de dentro, e o de fora segue para o próximo `i`.
+
+</details>
 
 ### Exercícios
 
@@ -1211,6 +1389,32 @@ Mais exemplos para rodar:
 - [`A049.c`](material/A049.c): Inverno na serra: maior e menor com INT_MIN e INT_MAX
 - [`A050.c`](material/A050.c): Os divisores de 28: contar, somar e levantar uma flag
 
+### Confira
+
+1. As máximas são 12, 8 e 15, e o programa começa com `menor = 0`. Que valor ele mostra como menor?
+
+<details><summary>Resposta</summary>
+
+Mostra 0, um valor que ninguém digitou. Nenhuma máxima é menor que 0. O recorde deve começar no primeiro valor lido.
+
+</details>
+
+2. Com os valores 10 e 5, `int soma = 15, dias = 2;` e `double media = soma / dias;`. Que valor `media` guarda, e como corrigir?
+
+<details><summary>Resposta</summary>
+
+Guarda 7.0, porque a divisão é entre dois `int` e joga fora o 0,5. Corrija com `(double) soma / dias`, que dá `7.5`.
+
+</details>
+
+3. Para calcular o fatorial de 4 com um acumulador, qual é o valor inicial, e que resultado dá se ele for 0?
+
+<details><summary>Resposta</summary>
+
+O valor inicial é 1, e o resultado é 24. Começando em 0, todo produto dá 0.
+
+</details>
+
 ### Exercícios
 
 **Exercício E145** · ★☆☆
@@ -1433,6 +1637,32 @@ Mais exemplos para rodar:
 - [`A051.c`](material/A051.c): Mesma semente, mesmo sorteio
 - [`A052.c`](material/A052.c): 6000 lançamentos: o dado é honesto?
 
+### Confira
+
+1. Escreva a expressão que sorteia um inteiro de 5 a 12.
+
+<details><summary>Resposta</summary>
+
+`5 + rand() % 8`. São `12 - 5 + 1 = 8` valores possíveis, a partir do 5.
+
+</details>
+
+2. Um programa chama `srand(7)` e sorteia 3 números. Rodando duas vezes, os números mudam?
+
+<details><summary>Resposta</summary>
+
+Não mudam. A mesma semente dá sempre a mesma sequência.
+
+</details>
+
+3. Por que o `rand()` não serve para gerar uma senha?
+
+<details><summary>Resposta</summary>
+
+Porque a sequência inteira sai da semente. Quem descobre a semente prevê todos os números.
+
+</details>
+
 ### Exercícios
 
 **Exercício E152** · ★☆☆
@@ -1628,6 +1858,32 @@ Mais exemplos para rodar:
 
 - [`A053.c`](material/A053.c): As 36 jogadas do primeiro lançamento, sem sortear
 - [`A054.c`](material/A054.c): Craps com banca, apostas e menu
+
+### Confira
+
+1. No craps, a soma do primeiro lançamento é 9, e os próximos são 4 e 7. Qual é o resultado?
+
+<details><summary>Resposta</summary>
+
+Perde, no terceiro lançamento. O 9 vira o ponto, o 4 não faz nada e o 7 faz perder.
+
+</details>
+
+2. Primeiro lançamento com soma 12. O jogo continua?
+
+<details><summary>Resposta</summary>
+
+Não. O 12 perde na hora, e o laço dos relançamentos nem roda.
+
+</details>
+
+3. Com `situacao` valendo 0 (continua), 1 (ganhou) e -1 (perdeu), qual é a condição do `while` dos relançamentos?
+
+<details><summary>Resposta</summary>
+
+`while (situacao == 0)`. O laço continua enquanto ninguém ganhou nem perdeu.
+
+</details>
 
 ### Exercícios
 

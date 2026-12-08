@@ -126,3 +126,36 @@ desenho mostra a repetição. O caminho verde passa várias vezes pelo Sim e
 uma vez pelo Não:
 
 {{fluxograma}}
+
+{{confira}}
+
+1. O que acontece com este laço?
+
+```c
+int n = 5;
+while (n > 0) {
+    printf("%d ", n);
+}
+```
+
+<details><summary>Resposta</summary>
+
+Ele nunca acaba e escreve `5 5 5 ...`. O corpo não muda `n`, então a condição dá sempre verdade. Falta `n--`.
+
+</details>
+
+2. Com `int x = 1;` e `while (x < 20) x *= 3;`, quantas voltas o laço dá e quanto vale `x` no fim?
+
+<details><summary>Resposta</summary>
+
+Dá 3 voltas e `x` vale 27. O `x` passa por 1, 3, 9 e 27. Na quarta pergunta, `27 < 20` dá falso.
+
+</details>
+
+3. Com `int n = 1;`, quantas vezes roda o corpo de `while (n < 0) { ... }`?
+
+<details><summary>Resposta</summary>
+
+Zero vezes. O `while` pergunta antes, e `1 < 0` dá falso na primeira pergunta.
+
+</details>

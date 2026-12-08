@@ -61,7 +61,7 @@ arquivos junto.
 ---
 
 > [!NOTE]
-> Cada assunto tem três partes: **Conceito** (a explicação), **Exemplo** (um programa que compila sozinho: rode e compare com a saída no fim do código) e **Exercícios** (cada um é um arquivo em `material/` com o esqueleto e o espaço para a resposta; resoluções em `_respostas/04-funcoes/`).
+> Cada assunto tem estas partes: **Conceito** (a explicação), **Exemplo** (um programa que compila sozinho: rode e compare com a saída no fim do código), **Confira** (perguntas para aplicar a ideia num caso novo, com a resposta escondida) e **Exercícios** (cada um é um arquivo em `material/` com o esqueleto e o espaço para a resposta; resoluções em `_respostas/04-funcoes/`).
 
 ## 0028 · Funções
 
@@ -180,6 +180,40 @@ Mais exemplos para rodar:
 
 - [`A055.c`](material/A055.c): A conta de luz: funções que chamam funções
 - [`A056.c`](material/A056.c): Funções que só fazem e funções que respondem
+
+### Confira
+
+1. Qual é o erro desta definição? `int soma(int a, b) { return a + b; }`
+
+<details><summary>Resposta</summary>
+
+O parâmetro `b` está sem tipo, e isso é erro de compilação. Cada parâmetro leva o próprio tipo: `int soma(int a, int b)`.
+
+</details>
+
+2. O que `sinal(5)` devolve, e o `return 0` do fim chega a rodar?
+
+```c
+int sinal(int n) {
+    if (n > 0) return 1;
+    if (n < 0) return -1;
+    return 0;
+}
+```
+
+<details><summary>Resposta</summary>
+
+Devolve 1, e o `return 0` não roda. O primeiro `return` alcançado devolve o valor e encerra a função.
+
+</details>
+
+3. O `main` chama `media(4.0, 6.0)`, e a definição de `media` está depois do `main`. O que falta para compilar?
+
+<details><summary>Resposta</summary>
+
+Falta o protótipo antes do `main`: `double media(double a, double b);`. Sem ele, o compilador ainda não conhece a função na hora da chamada.
+
+</details>
 
 ### Exercícios
 
@@ -360,6 +394,37 @@ Mais exemplos para rodar:
 
 - [`A057.c`](material/A057.c): O parâmetro casa pela posição, não pelo nome
 - [`A058.c`](material/A058.c): void, conversão e expressões como argumento
+
+### Confira
+
+1. Quanto `x` vale no `main` depois da chamada?
+
+```c
+void zerar(int n) { n = 0; }
+/* no main: */ int x = 7; zerar(x);
+```
+
+<details><summary>Resposta</summary>
+
+Continua 7. A função recebeu uma cópia, e zerou só o parâmetro `n`.
+
+</details>
+
+2. Com `int dobro(int n) { return n * 2; }`, quanto vale `dobro(2.9)`?
+
+<details><summary>Resposta</summary>
+
+Vale 4. O `2.9` vira `2` na cópia para o parâmetro `int`, e 2 × 2 dá 4.
+
+</details>
+
+3. Dada `void sair(void)`, a chamada `sair(3)` compila?
+
+<details><summary>Resposta</summary>
+
+Não compila. O `(void)` diz que a função não aceita argumento nenhum.
+
+</details>
 
 ### Exercícios
 
@@ -551,6 +616,48 @@ Mais exemplos para rodar:
 
 - [`A059.c`](material/A059.c): A função que lembra o recorde
 - [`A060.c`](material/A060.c): Três variáveis com o mesmo nome
+
+### Confira
+
+1. Quanto vale `n` devolvido na terceira chamada de `contar()`?
+
+```c
+int contar(void) {
+    static int n = 0;
+    n++;
+    return n;
+}
+```
+
+<details><summary>Resposta</summary>
+
+Vale 3. O `static int n = 0;` roda uma vez, e `n` guarda o valor entre as chamadas: 1, 2, 3.
+
+</details>
+
+2. Num programa há `int total;` fora de qualquer função e `int soma;` dentro de `main`, nenhuma com valor inicial. Com que valor cada uma começa?
+
+<details><summary>Resposta</summary>
+
+`total` começa em 0, porque a global fica numa região zerada. `soma` começa com lixo, porque a local ocupa memória usada antes.
+
+</details>
+
+3. Que valor aparece?
+
+```c
+int x = 5;
+{
+    int x = 9;
+}
+printf("%d\n", x);
+```
+
+<details><summary>Resposta</summary>
+
+Aparece 5. O `x` de dentro esconde o de fora só até o bloco acabar, e não muda o de fora.
+
+</details>
 
 ### Exercícios
 
@@ -762,6 +869,32 @@ Mais exemplos para rodar:
 - [`A061.c`](material/A061.c): O valor que desce a pilha, quadro por quadro
 - [`A062.c`](material/A062.c): A mesma função volta para lugares diferentes
 
+### Confira
+
+1. Num `bt` do `gdb`, aparecem `main`, `f` e `g`, nessa ordem de baixo para cima. Qual função estava rodando?
+
+<details><summary>Resposta</summary>
+
+A `g`, a de cima. As outras duas esperavam um retorno.
+
+</details>
+
+2. Por que `g` não enxerga as variáveis locais de `f`, que a chamou?
+
+<details><summary>Resposta</summary>
+
+Porque cada função tem o próprio quadro na pilha. As locais de `f` estão num quadro mais embaixo, fora do escopo de `g`.
+
+</details>
+
+3. Uma função chama a si mesma sem nunca parar. Que erro aparece no Linux, e por quê?
+
+<details><summary>Resposta</summary>
+
+`Segmentation fault`, por stack overflow. Cada chamada empilha um quadro, e a pilha tem tamanho fixo (8 MB).
+
+</details>
+
 ### Exercícios
 
 **Exercício E181** · ★☆☆
@@ -965,6 +1098,39 @@ Mais exemplos para rodar:
 - [`A063.c`](material/A063.c): Em quantos meses a dívida dobra
 - [`A064.c`](material/A064.c): Imprimir antes ou depois da chamada
 
+### Confira
+
+1. Quantos quadros de `fatorial` existem ao mesmo tempo no ponto mais fundo de `fatorial(4)`?
+
+<details><summary>Resposta</summary>
+
+Quatro, de `fatorial(4)` até `fatorial(1)`. Todos esperam, menos o do topo.
+
+</details>
+
+2. Escreva uma função recursiva `soma(n)` para 1 + 2 + ... + n.
+
+<details><summary>Resposta</summary>
+
+`int soma(int n) { if (n <= 0) return 0; return n + soma(n - 1); }`. O caso base é `n <= 0`, e cada chamada diminui o problema em 1.
+
+</details>
+
+3. Esta função termina com `f(5)`?
+
+```c
+int f(int n) {
+    if (n == 0) return 0;
+    return f(n - 2);
+}
+```
+
+<details><summary>Resposta</summary>
+
+Não termina. O `n` passa por 5, 3, 1, -1... e nunca vale 0. A pilha acaba, e o programa morre por stack overflow.
+
+</details>
+
 ### Exercícios
 
 **Exercício E187** · ★☆☆
@@ -1161,6 +1327,32 @@ Mais exemplos para rodar:
 
 - [`A065.c`](material/A065.c): Fibonacci sem recalcular: a recursão que carrega o par
 - [`A066.c`](material/A066.c): Torre de Hanói e o MDC de Euclides
+
+### Confira
+
+1. Quanto vale `fib(6)` na sequência 0, 1, 1, 2, 3, 5, 8?
+
+<details><summary>Resposta</summary>
+
+Vale 8. Cada termo é a soma dos dois anteriores, e `fib(6)` é o sétimo termo, contando de `fib(0)`.
+
+</details>
+
+2. Quantos movimentos a Torre de Hanói faz com 4 discos?
+
+<details><summary>Resposta</summary>
+
+Faz 15 movimentos, porque 2⁴ - 1 = 15.
+
+</details>
+
+3. Quais chamadas `mdc(48, 18)` faz, e qual é o resultado?
+
+<details><summary>Resposta</summary>
+
+Faz `mdc(18, 12)`, `mdc(12, 6)` e `mdc(6, 0)`. O resultado é 6.
+
+</details>
 
 ### Exercícios
 
@@ -1359,6 +1551,32 @@ Mais exemplos para rodar:
 
 - [`A067.c`](material/A067.c): O .h incluído duas vezes e o protótipo que converte
 - [`A068.c`](material/A068.c): O módulo guarda segredos
+
+### Confira
+
+1. Por que um `.h` precisa de include guard?
+
+<details><summary>Resposta</summary>
+
+Porque o mesmo `.h` pode ser incluído duas vezes no mesmo `.c`, e as definições apareceriam duas vezes. Com o guard, a segunda inclusão é pulada.
+
+</details>
+
+2. Uma função com corpo está em `util.h`, e dois `.c` incluem o `util.h`. O que acontece, e o include guard ajuda?
+
+<details><summary>Resposta</summary>
+
+O ligador reclama `multiple definition of`, porque a função existe em dois `.o`. O guard não ajuda: ele age dentro de um `.c`, não entre arquivos.
+
+</details>
+
+3. O que faz `gcc -c viagem.c`, e quem resolve a chamada a `km_para_milhas`?
+
+<details><summary>Resposta</summary>
+
+Gera `viagem.o`, sem executável. O ligador resolve a chamada ao juntar os `.o`.
+
+</details>
 
 ### Exercícios
 
@@ -1583,6 +1801,32 @@ Mais exemplos para rodar:
 
 - [`A069.c`](material/A069.c): A macro não tem tipo nem é função
 - [`A070.c`](material/A070.c): Modo depuração com #ifdef
+
+### Confira
+
+1. Com `#define DOBRO(x) x * 2`, quanto vale `DOBRO(3 + 1)`? Como corrigir a macro?
+
+<details><summary>Resposta</summary>
+
+Vale 5, porque vira `3 + 1 * 2`. Corrija com parênteses: `#define DOBRO(x) ((x) * 2)`.
+
+</details>
+
+2. Com `#define MAIOR(a, b) ((a) > (b) ? (a) : (b))` e `int x = 1;`, quanto valem `m` e `x` depois de `int m = MAIOR(x++, 0);`?
+
+<details><summary>Resposta</summary>
+
+`m` vale 2 e `x` vale 3. A macro troca o texto, e o `x++` aparece duas vezes.
+
+</details>
+
+3. O que muda ao compilar com `gcc -DDEPURAR` um arquivo que tem um trecho entre `#ifdef DEPURAR` e `#endif`?
+
+<details><summary>Resposta</summary>
+
+O trecho passa a ser compilado, sem mexer no arquivo. Sem o `-D`, o pré-processador o descarta.
+
+</details>
 
 ### Exercícios
 
@@ -1854,6 +2098,32 @@ Mais exemplos para rodar:
 
 - [`A071.c`](material/A071.c): Rachando a conta da mesa sem perder centavo
 - [`A072.c`](material/A072.c): Testando as peças do caixa
+
+### Confira
+
+1. Com `total = 705` centavos, o que `printf("%d.%02d", total / 100, total % 100);` mostra?
+
+<details><summary>Resposta</summary>
+
+Mostra `7.05`. O `705 / 100` dá 7, e o resto 5 sai com dois dígitos por causa do `%02d`.
+
+</details>
+
+2. Qual é o caso base do troco recursivo?
+
+<details><summary>Resposta</summary>
+
+O troco zerado. Aí não há mais nota para dar, e a função termina.
+
+</details>
+
+3. Se `preco_centavos` soma 1 em `vendidos` a cada chamada, quanto vale `vendidos` depois de chamá-la duas vezes para o mesmo pedido?
+
+<details><summary>Resposta</summary>
+
+Vale 2, e o item foi contado em dobro. Uma função que muda estado deve avisar no nome ou ser separada em duas.
+
+</details>
 
 ### Exercícios
 

@@ -123,3 +123,29 @@ mesa de `mdc(1071, 462)`:
 | `mdc(462, 147)` | 462 | 147 | 21 |
 | `mdc(147, 21)` | 147 | 21 | 0 |
 | `mdc(21, 0)` | 21 | 0 | caso base: devolve **21** |
+
+{{confira}}
+
+1. Quanto vale `fib(6)` na sequência 0, 1, 1, 2, 3, 5, 8?
+
+<details><summary>Resposta</summary>
+
+Vale 8. Cada termo é a soma dos dois anteriores, e `fib(6)` é o sétimo termo, contando de `fib(0)`.
+
+</details>
+
+2. Quantos movimentos a Torre de Hanói faz com 4 discos?
+
+<details><summary>Resposta</summary>
+
+Faz 15 movimentos, porque 2⁴ - 1 = 15.
+
+</details>
+
+3. Quais chamadas `mdc(48, 18)` faz, e qual é o resultado?
+
+<details><summary>Resposta</summary>
+
+Faz `mdc(18, 12)`, `mdc(12, 6)` e `mdc(6, 0)`. O resultado é 6.
+
+</details>

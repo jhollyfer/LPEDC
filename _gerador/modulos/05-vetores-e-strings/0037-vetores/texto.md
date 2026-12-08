@@ -117,3 +117,29 @@ int main(void) {
 vetor. O teste `i < 7?` impede o laço de passar da última gaveta:
 
 {{fluxograma}}
+
+{{confira}}
+
+1. Com `int v[5] = {1, 2};`, quanto vale `v[4]`?
+
+<details><summary>Resposta</summary>
+
+Vale 0. As gavetas que sobram na inicialização recebem 0.
+
+</details>
+
+2. O que está errado em `for (i = 0; i <= 5; i++)` percorrendo um `int v[5]`?
+
+<details><summary>Resposta</summary>
+
+O laço dá uma volta a mais e mexe em `v[5]`, que não existe (os índices vão de 0 a 4). O C não confere, e o comportamento é indefinido. O certo é `i < 5`.
+
+</details>
+
+3. Com `double d[10];` declarado no mesmo bloco, quanto vale `sizeof(d) / sizeof(d[0])`?
+
+<details><summary>Resposta</summary>
+
+Vale 10. São 80 bytes do vetor divididos pelos 8 bytes de um item.
+
+</details>

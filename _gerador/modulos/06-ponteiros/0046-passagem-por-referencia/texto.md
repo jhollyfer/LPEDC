@@ -114,3 +114,29 @@ Teste de mesa de `troca(&arroz, &feijao)`, com os endereços do desenho:
 
 `a` e `b` nunca mudam. O que muda é o conteúdo das gavetas para onde eles
 apontam.
+
+{{confira}}
+
+1. `void inc(int *n) { n++; }` e a chamada `inc(&x)`. O `x` do `main` aumenta?
+
+<details><summary>Resposta</summary>
+
+Não aumenta. O `n++` avança o ponteiro, que é uma cópia local. Para somar 1 em `x`, escreva `(*n)++;`.
+
+</details>
+
+2. Escreva a chamada de `void troca(int *a, int *b)` para trocar as variáveis `x` e `y`.
+
+<details><summary>Resposta</summary>
+
+`troca(&x, &y);`. A função precisa dos endereços para escrever nas variáveis originais.
+
+</details>
+
+3. Uma função precisa entregar o quociente e o resto de uma divisão. Como é a assinatura?
+
+<details><summary>Resposta</summary>
+
+`void dividir(int a, int b, int *quociente, int *resto)`. O `return` devolve um valor só, então os dois resultados saem por ponteiros.
+
+</details>

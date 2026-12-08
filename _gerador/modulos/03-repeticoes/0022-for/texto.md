@@ -110,3 +110,34 @@ O fluxograma é igual ao de um `while`. O passo `parcela++` fica no fim do
 corpo, e a seta sai dele de volta ao losango:
 
 {{fluxograma}}
+
+{{confira}}
+
+1. Quais valores `i` mostra em `for (int i = 2; i <= 10; i += 3) printf("%d ", i);`?
+
+<details><summary>Resposta</summary>
+
+Mostra `2 5 8`. Depois do 8, o passo leva `i` a 11, e `11 <= 10` dá falso.
+
+</details>
+
+2. Quantas voltas dá `for (int i = 3; i < 8; i++)`?
+
+<details><summary>Resposta</summary>
+
+Dá 5 voltas, de 3 a 7. Com `<`, são `8 - 3` voltas.
+
+</details>
+
+3. Quantas vezes `x` aparece na tela?
+
+```c
+for (int i = 0; i < 3; i++);
+printf("x\n");
+```
+
+<details><summary>Resposta</summary>
+
+Uma vez. O `;` depois do `for` é o corpo vazio, e o `printf` fica fora do laço.
+
+</details>

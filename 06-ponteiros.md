@@ -63,7 +63,7 @@ sudo apt install gdb        # Debian / Ubuntu
 ---
 
 > [!NOTE]
-> Cada assunto tem três partes: **Conceito** (a explicação), **Exemplo** (um programa que compila sozinho: rode e compare com a saída no fim do código) e **Exercícios** (cada um é um arquivo em `material/` com o esqueleto e o espaço para a resposta; resoluções em `_respostas/06-ponteiros/`).
+> Cada assunto tem estas partes: **Conceito** (a explicação), **Exemplo** (um programa que compila sozinho: rode e compare com a saída no fim do código), **Confira** (perguntas para aplicar a ideia num caso novo, com a resposta escondida) e **Exercícios** (cada um é um arquivo em `material/` com o esqueleto e o espaço para a resposta; resoluções em `_respostas/06-ponteiros/`).
 
 ## 0044 · Memória e endereços
 
@@ -160,6 +160,32 @@ Mais exemplos para rodar:
 
 - [`A087.c`](material/A087.c): O valor muda, a gaveta não
 - [`A088.c`](material/A088.c): As gavetas de um vetor
+
+### Confira
+
+1. Com `char c; int n; double d;`, quantas gavetas cada variável ocupa, e `&n` é o endereço de qual gaveta?
+
+<details><summary>Resposta</summary>
+
+Ocupam 1, 4 e 8 gavetas. O `&n` é o endereço da primeira das 4 gavetas do `n`.
+
+</details>
+
+2. Como mostrar corretamente o endereço de uma variável `x`?
+
+<details><summary>Resposta</summary>
+
+`printf("%p\n", (void *)&x);`. O `%d` leria só 4 dos 8 bytes do endereço.
+
+</details>
+
+3. Você roda o mesmo programa duas vezes e o `&x` sai diferente. Há erro no programa?
+
+<details><summary>Resposta</summary>
+
+Não há erro. O sistema sorteia a região da memória a cada execução (ASLR), então os endereços mudam.
+
+</details>
 
 ### Exercícios
 
@@ -361,6 +387,38 @@ Mais exemplos para rodar:
 - [`A089.c`](material/A089.c): Duas cancelas, um contador
 - [`A090.c`](material/A090.c): Gasolina ou etanol?
 
+### Confira
+
+1. Quanto vale `x` depois destas linhas?
+
+```c
+int x = 5;
+int *p = &x;
+*p = 9;
+```
+
+<details><summary>Resposta</summary>
+
+Vale 9. O `*p = 9;` vai ao endereço guardado em `p`, que é o de `x`, e escreve lá.
+
+</details>
+
+2. Em `int *a, b;`, quais variáveis são ponteiros?
+
+<details><summary>Resposta</summary>
+
+Só `a`. O `b` é um `int` comum. Para dois ponteiros, escreva `int *a, *b;`.
+
+</details>
+
+3. O que acontece em `int *p = NULL; *p = 3;`?
+
+<details><summary>Resposta</summary>
+
+O programa cai na hora, com `Segmentation fault`. Desreferenciar `NULL` é proibido, e isso evita estragar um dado sem ninguém perceber.
+
+</details>
+
 ### Exercícios
 
 **Exercício E265** · ★☆☆
@@ -560,6 +618,32 @@ Mais exemplos para rodar:
 - [`A091.c`](material/A091.c): O plantão que vira o relógio
 - [`A092.c`](material/A092.c): Rachando a conta do bar
 
+### Confira
+
+1. `void inc(int *n) { n++; }` e a chamada `inc(&x)`. O `x` do `main` aumenta?
+
+<details><summary>Resposta</summary>
+
+Não aumenta. O `n++` avança o ponteiro, que é uma cópia local. Para somar 1 em `x`, escreva `(*n)++;`.
+
+</details>
+
+2. Escreva a chamada de `void troca(int *a, int *b)` para trocar as variáveis `x` e `y`.
+
+<details><summary>Resposta</summary>
+
+`troca(&x, &y);`. A função precisa dos endereços para escrever nas variáveis originais.
+
+</details>
+
+3. Uma função precisa entregar o quociente e o resto de uma divisão. Como é a assinatura?
+
+<details><summary>Resposta</summary>
+
+`void dividir(int a, int b, int *quociente, int *resto)`. O `return` devolve um valor só, então os dois resultados saem por ponteiros.
+
+</details>
+
 ### Exercícios
 
 **Exercício E271** · ★☆☆
@@ -757,6 +841,32 @@ Mais exemplos para rodar:
 - [`A093.c`](material/A093.c): De trás para frente, um passo por tipo
 - [`A094.c`](material/A094.c): O primeiro dia da meta
 
+### Confira
+
+1. Com `int v[4] = {10, 20, 30, 40};` e `int *p = v;`, quanto valem `*(p + 2)` e `*p + 2`?
+
+<details><summary>Resposta</summary>
+
+Valem 30 e 12. O `*(p + 2)` anda duas gavetas e lê o 30, e o `*p + 2` soma 2 ao 10.
+
+</details>
+
+2. Com `int *p = &v[1];` e `int *q = &v[3];`, quanto vale `q - p`?
+
+<details><summary>Resposta</summary>
+
+Vale 2, o número de elementos entre os dois, e não de bytes.
+
+</details>
+
+3. Em `int m[2][5]`, quantos bytes `m + 1` e `m[0] + 1` avançam?
+
+<details><summary>Resposta</summary>
+
+`m + 1` avança 20 bytes, uma linha inteira de 5 `int`. `m[0] + 1` avança 4 bytes, um `int`.
+
+</details>
+
 ### Exercícios
 
 **Exercício E277** · ★☆☆
@@ -941,6 +1051,37 @@ Mais exemplos para rodar:
 
 - [`A095.c`](material/A095.c): A string começa onde o ponteiro aponta
 - [`A096.c`](material/A096.c): Os dias da feira
+
+### Confira
+
+1. Qual destas duas linhas cai na execução?
+
+```c
+char a[] = "ola";  a[0] = 'O';
+char *b = "ola";   b[0] = 'O';
+```
+
+<details><summary>Resposta</summary>
+
+A segunda cai, com `segmentation fault`. O vetor `a` é cópia do literal e pode mudar, mas `b` aponta para o literal, que é só de leitura.
+
+</details>
+
+2. Com `char nome[] = "ana";` e `const char *apelido = "bia";`, quanto valem `sizeof nome` e `sizeof apelido`?
+
+<details><summary>Resposta</summary>
+
+Valem 4 e 8. O vetor tem 3 letras mais o `'\0'`, e o ponteiro guarda um endereço de 8 bytes.
+
+</details>
+
+3. Em `const char *dias[] = {"seg", "ter"};`, o que são `dias[1]` e `sizeof dias`?
+
+<details><summary>Resposta</summary>
+
+`dias[1]` é o texto `"ter"`, ou melhor, o endereço dele. O `sizeof dias` vale 16, dois ponteiros de 8 bytes.
+
+</details>
 
 ### Exercícios
 
@@ -1127,6 +1268,32 @@ Mais exemplos para rodar:
 
 - [`A097.c`](material/A097.c): A lista de chamada termina em NULL
 - [`A098.c`](material/A098.c): O posto mais barato
+
+### Confira
+
+1. Com `int v = 7; int *p = &v; int **pp = &p;`, quanto vale `**pp`, e o que é `*pp`?
+
+<details><summary>Resposta</summary>
+
+`**pp` vale 7. O `*pp` é o próprio `p`, o ponteiro que guarda o endereço de `v`.
+
+</details>
+
+2. Uma função precisa fazer o `int *melhor` do `main` apontar para outro lugar. Qual é o tipo do parâmetro, e como se chama?
+
+<details><summary>Resposta</summary>
+
+O parâmetro é `int **`, e a chamada é `f(&melhor)`. A função recebe o endereço daquilo que vai mudar.
+
+</details>
+
+3. Em `int main(int argc, char **argv)`, qual é o tipo de `argv[1]`?
+
+<details><summary>Resposta</summary>
+
+`char *`, o texto do primeiro argumento depois do nome do programa. O `argv` é um vetor de strings.
+
+</details>
 
 ### Exercícios
 
@@ -1336,6 +1503,32 @@ Mais exemplos para rodar:
 - [`A099.c`](material/A099.c): A promoção do dia é um parâmetro
 - [`A100.c`](material/A100.c): A tabela do campeonato com qsort
 
+### Confira
+
+1. Declare `f`, um ponteiro para função que recebe dois `int` e devolve `double`.
+
+<details><summary>Resposta</summary>
+
+`double (*f)(int, int);`. Os parênteses em volta de `*f` são obrigatórios.
+
+</details>
+
+2. O que declara `int *g(int);`?
+
+<details><summary>Resposta</summary>
+
+Declara uma função `g`, que recebe um `int` e devolve um `int *`. Não é um ponteiro para função.
+
+</details>
+
+3. Escreva uma comparação de `int` para o `qsort` em ordem crescente, sem risco de estouro.
+
+<details><summary>Resposta</summary>
+
+`int cmp(const void *a, const void *b) { int x = *(const int *)a, y = *(const int *)b; return (x > y) - (x < y); }`. Ela devolve -1, 0 ou 1, sem subtrair.
+
+</details>
+
 ### Exercícios
 
 **Exercício E295** · ★☆☆
@@ -1484,7 +1677,7 @@ onde só havia 4 e mostra lixo (BACKES, 2013, cap. 10).
 Com a caixa fechada você escreve funções que trabalham com **qualquer
 tipo**. Elas recebem `void *`. Como não conhecem o tamanho do dado, recebem
 também o tamanho em bytes. Por dentro, tratam a memória como uma fileira de
-bytes, com um `unsigned char *`, o único tipo que o C deixa olhar qualquer
+bytes, com um `unsigned char *`, um dos tipos `char`, os únicos que o C deixa olhar qualquer
 objeto byte a byte. Assim funcionam `memcpy` e `memset`, o `qsort` e o
 `malloc` do módulo 07, que devolve `void *` porque não sabe o que você vai
 guardar (CELES; RANGEL, 2002).
@@ -1553,6 +1746,32 @@ Mais exemplos para rodar:
 
 - [`A101.c`](material/A101.c): O backup que copia qualquer coisa
 - [`A102.c`](material/A102.c): Os bytes de verdade
+
+### Confira
+
+1. Por que `void *p = &x; printf("%d", *p);` não compila, e como corrigir?
+
+<details><summary>Resposta</summary>
+
+O `void *` não se desreferencia, porque o compilador não sabe quantos bytes ler. Corrija com o cast: `*(int *)p`.
+
+</details>
+
+2. Num PC (little-endian), o `int` 1000 é `0x000003E8`. Que byte aparece primeiro na memória?
+
+<details><summary>Resposta</summary>
+
+O `e8`, o byte menos significativo, no endereço menor.
+
+</details>
+
+3. Por que o `memcpy` recebe um tamanho em bytes, além dos dois `void *`?
+
+<details><summary>Resposta</summary>
+
+Porque o `void *` não diz o tamanho do dado. A função só vê uma fileira de bytes e precisa saber quantos copiar.
+
+</details>
 
 ### Exercícios
 
@@ -1772,6 +1991,32 @@ Mais exemplos para rodar:
 
 - [`A103.c`](material/A103.c): A lista de compras picada no lugar
 - [`A104.c`](material/A104.c): O caixa eletrônico de comandos
+
+### Confira
+
+1. Se `ordem[i]` aponta para `fat[3]`, quanto vale `ordem[i] - fat`?
+
+<details><summary>Resposta</summary>
+
+Vale 3, o número de elementos entre o começo de `fat` e o elemento apontado. É o índice para o nome em `produtos`.
+
+</details>
+
+2. O `qsort` ordena `const double *ordem[N]`. Para qual tipo a função de comparação converte os `const void *` que recebe?
+
+<details><summary>Resposta</summary>
+
+Para `const double * const *`. Cada argumento é o endereço de um elemento de `ordem`, e esse elemento é um ponteiro. Depois, dois `*` chegam ao faturamento.
+
+</details>
+
+3. Por que usar `sizeof ordem[0]` no `qsort`, e não `sizeof(double)`?
+
+<details><summary>Resposta</summary>
+
+Porque os elementos de `ordem` são ponteiros, e não `double`. Com `sizeof ordem[0]`, o tamanho acompanha o tipo do vetor.
+
+</details>
 
 ### Exercícios
 

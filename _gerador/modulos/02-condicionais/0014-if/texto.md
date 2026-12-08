@@ -12,6 +12,11 @@ R$ 200, ela faz um passo a mais e aplica o desconto. Se não passou, não faz
 nada de especial e segue para o pagamento. O passo a mais depende da
 resposta. O resto acontece de qualquer jeito.
 
+Sem esse recurso, o programa só teria dois jeitos, e os dois erram. Se aplicar o
+desconto sempre, o cliente de R$ 150 paga R$ 135 e a loja perde R$ 15. Se
+nunca aplicar, o cliente de R$ 230 paga R$ 230 em vez de R$ 207. O programa
+precisa olhar o total antes de decidir.
+
 Esse "só se" é o **`if`**, a **seleção simples**. Quando a condição é
 verdadeira, o programa executa o bloco do `if`. Quando é falsa, ele pula o
 bloco inteiro e continua na linha seguinte. É um passo a mais ou nada
@@ -97,3 +102,42 @@ A saída Não do losango não faz nada. Ela vai direto ao "Mostrar", que é
 aonde o Sim também chega depois do desconto:
 
 {{fluxograma}}
+
+{{confira}}
+
+1. Com `int n = 8;`, o que aparece na tela?
+
+```c
+if (n < 5)
+    printf("pequeno\n");
+    printf("fim\n");
+```
+
+<details><summary>Resposta</summary>
+
+Aparece só `fim`. Sem chaves, o `if` controla uma instrução, e o `printf("fim")` roda sempre, apesar do recuo.
+
+</details>
+
+2. Com `int pontos = 2;`, o `printf` do bloco roda?
+
+```c
+if (pontos > 100);
+{
+    printf("Prêmio\n");
+}
+```
+
+<details><summary>Resposta</summary>
+
+Roda e escreve `Prêmio`. O `;` depois do `if` é uma instrução vazia, e o bloco passa a rodar sempre.
+
+</details>
+
+3. `int saldo = -3;` e `if (saldo) { ... }`. O bloco roda?
+
+<details><summary>Resposta</summary>
+
+Roda. Só o zero é falso, e -3 é diferente de zero.
+
+</details>

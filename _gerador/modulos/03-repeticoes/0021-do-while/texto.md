@@ -95,3 +95,36 @@ A leitura vem **antes** do losango, e a seta do Sim volta ao começo do corpo.
 No `while` o losango ficava no começo do laço. Aqui ele fica no fim:
 
 {{fluxograma}}
+
+{{confira}}
+
+1. Com `int x = 50;`, o que aparece na tela?
+
+```c
+do {
+    printf("%d\n", x);
+    x++;
+} while (x < 10);
+```
+
+<details><summary>Resposta</summary>
+
+Aparece só `50`. O corpo roda uma vez antes da primeira pergunta, e depois `51 < 10` dá falso.
+
+</details>
+
+2. Escreva a condição do `while` do fim para repetir a leitura de uma idade que deve ficar entre 0 e 120.
+
+<details><summary>Resposta</summary>
+
+`while (idade < 0 || idade > 120);`. A condição descreve o valor inválido, que é o que faz perguntar de novo.
+
+</details>
+
+3. Como fica em C o pseudocódigo `repita ... até n == 0`?
+
+<details><summary>Resposta</summary>
+
+`do { ... } while (n != 0);`. O `até` é condição de parar, então você inverte para a condição de continuar.
+
+</details>

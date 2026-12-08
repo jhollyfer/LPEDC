@@ -109,3 +109,38 @@ O losango do `switch` tem **várias** saídas, uma por `case` e uma para o
 `default`. As setas levam o valor no lugar de Sim e Não:
 
 {{fluxograma}}
+
+{{confira}}
+
+1. Com `int mes = 2;`, o que sai? Não há `break` nos dois primeiros.
+
+```c
+switch (mes) {
+case 1: puts("jan");
+case 2: puts("fev");
+case 3: puts("mar"); break;
+default: puts("outro");
+}
+```
+
+<details><summary>Resposta</summary>
+
+Saem `fev` e `mar`, nesta ordem. O `case 2` é só o ponto de entrada, e o fluxo cai no `case 3` até o `break`.
+
+</details>
+
+2. Como aceitar `'S'` e `'s'` como sim, sem repetir o código?
+
+<details><summary>Resposta</summary>
+
+Ponha os dois `case` seguidos, sem nada entre eles: `case 'S': case 's':` e depois o código. É um fall-through de propósito.
+
+</details>
+
+3. O `switch` serve para separar a nota em faixas (0 a 4, 5 a 7, 8 a 10)?
+
+<details><summary>Resposta</summary>
+
+Não é a ferramenta certa. O `case` compara um valor exato e constante. Faixas pedem `else if`.
+
+</details>

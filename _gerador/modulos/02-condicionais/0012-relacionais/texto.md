@@ -106,3 +106,29 @@ O fluxograma não tem losango, porque comparar só **calcula** uma resposta e
 guarda essa resposta. Quem escolhe o caminho é o `if` (assunto 0014):
 
 {{fluxograma}}
+
+{{confira}}
+
+1. `int a = 5, b = 5;` e `printf("%d\n", a != b);`. O que sai?
+
+<details><summary>Resposta</summary>
+
+Sai 0. Os dois valem 5, então "diferente?" é mentira, e a comparação dá 0.
+
+</details>
+
+2. Com `int x = 25;`, quanto vale `10 < x < 20`, e por quê?
+
+<details><summary>Resposta</summary>
+
+Vale 1, mesmo com 25 fora do intervalo. Primeiro `10 < 25` dá 1, depois `1 < 20` dá 1. Para o intervalo, use `x > 10 && x < 20`.
+
+</details>
+
+3. Depois de `bool b = -5;`, o que `printf("%d\n", b);` mostra?
+
+<details><summary>Resposta</summary>
+
+Mostra 1. O `bool` guarda 1 para qualquer valor diferente de zero, e -5 é diferente de zero.
+
+</details>

@@ -105,3 +105,29 @@ int main(void) {
 O teste do `NULL` vem primeiro: se a entrada acabou, não há nome para limpar.
 
 {{fluxograma}}
+
+{{confira}}
+
+1. O usuário digita `Maria Clara` e o programa usa `scanf("%s", nome)`. O que `nome` guarda, e onde fica "Clara"?
+
+<details><summary>Resposta</summary>
+
+`nome` guarda `Maria`. O "Clara" fica no buffer de entrada, esperando a próxima leitura.
+
+</details>
+
+2. Com `char nome[20]` e `fgets(nome, sizeof(nome), stdin)`, o usuário digita `Ana` e Enter. O que `nome` guarda?
+
+<details><summary>Resposta</summary>
+
+Guarda `"Ana\n"`, com o `'\0'` depois do `'\n'`. O `fgets` mantém o Enter quando ele cabe.
+
+</details>
+
+3. Um `scanf("%d", &n)` vem antes de um `fgets`, e o `fgets` devolve uma linha vazia. Por quê, e como evitar?
+
+<details><summary>Resposta</summary>
+
+O `scanf` deixa o Enter no buffer, e o `fgets` lê esse Enter como uma linha. Descarte o resto da linha com `while ((c = getchar()) != '\n' && c != EOF) {}`.
+
+</details>
