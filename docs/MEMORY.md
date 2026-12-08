@@ -21,10 +21,9 @@ Confira entrou nos 189 assuntos, e as 73 aulas do painel ganharam "O problema", 
 foram escritas por agentes e conferidas à mão, quase nenhuma compilada: o dono ainda não leu.
 Cada assunto tem também a aula visual `material/NNNN-aula.html` (skill `aula --html`, o `/lesson`
 do ganeko), com link no Conceito, e a arquitetura tem mapas gerados por script em
-`docs/architecture/` (skill `mapas`). Os agentes apontaram erros no texto que ficaram sem
-correção: 0015 contradiz 0014 sobre o aviso do `;` depois do `if`; 0070 diz que o `memset`
-garante preenchimento zerado no `fwrite` (o C17 não garante); 0040 chama o `0` de `'\0'`; 0047
-lê `int` desalinhado; 0132 cita CORMEN 2012; 0135 diz que o açafrão "pode custar menos por saco".
+`docs/architecture/` (skill `mapas`). Os erros que os agentes apontaram no texto foram corrigidos
+(0015, 0036, 0040, 0070, 0135, 0144, 0163, aulas 0070 e 0173); a citação de CORMEN 2012 no 0132
+é de propósito (a 3. ed. traz o subvetor máximo na seção 4.1).
 
 O curso passou a ser um guia prático (fase 11, `DECISIONS.md` #16). Cada assunto sai com
 `### Conceito`, `### Exemplo` e `### Exercícios`; os programas A não aparecem mais com código na

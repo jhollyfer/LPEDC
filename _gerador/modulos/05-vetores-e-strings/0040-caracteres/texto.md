@@ -58,7 +58,7 @@ indefinido. O jeito seguro é converter antes:
 > Letra não é "tudo entre `'A'` e `'z'`": entre o `'Z'` (90) e o `'a'` (97)
 > ficam `[ \ ] ^ _` e a crase, então esse teste aceita `_` como letra. Use
 > `isalpha(c)`. E não confunda `'0'` (o caractere zero, código 48) com `0`
-> (o número zero, que é o caractere nulo `'\0'`).
+> (o número zero, o mesmo valor do caractere nulo `'\0'`).
 
 {{exemplo}}
 

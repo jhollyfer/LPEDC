@@ -1063,8 +1063,8 @@ pesa 15 kg e vale R$ 135.
 
 Para entender, pense no espaço, não no item. A caçamba tem poucos quilos, e cada quilo
 deve ir para o produto que paga mais por quilo. Essa medida é a **razão**
-`valor / peso`, o valor por unidade de espaço (CORMEN et al., 2024, cap. 15). O açafrão
-pode custar menos por saco que o feijão e, mesmo assim, render muito mais por quilo.
+`valor / peso`, o valor por unidade de espaço (CORMEN et al., 2024, cap. 15). O preço do
+saco sozinho não decide nada: um saco caro pode render pouco por quilo, e um barato, muito.
 
 Daí sai o guloso (assunto 0133), em três passos (ZIVIANI, 2010, cap. 2):
 

@@ -1957,7 +1957,7 @@ assim pode errar um centavo. Com inteiros, toda conta é exata. Para mostrar o
 valor, `%d.%02d` com `total / 100` e `total % 100` monta o texto "42.24". O
 único `double` do programa é o valor pago, que chega do teclado. Ele é
 convertido na hora com `lround(pago * 100)`, que arredonda para o inteiro mais
-próximo.
+próximo. O `lround` vem do `math.h`, então o comando de compilação leva `-lm` no fim (assunto 0010).
 
 O troco recursivo se lê como uma frase (FEOFILOFF, 2009, cap. 5). "Se o troco
 zerou, acabou. Se a nota atual cabe no troco, dê essa nota e resolva o resto.

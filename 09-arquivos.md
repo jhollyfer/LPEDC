@@ -824,7 +824,9 @@ como R$ 0,00 (LINUX MAN-PAGES PROJECT, s.d.). Depois de gravado, o erro fica no 
 O segundo cuidado é **não gravar lixo**. O `fwrite` grava os 32 bytes da struct, e 4 deles não
 são de campo nenhum: são o preenchimento entre `categoria` e `valor` (assunto 0059). Eles
 guardariam o que estivesse antes naquela parte da memória. O `memset` zera a struct inteira
-antes de preencher os campos, e esses bytes vão para o arquivo como zeros. Dentro de
+antes de preencher os campos. Com o gcc, esses bytes vão para o arquivo como zeros. O padrão C17
+não garante que eles continuem zerados depois que você atribui aos campos, mas na prática o
+arquivo deixa de levar restos da memória. Dentro de
 `categoria` não sobra lixo: o `strncpy` completa com `'\0'` o que vem depois de "luz".
 
 O terceiro é lembrar que **arquivo inexistente nem sempre é erro**. Se o `fopen` em `"rb"`

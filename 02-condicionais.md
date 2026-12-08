@@ -750,8 +750,8 @@ Se você precisa de outra pergunta, ela vira um novo `if`, tema do assunto
 
 As regras de chaves do assunto 0014 continuam valendo. Sem chaves, o `else`
 controla uma instrução só, e o curso usa chaves sempre. O `;` depois do
-`if`, que lá compilava e dava resultado errado sem aviso, aqui costuma ser
-pego. Em `if (c); { ... } else { ... }`, o `;` encerra o `if`, o bloco fica
+`if`, que lá compilava e só o `-Wextra` avisava, aqui o compilador
+pega sempre. Em `if (c); { ... } else { ... }`, o `;` encerra o `if`, o bloco fica
 solto e o `else` aparece sem nenhum `if` antes dele. O compilador recusa
 (DEITEL; DEITEL, 2011, cap. 3).
 
