@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>0080 · Lista circular · Aula</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Oxanium:wght@600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="aula.css">
+</head>
+<body>
+<main>
+<nav class="volta"><a href="../index.html#conteudo/11-listas#0080--lista-circular">← Assunto 0080 no guia</a></nav>
+<h1>Lista circular: o último nó aponta de volta ao primeiro</h1>
+<p class="promessa">Ao fim, você explica por que a lista circular guarda o último nó e por que o laço de percurso é um do-while.</p>
+<figure><svg viewBox="0 0 720 110" role="img" aria-label="Mapa: main guarda o ponteiro para o último nó, que fecha o anel e aponta de volta para o primeiro"><defs><marker id="a1out" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--out)"/></marker><marker id="a1back" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--back)"/></marker><marker id="a1err" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--err)"/></marker><marker id="a1ok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--ok)"/></marker><marker id="a1line" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--line2)"/></marker></defs><rect x="10" y="35" width="100" height="44" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="60.0" y="61.5" text-anchor="middle" fill="var(--ink)">main</text><rect x="150" y="35" width="150" height="44" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="225.0" y="53.5" text-anchor="middle" fill="var(--ink)">ultimo</text><text x="225.0" y="69.5" text-anchor="middle" fill="var(--ink)">(ponteiro)</text><rect x="340" y="35" width="200" height="44" rx="4" fill="var(--subtle)" stroke="var(--out)" stroke-width="3"/><text x="440.0" y="53.5" text-anchor="middle" fill="var(--ink)">anel de nós</text><text x="440.0" y="69.5" text-anchor="middle" fill="var(--ink)">o último aponta ao 1º</text><rect x="580" y="35" width="130" height="44" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="645.0" y="53.5" text-anchor="middle" fill="var(--ink)">primeiro</text><text x="645.0" y="69.5" text-anchor="middle" fill="var(--ink)">ultimo-&gt;prox</text><line x1="110" y1="57" x2="150" y2="57" stroke="var(--out)" stroke-width="2" marker-end="url(#a1out)"/><line x1="300" y1="57" x2="340" y2="57" stroke="var(--out)" stroke-width="2" marker-end="url(#a1out)"/><line x1="540" y1="57" x2="580" y2="57" stroke="var(--out)" stroke-width="2" marker-end="url(#a1out)"/></svg></figure>
+<section style="--c:var(--blue)"><div class="rot"><i>1</i>Cenário</div><h2>Rodízio e roda de ciranda</h2>
+<p>O garçom do rodízio serve as mesas 3, 7, 12 e 15 e, depois da última, volta à 3. Numa roda de ciranda, cada pessoa segura a mão da seguinte, e a última segura a mão da primeira. Não há ponta solta.</p>
+</section>
+<section style="--c:var(--amber)"><div class="rot"><i>2</i>O que quebra</div><h2>Com NULL, o rodízio tem fim</h2>
+<p>Numa lista encadeada comum, o último nó aponta para <code>NULL</code>. O garçom chega à mesa 15, o <code>prox</code> é <code>NULL</code> e o laço para. Para continuar, o programa precisa perceber o fim e pular de volta ao início a cada volta.</p><figure><svg viewBox="0 0 720 170" role="img" aria-label="Lista com NULL: o garçom serve 3, 7, 12 e 15 e para; para recomeçar, o programa precisa perceber o fim"><defs><marker id="a2out" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--out)"/></marker><marker id="a2back" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--back)"/></marker><marker id="a2err" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--err)"/></marker><marker id="a2ok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--ok)"/></marker><marker id="a2line" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--line2)"/></marker></defs><rect x="20" y="50" width="56" height="38" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="48.0" y="73.5" text-anchor="middle" class="mono" fill="var(--ink)">3</text><rect x="76" y="50" width="56" height="38" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><line x1="104.0" y1="69.0" x2="190" y2="69.0" stroke="var(--out)" stroke-width="2" marker-end="url(#a2out)"/><rect x="190" y="50" width="56" height="38" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="218.0" y="73.5" text-anchor="middle" class="mono" fill="var(--ink)">7</text><rect x="246" y="50" width="56" height="38" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><line x1="274.0" y1="69.0" x2="360" y2="69.0" stroke="var(--out)" stroke-width="2" marker-end="url(#a2out)"/><rect x="360" y="50" width="56" height="38" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="388.0" y="73.5" text-anchor="middle" class="mono" fill="var(--ink)">12</text><rect x="416" y="50" width="56" height="38" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><line x1="444.0" y1="69.0" x2="530" y2="69.0" stroke="var(--out)" stroke-width="2" marker-end="url(#a2out)"/><rect x="530" y="50" width="56" height="38" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="558.0" y="73.5" text-anchor="middle" class="mono" fill="var(--ink)">15</text><rect x="586" y="50" width="56" height="38" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="650" y="73.5" text-anchor="start" class="mono" fill="var(--ink)">NULL</text><text x="558" y="38" text-anchor="middle" class="mono" fill="var(--ink)">p</text><text x="20" y="130" text-anchor="start" fill="var(--err)">p-&gt;prox é NULL: o rodízio acaba, e o código teria de voltar ao 3 por conta própria</text></svg></figure>
+</section>
+<section style="--c:var(--purple)"><div class="rot"><i>3</i>Por que quebra</div><h2>O fim existe porque o último aponta para o vazio</h2>
+<p>É o <code>NULL</code> que cria a ponta. Se o último nó apontar para o primeiro, nenhum nó fica sem seguinte e não há mais ponta para tratar.</p>
+</section>
+<section style="--c:var(--green)"><div class="rot"><i>4</i>O nome</div><h2>O nome: lista circular</h2>
+<p>Uma <b>lista circular</b> é uma lista encadeada em que o último nó aponta para o <b>primeiro</b>, e não para <code>NULL</code>: os nós formam um anel (FEOFILOFF, 2009, cap. 4). Ela serve para rodízios, como a vez dos jogadores ou a divisão do tempo da CPU (TENENBAUM; LANGSAM; AUGENSTEIN, 1995, cap. 4).</p><div class="chave"><b>Ideia-chave:</b> guarde o ponteiro para o <b>último</b> nó. O primeiro está a uma seta, em <code>ultimo-&gt;prox</code>, e as duas pontas ficam a O(1).</div>
+</section>
+<section style="--c:var(--teal)"><div class="rot"><i>5</i>Como se resolve</div><h2>Último na mão, do-while no laço</h2>
+<p>Cada peça remove uma parte do problema. O anel tira o <code>NULL</code> do fim. O ponteiro para o último dá início e fim em O(1). O <code>do-while</code> percorre: sem <code>NULL</code>, o laço para ao voltar ao ponto de partida, mas como começa nele, um <code>while</code> não rodaria nem uma vez (CELES; RANGEL, 2002).</p><figure><svg viewBox="0 0 720 210" role="img" aria-label="Anel com as mesas 3, 7, 12 e 15: ultimo aponta para a 15 e ultimo-&gt;prox é a mesa 3"><defs><marker id="a3out" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--out)"/></marker><marker id="a3back" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--back)"/></marker><marker id="a3err" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--err)"/></marker><marker id="a3ok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--ok)"/></marker><marker id="a3line" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--line2)"/></marker></defs><rect x="20" y="100" width="56" height="38" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="48.0" y="123.5" text-anchor="middle" class="mono" fill="var(--ink)">3</text><rect x="76" y="100" width="56" height="38" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><line x1="104.0" y1="119.0" x2="190" y2="119.0" stroke="var(--out)" stroke-width="2" marker-end="url(#a3out)"/><rect x="190" y="100" width="56" height="38" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="218.0" y="123.5" text-anchor="middle" class="mono" fill="var(--ink)">7</text><rect x="246" y="100" width="56" height="38" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><line x1="274.0" y1="119.0" x2="360" y2="119.0" stroke="var(--out)" stroke-width="2" marker-end="url(#a3out)"/><rect x="360" y="100" width="56" height="38" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="388.0" y="123.5" text-anchor="middle" class="mono" fill="var(--ink)">12</text><rect x="416" y="100" width="56" height="38" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><line x1="444.0" y1="119.0" x2="530" y2="119.0" stroke="var(--out)" stroke-width="2" marker-end="url(#a3out)"/><rect x="530" y="100" width="56" height="38" fill="var(--subtle)" stroke="var(--out)" stroke-width="3"/><text x="558.0" y="123.5" text-anchor="middle" class="mono" fill="var(--ink)">15</text><rect x="586" y="100" width="56" height="38" fill="var(--subtle)" stroke="var(--out)" stroke-width="3"/><path d="M 614 110 C 660 40 10 40 30 98" fill="none" stroke="var(--back)" stroke-width="2" marker-end="url(#a3back)"/><text x="360" y="32" text-anchor="middle" class="mono" fill="var(--ink)">ultimo-&gt;prox: volta ao 3</text><text x="558" y="168" text-anchor="middle" class="mono" fill="var(--ink)">ultimo</text><line x1="558" y1="152" x2="558" y2="142" stroke="var(--out)" stroke-width="2" marker-end="url(#a3out)"/></svg></figure><pre><code>if (ultimo != NULL) {
+    No *p = ultimo-&gt;prox;        // começa no primeiro
+    do {
+        printf(&quot;%d &quot;, p-&gt;valor);
+        p = p-&gt;prox;
+    } while (p != ultimo-&gt;prox); // parou quando voltou ao primeiro
+}
+
+No *lista_insere_inicio(No *ultimo, int valor) {
+    No *novo = cria_no(valor);       // cria_no faz novo-&gt;prox = novo
+    if (ultimo == NULL) return novo; // único nó: primeiro e último
+    novo-&gt;prox = ultimo-&gt;prox;       // o novo aponta para o antigo primeiro
+    ultimo-&gt;prox = novo;             // o último fecha o círculo no novo
+    return ultimo;
+}</code></pre><p>Girar a roda é <code>ultimo = ultimo-&gt;prox</code>, O(1), sem mudar nó. No <code>libera</code>, corte o círculo antes (<code>ultimo-&gt;prox = NULL</code>): um laço <code>p != NULL</code> nunca termina no anel.</p>
+</section>
+<section style="--c:var(--purple)"><div class="rot"><i>T</i>Termos</div>
+<dl class="termos"><dt>lista circular</dt><dd>lista encadeada em que o último nó aponta para o primeiro.</dd><dt>anel</dt><dd>o formato fechado dos nós, sem ponta solta.</dd><dt><code>ultimo</code></dt><dd>ponteiro para o último nó; o primeiro é <code>ultimo-&gt;prox</code>. <span class="evite">Evite: guardar o primeiro (torna o fim O(n))</span></dd><dt><code>do-while</code></dt><dd>laço que roda o corpo antes de testar a condição.</dd><dt>girar</dt><dd>fazer o primeiro virar o último com <code>ultimo = ultimo-&gt;prox</code>.</dd><dt>sentinela</dt><dd>nó fixo, sem dado, entre o fim e o começo (no Cormen).</dd></dl></section>
+<section style="--c:var(--amber)"><div class="rot"><i>?</i>Confira</div>
+<div class="check"><p>1. Por que a lista circular guarda o ponteiro para o último nó, e não para o primeiro?</p>
+<button>Porque o último é mais barato de liberar</button>
+<button data-certo>Porque o primeiro está em <code>ultimo-&gt;prox</code> e as duas pontas ficam a O(1)</button>
+<button>Porque o primeiro nunca muda</button>
+<div class="porque">Guardando o primeiro, achar o último custaria dar a volta no anel, O(n).</div></div>
+<div class="check"><p>2. Um laço <code>while (p != NULL)</code> percorre uma lista circular com 3 nós. O que acontece?</p>
+<button>Roda 3 vezes</button>
+<button data-certo>Nunca termina</button>
+<button>Não roda nenhuma vez</button>
+<div class="porque">Nenhum <code>prox</code> é <code>NULL</code>. Use um <code>do-while</code> que para ao voltar ao ponto de partida.</div></div>
+<div class="check"><p>3. As mesas são <code>3 -&gt; 7 -&gt; 12 -&gt; 15</code> e <code>ultimo</code> aponta para o 15. Depois de <code>ultimo = ultimo-&gt;prox;</code>, quem é o primeiro?</p>
+<button>O 3</button>
+<button data-certo>O 7</button>
+<button>O 15</button>
+<div class="porque">O primeiro passa a ser o 7 e o 3 vira o último. Nenhum nó mudou.</div></div>
+<div class="check"><p>4. Por que um <code>while (p != primeiro)</code> não serve para percorrer o anel?</p>
+<button data-certo>Porque testa antes de andar e, começando no primeiro, não roda</button>
+<button>Porque <code>primeiro</code> é <code>NULL</code></button>
+<button>Porque o anel não tem primeiro</button>
+<div class="porque">O laço começa no ponto de partida, então a condição já é falsa. O <code>do-while</code> roda o corpo antes de testar.</div></div>
+</section>
+<section style="--c:var(--sandc)"><div class="rot"><i>F</i>Fontes</div>
+<ul class="fontes"><li class="proxima">FEOFILOFF, P. Algoritmos em linguagem C. Elsevier, 2009, cap. 4.</li><li>TENENBAUM, A. M.; LANGSAM, Y.; AUGENSTEIN, M. J. Estruturas de dados usando C. Makron Books, 1995, cap. 4.</li><li>CELES, W.; RANGEL, J. L. Apostila de estruturas de dados. PUC-Rio, 2002, cap. 10.</li><li>CORMEN, T. H. et al. Algoritmos: teoria e prática. 4. ed. GEN LTC, 2024, cap. 10.</li></ul></section>
+</main>
+<script src="aula.js"></script>
+</body>
+</html>

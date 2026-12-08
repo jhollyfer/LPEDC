@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>0010 · math.h · Aula</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Oxanium:wght@600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="aula.css">
+</head>
+<body>
+<main>
+<nav class="volta"><a href="../index.html#conteudo/01-fundamentos#0010--mathh">← Assunto 0010 no guia</a></nav>
+<h1>math.h: potência, raiz e arredondamento</h1>
+<p class="promessa">No fim você usa <code>pow</code>, <code>sqrt</code>, <code>fabs</code> e os arredondamentos, e sabe por que o <code>-lm</code> e o <code>1.0 / 3</code> importam.</p>
+
+<figure><svg viewBox="0 0 720 94" role="img" aria-label="O math.h declara a função e o ligador junta a libm"><defs><marker id="m4o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--out)"/></marker><marker id="m4b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--back)"/></marker><marker id="m4e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--err)"/></marker><marker id="m4n" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--line2)"/></marker></defs><rect x="10.0" y="12" width="109.6" height="70" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="64.8" y="41.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">código</text><text class="mono" x="64.8" y="61.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">pow(r, 2)</text><line x1="122.6" y1="47.0" x2="154.6" y2="47.0" stroke="var(--out)" stroke-width="2" marker-end="url(#m4o)"/><rect x="157.6" y="12" width="109.6" height="70" rx="4" fill="var(--subtle)" stroke="var(--out)" stroke-width="2.8"/><text x="212.4" y="41.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">math.h</text><text class="mono" x="212.4" y="61.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">declara</text><line x1="270.2" y1="47.0" x2="302.2" y2="47.0" stroke="var(--out)" stroke-width="2" marker-end="url(#m4o)"/><rect x="305.2" y="12" width="109.6" height="70" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="360.0" y="41.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">compilador</text><text class="mono" x="360.0" y="61.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">confere tipos</text><line x1="417.8" y1="47.0" x2="449.8" y2="47.0" stroke="var(--out)" stroke-width="2" marker-end="url(#m4o)"/><rect x="452.8" y="12" width="109.6" height="70" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="507.6" y="41.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">ligador</text><text class="mono" x="507.6" y="61.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">+ libm (-lm)</text><line x1="565.4" y1="47.0" x2="597.4" y2="47.0" stroke="var(--out)" stroke-width="2" marker-end="url(#m4o)"/><rect x="600.4" y="12" width="109.6" height="70" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="655.2" y="41.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">resultado</text><text class="mono" x="655.2" y="61.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">double</text></svg></figure>
+<section style="--c:var(--blue)"><div class="rot"><i>1</i>Cenário</div><h2>Qual pizza rende mais</h2>
+<p>Numa pizzaria, a grande de 35 cm custa R$ 59,90 e a média de 25 cm custa R$ 39,90. Parece que duas médias dão menos pizza que uma grande.</p>
+<p>Mas a área cresce com o quadrado do raio. Para fazer essa conta, o C precisa de potência, e ele não tem operador para isso.</p>
+</section>
+<section style="--c:var(--amber)"><div class="rot"><i>2</i>O que quebra</div><h2>A conta sai errada ou nem liga</h2>
+<p>Você escreve <code>pow(27, 1/3)</code> esperando 3 e sai 1. Em outro teste, <code>ceil(7 / 2)</code> dá 3 em vez de 4. E <code>printf("%d", pow(2, 10));</code> mostra lixo, não 1024.</p>
+<p>Quando você esquece o <code>-lm</code>, o <code>gcc</code> para com <code>undefined reference to 'pow'</code>.</p>
+<figure><svg viewBox="0 0 720 94" role="img" aria-label="A divisão inteira 1/3 vale 0 e o pow devolve 1"><defs><marker id="m5o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--out)"/></marker><marker id="m5b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--back)"/></marker><marker id="m5e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--err)"/></marker><marker id="m5n" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--line2)"/></marker></defs><rect x="10.0" y="12" width="208.0" height="70" rx="4" fill="var(--err-bg)" stroke="var(--err)" stroke-width="2.4"/><text x="114.0" y="41.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">pow(27, 1/3)</text><text class="mono" x="114.0" y="61.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">1/3 é 0</text><line x1="221.0" y1="47.0" x2="253.0" y2="47.0" stroke="var(--err)" stroke-width="2" marker-end="url(#m5e)"/><rect x="256.0" y="12" width="208.0" height="70" rx="4" fill="var(--err-bg)" stroke="var(--err)" stroke-width="2.4"/><text x="360.0" y="41.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">pow(27, 0)</text><text class="mono" x="360.0" y="61.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">vale 1</text><line x1="467.0" y1="47.0" x2="499.0" y2="47.0" stroke="var(--err)" stroke-width="2" marker-end="url(#m5e)"/><rect x="502.0" y="12" width="208.0" height="70" rx="4" fill="var(--err-bg)" stroke="var(--err)" stroke-width="2.4"/><text x="606.0" y="41.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">printf</text><text class="mono" x="606.0" y="61.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">mostra 1</text></svg></figure></section>
+<section style="--c:var(--purple)"><div class="rot"><i>3</i>Por que quebra</div><h2>Divisão inteira e uma biblioteca separada</h2>
+<p>Os argumentos são calculados antes da chamada. <code>1/3</code> é divisão inteira e vale 0, e todo número elevado a 0 é 1. O <code>ceil(7 / 2)</code> recebe o 3 já cortado.</p>
+<p>O <code>math.h</code> só <b>declara</b> as funções. O código delas está na <code>libm</code>, e o ligador só junta essa biblioteca se você pedir <code>-lm</code> (GNU, s.d.). E <code>pow</code> devolve <code>double</code>, então o <code>%d</code> lê os bytes do jeito errado.</p>
+</section>
+<section style="--c:var(--green)"><div class="rot"><i>4</i>O nome</div><h2>Função, <code>math.h</code> e arredondamentos</h2>
+<p>Uma <b>função</b> é uma conta com nome: você passa valores entre parênteses e recebe o resultado no lugar da chamada. As funções do <b><code>&lt;math.h&gt;</code></b> recebem e devolvem <code>double</code> (DEITEL; DEITEL, 2011, cap. 5).</p>
+<p>O <code>floor</code> arredonda para baixo, o <code>ceil</code> para cima e o <code>round</code> para o mais perto, com o meio indo para longe do zero. O cast <b>corta</b>: <code>(int) -2.7</code> dá -2. O C padrão não define o pi (ISO/IEC, 2018), e o <code>abs</code> de inteiros fica no <code>&lt;stdlib.h&gt;</code>; para reais é <code>fabs</code> (BACKES, 2013).</p>
+<div class="chave"><b>Ideia-chave:</b> o <code>math.h</code> só declara; o <code>-lm</code> traz o código. Cuidado com a divisão inteira dentro dos argumentos.</div>
+</section>
+<section style="--c:var(--teal)"><div class="rot"><i>5</i>Como se resolve</div><h2>Cada função remove uma parte da conta</h2>
+<p>Cada peça remove uma parte do problema. O <b><code>pow</code></b> remove a falta de operador de potência. O <b><code>sqrt</code></b> recupera o raio a partir da área. O <b><code>round</code></b> e o <b><code>fabs</code></b> deixam o resultado legível. O <b><code>#define PI</code></b> remove a dependência do <code>M_PI</code>, que não existe em <code>-std=c17</code>.</p>
+<figure><svg viewBox="0 0 720 94" role="img" aria-label="O diâmetro vira raio, o pow eleva ao quadrado e o PI dá a área"><defs><marker id="m6o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--out)"/></marker><marker id="m6b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--back)"/></marker><marker id="m6e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--err)"/></marker><marker id="m6n" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--line2)"/></marker></defs><rect x="10.0" y="12" width="146.5" height="70" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="83.2" y="41.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">diâmetro</text><text class="mono" x="83.2" y="61.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">35.0</text><line x1="159.5" y1="47.0" x2="191.5" y2="47.0" stroke="var(--out)" stroke-width="2" marker-end="url(#m6o)"/><rect x="194.5" y="12" width="146.5" height="70" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="267.8" y="41.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">/ 2</text><text class="mono" x="267.8" y="61.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">17.5</text><line x1="344.0" y1="47.0" x2="376.0" y2="47.0" stroke="var(--out)" stroke-width="2" marker-end="url(#m6o)"/><rect x="379.0" y="12" width="146.5" height="70" rx="4" fill="var(--subtle)" stroke="var(--out)" stroke-width="2.8"/><text x="452.2" y="41.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">pow(..., 2)</text><text class="mono" x="452.2" y="61.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">306.25</text><line x1="528.5" y1="47.0" x2="560.5" y2="47.0" stroke="var(--out)" stroke-width="2" marker-end="url(#m6o)"/><rect x="563.5" y="12" width="146.5" height="70" rx="4" fill="var(--sand-bg)" stroke="var(--back)" stroke-width="2"/><text x="636.8" y="41.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">* PI</text><text class="mono" x="636.8" y="61.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">962.11 cm²</text></svg></figure><pre>#include &lt;stdio.h&gt;
+#include &lt;math.h&gt;
+
+#define PI 3.14159265358979 // o C padrão não define o pi
+
+int main(void) {
+    double d_grande = 35.0, d_media = 25.0;          // cm
+    double area_grande = PI * pow(d_grande / 2, 2);  // pi * r²
+    double area_medias = 2 * PI * pow(d_media / 2, 2);
+
+    printf("Grande: %.0f cm²\n", round(area_grande));
+    printf("Duas médias: %.0f cm²\n", round(area_medias));
+    printf("Diferença: %.1f cm²\n", fabs(area_grande - area_medias));
+    printf("Lado de um quadrado de mesma área: %.1f cm\n", sqrt(area_grande));
+    return 0;
+}
+</pre>
+<p>Saída: <code>Grande: 962 cm²</code>, <code>Duas médias: 982 cm²</code>, <code>Diferença: 19.6 cm²</code> e <code>Lado de um quadrado de mesma área: 31.0 cm</code>. Compile com <code>gcc -std=c17 -Wall -Wextra pizza.c -lm</code>.</p>
+</section>
+
+<section style="--c:var(--purple)"><div class="rot"><i>T</i>Termos</div>
+<dl class="termos">
+<dt>função</dt><dd>uma conta com nome: recebe valores e devolve um resultado.</dd>
+<dt>math.h</dt><dd>o cabeçalho que declara as funções de matemática.</dd>
+<dt>-lm</dt><dd>a opção do <code>gcc</code> que liga a biblioteca de matemática.</dd>
+<dt>floor</dt><dd>arredonda para baixo.</dd>
+<dt>ceil</dt><dd>arredonda para cima.</dd>
+<dt>round</dt><dd>arredonda para o inteiro mais perto.</dd>
+<dt>radiano</dt><dd>a unidade de ângulo que <code>sin</code>, <code>cos</code> e <code>tan</code> usam. <span class="evite">Evite: grau</span></dd>
+</dl></section>
+
+<section style="--c:var(--amber)"><div class="rot"><i>?</i>Confira</div>
+<div class="check"><p>O programa usa <code>sqrt</code> e o <code>gcc</code> acusa <code>undefined reference to 'sqrt'</code>. O que falta?</p>
+<button><code>#include &lt;stdio.h&gt;</code></button><button data-certo><code>-lm</code> no fim do comando</button><button>Trocar <code>sqrt</code> por <code>pow</code></button>
+<div class="porque">O <code>#include</code> só declara a função. O código dela está na biblioteca de matemática, que o ligador só junta com <code>-lm</code>.</div></div>
+<div class="check"><p><code>printf("%d", pow(2, 10));</code> mostra 1024?</p>
+<button>Sim</button><button data-certo>Não: o <code>pow</code> devolve <code>double</code></button><button>Só com <code>-lm</code></button>
+<div class="porque">O <code>%d</code> lê os bytes como <code>int</code>, mas o valor é <code>double</code>. Use <code>%.0f</code>.</div></div>
+<div class="check"><p>Quanto valem <code>floor(-2.5)</code>, <code>ceil(-2.5)</code> e <code>round(-2.5)</code>?</p>
+<button data-certo>-3, -2 e -3</button><button>-2, -3 e -2</button><button>-3, -3 e -2</button>
+<div class="porque"><code>floor</code> desce (-3), <code>ceil</code> sobe (-2) e <code>round</code> afasta do zero no empate (-3).</div></div>
+</section>
+
+<section style="--c:var(--sandc)"><div class="rot"><i>F</i>Fontes</div>
+<ul class="fontes"><li class="proxima">DEITEL; DEITEL, 2011, cap. 5.</li><li>ISO/IEC, 2018.</li><li>GNU, s.d.</li><li>BACKES, 2013.</li></ul></section>
+</main>
+<script src="aula.js"></script>
+</body>
+</html>

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>0011 · Juntando tudo · Aula</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Oxanium:wght@600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="aula.css">
+</head>
+<body>
+<main>
+<nav class="volta"><a href="../index.html#conteudo/01-fundamentos#0011--juntando-tudo">← Assunto 0011 no guia</a></nav>
+<h1>Juntando tudo: entrada, processamento e saída</h1>
+<p class="promessa">No fim você planeja um programa em três blocos, junta as peças do módulo e confere a fórmula com um teste de mesa.</p>
+
+<figure><svg viewBox="0 0 720 94" role="img" aria-label="Entrada, variáveis, processamento e saída, conferidos pelo teste de mesa"><defs><marker id="m7o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--out)"/></marker><marker id="m7b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--back)"/></marker><marker id="m7e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--err)"/></marker><marker id="m7n" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--line2)"/></marker></defs><rect x="10.0" y="12" width="109.6" height="70" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="64.8" y="41.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">entrada</text><text class="mono" x="64.8" y="61.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">scanf</text><line x1="122.6" y1="47.0" x2="154.6" y2="47.0" stroke="var(--out)" stroke-width="2" marker-end="url(#m7o)"/><rect x="157.6" y="12" width="109.6" height="70" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="212.4" y="41.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">variáveis</text><text class="mono" x="212.4" y="61.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">int e double</text><line x1="270.2" y1="47.0" x2="302.2" y2="47.0" stroke="var(--out)" stroke-width="2" marker-end="url(#m7o)"/><rect x="305.2" y="12" width="109.6" height="70" rx="4" fill="var(--subtle)" stroke="var(--out)" stroke-width="2.8"/><text x="360.0" y="41.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">processamento</text><text class="mono" x="360.0" y="61.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">contas</text><line x1="417.8" y1="47.0" x2="449.8" y2="47.0" stroke="var(--out)" stroke-width="2" marker-end="url(#m7o)"/><rect x="452.8" y="12" width="109.6" height="70" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="507.6" y="41.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">saída</text><text class="mono" x="507.6" y="61.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">printf</text><line x1="565.4" y1="47.0" x2="597.4" y2="47.0" stroke="var(--out)" stroke-width="2" marker-end="url(#m7o)"/><rect x="600.4" y="12" width="109.6" height="70" rx="4" fill="var(--sand-bg)" stroke="var(--back)" stroke-width="2"/><text x="655.2" y="41.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">teste de mesa</text><text class="mono" x="655.2" y="61.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">confere</text></svg></figure>
+<section style="--c:var(--blue)"><div class="rot"><i>1</i>Cenário</div><h2>A conta de luz da república</h2>
+<p>Todo mês alguém pega a fatura, faz a divisão no celular e manda no grupo quanto cada um deve. Antes de abrir a calculadora, essa pessoa já sabe três coisas.</p>
+<p>Ela sabe o que precisa olhar (as duas leituras do relógio e quantos moram na casa), que conta fazer e o que mandar no grupo.</p>
+</section>
+<section style="--c:var(--amber)"><div class="rot"><i>2</i>O que quebra</div><h2>Cada peça certa, o resultado errado</h2>
+<p>Com a leitura 45230 para 45487 e 3 moradores, o consumo é 257 kWh. Sem o cast, <code>consumo / DIAS</code> é <code>257 / 30</code> entre dois <code>int</code> e dá 8, não 8,57.</p>
+<p>Com o <code>ceil</code> antes do <code>* 100</code>, o valor de cada um viraria R$ 77. E sem o <code>&amp;</code>, o programa cai na leitura.</p>
+<figure><svg viewBox="0 0 720 94" role="img" aria-label="Sem o cast a divisão do consumo por dia perde os decimais"><defs><marker id="m8o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--out)"/></marker><marker id="m8b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--back)"/></marker><marker id="m8e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--err)"/></marker><marker id="m8n" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--line2)"/></marker></defs><rect x="10.0" y="12" width="208.0" height="70" rx="4" fill="var(--err-bg)" stroke="var(--err)" stroke-width="2.4"/><text x="114.0" y="41.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">257 / 30</text><text class="mono" x="114.0" y="61.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">int / int</text><line x1="221.0" y1="47.0" x2="253.0" y2="47.0" stroke="var(--err)" stroke-width="2" marker-end="url(#m8e)"/><rect x="256.0" y="12" width="208.0" height="70" rx="4" fill="var(--err-bg)" stroke="var(--err)" stroke-width="2.4"/><text x="360.0" y="41.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">divisão</text><text class="mono" x="360.0" y="61.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">8</text><line x1="467.0" y1="47.0" x2="499.0" y2="47.0" stroke="var(--err)" stroke-width="2" marker-end="url(#m8e)"/><rect x="502.0" y="12" width="208.0" height="70" rx="4" fill="var(--err-bg)" stroke="var(--err)" stroke-width="2.4"/><text x="606.0" y="41.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">por dia</text><text class="mono" x="606.0" y="61.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">8 kWh, não 8,57</text></svg></figure></section>
+<section style="--c:var(--purple)"><div class="rot"><i>3</i>Por que quebra</div><h2>As peças funcionam, a ordem é que falha</h2>
+<p>Cada assunto do módulo resolve uma peça. O erro costuma estar em juntar: o tipo errado numa conta, o cast no lugar errado, o arredondamento antes da hora.</p>
+<p>Sem separar leitura, conta e mostra, você não sabe onde procurar o erro.</p>
+</section>
+<section style="--c:var(--green)"><div class="rot"><i>4</i>O nome</div><h2>Entrada, processamento, saída e teste de mesa</h2>
+<p>O roteiro <b>entrada, processamento e saída</b> separa o que o programa lê, calcula e mostra, antes de escrever o código (LEAL, 2016). Os programas do módulo têm <b>estrutura sequencial</b>: os mesmos passos, na mesma ordem, de cima para baixo (CARVALHO, 2010).</p>
+<p>O <b>teste de mesa</b> executa o programa no papel, uma linha de cada vez, e anota o valor de cada variável depois de cada passo (CARVALHO, 2010).</p>
+<div class="chave"><b>Ideia-chave:</b> planeje entrada, processamento e saída antes do código, e faça o teste de mesa antes de confiar na fórmula.</div>
+</section>
+<section style="--c:var(--teal)"><div class="rot"><i>5</i>Como se resolve</div><h2>Cada assunto remove um erro</h2>
+<p>As <b>constantes</b> removem a tarifa escrita em três lugares. O <b><code>scanf</code> com <code>&amp;</code></b> remove a leitura em lugar errado. O <b><code>+=</code></b> soma a taxa fixa. O <b>cast</b> remove a divisão inteira de <code>consumo / DIAS</code>. O <b><code>ceil</code></b> remove o centavo que faltaria. O <b><code>printf</code></b> com largura alinha a saída.</p>
+<figure><svg viewBox="0 0 720 94" role="img" aria-label="Teste de mesa: o total é dividido por 3 e o centavo sobe"><defs><marker id="m9o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--out)"/></marker><marker id="m9b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--back)"/></marker><marker id="m9e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--err)"/></marker><marker id="m9n" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--line2)"/></marker></defs><rect x="10.0" y="12" width="109.6" height="70" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="64.8" y="41.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">consumo</text><text class="mono" x="64.8" y="61.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">257</text><line x1="122.6" y1="47.0" x2="154.6" y2="47.0" stroke="var(--out)" stroke-width="2" marker-end="url(#m9o)"/><rect x="157.6" y="12" width="109.6" height="70" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="212.4" y="41.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">total</text><text class="mono" x="212.4" y="61.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">210.74</text><line x1="270.2" y1="47.0" x2="302.2" y2="47.0" stroke="var(--out)" stroke-width="2" marker-end="url(#m9o)"/><rect x="305.2" y="12" width="109.6" height="70" rx="4" fill="var(--subtle)" stroke="var(--out)" stroke-width="2.8"/><text x="360.0" y="41.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">+ taxa</text><text class="mono" x="360.0" y="61.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">229.24</text><line x1="417.8" y1="47.0" x2="449.8" y2="47.0" stroke="var(--out)" stroke-width="2" marker-end="url(#m9o)"/><rect x="452.8" y="12" width="109.6" height="70" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="507.6" y="41.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">/ 3</text><text class="mono" x="507.6" y="61.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">76.4133</text><line x1="565.4" y1="47.0" x2="597.4" y2="47.0" stroke="var(--out)" stroke-width="2" marker-end="url(#m9o)"/><rect x="600.4" y="12" width="109.6" height="70" rx="4" fill="var(--sand-bg)" stroke="var(--back)" stroke-width="2"/><text x="655.2" y="41.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">ceil</text><text class="mono" x="655.2" y="61.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">76.42</text></svg></figure><pre>#include &lt;stdio.h&gt;
+#include &lt;math.h&gt;
+
+#define TARIFA_KWH 0.82    // R$ por kWh
+#define ILUMINACAO 18.50   // taxa fixa
+#define DIAS 30
+
+int main(void) {
+    int anterior, atual, moradores;
+
+    printf("Leitura anterior (kWh): ");
+    scanf("%d", &amp;anterior);
+    printf("Leitura atual (kWh): ");
+    scanf("%d", &amp;atual);
+    printf("Moradores: ");
+    scanf("%d", &amp;moradores);
+
+    int consumo = atual - anterior;
+    double total = consumo * TARIFA_KWH;
+    total += ILUMINACAO;
+    double por_dia = (double) consumo / DIAS;
+    double cada = ceil(total / moradores * 100) / 100; // centavo para cima
+
+    printf("\n%-16s %8d kWh\n", "Consumo:", consumo);
+    printf("%-16s %8.2f kWh\n", "Por dia:", por_dia);
+    printf("%-16s R$ %8.2f\n", "Total da conta:", total);
+    printf("%-16s R$ %8.2f\n", "Cada morador:", cada);
+    return 0;
+}
+</pre>
+<p>Com 45230, 45487 e 3, a saída é <code>Consumo: 257 kWh</code>, <code>Por dia: 8.57 kWh</code>, <code>Total da conta: R$ 229.24</code> e <code>Cada morador: R$ 76.42</code>. Três vezes 76,42 dá 229,26: sobram dois centavos, mas a conta fica paga.</p>
+</section>
+
+<section style="--c:var(--purple)"><div class="rot"><i>T</i>Termos</div>
+<dl class="termos">
+<dt>entrada</dt><dd>o que o programa lê para trabalhar.</dd>
+<dt>processamento</dt><dd>as contas que transformam a entrada no resultado.</dd>
+<dt>saída</dt><dd>o que o programa mostra no fim.</dd>
+<dt>estrutura sequencial</dt><dd>os passos rodam sempre na mesma ordem, de cima para baixo.</dd>
+<dt>teste de mesa</dt><dd>executar o programa no papel, anotando as variáveis a cada passo. <span class="evite">Evite: "debug"</span></dd>
+</dl></section>
+
+<section style="--c:var(--amber)"><div class="rot"><i>?</i>Confira</div>
+<div class="check"><p>Antes de escrever o código da conta de luz, o que você decide?</p>
+<button>Só o nome das variáveis</button><button data-certo>Entrada, processamento e saída</button><button>Só a fórmula da divisão</button>
+<div class="porque">Separar o que lê, o que calcula e o que mostra deixa claro onde procurar cada erro.</div></div>
+<div class="check"><p><code>consumo</code> e <code>moradores</code> são <code>int</code>. Onde entra o <code>double</code> para não perder centavos?</p>
+<button data-certo>Na divisão, antes da conta (valor <code>double</code> ou cast)</button><button>Só no <code>printf</code></button><button>Depois da divisão</button>
+<div class="porque">Pelo menos um operando precisa ser real antes da divisão; senão ela corta os centavos antes de qualquer atribuição.</div></div>
+<div class="check"><p>A tarifa aparece em três contas. Como você a escreve?</p>
+<button>Três vezes, em cada conta</button><button data-certo>Uma vez, com nome, via <code>#define</code> ou <code>const</code></button><button>Só na primeira conta</button>
+<div class="porque">Com um nome, a tarifa muda num lugar e as três contas acompanham.</div></div>
+</section>
+
+<section style="--c:var(--sandc)"><div class="rot"><i>F</i>Fontes</div>
+<ul class="fontes"><li class="proxima">LEAL, 2016.</li><li>CARVALHO, 2010.</li><li>DEITEL; DEITEL, 2011.</li><li>BACKES, 2013.</li></ul></section>
+</main>
+<script src="aula.js"></script>
+</body>
+</html>

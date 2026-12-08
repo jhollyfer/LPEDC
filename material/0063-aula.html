@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>0063 · Enum · Aula</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Oxanium:wght@600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="aula.css">
+</head>
+<body>
+<main>
+<nav class="volta"><a href="../index.html#conteudo/08-structs#0063--enum">← Assunto 0063 no guia</a></nav>
+<h1>Enum: nomes no lugar de números mágicos</h1>
+<p class="promessa">Ao final você sabe declarar um enum, prever o valor de cada nome e usá-lo num switch sem se enganar.</p>
+
+<figure><svg viewBox="0 0 720 110" role="img" aria-label="Mapa: o enum dá nome às etapas, o compilador as trata como inteiros e o programa as usa em variáveis, switch e laços"><defs><marker id="mout" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="var(--out)"/></marker><marker id="mback" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="var(--back)"/></marker><marker id="merr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="var(--err)"/></marker><marker id="mn" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="var(--muted)"/></marker></defs><rect x="10" y="23" width="112" height="64" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="66.0" y="52.0" text-anchor="middle">Etapas do pedido</text><text x="66.0" y="68.0" text-anchor="middle">recebido ... entregue</text><line x1="124" y1="55" x2="154" y2="55" stroke="var(--out)" stroke-width="2" marker-end="url(#mout)"/><rect x="156" y="23" width="112" height="64" rx="4" fill="var(--subtle)" stroke="var(--out)" stroke-width="2.8"/><text x="212.0" y="52.0" text-anchor="middle" font-weight="600">enum Status</text><text x="212.0" y="68.0" text-anchor="middle" font-weight="600">(nomes)</text><line x1="270" y1="55" x2="300" y2="55" stroke="var(--out)" stroke-width="2" marker-end="url(#mout)"/><rect x="302" y="23" width="112" height="64" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="358.0" y="52.0" text-anchor="middle">Compilador</text><text x="358.0" y="68.0" text-anchor="middle">vira int 0 a 3</text><line x1="416" y1="55" x2="446" y2="55" stroke="var(--out)" stroke-width="2" marker-end="url(#mout)"/><rect x="448" y="23" width="112" height="64" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="504.0" y="52.0" text-anchor="middle">Variável</text><text x="504.0" y="68.0" text-anchor="middle">Status s</text><line x1="562" y1="55" x2="592" y2="55" stroke="var(--out)" stroke-width="2" marker-end="url(#mout)"/><rect x="594" y="23" width="112" height="64" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="650.0" y="60.0" text-anchor="middle">switch / laço</text></svg></figure>
+<section style="--c:var(--blue)"><div class="rot"><i>1</i>Cenário</div><h2>As etapas do pedido no app de delivery</h2>
+<p>O app mostra quatro etapas, sempre nesta ordem: recebido, em preparo, saiu para entrega, entregue. O programa precisa guardar em que etapa cada pedido está.</p>
+</section>
+<section style="--c:var(--amber)"><div class="rot"><i>2</i>O que quebra</div><h2>O 2 que ninguém entende</h2>
+<p>Com números soltos, daqui a um mês ninguém lembra o que quer dizer <code>if (status == 2)</code>. Com strings, cada comparação pede um <code>strcmp</code>, e um erro como <code>"entrege"</code> passa sem aviso.</p><figure><svg viewBox="0 0 720 200" role="img" aria-label="Com números soltos, if (status == 2) não diz nada; com strings, um erro de digitação como entrege passa sem aviso"><defs><marker id="mout" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="var(--out)"/></marker><marker id="mback" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="var(--back)"/></marker><marker id="merr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="var(--err)"/></marker><marker id="mn" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="var(--muted)"/></marker></defs><rect x="20" y="24" width="300" height="44" rx="4" fill="var(--subtle)" stroke="var(--err)" stroke-width="2"/><text x="170.0" y="51.0" text-anchor="middle" class="mono">if (status == 2)  // 2 é o quê?</text><rect x="20" y="90" width="300" height="44" rx="4" fill="var(--subtle)" stroke="var(--err)" stroke-width="2"/><text x="170.0" y="117.0" text-anchor="middle" class="mono">if (strcmp(st, &quot;entrege&quot;) == 0)</text><text x="340" y="51" text-anchor="start" fill="var(--err)">ninguém lembra o significado</text><text x="340" y="117" text-anchor="start" fill="var(--err)">o erro de digitação compila e nunca é verdadeiro</text><text x="20" y="175" text-anchor="start" fill="var(--muted)">0 recebido, 1 em preparo, 2 saiu para entrega, 3 entregue: só na cabeça de quem escreveu</text></svg></figure>
+</section>
+<section style="--c:var(--purple)"><div class="rot"><i>3</i>Por que quebra</div><h2>Número não tem nome e texto não tem conferência</h2>
+<p>O número é rápido, mas não diz o que significa. O texto diz, mas é lento e o compilador não confere a grafia. Falta um nome que o compilador conheça e que, por baixo, seja um número.</p>
+</section>
+<section style="--c:var(--green)"><div class="rot"><i>4</i>O nome</div><h2>O nome: enum</h2>
+<p><b>enum</b> (enumeração) é uma lista de <b>constantes inteiras com nome</b> (BACKES, 2013, cap. 8). O primeiro nome vale 0 e cada seguinte vale o anterior mais 1. Em <code>enum { DEZ = 10, ONZE, VINTE = 20 }</code>, <code>ONZE</code> vale 11 (DEITEL; DEITEL, 2011, cap. 10). Para o compilador é um inteiro com apelido, e uma variável do tipo ocupa o espaço de um <code>int</code>.</p><div class="chave"><b>Ideia-chave:</b> o C não confere se o valor de um enum é válido. <code>Status s = 42;</code> compila, e <code>s++</code> depois de <code>ENTREGUE</code> dá 4, que não é etapa nenhuma.</div>
+</section>
+<section style="--c:var(--teal)"><div class="rot"><i>5</i>Como se resolve</div><h2>Enum, switch e um contador no fim</h2>
+<p>O enum remove o número mágico: <code>if (s == A_CAMINHO)</code> se lê sozinho. O <code>switch</code> sem <code>default</code> faz o <code>-Wall</code> avisar quando você esquece uma etapa (<code>enumeration value 'ENTREGUE' not handled in switch</code>). Um nome extra no fim, como <code>QTD_STATUS</code>, vale a quantidade de etapas e serve de tamanho de vetor. Dois enums no mesmo escopo não podem repetir nome: use prefixo (<code>STATUS_ENTREGUE</code>).</p><pre>typedef enum { RECEBIDO, PREPARANDO, A_CAMINHO, ENTREGUE } Status;
+
+Status s = RECEBIDO;
+while (s != ENTREGUE) {
+    printf(&quot;[%d] %s\n&quot;, s, nome_status(s));
+    s++;                       // avança para a próxima etapa
+}</pre><figure><svg viewBox="0 0 720 170" role="img" aria-label="RECEBIDO vale 0, PREPARANDO 1, A_CAMINHO 2, ENTREGUE 3, e s++ avança uma etapa"><defs><marker id="mout" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="var(--out)"/></marker><marker id="mback" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="var(--back)"/></marker><marker id="merr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="var(--err)"/></marker><marker id="mn" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="var(--muted)"/></marker></defs><rect x="20" y="30" width="150" height="50" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="95.0" y="52.0" text-anchor="middle" class="mono">RECEBIDO</text><text x="95.0" y="68.0" text-anchor="middle" class="mono">0</text><rect x="190" y="30" width="150" height="50" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="265.0" y="52.0" text-anchor="middle" class="mono">PREPARANDO</text><text x="265.0" y="68.0" text-anchor="middle" class="mono">1</text><rect x="360" y="30" width="150" height="50" rx="4" fill="var(--subtle)" stroke="var(--out)" stroke-width="2.8"/><text x="435.0" y="52.0" text-anchor="middle" class="mono" font-weight="600">A_CAMINHO</text><text x="435.0" y="68.0" text-anchor="middle" class="mono" font-weight="600">2</text><rect x="530" y="30" width="150" height="50" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="605.0" y="52.0" text-anchor="middle" class="mono">ENTREGUE</text><text x="605.0" y="68.0" text-anchor="middle" class="mono">3</text><line x1="172" y1="55" x2="188" y2="55" stroke="var(--out)" stroke-width="2" marker-end="url(#mout)"/><line x1="342" y1="55" x2="358" y2="55" stroke="var(--out)" stroke-width="2" marker-end="url(#mout)"/><line x1="512" y1="55" x2="528" y2="55" stroke="var(--out)" stroke-width="2" marker-end="url(#mout)"/><text x="360" y="123" text-anchor="middle" fill="var(--muted)">s++ leva o pedido para a etapa seguinte</text></svg></figure>
+</section>
+
+<section style="--c:var(--purple)"><div class="rot"><i>T</i>Termos</div>
+<dl class="termos"><dt>enum</dt><dd>lista de constantes inteiras com nome, que começa em 0 e conta de 1 em 1.</dd><dt>constante de enum</dt><dd>cada nome da lista. Convenção: MAIÚSCULAS.</dd><dt>número mágico</dt><dd>número solto no código, cujo significado ninguém lembra.</dd><dt><code>#define</code></dt><dd>troca de texto antes da compilação. O enum é um tipo que o compilador conhece.</dd></dl></section>
+
+<section style="--c:var(--amber)"><div class="rot"><i>?</i>Confira</div>
+<div class="check"><p>1. Em <code>enum { A, B, C = 10, D }</code>, quanto valem <code>B</code> e <code>D</code>?</p>
+<button data-certo>1 e 11</button><button>1 e 3</button><button>1 e 10</button>
+<div class="porque">Sem valor escrito, o nome vale o anterior mais 1.</div></div>
+<div class="check"><p>2. Com <code>Status s = ENTREGUE;</code> (valor 3), o que acontece depois de <code>s++;</code>?</p>
+<button>O compilador avisa erro</button><button data-certo><code>s</code> vira 4, que não é etapa, e ninguém reclama</button><button><code>s</code> volta a <code>RECEBIDO</code></button>
+<div class="porque">O C não confere se o valor de um enum é válido.</div></div>
+<div class="check"><p>3. Você acrescenta <code>ATRASADO</code> ao enum e esquece dele num <code>switch</code> sem <code>default</code>. O que o <code>gcc -Wall</code> faz?</p>
+<button>Nada</button><button data-certo>Avisa <code>enumeration value 'ATRASADO' not handled in switch</code></button><button>Para a compilação</button>
+<div class="porque">Se o <code>switch</code> tivesse <code>default</code>, o aviso não apareceria.</div></div>
+</section>
+
+<section style="--c:var(--sandc)"><div class="rot"><i>F</i>Fontes</div>
+<ul class="fontes"><li class="proxima">BACKES, A. <i>Linguagem C: completa e descomplicada</i>. Elsevier, 2013. Cap. 8.</li><li>DEITEL, P.; DEITEL, H. <i>C: como programar</i>. 6. ed. Pearson, 2011. Cap. 10.</li><li>KERNIGHAN, B. W.; RITCHIE, D. M. <i>The C programming language</i>. 2. ed. Prentice Hall, 1988.</li></ul></section>
+</main>
+<script src="aula.js"></script>
+</body>
+</html>

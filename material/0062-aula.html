@@ -54,7 +54,7 @@ cobrar_passagem(c);              // saldo 5.60, viagens 1</pre><figure><svg view
 <button><code>*c.saldo</code></button><button data-certo><code>(*c).saldo</code></button><button><code>&amp;c.saldo</code></button>
 <div class="porque">Os parênteses são obrigatórios: o ponto tem prioridade maior que o <code>*</code>.</div></div>
 <div class="check"><p>3. Uma struct tem <code>double leituras[1000]</code>. Quantos bytes uma chamada por valor copia, e por ponteiro?</p>
-<button data-certo>8000 por valor e 8 por ponteiro (ou mais, no valor)</button><button>8 nos dois</button><button>8000 nos dois</button>
+<button data-certo>Mais de 8000 por valor e 8 por ponteiro</button><button>8 nos dois</button><button>8000 nos dois</button>
 <div class="porque">São 1000 <code>double</code> de 8 bytes por valor, e só o endereço (8 bytes) por ponteiro. Se a função só lê, use <code>const</code>.</div></div>
 </section>
 

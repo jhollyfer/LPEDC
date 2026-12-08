@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>0102 · Heap e fila de prioridade · Aula</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Oxanium:wght@600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="aula.css">
+</head>
+<body>
+<main>
+<nav class="volta"><a href="../index.html#conteudo/14-arvores#0102--heap-e-fila-de-prioridade">← Assunto 0102 no guia</a></nav>
+<h1>Heap: o mais urgente sempre na raiz</h1>
+<p class="promessa">Você vai guardar uma árvore num vetor, subir e descer elementos, e dizer por que o heap faz as duas operações em O(log n).</p>
+
+<figure><svg viewBox="0 0 720 110" role="img" aria-label="Pacientes entram numa fila de prioridade, o heap é uma árvore completa guardada num vetor que sobe e desce em O(log n)"><defs><marker id="m1l" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--line2)"/></marker><marker id="m1o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--out)"/></marker><marker id="m1b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--back)"/></marker><marker id="m1e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--err)"/></marker><marker id="m1g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--ok)"/></marker></defs><rect x="10" y="35" width="120" height="50" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="70.0" y="56.5" text-anchor="middle" font-size="13" fill="var(--ink)">Pacientes com</text><text x="70.0" y="72.5" text-anchor="middle" font-size="13" fill="var(--ink)">gravidade</text><rect x="155" y="35" width="120" height="50" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="215.0" y="56.5" text-anchor="middle" font-size="13" fill="var(--ink)">Fila de</text><text x="215.0" y="72.5" text-anchor="middle" font-size="13" fill="var(--ink)">prioridade</text><rect x="300" y="35" width="120" height="50" rx="4" fill="var(--subtle)" stroke="var(--out)" stroke-width="3"/><text x="360.0" y="56.5" text-anchor="middle" font-size="13" fill="var(--ink)">Heap: árvore</text><text x="360.0" y="72.5" text-anchor="middle" font-size="13" fill="var(--ink)">completa</text><rect x="445" y="35" width="120" height="50" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="505.0" y="56.5" text-anchor="middle" font-size="13" fill="var(--ink)">Guardado num</text><text x="505.0" y="72.5" text-anchor="middle" font-size="13" fill="var(--ink)">vetor</text><rect x="590" y="35" width="120" height="50" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="650.0" y="56.5" text-anchor="middle" font-size="13" fill="var(--ink)">Sobe e desce</text><text x="650.0" y="72.5" text-anchor="middle" font-size="13" fill="var(--ink)">O(log n)</text><line x1="130" y1="60" x2="155" y2="60" stroke="var(--out)" stroke-width="2" marker-end="url(#m1o)"/><line x1="275" y1="60" x2="300" y2="60" stroke="var(--out)" stroke-width="2" marker-end="url(#m1o)"/><line x1="420" y1="60" x2="445" y2="60" stroke="var(--out)" stroke-width="2" marker-end="url(#m1o)"/><line x1="565" y1="60" x2="590" y2="60" stroke="var(--back)" stroke-width="2" marker-end="url(#m1b)"/></svg></figure>
+<section style="--c:var(--blue)"><div class="rot"><i>1</i>Cenário</div><h2>O pronto-socorro</h2>
+<p>No pronto-socorro, o próximo atendido é o mais grave de quem espera, não o primeiro a chegar. Chegam pacientes com gravidade 40, 70, 20, 90, 50 e 30. O 90 deve ser atendido primeiro.</p>
+</section>
+<section style="--c:var(--amber)"><div class="rot"><i>2</i>O que quebra</div><h2>Nenhum vetor faz as duas coisas barato</h2>
+<p>Num vetor solto, inserir é só pôr no fim, mas achar o mais grave exige olhar os 6 (com mil pacientes, mil). Num vetor ordenado, o mais grave está no fim, mas o 60 que chega obriga a empurrar o 70 e o 90 para abrir lugar. Uma operação é O(1) e a outra é O(n). A fila do assunto 0085 não serve, porque atende por chegada.</p><figure><svg viewBox="0 0 720 170" role="img" aria-label="Vetor solto obriga a olhar todos para achar o mais grave, e vetor ordenado obriga a empurrar elementos ao inserir"><defs><marker id="m2l" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--line2)"/></marker><marker id="m2o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--out)"/></marker><marker id="m2b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--back)"/></marker><marker id="m2e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--err)"/></marker><marker id="m2g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--ok)"/></marker></defs><text x="10" y="18" text-anchor="start" font-size="12" fill="var(--ink)">Vetor solto: achar o mais grave</text><rect x="10" y="28" width="64" height="30" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="42.0" y="47.5" text-anchor="middle" class="mono" font-size="13" fill="var(--ink)">40</text><rect x="74" y="28" width="64" height="30" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="106.0" y="47.5" text-anchor="middle" class="mono" font-size="13" fill="var(--ink)">70</text><rect x="138" y="28" width="64" height="30" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="170.0" y="47.5" text-anchor="middle" class="mono" font-size="13" fill="var(--ink)">20</text><rect x="202" y="28" width="64" height="30" rx="4" fill="var(--subtle)" stroke="var(--out)" stroke-width="3"/><text x="234.0" y="47.5" text-anchor="middle" class="mono" font-size="13" fill="var(--ink)">90</text><rect x="266" y="28" width="64" height="30" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="298.0" y="47.5" text-anchor="middle" class="mono" font-size="13" fill="var(--ink)">50</text><rect x="330" y="28" width="64" height="30" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="362.0" y="47.5" text-anchor="middle" class="mono" font-size="13" fill="var(--ink)">30</text><line x1="42" y1="72" x2="42" y2="64" stroke="var(--err)" stroke-width="1.5" marker-end="url(#m2e)"/><line x1="106" y1="72" x2="106" y2="64" stroke="var(--err)" stroke-width="1.5" marker-end="url(#m2e)"/><line x1="170" y1="72" x2="170" y2="64" stroke="var(--err)" stroke-width="1.5" marker-end="url(#m2e)"/><line x1="234" y1="72" x2="234" y2="64" stroke="var(--err)" stroke-width="1.5" marker-end="url(#m2e)"/><line x1="298" y1="72" x2="298" y2="64" stroke="var(--err)" stroke-width="1.5" marker-end="url(#m2e)"/><line x1="362" y1="72" x2="362" y2="64" stroke="var(--err)" stroke-width="1.5" marker-end="url(#m2e)"/><text x="410" y="50" text-anchor="start" font-size="12" fill="var(--err)">olhar os 6; com 1000 pacientes, 1000</text><text x="10" y="112" text-anchor="start" font-size="12" fill="var(--ink)">Vetor ordenado: chega o 60</text><rect x="10" y="122" width="64" height="30" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="42.0" y="141.5" text-anchor="middle" class="mono" font-size="13" fill="var(--ink)">20</text><rect x="74" y="122" width="64" height="30" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="106.0" y="141.5" text-anchor="middle" class="mono" font-size="13" fill="var(--ink)">30</text><rect x="138" y="122" width="64" height="30" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="170.0" y="141.5" text-anchor="middle" class="mono" font-size="13" fill="var(--ink)">40</text><rect x="202" y="122" width="64" height="30" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="234.0" y="141.5" text-anchor="middle" class="mono" font-size="13" fill="var(--ink)">50</text><rect x="266" y="122" width="64" height="30" rx="4" fill="var(--err-bg)" stroke="var(--err)" stroke-width="2.5"/><text x="298.0" y="141.5" text-anchor="middle" class="mono" font-size="13" fill="var(--ink)">70</text><rect x="330" y="122" width="64" height="30" rx="4" fill="var(--err-bg)" stroke="var(--err)" stroke-width="2.5"/><text x="362.0" y="141.5" text-anchor="middle" class="mono" font-size="13" fill="var(--ink)">90</text><text x="410" y="144" text-anchor="start" font-size="12" fill="var(--err)">empurrar 70 e 90 para abrir lugar: O(n)</text></svg></figure>
+</section>
+<section style="--c:var(--purple)"><div class="rot"><i>3</i>Por que quebra</div><h2>Uma operação exige ordem total, a outra não</h2>
+<p>O vetor ordenado paga a ordem completa de todos os pacientes, mas você só precisa de um: o maior. Já o vetor solto não paga nada, e depois paga para procurar. Falta uma ordem parcial, só a que garante o maior no lugar fixo, e que seja barata de manter.</p>
+</section>
+<section style="--c:var(--green)"><div class="rot"><i>4</i>O nome</div><h2>Fila de prioridade e heap</h2>
+<p>A <b>fila de prioridade</b> entrega sempre o item de maior prioridade (CORMEN et al., 2024, cap. 6). O <b>heap de máximo</b> é uma árvore binária <b>completa</b> (todos os níveis cheios, menos talvez o último, preenchido da esquerda para a direita) em que todo pai é maior ou igual aos filhos. A raiz guarda o máximo.</p><div class="chave"><b>Ideia-chave:</b> como a árvore é completa, ela cabe num vetor sem ponteiros. Com a raiz em <code>v[0]</code>, o pai de <code>i</code> é <code>(i-1)/2</code> e os filhos são <code>2i+1</code> e <code>2i+2</code>.</div>
+</section>
+<section style="--c:var(--teal)"><div class="rot"><i>5</i>Como se resolve</div><h2>Entra no fim e sobe, sai pela raiz e desce</h2>
+<p>Cada operação quebra a regra por um instante e conserta andando por um único caminho. Na inserção, o item entra no fim (isso mantém a forma) e <b>sobe</b> enquanto for maior que o pai. Na remoção, o último vai para a raiz e <b>desce</b> trocando com o <b>maior</b> dos filhos. A altura limita as trocas a ⌊log₂ n⌋, e o custo é O(log n) (CORMEN et al., 2024, cap. 6). O vetor remove os ponteiros. A regra do pai maior remove a necessidade de ordenar tudo.</p><figure><svg viewBox="0 0 720 275" role="img" aria-label="Heap de máximo com seis pacientes: a árvore completa e o mesmo heap guardado no vetor, com o 90 na raiz"><defs><marker id="m3l" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--line2)"/></marker><marker id="m3o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--out)"/></marker><marker id="m3b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--back)"/></marker><marker id="m3e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--err)"/></marker><marker id="m3g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--ok)"/></marker></defs><line x1="360" y1="40" x2="200" y2="110" stroke="var(--line2)" stroke-width="1.8"/><line x1="360" y1="40" x2="520" y2="110" stroke="var(--line2)" stroke-width="1.8"/><line x1="200" y1="110" x2="120" y2="180" stroke="var(--line2)" stroke-width="1.8"/><line x1="200" y1="110" x2="280" y2="180" stroke="var(--line2)" stroke-width="1.8"/><line x1="520" y1="110" x2="440" y2="180" stroke="var(--line2)" stroke-width="1.8"/><circle cx="360" cy="40" r="20" fill="var(--subtle)" stroke="var(--out)" stroke-width="3"/><text x="360" y="44.5" text-anchor="middle" class="mono" font-size="13" fill="var(--ink)">90</text><circle cx="200" cy="110" r="20" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="200" y="114.5" text-anchor="middle" class="mono" font-size="13" fill="var(--ink)">70</text><circle cx="520" cy="110" r="20" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="520" y="114.5" text-anchor="middle" class="mono" font-size="13" fill="var(--ink)">30</text><circle cx="120" cy="180" r="20" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="120" y="184.5" text-anchor="middle" class="mono" font-size="13" fill="var(--ink)">40</text><circle cx="280" cy="180" r="20" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="280" y="184.5" text-anchor="middle" class="mono" font-size="13" fill="var(--ink)">50</text><circle cx="440" cy="180" r="20" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="440" y="184.5" text-anchor="middle" class="mono" font-size="13" fill="var(--ink)">20</text><text x="384" y="26" text-anchor="start" font-size="11" fill="var(--faint)">i0</text><text x="224" y="96" text-anchor="start" font-size="11" fill="var(--faint)">i1</text><text x="544" y="96" text-anchor="start" font-size="11" fill="var(--faint)">i2</text><text x="144" y="166" text-anchor="start" font-size="11" fill="var(--faint)">i3</text><text x="304" y="166" text-anchor="start" font-size="11" fill="var(--faint)">i4</text><text x="464" y="166" text-anchor="start" font-size="11" fill="var(--faint)">i5</text><rect x="150" y="230" width="70" height="30" rx="4" fill="var(--subtle)" stroke="var(--out)" stroke-width="3"/><text x="185.0" y="249.5" text-anchor="middle" class="mono" font-size="13" fill="var(--ink)">90</text><rect x="220" y="230" width="70" height="30" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="255.0" y="249.5" text-anchor="middle" class="mono" font-size="13" fill="var(--ink)">70</text><rect x="290" y="230" width="70" height="30" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="325.0" y="249.5" text-anchor="middle" class="mono" font-size="13" fill="var(--ink)">30</text><rect x="360" y="230" width="70" height="30" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="395.0" y="249.5" text-anchor="middle" class="mono" font-size="13" fill="var(--ink)">40</text><rect x="430" y="230" width="70" height="30" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="465.0" y="249.5" text-anchor="middle" class="mono" font-size="13" fill="var(--ink)">50</text><rect x="500" y="230" width="70" height="30" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="535.0" y="249.5" text-anchor="middle" class="mono" font-size="13" fill="var(--ink)">20</text><text x="185" y="262" text-anchor="middle" class="mono" font-size="11" fill="var(--faint)">v[0]</text><text x="255" y="262" text-anchor="middle" class="mono" font-size="11" fill="var(--faint)">v[1]</text><text x="325" y="262" text-anchor="middle" class="mono" font-size="11" fill="var(--faint)">v[2]</text><text x="395" y="262" text-anchor="middle" class="mono" font-size="11" fill="var(--faint)">v[3]</text><text x="465" y="262" text-anchor="middle" class="mono" font-size="11" fill="var(--faint)">v[4]</text><text x="535" y="262" text-anchor="middle" class="mono" font-size="11" fill="var(--faint)">v[5]</text><text x="10" y="247" text-anchor="start" font-size="12" fill="var(--ink)">vetor:</text></svg></figure><pre><code>#include &lt;stdio.h&gt;
+
+#define MAX 16
+
+typedef struct {
+    int v[MAX];
+    int n;
+} Heap;
+
+void troca(int *a, int *b) { int t = *a; *a = *b; *b = t; }
+
+void sobe(Heap *h, int i) {
+    while (i &gt; 0 &amp;&amp; h-&gt;v[(i - 1) / 2] &lt; h-&gt;v[i]) {  // pai menor: troca
+        troca(&amp;h-&gt;v[(i - 1) / 2], &amp;h-&gt;v[i]);
+        i = (i - 1) / 2;
+    }
+}
+
+void desce(Heap *h, int i) {
+    while (2 * i + 1 &lt; h-&gt;n) {
+        int f = 2 * i + 1;                           // filho esquerdo
+        if (f + 1 &lt; h-&gt;n &amp;&amp; h-&gt;v[f + 1] &gt; h-&gt;v[f]) f++; // o maior dos dois
+        if (h-&gt;v[i] &gt;= h-&gt;v[f]) break;
+        troca(&amp;h-&gt;v[i], &amp;h-&gt;v[f]);
+        i = f;
+    }
+}
+
+void insere(Heap *h, int x) {
+    h-&gt;v[h-&gt;n++] = x;    // entra no fim: a forma não muda
+    sobe(h, h-&gt;n - 1);
+}
+
+int remove_max(Heap *h) {
+    int max = h-&gt;v[0];
+    h-&gt;v[0] = h-&gt;v[--h-&gt;n]; // o último vai para a raiz
+    desce(h, 0);
+    return max;
+}
+
+void mostra(const Heap *h) {
+    for (int i = 0; i &lt; h-&gt;n; i++) printf(" %d", h-&gt;v[i]);
+    printf("\n");
+}
+
+int main(void) {
+    int chegada[] = {40, 70, 20, 90, 50, 30};
+    Heap h = {.n = 0};
+    for (int i = 0; i &lt; 6; i++) insere(&amp;h, chegada[i]);
+    mostra(&amp;h);
+    printf("Atende %d\n", remove_max(&amp;h));
+    mostra(&amp;h);
+    return 0;
+}
+// Saída:
+//  90 70 30 40 50 20
+// Atende 90
+//  70 50 30 40 20</code></pre>
+</section>
+<section style="--c:var(--purple)"><div class="rot"><i>T</i>Termos</div>
+<dl class="termos"><dt>fila de prioridade</dt><dd>estrutura em que sai sempre o item de maior prioridade. <span class="evite">Evite: "fila" comum, que sai por chegada</span></dd><dt>heap de máximo</dt><dd>árvore binária completa em que todo pai é maior ou igual aos filhos. <span class="evite">Evite: confundir com o heap do <code>malloc</code></span></dd><dt>árvore completa</dt><dd>todos os níveis cheios, menos talvez o último, preenchido da esquerda para a direita.</dd><dt>sobe</dt><dd>troca do elemento com o pai enquanto for maior que ele.</dd><dt>desce</dt><dd>troca do elemento com o maior filho enquanto for menor que algum deles.</dd></dl></section>
+<section style="--c:var(--amber)"><div class="rot"><i>?</i>Confira</div>
+<div class="check"><p>1. No heap de máximo <code>[50 30 40 10 20]</code>, você insere o 45. Como fica o vetor?</p>
+<button><code>[50 30 40 10 20 45]</code></button><button data-certo><code>[50 30 45 10 20 40]</code></button><button><code>[50 45 40 10 20 30]</code></button>
+<div class="porque">O 45 entra no índice 5. O pai, no índice 2, é o 40, menor, então eles trocam. O novo pai é o 50, e a subida para.</div></div>
+<div class="check"><p>2. No heap <code>[50 30 45 10 20 40]</code>, você remove o máximo. Como fica o vetor?</p>
+<button data-certo><code>[45 30 40 10 20]</code></button><button><code>[40 30 45 10 20]</code></button><button><code>[30 45 40 10 20]</code></button>
+<div class="porque">O 40, o último, vai para a raiz. Os filhos são 30 e 45, e o maior é o 45, então o 40 desce até o índice 2, que não tem filhos.</div></div>
+<div class="check"><p>3. Quantas trocas, no máximo, uma inserção faz num heap de 1000 elementos?</p>
+<button data-certo>9</button><button>500</button><button>1000</button>
+<div class="porque">O elemento sobe no máximo a altura da árvore, ⌊log₂ 1000⌋ = 9.</div></div>
+<div class="check"><p>4. Num heap com raiz em <code>v[0]</code>, onde está o pai do elemento do índice 4?</p>
+<button data-certo>índice 1</button><button>índice 2</button><button>índice 3</button>
+<div class="porque">O pai de <code>i</code> é <code>(i-1)/2</code>, com divisão inteira: (4-1)/2 = 1.</div></div>
+</section>
+<section style="--c:var(--sandc)"><div class="rot"><i>F</i>Fontes</div>
+<ul class="fontes"><li class="proxima">CORMEN et al., 2024, cap. 6.</li><li>TENENBAUM; LANGSAM; AUGENSTEIN, 1995, cap. 6.</li><li>FEOFILOFF, 2009.</li></ul></section>
+</main>
+<script src="aula.js"></script>
+</body>
+</html>

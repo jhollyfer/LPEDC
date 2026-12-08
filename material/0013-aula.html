@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>0013 · Lógicos: E, OU, NÃO · Aula</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Oxanium:wght@600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="aula.css">
+</head>
+<body>
+<main>
+<nav class="volta"><a href="../index.html#conteudo/02-condicionais#0013--lógicos-e-ou-não">← Assunto 0013 no guia</a></nav>
+<h1>Lógicos: juntar várias perguntas numa resposta só</h1>
+<p class="promessa">No fim você combina comparações com <code>&amp;&amp;</code>, <code>||</code> e <code>!</code>, prevê a precedência e o curto-circuito e nega uma condição com De Morgan.</p>
+
+<figure><svg viewBox="0 0 720 94" role="img" aria-label="Os operadores lógicos juntam as respostas das comparações numa só"><defs><marker id="m4o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--out)"/></marker><marker id="m4b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--back)"/></marker><marker id="m4e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--err)"/></marker><marker id="m4n" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--line2)"/></marker></defs><rect x="10.0" y="12" width="109.6" height="70" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="64.8" y="41.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">pergunta 1</text><text class="mono" x="64.8" y="61.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">estudante</text><line x1="122.6" y1="47.0" x2="154.6" y2="47.0" stroke="var(--out)" stroke-width="2" marker-end="url(#m4o)"/><rect x="157.6" y="12" width="109.6" height="70" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="212.4" y="41.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">pergunta 2</text><text class="mono" x="212.4" y="61.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">idade &gt;= 60</text><line x1="270.2" y1="47.0" x2="302.2" y2="47.0" stroke="var(--out)" stroke-width="2" marker-end="url(#m4o)"/><rect x="305.2" y="12" width="109.6" height="70" rx="4" fill="var(--subtle)" stroke="var(--out)" stroke-width="2.8"/><text x="360.0" y="41.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">operador</text><text class="mono" x="360.0" y="61.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">&amp;&amp; || !</text><line x1="417.8" y1="47.0" x2="449.8" y2="47.0" stroke="var(--out)" stroke-width="2" marker-end="url(#m4o)"/><rect x="452.8" y="12" width="109.6" height="70" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="507.6" y="41.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">resposta</text><text class="mono" x="507.6" y="61.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">0 ou 1</text><line x1="565.4" y1="47.0" x2="597.4" y2="47.0" stroke="var(--out)" stroke-width="2" marker-end="url(#m4o)"/><rect x="600.4" y="12" width="109.6" height="70" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="655.2" y="41.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">if</text><text class="mono" x="655.2" y="61.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">decide</text></svg></figure>
+<section style="--c:var(--blue)"><div class="rot"><i>1</i>Cenário</div><h2>A bilheteria do cinema</h2>
+<p>Paga meia quem é estudante <b>ou</b> tem 60 anos ou mais, <b>e</b> a sessão <b>não</b> é pré-estreia. São três respostas de sim ou não, ligadas pelas palavras E, OU e NÃO.</p>
+<p>A atendente usa as três toda vez que vende um ingresso, sem pensar nelas.</p>
+</section>
+<section style="--c:var(--amber)"><div class="rot"><i>2</i>O que quebra</div><h2>O ingresso sai pelo preço errado</h2>
+<p>Uma pessoa de 67 anos, não estudante, numa sessão comum, deve pagar meia: R$ 20,00. Se você escreve <code>estudante || idade &gt;= 60 &amp;&amp; !pre_estreia</code> sem parênteses, o <code>&amp;&amp;</code> vem antes e a conta muda de sentido.</p>
+<p>Em outro caso, <code>18 &lt;= idade &lt;= 65</code> com idade 67 também dá verdade, e <code>x &amp; 1 == 0</code> é sempre 0.</p>
+<figure><svg viewBox="0 0 720 94" role="img" aria-label="Com os parênteses certos, a idade basta e a sessão comum deixa a meia valer"><defs><marker id="m5o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--out)"/></marker><marker id="m5b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--back)"/></marker><marker id="m5e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--err)"/></marker><marker id="m5n" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--line2)"/></marker></defs><rect x="10.0" y="12" width="109.6" height="70" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="64.8" y="41.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">estudante</text><text class="mono" x="64.8" y="61.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">0</text><line x1="122.6" y1="47.0" x2="154.6" y2="47.0" stroke="var(--out)" stroke-width="2" marker-end="url(#m5o)"/><rect x="157.6" y="12" width="109.6" height="70" rx="4" fill="var(--ok-bg)" stroke="var(--ok)" stroke-width="2"/><text x="212.4" y="41.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">idade &gt;= 60</text><text class="mono" x="212.4" y="61.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">1</text><line x1="270.2" y1="47.0" x2="302.2" y2="47.0" stroke="var(--out)" stroke-width="2" marker-end="url(#m5o)"/><rect x="305.2" y="12" width="109.6" height="70" rx="4" fill="var(--subtle)" stroke="var(--out)" stroke-width="2.8"/><text x="360.0" y="41.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">||</text><text class="mono" x="360.0" y="61.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">1</text><line x1="417.8" y1="47.0" x2="449.8" y2="47.0" stroke="var(--out)" stroke-width="2" marker-end="url(#m5o)"/><rect x="452.8" y="12" width="109.6" height="70" rx="4" fill="var(--subtle)" stroke="var(--out)" stroke-width="2.8"/><text x="507.6" y="41.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">&amp;&amp; !pre</text><text class="mono" x="507.6" y="61.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">1</text><line x1="565.4" y1="47.0" x2="597.4" y2="47.0" stroke="var(--out)" stroke-width="2" marker-end="url(#m5o)"/><rect x="600.4" y="12" width="109.6" height="70" rx="4" fill="var(--sand-bg)" stroke="var(--back)" stroke-width="2"/><text x="655.2" y="41.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">meia</text><text class="mono" x="655.2" y="61.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">R$ 20,00</text></svg></figure></section>
+<section style="--c:var(--purple)"><div class="rot"><i>3</i>Por que quebra</div><h2>Cada operador tem a sua precedência</h2>
+<p>O C lê <code>&amp;&amp;</code> antes de <code>||</code>, como o <code>*</code> vem antes do <code>+</code>. Sem parênteses, <code>a || b &amp;&amp; c</code> é <code>a || (b &amp;&amp; c)</code>, que pode não ser o que você pensou.</p>
+<p>O <code>&amp;</code> é o E bit a bit e tem precedência menor que a do <code>==</code>. Por isso <code>x &amp; 1 == 0</code> vira <code>x &amp; (1 == 0)</code>.</p>
+</section>
+<section style="--c:var(--green)"><div class="rot"><i>4</i>O nome</div><h2>E, OU, NÃO, tabela-verdade e curto-circuito</h2>
+<p>O <b>E</b> <code>a &amp;&amp; b</code> é verdade só se as duas partes são. O <b>OU</b> <code>a || b</code> é verdade se pelo menos uma é. O <b>NÃO</b> <code>!a</code> inverte (DEITEL; DEITEL, 2011, cap. 4). A <b>tabela-verdade</b> lista todas as combinações. O intervalo é <code>idade &gt;= 18 &amp;&amp; idade &lt;= 65</code> (BACKES, 2013, cap. 3).</p>
+<p>No <b>curto-circuito</b>, o C para assim que sabe a resposta: em <code>a &amp;&amp; b</code> com <code>a</code> falso, o <code>b</code> nem é calculado. As <b>leis de De Morgan</b>: <code>!(a &amp;&amp; b)</code> é <code>!a || !b</code>, e <code>!(a || b)</code> é <code>!a &amp;&amp; !b</code>. A precedência vai de <code>!</code> aos aritméticos, relacionais, igualdade, <code>&amp;&amp;</code> e <code>||</code> (KERNIGHAN; RITCHIE, 1988, cap. 2).</p>
+<div class="chave"><b>Ideia-chave:</b> <code>&&</code> vem antes de <code>||</code>, e os dois param assim que a resposta é conhecida. Na dúvida, use parênteses.</div>
+</section>
+<section style="--c:var(--teal)"><div class="rot"><i>5</i>Como se resolve</div><h2>Parênteses e curto-circuito protegem a conta</h2>
+<p>Cada peça remove uma parte do problema. Os <b>parênteses</b> removem a ambiguidade da precedência. O <b>curto-circuito</b> protege contas perigosas: em <code>n != 0 &amp;&amp; total / n &gt; 3</code>, a divisão só acontece com <code>n</code> diferente de zero. <b>De Morgan</b> nega uma condição inteira sem refazer o raciocínio. O <code>&amp;&amp;</code> no lugar do <code>&amp;</code> mantém o curto-circuito.</p>
+<figure><svg viewBox="0 0 720 94" role="img" aria-label="O OU dá verdade pela idade e o E fecha com o NÃO da pré-estreia"><defs><marker id="m6o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--out)"/></marker><marker id="m6b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--back)"/></marker><marker id="m6e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--err)"/></marker><marker id="m6n" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--line2)"/></marker></defs><rect x="10.0" y="12" width="146.5" height="70" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="83.2" y="41.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">estudante</text><text class="mono" x="83.2" y="61.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">falso</text><line x1="159.5" y1="47.0" x2="191.5" y2="47.0" stroke="var(--out)" stroke-width="2" marker-end="url(#m6o)"/><rect x="194.5" y="12" width="146.5" height="70" rx="4" fill="var(--ok-bg)" stroke="var(--ok)" stroke-width="2"/><text x="267.8" y="41.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">idade &gt;= 60</text><text class="mono" x="267.8" y="61.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">verdade</text><line x1="344.0" y1="47.0" x2="376.0" y2="47.0" stroke="var(--out)" stroke-width="2" marker-end="url(#m6o)"/><rect x="379.0" y="12" width="146.5" height="70" rx="4" fill="var(--ok-bg)" stroke="var(--ok)" stroke-width="2"/><text x="452.2" y="41.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">!pre_estreia</text><text class="mono" x="452.2" y="61.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">verdade</text><line x1="528.5" y1="47.0" x2="560.5" y2="47.0" stroke="var(--out)" stroke-width="2" marker-end="url(#m6o)"/><rect x="563.5" y="12" width="146.5" height="70" rx="4" fill="var(--sand-bg)" stroke="var(--back)" stroke-width="2"/><text x="636.8" y="41.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">meia</text><text class="mono" x="636.8" y="61.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">1</text></svg></figure><pre>#include &lt;stdbool.h&gt;
+#include &lt;stdio.h&gt;
+
+int main(void) {
+    int idade = 67;
+    bool estudante = false;
+    bool pre_estreia = false;
+
+    // os parênteses são obrigatórios: &amp;&amp; vem antes de ||
+    bool meia = (estudante || idade &gt;= 60) &amp;&amp; !pre_estreia;
+
+    printf("Meia-entrada? %d\n", meia);
+    printf("Ingresso: R$ %.2f\n", 40.0 - meia * 20.0);
+    return 0;
+}
+</pre>
+<p>Saída: <code>Meia-entrada? 1</code> e <code>Ingresso: R$ 20.00</code>.</p>
+</section>
+
+<section style="--c:var(--purple)"><div class="rot"><i>T</i>Termos</div>
+<dl class="termos">
+<dt>E (&amp;&amp;)</dt><dd>verdade só quando as duas partes são verdade. <span class="evite">Evite: &amp;</span></dd>
+<dt>OU (||)</dt><dd>verdade quando pelo menos uma parte é verdade.</dd>
+<dt>NÃO (!)</dt><dd>inverte: <code>!1</code> vale 0 e <code>!0</code> vale 1.</dd>
+<dt>tabela-verdade</dt><dd>a lista de todas as combinações de entrada e o resultado de cada operador.</dd>
+<dt>curto-circuito</dt><dd>parar de calcular assim que o resultado é conhecido.</dd>
+<dt>De Morgan</dt><dd><code>!(a &amp;&amp; b)</code> é <code>!a || !b</code>; <code>!(a || b)</code> é <code>!a &amp;&amp; !b</code>.</dd>
+</dl></section>
+
+<section style="--c:var(--amber)"><div class="rot"><i>?</i>Confira</div>
+<div class="check"><p>Com <code>n = 0</code> e <code>total = 10</code>, quanto vale <code>n != 0 &amp;&amp; total / n &gt; 3</code>, e a divisão acontece?</p>
+<button data-certo>Vale 0 e a divisão não acontece</button><button>Vale 1 e a divisão acontece</button><button>Dá erro de divisão por zero</button>
+<div class="porque"><code>n != 0</code> deu falso, então o <code>&amp;&amp;</code> para e não calcula o lado direito.</div></div>
+<div class="check"><p>Qual é o contrário de <code>idade &lt; 18 || !tem_cnh</code>?</p>
+<button data-certo><code>idade &gt;= 18 &amp;&amp; tem_cnh</code></button><button><code>idade &gt;= 18 || tem_cnh</code></button><button><code>idade &gt; 18 &amp;&amp; !tem_cnh</code></button>
+<div class="porque">De Morgan: o NÃO entra, o OU vira E e cada parte se inverte.</div></div>
+<div class="check"><p>Com <code>a = 1</code>, <code>b = 0</code> e <code>c = 0</code>, quanto vale <code>a || b &amp;&amp; c</code>?</p>
+<button>0</button><button data-certo>1</button><button>Depende do compilador</button>
+<div class="porque">O <code>&amp;&amp;</code> vem antes: <code>b &amp;&amp; c</code> dá 0, e <code>1 || 0</code> dá 1.</div></div>
+</section>
+
+<section style="--c:var(--sandc)"><div class="rot"><i>F</i>Fontes</div>
+<ul class="fontes"><li class="proxima">DEITEL; DEITEL, 2011, cap. 4.</li><li>BACKES, 2013, cap. 3.</li><li>KERNIGHAN; RITCHIE, 1988, cap. 2.</li></ul></section>
+</main>
+<script src="aula.js"></script>
+</body>
+</html>

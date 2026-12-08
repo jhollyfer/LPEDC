@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>0015 · if/else e o = no lugar do == · Aula</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Oxanium:wght@600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="aula.css">
+</head>
+<body>
+<main>
+<nav class="volta"><a href="../index.html#conteudo/02-condicionais#0015--ifelse-e-o--no-lugar-do-">← Assunto 0015 no guia</a></nav>
+<h1>if/else: exatamente um dos dois caminhos</h1>
+<p class="promessa">No fim você escreve uma seleção dupla, sabe que o <code>else</code> não tem condição e reconhece o <code>=</code> no lugar do <code>==</code>.</p>
+
+<figure><svg viewBox="0 0 720 94" role="img" aria-label="A condição escolhe entre o bloco do if e o bloco do else"><defs><marker id="m10o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--out)"/></marker><marker id="m10b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--back)"/></marker><marker id="m10e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--err)"/></marker><marker id="m10n" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--line2)"/></marker></defs><rect x="10.0" y="12" width="109.6" height="70" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="64.8" y="41.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">saldo</text><text class="mono" x="64.8" y="61.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">R$ 3,50</text><line x1="122.6" y1="47.0" x2="154.6" y2="47.0" stroke="var(--out)" stroke-width="2" marker-end="url(#m10o)"/><rect x="157.6" y="12" width="109.6" height="70" rx="4" fill="var(--subtle)" stroke="var(--out)" stroke-width="2.8"/><text x="212.4" y="41.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">condição</text><text class="mono" x="212.4" y="61.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">saldo &gt;= tarifa</text><line x1="270.2" y1="47.0" x2="302.2" y2="47.0" stroke="var(--out)" stroke-width="2" marker-end="url(#m10o)"/><rect x="305.2" y="12" width="109.6" height="70" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="360.0" y="41.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">if</text><text class="mono" x="360.0" y="61.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">libera</text><line x1="417.8" y1="47.0" x2="449.8" y2="47.0" stroke="var(--out)" stroke-width="2" marker-end="url(#m10o)"/><rect x="452.8" y="12" width="109.6" height="70" rx="4" fill="var(--subtle)" stroke="var(--out)" stroke-width="2.8"/><text x="507.6" y="41.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">else</text><text class="mono" x="507.6" y="61.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">barra e avisa</text><line x1="565.4" y1="47.0" x2="597.4" y2="47.0" stroke="var(--out)" stroke-width="2" marker-end="url(#m10o)"/><rect x="600.4" y="12" width="109.6" height="70" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="655.2" y="41.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">fim</text><text class="mono" x="655.2" y="61.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">segue</text></svg></figure>
+<section style="--c:var(--blue)"><div class="rot"><i>1</i>Cenário</div><h2>A catraca do metrô</h2>
+<p>Você encosta o cartão e a catraca pergunta: há saldo para a tarifa de R$ 5,00? Se há, libera e desconta. Se não há, barra e mostra quanto falta.</p>
+<p>Não existe terceira saída, e as duas nunca acontecem juntas.</p>
+</section>
+<section style="--c:var(--amber)"><div class="rot"><i>2</i>O que quebra</div><h2>Libera e barra o mesmo passageiro</h2>
+<p>Com dois <code>if</code> separados, o cartão tem R$ 6,00. O primeiro <code>if (saldo &gt;= 5)</code> libera e desconta, e o saldo cai para R$ 1,00. O segundo <code>if (saldo &lt; 5)</code> testa o saldo novo, dá Sim e barra quem acabou de passar.</p>
+<p>Em outro erro, <code>if (saldo = 0)</code> zera o saldo e o <code>else</code> roda sempre.</p>
+<figure><svg viewBox="0 0 720 94" role="img" aria-label="O segundo if testa o saldo já descontado e barra o passageiro"><defs><marker id="m11o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--out)"/></marker><marker id="m11b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--back)"/></marker><marker id="m11e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--err)"/></marker><marker id="m11n" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--line2)"/></marker></defs><rect x="10.0" y="12" width="146.5" height="70" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="83.2" y="41.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">saldo 6,00</text><text class="mono" x="83.2" y="61.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">&gt;= 5</text><line x1="159.5" y1="47.0" x2="191.5" y2="47.0" stroke="var(--out)" stroke-width="2" marker-end="url(#m11o)"/><rect x="194.5" y="12" width="146.5" height="70" rx="4" fill="var(--subtle)" stroke="var(--out)" stroke-width="2.8"/><text x="267.8" y="41.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">if 1</text><text class="mono" x="267.8" y="61.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">libera, saldo 1,00</text><line x1="344.0" y1="47.0" x2="376.0" y2="47.0" stroke="var(--out)" stroke-width="2" marker-end="url(#m11o)"/><rect x="379.0" y="12" width="146.5" height="70" rx="4" fill="var(--err-bg)" stroke="var(--err)" stroke-width="2.4"/><text x="452.2" y="41.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">if 2</text><text class="mono" x="452.2" y="61.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">1,00 &lt; 5: Sim</text><line x1="528.5" y1="47.0" x2="560.5" y2="47.0" stroke="var(--err)" stroke-width="2" marker-end="url(#m11e)"/><rect x="563.5" y="12" width="146.5" height="70" rx="4" fill="var(--err-bg)" stroke="var(--err)" stroke-width="2.4"/><text x="636.8" y="41.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">barra</text><text class="mono" x="636.8" y="61.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">quem já passou</text></svg></figure></section>
+<section style="--c:var(--purple)"><div class="rot"><i>3</i>Por que quebra</div><h2>As duas perguntas olham momentos diferentes</h2>
+<p>Cada <code>if</code> separado pergunta de novo, e a segunda pergunta enxerga o saldo que o primeiro bloco já mudou. Os dois caminhos deveriam ser alternativas, mas viraram etapas.</p>
+<p>No <code>=</code> no lugar do <code>==</code>, a atribuição é uma expressão e vale o valor guardado. <code>if (saldo = 0)</code> guarda 0 e testa esse 0, que é falso (DEITEL; DEITEL, 2011, cap. 4).</p>
+</section>
+<section style="--c:var(--green)"><div class="rot"><i>4</i>O nome</div><h2>Seleção dupla e o <code>else</code></h2>
+<p>O <b><code>else</code></b>, "senão", forma com o <code>if</code> a <b>seleção dupla</b>: exatamente um dos blocos roda, nunca os dois e nunca nenhum (DEITEL; DEITEL, 2011, cap. 3). Depois, os dois caminhos se juntam na linha seguinte.</p>
+<p>O <code>else</code> <b>não tem condição</b>: ele quer dizer "todo o resto". Outra pergunta vira um <code>else if</code> (BACKES, 2013, cap. 4). O <code>=</code> no lugar do <code>==</code> é erro que compila; o <code>-Wall</code> avisa <code>suggest parentheses around assignment used as truth value</code> (GNU, s.d.).</p>
+<div class="chave"><b>Ideia-chave:</b> <code>if</code>/<code>else</code> roda exatamente um bloco. O <code>else</code> não tem condição, e <code>=</code> não é <code>==</code>.</div>
+</section>
+<section style="--c:var(--teal)"><div class="rot"><i>5</i>Como se resolve</div><h2>Um teste, dois blocos</h2>
+<p>Cada peça remove uma parte do problema. O <b><code>else</code></b> remove a segunda pergunta e o risco de as duas rodarem. O <b><code>==</code></b> remove a atribuição por engano. A <b>constante à esquerda</b>, <code>if (0 == saldo)</code>, faz o erro virar falha de compilação. O <b><code>-Wall</code></b> avisa quando o <code>=</code> aparece dentro do <code>if</code>.</p>
+<figure><svg viewBox="0 0 720 94" role="img" aria-label="Com R$ 3,50 o caminho do else barra e mostra quanto falta"><defs><marker id="m12o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--out)"/></marker><marker id="m12b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--back)"/></marker><marker id="m12e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--err)"/></marker><marker id="m12n" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--line2)"/></marker></defs><rect x="10.0" y="12" width="146.5" height="70" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="83.2" y="41.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">saldo 3,50</text><text class="mono" x="83.2" y="61.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">&lt; 5,00</text><line x1="159.5" y1="47.0" x2="191.5" y2="47.0" stroke="var(--out)" stroke-width="2" marker-end="url(#m12o)"/><rect x="194.5" y="12" width="146.5" height="70" rx="4" fill="var(--subtle)" stroke="var(--out)" stroke-width="2.8"/><text x="267.8" y="41.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">Não</text><text class="mono" x="267.8" y="61.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">else</text><line x1="344.0" y1="47.0" x2="376.0" y2="47.0" stroke="var(--out)" stroke-width="2" marker-end="url(#m12o)"/><rect x="379.0" y="12" width="146.5" height="70" rx="4" fill="var(--err-bg)" stroke="var(--err)" stroke-width="2.4"/><text x="452.2" y="41.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">mostra</text><text class="mono" x="452.2" y="61.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">Saldo insuficiente.</text><line x1="528.5" y1="47.0" x2="560.5" y2="47.0" stroke="var(--out)" stroke-width="2" marker-end="url(#m12o)"/><rect x="563.5" y="12" width="146.5" height="70" rx="4" fill="var(--sand-bg)" stroke="var(--back)" stroke-width="2"/><text x="636.8" y="41.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">mostra</text><text class="mono" x="636.8" y="61.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">Faltam R$ 1.50</text></svg></figure><pre>#include &lt;stdio.h&gt;
+
+int main(void) {
+    double saldo = 3.50;
+    double tarifa = 5.00;
+
+    if (saldo &gt;= tarifa) {
+        saldo = saldo - tarifa;
+        printf("Catraca liberada. Saldo: R$ %.2f\n", saldo);
+    } else {
+        printf("Saldo insuficiente.\n");
+        printf("Faltam R$ %.2f\n", tarifa - saldo);
+    }
+    return 0;
+}
+</pre>
+<p>Saída: <code>Saldo insuficiente.</code> e <code>Faltam R$ 1.50</code>.</p>
+</section>
+
+<section style="--c:var(--purple)"><div class="rot"><i>T</i>Termos</div>
+<dl class="termos">
+<dt>else</dt><dd>"senão": o bloco que roda quando a condição do <code>if</code> é falsa.</dd>
+<dt>seleção dupla</dt><dd><code>if</code> com <code>else</code>: exatamente um dos dois blocos roda.</dd>
+<dt>atribuição na condição</dt><dd><code>=</code> dentro do <code>if</code>: guarda o valor e testa esse valor. <span class="evite">Evite: "comparação com ="</span></dd>
+<dt>constante à esquerda</dt><dd><code>0 == saldo</code>: se faltar um <code>=</code>, o código não compila.</dd>
+<dt>-Wall</dt><dd>a opção do <code>gcc</code> que ativa os avisos mais comuns.</dd>
+</dl></section>
+
+<section style="--c:var(--amber)"><div class="rot"><i>?</i>Confira</div>
+<div class="check"><p><code>int op = 2;</code> e <code>if (op = 1) printf("um\n"); else printf("outro\n");</code>. O que sai?</p>
+<button><code>outro</code>, <code>op</code> fica 2</button><button data-certo><code>um</code>, <code>op</code> passa a valer 1</button><button>Erro de compilação</button>
+<div class="porque">O <code>=</code> guarda 1 em <code>op</code>, e esse 1 é verdade.</div></div>
+<div class="check"><p>Por que <code>else (x &gt; 3)</code> não compila?</p>
+<button data-certo>O <code>else</code> não tem condição; use <code>else if (x &gt; 3)</code></button><button>Falta o <code>;</code></button><button>O <code>x</code> não foi declarado</button>
+<div class="porque">O <code>else</code> pega todo o resto. Outra pergunta vira <code>else if</code>.</div></div>
+<div class="check"><p><code>if (c &gt; 0); { puts("a"); } else { puts("b"); }</code> compila?</p>
+<button>Sim, e mostra <code>a</code></button><button>Sim, e mostra <code>b</code></button><button data-certo>Não: o <code>;</code> fecha o <code>if</code> e o <code>else</code> fica sem <code>if</code></button>
+<div class="porque">O bloco fica solto, e o <code>else</code> aparece sem nenhum <code>if</code> antes dele.</div></div>
+</section>
+
+<section style="--c:var(--sandc)"><div class="rot"><i>F</i>Fontes</div>
+<ul class="fontes"><li class="proxima">DEITEL; DEITEL, 2011, caps. 3 e 4.</li><li>BACKES, 2013, cap. 4.</li><li>GNU, s.d.</li></ul></section>
+</main>
+<script src="aula.js"></script>
+</body>
+</html>

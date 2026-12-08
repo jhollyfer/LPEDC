@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>0100 · BST: remoção · Aula</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Oxanium:wght@600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="aula.css">
+</head>
+<body>
+<main>
+<nav class="volta"><a href="../index.html#conteudo/14-arvores#0100--bst-remoção">← Assunto 0100 no guia</a></nav>
+<h1>BST: remover sem quebrar a regra</h1>
+<p class="promessa">Você vai remover qualquer nó de uma BST e dizer qual dos três casos ele é.</p>
+
+<figure><svg viewBox="0 0 720 110" role="img" aria-label="O cancelamento acha o nó, conta os filhos, sobe um filho ou o sucessor assume, e o pai aponta para o novo"><defs><marker id="m1l" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--line2)"/></marker><marker id="m1o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--out)"/></marker><marker id="m1b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--back)"/></marker><marker id="m1e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--err)"/></marker><marker id="m1g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--ok)"/></marker></defs><rect x="10" y="35" width="120" height="50" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="70.0" y="56.5" text-anchor="middle" font-size="13" fill="var(--ink)">Cancelamento</text><text x="70.0" y="72.5" text-anchor="middle" font-size="13" fill="var(--ink)">da matrícula</text><rect x="155" y="35" width="120" height="50" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="215.0" y="56.5" text-anchor="middle" font-size="13" fill="var(--ink)">Achar o nó</text><text x="215.0" y="72.5" text-anchor="middle" font-size="13" fill="var(--ink)">(busca da BST)</text><rect x="300" y="35" width="120" height="50" rx="4" fill="var(--subtle)" stroke="var(--out)" stroke-width="3"/><text x="360.0" y="56.5" text-anchor="middle" font-size="13" fill="var(--ink)">Quantos</text><text x="360.0" y="72.5" text-anchor="middle" font-size="13" fill="var(--ink)">filhos tem?</text><rect x="445" y="35" width="120" height="50" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="505.0" y="56.5" text-anchor="middle" font-size="13" fill="var(--ink)">Filho sobe ou</text><text x="505.0" y="72.5" text-anchor="middle" font-size="13" fill="var(--ink)">sucessor assume</text><rect x="590" y="35" width="120" height="50" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="650.0" y="56.5" text-anchor="middle" font-size="13" fill="var(--ink)">Pai aponta</text><text x="650.0" y="72.5" text-anchor="middle" font-size="13" fill="var(--ink)">para o novo</text><line x1="130" y1="60" x2="155" y2="60" stroke="var(--out)" stroke-width="2" marker-end="url(#m1o)"/><line x1="275" y1="60" x2="300" y2="60" stroke="var(--out)" stroke-width="2" marker-end="url(#m1o)"/><line x1="420" y1="60" x2="445" y2="60" stroke="var(--out)" stroke-width="2" marker-end="url(#m1o)"/><line x1="565" y1="60" x2="590" y2="60" stroke="var(--back)" stroke-width="2" marker-end="url(#m1b)"/></svg></figure>
+<section style="--c:var(--blue)"><div class="rot"><i>1</i>Cenário</div><h2>Três alunos cancelam o plano</h2>
+<p>Na academia, as matrículas 30, 40 e 20 cancelaram. A árvore tem 9 matrículas: 50, 30, 70, 20, 40, 60, 80, 35 e 45. Inserir foi simples porque todo nó novo entra como folha. Agora o nó que sai pode ter filhos.</p>
+</section>
+<section style="--c:var(--amber)"><div class="rot"><i>2</i>O que quebra</div><h2>Dar free no 30 perde quatro matrículas</h2>
+<p>Você faz a busca, acha o 30 e dá <code>free</code> nele. O 50 passa a apontar para <code>NULL</code> naquele lado. Os nós 20, 40, 35 e 45 existiam embaixo do 30, e agora ninguém aponta para eles. São quatro alunos que sumiram da catraca e quatro blocos de memória vazados.</p><figure><svg viewBox="0 0 720 290" role="img" aria-label="Remover o 30 só com free: o pai passa a apontar NULL e os quatro nós abaixo ficam perdidos"><defs><marker id="m2l" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--line2)"/></marker><marker id="m2o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--out)"/></marker><marker id="m2b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--back)"/></marker><marker id="m2e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--err)"/></marker><marker id="m2g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--ok)"/></marker></defs><line x1="360" y1="30" x2="520" y2="100" stroke="var(--line2)" stroke-width="1.8"/><line x1="200" y1="100" x2="120" y2="170" stroke="var(--line2)" stroke-width="1.8"/><line x1="200" y1="100" x2="280" y2="170" stroke="var(--line2)" stroke-width="1.8"/><line x1="520" y1="100" x2="440" y2="170" stroke="var(--line2)" stroke-width="1.8"/><line x1="520" y1="100" x2="600" y2="170" stroke="var(--line2)" stroke-width="1.8"/><line x1="280" y1="170" x2="230" y2="240" stroke="var(--line2)" stroke-width="1.8"/><line x1="280" y1="170" x2="330" y2="240" stroke="var(--line2)" stroke-width="1.8"/><line x1="360" y1="30" x2="300" y2="60" stroke="var(--err)" stroke-width="2.5" stroke-dasharray="5 4"/><text x="250" y="70" text-anchor="middle" font-size="12" fill="var(--err)">pai aponta NULL</text><circle cx="360" cy="30" r="18" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="360" y="34.5" text-anchor="middle" class="mono" font-size="13" fill="var(--ink)">50</text><circle cx="520" cy="100" r="18" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="520" y="104.5" text-anchor="middle" class="mono" font-size="13" fill="var(--ink)">70</text><circle cx="120" cy="170" r="18" fill="var(--err-bg)" stroke="var(--err)" stroke-width="2.5"/><text x="120" y="174.5" text-anchor="middle" class="mono" font-size="13" fill="var(--ink)">20</text><circle cx="280" cy="170" r="18" fill="var(--err-bg)" stroke="var(--err)" stroke-width="2.5"/><text x="280" y="174.5" text-anchor="middle" class="mono" font-size="13" fill="var(--ink)">40</text><circle cx="440" cy="170" r="18" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="440" y="174.5" text-anchor="middle" class="mono" font-size="13" fill="var(--ink)">60</text><circle cx="600" cy="170" r="18" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="600" y="174.5" text-anchor="middle" class="mono" font-size="13" fill="var(--ink)">80</text><circle cx="230" cy="240" r="18" fill="var(--err-bg)" stroke="var(--err)" stroke-width="2.5"/><text x="230" y="244.5" text-anchor="middle" class="mono" font-size="13" fill="var(--ink)">35</text><circle cx="330" cy="240" r="18" fill="var(--err-bg)" stroke="var(--err)" stroke-width="2.5"/><text x="330" y="244.5" text-anchor="middle" class="mono" font-size="13" fill="var(--ink)">45</text><rect x="160" y="52" width="80" height="30" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="200.0" y="71.5" text-anchor="middle" class="mono" font-size="12" fill="var(--ink)">30: free</text><text x="500" y="260" text-anchor="middle" font-size="12" fill="var(--err)">20, 40, 35 e 45 ficam sem ninguém que aponte para eles</text></svg></figure>
+</section>
+<section style="--c:var(--purple)"><div class="rot"><i>3</i>Por que quebra</div><h2>O nó que sai segurava uma subárvore</h2>
+<p>O 30 era o único elo entre o 50 e tudo que estava embaixo dele. Tirar o nó sem dizer a quem aquele lugar passa a pertencer corta a árvore. Além disso, o lugar tem de ficar ocupado por alguém que respeite a regra da BST: maior que tudo à esquerda e menor que tudo à direita.</p>
+</section>
+<section style="--c:var(--green)"><div class="rot"><i>4</i>O nome</div><h2>Os três casos da remoção</h2>
+<p>A remoção depende de <b>quantos filhos</b> o nó tem (TENENBAUM; LANGSAM; AUGENSTEIN, 1995, cap. 7). <b>Folha</b>: o pai passa a apontar para <code>NULL</code>. <b>Um filho</b>: o filho sobe para o lugar do nó. <b>Dois filhos</b>: troca-se a chave pelo <b>sucessor</b>, a menor chave da subárvore direita, e remove-se o sucessor (CORMEN et al., 2024, cap. 12).</p><div class="chave"><b>Ideia-chave:</b> o sucessor não tem filho esquerdo. Por isso a segunda remoção, a dele, sempre cai num caso fácil.</div>
+</section>
+<section style="--c:var(--teal)"><div class="rot"><i>5</i>Como se resolve</div><h2>A função devolve a nova raiz da subárvore</h2>
+<p>A função devolve o que fica no lugar do nó, e o pai guarda o retorno com <code>r->esq = bst_remove(r->esq, chave)</code>. Essa atribuição remove o ponteiro solto. O caso de folha e o de um filho viram o mesmo código, porque "o filho que existe sobe" e, na folha, esse filho é <code>NULL</code>. A cópia do sucessor remove o problema do pai com dois ponteiros: o lugar fica com o 35 e a árvore continua sendo uma BST. O custo é O(altura) (CELES; RANGEL, 2002).</p><figure><svg viewBox="0 0 720 290" role="img" aria-label="Árvore depois de remover o 30: o 35 assumiu o lugar e o 35 que era folha saiu"><defs><marker id="m3l" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--line2)"/></marker><marker id="m3o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--out)"/></marker><marker id="m3b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--back)"/></marker><marker id="m3e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--err)"/></marker><marker id="m3g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--ok)"/></marker></defs><line x1="360" y1="30" x2="200" y2="100" stroke="var(--line2)" stroke-width="1.8"/><line x1="360" y1="30" x2="520" y2="100" stroke="var(--line2)" stroke-width="1.8"/><line x1="200" y1="100" x2="120" y2="170" stroke="var(--line2)" stroke-width="1.8"/><line x1="200" y1="100" x2="280" y2="170" stroke="var(--line2)" stroke-width="1.8"/><line x1="520" y1="100" x2="440" y2="170" stroke="var(--line2)" stroke-width="1.8"/><line x1="520" y1="100" x2="600" y2="170" stroke="var(--line2)" stroke-width="1.8"/><line x1="280" y1="170" x2="320" y2="240" stroke="var(--line2)" stroke-width="1.8"/><circle cx="360" cy="30" r="18" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="360" y="34.5" text-anchor="middle" class="mono" font-size="13" fill="var(--ink)">50</text><circle cx="200" cy="100" r="18" fill="var(--ok-bg)" stroke="var(--ok)" stroke-width="2.5"/><text x="200" y="104.5" text-anchor="middle" class="mono" font-size="13" fill="var(--ink)">35</text><circle cx="520" cy="100" r="18" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="520" y="104.5" text-anchor="middle" class="mono" font-size="13" fill="var(--ink)">70</text><circle cx="120" cy="170" r="18" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="120" y="174.5" text-anchor="middle" class="mono" font-size="13" fill="var(--ink)">20</text><circle cx="280" cy="170" r="18" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="280" y="174.5" text-anchor="middle" class="mono" font-size="13" fill="var(--ink)">40</text><circle cx="440" cy="170" r="18" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="440" y="174.5" text-anchor="middle" class="mono" font-size="13" fill="var(--ink)">60</text><circle cx="600" cy="170" r="18" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="600" y="174.5" text-anchor="middle" class="mono" font-size="13" fill="var(--ink)">80</text><circle cx="320" cy="240" r="18" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="320" y="244.5" text-anchor="middle" class="mono" font-size="13" fill="var(--ink)">45</text><rect x="450" y="215" width="250" height="52" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="575.0" y="237.5" text-anchor="middle" font-size="12" fill="var(--ink)">35: copiado para o lugar do 30.</text><text x="575.0" y="253.5" text-anchor="middle" font-size="12" fill="var(--ink)">O 35 de baixo era folha e saiu.</text></svg></figure><pre><code>#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+
+typedef struct No {
+    int chave;
+    struct No *esq, *dir;
+} No;
+
+No *insere(No *r, int chave) {
+    if (r == NULL) {
+        No *n = malloc(sizeof(No));
+        if (n == NULL) exit(1);
+        n-&gt;chave = chave;
+        n-&gt;esq = n-&gt;dir = NULL;
+        return n;
+    }
+    if (chave &lt; r-&gt;chave) r-&gt;esq = insere(r-&gt;esq, chave);
+    else if (chave &gt; r-&gt;chave) r-&gt;dir = insere(r-&gt;dir, chave);
+    return r;
+}
+
+No *bst_remove(No *r, int chave) {
+    if (r == NULL) return NULL;            // não achou
+    if (chave &lt; r-&gt;chave) {
+        r-&gt;esq = bst_remove(r-&gt;esq, chave);
+    } else if (chave &gt; r-&gt;chave) {
+        r-&gt;dir = bst_remove(r-&gt;dir, chave);
+    } else if (r-&gt;esq == NULL || r-&gt;dir == NULL) {
+        No *filho = r-&gt;esq != NULL ? r-&gt;esq : r-&gt;dir; // folha: NULL
+        free(r);
+        return filho;                      // o filho sobe
+    } else {
+        No *suc = r-&gt;dir;                  // sucessor: menor da direita
+        while (suc-&gt;esq != NULL) suc = suc-&gt;esq;
+        r-&gt;chave = suc-&gt;chave;
+        r-&gt;dir = bst_remove(r-&gt;dir, suc-&gt;chave);
+    }
+    return r;
+}
+
+void pre(const No *r) {
+    if (r == NULL) return;
+    printf(" %d", r-&gt;chave);
+    pre(r-&gt;esq);
+    pre(r-&gt;dir);
+}
+
+int main(void) {
+    int m[] = {50, 30, 70, 20, 40, 60, 80, 35, 45};
+    No *raiz = NULL;
+    for (int i = 0; i &lt; 9; i++) raiz = insere(raiz, m[i]);
+    raiz = bst_remove(raiz, 30); // dois filhos: o 35 assume
+    pre(raiz);
+    printf("\n");
+    return 0;
+}
+// Saída: 50 35 20 40 45 70 60 80</code></pre>
+</section>
+<section style="--c:var(--purple)"><div class="rot"><i>T</i>Termos</div>
+<dl class="termos"><dt>folha</dt><dd>nó sem filhos.</dd><dt>sucessor</dt><dd>a menor chave da subárvore direita; vem logo depois do nó na ordem crescente.</dd><dt>antecessor</dt><dd>a maior chave da subárvore esquerda; também pode assumir o lugar.</dd><dt>ponteiro solto</dt><dd>ponteiro que continua guardando o endereço de memória já devolvida. <span class="evite">Evite: "ponteiro perdido"</span></dd></dl></section>
+<section style="--c:var(--amber)"><div class="rot"><i>?</i>Confira</div>
+<div class="check"><p>1. Na BST <code>15 (8 (-, 12), 20)</code> (o 8 só tem o filho direito 12), você remove o 8. O que acontece?</p>
+<button data-certo>o 12 sobe para o lugar do 8</button><button>o 15 vira filho do 12</button><button>a árvore perde o 12</button>
+<div class="porque">O 8 tem um filho só. O 12 sobe, e o 15 passa a apontar direto para ele.</div></div>
+<div class="check"><p>2. Uma BST tem raiz 15, filhos 8 e 20, e o 20 tem os filhos 18 e 25. Você remove a raiz. Quem assume?</p>
+<button data-certo>o 18</button><button>o 20</button><button>o 8</button>
+<div class="porque">O sucessor é o menor da subárvore direita: desce-se ao 20 e depois à esquerda, até o 18. O 18 antigo, que era folha, é removido.</div></div>
+<div class="check"><p>3. Numa BST de um nó só, o código faz <code>bst_remove(raiz, chave);</code> sem guardar o retorno. O que dá errado?</p>
+<button>nada, a raiz some sozinha</button><button data-certo><code>raiz</code> continua apontando para o nó já liberado</button><button>o programa não compila</button>
+<div class="porque">A função libera o nó, mas <code>raiz</code> ainda guarda o endereço antigo. A raiz nova, que seria <code>NULL</code>, nunca é guardada.</div></div>
+</section>
+<section style="--c:var(--sandc)"><div class="rot"><i>F</i>Fontes</div>
+<ul class="fontes"><li class="proxima">CORMEN et al., 2024, cap. 12.</li><li>TENENBAUM; LANGSAM; AUGENSTEIN, 1995, cap. 7.</li><li>CELES; RANGEL, 2002.</li><li>FEOFILOFF, 2009.</li></ul></section>
+</main>
+<script src="aula.js"></script>
+</body>
+</html>

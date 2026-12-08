@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>0034 · Módulos: .h, .c e compilação separada · Aula</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Oxanium:wght@600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="aula.css">
+</head>
+<body>
+<main>
+<nav class="volta"><a href="../index.html#conteudo/04-funcoes#0034--módulos-h-c-e-compilação-separada">← Assunto 0034 no guia</a></nav>
+<h1>Módulo: interface no .h, implementação no .c</h1>
+<p class="promessa">Você vai dividir um programa em arquivos e explicar o que o compilador, o ligador e o include guard fazem.</p>
+<figure><svg viewBox="0 0 720 140" role="img" aria-label="Onde o módulo vive: o .h e o .c viram .o, e o ligador monta o executável"><defs><marker id="aout" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--out)"/></marker><marker id="aback" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--back)"/></marker><marker id="aerr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--err)"/></marker></defs><rect x="20" y="40" width="130" height="60" rx="4" fill="var(--subtle)" stroke="var(--out)" stroke-width="3"/><text x="85.0" y="67.0" text-anchor="middle" fill="var(--ink)" font-weight="600">conversao.h</text><text x="85.0" y="84.0" text-anchor="middle" fill="var(--muted)" font-size="12" class="mono">interface</text><line x1="150" y1="70" x2="185" y2="70" stroke="var(--out)" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#aout)"/><rect x="185" y="40" width="130" height="60" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="250.0" y="67.0" text-anchor="middle" fill="var(--ink)">conversao.c</text><text x="250.0" y="84.0" text-anchor="middle" fill="var(--muted)" font-size="12" class="mono">implementação</text><line x1="315" y1="70" x2="350" y2="70" stroke="var(--out)" stroke-width="2" marker-end="url(#aout)"/><rect x="350" y="40" width="110" height="60" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="405.0" y="75.0" text-anchor="middle" fill="var(--ink)">conversao.o</text><line x1="460" y1="70" x2="495" y2="70" stroke="var(--out)" stroke-width="2" marker-end="url(#aout)"/><rect x="495" y="40" width="90" height="60" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="540.0" y="75.0" text-anchor="middle" fill="var(--ink)">ligador</text><line x1="585" y1="70" x2="615" y2="70" stroke="var(--out)" stroke-width="2" marker-end="url(#aout)"/><rect x="615" y="40" width="90" height="60" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="660.0" y="75.0" text-anchor="middle" fill="var(--ink)">viagem</text></svg></figure>
+<section style="--c:var(--blue)"><div class="rot"><i>1</i>Cenário</div><h2>Uma conversão, vários lugares</h2>
+<p>Várias partes de um programa precisam converter quilômetros em milhas. Ninguém cola a conversão em cada parte: ela fica num lugar só, e quem precisa usa.</p>
+</section>
+<section style="--c:var(--amber)"><div class="rot"><i>2</i>O que quebra</div><h2>Cada arquivo com a sua cópia</h2>
+<p>Você copia <code>km_para_milhas</code> em <code>viagem.c</code> e em <code>roteiro.c</code>.</p><p>Passo 1: em <code>viagem.c</code> o fator é 0.621371, e 100 km dão 62.1 milhas. Passo 2: em <code>roteiro.c</code>, alguém digita 0.62, e 100 km dão 62.0. Passo 3: o mesmo programa mostra dois resultados para a mesma distância.</p><figure><svg viewBox="0 0 720 190" role="img" aria-label="Duas cópias da conversão com fatores diferentes: 100 km vira 62.1 em um arquivo e 62.0 em outro"><defs><marker id="aout" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--out)"/></marker><marker id="aback" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--back)"/></marker><marker id="aerr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--err)"/></marker></defs><rect x="20" y="20" width="300" height="60" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="170.0" y="47.0" text-anchor="middle" fill="var(--ink)">viagem.c</text><text x="170.0" y="64.0" text-anchor="middle" fill="var(--muted)" font-size="12" class="mono">km * 0.621371</text><line x1="320" y1="50" x2="400" y2="50" stroke="var(--out)" stroke-width="2" marker-end="url(#aout)"/><rect x="400" y="25" width="140" height="50" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="470.0" y="55.0" text-anchor="middle" fill="var(--ink)" class="mono">62.1 milhas</text><rect x="20" y="105" width="300" height="60" rx="4" fill="var(--subtle)" stroke="var(--err)" stroke-width="3"/><text x="170.0" y="132.0" text-anchor="middle" fill="var(--ink)">roteiro.c</text><text x="170.0" y="149.0" text-anchor="middle" fill="var(--muted)" font-size="12" class="mono">km * 0.62</text><line x1="320" y1="135" x2="400" y2="135" stroke="var(--err)" stroke-width="2" marker-end="url(#aerr)"/><rect x="400" y="110" width="140" height="50" rx="4" fill="var(--subtle)" stroke="var(--err)" stroke-width="3"/><text x="470.0" y="140.0" text-anchor="middle" fill="var(--ink)" class="mono">62.0 milhas</text><text x="560" y="138" text-anchor="start" fill="var(--err)" font-size="13">100 km, dois resultados</text></svg></figure>
+</section>
+<section style="--c:var(--purple)"><div class="rot"><i>3</i>Por que quebra</div><h2>Sem um lugar único, as cópias se separam</h2>
+<p>Cada cópia é independente, e nada obriga as duas a continuarem iguais. Além disso, um arquivo único cresce até centenas de linhas, e uma função útil fica presa a um programa só.</p>
+</section>
+<section style="--c:var(--green)"><div class="rot"><i>4</i>O nome</div><h2>Módulo, interface e implementação</h2>
+<p>O <b>módulo</b> é um par de arquivos (BACKES, 2013, cap. 13). O <b>.h</b> é a <b>interface</b>: protótipos e constantes, o cardápio. O <b>.c</b> é a <b>implementação</b>: o corpo das funções, a cozinha. O <code>#include</code> só cola o texto do arquivo (DEITEL; DEITEL, 2011, cap. 5). Cada <code>.c</code> é compilado sozinho em um <b>arquivo objeto</b> (<code>.o</code>); o <b>ligador</b> junta os <code>.o</code> e resolve os nomes (KERNIGHAN; RITCHIE, 1989, cap. 4). Isso é a <b>compilação separada</b>.</p><div class="chave"><b>Ideia-chave:</b> o <code>.h</code> diz o que o módulo oferece, o <code>.c</code> diz como. Quem usa só precisa do <code>.h</code>.</div>
+</section>
+<section style="--c:var(--teal)"><div class="rot"><i>5</i>Como se resolve</div><h2>Um .c, um .h, um ligador</h2>
+<p>O <b>.c único</b> da conversão remove as duas cópias: a conta existe uma vez. O <b>.h</b> dá o protótipo para o compilador conferir cada chamada. O <b>include guard</b> (<code>#ifndef</code>, <code>#define</code>, <code>#endif</code>) evita que o mesmo <code>.h</code> entre duas vezes num <code>.c</code> (GNU, s.d.). O <b>ligador</b> resolve o buraco que o compilador deixou no nome da função.</p><pre>/* conversao.h: só a interface */
+#ifndef CONVERSAO_H
+#define CONVERSAO_H
+double km_para_milhas(double km);
+#endif
+
+/* viagem.c: usa o módulo */
+#include &lt;stdio.h&gt;
+#include "conversao.h"
+int main(void) {
+    printf("100 km = %.1f milhas\n", km_para_milhas(100));
+    return 0;
+}
+/* gcc -std=c17 -Wall -Wextra viagem.c conversao.c -o viagem */</pre><figure><svg viewBox="0 0 720 190" role="img" aria-label="Compilação separada: cada .c vira .o sozinho e o ligador junta os dois"><defs><marker id="aout" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--out)"/></marker><marker id="aback" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--back)"/></marker><marker id="aerr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--err)"/></marker></defs><rect x="20" y="70" width="120" height="50" rx="4" fill="var(--subtle)" stroke="var(--out)" stroke-width="3"/><text x="80.0" y="100.0" text-anchor="middle" fill="var(--ink)" font-weight="600">conversao.h</text><rect x="190" y="15" width="120" height="50" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="250.0" y="45.0" text-anchor="middle" fill="var(--ink)">viagem.c</text><rect x="190" y="125" width="120" height="50" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="250.0" y="155.0" text-anchor="middle" fill="var(--ink)">conversao.c</text><line x1="140" y1="85" x2="190" y2="50" stroke="var(--out)" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#aout)"/><line x1="140" y1="105" x2="190" y2="150" stroke="var(--out)" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#aout)"/><line x1="310" y1="40" x2="360" y2="40" stroke="var(--out)" stroke-width="2" marker-end="url(#aout)"/><line x1="310" y1="150" x2="360" y2="150" stroke="var(--out)" stroke-width="2" marker-end="url(#aout)"/><rect x="360" y="15" width="120" height="50" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="420.0" y="45.0" text-anchor="middle" fill="var(--ink)">viagem.o</text><rect x="360" y="125" width="120" height="50" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="420.0" y="155.0" text-anchor="middle" fill="var(--ink)">conversao.o</text><line x1="480" y1="45" x2="520" y2="85" stroke="var(--out)" stroke-width="2" marker-end="url(#aout)"/><line x1="480" y1="145" x2="520" y2="110" stroke="var(--out)" stroke-width="2" marker-end="url(#aout)"/><rect x="520" y="70" width="90" height="50" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="565.0" y="100.0" text-anchor="middle" fill="var(--ink)">ligador</text><line x1="610" y1="95" x2="640" y2="95" stroke="var(--out)" stroke-width="2" marker-end="url(#aout)"/><rect x="640" y="70" width="70" height="50" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="675.0" y="100.0" text-anchor="middle" fill="var(--ink)">viagem</text><text x="165" y="102" text-anchor="middle" fill="var(--muted)" font-size="11" class="mono">#include</text></svg></figure><p>Nunca ponha o corpo de uma função no <code>.h</code>: com dois <code>.c</code> incluindo-o, o ligador reclama <code>multiple definition of</code>, e o guard não ajuda. Uma global ou função <code>static</code> fora de função fica visível só no seu <code>.c</code> (KERNIGHAN; RITCHIE, 1989, cap. 4).</p>
+</section>
+
+<section style="--c:var(--purple)"><div class="rot"><i>T</i>Termos</div>
+<dl class="termos"><dt>módulo</dt><dd>par de arquivos <code>.h</code> e <code>.c</code> com uma tarefa.</dd><dt>interface</dt><dd>o que o módulo oferece: o <code>.h</code>.</dd><dt>implementação</dt><dd>como o módulo faz: o <code>.c</code>.</dd><dt>arquivo objeto</dt><dd>o <code>.o</code>: código de máquina de um <code>.c</code>, ainda incompleto.</dd><dt>ligador</dt><dd>programa que junta os <code>.o</code>, resolve os nomes e gera o executável. Também <i>linker</i>.</dd><dt>compilação separada</dt><dd>compilar cada <code>.c</code> sozinho e ligar depois.</dd><dt>include guard</dt><dd><code>#ifndef</code>, <code>#define</code>, <code>#endif</code> que pulam um <code>.h</code> já incluído.</dd></dl></section>
+
+<section style="--c:var(--amber)"><div class="rot"><i>?</i>Confira</div>
+<div class="check"><p>1. Por que um <code>.h</code> precisa de include guard?</p>
+<button data-certo>para o mesmo <code>.h</code> não entrar duas vezes no mesmo <code>.c</code></button><button>para o ligador achar o <code>.o</code></button><button>para compilar mais rápido</button>
+<div class="porque">Incluído duas vezes, as definições apareceriam duas vezes. Com o guard, a segunda inclusão é pulada.</div></div>
+<div class="check"><p>2. Uma função com corpo está em <code>util.h</code>, e dois <code>.c</code> incluem <code>util.h</code>. O que acontece?</p>
+<button>o include guard resolve</button><button data-certo>o ligador reclama <code>multiple definition of</code></button><button>compila e liga sem aviso</button>
+<div class="porque">A função existe em dois <code>.o</code>. O guard age dentro de um <code>.c</code>, não entre arquivos.</div></div>
+<div class="check"><p>3. O que faz <code>gcc -c viagem.c</code>, e quem resolve a chamada a <code>km_para_milhas</code>?</p>
+<button>gera o executável; o compilador resolve</button><button data-certo>gera <code>viagem.o</code>; o ligador resolve</button><button>gera <code>viagem.h</code>; o <code>#include</code> resolve</button>
+<div class="porque">O <code>-c</code> para antes da ligação. O ligador junta os <code>.o</code> e resolve os nomes.</div></div>
+<div class="check"><p>4. Em <code>#include "conversao.h"</code> as aspas mudam o quê?</p>
+<button data-certo>a busca começa na pasta do seu <code>.c</code></button><button>o arquivo vira texto</button><button>o arquivo é compilado antes</button>
+<div class="porque">Com aspas, a busca começa na pasta do arquivo. Com <code>&lt; &gt;</code>, vai só às pastas do sistema.</div></div>
+</section>
+
+<section style="--c:var(--sandc)"><div class="rot"><i>F</i>Fontes</div>
+<ul class="fontes"><li class="proxima">BACKES, 2013, cap. 13.</li><li>DEITEL; DEITEL, 2011, cap. 5.</li><li>KERNIGHAN; RITCHIE, 1989, cap. 4.</li><li>GNU, s.d.</li></ul></section>
+</main>
+<script src="aula.js"></script>
+</body>
+</html>

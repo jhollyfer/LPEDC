@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>0012 · Relacionais e a verdade em C · Aula</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Oxanium:wght@600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="aula.css">
+</head>
+<body>
+<main>
+<nav class="volta"><a href="../index.html#conteudo/02-condicionais#0012--relacionais-e-a-verdade-em-c">← Assunto 0012 no guia</a></nav>
+<h1>Relacionais e a verdade em C: toda comparação vale 0 ou 1</h1>
+<p class="promessa">No fim você compara valores com os seis operadores, sabe que o resultado é um número e prevê o que 0 e qualquer outro valor significam.</p>
+
+<figure><svg viewBox="0 0 720 94" role="img" aria-label="A comparação dá um int 0 ou 1, que o bool guarda e o if usa"><defs><marker id="m1o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--out)"/></marker><marker id="m1b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--back)"/></marker><marker id="m1e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--err)"/></marker><marker id="m1n" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--line2)"/></marker></defs><rect x="10.0" y="12" width="109.6" height="70" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="64.8" y="41.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">placar</text><text class="mono" x="64.8" y="61.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">2 x 1</text><line x1="122.6" y1="47.0" x2="154.6" y2="47.0" stroke="var(--out)" stroke-width="2" marker-end="url(#m1o)"/><rect x="157.6" y="12" width="109.6" height="70" rx="4" fill="var(--subtle)" stroke="var(--out)" stroke-width="2.8"/><text x="212.4" y="41.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">operador</text><text class="mono" x="212.4" y="61.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">&gt; == &lt;</text><line x1="270.2" y1="47.0" x2="302.2" y2="47.0" stroke="var(--out)" stroke-width="2" marker-end="url(#m1o)"/><rect x="305.2" y="12" width="109.6" height="70" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="360.0" y="41.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">resultado</text><text class="mono" x="360.0" y="61.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">int 1 ou 0</text><line x1="417.8" y1="47.0" x2="449.8" y2="47.0" stroke="var(--out)" stroke-width="2" marker-end="url(#m1o)"/><rect x="452.8" y="12" width="109.6" height="70" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="507.6" y="41.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">bool</text><text class="mono" x="507.6" y="61.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">true ou false</text><line x1="565.4" y1="47.0" x2="597.4" y2="47.0" stroke="var(--out)" stroke-width="2" marker-end="url(#m1o)"/><rect x="600.4" y="12" width="109.6" height="70" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="655.2" y="41.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">if</text><text class="mono" x="655.2" y="61.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">usa a resposta</text></svg></figure>
+<section style="--c:var(--blue)"><div class="rot"><i>1</i>Cenário</div><h2>A tabela do campeonato</h2>
+<p>O jogo terminou 2 x 1 para o mandante. A tabela precisa de três respostas de sim ou não: o mandante fez mais gols? Empatou? Fez menos?</p>
+<p>Da resposta sai a pontuação: 3 pontos pela vitória, 1 pelo empate e 0 pela derrota.</p>
+</section>
+<section style="--c:var(--amber)"><div class="rot"><i>2</i>O que quebra</div><h2>A comparação em cadeia erra o intervalo</h2>
+<p>Com <code>int x = 25;</code>, você escreve <code>10 &lt; x &lt; 20</code> para testar o intervalo. O resultado é 1, mesmo com 25 fora do intervalo.</p>
+<p>Em outro teste, <code>0.1 + 0.2 == 0.3</code> vale 0. E um <code>=</code> sozinho no lugar do <code>==</code> não compara nada.</p>
+<figure><svg viewBox="0 0 720 94" role="img" aria-label="A comparação em cadeia compara o 1 da primeira comparação com 20"><defs><marker id="m2o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--out)"/></marker><marker id="m2b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--back)"/></marker><marker id="m2e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--err)"/></marker><marker id="m2n" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--line2)"/></marker></defs><rect x="10.0" y="12" width="208.0" height="70" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="114.0" y="41.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">10 &lt; 25</text><text class="mono" x="114.0" y="61.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">vale 1</text><line x1="221.0" y1="47.0" x2="253.0" y2="47.0" stroke="var(--out)" stroke-width="2" marker-end="url(#m2o)"/><rect x="256.0" y="12" width="208.0" height="70" rx="4" fill="var(--err-bg)" stroke="var(--err)" stroke-width="2.4"/><text x="360.0" y="41.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">1 &lt; 20</text><text class="mono" x="360.0" y="61.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">vale 1</text><line x1="467.0" y1="47.0" x2="499.0" y2="47.0" stroke="var(--err)" stroke-width="2" marker-end="url(#m2e)"/><rect x="502.0" y="12" width="208.0" height="70" rx="4" fill="var(--err-bg)" stroke="var(--err)" stroke-width="2.4"/><text x="606.0" y="41.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">resultado</text><text class="mono" x="606.0" y="61.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">1 (errado)</text></svg></figure></section>
+<section style="--c:var(--purple)"><div class="rot"><i>3</i>Por que quebra</div><h2>A comparação já é um número</h2>
+<p>Uma comparação dá um <code>int</code>. Em <code>10 &lt; x &lt; 20</code>, o C calcula da esquerda para a direita: primeiro <code>10 &lt; 25</code> vale 1, depois <code>1 &lt; 20</code> vale 1. A segunda comparação não olha mais para o <code>x</code>.</p>
+<p>E o <code>0.1 + 0.2</code> dá 0.30000000000000004, porque 0,1 não tem representação exata em binário (assunto 0003).</p>
+</section>
+<section style="--c:var(--green)"><div class="rot"><i>4</i>O nome</div><h2>Operadores relacionais e a regra da verdade</h2>
+<p>Os seis <b>operadores relacionais</b> são <code>&gt;</code>, <code>&lt;</code>, <code>&gt;=</code>, <code>&lt;=</code>, <code>==</code> e <code>!=</code> (DEITEL; DEITEL, 2011, cap. 2). Uma comparação dá um <code>int</code>: <b>1</b> para verdade e <b>0</b> para mentira (KERNIGHAN; RITCHIE, 1988, cap. 2).</p>
+<p>Na outra direção, <b>0 é falso e qualquer outro valor é verdadeiro</b> (BACKES, 2013, cap. 3). O tipo <b><code>bool</code></b>, de <code>&lt;stdbool.h&gt;</code>, guarda só 0 ou 1: <code>bool b = 42;</code> guarda 1.</p>
+<div class="chave"><b>Ideia-chave:</b> comparar dá 0 ou 1, e para testar verdade o C só olha se o valor é zero. O <code>=</code> atribui; o <code>==</code> compara.</div>
+</section>
+<section style="--c:var(--teal)"><div class="rot"><i>5</i>Como se resolve</div><h2>Compare, guarde em <code>bool</code> e use o número</h2>
+<p>Cada peça remove uma parte do problema. O <b><code>==</code></b> remove a atribuição por engano. O <b><code>bool</code></b> deixa claro que a variável guarda sim ou não. A conta <code>3 * venceu + empatou</code> usa as respostas como números e dispensa decisão. Para o intervalo, o E lógico do assunto 0013: <code>x &gt; 10 &amp;&amp; x &lt; 20</code>. Para reais, <code>fabs(a - b) &lt; 1e-9</code> no lugar do <code>==</code>.</p>
+<figure><svg viewBox="0 0 720 94" role="img" aria-label="As respostas 1 e 0 entram direto na conta dos pontos"><defs><marker id="m3o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--out)"/></marker><marker id="m3b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--back)"/></marker><marker id="m3e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--err)"/></marker><marker id="m3n" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--line2)"/></marker></defs><rect x="10.0" y="12" width="208.0" height="70" rx="4" fill="var(--subtle)" stroke="var(--out)" stroke-width="2.8"/><text x="114.0" y="41.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">casa &gt; fora</text><text class="mono" x="114.0" y="61.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">1</text><line x1="221.0" y1="47.0" x2="253.0" y2="47.0" stroke="var(--out)" stroke-width="2" marker-end="url(#m3o)"/><rect x="256.0" y="12" width="208.0" height="70" rx="4" fill="var(--subtle)" stroke="var(--out)" stroke-width="2.8"/><text x="360.0" y="41.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">casa == fora</text><text class="mono" x="360.0" y="61.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">0</text><line x1="467.0" y1="47.0" x2="499.0" y2="47.0" stroke="var(--out)" stroke-width="2" marker-end="url(#m3o)"/><rect x="502.0" y="12" width="208.0" height="70" rx="4" fill="var(--sand-bg)" stroke="var(--back)" stroke-width="2"/><text x="606.0" y="41.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">3 * 1 + 0</text><text class="mono" x="606.0" y="61.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">3 pontos</text></svg></figure><pre>#include &lt;stdbool.h&gt;
+#include &lt;stdio.h&gt;
+
+int main(void) {
+    int gols_casa = 2;
+    int gols_fora = 1;
+
+    printf("casa &gt;  fora? %d\n", gols_casa &gt; gols_fora);
+    printf("casa == fora? %d\n", gols_casa == gols_fora);
+
+    bool venceu = gols_casa &gt; gols_fora;    // true
+    bool empatou = gols_casa == gols_fora;  // false
+    int pontos = 3 * venceu + empatou;      // 3 * 1 + 0
+    printf("Pontos do mandante: %d\n", pontos);
+    return 0;
+}
+</pre>
+<p>Saída: <code>casa &gt;  fora? 1</code>, <code>casa == fora? 0</code> e <code>Pontos do mandante: 3</code>.</p>
+</section>
+
+<section style="--c:var(--purple)"><div class="rot"><i>T</i>Termos</div>
+<dl class="termos">
+<dt>operador relacional</dt><dd>compara dois valores: <code>&gt;</code>, <code>&lt;</code>, <code>&gt;=</code>, <code>&lt;=</code>, <code>==</code>, <code>!=</code>.</dd>
+<dt>verdade em C</dt><dd>0 é falso e qualquer outro valor é verdadeiro. <span class="evite">Evite: "true" como palavra do C89</span></dd>
+<dt>bool</dt><dd>tipo de <code>&lt;stdbool.h&gt;</code> que guarda 0 ou 1.</dd>
+<dt>true e false</dt><dd>os nomes de <code>&lt;stdbool.h&gt;</code> para 1 e 0.</dd>
+<dt>atribuição</dt><dd><code>=</code> guarda um valor; não compara. <span class="evite">Evite: "igual" para <code>=</code></span></dd>
+<dt>comparação em cadeia</dt><dd><code>a &lt; b &lt; c</code>: compara o 0 ou 1 da primeira comparação com <code>c</code>.</dd>
+</dl></section>
+
+<section style="--c:var(--amber)"><div class="rot"><i>?</i>Confira</div>
+<div class="check"><p><code>int a = 5, b = 5;</code> e <code>printf("%d\n", a != b);</code>. O que sai?</p>
+<button>1</button><button data-certo>0</button><button>5</button>
+<div class="porque">Os dois valem 5, então "diferente?" é mentira e a comparação dá 0.</div></div>
+<div class="check"><p>Com <code>int x = 25;</code>, quanto vale <code>10 &lt; x &lt; 20</code>?</p>
+<button>0, porque 25 está fora</button><button data-certo>1, porque <code>1 &lt; 20</code></button><button>Não compila</button>
+<div class="porque">Primeiro <code>10 &lt; 25</code> dá 1; depois <code>1 &lt; 20</code> dá 1. Para o intervalo, use <code>x &gt; 10 &amp;&amp; x &lt; 20</code>.</div></div>
+<div class="check"><p>Depois de <code>bool b = -5;</code>, o que <code>printf("%d\n", b);</code> mostra?</p>
+<button>-5</button><button>0</button><button data-certo>1</button>
+<div class="porque">O <code>bool</code> guarda 1 para qualquer valor diferente de zero.</div></div>
+</section>
+
+<section style="--c:var(--sandc)"><div class="rot"><i>F</i>Fontes</div>
+<ul class="fontes"><li class="proxima">DEITEL; DEITEL, 2011, cap. 2.</li><li>KERNIGHAN; RITCHIE, 1988, cap. 2.</li><li>BACKES, 2013, cap. 3.</li></ul></section>
+</main>
+<script src="aula.js"></script>
+</body>
+</html>

@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>0149 · Juntando tudo: corretor ortográfico · Aula</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Oxanium:wght@600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="aula.css">
+</head>
+<body>
+<main>
+<nav class="volta"><a href="../index.html#conteudo/22-arvores-avancadas#0149--juntando-tudo-corretor-ortográfico">← Assunto 0149 no guia</a></nav>
+<h1>Corretor ortográfico: gerar candidatos e conferir na trie</h1>
+<p class="promessa">Você vai saber montar um corretor que sugere palavras sem varrer o dicionário inteiro.</p>
+
+<figure><svg viewBox="0 0 720 130" role="img" aria-label="Mapa: palavra do aviso, existe na trie, gerar candidatos, conferir na trie, sugestão"><defs><marker id="m-out-1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--out)"/></marker><marker id="m-back-1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--back)"/></marker><marker id="m-err-1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--err)"/></marker><marker id="m-ink-1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker><marker id="m-ok-1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--ok)"/></marker></defs><rect x="10" y="40" width="100" height="50" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="60.0" y="62" text-anchor="middle">Palavra do</text><text x="60.0" y="78" text-anchor="middle">aviso: "fiera"</text><line x1="110" y1="65" x2="140" y2="65" stroke="var(--out)" stroke-width="2" marker-end="url(#m-out-1)"/><rect x="140" y="40" width="100" height="50" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="190.0" y="62" text-anchor="middle">Existe na</text><text x="190.0" y="78" text-anchor="middle">trie?</text><line x1="240" y1="65" x2="270" y2="65" stroke="var(--err)" stroke-width="2" marker-end="url(#m-err-1)"/><rect x="270" y="40" width="170" height="50" rx="4" fill="var(--subtle)" stroke="var(--out)" stroke-width="3"/><text x="355.0" y="62" text-anchor="middle">Gera candidatos</text><text x="355.0" y="78" text-anchor="middle">por edição</text><line x1="440" y1="65" x2="470" y2="65" stroke="var(--out)" stroke-width="2" marker-end="url(#m-out-1)"/><rect x="470" y="40" width="110" height="50" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="525.0" y="62" text-anchor="middle">Cada um na</text><text x="525.0" y="78" text-anchor="middle">trie: O(L)</text><line x1="580" y1="65" x2="610" y2="65" stroke="var(--back)" stroke-width="2" marker-end="url(#m-back-1)"/><rect x="610" y="40" width="100" height="50" rx="4" fill="var(--sand-bg)" stroke="var(--sand-line)" stroke-width="1.2"/><text x="660.0" y="62" text-anchor="middle">Sugestão:</text><text x="660.0" y="78" text-anchor="middle">"feira"</text></svg></figure>
+
+<section style="--c:var(--blue)"><div class="rot"><i>1</i>Cenário</div><h2>O aviso do bairro</h2>
+<p>O secretário da associação do bairro quer revisar o aviso da semana: "o onibus pasou" e "a fiera da rua". O programa deve apontar as palavras que não existem e sugerir a correção. É um corretor ortográfico.</p>
+</section>
+
+<section style="--c:var(--amber)"><div class="rot"><i>2</i>O que quebra</div><h2>Comparar com o dicionário inteiro</h2>
+<p>A palavra "fiera" não existe. Para achar a certa, você compara "fiera" com cada palavra do dicionário, calculando a distância de edição (assunto 0142). Uma comparação de duas palavras de 5 letras tem 25 células. Com 100 mil palavras, são 2,5 milhões de células para corrigir uma palavra do aviso. O aviso tem 5 palavras erradas, e o tempo cresce com o tamanho do dicionário.</p><figure><svg viewBox="0 0 720 130" role="img" aria-label="Fiera comparada com cada palavra de um dicionário de 100 mil: 25 células por palavra"><defs><marker id="m-out-2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--out)"/></marker><marker id="m-back-2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--back)"/></marker><marker id="m-err-2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--err)"/></marker><marker id="m-ink-2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker><marker id="m-ok-2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--ok)"/></marker></defs><rect x="10" y="45" width="90" height="40" rx="4" fill="var(--err-bg)" stroke="var(--err)" stroke-width="1.2"/><text x="55.0" y="70" text-anchor="middle" class="mono">fiera</text><line x1="100" y1="65" x2="150" y2="25" stroke="var(--err)" stroke-width="2" marker-end="url(#m-err-2)"/><line x1="100" y1="65" x2="150" y2="65" stroke="var(--err)" stroke-width="2" marker-end="url(#m-err-2)"/><line x1="100" y1="65" x2="150" y2="105" stroke="var(--err)" stroke-width="2" marker-end="url(#m-err-2)"/><rect x="150" y="10" width="180" height="30" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="240.0" y="30" text-anchor="middle">palavra 1: 25 células</text><rect x="150" y="50" width="180" height="30" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="240.0" y="70" text-anchor="middle">palavra 2: 25 células</text><rect x="150" y="90" width="180" height="30" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="240.0" y="110" text-anchor="middle">palavra 100 000</text><text x="530" y="60" text-anchor="middle" class="mono">100 000 × 25</text><text x="530" y="82" text-anchor="middle" class="mono">= 2 500 000 células</text></svg></figure>
+</section>
+
+<section style="--c:var(--purple)"><div class="rot"><i>3</i>Por que quebra</div><h2>Quase nenhuma palavra do dicionário é candidata</h2>
+<p>A correta, "feira", está a uma edição de "fiera": duas letras vizinhas trocadas. Das 100 mil palavras, só umas poucas estão a uma edição. O programa gasta quase todo o tempo calculando distâncias para palavras que não têm chance.</p>
+</section>
+
+<section style="--c:var(--green)"><div class="rot"><i>4</i>O nome</div><h2>Candidatos por edição e busca na trie</h2>
+<p>Uma <b>edição</b> é tirar uma letra, pôr uma letra, trocar uma letra por outra ou trocar duas letras vizinhas de lugar. Um <b>candidato</b> é uma palavra que você produz aplicando uma edição à palavra errada. O corretor faz o inverso da varredura: <b>gera os candidatos</b> e pergunta, para cada um, "existe?". Essa pergunta é uma busca exata, e numa <b>trie</b> ela custa O(L), com L o tamanho da palavra (ZIVIANI, 2010, cap. 5).</p>
+<div class="chave"><b>Ideia-chave:</b> em vez de comparar com n palavras, o corretor gera um número pequeno de candidatos e confere cada um por prefixo. O custo não depende do tamanho do dicionário.</div>
+</section>
+
+<section style="--c:var(--teal)"><div class="rot"><i>5</i>Como se resolve</div><h2>290 buscas exatas</h2>
+<p>Para "fiera", com 5 letras, são 5 jeitos de tirar uma letra, 4 de trocar duas vizinhas, 5 × 25 de trocar uma letra e 6 × 26 de pôr uma letra. Isso dá 290 candidatos, e só "feira" existe. Gerar os candidatos remove a varredura do dicionário. A trie remove a dependência de n e descarta cedo quem começa errado: um candidato como "fxera" para no segundo nó. A tabela hash também responderia "existe?" em O(1) na média, e a BST em O(log n) comparações de string (SZWARCFITER; MARKENZON, 2010).</p><figure><svg viewBox="0 0 720 150" role="img" aria-label="Fiera gera 290 candidatos: 5 remoções, 4 trocas, 125 substituições e 156 inserções; a trie acha feira"><defs><marker id="m-out-3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--out)"/></marker><marker id="m-back-3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--back)"/></marker><marker id="m-err-3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--err)"/></marker><marker id="m-ink-3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker><marker id="m-ok-3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--ok)"/></marker></defs><rect x="10" y="55" width="100" height="40" rx="4" fill="var(--err-bg)" stroke="var(--err)" stroke-width="1.2"/><text x="60.0" y="80" text-anchor="middle" class="mono">fiera</text><line x1="110" y1="75" x2="180" y2="25" stroke="var(--out)" stroke-width="2" marker-end="url(#m-out-3)"/><line x1="110" y1="75" x2="180" y2="60" stroke="var(--out)" stroke-width="2" marker-end="url(#m-out-3)"/><line x1="110" y1="75" x2="180" y2="95" stroke="var(--out)" stroke-width="2" marker-end="url(#m-out-3)"/><line x1="110" y1="75" x2="180" y2="130" stroke="var(--out)" stroke-width="2" marker-end="url(#m-out-3)"/><rect x="180" y="10" width="200" height="30" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="280.0" y="30" text-anchor="middle">5 tirar uma letra</text><rect x="180" y="45" width="200" height="30" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="280.0" y="64" text-anchor="middle">4 trocar vizinhas</text><rect x="180" y="80" width="200" height="30" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="280.0" y="100" text-anchor="middle">125 trocar uma letra</text><rect x="180" y="115" width="200" height="30" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="280.0" y="134" text-anchor="middle">156 pôr uma letra</text><line x1="380" y1="25" x2="450" y2="75" stroke="var(--out)" stroke-width="2" marker-end="url(#m-out-3)"/><line x1="380" y1="60" x2="450" y2="75" stroke="var(--out)" stroke-width="2" marker-end="url(#m-out-3)"/><line x1="380" y1="95" x2="450" y2="75" stroke="var(--out)" stroke-width="2" marker-end="url(#m-out-3)"/><line x1="380" y1="130" x2="450" y2="75" stroke="var(--out)" stroke-width="2" marker-end="url(#m-out-3)"/><rect x="450" y="55" width="110" height="40" rx="4" fill="var(--subtle)" stroke="var(--out)" stroke-width="3"/><text x="505.0" y="72" text-anchor="middle">trie:</text><text x="505.0" y="88" text-anchor="middle">290 buscas</text><line x1="560" y1="75" x2="600" y2="75" stroke="var(--back)" stroke-width="2" marker-end="url(#m-back-3)"/><rect x="600" y="55" width="100" height="40" rx="4" fill="var(--sand-bg)" stroke="var(--sand-line)" stroke-width="1.2"/><text x="650.0" y="80" text-anchor="middle" class="mono">feira</text></svg></figure><pre>#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+#include &lt;stdbool.h&gt;
+#include &lt;string.h&gt;
+
+typedef struct No { struct No *filho[26]; bool fim; } No;
+
+static No *novo(void) {
+    No *n = calloc(1, sizeof *n);
+    if (n == NULL) exit(1);
+    return n;
+}
+
+static void insere(No *r, const char *p) {
+    for (; *p != &#x27;\0&#x27;; p++) {
+        int i = *p - &#x27;a&#x27;;
+        if (r-&gt;filho[i] == NULL) r-&gt;filho[i] = novo();
+        r = r-&gt;filho[i];
+    }
+    r-&gt;fim = true;
+}
+
+static bool existe(const No *r, const char *p) {
+    for (; *p != &#x27;\0&#x27;; p++) {
+        r = r-&gt;filho[*p - &#x27;a&#x27;];
+        if (r == NULL) return false; // descarta cedo
+    }
+    return r-&gt;fim;
+}
+
+static int total;
+
+static void tenta(const No *d, const char *c) {
+    total++;
+    if (existe(d, c)) printf(&quot; %s&quot;, c);
+}
+
+static void sugere(const No *d, const char *w) {
+    size_t n = strlen(w);
+    char c[32];
+    for (size_t i = 0; i &lt; n; i++) {                 // tirar a letra i
+        memcpy(c, w, i);
+        strcpy(c + i, w + i + 1);
+        tenta(d, c);
+    }
+    for (size_t i = 0; i + 1 &lt; n; i++) {             // trocar vizinhas
+        strcpy(c, w);
+        c[i] = w[i + 1];
+        c[i + 1] = w[i];
+        tenta(d, c);
+    }
+    for (size_t i = 0; i &lt; n; i++) {                 // trocar a letra i
+        for (char l = &#x27;a&#x27;; l &lt;= &#x27;z&#x27;; l++) {
+            if (l == w[i]) continue;
+            strcpy(c, w);
+            c[i] = l;
+            tenta(d, c);
+        }
+    }
+    for (size_t i = 0; i &lt;= n; i++) {                // pôr uma letra
+        for (char l = &#x27;a&#x27;; l &lt;= &#x27;z&#x27;; l++) {
+            memcpy(c, w, i);
+            c[i] = l;
+            strcpy(c + i + 1, w + i);
+            tenta(d, c);
+        }
+    }
+}
+
+int main(void) {
+    const char *dic[] = {&quot;feira&quot;, &quot;fila&quot;, &quot;rua&quot;, &quot;onibus&quot;};
+    No *raiz = novo();
+    for (int i = 0; i &lt; 4; i++) insere(raiz, dic[i]);
+    printf(&quot;fiera:&quot;);
+    sugere(raiz, &quot;fiera&quot;);
+    printf(&quot; | %d candidatos\n&quot;, total); // fiera: feira | 290 candidatos
+    return 0;
+}</pre>
+</section>
+
+<section style="--c:var(--purple)"><div class="rot"><i>T</i>Termos</div>
+<dl class="termos"><dt>corretor ortográfico</dt><dd>programa que aponta as palavras fora do dicionário e sugere as próximas.</dd>
+<dt>edição</dt><dd>tirar uma letra, pôr uma, trocar uma por outra ou trocar duas vizinhas de lugar. <span class="evite">Evite: "erro", que não diz a operação.</span></dd>
+<dt>candidato</dt><dd>palavra produzida aplicando uma edição à palavra errada.</dd>
+<dt>trie</dt><dd>árvore de prefixos; a busca exata custa O(L).</dd>
+<dt>tabela hash</dt><dd>estrutura que calcula direto a posição da palavra; a busca exata custa O(1) na média.</dd>
+<dt>cache</dt><dd>memória rápida perto do processador; andar de nó em nó pelo heap costuma sair dela.</dd>
+</dl></section>
+
+<section style="--c:var(--amber)"><div class="rot"><i>?</i>Confira</div>
+<div class="check"><p>1. Uma palavra errada tem 6 letras. Quantos candidatos o corretor gera, com 26 letras?</p>
+<button data-certo>343</button><button>156</button><button>1000</button>
+<div class="porque">São 6 remoções, 5 trocas de vizinhas, 6 × 25 = 150 trocas de letra e 7 × 26 = 182 inserções. A soma é 343.</div></div>
+<div class="check"><p>2. Você quer listar todas as palavras do dicionário que começam com <code>cas</code>. Qual estrutura serve?</p>
+<button>a tabela hash</button><button data-certo>a trie, que desce até o nó de <code>cas</code> e percorre a subárvore</button><button>nenhuma das duas</button>
+<div class="porque">A hash calcula a posição de uma palavra inteira e não relaciona prefixos. Na trie, todas as palavras com o prefixo ficam na subárvore do nó dele.</div></div>
+<div class="check"><p>3. O candidato <code>fxera</code> é conferido numa trie sem nenhuma palavra que comece com <code>fx</code>. Quantas letras a busca lê?</p>
+<button>5</button><button data-certo>2</button><button>1</button>
+<div class="porque">A busca lê o <code>f</code>, desce, e não acha filho para o <code>x</code>. Para na segunda letra, sem ler o resto.</div></div>
+<div class="check"><p>4. Para a busca exata sozinha ("existe?"), a hash costuma ganhar da trie, mesmo a trie sendo O(L). Por quê?</p>
+<button data-certo>a hash lê poucas posições próximas, e a trie salta entre nós fora do cache</button><button>a hash usa menos letras</button><button>a trie não acha palavras repetidas</button>
+<div class="porque">O processador tem uma memória rápida, o cache. Andar de nó em nó busca memória que não está lá, e isso é lento. A trie compensa nas perguntas de prefixo.</div></div>
+</section>
+
+<section style="--c:var(--sandc)"><div class="rot"><i>F</i>Fontes</div>
+<ul class="fontes"><li class="proxima">ZIVIANI, 2010, cap. 5.</li><li>SZWARCFITER; MARKENZON, 2010.</li><li>Assunto 0142, distância de edição.</li></ul></section>
+</main>
+<script src="aula.js"></script>
+</body>
+</html>

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>0066 · Juntando tudo · Aula</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Oxanium:wght@600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="aula.css">
+</head>
+<body>
+<main>
+<nav class="volta"><a href="../index.html#conteudo/08-structs#0066--juntando-tudo">← Assunto 0066 no guia</a></nav>
+<h1>Juntando tudo: o cardápio da lanchonete</h1>
+<p class="promessa">Ao final você sabe combinar struct, enum, flags e vetor dinâmico num programa que filtra por várias marcações.</p>
+
+<figure><svg viewBox="0 0 720 110" role="img" aria-label="Mapa: o cardápio junta struct, enum, flags e vetor dinâmico, e o filtro usa uma máscara"><defs><marker id="mout" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="var(--out)"/></marker><marker id="mback" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="var(--back)"/></marker><marker id="merr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="var(--err)"/></marker><marker id="mn" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="var(--muted)"/></marker></defs><rect x="10" y="23" width="112" height="64" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="66.0" y="52.0" text-anchor="middle">Item</text><text x="66.0" y="68.0" text-anchor="middle">struct + typedef</text><line x1="124" y1="55" x2="154" y2="55" stroke="var(--out)" stroke-width="2" marker-end="url(#mout)"/><rect x="156" y="23" width="112" height="64" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="212.0" y="52.0" text-anchor="middle">Categoria</text><text x="212.0" y="68.0" text-anchor="middle">enum</text><line x1="270" y1="55" x2="300" y2="55" stroke="var(--out)" stroke-width="2" marker-end="url(#mout)"/><rect x="302" y="23" width="112" height="64" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="358.0" y="52.0" text-anchor="middle">tags</text><text x="358.0" y="68.0" text-anchor="middle">flags (bits)</text><line x1="416" y1="55" x2="446" y2="55" stroke="var(--out)" stroke-width="2" marker-end="url(#mout)"/><rect x="448" y="23" width="112" height="64" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="504.0" y="52.0" text-anchor="middle">Cardapio</text><text x="504.0" y="68.0" text-anchor="middle">vetor no heap</text><line x1="562" y1="55" x2="592" y2="55" stroke="var(--out)" stroke-width="2" marker-end="url(#mout)"/><rect x="594" y="23" width="112" height="64" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="650.0" y="52.0" text-anchor="middle">filtrar</text><text x="650.0" y="68.0" text-anchor="middle">máscara</text></svg></figure>
+<section style="--c:var(--blue)"><div class="rot"><i>1</i>Cenário</div><h2>A ficha de cardápio</h2>
+<p>A lanchonete quer um cardápio no app. Cada item tem nome, preço, categoria (lanche, bebida ou sobremesa) e marcações: vegano, sem glúten, picante. O cliente quer "só o que é vegano <b>e</b> sem glúten", e o dono quer cadastrar itens sem mexer no código.</p>
+</section>
+<section style="--c:var(--amber)"><div class="rot"><i>2</i>O que quebra</div><h2>Muitos dados pequenos, nenhuma estrutura</h2>
+<p>Com variáveis soltas, cada item gasta uma variável por dado, e filtrar por duas marcações vira uma cadeia de <code>if</code>. Não há jeito de saber quantos itens existem, e o item 101 não cabe.</p><figure><svg viewBox="0 0 720 190" role="img" aria-label="Variáveis soltas para nome, preço, categoria e três marcações por item, e nenhum jeito de filtrar"><defs><marker id="mout" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="var(--out)"/></marker><marker id="mback" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="var(--back)"/></marker><marker id="merr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="var(--err)"/></marker><marker id="mn" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="var(--muted)"/></marker></defs><rect x="20" y="30" width="200" height="44" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="120.0" y="57.0" text-anchor="middle" class="mono">nome1  preco1  categoria1</text><rect x="20" y="80" width="200" height="44" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="120.0" y="107.0" text-anchor="middle" class="mono">vegano1 gluten1 picante1</text><rect x="300" y="30" width="400" height="94" rx="4" fill="var(--subtle)" stroke="var(--err)" stroke-width="2"/><text x="500.0" y="66.0" text-anchor="middle">filtrar: vegano E sem glúten</text><text x="500.0" y="82.0" text-anchor="middle">em quantos itens?</text><text x="500.0" y="98.0" text-anchor="middle">quem cadastra o item 101?</text><line x1="222" y1="76" x2="298" y2="76" stroke="var(--err)" stroke-width="2" marker-end="url(#merr)"/></svg></figure>
+</section>
+<section style="--c:var(--purple)"><div class="rot"><i>3</i>Por que quebra</div><h2>Nenhum assunto do módulo resolve sozinho</h2>
+<p>A struct agrupa, mas não escolhe entre três categorias. O enum escolhe, mas não guarda marcações combinadas. As flags combinam, mas não guardam nome e preço. O vetor guarda vários, mas fixo. Juntos, cada um cobre o buraco do outro.</p>
+</section>
+<section style="--c:var(--green)"><div class="rot"><i>4</i>O nome</div><h2>O nome: o trio ponteiro, n e cap</h2>
+<p><code>Item</code> é uma struct com <code>typedef</code> (assuntos 0059 e 0060). <code>Categoria</code> é um enum com <code>QTD_CATEGORIAS</code> no fim (0063). As marcações são <b>flags</b> num <code>unsigned tags</code> (0065). Os itens moram num <b>vetor dinâmico</b>: <code>Item *itens</code>, quantos existem (<code>n</code>) e quantos cabem (<code>cap</code>) (CELES; RANGEL, 2002).</p><div class="chave"><b>Ideia-chave:</b> o filtro "tem todas estas marcações" é uma linha só, <code>(tags &amp; mascara) == mascara</code>. Com máscara 0 todo item passa.</div>
+</section>
+<section style="--c:var(--teal)"><div class="rot"><i>5</i>Como se resolve</div><h2>Cada peça cobre um buraco</h2>
+<p>A struct remove as variáveis soltas. O enum remove o número mágico da categoria. As flags removem as três variáveis de sim ou não. O <code>realloc</code> remove o limite de itens: a capacidade vai de 0 a 2, 4, 8, e com 6 itens sobram 2 vagas. O ponteiro <code>const Item *it</code> evita copiar os 56 bytes de cada item (FEOFILOFF, 2009, ap. E). Em vetor que cresce, guarde índices, não ponteiros para dentro dele.</p><pre>#define VEGANO     (1u &lt;&lt; 0)
+#define SEM_GLUTEN (1u &lt;&lt; 1)
+#define PICANTE    (1u &lt;&lt; 2)
+
+void filtrar(const Cardapio *c, unsigned mascara) {
+    for (int i = 0; i &lt; c-&gt;n; i++) {
+        if ((c-&gt;itens[i].tags &amp; mascara) == mascara) {
+            mostrar_item(&amp;c-&gt;itens[i]);
+        }
+    }
+}</pre><figure><svg viewBox="0 0 720 230" role="img" aria-label="O suco de caju (011) passa na máscara 011; o burger de grão-de-bico (001) fica de fora"><defs><marker id="mout" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="var(--out)"/></marker><marker id="mback" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="var(--back)"/></marker><marker id="merr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="var(--err)"/></marker><marker id="mn" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="var(--muted)"/></marker></defs><rect x="20" y="20" width="300" height="40" rx="4" fill="var(--subtle)" stroke="var(--back)" stroke-width="2"/><text x="170.0" y="45.0" text-anchor="middle" class="mono">suco de caju: tags = 011</text><rect x="380" y="20" width="200" height="40" rx="4" fill="var(--subtle)" stroke="var(--out)" stroke-width="1.6"/><text x="480.0" y="45.0" text-anchor="middle" class="mono">mascara = 011</text><text x="360" y="91" text-anchor="middle" fill="var(--muted)">011 &amp; 011 = 011  que é igual à máscara: passa</text><rect x="20" y="120" width="300" height="40" rx="4" fill="var(--subtle)" stroke="var(--back)" stroke-width="2"/><text x="170.0" y="145.0" text-anchor="middle" class="mono">burger de grão-de-bico: tags = 001</text><rect x="380" y="120" width="200" height="40" rx="4" fill="var(--subtle)" stroke="var(--out)" stroke-width="1.6"/><text x="480.0" y="145.0" text-anchor="middle" class="mono">mascara = 011</text><text x="360" y="191" text-anchor="middle" fill="var(--err)">001 &amp; 011 = 001  diferente da máscara: fica de fora</text></svg></figure>
+</section>
+
+<section style="--c:var(--purple)"><div class="rot"><i>T</i>Termos</div>
+<dl class="termos"><dt>vetor dinâmico</dt><dd>vetor no heap com um ponteiro, a quantidade em uso (<code>n</code>) e a capacidade (<code>cap</code>).</dd><dt>flag</dt><dd>um bit que guarda um sim ou não dentro de um inteiro.</dd><dt>máscara</dt><dd>valor com ligados os bits que a pergunta exige.</dd><dt><code>const Item *</code></dt><dd>ponteiro por onde a função lê o item sem poder mudá-lo.</dd><dt><code>QTD_CATEGORIAS</code></dt><dd>último nome do enum. Vale a quantidade de categorias.</dd></dl></section>
+
+<section style="--c:var(--amber)"><div class="rot"><i>?</i>Confira</div>
+<div class="check"><p>1. Um item tem <code>tags = VEGANO | PICANTE</code> e o cliente filtra com <code>VEGANO | SEM_GLUTEN</code>. O item passa?</p>
+<button>Sim, é vegano</button><button data-certo>Não: <code>101 &amp; 011</code> dá <code>001</code>, diferente da máscara</button><button>Sim, porque é picante</button>
+<div class="porque">Falta o sem glúten.</div></div>
+<div class="check"><p>2. Por que, num vetor que cresce com <code>realloc</code>, é melhor guardar o índice do que <code>&amp;c-&gt;itens[0]</code>?</p>
+<button>O índice ocupa menos memória</button><button data-certo>O <code>realloc</code> pode mover o vetor e o ponteiro fica solto</button><button>O <code>realloc</code> zera os ponteiros</button>
+<div class="porque">O índice continua valendo depois da mudança de endereço.</div></div>
+<div class="check"><p>3. O cardápio começa com capacidade 0 e dobra de 2 em diante. Quantos <code>realloc</code> até guardar 9 itens?</p>
+<button data-certo>4</button><button>3</button><button>9</button>
+<div class="porque">A capacidade vai de 0 para 2, 4, 8 e 16, e o 9º item força a última dobra.</div></div>
+</section>
+
+<section style="--c:var(--sandc)"><div class="rot"><i>F</i>Fontes</div>
+<ul class="fontes"><li class="proxima">BACKES, A. <i>Linguagem C: completa e descomplicada</i>. Elsevier, 2013. Cap. 8.</li><li>DEITEL, P.; DEITEL, H. <i>C: como programar</i>. 6. ed. Pearson, 2011. Cap. 10.</li><li>CELES, W.; RANGEL, J. L. <i>Apostila de estruturas de dados</i>. PUC-Rio, 2002.</li><li>FEOFILOFF, P. <i>Algoritmos em linguagem C</i>. Elsevier, 2009. Apêndice E.</li></ul></section>
+</main>
+<script src="aula.js"></script>
+</body>
+</html>

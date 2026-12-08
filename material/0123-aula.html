@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>0123 · Quickselect · Aula</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Oxanium:wght@600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="aula.css">
+</head>
+<body>
+<main>
+<nav class="volta"><a href="../index.html#conteudo/18-ordenacao-linear#0123--quickselect">← Assunto 0123 no guia</a></nav>
+<h1>Quickselect: achar o k-ésimo sem ordenar tudo</h1>
+<p class="promessa">Você vai explicar como achar a mediana descartando um lado do vetor a cada separação, em O(n) médio.</p>
+
+<figure><svg viewBox="0 0 720 110" role="img" aria-label="Mapa: vetor, separação, comparar k com j, seguir um lado, resposta"><defs><marker id="aO" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--out)"/></marker><marker id="aB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--back)"/></marker><marker id="aE" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--err)"/></marker><marker id="aM" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--muted)"/></marker></defs><rect x="2" y="30" width="118" height="48" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="61.0" y="50.5" text-anchor="middle" fill="var(--ink)">Vetor de</text><text x="61.0" y="66.5" text-anchor="middle" fill="var(--ink)">n elementos</text><line x1="120" y1="54.0" x2="152" y2="54.0" stroke="var(--muted)" stroke-width="2" marker-end="url(#aM)"/><rect x="152" y="30" width="118" height="48" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="211.0" y="50.5" text-anchor="middle" fill="var(--ink)">separa:</text><text x="211.0" y="66.5" text-anchor="middle" fill="var(--ink)">pivô na posição j</text><line x1="270" y1="54.0" x2="302" y2="54.0" stroke="var(--muted)" stroke-width="2" marker-end="url(#aM)"/><rect x="302" y="30" width="118" height="48" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="361.0" y="50.5" text-anchor="middle" fill="var(--ink)">Comparar</text><text x="361.0" y="66.5" text-anchor="middle" fill="var(--ink)">k com j</text><line x1="420" y1="54.0" x2="452" y2="54.0" stroke="var(--muted)" stroke-width="2" marker-end="url(#aM)"/><rect x="452" y="30" width="118" height="48" rx="4" fill="var(--subtle)" stroke="var(--out)" stroke-width="3"/><text x="511.0" y="50.5" text-anchor="middle" fill="var(--ink)">Seguir por</text><text x="511.0" y="66.5" text-anchor="middle" fill="var(--ink)">um lado só</text><line x1="570" y1="54.0" x2="602" y2="54.0" stroke="var(--muted)" stroke-width="2" marker-end="url(#aM)"/><rect x="602" y="30" width="118" height="48" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="661.0" y="50.5" text-anchor="middle" fill="var(--ink)">v[k]</text><text x="661.0" y="66.5" text-anchor="middle" fill="var(--ink)">achado</text></svg></figure>
+<section style="--c:var(--blue)"><div class="rot"><i>1</i>Cenário</div><h2>O aluguel típico</h2>
+<p>Ao procurar apartamento, você anota nove aluguéis: R$ 1850, 1200, 2400, 980, 1450, 2050, 3100, 1600 e 1300. Quer saber o valor típico. A média é R$ 1770, puxada para cima pelos aluguéis altos. O típico é a <b>mediana</b>: o valor que fica no meio quando a lista está em ordem.</p>
+</section>
+<section style="--c:var(--amber)"><div class="rot"><i>2</i>O que quebra</div><h2>Ordenar tudo para pegar um valor só</h2>
+<p>Você pode ordenar os nove e olhar a posição 4. Funciona, mas custa O(n log n) e arruma posições que ninguém pediu.</p><figure><svg viewBox="0 0 720 130" role="img" aria-label="Vetor ordenado em que só a posição 4 interessa"><defs><marker id="aO" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--out)"/></marker><marker id="aB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--back)"/></marker><marker id="aE" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--err)"/></marker><marker id="aM" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--muted)"/></marker></defs><rect x="30" y="40" width="74" height="36" rx="4" fill="var(--bg)" stroke="var(--line2)" stroke-width="1"/><text x="67.0" y="62.5" text-anchor="middle" fill="var(--faint)" class="mono" font-size="12">980</text><rect x="104" y="40" width="74" height="36" rx="4" fill="var(--bg)" stroke="var(--line2)" stroke-width="1"/><text x="141.0" y="62.5" text-anchor="middle" fill="var(--faint)" class="mono" font-size="12">1200</text><rect x="178" y="40" width="74" height="36" rx="4" fill="var(--bg)" stroke="var(--line2)" stroke-width="1"/><text x="215.0" y="62.5" text-anchor="middle" fill="var(--faint)" class="mono" font-size="12">1300</text><rect x="252" y="40" width="74" height="36" rx="4" fill="var(--bg)" stroke="var(--line2)" stroke-width="1"/><text x="289.0" y="62.5" text-anchor="middle" fill="var(--faint)" class="mono" font-size="12">1450</text><rect x="326" y="40" width="74" height="36" rx="4" fill="var(--subtle)" stroke="var(--out)" stroke-width="2"/><text x="363.0" y="62.5" text-anchor="middle" fill="var(--ink)" class="mono" font-size="12">1600</text><rect x="400" y="40" width="74" height="36" rx="4" fill="var(--bg)" stroke="var(--line2)" stroke-width="1"/><text x="437.0" y="62.5" text-anchor="middle" fill="var(--faint)" class="mono" font-size="12">1850</text><rect x="474" y="40" width="74" height="36" rx="4" fill="var(--bg)" stroke="var(--line2)" stroke-width="1"/><text x="511.0" y="62.5" text-anchor="middle" fill="var(--faint)" class="mono" font-size="12">2050</text><rect x="548" y="40" width="74" height="36" rx="4" fill="var(--bg)" stroke="var(--line2)" stroke-width="1"/><text x="585.0" y="62.5" text-anchor="middle" fill="var(--faint)" class="mono" font-size="12">2400</text><rect x="622" y="40" width="74" height="36" rx="4" fill="var(--bg)" stroke="var(--line2)" stroke-width="1"/><text x="659.0" y="62.5" text-anchor="middle" fill="var(--faint)" class="mono" font-size="12">3100</text><text x="67" y="32" text-anchor="middle" fill="var(--faint)" class="mono" font-size="11">0</text><text x="141" y="32" text-anchor="middle" fill="var(--faint)" class="mono" font-size="11">1</text><text x="215" y="32" text-anchor="middle" fill="var(--faint)" class="mono" font-size="11">2</text><text x="289" y="32" text-anchor="middle" fill="var(--faint)" class="mono" font-size="11">3</text><text x="363" y="32" text-anchor="middle" fill="var(--faint)" class="mono" font-size="11">4</text><text x="437" y="32" text-anchor="middle" fill="var(--faint)" class="mono" font-size="11">5</text><text x="511" y="32" text-anchor="middle" fill="var(--faint)" class="mono" font-size="11">6</text><text x="585" y="32" text-anchor="middle" fill="var(--faint)" class="mono" font-size="11">7</text><text x="659" y="32" text-anchor="middle" fill="var(--faint)" class="mono" font-size="11">8</text><text x="360" y="105" text-anchor="middle" fill="var(--err)" font-size="13">ordenar tudo arruma 8 posições que ninguém pediu; só a posição 4 interessa</text></svg></figure>
+</section>
+<section style="--c:var(--purple)"><div class="rot"><i>3</i>Por que quebra</div><h2>O pedido é um valor, não uma ordem</h2>
+<p>Ordenar responde a uma pergunta bem maior: onde fica cada elemento. A sua pergunta é só qual elemento ficaria na posição k. Uma separação do quick sort já diz de que lado do pivô está a resposta, e o outro lado pode ser esquecido.</p>
+</section>
+<section style="--c:var(--green)"><div class="rot"><i>4</i>O nome</div><h2>Seleção e quickselect</h2>
+<p>O problema de achar o <b>k-ésimo menor</b> elemento chama-se <b>seleção</b> (CORMEN et al., 2024, cap. 9). As posições contam a partir de 0: o mínimo é k = 0, o máximo é k = n - 1 e a mediana é k = n / 2. O <b>quickselect</b>, de Hoare (1961), usa a separação do quick sort e segue por um lado só.</p><div class="chave"><b>Ideia-chave:</b> depois de separar, o pivô está na posição final j. Se j = k, acabou. Se k &lt; j, siga à esquerda. Se k &gt; j, siga à direita (FEOFILOFF, 2009).</div>
+</section>
+<section style="--c:var(--teal)"><div class="rot"><i>5</i>Como se resolve</div><h2>Descartar um lado a cada separação</h2>
+<p>Cada peça tira parte do trabalho:</p><ul><li>a separação põe o pivô no lugar final e divide o vetor;</li><li>a comparação de k com j escolhe o lado e descarta o outro;</li><li>o laço <code>while</code> troca a recursão, porque só há um ramo para acompanhar, e usa memória O(1).</li></ul><figure><svg viewBox="0 0 720 190" role="img" aria-label="Três separações: o intervalo encolhe e o pivô da terceira é a mediana"><defs><marker id="aO" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--out)"/></marker><marker id="aB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--back)"/></marker><marker id="aE" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--err)"/></marker><marker id="aM" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--muted)"/></marker></defs><text x="10" y="32" text-anchor="start" fill="var(--ink)" font-size="12">1º pivô</text><rect x="110" y="10" width="60" height="34" rx="4" fill="var(--bg)" stroke="var(--line2)" stroke-width="1"/><text x="140.0" y="31.5" text-anchor="middle" fill="var(--faint)" class="mono" font-size="12">1200</text><rect x="170" y="10" width="60" height="34" rx="4" fill="var(--bg)" stroke="var(--line2)" stroke-width="1"/><text x="200.0" y="31.5" text-anchor="middle" fill="var(--faint)" class="mono" font-size="12">980</text><rect x="230" y="10" width="60" height="34" rx="4" fill="var(--subtle)" stroke="var(--out)" stroke-width="2"/><text x="260.0" y="31.5" text-anchor="middle" fill="var(--ink)" class="mono" font-size="12">1300</text><rect x="290" y="10" width="60" height="34" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="320.0" y="31.5" text-anchor="middle" fill="var(--ink)" class="mono" font-size="12">1850</text><rect x="350" y="10" width="60" height="34" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="380.0" y="31.5" text-anchor="middle" fill="var(--ink)" class="mono" font-size="12">1450</text><rect x="410" y="10" width="60" height="34" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="440.0" y="31.5" text-anchor="middle" fill="var(--ink)" class="mono" font-size="12">2050</text><rect x="470" y="10" width="60" height="34" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="500.0" y="31.5" text-anchor="middle" fill="var(--ink)" class="mono" font-size="12">3100</text><rect x="530" y="10" width="60" height="34" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="560.0" y="31.5" text-anchor="middle" fill="var(--ink)" class="mono" font-size="12">1600</text><rect x="590" y="10" width="60" height="34" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="620.0" y="31.5" text-anchor="middle" fill="var(--ink)" class="mono" font-size="12">2400</text><text x="660" y="32" text-anchor="start" fill="var(--muted)" font-size="11"></text><text x="10" y="86" text-anchor="start" fill="var(--ink)" font-size="12">2º pivô</text><rect x="110" y="64" width="60" height="34" rx="4" fill="var(--bg)" stroke="var(--line2)" stroke-width="1"/><text x="140.0" y="85.5" text-anchor="middle" fill="var(--faint)" class="mono" font-size="12">1200</text><rect x="170" y="64" width="60" height="34" rx="4" fill="var(--bg)" stroke="var(--line2)" stroke-width="1"/><text x="200.0" y="85.5" text-anchor="middle" fill="var(--faint)" class="mono" font-size="12">980</text><rect x="230" y="64" width="60" height="34" rx="4" fill="var(--bg)" stroke="var(--line2)" stroke-width="1"/><text x="260.0" y="85.5" text-anchor="middle" fill="var(--faint)" class="mono" font-size="12">1300</text><rect x="290" y="64" width="60" height="34" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="320.0" y="85.5" text-anchor="middle" fill="var(--ink)" class="mono" font-size="12">1850</text><rect x="350" y="64" width="60" height="34" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="380.0" y="85.5" text-anchor="middle" fill="var(--ink)" class="mono" font-size="12">1450</text><rect x="410" y="64" width="60" height="34" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="440.0" y="85.5" text-anchor="middle" fill="var(--ink)" class="mono" font-size="12">2050</text><rect x="470" y="64" width="60" height="34" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="500.0" y="85.5" text-anchor="middle" fill="var(--ink)" class="mono" font-size="12">1600</text><rect x="530" y="64" width="60" height="34" rx="4" fill="var(--subtle)" stroke="var(--out)" stroke-width="2"/><text x="560.0" y="85.5" text-anchor="middle" fill="var(--ink)" class="mono" font-size="12">2400</text><rect x="590" y="64" width="60" height="34" rx="4" fill="var(--bg)" stroke="var(--line2)" stroke-width="1"/><text x="620.0" y="85.5" text-anchor="middle" fill="var(--faint)" class="mono" font-size="12">3100</text><text x="660" y="86" text-anchor="start" fill="var(--muted)" font-size="11"></text><text x="10" y="140" text-anchor="start" fill="var(--ink)" font-size="12">3º pivô</text><rect x="110" y="118" width="60" height="34" rx="4" fill="var(--bg)" stroke="var(--line2)" stroke-width="1"/><text x="140.0" y="139.5" text-anchor="middle" fill="var(--faint)" class="mono" font-size="12">1200</text><rect x="170" y="118" width="60" height="34" rx="4" fill="var(--bg)" stroke="var(--line2)" stroke-width="1"/><text x="200.0" y="139.5" text-anchor="middle" fill="var(--faint)" class="mono" font-size="12">980</text><rect x="230" y="118" width="60" height="34" rx="4" fill="var(--bg)" stroke="var(--line2)" stroke-width="1"/><text x="260.0" y="139.5" text-anchor="middle" fill="var(--faint)" class="mono" font-size="12">1300</text><rect x="290" y="118" width="60" height="34" rx="4" fill="var(--bg)" stroke="var(--line2)" stroke-width="1"/><text x="320.0" y="139.5" text-anchor="middle" fill="var(--faint)" class="mono" font-size="12">1450</text><rect x="350" y="118" width="60" height="34" rx="4" fill="var(--subtle)" stroke="var(--back)" stroke-width="2.5"/><text x="380.0" y="139.5" text-anchor="middle" fill="var(--ink)" class="mono" font-size="12">1600</text><rect x="410" y="118" width="60" height="34" rx="4" fill="var(--bg)" stroke="var(--line2)" stroke-width="1"/><text x="440.0" y="139.5" text-anchor="middle" fill="var(--faint)" class="mono" font-size="12">2050</text><rect x="470" y="118" width="60" height="34" rx="4" fill="var(--bg)" stroke="var(--line2)" stroke-width="1"/><text x="500.0" y="139.5" text-anchor="middle" fill="var(--faint)" class="mono" font-size="12">1850</text><rect x="530" y="118" width="60" height="34" rx="4" fill="var(--bg)" stroke="var(--line2)" stroke-width="1"/><text x="560.0" y="139.5" text-anchor="middle" fill="var(--faint)" class="mono" font-size="12">2400</text><rect x="590" y="118" width="60" height="34" rx="4" fill="var(--bg)" stroke="var(--line2)" stroke-width="1"/><text x="620.0" y="139.5" text-anchor="middle" fill="var(--faint)" class="mono" font-size="12">3100</text><text x="660" y="140" text-anchor="start" fill="var(--muted)" font-size="11"></text><text x="360" y="176" text-anchor="middle" fill="var(--muted)" font-size="12">azul: pivô na posição j; cinza: descartado; areia: resposta (posição 4 = R$ 1600)</text></svg></figure><pre>#include &lt;stdio.h&gt;
+
+void troca(int *a, int *b) {
+    int aux = *a;
+    *a = *b;
+    *b = aux;
+}
+
+int separa(int v[], int p, int r) {
+    int pivo = v[r], j = p;
+    for (int k = p; k &lt; r; k++) {
+        if (v[k] &lt;= pivo) {
+            troca(&amp;v[j], &amp;v[k]);
+            j++;
+        }
+    }
+    troca(&amp;v[j], &amp;v[r]);
+    return j;
+}
+
+int quickselect(int v[], int n, int k) {
+    int p = 0, r = n - 1;
+    while (p &lt; r) {
+        int j = separa(v, p, r);
+        if (j == k) {
+            return v[j];
+        }
+        if (k &lt; j) {
+            r = j - 1;
+        } else {
+            p = j + 1;
+        }
+    }
+    return v[p];
+}
+
+int main(void) {
+    int alugueis[] = {1850, 1200, 2400, 980, 1450, 2050, 3100, 1600, 1300};
+    printf("mediana: R$ %d\n", quickselect(alugueis, 9, 9 / 2));
+    return 0;
+}
+// Saída: mediana: R$ 1600</pre><p>Com pivô perto do meio, o trabalho é n + n/2 + n/4 + ..., menos de 2n: O(n) em média. Com o pivô sempre num extremo, como num vetor já ordenado com o pivô no fim, o custo sobe para O(n²). Sortear o pivô (<code>RANDOMIZED-SELECT</code>) dá O(n) esperado para qualquer entrada, e a mediana das medianas dá O(n) no pior caso (BLUM et al., 1973). O quickselect <b>muda a ordem do vetor</b>: passe uma cópia se precisar da original.</p>
+</section>
+
+<section style="--c:var(--purple)"><div class="rot"><i>T</i>Termos</div>
+<dl class="termos"><dt>seleção</dt><dd>problema de achar o k-ésimo menor elemento de um vetor.</dd>
+<dt>k-ésimo menor</dt><dd>o elemento que ficaria na posição k se o vetor estivesse ordenado, com k contado a partir de 0. <span class="evite">Evite: "k-ésimo" sem dizer se conta de 0 ou de 1.</span></dd>
+<dt>mediana</dt><dd>o valor do meio da lista em ordem, k = n / 2. <span class="evite">Evite: "média" (é outra conta).</span></dd>
+<dt>quickselect</dt><dd>seleção que usa a separação do quick sort e segue só pelo lado onde está o k.</dd>
+<dt>pivô</dt><dd>o elemento que a separação coloca na posição final j.</dd>
+<dt>recursão de cauda</dt><dd>chamada recursiva como último passo; o gcc com -O2 costuma trocar por laço.</dd>
+</dl></section>
+
+<section style="--c:var(--amber)"><div class="rot"><i>?</i>Confira</div>
+<div class="check"><p>Qual o 3º menor elemento de {9, 2, 7, 4, 5} e qual k o quickselect usa?</p>
+<button>O 4, com k = 3</button><button data-certo>O 5, com k = 2</button><button>O 7, com k = 3</button>
+<div class="porque">Ordenado, o vetor é 2 4 5 7 9, e o 5 está na posição 2, contando a partir de 0. O k é 2.</div></div>
+<div class="check"><p>Qual k dá a mediana de um vetor de 1001 elementos?</p>
+<button>k = 501</button><button data-certo>k = 500</button><button>k = 1001</button>
+<div class="porque">É k = 500, ou seja, n / 2. Na posição 500 há 500 elementos antes e 500 depois.</div></div>
+<div class="check"><p>O quickselect com pivô no fim busca o mínimo (k = 0) num vetor de 1000 elementos já ordenado. Quantas comparações, aproximadamente?</p>
+<button>Cerca de 1000</button><button>Cerca de 10 mil</button><button data-certo>Cerca de 500 mil</button>
+<div class="porque">999 + 998 + ... + 1 = 499.500. O pivô é sempre o maior, e cada separação descarta só um elemento: pior caso O(n²).</div></div>
+</section>
+
+<section style="--c:var(--sandc)"><div class="rot"><i>F</i>Fontes</div>
+<ul class="fontes"><li class="proxima">CORMEN et al., 2024, cap. 9.</li><li>HOARE, 1961.</li><li>FEOFILOFF, 2009.</li><li>BLUM et al., 1973.</li><li>SEDGEWICK, 1998, cap. 7.</li></ul></section>
+</main>
+<script src="aula.js"></script>
+</body>
+</html>

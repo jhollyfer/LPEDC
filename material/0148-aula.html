@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>0148 · Union-find: conjuntos disjuntos · Aula</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Oxanium:wght@600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="aula.css">
+</head>
+<body>
+<main>
+<nav class="volta"><a href="../index.html#conteudo/22-arvores-avancadas#0148--union-find-conjuntos-disjuntos">← Assunto 0148 no guia</a></nav>
+<h1>Union-find: quem está no mesmo grupo</h1>
+<p class="promessa">Você vai saber juntar grupos e responder "mesmo grupo?" quase em tempo constante.</p>
+
+<figure><svg viewBox="0 0 720 130" role="img" aria-label="Mapa: amizades, grupos, vetor pai, acha e une, mesmo sorteio"><defs><marker id="m-out-1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--out)"/></marker><marker id="m-back-1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--back)"/></marker><marker id="m-err-1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--err)"/></marker><marker id="m-ink-1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker><marker id="m-ok-1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--ok)"/></marker></defs><rect x="10" y="40" width="100" height="50" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="60.0" y="62" text-anchor="middle">Amizades</text><text x="60.0" y="78" text-anchor="middle">chegando</text><line x1="110" y1="65" x2="140" y2="65" stroke="var(--out)" stroke-width="2" marker-end="url(#m-out-1)"/><rect x="140" y="40" width="100" height="50" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="190.0" y="62" text-anchor="middle">Grupos</text><text x="190.0" y="78" text-anchor="middle">disjuntos</text><line x1="240" y1="65" x2="270" y2="65" stroke="var(--out)" stroke-width="2" marker-end="url(#m-out-1)"/><rect x="270" y="40" width="170" height="50" rx="4" fill="var(--subtle)" stroke="var(--out)" stroke-width="3"/><text x="355.0" y="62" text-anchor="middle">Floresta no</text><text x="355.0" y="78" text-anchor="middle">vetor pai[]</text><line x1="440" y1="65" x2="470" y2="65" stroke="var(--out)" stroke-width="2" marker-end="url(#m-out-1)"/><rect x="470" y="40" width="110" height="50" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="525.0" y="70" text-anchor="middle">acha e une</text><line x1="580" y1="65" x2="610" y2="65" stroke="var(--back)" stroke-width="2" marker-end="url(#m-back-1)"/><rect x="610" y="40" width="100" height="50" rx="4" fill="var(--sand-bg)" stroke="var(--sand-line)" stroke-width="1.2"/><text x="660.0" y="62" text-anchor="middle">Mesmo</text><text x="660.0" y="78" text-anchor="middle">sorteio?</text></svg></figure>
+
+<section style="--c:var(--blue)"><div class="rot"><i>1</i>Cenário</div><h2>Amigo secreto da turma</h2>
+<p>Numa turma, quem se conhece cai no mesmo sorteio de amigo secreto, mesmo que seja só "amigo de amigo". As amizades chegam aos poucos, uma por vez. A qualquer momento alguém pergunta: "Ana e Duda caem no mesmo sorteio?". Você precisa responder rápido e continuar aceitando amizades novas.</p>
+</section>
+
+<section style="--c:var(--amber)"><div class="rot"><i>2</i>O que quebra</div><h2>Reescrever o número do grupo</h2>
+<p>Você guarda um número de grupo por pessoa, num vetor <code>grupo[8]</code>. A turma tem Ana (0), Beto (1), Caio (2), Duda (3), Edu (4), Fia (5), Gui (6) e Hugo (7). Ana e Beto se conhecem: <code>grupo[1] = 0</code>. Caio e Duda se conhecem: <code>grupo[3] = 2</code>. Agora Beto conhece Duda, e os dois grupos viram um. Você precisa varrer o vetor e trocar o número de todo o grupo de Caio e Duda:</p><figure><svg viewBox="0 0 720 130" role="img" aria-label="Vetor grupo antes e depois de unir Beto e Duda: duas posições mudam"><defs><marker id="m-out-2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--out)"/></marker><marker id="m-back-2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--back)"/></marker><marker id="m-err-2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--err)"/></marker><marker id="m-ink-2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker><marker id="m-ok-2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--ok)"/></marker></defs><rect x="30" y="20" width="44" height="34" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="52.0" y="42" text-anchor="middle" class="mono">0</text><rect x="82" y="20" width="44" height="34" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="104.0" y="42" text-anchor="middle" class="mono">0</text><rect x="134" y="20" width="44" height="34" rx="4" fill="var(--err-bg)" stroke="var(--err)" stroke-width="1.2"/><text x="156.0" y="42" text-anchor="middle" class="mono">2</text><rect x="186" y="20" width="44" height="34" rx="4" fill="var(--err-bg)" stroke="var(--err)" stroke-width="1.2"/><text x="208.0" y="42" text-anchor="middle" class="mono">2</text><rect x="238" y="20" width="44" height="34" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="260.0" y="42" text-anchor="middle" class="mono">4</text><rect x="290" y="20" width="44" height="34" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="312.0" y="42" text-anchor="middle" class="mono">5</text><rect x="342" y="20" width="44" height="34" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="364.0" y="42" text-anchor="middle" class="mono">6</text><rect x="394" y="20" width="44" height="34" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="416.0" y="42" text-anchor="middle" class="mono">7</text><text x="470" y="42" text-anchor="start" fill="var(--muted)">antes</text><text x="470" y="107" text-anchor="start" fill="var(--muted)">depois</text><rect x="30" y="85" width="44" height="34" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="52.0" y="106" text-anchor="middle" class="mono">0</text><rect x="82" y="85" width="44" height="34" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="104.0" y="106" text-anchor="middle" class="mono">0</text><rect x="134" y="85" width="44" height="34" rx="4" fill="var(--ok-bg)" stroke="var(--ok)" stroke-width="1.2"/><text x="156.0" y="106" text-anchor="middle" class="mono">0</text><rect x="186" y="85" width="44" height="34" rx="4" fill="var(--ok-bg)" stroke="var(--ok)" stroke-width="1.2"/><text x="208.0" y="106" text-anchor="middle" class="mono">0</text><rect x="238" y="85" width="44" height="34" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="260.0" y="106" text-anchor="middle" class="mono">4</text><rect x="290" y="85" width="44" height="34" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="312.0" y="106" text-anchor="middle" class="mono">5</text><rect x="342" y="85" width="44" height="34" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="364.0" y="106" text-anchor="middle" class="mono">6</text><rect x="394" y="85" width="44" height="34" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="416.0" y="106" text-anchor="middle" class="mono">7</text><text x="600" y="75" text-anchor="middle" fill="var(--muted)">duas escritas, mas varreu as 8</text></svg></figure><p>Com 8 pessoas, a varredura é curta. Com 1 milhão de pessoas e 1 milhão de amizades, cada união pode varrer até 1 milhão de posições. Isso dá até 10<sup>12</sup> passos.</p>
+</section>
+
+<section style="--c:var(--purple)"><div class="rot"><i>3</i>Por que quebra</div><h2>O número está escrito em cada pessoa</h2>
+<p>O nome do grupo fica copiado em cada membro. Juntar dois grupos obriga a reescrever essa cópia em todos os membros de um deles. Responder "mesmo sorteio?" é rápido, mas unir é lento. Falta um lugar único onde o grupo guarde a identidade dele.</p>
+</section>
+
+<section style="--c:var(--green)"><div class="rot"><i>4</i>O nome</div><h2>Conjuntos disjuntos e union-find</h2>
+<p><b>Conjuntos disjuntos</b> são grupos de elementos que não se misturam: cada elemento está em exatamente um grupo (CORMEN et al., 2024, cap. 19). Cada grupo tem um <b>representante</b>, um elemento que responde por ele. A operação <b>acha(x)</b> devolve o representante do grupo de x. A operação <b>une(a, b)</b> junta os grupos de a e de b. Dois elementos estão no mesmo grupo se <code>acha</code> devolve o mesmo representante para os dois. O <b>union-find</b> guarda cada grupo como uma árvore, no vetor <code>pai[]</code>: a raiz aponta para si mesma e é o representante (SEDGEWICK; WAYNE, 2011).</p>
+<div class="chave"><b>Ideia-chave:</b> a identidade do grupo fica só na raiz. Unir dois grupos muda uma posição do vetor, a de uma raiz.</div>
+</section>
+
+<section style="--c:var(--teal)"><div class="rot"><i>5</i>Como se resolve</div><h2>Duas técnicas mantêm a árvore baixa</h2>
+<p>Se <code>une</code> sempre pendura a primeira raiz embaixo da segunda, a árvore vira fila e <code>acha</code> custa O(n). A <b>união por tamanho</b> pendura a raiz do grupo menor na raiz do maior, e nenhum elemento desce mais que log₂ n níveis (LINTZMAYER; MOTA, 2023). A <b>compressão de caminho</b> faz cada nó do caminho apontar direto para a raiz, e a próxima consulta dá um passo só. Juntas, m operações custam O(m · α(n)), e α não passa de 4 na prática (TARJAN, 1975).</p><figure><svg viewBox="0 0 720 190" role="img" aria-label="Floresta com duas árvores: raiz 0 com 1, 2 e 3, e raiz 4 com 5, 6 e 7"><defs><marker id="m-out-3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--out)"/></marker><marker id="m-back-3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--back)"/></marker><marker id="m-err-3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--err)"/></marker><marker id="m-ink-3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker><marker id="m-ok-3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--ok)"/></marker></defs><line x1="180" y1="58" x2="130" y2="98" stroke="var(--muted)" stroke-width="1.5"/><line x1="180" y1="58" x2="230" y2="98" stroke="var(--muted)" stroke-width="1.5"/><line x1="230" y1="138" x2="230" y2="152" stroke="var(--muted)" stroke-width="1.5"/><line x1="530" y1="58" x2="480" y2="98" stroke="var(--muted)" stroke-width="1.5"/><line x1="530" y1="58" x2="580" y2="98" stroke="var(--muted)" stroke-width="1.5"/><line x1="580" y1="138" x2="580" y2="152" stroke="var(--muted)" stroke-width="1.5"/><rect x="158" y="24" width="44" height="34" rx="4" fill="var(--sand-bg)" stroke="var(--sand-line)" stroke-width="1.2"/><text x="180.0" y="46" text-anchor="middle" class="mono">0</text><rect x="108" y="98" width="44" height="34" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="130.0" y="120" text-anchor="middle" class="mono">1</text><rect x="208" y="98" width="44" height="34" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="230.0" y="120" text-anchor="middle" class="mono">2</text><rect x="208" y="152" width="44" height="34" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="230.0" y="174" text-anchor="middle" class="mono">3</text><rect x="508" y="24" width="44" height="34" rx="4" fill="var(--sand-bg)" stroke="var(--sand-line)" stroke-width="1.2"/><text x="530.0" y="46" text-anchor="middle" class="mono">4</text><rect x="458" y="98" width="44" height="34" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="480.0" y="120" text-anchor="middle" class="mono">5</text><rect x="558" y="98" width="44" height="34" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="580.0" y="120" text-anchor="middle" class="mono">6</text><rect x="558" y="152" width="44" height="34" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="580.0" y="174" text-anchor="middle" class="mono">7</text><text x="130" y="38" text-anchor="end" fill="var(--muted)">raiz</text><text x="270" y="175" text-anchor="start" fill="var(--muted)">Duda: 2 passos</text><text x="620" y="175" text-anchor="start" fill="var(--muted)">Hugo: 2 passos</text></svg></figure><p>No vetor, essa floresta é <code>pai = 0 0 0 2 4 4 4 6</code>. Depois de <code>acha(3)</code> e <code>acha(7)</code>, o 3 e o 7 apontam direto para as raízes.</p><pre>#include &lt;stdio.h&gt;
+
+#define N 8
+
+static int pai[N], tam[N];
+
+static int acha(int x) {
+    int raiz = x;
+    while (pai[raiz] != raiz) raiz = pai[raiz]; // sobe até a raiz
+    while (pai[x] != raiz) {                    // compressão de caminho
+        int prox = pai[x];
+        pai[x] = raiz;
+        x = prox;
+    }
+    return raiz;
+}
+
+static void une(int a, int b) {
+    int ra = acha(a), rb = acha(b);
+    if (ra == rb) return; // já estavam juntos
+    if (tam[ra] &lt; tam[rb]) { int t = ra; ra = rb; rb = t; }
+    pai[rb] = ra;         // a raiz do menor vira filha da raiz do maior
+    tam[ra] += tam[rb];
+}
+
+static void mostra(void) {
+    printf(&quot;pai:&quot;);
+    for (int i = 0; i &lt; N; i++) printf(&quot; %d&quot;, pai[i]);
+    printf(&quot;\n&quot;);
+}
+
+int main(void) {
+    for (int i = 0; i &lt; N; i++) { pai[i] = i; tam[i] = 1; }
+    int am[][2] = {{0, 1}, {2, 3}, {4, 5}, {1, 3}, {6, 7}, {5, 7}};
+    for (int i = 0; i &lt; 6; i++) une(am[i][0], am[i][1]);
+    mostra();          // pai: 0 0 0 2 4 4 4 6
+    acha(3);
+    acha(7);
+    mostra();          // pai: 0 0 0 0 4 4 4 4
+    return 0;
+}</pre>
+</section>
+
+<section style="--c:var(--purple)"><div class="rot"><i>T</i>Termos</div>
+<dl class="termos"><dt>conjuntos disjuntos</dt><dd>grupos de elementos em que cada elemento pertence a exatamente um grupo.</dd>
+<dt>representante</dt><dd>elemento que responde pelo grupo inteiro; no vetor, é a raiz.</dd>
+<dt><code>acha(x)</code></dt><dd>devolve o representante do grupo de x. <span class="evite">Evite: "find" solto, sem dizer o que devolve.</span></dd>
+<dt><code>une(a, b)</code></dt><dd>junta o grupo de a com o grupo de b num só.</dd>
+<dt>união por tamanho</dt><dd>põe a raiz do grupo menor embaixo da raiz do maior.</dd>
+<dt>compressão de caminho</dt><dd>faz cada nó do caminho de <code>acha</code> apontar direto para a raiz.</dd>
+<dt>α(n)</dt><dd>inverso da função de Ackermann; não passa de 4 para nenhum n que caiba num computador.</dd>
+</dl></section>
+
+<section style="--c:var(--amber)"><div class="rot"><i>?</i>Confira</div>
+<div class="check"><p>1. Elementos 0 a 3. Chamam-se <code>une(0, 1)</code>, <code>une(2, 3)</code> e <code>une(3, 1)</code>. No empate de tamanhos, a raiz de <code>a</code> continua raiz. Qual é a raiz do grupo no fim?</p>
+<button>0</button><button data-certo>2</button><button>3</button>
+<div class="porque">As duas primeiras uniões dão grupos de 2, com raízes 0 e 2. Na terceira, <code>a</code> é 3, e <code>acha(3)</code> é 2. A raiz 2 fica, e <code>pai[0] = 2</code>.</div></div>
+<div class="check"><p>2. No mesmo caso, o teste <code>pai[1] == pai[3]</code> acusa grupos diferentes. Está certo?</p>
+<button>sim, <code>pai[1]</code> é 0 e <code>pai[3]</code> é 2</button><button data-certo>não, o teste certo é <code>acha(1) == acha(3)</code>, que dá 2 nos dois</button><button>sim, só <code>pai[x]</code> importa</button>
+<div class="porque">O 1 e o 3 estão no mesmo grupo, mas o pai direto de cada um não é a raiz. O representante só aparece quando se sobe até a raiz.</div></div>
+<div class="check"><p>3. Um grupo de 5 elementos se une a um de 3. Quem fica como raiz, e quanto vale <code>tam</code> nela?</p>
+<button data-certo>a raiz do grupo de 5, com <code>tam = 8</code></button><button>a raiz do grupo de 3, com <code>tam = 8</code></button><button>a raiz do grupo de 5, com <code>tam = 5</code></button>
+<div class="porque">A raiz do grupo menor vai para baixo. O <code>tam</code> da raiz que fica soma os dois, 5 + 3, e só o <code>tam</code> da raiz vale.</div></div>
+<div class="check"><p>4. Numa cadeia <code>pai[3] = 2</code>, <code>pai[2] = 1</code>, <code>pai[1] = 0</code> e <code>pai[0] = 0</code>, quem é <code>pai[2]</code> depois de <code>acha(3)</code>?</p>
+<button>1</button><button data-certo>0</button><button>2</button>
+<div class="porque">A compressão faz todo nó do caminho apontar direto para a raiz. O 3 e o 2 passam a apontar para 0, e o 1 já apontava.</div></div>
+</section>
+
+<section style="--c:var(--sandc)"><div class="rot"><i>F</i>Fontes</div>
+<ul class="fontes"><li class="proxima">CORMEN et al., 2024, cap. 19.</li><li>SEDGEWICK; WAYNE, 2011, union-find.</li><li>LINTZMAYER; MOTA, 2023.</li><li>TARJAN, 1975.</li></ul></section>
+</main>
+<script src="aula.js"></script>
+</body>
+</html>

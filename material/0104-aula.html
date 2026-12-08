@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>0104 · Juntando tudo · Aula</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Oxanium:wght@600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="aula.css">
+</head>
+<body>
+<main>
+<nav class="volta"><a href="../index.html#conteudo/14-arvores#0104--juntando-tudo">← Assunto 0104 no guia</a></nav>
+<h1>BST e heap juntos: cada um no que faz bem</h1>
+<p class="promessa">Você vai usar a BST para achar por matrícula e o heap para achar os maiores, sem estragar nenhuma das duas.</p>
+
+<figure><svg viewBox="0 0 720 110" role="img" aria-label="A BST guarda registros por matrícula, uma cópia em vetor alimenta um heap por treinos e o pódio tira os três maiores"><defs><marker id="m7l" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--line2)"/></marker><marker id="m7o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--out)"/></marker><marker id="m7b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--back)"/></marker><marker id="m7e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--err)"/></marker><marker id="m7g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--ok)"/></marker></defs><rect x="10" y="35" width="120" height="50" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="70.0" y="56.5" text-anchor="middle" font-size="13" fill="var(--ink)">Matrícula:</text><text x="70.0" y="72.5" text-anchor="middle" font-size="13" fill="var(--ink)">BST</text><rect x="155" y="35" width="120" height="50" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="215.0" y="56.5" text-anchor="middle" font-size="13" fill="var(--ink)">Registro</text><text x="215.0" y="72.5" text-anchor="middle" font-size="13" fill="var(--ink)">(Aluno)</text><rect x="300" y="35" width="120" height="50" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="360.0" y="56.5" text-anchor="middle" font-size="13" fill="var(--ink)">Cópia em</text><text x="360.0" y="72.5" text-anchor="middle" font-size="13" fill="var(--ink)">vetor</text><rect x="445" y="35" width="120" height="50" rx="4" fill="var(--subtle)" stroke="var(--out)" stroke-width="3"/><text x="505.0" y="56.5" text-anchor="middle" font-size="13" fill="var(--ink)">Heap por</text><text x="505.0" y="72.5" text-anchor="middle" font-size="13" fill="var(--ink)">treinos</text><rect x="590" y="35" width="120" height="50" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="650.0" y="56.5" text-anchor="middle" font-size="13" fill="var(--ink)">Pódio:</text><text x="650.0" y="72.5" text-anchor="middle" font-size="13" fill="var(--ink)">3 saídas</text><line x1="130" y1="60" x2="155" y2="60" stroke="var(--out)" stroke-width="2" marker-end="url(#m7o)"/><line x1="275" y1="60" x2="300" y2="60" stroke="var(--out)" stroke-width="2" marker-end="url(#m7o)"/><line x1="420" y1="60" x2="445" y2="60" stroke="var(--out)" stroke-width="2" marker-end="url(#m7o)"/><line x1="565" y1="60" x2="590" y2="60" stroke="var(--back)" stroke-width="2" marker-end="url(#m7b)"/></svg></figure>
+<section style="--c:var(--blue)"><div class="rot"><i>1</i>Cenário</div><h2>O cadastro da academia</h2>
+<p>A academia quer largar a planilha. O sistema precisa achar um aluno pela matrícula, cadastrar, cancelar e, no fim do mês, mostrar o pódio de quem mais treinou. São sete alunos: Davi (4 treinos), Bruno (8), Eva (20), Ana (12), Fabio (9), Carla (15) e Gil (11).</p>
+</section>
+<section style="--c:var(--amber)"><div class="rot"><i>2</i>O que quebra</div><h2>A BST sozinha não acha o pódio</h2>
+<p>A árvore está ordenada pela matrícula, então achar, cadastrar e cancelar custam O(altura). Para o pódio, porém, a ordem dos treinos não ajuda: Eva, Carla e Ana estão espalhadas. Você teria de olhar todos os alunos. Reordenar a árvore pelos treinos resolve o pódio, mas a catraca para de achar pela matrícula.</p><figure><svg viewBox="0 0 720 145" role="img" aria-label="Alunos ordenados por matrícula: os três maiores treinos (Eva, Carla, Ana) estão espalhados"><defs><marker id="m8l" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--line2)"/></marker><marker id="m8o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--out)"/></marker><marker id="m8b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--back)"/></marker><marker id="m8e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--err)"/></marker><marker id="m8g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--ok)"/></marker></defs><text x="10" y="18" text-anchor="start" font-size="12" fill="var(--ink)">Ordenada por matrícula (chave), o pódio fica espalhado:</text><rect x="10" y="28" width="98" height="44" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="59.0" y="46.5" text-anchor="middle" font-size="13" fill="var(--ink)">20 Davi</text><text x="59.0" y="62.5" text-anchor="middle" font-size="13" fill="var(--ink)">4</text><rect x="108" y="28" width="98" height="44" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="157.0" y="46.5" text-anchor="middle" font-size="13" fill="var(--ink)">30 Bruno</text><text x="157.0" y="62.5" text-anchor="middle" font-size="13" fill="var(--ink)">8</text><rect x="206" y="28" width="98" height="44" rx="4" fill="var(--subtle)" stroke="var(--out)" stroke-width="3"/><text x="255.0" y="46.5" text-anchor="middle" font-size="13" fill="var(--ink)">40 Eva</text><text x="255.0" y="62.5" text-anchor="middle" font-size="13" fill="var(--ink)">20</text><rect x="304" y="28" width="98" height="44" rx="4" fill="var(--subtle)" stroke="var(--out)" stroke-width="3"/><text x="353.0" y="46.5" text-anchor="middle" font-size="13" fill="var(--ink)">50 Ana</text><text x="353.0" y="62.5" text-anchor="middle" font-size="13" fill="var(--ink)">12</text><rect x="402" y="28" width="98" height="44" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="451.0" y="46.5" text-anchor="middle" font-size="13" fill="var(--ink)">60 Fabio</text><text x="451.0" y="62.5" text-anchor="middle" font-size="13" fill="var(--ink)">9</text><rect x="500" y="28" width="98" height="44" rx="4" fill="var(--subtle)" stroke="var(--out)" stroke-width="3"/><text x="549.0" y="46.5" text-anchor="middle" font-size="13" fill="var(--ink)">70 Carla</text><text x="549.0" y="62.5" text-anchor="middle" font-size="13" fill="var(--ink)">15</text><rect x="598" y="28" width="98" height="44" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="647.0" y="46.5" text-anchor="middle" font-size="13" fill="var(--ink)">80 Gil</text><text x="647.0" y="62.5" text-anchor="middle" font-size="13" fill="var(--ink)">11</text><text x="10" y="100" text-anchor="start" font-size="12" fill="var(--err)">Para achar os 3 maiores treinos, a BST não ajuda: olha todos os 7 alunos.</text><text x="10" y="126" text-anchor="start" font-size="12" fill="var(--err)">Se você reordenar a árvore por treinos, a catraca deixa de achar a matrícula.</text></svg></figure>
+</section>
+<section style="--c:var(--purple)"><div class="rot"><i>3</i>Por que quebra</div><h2>Cada estrutura tem uma única ordem</h2>
+<p>Uma árvore só pode obedecer a uma regra de ordem por vez: a da chave. O heap obedece a outra regra, a do maior no topo. Nenhuma das duas serve o pedido da outra, e forçar uma a servir quebra o que ela já fazia bem.</p>
+</section>
+<section style="--c:var(--green)"><div class="rot"><i>4</i>O nome</div><h2>Registro, chave e cópia</h2>
+<p>Cada nó agora guarda um <b>registro</b>, uma <code>struct</code> com matrícula, nome e treinos (KERNIGHAN; RITCHIE, 1989, seção 6.5). A <b>chave</b> é o campo que decide a posição na árvore, aqui a matrícula. Nunca mude a chave por um ponteiro que aponta para dentro do nó (CELES; RANGEL, 2002).</p><div class="chave"><b>Ideia-chave:</b> para um critério novo, não reordene a estrutura que já existe. Copie os dados e monte a estrutura certa sobre a cópia.</div>
+</section>
+<section style="--c:var(--teal)"><div class="rot"><i>5</i>Como se resolve</div><h2>Usar as duas, uma em cada pedido</h2>
+<p>A BST continua responsável pela matrícula. Para o pódio, um percurso em ordem copia os alunos para um vetor, e a fase 1 do heapsort monta um heap pelos treinos em O(n). Tirar o máximo 3 vezes custa 3 descidas de O(log n). Você não ordena o vetor inteiro, e a BST fica intacta (TENENBAUM; LANGSAM; AUGENSTEIN, 1995, cap. 6). Se o registro fosse grande, o heap guardaria ponteiros para os registros, e as trocas moveriam só 8 bytes.</p><figure><svg viewBox="0 0 720 150" role="img" aria-label="A BST de matrículas é copiada em ordem para um vetor, o vetor vira heap pelos treinos e três saídas formam o pódio"><defs><marker id="m9l" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--line2)"/></marker><marker id="m9o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--out)"/></marker><marker id="m9b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--back)"/></marker><marker id="m9e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--err)"/></marker><marker id="m9g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--ok)"/></marker></defs><rect x="10" y="40" width="150" height="56" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="85.0" y="64.5" text-anchor="middle" font-size="13" fill="var(--ink)">BST por matrícula</text><text x="85.0" y="80.5" text-anchor="middle" font-size="13" fill="var(--ink)">7 alunos</text><rect x="205" y="40" width="140" height="56" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="275.0" y="64.5" text-anchor="middle" font-size="13" fill="var(--ink)">em ordem:</text><text x="275.0" y="80.5" text-anchor="middle" font-size="13" fill="var(--ink)">cópia no vetor</text><rect x="390" y="40" width="140" height="56" rx="4" fill="var(--subtle)" stroke="var(--out)" stroke-width="3"/><text x="460.0" y="64.5" text-anchor="middle" font-size="13" fill="var(--ink)">heap de máximo</text><text x="460.0" y="80.5" text-anchor="middle" font-size="13" fill="var(--ink)">pelos treinos</text><rect x="575" y="40" width="135" height="56" rx="4" fill="var(--sand-bg)" stroke="var(--back)" stroke-width="2.5"/><text x="642.5" y="56.5" text-anchor="middle" font-size="12" fill="var(--ink)">1º Eva (20)</text><text x="642.5" y="72.5" text-anchor="middle" font-size="12" fill="var(--ink)">2º Carla (15)</text><text x="642.5" y="88.5" text-anchor="middle" font-size="12" fill="var(--ink)">3º Ana (12)</text><line x1="160" y1="68" x2="205" y2="68" stroke="var(--out)" stroke-width="2" marker-end="url(#m9o)"/><line x1="345" y1="68" x2="390" y2="68" stroke="var(--out)" stroke-width="2" marker-end="url(#m9o)"/><line x1="530" y1="68" x2="575" y2="68" stroke="var(--back)" stroke-width="2" marker-end="url(#m9b)"/><text x="85" y="125" text-anchor="middle" font-size="12" fill="var(--ok)">continua intacta</text><text x="275" y="125" text-anchor="middle" font-size="12" fill="var(--ink)">O(n)</text><text x="460" y="125" text-anchor="middle" font-size="12" fill="var(--ink)">O(n) + 3 · O(log n)</text></svg></figure><pre><code>#include &lt;stdio.h&gt;
+
+typedef struct {
+    int matricula;
+    char nome[12];
+    int treinos;
+} Aluno;
+
+typedef struct No {
+    Aluno a;
+    struct No *esq, *dir;
+} No;
+
+No *insere(No *r, Aluno a);   // BST pela matrícula (assunto 0099)
+
+int para_vetor(const No *r, Aluno v[], int n) { // em ordem: copia
+    if (r == NULL) return n;
+    n = para_vetor(r-&gt;esq, v, n);
+    v[n++] = r-&gt;a;
+    return para_vetor(r-&gt;dir, v, n);
+}
+
+void desce(Aluno v[], int n, int i) { // heap pelos treinos
+    while (2 * i + 1 &lt; n) {
+        int f = 2 * i + 1;
+        if (f + 1 &lt; n &amp;&amp; v[f + 1].treinos &gt; v[f].treinos) f++;
+        if (v[i].treinos &gt;= v[f].treinos) break;
+        Aluno t = v[i]; v[i] = v[f]; v[f] = t;
+        i = f;
+    }
+}
+
+void podio(const No *r, int k) {
+    Aluno v[16];
+    int n = para_vetor(r, v, 0);                 // a árvore não muda
+    for (int i = n / 2 - 1; i &gt;= 0; i--) desce(v, n, i);
+    for (int pos = 1; pos &lt;= k &amp;&amp; n &gt; 0; pos++) {
+        printf("%dº %s (%d)\n", pos, v[0].nome, v[0].treinos);
+        v[0] = v[--n];
+        desce(v, n, 0);
+    }
+}</code></pre><p>As funções da BST (<code>insere</code>, busca, remoção) são as dos assuntos 0099 e 0100, comparando <code>r->a.matricula</code> onde antes comparavam <code>r->chave</code>.</p>
+</section>
+<section style="--c:var(--purple)"><div class="rot"><i>T</i>Termos</div>
+<dl class="termos"><dt>registro</dt><dd><code>struct</code> que agrupa os campos de uma entidade, como matrícula, nome e treinos.</dd><dt>chave</dt><dd>campo do registro que decide a posição na árvore.</dd><dt>ponteiro para registro</dt><dd>endereço de um registro dentro do nó; vale até a próxima remoção.</dd><dt>k maiores</dt><dd>os k itens de maior valor; saem de um heap em O(n) + k · O(log n), sem ordenar tudo.</dd></dl></section>
+<section style="--c:var(--amber)"><div class="rot"><i>?</i>Confira</div>
+<div class="check"><p>1. Entre 1 milhão de alunos, o pódio pede os 3 que mais treinaram. Qual estratégia custa menos?</p>
+<button data-certo>copiar, montar o heap em O(n) e tirar 3 vezes</button><button>ordenar tudo por treinos antes</button><button>olhar a BST em ordem de matrícula</button>
+<div class="porque">O heap custa O(n) mais 3 descidas de cerca de 20 trocas. Ordenar tudo custaria O(n log n), e os k maiores não pedem isso.</div></div>
+<div class="check"><p>2. Você guarda o ponteiro de <code>cad_busca</code> do aluno 60, remove o aluno 30 e só depois altera o aluno pelo ponteiro. Qual o risco?</p>
+<button>nenhum, o ponteiro nunca muda</button><button data-certo>a remoção pode liberar o nó ou copiar outro aluno por cima dele</button><button>a árvore fica mais alta</button>
+<div class="porque">A remoção com dois filhos copia o sucessor sobre o nó. O ponteiro passa a apontar para outro aluno ou para memória devolvida.</div></div>
+<div class="check"><p>3. Um trecho do programa faz <code>a->matricula = 99;</code> num nó da BST. O que acontece com as buscas?</p>
+<button>o 99 passa a ser achado normalmente</button><button data-certo>a busca pelo 99 não acha, porque o nó está no lugar da matrícula antiga</button><button>nada muda</button>
+<div class="porque">O nó continua no lugar que a matrícula antiga lhe deu. A busca pelo 99 desce por outro caminho e devolve "não achou".</div></div>
+</section>
+<section style="--c:var(--sandc)"><div class="rot"><i>F</i>Fontes</div>
+<ul class="fontes"><li class="proxima">CORMEN et al., 2024, caps. 6 e 12.</li><li>KERNIGHAN; RITCHIE, 1989, seção 6.5.</li><li>CELES; RANGEL, 2002.</li><li>TENENBAUM; LANGSAM; AUGENSTEIN, 1995, cap. 6.</li></ul></section>
+</main>
+<script src="aula.js"></script>
+</body>
+</html>

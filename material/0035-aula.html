@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>0035 · Pré-processador: macros e #ifdef · Aula</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Oxanium:wght@600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="aula.css">
+</head>
+<body>
+<main>
+<nav class="volta"><a href="../index.html#conteudo/04-funcoes#0035--pré-processador-macros-e-ifdef">← Assunto 0035 no guia</a></nav>
+<h1>Pré-processador: troca de texto antes de compilar</h1>
+<p class="promessa">Você vai expandir uma macro à mão, dizer por que precisa de parênteses e usar <code>#ifdef</code> para ligar e desligar trechos.</p>
+<figure><svg viewBox="0 0 720 140" role="img" aria-label="Onde o pré-processador vive: ele roda antes do compilador e troca o texto"><defs><marker id="aout" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--out)"/></marker><marker id="aback" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--back)"/></marker><marker id="aerr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--err)"/></marker></defs><rect x="20" y="40" width="120" height="60" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="80.0" y="67.0" text-anchor="middle" fill="var(--ink)">código .c</text><text x="80.0" y="84.0" text-anchor="middle" fill="var(--muted)" font-size="12" class="mono">#define, #include</text><line x1="140" y1="70" x2="185" y2="70" stroke="var(--out)" stroke-width="2" marker-end="url(#aout)"/><rect x="185" y="35" width="150" height="70" rx="4" fill="var(--subtle)" stroke="var(--out)" stroke-width="3"/><text x="260.0" y="67.0" text-anchor="middle" fill="var(--ink)" font-weight="600">pré-processador</text><text x="260.0" y="84.0" text-anchor="middle" fill="var(--muted)" font-size="12" class="mono">troca de texto</text><line x1="335" y1="70" x2="380" y2="70" stroke="var(--out)" stroke-width="2" marker-end="url(#aout)"/><rect x="380" y="40" width="120" height="60" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="440.0" y="75.0" text-anchor="middle" fill="var(--ink)">compilador</text><line x1="500" y1="70" x2="545" y2="70" stroke="var(--out)" stroke-width="2" marker-end="url(#aout)"/><rect x="545" y="40" width="155" height="60" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="622.5" y="75.0" text-anchor="middle" fill="var(--ink)">ligador, executável</text></svg></figure>
+<section style="--c:var(--blue)"><div class="rot"><i>1</i>Cenário</div><h2>Localizar e substituir</h2>
+<p>O "localizar e substituir" do editor troca todo <code>TAXA</code> por <code>0.05</code> sem entender nada do texto. Só troca. O C tem uma etapa que trabalha desse jeito.</p>
+</section>
+<section style="--c:var(--amber)"><div class="rot"><i>2</i>O que quebra</div><h2>O terreno que mede 11 em vez de 25</h2>
+<p>Você define <code>#define QUAD_RUIM(x) x * x</code>. O terreno tem lado <code>lado + 3</code> metros, com <code>lado = 2</code>. Você espera 5 × 5 = 25.</p><p>Passo 1: o pré-processador troca <code>QUAD_RUIM(lado + 3)</code> por <code>lado + 3 * lado + 3</code>. Passo 2: a multiplicação vem primeiro: 2 + 6 + 3 = 11. Passo 3: em <code>100 / QUAD_RUIM(5)</code>, o texto vira <code>100 / 5 * 5</code>, que dá 100 em vez de 4.</p><figure><svg viewBox="0 0 720 190" role="img" aria-label="QUAD_RUIM(lado + 3) vira lado + 3 * lado + 3, que dá 11 com lado = 2"><defs><marker id="aout" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--out)"/></marker><marker id="aback" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--back)"/></marker><marker id="aerr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--err)"/></marker></defs><rect x="20" y="20" width="260" height="50" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="150.0" y="50.0" text-anchor="middle" fill="var(--ink)" class="mono">QUAD_RUIM(lado + 3)</text><line x1="280" y1="45" x2="330" y2="45" stroke="var(--out)" stroke-width="2" marker-end="url(#aout)"/><rect x="330" y="20" width="370" height="50" rx="4" fill="var(--subtle)" stroke="var(--err)" stroke-width="3"/><text x="515.0" y="50.0" text-anchor="middle" fill="var(--ink)" class="mono">lado + 3 * lado + 3</text><line x1="515" y1="70" x2="515" y2="100" stroke="var(--err)" stroke-width="2" marker-end="url(#aerr)"/><rect x="330" y="105" width="370" height="50" rx="4" fill="var(--subtle)" stroke="var(--err)" stroke-width="3"/><text x="515.0" y="135.0" text-anchor="middle" fill="var(--ink)" class="mono">2 + 3 * 2 + 3 = 11</text><text x="20" y="135" text-anchor="start" fill="var(--muted)" font-size="13">esperado: 5 × 5 = 25</text></svg></figure>
+</section>
+<section style="--c:var(--purple)"><div class="rot"><i>3</i>Por que quebra</div><h2>A macro não é uma função</h2>
+<p>A macro troca texto, não valor. Ela não tem tipo, não faz chamada e não respeita a precedência dos operadores, porque o compilador só vê o texto já trocado (DEITEL; DEITEL, 2011, cap. 13).</p>
+</section>
+<section style="--c:var(--green)"><div class="rot"><i>4</i>O nome</div><h2>Pré-processador, diretiva e macro</h2>
+<p>O <b>pré-processador</b> roda antes do compilador e cuida das linhas que começam com <code>#</code>, as <b>diretivas</b> (DEITEL; DEITEL, 2011, cap. 13). Um <code>#define</code> com parâmetros é uma <b>macro</b>: troca de texto (GNU, s.d.). A <b>compilação condicional</b> (<code>#ifdef</code>, <code>#ifndef</code>, <code>#if</code>, <code>#else</code>, <code>#endif</code>) decide que trecho chega ao compilador (BACKES, 2013, cap. 13).</p><div class="chave"><b>Ideia-chave:</b> a macro é troca de texto antes de compilar. Ponha parênteses em cada parâmetro e em volta da expressão toda.</div>
+</section>
+<section style="--c:var(--teal)"><div class="rot"><i>5</i>Como se resolve</div><h2>Parênteses e #ifdef</h2>
+<p>Os <b>parênteses no parâmetro</b> removem o problema de precedência do argumento; os <b>parênteses em volta de tudo</b> protegem a macro dentro de outra conta, como no <code>100 / QUAD(5)</code>. O <code>#ifdef DEPURAR</code> liga a mensagem de depuração só com <code>gcc -DDEPURAR</code>, sem mexer no arquivo. Para cálculo, prefira uma função pequena (LAGO, s.d.): ela confere tipos e avalia o argumento uma vez.</p><pre>#define QUAD(x) ((x) * (x))   /* parênteses no parâmetro e em volta de tudo */
+
+int main(void) {
+    int lado = 2;
+    printf("%d\n", QUAD(lado + 3));        /* 25 */
+    printf("%d\n", 100 / QUAD(5));         /* 4 */
+#ifdef DEPURAR
+    printf("[debug] lado = %d\n", lado);   /* só com gcc -DDEPURAR */
+#endif
+    return 0;
+}</pre><figure><svg viewBox="0 0 720 190" role="img" aria-label="QUAD(lado + 3) vira ((lado + 3) * (lado + 3)), que dá 25"><defs><marker id="aout" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--out)"/></marker><marker id="aback" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--back)"/></marker><marker id="aerr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--err)"/></marker></defs><rect x="20" y="20" width="260" height="50" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="150.0" y="50.0" text-anchor="middle" fill="var(--ink)" class="mono">QUAD(lado + 3)</text><line x1="280" y1="45" x2="330" y2="45" stroke="var(--out)" stroke-width="2" marker-end="url(#aout)"/><rect x="330" y="20" width="370" height="50" rx="4" fill="var(--subtle)" stroke="var(--out)" stroke-width="3"/><text x="515.0" y="50.0" text-anchor="middle" fill="var(--ink)" font-weight="600" class="mono">((lado + 3) * (lado + 3))</text><line x1="515" y1="70" x2="515" y2="100" stroke="var(--back)" stroke-width="2" marker-end="url(#aback)"/><rect x="330" y="105" width="370" height="50" rx="4" fill="var(--subtle)" stroke="var(--back)" stroke-width="3"/><text x="515.0" y="135.0" text-anchor="middle" fill="var(--ink)" class="mono">((2 + 3) * (2 + 3)) = 25</text></svg></figure><p>A macro avalia o argumento cada vez que ele aparece: <code>MAIOR(x++, y)</code> pode incrementar <code>x</code> duas vezes. E não ponha <code>;</code> no <code>#define</code>.</p>
+</section>
+
+<section style="--c:var(--purple)"><div class="rot"><i>T</i>Termos</div>
+<dl class="termos"><dt>pré-processador</dt><dd>etapa que roda antes do compilador e trata as linhas com <code>#</code>.</dd><dt>diretiva</dt><dd>linha que começa com <code>#</code>, como <code>#include</code> e <code>#define</code>.</dd><dt>macro</dt><dd><code>#define</code> com parâmetros: troca de texto, não chamada de função. <span class="evite">Evite: "função macro".</span></dd><dt>compilação condicional</dt><dd><code>#ifdef</code>, <code>#if</code> e afins: só parte do código vai para o compilador.</dd><dt><code>-D</code></dt><dd>opção do gcc que define um nome na linha de comando.</dd><dt><code>__LINE__</code></dt><dd>macro pronta que vira o número da linha onde aparece.</dd></dl></section>
+
+<section style="--c:var(--amber)"><div class="rot"><i>?</i>Confira</div>
+<div class="check"><p>1. Com <code>#define DOBRO(x) x * 2</code>, quanto vale <code>DOBRO(3 + 1)</code>?</p>
+<button>8</button><button data-certo>5</button><button>4</button>
+<div class="porque">Vira <code>3 + 1 * 2</code>, que dá 5. Corrija com <code>((x) * 2)</code>.</div></div>
+<div class="check"><p>2. Com <code>#define MAIOR(a, b) ((a) &gt; (b) ? (a) : (b))</code> e <code>int x = 1;</code>, quanto valem <code>m</code> e <code>x</code> depois de <code>int m = MAIOR(x++, 0);</code>?</p>
+<button>m = 1, x = 2</button><button data-certo>m = 2, x = 3</button><button>m = 0, x = 1</button>
+<div class="porque">O <code>x++</code> aparece duas vezes no texto: compara com 1, soma, e devolve o segundo <code>x++</code>, que vale 2; <code>x</code> termina em 3.</div></div>
+<div class="check"><p>3. O que muda ao compilar com <code>gcc -DDEPURAR</code> um arquivo com um trecho entre <code>#ifdef DEPURAR</code> e <code>#endif</code>?</p>
+<button data-certo>o trecho passa a ser compilado</button><button>o trecho é apagado do arquivo</button><button>nada</button>
+<div class="porque">O <code>-D</code> define o nome. Sem ele, o pré-processador descarta o trecho.</div></div>
+</section>
+
+<section style="--c:var(--sandc)"><div class="rot"><i>F</i>Fontes</div>
+<ul class="fontes"><li class="proxima">DEITEL; DEITEL, 2011, cap. 13.</li><li>GNU, s.d.</li><li>BACKES, 2013, cap. 13.</li><li>LAGO, s.d.</li></ul></section>
+</main>
+<script src="aula.js"></script>
+</body>
+</html>

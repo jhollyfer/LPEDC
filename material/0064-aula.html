@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>0064 · Union · Aula</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Oxanium:wght@600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="aula.css">
+</head>
+<body>
+<main>
+<nav class="volta"><a href="../index.html#conteudo/08-structs#0064--union">← Assunto 0064 no guia</a></nav>
+<h1>Union: vários campos sobre os mesmos bytes</h1>
+<p class="promessa">Ao final você sabe prever o tamanho de uma union e usá-la para economizar espaço ou ler bytes de um número.</p>
+
+<figure><svg viewBox="0 0 720 110" role="img" aria-label="Mapa: a union deixa vários campos sobre os mesmos bytes; o programa grava por um campo e lê por outro"><defs><marker id="mout" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="var(--out)"/></marker><marker id="mback" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="var(--back)"/></marker><marker id="merr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="var(--err)"/></marker><marker id="mn" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="var(--muted)"/></marker></defs><rect x="10" y="23" width="112" height="64" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="66.0" y="52.0" text-anchor="middle">Pagamento</text><text x="66.0" y="68.0" text-anchor="middle">Pix, cartão ou boleto</text><line x1="124" y1="55" x2="154" y2="55" stroke="var(--out)" stroke-width="2" marker-end="url(#mout)"/><rect x="156" y="23" width="112" height="64" rx="4" fill="var(--subtle)" stroke="var(--out)" stroke-width="2.8"/><text x="212.0" y="52.0" text-anchor="middle" font-weight="600">union</text><text x="212.0" y="68.0" text-anchor="middle" font-weight="600">(bytes compartilhados)</text><line x1="270" y1="55" x2="300" y2="55" stroke="var(--out)" stroke-width="2" marker-end="url(#mout)"/><rect x="302" y="23" width="112" height="64" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="358.0" y="52.0" text-anchor="middle">Campo gravado</text><text x="358.0" y="68.0" text-anchor="middle">numero</text><line x1="416" y1="55" x2="446" y2="55" stroke="var(--out)" stroke-width="2" marker-end="url(#mout)"/><rect x="448" y="23" width="112" height="64" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="504.0" y="52.0" text-anchor="middle">Campo lido</text><text x="504.0" y="68.0" text-anchor="middle">bytes[i]</text><line x1="562" y1="55" x2="592" y2="55" stroke="var(--out)" stroke-width="2" marker-end="url(#mout)"/><rect x="594" y="23" width="112" height="64" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="650.0" y="52.0" text-anchor="middle">Memória</text><text x="650.0" y="68.0" text-anchor="middle">4 bytes</text></svg></figure>
+<section style="--c:var(--blue)"><div class="rot"><i>1</i>Cenário</div><h2>A mesa de coworking</h2>
+<p>Um pagamento numa loja é por Pix, <b>ou</b> por cartão, <b>ou</b> por boleto. Nunca pelos três. Como uma mesa de coworking: de manhã é da designer, à tarde do programador. O espaço é um só.</p>
+</section>
+<section style="--c:var(--amber)"><div class="rot"><i>2</i>O que quebra</div><h2>A struct paga pelo que não usa</h2>
+<p>Guardar os dados dos três meios numa struct faz cada pagamento ocupar dois terços de espaço que nunca vai usar. Há um segundo problema: pegar os mesmos bytes de um número e lê-los de dois jeitos, como inteiro e como bytes separados.</p><figure><svg viewBox="0 0 720 180" role="img" aria-label="Uma struct com os dados dos três meios de pagamento gasta o triplo do espaço necessário"><defs><marker id="mout" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="var(--out)"/></marker><marker id="mback" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="var(--back)"/></marker><marker id="merr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="var(--err)"/></marker><marker id="mn" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="var(--muted)"/></marker></defs><rect x="20" y="30" width="200" height="50" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="120.0" y="52.0" text-anchor="middle" class="mono">Pix</text><text x="120.0" y="68.0" text-anchor="middle" class="mono">chave 40 bytes</text><rect x="220" y="30" width="200" height="50" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="320.0" y="52.0" text-anchor="middle" class="mono">cartão</text><text x="320.0" y="68.0" text-anchor="middle" class="mono">número 20 bytes</text><rect x="420" y="30" width="200" height="50" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="520.0" y="52.0" text-anchor="middle" class="mono">boleto</text><text x="520.0" y="68.0" text-anchor="middle" class="mono">código 48 bytes</text><text x="20" y="115" text-anchor="start" fill="var(--muted)">só um dos três é usado em cada pagamento</text><text x="20" y="145" text-anchor="start" fill="var(--err)">os outros dois ocupam espaço sem uso</text></svg></figure>
+</section>
+<section style="--c:var(--purple)"><div class="rot"><i>3</i>Por que quebra</div><h2>Cada campo da struct tem o seu pedaço</h2>
+<p>Na struct os campos ficam um depois do outro, e o tamanho é a soma deles (mais o preenchimento). Para os dois problemas, o que falta é um tipo em que os campos dividam o mesmo lugar.</p>
+</section>
+<section style="--c:var(--green)"><div class="rot"><i>4</i>O nome</div><h2>O nome: union, etiqueta e endianness</h2>
+<p><b>union</b> é declarada como a struct, mas <b>todos os campos começam no mesmo endereço</b>. O tamanho é o do maior campo (BACKES, 2013, cap. 8; DEITEL; DEITEL, 2011, cap. 10). Só um campo vale por vez. A <b>union etiquetada</b> é uma struct com um enum que diz qual campo vale e a union com os dados (KERNIGHAN; RITCHIE, 1988, cap. 6). <b>Endianness</b> é a ordem dos bytes de um número na memória: no <b>little-endian</b> o menos significativo vem primeiro, no <b>big-endian</b> a ordem é a que você lê (LINUX MAN-PAGES PROJECT, s.d.).</p><div class="chave"><b>Ideia-chave:</b> escrever num campo estraga os outros. O C não guarda qual campo foi o último, e quem confere é você, com a etiqueta.</div>
+</section>
+<section style="--c:var(--teal)"><div class="rot"><i>5</i>Como se resolve</div><h2>Etiqueta e bytes</h2>
+<p>A etiqueta remove a dúvida sobre qual campo vale: o programa olha o enum antes de ler. Para olhar os bytes, grave <code>numero</code> e leia <code>bytes[i]</code>: o IP 192.168.0.10 é <code>0xC0A8000A</code>, e num PC comum saem <code>0A 00 A8 C0</code>. Para trocar números entre computadores, a rede usa big-endian, e <code>htonl</code>/<code>ntohl</code> convertem (LINUX MAN-PAGES PROJECT, s.d.).</p><pre>typedef union {
+    uint32_t numero;
+    unsigned char bytes[4];   // os MESMOS 4 bytes
+} Endereco;
+
+Endereco ip;
+ip.numero = 0xC0A8000A;
+printf(&quot;%02X\n&quot;, ip.bytes[0]);   // 0A num PC little-endian</pre><figure><svg viewBox="0 0 720 220" role="img" aria-label="A union Endereco guarda 0xC0A8000A em 4 bytes; lidos como bytes saem 0A 00 A8 C0 num PC little-endian"><defs><marker id="mout" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="var(--out)"/></marker><marker id="mback" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="var(--back)"/></marker><marker id="merr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="var(--err)"/></marker><marker id="mn" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="var(--muted)"/></marker></defs><text x="20" y="21" text-anchor="start" fill="var(--muted)">numero (uint32_t)</text><rect x="20" y="24" width="680" height="36" rx="4" fill="var(--subtle)" stroke="var(--back)" stroke-width="2"/><text x="360.0" y="47.0" text-anchor="middle" class="mono">0xC0A8000A</text><text x="20" y="91" text-anchor="start" fill="var(--muted)">bytes[0..3], os mesmos 4 bytes</text><rect x="20" y="94" width="170" height="40" rx="4" fill="var(--subtle)" stroke="var(--out)" stroke-width="1.6"/><text x="105.0" y="119.0" text-anchor="middle" class="mono">0A</text><rect x="190" y="94" width="170" height="40" rx="4" fill="var(--subtle)" stroke="var(--out)" stroke-width="1.6"/><text x="275.0" y="119.0" text-anchor="middle" class="mono">00</text><rect x="360" y="94" width="170" height="40" rx="4" fill="var(--subtle)" stroke="var(--out)" stroke-width="1.6"/><text x="445.0" y="119.0" text-anchor="middle" class="mono">A8</text><rect x="530" y="94" width="170" height="40" rx="4" fill="var(--subtle)" stroke="var(--out)" stroke-width="1.6"/><text x="615.0" y="119.0" text-anchor="middle" class="mono">C0</text><text x="105" y="157" text-anchor="middle" fill="var(--muted)">bytes[0]</text><text x="275" y="157" text-anchor="middle" fill="var(--muted)">bytes[1]</text><text x="445" y="157" text-anchor="middle" fill="var(--muted)">bytes[2]</text><text x="615" y="157" text-anchor="middle" fill="var(--muted)">bytes[3]</text><text x="360" y="201" text-anchor="middle" fill="var(--muted)">little-endian: o byte menos significativo fica no endereço menor</text></svg></figure>
+</section>
+
+<section style="--c:var(--purple)"><div class="rot"><i>T</i>Termos</div>
+<dl class="termos"><dt>union</dt><dd>tipo cujos campos compartilham os mesmos bytes. O tamanho é o do maior campo.</dd><dt>union etiquetada</dt><dd>struct com um enum que diz qual campo da union vale.</dd><dt>endianness</dt><dd>a ordem dos bytes de um número na memória.</dd><dt>little-endian</dt><dd>o byte menos significativo fica no endereço menor (Intel, AMD, quase todo ARM).</dd><dt>big-endian</dt><dd>a ordem dos bytes é a mesma em que você lê o número. É a ordem da rede.</dd></dl></section>
+
+<section style="--c:var(--amber)"><div class="rot"><i>?</i>Confira</div>
+<div class="check"><p>1. Quanto dá <code>sizeof(union { int i; double d; })</code> num PC de 64 bits?</p>
+<button>12</button><button data-certo>8</button><button>4</button>
+<div class="porque">O tamanho é o do maior campo, e o <code>int</code> fica sobre os primeiros 4 bytes do <code>double</code>.</div></div>
+<div class="check"><p>2. Depois de <code>u.i = 5; u.d = 2.5;</code>, <code>u.i</code> ainda vale 5?</p>
+<button>Sim, são campos separados</button><button data-certo>Não: gravar <code>u.d</code> escreveu sobre os mesmos bytes</button><button>Só em big-endian</button>
+<div class="porque">A union só guarda um campo por vez.</div></div>
+<div class="check"><p>3. Num PC little-endian, você grava <code>numero = 300</code> (<code>0x0000012C</code>). Quanto vale <code>bytes[0]</code>?</p>
+<button data-certo><code>0x2C</code></button><button><code>0x00</code></button><button><code>0x01</code></button>
+<div class="porque">O byte menos significativo fica no endereço menor. <code>bytes[1]</code> vale 1.</div></div>
+</section>
+
+<section style="--c:var(--sandc)"><div class="rot"><i>F</i>Fontes</div>
+<ul class="fontes"><li class="proxima">BACKES, A. <i>Linguagem C: completa e descomplicada</i>. Elsevier, 2013. Cap. 8.</li><li>DEITEL, P.; DEITEL, H. <i>C: como programar</i>. 6. ed. Pearson, 2011. Cap. 10.</li><li>KERNIGHAN, B. W.; RITCHIE, D. M. <i>The C programming language</i>. 2. ed. Prentice Hall, 1988. Cap. 6.</li><li>LINUX MAN-PAGES PROJECT. <i>byteorder(3)</i>.</li></ul></section>
+</main>
+<script src="aula.js"></script>
+</body>
+</html>
