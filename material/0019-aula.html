@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>0019 · Juntando tudo: a conta de luz · Aula</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Oxanium:wght@600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="aula.css">
+</head>
+<body>
+<main>
+<nav class="volta"><a href="../index.html#conteudo/02-condicionais#0019--juntando-tudo-a-conta-de-luz">← Assunto 0019 no guia</a></nav>
+<h1>Juntando tudo: escolher a ferramenta de decisão</h1>
+<p class="promessa">No fim você escolhe entre <code>switch</code>, <code>if</code> com <code>&amp;&amp;</code>, ternário e <code>else if</code> pelo tipo da pergunta e protege a entrada com uma guarda.</p>
+
+<figure><svg viewBox="0 0 720 94" role="img" aria-label="A guarda confere a entrada, depois as decisões levam ao total"><defs><marker id="m10o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--out)"/></marker><marker id="m10b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--back)"/></marker><marker id="m10e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--err)"/></marker><marker id="m10n" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--line2)"/></marker></defs><rect x="10.0" y="12" width="109.6" height="70" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="64.8" y="41.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">entrada</text><text class="mono" x="64.8" y="61.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">scanf</text><line x1="122.6" y1="47.0" x2="154.6" y2="47.0" stroke="var(--out)" stroke-width="2" marker-end="url(#m10o)"/><rect x="157.6" y="12" width="109.6" height="70" rx="4" fill="var(--subtle)" stroke="var(--out)" stroke-width="2.8"/><text x="212.4" y="41.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">guarda</text><text class="mono" x="212.4" y="61.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">confere</text><line x1="270.2" y1="47.0" x2="302.2" y2="47.0" stroke="var(--out)" stroke-width="2" marker-end="url(#m10o)"/><rect x="305.2" y="12" width="109.6" height="70" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="360.0" y="41.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">switch</text><text class="mono" x="360.0" y="61.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">bandeira</text><line x1="417.8" y1="47.0" x2="449.8" y2="47.0" stroke="var(--out)" stroke-width="2" marker-end="url(#m10o)"/><rect x="452.8" y="12" width="109.6" height="70" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="507.6" y="41.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">if e ?:</text><text class="mono" x="507.6" y="61.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">desconto</text><line x1="565.4" y1="47.0" x2="597.4" y2="47.0" stroke="var(--out)" stroke-width="2" marker-end="url(#m10o)"/><rect x="600.4" y="12" width="109.6" height="70" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="655.2" y="41.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">saída</text><text class="mono" x="655.2" y="61.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">total</text></svg></figure>
+<section style="--c:var(--blue)"><div class="rot"><i>1</i>Cenário</div><h2>A conta de luz com regras de verdade</h2>
+<p>O valor depende do consumo e da bandeira do mês, que é verde, amarela ou vermelha. Famílias de baixa renda têm a tarifa social, um desconto.</p>
+<p>A taxa de iluminação muda com o consumo, e um carimbo diz se o consumo foi baixo, médio ou alto. Cada regra é uma decisão diferente.</p>
+</section>
+<section style="--c:var(--amber)"><div class="rot"><i>2</i>O que quebra</div><h2>Todas as regras no mesmo <code>if</code></h2>
+<p>Se você escreve tudo com <code>if</code> aninhado, o código vira uma escada difícil de seguir. A ordem também faz parte da regra: com 150 kWh, bandeira verde e tarifa social, o total certo é 120 + 0 - 48 + 15 = R$ 87,00.</p>
+<p>Se o <code>scanf</code> recebe <code>abc</code>, devolve 0 e a variável fica com lixo; o programa calcula sobre lixo.</p>
+<figure><svg viewBox="0 0 720 94" role="img" aria-label="Sem conferir o retorno, o programa calcula sobre lixo"><defs><marker id="m11o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--out)"/></marker><marker id="m11b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--back)"/></marker><marker id="m11e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--err)"/></marker><marker id="m11n" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--line2)"/></marker></defs><rect x="10.0" y="12" width="146.5" height="70" rx="4" fill="var(--err-bg)" stroke="var(--err)" stroke-width="2.4"/><text x="83.2" y="41.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">scanf</text><text class="mono" x="83.2" y="61.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">abc</text><line x1="159.5" y1="47.0" x2="191.5" y2="47.0" stroke="var(--err)" stroke-width="2" marker-end="url(#m11e)"/><rect x="194.5" y="12" width="146.5" height="70" rx="4" fill="var(--err-bg)" stroke="var(--err)" stroke-width="2.4"/><text x="267.8" y="41.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">devolve</text><text class="mono" x="267.8" y="61.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">0</text><line x1="344.0" y1="47.0" x2="376.0" y2="47.0" stroke="var(--err)" stroke-width="2" marker-end="url(#m11e)"/><rect x="379.0" y="12" width="146.5" height="70" rx="4" fill="var(--err-bg)" stroke="var(--err)" stroke-width="2.4"/><text x="452.2" y="41.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">consumo</text><text class="mono" x="452.2" y="61.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">lixo</text><line x1="528.5" y1="47.0" x2="560.5" y2="47.0" stroke="var(--err)" stroke-width="2" marker-end="url(#m11e)"/><rect x="563.5" y="12" width="146.5" height="70" rx="4" fill="var(--err-bg)" stroke="var(--err)" stroke-width="2.4"/><text x="636.8" y="41.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">total</text><text class="mono" x="636.8" y="61.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">sem sentido</text></svg></figure></section>
+<section style="--c:var(--purple)"><div class="rot"><i>3</i>Por que quebra</div><h2>Cada pergunta pede uma ferramenta</h2>
+<p>O tipo da pergunta diz qual ferramenta usar (DEITEL; DEITEL, 2011, cap. 4). Usar a errada deixa o código longo ou impossível de conferir.</p>
+<p>E a entrada ruim precisa ser tratada primeiro, antes de qualquer conta.</p>
+</section>
+<section style="--c:var(--green)"><div class="rot"><i>4</i>O nome</div><h2>Guarda e escolha de ferramenta</h2>
+<p>Um entre poucos <b>valores exatos</b> pede <code>switch</code>. <b>Duas condições juntas</b> pedem <code>if</code> com <code>&amp;&amp;</code>. <b>Um valor entre dois</b> pede ternário. <b>Faixas</b> pedem <code>else if</code>.</p>
+<p>A <b>cláusula de guarda</b> trata o caso ruim primeiro, avisa e encerra com <code>return 1</code>. O <code>scanf</code> devolve quantos valores leu, e <code>!= 1</code> indica entrada ruim (BACKES, 2013, cap. 2). O que vem depois segue em linha reta.</p>
+<div class="chave"><b>Ideia-chave:</b> o tipo da pergunta escolhe a ferramenta, e a entrada ruim sai primeiro, com uma guarda.</div>
+</section>
+<section style="--c:var(--teal)"><div class="rot"><i>5</i>Como se resolve</div><h2>Cada decisão com a sua ferramenta</h2>
+<p>Cada peça remove uma parte do problema. O <b><code>switch</code></b> remove a escada de <code>==</code> na bandeira. O <b><code>if</code> com <code>&amp;&amp;</code></b> junta tarifa social e consumo até 220 kWh. O <b>ternário</b> escolhe a iluminação (R$ 15 ou R$ 5) numa linha. O <b><code>else if</code></b> carimba a faixa. A <b>guarda</b> barra o <code>default</code> inválido.</p>
+<figure><svg viewBox="0 0 720 94" role="img" aria-label="Com 230 kWh e bandeira amarela o total é R$ 203,60"><defs><marker id="m12o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--out)"/></marker><marker id="m12b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--back)"/></marker><marker id="m12e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--err)"/></marker><marker id="m12n" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--line2)"/></marker></defs><rect x="10.0" y="12" width="208.0" height="70" rx="4" fill="var(--subtle)" stroke="var(--out)" stroke-width="2.8"/><text x="114.0" y="41.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">bandeira A</text><text class="mono" x="114.0" y="61.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">0.02 por kWh</text><line x1="221.0" y1="47.0" x2="253.0" y2="47.0" stroke="var(--out)" stroke-width="2" marker-end="url(#m12o)"/><rect x="256.0" y="12" width="208.0" height="70" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="360.0" y="41.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">230 * 0.80</text><text class="mono" x="360.0" y="61.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">184.00</text><line x1="467.0" y1="47.0" x2="499.0" y2="47.0" stroke="var(--out)" stroke-width="2" marker-end="url(#m12o)"/><rect x="502.0" y="12" width="208.0" height="70" rx="4" fill="var(--sand-bg)" stroke="var(--back)" stroke-width="2"/><text x="606.0" y="41.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">+ 4.60 + 15</text><text class="mono" x="606.0" y="61.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">203.60</text></svg></figure><pre>#include &lt;stdio.h&gt;
+
+int main(void) {
+    int consumo = 230;
+    char bandeira = 'A';
+    int social = 0;
+
+    double adicional;               // por kWh, conforme a bandeira
+    switch (bandeira) {
+    case 'V': adicional = 0.0; break;
+    case 'A': adicional = 0.02; break;
+    case 'R': adicional = 0.05; break;
+    default:
+        printf("Bandeira inválida.\n");
+        return 1;                   // guarda
+    }
+
+    double energia = consumo * 0.80;
+    double extra = consumo * adicional;
+    double desconto = 0.0;
+    if (social &amp;&amp; consumo &lt;= 220) { // duas condições juntas
+        desconto = (energia + extra) * 0.40;
+    }
+    double iluminacao = consumo &gt; 100 ? 15.0 : 5.0; // um valor entre dois
+
+    if (consumo &lt;= 100) {           // faixas
+        printf("Consumo baixo.\n");
+    } else if (consumo &lt;= 300) {
+        printf("Consumo médio.\n");
+    } else {
+        printf("Consumo alto.\n");
+    }
+    printf("Total: R$ %.2f\n", energia + extra - desconto + iluminacao);
+    return 0;
+}
+</pre>
+<p>Saída: <code>Consumo médio.</code> e <code>Total: R$ 203.60</code>. Com 150 kWh, <code>V</code> e <code>social = 1</code>, o total seria R$ 87,00.</p>
+</section>
+
+<section style="--c:var(--purple)"><div class="rot"><i>T</i>Termos</div>
+<dl class="termos">
+<dt>bandeira</dt><dd>o adicional por kWh que muda a cada mês: verde, amarela ou vermelha.</dd>
+<dt>cláusula de guarda</dt><dd>tratar o caso ruim primeiro e sair, para o resto seguir em linha reta.</dd>
+<dt>código de saída</dt><dd>o número que o programa devolve ao terminal; 0 é sucesso e 1 é erro.</dd>
+<dt>valor exato</dt><dd>um valor único, como a letra da bandeira: pede <code>switch</code>.</dd>
+<dt>faixa</dt><dd>um intervalo de valores: pede <code>else if</code>.</dd>
+</dl></section>
+
+<section style="--c:var(--amber)"><div class="rot"><i>?</i>Confira</div>
+<div class="check"><p>Qual ferramenta escolher para "estacionamento: R$ 8 acima de 15 minutos, senão grátis"?</p>
+<button><code>switch</code></button><button data-certo>Ternário: <code>minutos &gt; 15 ? 8.0 : 0.0</code></button><button><code>else if</code> com três faixas</button>
+<div class="porque">A decisão só escolhe um valor entre dois.</div></div>
+<div class="check"><p><code>scanf("%d", &amp;consumo)</code> recebe <code>abc</code>. O que a guarda <code>!= 1</code> faz?</p>
+<button data-certo>O <code>scanf</code> devolve 0, o teste vira verdade e o programa sai com <code>return 1</code></button><button>O programa continua com consumo 0</button><button>O <code>scanf</code> devolve <code>abc</code></button>
+<div class="porque">Nenhum valor foi lido, então o <code>scanf</code> devolveu 0.</div></div>
+<div class="check"><p>Com 100 kWh, bandeira R e tarifa social, qual é o total (energia 0,80; R soma 0,05; desconto de 40%)?</p>
+<button data-certo>R$ 56,00</button><button>R$ 85,00</button><button>R$ 91,00</button>
+<div class="porque">Energia 80,00 mais bandeira 5,00, menos 34,00 de desconto (40% de 85), mais 5,00 de iluminação, porque 100 não passa de 100.</div></div>
+</section>
+
+<section style="--c:var(--sandc)"><div class="rot"><i>F</i>Fontes</div>
+<ul class="fontes"><li class="proxima">DEITEL; DEITEL, 2011, cap. 4.</li><li>BACKES, 2013, cap. 2.</li><li>KERNIGHAN; RITCHIE, 1988, cap. 3.</li></ul></section>
+</main>
+<script src="aula.js"></script>
+</body>
+</html>

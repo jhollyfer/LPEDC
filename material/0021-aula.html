@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>0021 · Do-while · Aula</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Oxanium:wght@600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="aula.css">
+</head>
+<body>
+<main>
+<nav class="volta"><a href="../index.html#conteudo/03-repeticoes#0021--do-while">← Assunto 0021 no guia</a></nav>
+<h1>do-while: fazer primeiro, perguntar depois</h1>
+<p class="promessa">No fim você valida uma entrada com <code>do...while</code>, coloca a condição de continuar e o <code>;</code> do fim no lugar certo.</p>
+
+<figure><svg viewBox="0 0 720 94" role="img" aria-label="O do-while roda o corpo e só depois testa a condição"><defs><marker id="m4o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--out)"/></marker><marker id="m4b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--back)"/></marker><marker id="m4e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--err)"/></marker><marker id="m4n" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--line2)"/></marker></defs><rect x="10.0" y="12" width="109.6" height="70" rx="4" fill="var(--subtle)" stroke="var(--out)" stroke-width="2.8"/><text x="64.8" y="41.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">corpo</text><text class="mono" x="64.8" y="61.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">lê as parcelas</text><line x1="122.6" y1="47.0" x2="154.6" y2="47.0" stroke="var(--out)" stroke-width="2" marker-end="url(#m4o)"/><rect x="157.6" y="12" width="109.6" height="70" rx="4" fill="var(--subtle)" stroke="var(--out)" stroke-width="2.8"/><text x="212.4" y="41.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">condição</text><text class="mono" x="212.4" y="61.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">inválido?</text><line x1="270.2" y1="47.0" x2="302.2" y2="47.0" stroke="var(--out)" stroke-width="2" marker-end="url(#m4o)"/><rect x="305.2" y="12" width="109.6" height="70" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="360.0" y="41.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">Sim</text><text class="mono" x="360.0" y="61.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">volta ao corpo</text><line x1="417.8" y1="47.0" x2="449.8" y2="47.0" stroke="var(--out)" stroke-width="2" marker-end="url(#m4o)"/><rect x="452.8" y="12" width="109.6" height="70" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="507.6" y="41.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">Não</text><text class="mono" x="507.6" y="61.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">sai</text><line x1="565.4" y1="47.0" x2="597.4" y2="47.0" stroke="var(--out)" stroke-width="2" marker-end="url(#m4o)"/><rect x="600.4" y="12" width="109.6" height="70" rx="4" fill="var(--sand-bg)" stroke="var(--back)" stroke-width="2"/><text x="655.2" y="41.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">programa</text><text class="mono" x="655.2" y="61.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">usa o valor</text></svg></figure>
+<section style="--c:var(--blue)"><div class="rot"><i>1</i>Cenário</div><h2>A geladeira em 12 parcelas</h2>
+<p>A geladeira custa R$ 1.200 e o app pergunta: "em quantas parcelas (1 a 12)?". Você digita 15, ele recusa e pergunta de novo.</p>
+<p>O app precisa fazer a pergunta pelo menos uma vez antes de ter algo para conferir. É como a prova de roupa: veste primeiro e só depois decide se serve.</p>
+</section>
+<section style="--c:var(--amber)"><div class="rot"><i>2</i>O que quebra</div><h2>Um valor inventado só para entrar</h2>
+<p>Com o <code>while</code>, a conferência vem antes de tudo. Você inventa <code>parcelas = 0</code> só para entrar no laço, e quem lê o código não entende por que o valor está ali.</p>
+<p>Em outro erro, <code>while (parcelas &gt;= 1 &amp;&amp; parcelas &lt;= 12)</code> faz o programa ao contrário: repete com o 4 e aceita o 15.</p>
+<figure><svg viewBox="0 0 720 94" role="img" aria-label="No while é preciso inventar um valor inválido para entrar"><defs><marker id="m5o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--out)"/></marker><marker id="m5b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--back)"/></marker><marker id="m5e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--err)"/></marker><marker id="m5n" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--line2)"/></marker></defs><rect x="10.0" y="12" width="146.5" height="70" rx="4" fill="var(--err-bg)" stroke="var(--err)" stroke-width="2.4"/><text x="83.2" y="41.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">parcelas</text><text class="mono" x="83.2" y="61.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">0 inventado</text><line x1="159.5" y1="47.0" x2="191.5" y2="47.0" stroke="var(--out)" stroke-width="2" marker-end="url(#m5o)"/><rect x="194.5" y="12" width="146.5" height="70" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="267.8" y="41.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">while</text><text class="mono" x="267.8" y="61.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">0 &lt; 1: entra</text><line x1="344.0" y1="47.0" x2="376.0" y2="47.0" stroke="var(--out)" stroke-width="2" marker-end="url(#m5o)"/><rect x="379.0" y="12" width="146.5" height="70" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="452.2" y="41.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">lê</text><text class="mono" x="452.2" y="61.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">15</text><line x1="528.5" y1="47.0" x2="560.5" y2="47.0" stroke="var(--out)" stroke-width="2" marker-end="url(#m5o)"/><rect x="563.5" y="12" width="146.5" height="70" rx="4" fill="var(--subtle)" stroke="var(--out)" stroke-width="2.8"/><text x="636.8" y="41.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">confere</text><text class="mono" x="636.8" y="61.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">15 &gt; 12: Sim</text></svg></figure></section>
+<section style="--c:var(--purple)"><div class="rot"><i>3</i>Por que quebra</div><h2>O teste vem antes de existir dado</h2>
+<p>No <code>while</code>, a pergunta fica no topo. Quando a primeira volta é obrigatória, o dado a conferir só existe <b>depois</b> de rodar o corpo.</p>
+<p>A condição também precisa descrever o valor <b>inválido</b>, porque é ele que faz perguntar de novo.</p>
+</section>
+<section style="--c:var(--green)"><div class="rot"><i>4</i>O nome</div><h2>Laço com teste no fim</h2>
+<p>O <b><code>do...while</code></b> roda o corpo e depois testa a condição: é o laço com <b>teste no fim</b>, e o corpo roda uma ou mais vezes, nunca zero (DEITEL; DEITEL, 2011, cap. 4). O <code>while (...)</code> do fim leva <b><code>;</code></b> (BACKES, 2013, cap. 5).</p>
+<p>A <b>validação de entrada</b> repete a leitura enquanto o valor vem inválido: <code>parcelas &lt; 1 || parcelas &gt; 12</code> (DEITEL; DEITEL, 2011, cap. 3). O pseudocódigo <code>repita ... até</code> tem condição de <b>parar</b>; em C você inverte, com De Morgan (DORNELLES FILHO, 1997).</p>
+<div class="chave"><b>Ideia-chave:</b> o <code>do...while</code> roda o corpo pelo menos uma vez. A condição é de <b>continuar</b>, e o <code>;</code> do fim é obrigatório.</div>
+</section>
+<section style="--c:var(--teal)"><div class="rot"><i>5</i>Como se resolve</div><h2>Ler primeiro, conferir depois</h2>
+<p>Cada peça remove uma parte do problema. O <b>corpo antes do teste</b> remove o valor inventado. A <b>condição do inválido</b> remove o laço ao contrário. O <b><code>;</code> depois do <code>while (...)</code></b> fecha o comando. O <b><code>if</code> em volta do <code>scanf</code></b> barra letra no lugar de número.</p>
+<figure><svg viewBox="0 0 720 94" role="img" aria-label="Dois valores inválidos repetem a pergunta e o 4 passa"><defs><marker id="m6o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--out)"/></marker><marker id="m6b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--back)"/></marker><marker id="m6e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--err)"/></marker><marker id="m6n" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--line2)"/></marker></defs><rect x="10.0" y="12" width="146.5" height="70" rx="4" fill="var(--err-bg)" stroke="var(--err)" stroke-width="2.4"/><text x="83.2" y="41.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">lê 0</text><text class="mono" x="83.2" y="61.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">inválido</text><line x1="159.5" y1="47.0" x2="191.5" y2="47.0" stroke="var(--out)" stroke-width="2" marker-end="url(#m6o)"/><rect x="194.5" y="12" width="146.5" height="70" rx="4" fill="var(--err-bg)" stroke="var(--err)" stroke-width="2.4"/><text x="267.8" y="41.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">lê 15</text><text class="mono" x="267.8" y="61.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">inválido</text><line x1="344.0" y1="47.0" x2="376.0" y2="47.0" stroke="var(--out)" stroke-width="2" marker-end="url(#m6o)"/><rect x="379.0" y="12" width="146.5" height="70" rx="4" fill="var(--ok-bg)" stroke="var(--ok)" stroke-width="2"/><text x="452.2" y="41.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">lê 4</text><text class="mono" x="452.2" y="61.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">válido</text><line x1="528.5" y1="47.0" x2="560.5" y2="47.0" stroke="var(--out)" stroke-width="2" marker-end="url(#m6o)"/><rect x="563.5" y="12" width="146.5" height="70" rx="4" fill="var(--sand-bg)" stroke="var(--back)" stroke-width="2"/><text x="636.8" y="41.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">4x</text><text class="mono" x="636.8" y="61.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">R$ 300.00</text></svg></figure><pre>#include &lt;stdio.h&gt;
+
+int main(void) {
+    double preco = 1200.0; // a geladeira
+    int parcelas;
+
+    do {
+        printf("Em quantas parcelas (1 a 12)? ");
+        if (scanf("%d", &amp;parcelas) != 1) { // letra no lugar de número
+            printf("\nIsso não é um número.\n");
+            return 1;
+        }
+    } while (parcelas &lt; 1 || parcelas &gt; 12); // repete ENQUANTO for inválido
+
+    printf("%dx de R$ %.2f\n", parcelas, preco / parcelas);
+    return 0;
+}
+</pre>
+<p>Com 0, 15 e 4, a saída é a pergunta três vezes e <code>4x de R$ 300.00</code>.</p>
+</section>
+
+<section style="--c:var(--purple)"><div class="rot"><i>T</i>Termos</div>
+<dl class="termos">
+<dt>do...while</dt><dd>o laço que roda o corpo e depois testa a condição.</dd>
+<dt>teste no fim</dt><dd>a condição vem depois do corpo, e o corpo roda uma ou mais vezes. <span class="evite">Evite: pós-teste solto</span></dd>
+<dt>validação de entrada</dt><dd>repetir a leitura enquanto o dado vier inválido.</dd>
+<dt>condição de continuar</dt><dd>a condição que, se verdadeira, faz o laço repetir.</dd>
+<dt>repita até</dt><dd>a forma do pseudocódigo com condição de parar; em C vira a negação.</dd>
+</dl></section>
+
+<section style="--c:var(--amber)"><div class="rot"><i>?</i>Confira</div>
+<div class="check"><p>Com <code>int x = 50;</code> e <code>do { printf("%d\n", x); x++; } while (x &lt; 10);</code>, o que aparece?</p>
+<button>Nada</button><button data-certo>Só <code>50</code></button><button><code>50</code> e <code>51</code></button>
+<div class="porque">O corpo roda uma vez antes da primeira pergunta, e depois <code>51 &lt; 10</code> dá falso.</div></div>
+<div class="check"><p>Qual condição repete a leitura de uma idade que deve ficar entre 0 e 120?</p>
+<button><code>while (idade &gt;= 0 &amp;&amp; idade &lt;= 120);</code></button><button data-certo><code>while (idade &lt; 0 || idade &gt; 120);</code></button><button><code>while (idade == 120);</code></button>
+<div class="porque">A condição descreve o valor inválido, que é o que faz perguntar de novo.</div></div>
+<div class="check"><p>Como fica em C o pseudocódigo <code>repita ... até n == 0</code>?</p>
+<button><code>do { ... } while (n == 0);</code></button><button data-certo><code>do { ... } while (n != 0);</code></button><button><code>while (n != 0) { ... }</code></button>
+<div class="porque">O <code>até</code> é condição de parar; você inverte para a condição de continuar.</div></div>
+</section>
+
+<section style="--c:var(--sandc)"><div class="rot"><i>F</i>Fontes</div>
+<ul class="fontes"><li class="proxima">DEITEL; DEITEL, 2011, caps. 3 e 4.</li><li>BACKES, 2013, cap. 5.</li><li>CARVALHO, 2010.</li><li>DORNELLES FILHO, 1997.</li></ul></section>
+</main>
+<script src="aula.js"></script>
+</body>
+</html>

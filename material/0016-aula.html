@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>0016 · else if, if aninhado e o else pendurado · Aula</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Oxanium:wght@600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="aula.css">
+</head>
+<body>
+<main>
+<nav class="volta"><a href="../index.html#conteudo/02-condicionais#0016--else-if-if-aninhado-e-o-else-pendurado">← Assunto 0016 no guia</a></nav>
+<h1>else if: várias perguntas, uma resposta só</h1>
+<p class="promessa">No fim você escreve uma escada de faixas, sabe que o C para no primeiro Sim e resolve a dúvida do <code>else</code> pendurado.</p>
+
+<figure><svg viewBox="0 0 720 94" role="img" aria-label="A escada de else if para no primeiro teste que dá Sim"><defs><marker id="m1o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--out)"/></marker><marker id="m1b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--back)"/></marker><marker id="m1e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--err)"/></marker><marker id="m1n" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--line2)"/></marker></defs><rect x="10.0" y="12" width="109.6" height="70" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="64.8" y="41.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">velocidade</text><text class="mono" x="64.8" y="61.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">80 km/h</text><line x1="122.6" y1="47.0" x2="154.6" y2="47.0" stroke="var(--out)" stroke-width="2" marker-end="url(#m1o)"/><rect x="157.6" y="12" width="109.6" height="70" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="212.4" y="41.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">&lt;= 60?</text><text class="mono" x="212.4" y="61.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">Não</text><line x1="270.2" y1="47.0" x2="302.2" y2="47.0" stroke="var(--out)" stroke-width="2" marker-end="url(#m1o)"/><rect x="305.2" y="12" width="109.6" height="70" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="360.0" y="41.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">&lt;= 72?</text><text class="mono" x="360.0" y="61.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">Não</text><line x1="417.8" y1="47.0" x2="449.8" y2="47.0" stroke="var(--out)" stroke-width="2" marker-end="url(#m1o)"/><rect x="452.8" y="12" width="109.6" height="70" rx="4" fill="var(--subtle)" stroke="var(--out)" stroke-width="2.8"/><text x="507.6" y="41.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">&lt;= 90?</text><text class="mono" x="507.6" y="61.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">Sim</text><line x1="565.4" y1="47.0" x2="597.4" y2="47.0" stroke="var(--out)" stroke-width="2" marker-end="url(#m1o)"/><rect x="600.4" y="12" width="109.6" height="70" rx="4" fill="var(--sand-bg)" stroke="var(--back)" stroke-width="2"/><text x="655.2" y="41.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">infração</text><text class="mono" x="655.2" y="61.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">grave</text></svg></figure>
+<section style="--c:var(--blue)"><div class="rot"><i>1</i>Cenário</div><h2>O radar da avenida</h2>
+<p>O limite da avenida é 60 km/h. O Código de Trânsito divide o excesso em faixas: até 20% acima, infração média; de 20% a 50%, grave; acima de 50%, gravíssima. Com limite 60, as faixas terminam em 72 e 90 km/h.</p>
+<p>O agente procura a primeira faixa em que a velocidade cabe, começando pela menor. São quatro caminhos, e só um vale.</p>
+</section>
+<section style="--c:var(--amber)"><div class="rot"><i>2</i>O que quebra</div><h2>Quem passou a 65 paga como quem passou a 120</h2>
+<p>Com só <code>if/else</code>, o radar teria duas saídas: multa ou não. Quem passou a 65 km/h e quem passou a 120 km/h pagariam o mesmo valor.</p>
+<p>E se a escada começasse por <code>velocidade &lt;= 90</code>, os 65 km/h cairiam nesse teste e virariam "grave". Em outro erro, o <code>else</code> de um <code>if</code> sem chaves fica com o <code>if</code> errado.</p>
+<figure><svg viewBox="0 0 720 94" role="img" aria-label="Se o teste mais largo vem primeiro, 65 km/h vira infração grave"><defs><marker id="m2o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--out)"/></marker><marker id="m2b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--back)"/></marker><marker id="m2e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--err)"/></marker><marker id="m2n" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--line2)"/></marker></defs><rect x="10.0" y="12" width="208.0" height="70" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="114.0" y="41.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">velocidade</text><text class="mono" x="114.0" y="61.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">65 km/h</text><line x1="221.0" y1="47.0" x2="253.0" y2="47.0" stroke="var(--out)" stroke-width="2" marker-end="url(#m2o)"/><rect x="256.0" y="12" width="208.0" height="70" rx="4" fill="var(--err-bg)" stroke="var(--err)" stroke-width="2.4"/><text x="360.0" y="41.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">&lt;= 90?</text><text class="mono" x="360.0" y="61.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">Sim (primeiro)</text><line x1="467.0" y1="47.0" x2="499.0" y2="47.0" stroke="var(--err)" stroke-width="2" marker-end="url(#m2e)"/><rect x="502.0" y="12" width="208.0" height="70" rx="4" fill="var(--err-bg)" stroke="var(--err)" stroke-width="2.4"/><text x="606.0" y="41.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">infração</text><text class="mono" x="606.0" y="61.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">grave (errado)</text></svg></figure></section>
+<section style="--c:var(--purple)"><div class="rot"><i>3</i>Por que quebra</div><h2>Falta uma pergunta por saída</h2>
+<p>Cada saída precisa da sua pergunta. Quando o C testa de cima para baixo e para no primeiro Sim, a ordem dos testes decide o resultado, não só a lista deles.</p>
+<p>No <code>else</code> pendurado, a regra do C não olha o recuo: o <code>else</code> pertence ao <code>if</code> mais próximo que ainda não tem <code>else</code> (BACKES, 2013, cap. 4).</p>
+</section>
+<section style="--c:var(--green)"><div class="rot"><i>4</i>O nome</div><h2>else if, aninhado e else pendurado</h2>
+<p>O <b><code>else if</code></b> liga uma pergunta na outra: só um bloco da cadeia roda (DEITEL; DEITEL, 2011, cap. 3). O C testa <b>de cima para baixo</b> e <b>para no primeiro Sim</b>, então cada teste já sabe que os anteriores deram Não.</p>
+<p>O <b><code>if</code> aninhado</b> é um <code>if</code> dentro do bloco de outro, para quando a segunda pergunta só faz sentido depois de um Sim na primeira. O <code>else if</code> é um <code>else</code> que tem um <code>if</code> como única instrução (KERNIGHAN; RITCHIE, 1988, cap. 3). O <b>else pendurado</b> é o <code>else</code> ligado ao <code>if</code> mais próximo, e as chaves resolvem a dúvida.</p>
+<div class="chave"><b>Ideia-chave:</b> a escada para no primeiro Sim, então teste as faixas num sentido só. Use chaves para o <code>else</code> não ir ao <code>if</code> errado.</div>
+</section>
+<section style="--c:var(--teal)"><div class="rot"><i>5</i>Como se resolve</div><h2>A ordem e as chaves removem a ambiguidade</h2>
+<p>Cada peça remove uma parte do problema. A <b>escada em ordem</b> (da menor faixa para a maior) remove o teste duplo <code>&gt; 60 &amp;&amp; &lt;= 72</code>. O <b><code>else</code> final</b> pega o que sobrou. As <b>chaves</b> removem o <code>else</code> pendurado. Com 80 km/h: <code>80 &lt;= 60</code> Não, <code>80 &lt;= 72</code> Não, <code>80 &lt;= 90</code> Sim.</p>
+<figure><svg viewBox="0 0 720 94" role="img" aria-label="As faixas terminam em 72 e 90 a partir do limite de 60"><defs><marker id="m3o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--out)"/></marker><marker id="m3b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--back)"/></marker><marker id="m3e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--err)"/></marker><marker id="m3n" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--line2)"/></marker></defs><rect x="10.0" y="12" width="146.5" height="70" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="83.2" y="41.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">limite</text><text class="mono" x="83.2" y="61.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">60</text><line x1="159.5" y1="47.0" x2="191.5" y2="47.0" stroke="var(--out)" stroke-width="2" marker-end="url(#m3o)"/><rect x="194.5" y="12" width="146.5" height="70" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="267.8" y="41.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">média</text><text class="mono" x="267.8" y="61.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">até 72</text><line x1="344.0" y1="47.0" x2="376.0" y2="47.0" stroke="var(--out)" stroke-width="2" marker-end="url(#m3o)"/><rect x="379.0" y="12" width="146.5" height="70" rx="4" fill="var(--subtle)" stroke="var(--out)" stroke-width="2.8"/><text x="452.2" y="41.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">grave</text><text class="mono" x="452.2" y="61.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">até 90</text><line x1="528.5" y1="47.0" x2="560.5" y2="47.0" stroke="var(--out)" stroke-width="2" marker-end="url(#m3o)"/><rect x="563.5" y="12" width="146.5" height="70" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="636.8" y="41.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">gravíssima</text><text class="mono" x="636.8" y="61.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">acima</text></svg></figure><pre>#include &lt;stdio.h&gt;
+
+int main(void) {
+    int limite = 60;
+    int velocidade = 80;
+    int faixa_media = limite + limite / 5; // 72: até 20% acima
+    int faixa_grave = limite + limite / 2; // 90: até 50% acima
+
+    if (velocidade &lt;= limite) {
+        printf("Dentro do limite. Boa viagem!\n");
+    } else if (velocidade &lt;= faixa_media) {
+        printf("Infração média\n");
+    } else if (velocidade &lt;= faixa_grave) {
+        printf("Infração grave\n");
+    } else {
+        printf("Infração gravíssima\n");
+    }
+    return 0;
+}
+</pre>
+<p>Saída: <code>Infração grave</code>.</p>
+</section>
+
+<section style="--c:var(--purple)"><div class="rot"><i>T</i>Termos</div>
+<dl class="termos">
+<dt>else if</dt><dd>um novo teste ligado ao <code>else</code>; só um bloco da cadeia roda.</dd>
+<dt>if aninhado</dt><dd>um <code>if</code> dentro do bloco de outro <code>if</code>.</dd>
+<dt>else pendurado</dt><dd>o <code>else</code> sem chaves pertence ao <code>if</code> mais próximo, não ao do recuo.</dd>
+<dt>faixa</dt><dd>um intervalo de valores que leva ao mesmo resultado.</dd>
+<dt>escada de testes</dt><dd>a sequência de <code>else if</code>, de cima para baixo.</dd>
+</dl></section>
+
+<section style="--c:var(--amber)"><div class="rot"><i>?</i>Confira</div>
+<div class="check"><p>Com nota 75 e a escada <code>&gt;= 90</code> A, <code>&gt;= 70</code> B, <code>&gt;= 50</code> C, senão D, qual letra sai?</p>
+<button>A</button><button data-certo>B</button><button>C</button>
+<div class="porque"><code>75 &gt;= 90</code> dá Não e <code>75 &gt;= 70</code> dá Sim; a cadeia para ali.</div></div>
+<div class="check"><p>Se a cadeia começasse por <code>nota &gt;= 50</code>, depois <code>&gt;= 70</code> e <code>&gt;= 90</code>, qual letra sairia para 95?</p>
+<button>A</button><button>B</button><button data-certo>C</button>
+<div class="porque"><code>95 &gt;= 50</code> já dá Sim no primeiro teste, e os outros nunca rodam. A ordem importa.</div></div>
+<div class="check"><p>Com <code>a = 5</code>, <code>if (a &gt; 0) if (a &gt; 10) puts("grande"); else puts("negativo");</code> mostra o quê?</p>
+<button data-certo><code>negativo</code></button><button><code>grande</code></button><button>Nada</button>
+<div class="porque">O <code>else</code> é do <code>if</code> mais próximo, <code>a &gt; 10</code>, que deu falso. O recuo não conta.</div></div>
+</section>
+
+<section style="--c:var(--sandc)"><div class="rot"><i>F</i>Fontes</div>
+<ul class="fontes"><li class="proxima">DEITEL; DEITEL, 2011, cap. 3.</li><li>BACKES, 2013, cap. 4.</li><li>KERNIGHAN; RITCHIE, 1988, cap. 3.</li></ul></section>
+</main>
+<script src="aula.js"></script>
+</body>
+</html>

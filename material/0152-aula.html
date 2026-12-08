@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>0152 · Kruskal: árvore geradora mínima · Aula</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Oxanium:wght@600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="aula.css">
+</head>
+<body>
+<main>
+<nav class="volta"><a href="../index.html#conteudo/23-grafos-avancados#0152--kruskal-árvore-geradora-mínima">← Assunto 0152 no guia</a></nav>
+<h1>Kruskal: ligar tudo com o menor custo</h1>
+<p class="promessa">Você vai saber escolher estradas que ligam todas as vilas com a menor soma, sem fechar ciclo.</p>
+
+<figure><svg viewBox="0 0 720 130" role="img" aria-label="Mapa: seis vilas e nove trechos, ordenar, union-find pergunta se fecha ciclo, aceitar V-1, árvore mínima"><defs><marker id="m-out-1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--out)"/></marker><marker id="m-back-1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--back)"/></marker><marker id="m-err-1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--err)"/></marker><marker id="m-ink-1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker><marker id="m-ok-1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--ok)"/></marker></defs><rect x="10" y="40" width="100" height="50" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="60.0" y="62" text-anchor="middle">6 vilas,</text><text x="60.0" y="78" text-anchor="middle">9 trechos</text><line x1="110" y1="65" x2="140" y2="65" stroke="var(--out)" stroke-width="2" marker-end="url(#m-out-1)"/><rect x="140" y="40" width="100" height="50" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="190.0" y="62" text-anchor="middle">Ordenar do</text><text x="190.0" y="78" text-anchor="middle">mais barato</text><line x1="240" y1="65" x2="270" y2="65" stroke="var(--out)" stroke-width="2" marker-end="url(#m-out-1)"/><rect x="270" y="40" width="170" height="50" rx="4" fill="var(--subtle)" stroke="var(--out)" stroke-width="3"/><text x="355.0" y="62" text-anchor="middle">Fecha ciclo?</text><text x="355.0" y="78" text-anchor="middle">acha(a) == acha(b)</text><line x1="440" y1="65" x2="470" y2="65" stroke="var(--out)" stroke-width="2" marker-end="url(#m-out-1)"/><rect x="470" y="40" width="110" height="50" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="525.0" y="62" text-anchor="middle">Aceita até</text><text x="525.0" y="78" text-anchor="middle">V - 1</text><line x1="580" y1="65" x2="610" y2="65" stroke="var(--back)" stroke-width="2" marker-end="url(#m-back-1)"/><rect x="610" y="40" width="100" height="50" rx="4" fill="var(--sand-bg)" stroke="var(--sand-line)" stroke-width="1.2"/><text x="660.0" y="62" text-anchor="middle">MST:</text><text x="660.0" y="78" text-anchor="middle">R$ 21 mil</text></svg></figure>
+
+<section style="--c:var(--blue)"><div class="rot"><i>1</i>Cenário</div><h2>Asfaltar seis vilas</h2>
+<p>A prefeitura quer asfaltar estradas entre seis vilas: Sede, Ponte, Brejo, Serra, Lagoa e Vale. A engenharia orçou nove trechos, de R$ 2 mil a R$ 9 mil. Depois da obra, deve dar para ir de qualquer vila a qualquer outra, e a prefeitura quer gastar o mínimo. Ela não pede o caminho mais curto entre duas vilas. Pede um conjunto de estradas que ligue todo mundo com a menor soma.</p>
+</section>
+
+<section style="--c:var(--amber)"><div class="rot"><i>2</i>O que quebra</div><h2>Os mais baratos, sem olhar mais nada</h2>
+<p>Você escolhe os trechos mais baratos até ligar tudo: Serra-Lagoa (2), Ponte-Brejo (3), Sede-Brejo (4), Ponte-Serra (5), Sede-Ponte (6) e Serra-Vale (7). São 6 estradas e R$ 27 mil. Mas a Sede-Ponte, de R$ 6 mil, não ligou nada novo. Sede e Ponte já se alcançavam pelo Brejo, por 4 + 3. A seis vilas bastam 5 estradas e R$ 21 mil.</p><figure><svg viewBox="0 0 720 190" role="img" aria-label="Triângulo Sede, Ponte, Brejo: Sede-Ponte de 6 fecha um ciclo inútil"><defs><marker id="m-out-2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--out)"/></marker><marker id="m-back-2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--back)"/></marker><marker id="m-err-2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--err)"/></marker><marker id="m-ink-2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker><marker id="m-ok-2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--ok)"/></marker></defs><rect x="60" y="30" width="90" height="36" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="105.0" y="52" text-anchor="middle">Sede</text><rect x="570" y="30" width="90" height="36" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="615.0" y="52" text-anchor="middle">Ponte</text><rect x="315" y="140" width="90" height="36" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="360.0" y="162" text-anchor="middle">Brejo</text><line x1="105" y1="66" x2="340" y2="140" stroke="var(--muted)" stroke-width="1.5"/><line x1="615" y1="66" x2="380" y2="140" stroke="var(--muted)" stroke-width="1.5"/><line x1="150" y1="48" x2="570" y2="48" stroke="var(--err)" stroke-width="1.5"/><text x="205" y="115" text-anchor="middle" class="mono">4</text><text x="525" y="115" text-anchor="middle" class="mono">3</text><text x="360" y="38" text-anchor="middle" fill="var(--err)">6: fecha ciclo</text></svg></figure>
+</section>
+
+<section style="--c:var(--purple)"><div class="rot"><i>3</i>Por que quebra</div><h2>Aresta barata pode não ligar nada</h2>
+<p>O custo da aresta não diz se ela é útil. Uma aresta só ajuda quando liga duas partes que ainda estão separadas. Se as duas pontas já estão ligadas por estradas aceitas, a nova só gasta dinheiro. Uma árvore com V vértices tem V - 1 arestas: com mais, fecha ciclo.</p>
+</section>
+
+<section style="--c:var(--green)"><div class="rot"><i>4</i>O nome</div><h2>Árvore geradora mínima e Kruskal</h2>
+<p>Uma <b>árvore geradora</b> é uma árvore que usa arestas do grafo e toca todos os vértices. A <b>árvore geradora mínima</b> (MST, <i>minimum spanning tree</i>) é a de menor soma de pesos, num grafo não dirigido e ponderado (CORMEN et al., 2024, cap. 21). O <b>algoritmo de Kruskal</b> ordena as arestas, aceita cada uma que não fecha ciclo e para com V - 1 (KRUSKAL, 1956). Ele acerta pela <b>propriedade do corte</b>: a aresta mais barata que cruza um corte é <b>segura</b>, ou seja, está em alguma MST.</p>
+<div class="chave"><b>Ideia-chave:</b> recuse a aresta cujas pontas já estão no mesmo grupo. O union-find (assunto 0148) responde isso comparando <code>acha(a)</code> com <code>acha(b)</code>.</div>
+</section>
+
+<section style="--c:var(--teal)"><div class="rot"><i>5</i>Como se resolve</div><h2>Ordenar, perguntar ao union-find, parar em V - 1</h2>
+<p>Cada peça remove uma parte do problema. A ordenação decide qual aresta olhar a seguir. O union-find responde "fecha ciclo?" quase em O(1). A parada em V - 1 evita olhar o resto. O custo é a ordenação, O(E log E), que também se escreve O(E log V) (CORMEN et al., 2024, cap. 21).</p><figure><svg viewBox="0 0 720 170" role="img" aria-label="Seis arestas examinadas em ordem: cinco aceitas e Sede-Ponte recusada"><defs><marker id="m-out-3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--out)"/></marker><marker id="m-back-3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--back)"/></marker><marker id="m-err-3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--err)"/></marker><marker id="m-ink-3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker><marker id="m-ok-3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--ok)"/></marker></defs><rect x="8" y="15" width="108" height="60" rx="4" fill="var(--ok-bg)" stroke="var(--ok)" stroke-width="1.2"/><text x="62.0" y="42" text-anchor="middle">Serra-Lagoa</text><text x="62.0" y="58" text-anchor="middle">2 aceita</text><rect x="126" y="15" width="108" height="60" rx="4" fill="var(--ok-bg)" stroke="var(--ok)" stroke-width="1.2"/><text x="180.0" y="42" text-anchor="middle">Ponte-Brejo</text><text x="180.0" y="58" text-anchor="middle">3 aceita</text><rect x="244" y="15" width="108" height="60" rx="4" fill="var(--ok-bg)" stroke="var(--ok)" stroke-width="1.2"/><text x="298.0" y="42" text-anchor="middle">Sede-Brejo</text><text x="298.0" y="58" text-anchor="middle">4 aceita</text><rect x="362" y="15" width="108" height="60" rx="4" fill="var(--ok-bg)" stroke="var(--ok)" stroke-width="1.2"/><text x="416.0" y="42" text-anchor="middle">Ponte-Serra</text><text x="416.0" y="58" text-anchor="middle">5 aceita</text><rect x="480" y="15" width="108" height="60" rx="4" fill="var(--err-bg)" stroke="var(--err)" stroke-width="1.2"/><text x="534.0" y="42" text-anchor="middle">Sede-Ponte</text><text x="534.0" y="58" text-anchor="middle">6 ciclo</text><rect x="598" y="15" width="108" height="60" rx="4" fill="var(--ok-bg)" stroke="var(--ok)" stroke-width="1.2"/><text x="652.0" y="42" text-anchor="middle">Serra-Vale</text><text x="652.0" y="58" text-anchor="middle">7 aceita</text><text x="360" y="115" text-anchor="middle" fill="var(--muted)">grupos no fim: {Sede, Ponte, Brejo, Serra, Lagoa, Vale}</text><text x="360" y="140" text-anchor="middle" class="mono">5 estradas, R$ 2 + 3 + 4 + 5 + 7 = 21 mil</text></svg></figure><pre>#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+
+#define V 6
+#define E 9
+
+typedef struct { int a, b, custo; } Aresta;
+
+const char *vilas[V] = {&quot;Sede&quot;, &quot;Ponte&quot;, &quot;Brejo&quot;, &quot;Serra&quot;, &quot;Lagoa&quot;, &quot;Vale&quot;};
+int pai[V], tamanho[V];
+
+int acha(int x) {
+    if (pai[x] != x) pai[x] = acha(pai[x]); // compressão de caminho
+    return pai[x];
+}
+
+int compara(const void *p, const void *q) {
+    const Aresta *x = p, *y = q;
+    return (x-&gt;custo &gt; y-&gt;custo) - (x-&gt;custo &lt; y-&gt;custo);
+}
+
+int main(void) {
+    Aresta e[E] = {{0, 2, 4}, {1, 2, 3}, {0, 1, 6}, {2, 3, 8}, {1, 3, 5},
+                   {1, 4, 9}, {3, 4, 2}, {3, 5, 7}, {4, 5, 7}};
+    qsort(e, E, sizeof(Aresta), compara);       // do mais barato ao mais caro
+    for (int v = 0; v &lt; V; v++) { pai[v] = v; tamanho[v] = 1; }
+    int total = 0, aceitas = 0;
+    for (int k = 0; k &lt; E &amp;&amp; aceitas &lt; V - 1; k++) {
+        int ra = acha(e[k].a), rb = acha(e[k].b);
+        printf(&quot;%s-%s (%d): &quot;, vilas[e[k].a], vilas[e[k].b], e[k].custo);
+        if (ra == rb) { printf(&quot;fecha ciclo\n&quot;); continue; }
+        if (tamanho[ra] &lt; tamanho[rb]) { int t = ra; ra = rb; rb = t; }
+        pai[rb] = ra;                            // une por tamanho
+        tamanho[ra] += tamanho[rb];
+        total += e[k].custo;
+        aceitas++;
+        printf(&quot;aceita\n&quot;);
+    }
+    printf(&quot;Total: R$ %d mil em %d estradas\n&quot;, total, aceitas);
+    return 0;
+}</pre>
+</section>
+
+<section style="--c:var(--purple)"><div class="rot"><i>T</i>Termos</div>
+<dl class="termos"><dt>árvore</dt><dd>grafo conexo e sem ciclo; com V vértices tem V - 1 arestas.</dd>
+<dt>árvore geradora</dt><dd>árvore que usa arestas do grafo e toca todos os vértices.</dd>
+<dt>árvore geradora mínima (MST)</dt><dd>árvore geradora de menor soma de pesos. <span class="evite">Evite: "caminho mínimo", que é outra pergunta.</span></dd>
+<dt>corte</dt><dd>divisão dos vértices em dois grupos.</dd>
+<dt>aresta leve</dt><dd>a aresta mais barata que cruza um corte.</dd>
+<dt>aresta segura</dt><dd>aresta que cabe em alguma MST; toda aresta leve é segura.</dd>
+<dt>union-find</dt><dd>estrutura que diz se dois vértices já estão no mesmo grupo e junta grupos.</dd>
+</dl></section>
+
+<section style="--c:var(--amber)"><div class="rot"><i>?</i>Confira</div>
+<div class="check"><p>1. As arestas são A-B (2), A-C (3), B-C (4), C-D (6) e B-D (5). Quais o Kruskal aceita, e qual é o custo total?</p>
+<button data-certo>A-B, A-C e B-D, custo 10</button><button>A-B, A-C e B-C, custo 9</button><button>A-B, A-C, B-C e B-D, custo 14</button>
+<div class="porque">Em ordem: A-B (2) e A-C (3) entram. B-C (4) é recusada, porque B e C já estão ligados por A. B-D (5) entra, e já há 3 arestas para 4 vértices. Total 2 + 3 + 5 = 10.</div></div>
+<div class="check"><p>2. Um grafo completo tem 10 vértices. Quantas arestas ele tem, e quantas tem a árvore geradora?</p>
+<button data-certo>45 e 9</button><button>90 e 10</button><button>45 e 10</button>
+<div class="porque">O grafo completo tem <code>10 · 9 / 2 = 45</code> arestas, e a árvore tem V - 1 = 9.</div></div>
+<div class="check"><p>3. Duas arestas custam 2.000.000.000 e -2.000.000.000. O que dá errado se o <code>qsort</code> compara com <code>x-&gt;custo - y-&gt;custo</code>?</p>
+<button data-certo>a subtração estoura o <code>int</code> e a ordem sai errada</button><button>nada, a subtração é segura</button><button>o <code>qsort</code> recusa custos negativos</button>
+<div class="porque">A diferença é 4.000.000.000, maior que o <code>int</code>. O sinal sai trocado. Use <code>(x-&gt;custo &gt; y-&gt;custo) - (x-&gt;custo &lt; y-&gt;custo)</code>.</div></div>
+<div class="check"><p>4. Num grafo de 8 vértices, quantas arestas o Kruskal aceita no máximo?</p>
+<button>8</button><button data-certo>7</button><button>6</button>
+<div class="porque">Uma árvore com V vértices tem V - 1 arestas. Com 7 aceitas o algoritmo para, mesmo que sobrem arestas na lista.</div></div>
+</section>
+
+<section style="--c:var(--sandc)"><div class="rot"><i>F</i>Fontes</div>
+<ul class="fontes"><li>KRUSKAL, 1956.</li><li class="proxima">CORMEN et al., 2024, cap. 21.</li><li>SEDGEWICK; WAYNE, 2011, árvore geradora mínima.</li></ul></section>
+</main>
+<script src="aula.js"></script>
+</body>
+</html>

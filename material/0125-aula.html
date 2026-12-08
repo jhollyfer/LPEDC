@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>0125 · Subconjuntos · Aula</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Oxanium:wght@600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="aula.css">
+</head>
+<body>
+<main>
+<nav class="volta"><a href="../index.html#conteudo/19-backtracking#0125--subconjuntos">← Assunto 0125 no guia</a></nav>
+<h1>Subconjuntos: sim ou não para cada item</h1>
+<p class="promessa">Você vai explicar como gerar os 2ⁿ subconjuntos de n itens, uma vez cada, pela recursão e pelos bits de um número.</p>
+
+<figure><svg viewBox="0 0 720 110" role="img" aria-label="Mapa: itens, decisão fora ou dentro, árvore de decisões, folhas, mostrar"><defs><marker id="aO" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--out)"/></marker><marker id="aB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--back)"/></marker><marker id="aE" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--err)"/></marker><marker id="aM" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--muted)"/></marker></defs><rect x="2" y="30" width="118" height="48" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="61.0" y="50.5" text-anchor="middle" fill="var(--ink)">3 complementos</text><text x="61.0" y="66.5" text-anchor="middle" fill="var(--ink)">do açaí</text><line x1="120" y1="54.0" x2="152" y2="54.0" stroke="var(--muted)" stroke-width="2" marker-end="url(#aM)"/><rect x="152" y="30" width="118" height="48" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="211.0" y="50.5" text-anchor="middle" fill="var(--ink)">Para cada item:</text><text x="211.0" y="66.5" text-anchor="middle" fill="var(--ink)">fora ou dentro</text><line x1="270" y1="54.0" x2="302" y2="54.0" stroke="var(--muted)" stroke-width="2" marker-end="url(#aM)"/><rect x="302" y="30" width="118" height="48" rx="4" fill="var(--subtle)" stroke="var(--out)" stroke-width="3"/><text x="361.0" y="50.5" text-anchor="middle" fill="var(--ink)">Árvore de</text><text x="361.0" y="66.5" text-anchor="middle" fill="var(--ink)">decisões</text><line x1="420" y1="54.0" x2="452" y2="54.0" stroke="var(--muted)" stroke-width="2" marker-end="url(#aM)"/><rect x="452" y="30" width="118" height="48" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="511.0" y="50.5" text-anchor="middle" fill="var(--ink)">2ⁿ folhas =</text><text x="511.0" y="66.5" text-anchor="middle" fill="var(--ink)">2ⁿ subconjuntos</text><line x1="570" y1="54.0" x2="602" y2="54.0" stroke="var(--muted)" stroke-width="2" marker-end="url(#aM)"/><rect x="602" y="30" width="118" height="48" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="661.0" y="50.5" text-anchor="middle" fill="var(--ink)">Mostrar</text><text x="661.0" y="66.5" text-anchor="middle" fill="var(--ink)">cada copo</text></svg></figure>
+<section style="--c:var(--blue)"><div class="rot"><i>1</i>Cenário</div><h2>Um copo de açaí com três complementos</h2>
+<p>Você monta um copo de açaí. Os complementos são granola, banana e paçoca, e para cada um a resposta é sim ou não. Dois jeitos para a granola, vezes dois para a banana, vezes dois para a paçoca: 2 × 2 × 2 = 8 copos.</p>
+</section>
+<section style="--c:var(--amber)"><div class="rot"><i>2</i>O que quebra</div><h2>Listar os copos à mão esquece e repete</h2>
+<p>Com 3 itens, dá para listar de cabeça. Mas é fácil escrever {granola, banana} e depois {banana, granola}, que é o mesmo copo, e esquecer o copo vazio e o copo com tudo. Com 20 itens, a lista passa de um milhão de copos.</p><figure><svg viewBox="0 0 720 140" role="img" aria-label="Listar copos à mão repete um subconjunto e esquece outros"><defs><marker id="aO" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--out)"/></marker><marker id="aB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--back)"/></marker><marker id="aE" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--err)"/></marker><marker id="aM" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--muted)"/></marker></defs><text x="10" y="24" text-anchor="start" fill="var(--ink)">à mão:</text><rect x="80" y="8" width="110" height="30" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="135.0" y="27.5" text-anchor="middle" fill="var(--ink)" font-size="12">{granola}</text><rect x="200" y="8" width="110" height="30" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="255.0" y="27.5" text-anchor="middle" fill="var(--ink)" font-size="12">{banana}</text><rect x="320" y="8" width="150" height="30" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="395.0" y="27.5" text-anchor="middle" fill="var(--ink)" font-size="12">{granola, banana}</text><rect x="480" y="8" width="150" height="30" rx="4" fill="var(--err-bg)" stroke="var(--err)" stroke-width="2.5"/><text x="555.0" y="27.5" text-anchor="middle" fill="var(--ink)" font-size="12">{banana, granola}</text><text x="555" y="60" text-anchor="middle" fill="var(--err)" font-size="12">repetido</text><rect x="80" y="80" width="550" height="36" rx="4" fill="var(--err-bg)" stroke="var(--err)" stroke-width="2.5"/><text x="355.0" y="102.5" text-anchor="middle" fill="var(--ink)" font-size="12">faltaram: {}, {paçoca}, {granola, paçoca}, {banana, paçoca} e o copo com tudo</text></svg></figure>
+</section>
+<section style="--c:var(--purple)"><div class="rot"><i>3</i>Por que quebra</div><h2>Falta um método que visite cada possibilidade uma vez</h2>
+<p>Para testar todas as possibilidades de um problema, você precisa de um jeito de gerar cada uma exatamente uma vez, sem esquecer nenhuma e sem repetir. Um desenho organiza a conta: cada item é uma pergunta, e cada resposta abre um ramo.</p>
+</section>
+<section style="--c:var(--green)"><div class="rot"><i>4</i>O nome</div><h2>Subconjunto, conjunto das partes e árvore de decisões</h2>
+<p>Cada copo é um <b>subconjunto</b>: um grupo formado por alguns dos itens, em que a ordem não importa. Com n itens há <b>2ⁿ</b> subconjuntos, contando o vazio e o conjunto inteiro. A coleção deles é o <b>conjunto das partes</b>, e gerar todos, um por um, é <b>enumerar</b> (FEOFILOFF, 2009). Na <b>árvore de decisões</b>, cada nível decide um item, e as folhas são os 2ⁿ subconjuntos (ZIVIANI, 2010, cap. 2).</p><div class="chave"><b>Ideia-chave:</b> cada item é um sim ou não. A recursão percorre a árvore inteira: primeiro sem o item, depois com ele.</div>
+</section>
+<section style="--c:var(--teal)"><div class="rot"><i>5</i>Como se resolve</div><h2>Recursão sem o item, recursão com o item</h2>
+<p>A função <code>gera(i, k)</code> cuida do item i e abre os dois ramos. A cesta guarda os itens escolhidos, e k conta quantos há nela. Como k é parâmetro, cada chamada tem a sua cópia, e a escolha feita lá embaixo se desfaz sozinha na volta (KERNIGHAN; RITCHIE, 1989).</p><figure><svg viewBox="0 0 720 235" role="img" aria-label="Árvore de decisões de três itens com oito folhas"><defs><marker id="aO" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--out)"/></marker><marker id="aB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--back)"/></marker><marker id="aE" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--err)"/></marker><marker id="aM" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--muted)"/></marker></defs><rect x="12.0" y="143.0" width="80" height="26" rx="4" fill="var(--ok-bg)" stroke="var(--ok)" stroke-width="2"/><text x="52.0" y="160.5" text-anchor="middle" fill="var(--ink)" class="mono" font-size="11">{}</text><line x1="96.0" y1="123.0" x2="52.0" y2="143.0" stroke="var(--line2)" stroke-width="1.5"/><rect x="100.0" y="143.0" width="80" height="26" rx="4" fill="var(--ok-bg)" stroke="var(--ok)" stroke-width="2"/><text x="140.0" y="160.5" text-anchor="middle" fill="var(--ink)" class="mono" font-size="11">{P}</text><line x1="96.0" y1="123.0" x2="140.0" y2="143.0" stroke="var(--line2)" stroke-width="1.5"/><rect x="56.0" y="97.0" width="80" height="26" rx="4" fill="var(--bg)" stroke="var(--line2)" stroke-width="1"/><text x="96.0" y="114.5" text-anchor="middle" fill="var(--faint)" class="mono" font-size="11">paçoca?</text><line x1="184.0" y1="77.0" x2="96.0" y2="97.0" stroke="var(--line2)" stroke-width="1.5"/><rect x="188.0" y="143.0" width="80" height="26" rx="4" fill="var(--ok-bg)" stroke="var(--ok)" stroke-width="2"/><text x="228.0" y="160.5" text-anchor="middle" fill="var(--ink)" class="mono" font-size="11">{B}</text><line x1="272.0" y1="123.0" x2="228.0" y2="143.0" stroke="var(--line2)" stroke-width="1.5"/><rect x="276.0" y="143.0" width="80" height="26" rx="4" fill="var(--ok-bg)" stroke="var(--ok)" stroke-width="2"/><text x="316.0" y="160.5" text-anchor="middle" fill="var(--ink)" class="mono" font-size="11">{B,P}</text><line x1="272.0" y1="123.0" x2="316.0" y2="143.0" stroke="var(--line2)" stroke-width="1.5"/><rect x="232.0" y="97.0" width="80" height="26" rx="4" fill="var(--bg)" stroke="var(--line2)" stroke-width="1"/><text x="272.0" y="114.5" text-anchor="middle" fill="var(--faint)" class="mono" font-size="11">paçoca?</text><line x1="184.0" y1="77.0" x2="272.0" y2="97.0" stroke="var(--line2)" stroke-width="1.5"/><rect x="144.0" y="51.0" width="80" height="26" rx="4" fill="var(--bg)" stroke="var(--line2)" stroke-width="1"/><text x="184.0" y="68.5" text-anchor="middle" fill="var(--faint)" class="mono" font-size="11">banana?</text><line x1="360.0" y1="31.0" x2="184.0" y2="51.0" stroke="var(--line2)" stroke-width="1.5"/><rect x="364.0" y="143.0" width="80" height="26" rx="4" fill="var(--ok-bg)" stroke="var(--ok)" stroke-width="2"/><text x="404.0" y="160.5" text-anchor="middle" fill="var(--ink)" class="mono" font-size="11">{G}</text><line x1="448.0" y1="123.0" x2="404.0" y2="143.0" stroke="var(--line2)" stroke-width="1.5"/><rect x="452.0" y="143.0" width="80" height="26" rx="4" fill="var(--ok-bg)" stroke="var(--ok)" stroke-width="2"/><text x="492.0" y="160.5" text-anchor="middle" fill="var(--ink)" class="mono" font-size="11">{G,P}</text><line x1="448.0" y1="123.0" x2="492.0" y2="143.0" stroke="var(--line2)" stroke-width="1.5"/><rect x="408.0" y="97.0" width="80" height="26" rx="4" fill="var(--bg)" stroke="var(--line2)" stroke-width="1"/><text x="448.0" y="114.5" text-anchor="middle" fill="var(--faint)" class="mono" font-size="11">paçoca?</text><line x1="536.0" y1="77.0" x2="448.0" y2="97.0" stroke="var(--line2)" stroke-width="1.5"/><rect x="540.0" y="143.0" width="80" height="26" rx="4" fill="var(--ok-bg)" stroke="var(--ok)" stroke-width="2"/><text x="580.0" y="160.5" text-anchor="middle" fill="var(--ink)" class="mono" font-size="11">{G,B}</text><line x1="624.0" y1="123.0" x2="580.0" y2="143.0" stroke="var(--line2)" stroke-width="1.5"/><rect x="628.0" y="143.0" width="80" height="26" rx="4" fill="var(--ok-bg)" stroke="var(--ok)" stroke-width="2"/><text x="668.0" y="160.5" text-anchor="middle" fill="var(--ink)" class="mono" font-size="11">{G,B,P}</text><line x1="624.0" y1="123.0" x2="668.0" y2="143.0" stroke="var(--line2)" stroke-width="1.5"/><rect x="584.0" y="97.0" width="80" height="26" rx="4" fill="var(--bg)" stroke="var(--line2)" stroke-width="1"/><text x="624.0" y="114.5" text-anchor="middle" fill="var(--faint)" class="mono" font-size="11">paçoca?</text><line x1="536.0" y1="77.0" x2="624.0" y2="97.0" stroke="var(--line2)" stroke-width="1.5"/><rect x="496.0" y="51.0" width="80" height="26" rx="4" fill="var(--bg)" stroke="var(--line2)" stroke-width="1"/><text x="536.0" y="68.5" text-anchor="middle" fill="var(--faint)" class="mono" font-size="11">banana?</text><line x1="360.0" y1="31.0" x2="536.0" y2="51.0" stroke="var(--line2)" stroke-width="1.5"/><rect x="320.0" y="5.0" width="80" height="26" rx="4" fill="var(--subtle)" stroke="var(--out)" stroke-width="2"/><text x="360.0" y="22.5" text-anchor="middle" fill="var(--ink)" class="mono" font-size="11">granola?</text><text x="360" y="196" text-anchor="middle" fill="var(--muted)" font-size="12">cada nó decide um item: à esquerda sem ele, à direita com ele</text><text x="360" y="216" text-anchor="middle" fill="var(--muted)" font-size="12">G = granola, B = banana, P = paçoca; 15 nós, 8 folhas</text></svg></figure><pre>#include &lt;stdio.h&gt;
+
+#define N 3
+
+const char *nomes[N] = {"granola", "banana", "paçoca"};
+int cesta[N];
+
+void gera(int i, int k) {
+    if (i == N) {                       // decidiu todos: mostra
+        printf("{");
+        for (int j = 0; j &lt; k; j++) {
+            printf(j == 0 ? "%s" : ", %s", nomes[cesta[j]]);
+        }
+        printf("}\n");
+        return;
+    }
+    gera(i + 1, k);                     // sem o item i
+    cesta[k] = i;                       // com o item i
+    gera(i + 1, k + 1);
+}
+
+int main(void) {
+    gera(0, 0);
+    return 0;
+}
+// Saída: 8 linhas, de {} até {granola, banana, paçoca}</pre><p>Há um segundo jeito, sem recursão, com os bits de um número (assunto 0065). Conte <code>m</code> de 0 a 2ⁿ - 1 e leia o bit i de m como "o item i entra" (KNUTH, 2011). O 5, em binário <code>101</code>, é granola e paçoca. Teste com <code>if (m &amp; (1 &lt;&lt; i))</code>, sem comparar com 1.</p><p>A árvore tem 2ⁿ⁺¹ - 1 nós: 15 chamadas para três itens. Mostrar cada subconjunto custa até n passos, e o total é <b>O(n · 2ⁿ)</b>. A pilha tem no máximo n + 1 quadros.</p>
+</section>
+
+<section style="--c:var(--purple)"><div class="rot"><i>T</i>Termos</div>
+<dl class="termos"><dt>subconjunto</dt><dd>grupo formado por alguns dos itens de um conjunto, sem importar a ordem. <span class="evite">Evite: "combinação" sem dizer de quantos itens.</span></dd>
+<dt>conjunto das partes</dt><dd>a coleção de todos os subconjuntos; tem 2ⁿ elementos.</dd>
+<dt>enumerar</dt><dd>gerar todos os casos de um problema, um por um. <span class="evite">Evite: "listar de cabeça".</span></dd>
+<dt>árvore de decisões</dt><dd>desenho em que cada nível decide um item e cada caminho até uma folha é uma sequência de decisões.</dd>
+<dt>parâmetro</dt><dd>variável que cada chamada recebe como cópia própria; desfaz-se sozinha na volta.</dd>
+<dt><code>1 &lt;&lt; i</code></dt><dd>um 1 deslocado i casas à esquerda; serve para testar o bit i.</dd>
+</dl></section>
+
+<section style="--c:var(--amber)"><div class="rot"><i>?</i>Confira</div>
+<div class="check"><p>Uma pizzaria tem 5 coberturas, e cada uma entra ou não. Quantas pizzas existem, e quantas chamadas a versão recursiva faz?</p>
+<button>25 pizzas e 31 chamadas</button><button data-certo>32 pizzas e 63 chamadas</button><button>32 pizzas e 32 chamadas</button>
+<div class="porque">São 2⁵ = 32 pizzas, contando a sem cobertura. A árvore tem 2⁶ - 1 = 63 nós, e a recursão faz uma chamada por nó.</div></div>
+<div class="check"><p>Com os itens 0 a 3 sendo A, B, C e D, que subconjunto o contador m = 13 representa?</p>
+<button>{A, B, D}</button><button data-certo>{A, C, D}</button><button>{B, C, D}</button>
+<div class="porque">O 13 em binário é 1101: os bits 0, 2 e 3 estão ligados, e o bit 1 não. Isso dá {A, C, D}.</div></div>
+<div class="check"><p>Um programa enumera subconjuntos de 40 itens com for (int m = 0; m < (1 << 40); m++). O que está errado?</p>
+<button>Nada, é só lento</button><button data-certo>Um int de 32 bits não comporta 1 << 40; use 1ULL << 40, e mesmo assim são mais de um trilhão de subconjuntos</button><button>O laço deveria começar em 1</button>
+<div class="porque">O resultado de 1 << 40 num int é indefinido. Mesmo com 1ULL << 40, o método não serve para esse n.</div></div>
+</section>
+
+<section style="--c:var(--sandc)"><div class="rot"><i>F</i>Fontes</div>
+<ul class="fontes"><li class="proxima">FEOFILOFF, 2009.</li><li>ZIVIANI, 2010, cap. 2.</li><li>KNUTH, 2011.</li><li>KERNIGHAN; RITCHIE, 1989.</li></ul></section>
+</main>
+<script src="aula.js"></script>
+</body>
+</html>

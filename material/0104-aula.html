@@ -30,6 +30,7 @@
 </section>
 <section style="--c:var(--teal)"><div class="rot"><i>5</i>Como se resolve</div><h2>Usar as duas, uma em cada pedido</h2>
 <p>A BST continua responsável pela matrícula. Para o pódio, um percurso em ordem copia os alunos para um vetor, e a fase 1 do heapsort monta um heap pelos treinos em O(n). Tirar o máximo 3 vezes custa 3 descidas de O(log n). Você não ordena o vetor inteiro, e a BST fica intacta (TENENBAUM; LANGSAM; AUGENSTEIN, 1995, cap. 6). Se o registro fosse grande, o heap guardaria ponteiros para os registros, e as trocas moveriam só 8 bytes.</p><figure><svg viewBox="0 0 720 150" role="img" aria-label="A BST de matrículas é copiada em ordem para um vetor, o vetor vira heap pelos treinos e três saídas formam o pódio"><defs><marker id="m9l" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--line2)"/></marker><marker id="m9o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--out)"/></marker><marker id="m9b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--back)"/></marker><marker id="m9e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--err)"/></marker><marker id="m9g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--ok)"/></marker></defs><rect x="10" y="40" width="150" height="56" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="85.0" y="64.5" text-anchor="middle" font-size="13" fill="var(--ink)">BST por matrícula</text><text x="85.0" y="80.5" text-anchor="middle" font-size="13" fill="var(--ink)">7 alunos</text><rect x="205" y="40" width="140" height="56" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="275.0" y="64.5" text-anchor="middle" font-size="13" fill="var(--ink)">em ordem:</text><text x="275.0" y="80.5" text-anchor="middle" font-size="13" fill="var(--ink)">cópia no vetor</text><rect x="390" y="40" width="140" height="56" rx="4" fill="var(--subtle)" stroke="var(--out)" stroke-width="3"/><text x="460.0" y="64.5" text-anchor="middle" font-size="13" fill="var(--ink)">heap de máximo</text><text x="460.0" y="80.5" text-anchor="middle" font-size="13" fill="var(--ink)">pelos treinos</text><rect x="575" y="40" width="135" height="56" rx="4" fill="var(--sand-bg)" stroke="var(--back)" stroke-width="2.5"/><text x="642.5" y="56.5" text-anchor="middle" font-size="12" fill="var(--ink)">1º Eva (20)</text><text x="642.5" y="72.5" text-anchor="middle" font-size="12" fill="var(--ink)">2º Carla (15)</text><text x="642.5" y="88.5" text-anchor="middle" font-size="12" fill="var(--ink)">3º Ana (12)</text><line x1="160" y1="68" x2="205" y2="68" stroke="var(--out)" stroke-width="2" marker-end="url(#m9o)"/><line x1="345" y1="68" x2="390" y2="68" stroke="var(--out)" stroke-width="2" marker-end="url(#m9o)"/><line x1="530" y1="68" x2="575" y2="68" stroke="var(--back)" stroke-width="2" marker-end="url(#m9b)"/><text x="85" y="125" text-anchor="middle" font-size="12" fill="var(--ok)">continua intacta</text><text x="275" y="125" text-anchor="middle" font-size="12" fill="var(--ink)">O(n)</text><text x="460" y="125" text-anchor="middle" font-size="12" fill="var(--ink)">O(n) + 3 · O(log n)</text></svg></figure><pre><code>#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
 
 typedef struct {
     int matricula;
@@ -42,7 +43,18 @@ typedef struct No {
     struct No *esq, *dir;
 } No;
 
-No *insere(No *r, Aluno a);   // BST pela matrícula (assunto 0099)
+No *insere(No *r, Aluno a) {   // BST pela matrícula (assunto 0099)
+    if (r == NULL) {
+        No *n = malloc(sizeof(No));
+        if (n == NULL) exit(1);
+        n-&gt;a = a;
+        n-&gt;esq = n-&gt;dir = NULL;
+        return n;
+    }
+    if (a.matricula &lt; r-&gt;a.matricula) r-&gt;esq = insere(r-&gt;esq, a);
+    else if (a.matricula &gt; r-&gt;a.matricula) r-&gt;dir = insere(r-&gt;dir, a);
+    return r;
+}
 
 int para_vetor(const No *r, Aluno v[], int n) { // em ordem: copia
     if (r == NULL) return n;
@@ -70,7 +82,20 @@ void podio(const No *r, int k) {
         v[0] = v[--n];
         desce(v, n, 0);
     }
-}</code></pre><p>As funções da BST (<code>insere</code>, busca, remoção) são as dos assuntos 0099 e 0100, comparando <code>r->a.matricula</code> onde antes comparavam <code>r->chave</code>.</p>
+}
+
+int main(void) {
+    Aluno t[] = {{50, "Ana", 12}, {30, "Bruno", 8}, {70, "Carla", 15}, {20, "Davi", 4},
+                 {40, "Eva", 20}, {60, "Fabio", 9}, {80, "Gil", 11}};
+    No *cad = NULL;
+    for (int i = 0; i &lt; 7; i++) cad = insere(cad, t[i]);
+    podio(cad, 3);
+    return 0;
+}
+// Saída:
+// 1º Eva (20)
+// 2º Carla (15)
+// 3º Ana (12)</code></pre><p>A busca e a remoção são as dos assuntos 0099 e 0100, comparando <code>r->a.matricula</code> onde antes comparavam <code>r->chave</code>.</p>
 </section>
 <section style="--c:var(--purple)"><div class="rot"><i>T</i>Termos</div>
 <dl class="termos"><dt>registro</dt><dd><code>struct</code> que agrupa os campos de uma entidade, como matrícula, nome e treinos.</dd><dt>chave</dt><dd>campo do registro que decide a posição na árvore.</dd><dt>ponteiro para registro</dt><dd>endereço de um registro dentro do nó; vale até a próxima remoção.</dd><dt>k maiores</dt><dd>os k itens de maior valor; saem de um heap em O(n) + k · O(log n), sem ordenar tudo.</dd></dl></section>

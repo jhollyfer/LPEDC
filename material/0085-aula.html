@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>0085 · Fila · Aula</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Oxanium:wght@600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="aula.css">
+</head>
+<body>
+<main>
+<nav class="volta"><a href="../index.html#conteudo/12-pilhas-e-filas#0085--fila">← Assunto 0085 no guia</a></nav>
+<h1>Fila: o primeiro a chegar é o primeiro a sair</h1>
+<p class="promessa">Ao fim, você explica o FIFO e por que a fila circular usa o resto da divisão e um contador.</p>
+<figure><svg viewBox="0 0 720 110" role="img" aria-label="Mapa: main usa fila.h; a struct guarda itens, inicio e n; o fim é calculado com resto da divisão"><defs><marker id="a1out" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--out)"/></marker><marker id="a1back" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--back)"/></marker><marker id="a1err" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--err)"/></marker><marker id="a1ok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--ok)"/></marker><marker id="a1line" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--line2)"/></marker></defs><rect x="10" y="35" width="100" height="44" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="60.0" y="61.5" text-anchor="middle" fill="var(--ink)">main</text><rect x="150" y="35" width="130" height="44" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="215.0" y="53.5" text-anchor="middle" fill="var(--ink)">fila.h</text><text x="215.0" y="69.5" text-anchor="middle" fill="var(--ink)">insere, retira</text><rect x="320" y="35" width="190" height="44" rx="4" fill="var(--subtle)" stroke="var(--out)" stroke-width="3"/><text x="415.0" y="53.5" text-anchor="middle" fill="var(--ink)">struct fila</text><text x="415.0" y="69.5" text-anchor="middle" fill="var(--ink)">itens[], inicio, n</text><rect x="550" y="35" width="160" height="44" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="630.0" y="53.5" text-anchor="middle" fill="var(--ink)">vetor circular</text><text x="630.0" y="69.5" text-anchor="middle" fill="var(--ink)">(inicio+n) % CAP</text><line x1="110" y1="57" x2="150" y2="57" stroke="var(--out)" stroke-width="2" marker-end="url(#a1out)"/><line x1="280" y1="57" x2="320" y2="57" stroke="var(--out)" stroke-width="2" marker-end="url(#a1out)"/><line x1="510" y1="57" x2="550" y2="57" stroke="var(--out)" stroke-width="2" marker-end="url(#a1out)"/></svg></figure>
+<section style="--c:var(--blue)"><div class="rot"><i>1</i>Cenário</div><h2>Senhas na lotérica</h2>
+<p>Na lotérica você pega a senha 35 e espera. Quem chegou antes é atendido antes, e a senha 40, recém-saída da maquininha, espera todo mundo da frente. A pilha entregaria a senha mais recente: seria um desastre.</p>
+</section>
+<section style="--c:var(--amber)"><div class="rot"><i>2</i>O que quebra</div><h2>No vetor, a fila anda para a direita</h2>
+<p>Com o início fixo em <code>itens[0]</code>, cada retirada empurra todos uma casa: O(n). Se você só avança o índice do início, a fila anda para a direita. No painel de 8 senhas, depois de atender 31 a 34, as senhas 35 a 38 ficam nas gavetas 4 a 7. A senha 39 não cabe, mesmo com 4 gavetas vazias no começo.</p><figure><svg viewBox="0 0 720 190" role="img" aria-label="Vetor de 8 gavetas com as senhas 35 a 38 nas gavetas 4 a 7: a 39 não cabe, embora as gavetas 0 a 3 estejam vazias"><defs><marker id="a2out" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--out)"/></marker><marker id="a2back" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--back)"/></marker><marker id="a2err" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--err)"/></marker><marker id="a2ok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--ok)"/></marker><marker id="a2line" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--line2)"/></marker></defs><rect x="40" y="50" width="70" height="40" fill="var(--subtle)" stroke="var(--err)" stroke-width="3"/><rect x="110" y="50" width="70" height="40" fill="var(--subtle)" stroke="var(--err)" stroke-width="3"/><rect x="180" y="50" width="70" height="40" fill="var(--subtle)" stroke="var(--err)" stroke-width="3"/><rect x="250" y="50" width="70" height="40" fill="var(--subtle)" stroke="var(--err)" stroke-width="3"/><rect x="320" y="50" width="70" height="40" fill="var(--subtle)" stroke="var(--out)" stroke-width="3"/><text x="355.0" y="74.5" text-anchor="middle" class="mono" fill="var(--ink)">35</text><rect x="390" y="50" width="70" height="40" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="425.0" y="74.5" text-anchor="middle" class="mono" fill="var(--ink)">36</text><rect x="460" y="50" width="70" height="40" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="495.0" y="74.5" text-anchor="middle" class="mono" fill="var(--ink)">37</text><rect x="530" y="50" width="70" height="40" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="565.0" y="74.5" text-anchor="middle" class="mono" fill="var(--ink)">38</text><text x="75" y="112" text-anchor="middle" class="mono" fill="var(--ink)">0</text><text x="145" y="112" text-anchor="middle" class="mono" fill="var(--ink)">1</text><text x="215" y="112" text-anchor="middle" class="mono" fill="var(--ink)">2</text><text x="285" y="112" text-anchor="middle" class="mono" fill="var(--ink)">3</text><text x="355" y="112" text-anchor="middle" class="mono" fill="var(--ink)">4</text><text x="425" y="112" text-anchor="middle" class="mono" fill="var(--ink)">5</text><text x="495" y="112" text-anchor="middle" class="mono" fill="var(--ink)">6</text><text x="565" y="112" text-anchor="middle" class="mono" fill="var(--ink)">7</text><text x="355" y="38" text-anchor="middle" class="mono" fill="var(--ink)">início</text><rect x="40" y="130" width="100" height="34" rx="4" fill="var(--subtle)" stroke="var(--err)" stroke-width="3"/><text x="90.0" y="151.5" text-anchor="middle" fill="var(--ink)">senha 39</text><text x="160" y="152" text-anchor="start" fill="var(--err)">bate no fim do vetor com 4 gavetas livres no começo</text></svg></figure>
+</section>
+<section style="--c:var(--purple)"><div class="rot"><i>3</i>Por que quebra</div><h2>A fila usa as duas pontas</h2>
+<p>A pilha mexe numa ponta só. A fila entra por uma e sai pela outra, e as duas andam no vetor. Quando uma chega ao fim, o espaço usado fica para trás, e o do começo se perde.</p>
+</section>
+<section style="--c:var(--green)"><div class="rot"><i>4</i>O nome</div><h2>O nome: fila, FIFO e fila circular</h2>
+<p>A <b>fila</b> (<i>queue</i>) entrega o item mais antigo: entra pelo <b>fim</b>, sai pelo <b>início</b>. É <b>FIFO</b>, <i>first in, first out</i> (FEOFILOFF, 2009). No Cormen, ENQUEUE e DEQUEUE (CORMEN et al., 2024, cap. 10). A <b>fila circular</b> faz o índice, ao passar da última gaveta, voltar à gaveta 0 (CELES; RANGEL, 2002).</p><div class="chave"><b>Ideia-chave:</b> guarde o <code>inicio</code> e a quantidade <code>n</code>. A próxima vaga é <code>(inicio + n) % CAPACIDADE</code>, e o resto da divisão faz a volta sozinho.</div>
+</section>
+<section style="--c:var(--teal)"><div class="rot"><i>5</i>Como se resolve</div><h2>Resto da divisão e um contador</h2>
+<p>Cada peça remove uma parte do problema. O <code>%</code> tira o deslocamento e o fim do vetor. O contador <code>n</code> separa fila cheia de vazia: só com <code>inicio</code> e <code>fim</code>, as duas têm <code>inicio == fim</code>. A alternativa é sacrificar uma gaveta, como o Cormen, que guarda no máximo n - 1 itens em n posições (CORMEN et al., 2024, cap. 10).</p><figure><svg viewBox="0 0 720 210" role="img" aria-label="Fila circular de 8 gavetas: inicio em 4 e n igual a 6 guardam 35 a 38 nas gavetas 4 a 7 e 39 e 40 nas gavetas 0 e 1"><defs><marker id="a3out" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--out)"/></marker><marker id="a3back" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--back)"/></marker><marker id="a3err" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--err)"/></marker><marker id="a3ok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--ok)"/></marker><marker id="a3line" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--line2)"/></marker></defs><rect x="40" y="70" width="70" height="40" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="75.0" y="94.5" text-anchor="middle" class="mono" fill="var(--ink)">39</text><rect x="110" y="70" width="70" height="40" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="145.0" y="94.5" text-anchor="middle" class="mono" fill="var(--ink)">40</text><rect x="180" y="70" width="70" height="40" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><rect x="250" y="70" width="70" height="40" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><rect x="320" y="70" width="70" height="40" fill="var(--subtle)" stroke="var(--out)" stroke-width="3"/><text x="355.0" y="94.5" text-anchor="middle" class="mono" fill="var(--ink)">35</text><rect x="390" y="70" width="70" height="40" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="425.0" y="94.5" text-anchor="middle" class="mono" fill="var(--ink)">36</text><rect x="460" y="70" width="70" height="40" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="495.0" y="94.5" text-anchor="middle" class="mono" fill="var(--ink)">37</text><rect x="530" y="70" width="70" height="40" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="565.0" y="94.5" text-anchor="middle" class="mono" fill="var(--ink)">38</text><text x="75" y="132" text-anchor="middle" class="mono" fill="var(--ink)">0</text><text x="145" y="132" text-anchor="middle" class="mono" fill="var(--ink)">1</text><text x="215" y="132" text-anchor="middle" class="mono" fill="var(--ink)">2</text><text x="285" y="132" text-anchor="middle" class="mono" fill="var(--ink)">3</text><text x="355" y="132" text-anchor="middle" class="mono" fill="var(--ink)">4</text><text x="425" y="132" text-anchor="middle" class="mono" fill="var(--ink)">5</text><text x="495" y="132" text-anchor="middle" class="mono" fill="var(--ink)">6</text><text x="565" y="132" text-anchor="middle" class="mono" fill="var(--ink)">7</text><text x="355" y="58" text-anchor="middle" class="mono" fill="var(--ink)">inicio</text><path d="M 565 68 C 565 20 75 20 75 66" fill="none" stroke="var(--back)" stroke-width="2" marker-end="url(#a3back)"/><text x="320" y="38" text-anchor="middle" class="mono" fill="var(--ink)">(inicio + n) % 8 dá a volta: 4 + 4 = 8, resto 0</text><text x="40" y="175" text-anchor="start" fill="var(--ink)">n = 6: 35 36 37 38 39 40 na ordem de chegada</text></svg></figure><pre><code>#define CAPACIDADE 8
+struct fila {
+    int itens[CAPACIDADE];
+    int inicio; // posição do primeiro da fila (o próximo a sair)
+    int n;      // quantos estão na fila: separa &quot;cheia&quot; de &quot;vazia&quot;
+};
+
+bool fila_insere(Fila *f, int valor) {
+    if (f-&gt;n == CAPACIDADE) return false; // cheia
+    int fim = (f-&gt;inicio + f-&gt;n) % CAPACIDADE; // dá a volta
+    f-&gt;itens[fim] = valor;
+    f-&gt;n++;
+    return true;
+}
+
+bool fila_retira(Fila *f, int *valor) {
+    if (f-&gt;n == 0) return false; // vazia
+    *valor = f-&gt;itens[f-&gt;inicio];
+    f-&gt;inicio = (f-&gt;inicio + 1) % CAPACIDADE;
+    f-&gt;n--;
+    return true;
+}</code></pre><p>Inserir e retirar custam O(1). Calcular o tamanho como <code>fim - inicio</code> dá negativo depois da volta (início 4, fim 2 dá -2): use o contador <code>n</code>.</p>
+</section>
+<section style="--c:var(--purple)"><div class="rot"><i>T</i>Termos</div>
+<dl class="termos"><dt>fila</dt><dd>estrutura que entrega o item mais antigo: entra no fim, sai no início.</dd><dt>FIFO</dt><dd><i>first in, first out</i>: o primeiro a entrar é o primeiro a sair.</dd><dt><code>inicio</code></dt><dd>gaveta do próximo a sair.</dd><dt>fila circular</dt><dd>fila em vetor em que o índice volta à gaveta 0 depois da última. <span class="evite">Evite: "fila cíclica" solto</span></dd><dt><code>%</code> (resto)</dt><dd>resto da divisão inteira; faz o índice dar a volta.</dd><dt>enqueue / dequeue</dt><dd>nomes do Cormen para inserir no fim e retirar do início.</dd></dl></section>
+<section style="--c:var(--amber)"><div class="rot"><i>?</i>Confira</div>
+<div class="check"><p>1. Fila circular com <code>CAPACIDADE</code> 8, <code>inicio</code> em 6 e <code>n</code> valendo 3. Em que gaveta entra o próximo item?</p>
+<button>9</button>
+<button data-certo>1</button>
+<button>3</button>
+<div class="porque"><code>(6 + 3) % 8</code> dá 1. A conta dá a volta sozinha.</div></div>
+<div class="check"><p>2. Com 8 gavetas e o método de sacrificar uma gaveta, quantos itens cabem?</p>
+<button>8</button>
+<button data-certo>7</button>
+<button>6</button>
+<div class="porque">Cabem 7. Sem a gaveta sacrificada, fila cheia e vazia teriam <code>inicio == fim</code>.</div></div>
+<div class="check"><p>3. Com <code>inicio</code> em 7 e 8 gavetas, qual é o novo <code>inicio</code> depois de uma retirada?</p>
+<button>8</button>
+<button data-certo>0</button>
+<button>7</button>
+<div class="porque"><code>(7 + 1) % 8</code> dá 0: o índice volta à primeira gaveta.</div></div>
+<div class="check"><p>4. Quem sai primeiro: a senha 35 ou a 40, que chegou por último?</p>
+<button>A 40</button>
+<button data-certo>A 35</button>
+<button>Tanto faz</button>
+<div class="porque">FIFO: o primeiro a entrar é o primeiro a sair.</div></div>
+</section>
+<section style="--c:var(--sandc)"><div class="rot"><i>F</i>Fontes</div>
+<ul class="fontes"><li class="proxima">FEOFILOFF, P. Algoritmos em linguagem C. Elsevier, 2009.</li><li>CORMEN, T. H. et al. Algoritmos: teoria e prática. 4. ed. GEN LTC, 2024, cap. 10.</li><li>CELES, W.; RANGEL, J. L. Apostila de estruturas de dados. PUC-Rio, 2002.</li><li>TENENBAUM, A. M.; LANGSAM, Y.; AUGENSTEIN, M. J. Estruturas de dados usando C. Makron Books, 1995, cap. 4.</li></ul></section>
+</main>
+<script src="aula.js"></script>
+</body>
+</html>

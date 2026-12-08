@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>0108 · Juntando tudo: o contador de palavras · Aula</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Oxanium:wght@600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="aula.css">
+</head>
+<body>
+<main>
+<nav class="volta"><a href="../index.html#conteudo/15-hash#0108--juntando-tudo-o-contador-de-palavras">← Assunto 0108 no guia</a></nav>
+<h1>Contador de palavras: a tabela hash trabalhando</h1>
+<p class="promessa">Você vai montar um dicionário de palavra para contagem e explicar por que ele custa O(N) e não O(N · d).</p>
+
+<figure><svg viewBox="0 0 720 110" role="img" aria-label="O texto é separado em palavras, a tabela hash conta cada palavra, as contagens vão para um vetor e o qsort monta o ranking"><defs><marker id="m10l" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--line2)"/></marker><marker id="m10o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--out)"/></marker><marker id="m10b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--back)"/></marker><marker id="m10e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--err)"/></marker><marker id="m10g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--ok)"/></marker></defs><rect x="10" y="35" width="120" height="50" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="70.0" y="64.5" text-anchor="middle" font-size="13" fill="var(--ink)">Texto</text><rect x="155" y="35" width="120" height="50" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="215.0" y="56.5" text-anchor="middle" font-size="13" fill="var(--ink)">Separar</text><text x="215.0" y="72.5" text-anchor="middle" font-size="13" fill="var(--ink)">palavras</text><rect x="300" y="35" width="120" height="50" rx="4" fill="var(--subtle)" stroke="var(--out)" stroke-width="3"/><text x="360.0" y="56.5" text-anchor="middle" font-size="13" fill="var(--ink)">Tabela hash</text><text x="360.0" y="72.5" text-anchor="middle" font-size="13" fill="var(--ink)">(chave: palavra)</text><rect x="445" y="35" width="120" height="50" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="505.0" y="56.5" text-anchor="middle" font-size="13" fill="var(--ink)">Vetor com</text><text x="505.0" y="72.5" text-anchor="middle" font-size="13" fill="var(--ink)">as contagens</text><rect x="590" y="35" width="120" height="50" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="650.0" y="56.5" text-anchor="middle" font-size="13" fill="var(--ink)">Ranking</text><text x="650.0" y="72.5" text-anchor="middle" font-size="13" fill="var(--ink)">(qsort)</text><line x1="130" y1="60" x2="155" y2="60" stroke="var(--out)" stroke-width="2" marker-end="url(#m10o)"/><line x1="275" y1="60" x2="300" y2="60" stroke="var(--out)" stroke-width="2" marker-end="url(#m10o)"/><line x1="420" y1="60" x2="445" y2="60" stroke="var(--out)" stroke-width="2" marker-end="url(#m10o)"/><line x1="565" y1="60" x2="590" y2="60" stroke="var(--back)" stroke-width="2" marker-end="url(#m10b)"/></svg></figure>
+<section style="--c:var(--blue)"><div class="rot"><i>1</i>Cenário</div><h2>Os comentários do app da padaria</h2>
+<p>A padaria quer saber do que os clientes falam. Um comentário diz: "O pão quente e o café quente com o pão de queijo". São 12 palavras, 8 diferentes. Você quer a contagem de cada uma.</p>
+</section>
+<section style="--c:var(--amber)"><div class="rot"><i>2</i>O que quebra</div><h2>Procurar uma por uma não aguenta o volume</h2>
+<p>Para cada palavra lida, você procura numa lista das já vistas, comparando uma por uma. Com 12 palavras isso é pouco. Com 100 000 palavras e 1 000 diferentes, são até 10⁸ comparações.</p><figure><svg viewBox="0 0 720 120" role="img" aria-label="A busca sequencial compara cada palavra do texto com todas as palavras já vistas"><defs><marker id="m11l" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--line2)"/></marker><marker id="m11o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--out)"/></marker><marker id="m11b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--back)"/></marker><marker id="m11e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--err)"/></marker><marker id="m11g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--ok)"/></marker></defs><text x="10" y="22" text-anchor="start" font-size="13" fill="var(--ink)">palavra nova "pão": comparar com cada palavra já vista</text><rect x="10" y="36" width="80" height="32" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="50.0" y="56.5" text-anchor="middle" class="mono" font-size="13" fill="var(--ink)">o</text><rect x="98" y="36" width="80" height="32" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="138.0" y="56.5" text-anchor="middle" class="mono" font-size="13" fill="var(--ink)">pão</text><rect x="186" y="36" width="80" height="32" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="226.0" y="56.5" text-anchor="middle" class="mono" font-size="13" fill="var(--ink)">quente</text><rect x="274" y="36" width="80" height="32" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="314.0" y="56.5" text-anchor="middle" class="mono" font-size="13" fill="var(--ink)">e</text><rect x="362" y="36" width="80" height="32" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="402.0" y="56.5" text-anchor="middle" class="mono" font-size="13" fill="var(--ink)">café</text><rect x="450" y="36" width="80" height="32" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="490.0" y="56.5" text-anchor="middle" class="mono" font-size="13" fill="var(--ink)">com</text><rect x="538" y="36" width="80" height="32" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="578.0" y="56.5" text-anchor="middle" class="mono" font-size="13" fill="var(--ink)">de</text><text x="360" y="100" text-anchor="middle" font-size="13" fill="var(--err)">com 100 000 palavras no texto e 1 000 diferentes: até 100 000 × 1 000 = 10⁸ comparações</text></svg></figure>
+</section>
+<section style="--c:var(--purple)"><div class="rot"><i>3</i>Por que quebra</div><h2>Cada palavra paga a lista inteira</h2>
+<p>A busca sequencial gasta O(d) por palavra, e o texto tem N palavras: O(N · d). O custo cresce com o texto e com o vocabulário ao mesmo tempo. Falta um jeito de ir direto ao lugar da palavra, sem olhar as outras, como no assunto 0105.</p>
+</section>
+<section style="--c:var(--green)"><div class="rot"><i>4</i>O nome</div><h2>Dicionário</h2>
+<p>Um <b>dicionário</b> é um conjunto de pares em que a <b>chave</b> é a palavra e o <b>valor</b> é a contagem. Cada palavra do texto vira uma busca seguida de <code>+1</code>; se não está, entra com 1 (KERNIGHAN; RITCHIE, 1989, seção 6.6). A tabela hash com encadeamento faz essa busca em O(1) na média (CORMEN et al., 2024, cap. 11).</p><div class="chave"><b>Ideia-chave:</b> a tabela hash conta depressa porque não guarda ordem. Para o ranking, as contagens saem dela para um vetor.</div>
+</section>
+<section style="--c:var(--teal)"><div class="rot"><i>5</i>Como se resolve</div><h2>Cada peça remove um custo</h2>
+<p>As funções de <code>ctype.h</code> separam as palavras: <code>isalpha</code> e <code>tolower</code> recebem <code>unsigned char</code>, porque com valor negativo o comportamento é indefinido. A tabela remove o O(N · d): cada busca é O(1) na média, e o total é O(N). O nó guarda uma <b>cópia</b> da palavra, porque o buffer é reaproveitado (CELES; RANGEL, 2002). O <code>qsort</code> ordena as <code>d</code> contagens em O(d log d) (TENENBAUM; LANGSAM; AUGENSTEIN, 1995, cap. 7). O hash polinomial usa base 31, então <code>m</code> não pode ser 31: o balde dependeria só da última letra. Aqui <code>m = 17</code>.</p><figure><svg viewBox="0 0 720 150" role="img" aria-label="O texto alimenta a tabela hash, as contagens vão para um vetor e o qsort devolve o ranking"><defs><marker id="m12l" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--line2)"/></marker><marker id="m12o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--out)"/></marker><marker id="m12b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--back)"/></marker><marker id="m12e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--err)"/></marker><marker id="m12g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--ok)"/></marker></defs><rect x="10" y="40" width="120" height="60" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="70.0" y="66.5" text-anchor="middle" font-size="13" fill="var(--ink)">texto</text><text x="70.0" y="82.5" text-anchor="middle" font-size="13" fill="var(--ink)">12 palavras</text><rect x="165" y="40" width="130" height="60" rx="4" fill="var(--subtle)" stroke="var(--out)" stroke-width="3"/><text x="230.0" y="58.5" text-anchor="middle" font-size="13" fill="var(--ink)">tabela hash</text><text x="230.0" y="74.5" text-anchor="middle" font-size="13" fill="var(--ink)">m = 17</text><text x="230.0" y="90.5" text-anchor="middle" font-size="13" fill="var(--ink)">8 palavras</text><rect x="330" y="40" width="120" height="60" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="390.0" y="66.5" text-anchor="middle" font-size="13" fill="var(--ink)">vetor de</text><text x="390.0" y="82.5" text-anchor="middle" font-size="13" fill="var(--ink)">pares (8)</text><rect x="485" y="40" width="100" height="60" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="535.0" y="74.5" text-anchor="middle" font-size="13" fill="var(--ink)">qsort</text><rect x="620" y="40" width="90" height="60" rx="4" fill="var(--sand-bg)" stroke="var(--back)" stroke-width="2.5"/><text x="665.0" y="58.5" text-anchor="middle" font-size="11" fill="var(--ink)">1. o: 3</text><text x="665.0" y="74.5" text-anchor="middle" font-size="11" fill="var(--ink)">2. pão: 2</text><text x="665.0" y="90.5" text-anchor="middle" font-size="11" fill="var(--ink)">3. quente: 2</text><line x1="130" y1="70" x2="165" y2="70" stroke="var(--out)" stroke-width="2" marker-end="url(#m12o)"/><line x1="295" y1="70" x2="330" y2="70" stroke="var(--out)" stroke-width="2" marker-end="url(#m12o)"/><line x1="450" y1="70" x2="485" y2="70" stroke="var(--out)" stroke-width="2" marker-end="url(#m12o)"/><line x1="585" y1="70" x2="620" y2="70" stroke="var(--back)" stroke-width="2" marker-end="url(#m12b)"/><text x="360" y="130" text-anchor="middle" font-size="12" fill="var(--ink)">a tabela não tem ordem: o ranking sai do vetor ordenado</text></svg></figure><pre><code>#include &lt;ctype.h&gt;
+#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+#include &lt;string.h&gt;
+
+#define M 17
+
+typedef struct No {
+    char palavra[24];
+    int vezes;
+    struct No *prox;
+} No;
+
+typedef struct {
+    const char *palavra;
+    int vezes;
+} Par;
+
+unsigned hash(const char *s) {
+    unsigned h = 0;                       // unsigned: o estouro é definido
+    for (; *s; s++) h = h * 31 + (unsigned char)*s;
+    return h % M;
+}
+
+void soma(No *baldes[], const char *w) {
+    unsigned i = hash(w);
+    for (No *p = baldes[i]; p != NULL; p = p-&gt;prox) {
+        if (strcmp(p-&gt;palavra, w) == 0) {
+            p-&gt;vezes++;                   // já existe: só soma
+            return;
+        }
+    }
+    No *n = malloc(sizeof(No));
+    if (n == NULL) exit(1);
+    strcpy(n-&gt;palavra, w);                // o nó guarda a sua cópia
+    n-&gt;vezes = 1;
+    n-&gt;prox = baldes[i];                  // entra no início da lista
+    baldes[i] = n;
+}
+
+int compara(const void *a, const void *b) {
+    const Par *x = a, *y = b;
+    if (x-&gt;vezes != y-&gt;vezes) return y-&gt;vezes - x-&gt;vezes;
+    return strcmp(x-&gt;palavra, y-&gt;palavra);
+}
+
+int main(void) {
+    const char *texto = "O pão quente e o café quente com o pão de queijo";
+    No *baldes[M] = {NULL};
+    char w[24];
+    int k = 0;
+    for (const char *s = texto;; s++) {
+        unsigned char c = (unsigned char)*s;
+        if (isalpha(c) || c &gt;= 128) {     // byte de UTF-8 também é letra
+            if (k &lt; 23) w[k++] = (char)tolower(c);
+        } else {
+            if (k &gt; 0) {
+                w[k] = '\0';
+                soma(baldes, w);
+                k = 0;
+            }
+            if (c == '\0') break;
+        }
+    }
+    Par v[32];
+    int d = 0;
+    for (int i = 0; i &lt; M; i++)
+        for (No *p = baldes[i]; p != NULL; p = p-&gt;prox) {
+            v[d].palavra = p-&gt;palavra;    // aponta para o nó: libere depois
+            v[d++].vezes = p-&gt;vezes;
+        }
+    qsort(v, (size_t)d, sizeof(Par), compara);
+    for (int i = 0; i &lt; 3; i++) printf("%d. %s: %d\n", i + 1, v[i].palavra, v[i].vezes);
+    for (int i = 0; i &lt; M; i++) {
+        No *p = baldes[i];
+        while (p != NULL) {
+            No *prox = p-&gt;prox;           // guarda antes do free
+            free(p);
+            p = prox;
+        }
+    }
+    printf("%d diferentes\n", d);
+    return 0;
+}
+// Saída:
+// 1. o: 3
+// 2. pão: 2
+// 3. quente: 2
+// 8 diferentes</code></pre><p>O vetor <code>v</code> aponta para as palavras dentro dos nós. Por isso os nós só são liberados depois do uso do ranking (CELES; CERQUEIRA; RANGEL, 2016).</p>
+</section>
+<section style="--c:var(--purple)"><div class="rot"><i>T</i>Termos</div>
+<dl class="termos"><dt>dicionário</dt><dd>conjunto de pares chave e valor. <span class="evite">Evite: "mapa" sem explicar</span></dd><dt>chave e valor</dt><dd>a palavra e a contagem dela.</dd><dt><code>unsigned char</code></dt><dd>tipo de 0 a 255; o que <code>isalpha</code> e <code>tolower</code> esperam.</dd><dt>qsort</dt><dd>função da biblioteca que ordena um vetor usando uma função de comparação.</dd><dt>ranking</dt><dd>lista ordenada por contagem, do maior ao menor.</dd></dl></section>
+<section style="--c:var(--amber)"><div class="rot"><i>?</i>Confira</div>
+<div class="check"><p>1. Um texto tem 100 000 palavras e 1 000 diferentes. Quantos passos faz, aproximadamente, a tabela hash na contagem?</p>
+<button data-certo>cerca de 10⁵</button><button>cerca de 10⁸</button><button>cerca de 10³</button>
+<div class="porque">Cada palavra faz uma busca de O(1) na média: O(N) = 10⁵. A busca sequencial faria até 10⁸.</div></div>
+<div class="check"><p>2. Por que as contagens saem da tabela para um vetor antes do ranking?</p>
+<button data-certo>a tabela não tem ordem, e o <code>qsort</code> ordena um vetor</button><button>o <code>qsort</code> só funciona com <code>int</code></button><button>a tabela fica menor</button>
+<div class="porque">A função hash espalha as palavras de propósito. Para ordenar por contagem, copiam-se os pares para um vetor.</div></div>
+<div class="check"><p>3. Por que <code>m = 31</code> é má escolha com o hash polinomial de base 31?</p>
+<button data-certo>o balde passa a depender só da última letra</button><button>31 é par</button><button>o vetor fica pequeno demais</button>
+<div class="porque">Toda parcela multiplicada por 31 some no resto. "gato" e "pato" caem no mesmo balde.</div></div>
+<div class="check"><p>4. Você chama <code>isalpha(s[i])</code> com <code>s[i]</code> de um <code>char</code> negativo. O que acontece?</p>
+<button data-certo>comportamento indefinido</button><button>devolve 0</button><button>devolve 1</button>
+<div class="porque"><code>isalpha</code> exige <code>unsigned char</code> ou <code>EOF</code>. Converta: <code>isalpha((unsigned char)s[i])</code>.</div></div>
+</section>
+<section style="--c:var(--sandc)"><div class="rot"><i>F</i>Fontes</div>
+<ul class="fontes"><li class="proxima">KERNIGHAN; RITCHIE, 1989, seção 6.6.</li><li>CORMEN et al., 2024, cap. 11.</li><li>CELES; RANGEL, 2002.</li><li>CELES; CERQUEIRA; RANGEL, 2016.</li><li>CPPREFERENCE, s.d. (ctype.h).</li></ul></section>
+</main>
+<script src="aula.js"></script>
+</body>
+</html>

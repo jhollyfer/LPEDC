@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>0086 · Fila encadeada · Aula</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Oxanium:wght@600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="aula.css">
+</head>
+<body>
+<main>
+<nav class="volta"><a href="../index.html#conteudo/12-pilhas-e-filas#0086--fila-encadeada">← Assunto 0086 no guia</a></nav>
+<h1>Fila encadeada: uma fila sem limite fixo, com início e fim</h1>
+<p class="promessa">Ao fim, você explica por que a fila encadeada precisa de dois ponteiros e quais bordas exigem cuidado.</p>
+<figure><svg viewBox="0 0 720 110" role="img" aria-label="Mapa: main usa fila.h; a struct guarda inicio, fim e n; os nós ficam no heap"><defs><marker id="a1out" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--out)"/></marker><marker id="a1back" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--back)"/></marker><marker id="a1err" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--err)"/></marker><marker id="a1ok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--ok)"/></marker><marker id="a1line" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--line2)"/></marker></defs><rect x="10" y="35" width="100" height="44" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="60.0" y="61.5" text-anchor="middle" fill="var(--ink)">main</text><rect x="150" y="35" width="130" height="44" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="215.0" y="53.5" text-anchor="middle" fill="var(--ink)">fila.h</text><text x="215.0" y="69.5" text-anchor="middle" fill="var(--ink)">(igual ao 0085)</text><rect x="320" y="35" width="170" height="44" rx="4" fill="var(--subtle)" stroke="var(--out)" stroke-width="3"/><text x="405.0" y="53.5" text-anchor="middle" fill="var(--ink)">struct fila</text><text x="405.0" y="69.5" text-anchor="middle" fill="var(--ink)">inicio, fim, n</text><rect x="530" y="35" width="180" height="44" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="620.0" y="53.5" text-anchor="middle" fill="var(--ink)">nós no heap</text><text x="620.0" y="69.5" text-anchor="middle" fill="var(--ink)">valor + prox</text><line x1="110" y1="57" x2="150" y2="57" stroke="var(--out)" stroke-width="2" marker-end="url(#a1out)"/><line x1="280" y1="57" x2="320" y2="57" stroke="var(--out)" stroke-width="2" marker-end="url(#a1out)"/><line x1="490" y1="57" x2="530" y2="57" stroke="var(--out)" stroke-width="2" marker-end="url(#a1out)"/></svg></figure>
+<section style="--c:var(--blue)"><div class="rot"><i>1</i>Cenário</div><h2>Pedidos na pizzaria</h2>
+<p>Sexta à noite, a cozinha da pizzaria recebe os pedidos do app numa fila. O painel de 8 lugares lotou às 20h e o nono pedido foi recusado. A fila de pedidos precisa crescer enquanto houver pedido.</p>
+</section>
+<section style="--c:var(--amber)"><div class="rot"><i>2</i>O que quebra</div><h2>O 9º pedido é recusado</h2>
+<p>O vetor circular do assunto 0085 tem 8 gavetas. Com os pedidos 493 a 500 dentro, o 501 chega e <code>fila_insere</code> devolve <code>false</code>. É o mesmo overflow da pilha no assunto 0082.</p><figure><svg viewBox="0 0 720 150" role="img" aria-label="Painel de 8 lugares cheio: o 9º pedido é recusado com overflow"><defs><marker id="a2out" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--out)"/></marker><marker id="a2back" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--back)"/></marker><marker id="a2err" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--err)"/></marker><marker id="a2ok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--ok)"/></marker><marker id="a2line" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--line2)"/></marker></defs><rect x="20" y="35" width="60" height="38" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="50.0" y="58.5" text-anchor="middle" class="mono" fill="var(--ink)">493</text><rect x="80" y="35" width="60" height="38" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="110.0" y="58.5" text-anchor="middle" class="mono" fill="var(--ink)">494</text><rect x="140" y="35" width="60" height="38" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="170.0" y="58.5" text-anchor="middle" class="mono" fill="var(--ink)">495</text><rect x="200" y="35" width="60" height="38" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="230.0" y="58.5" text-anchor="middle" class="mono" fill="var(--ink)">496</text><rect x="260" y="35" width="60" height="38" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="290.0" y="58.5" text-anchor="middle" class="mono" fill="var(--ink)">497</text><rect x="320" y="35" width="60" height="38" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="350.0" y="58.5" text-anchor="middle" class="mono" fill="var(--ink)">498</text><rect x="380" y="35" width="60" height="38" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="410.0" y="58.5" text-anchor="middle" class="mono" fill="var(--ink)">499</text><rect x="440" y="35" width="60" height="38" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="470.0" y="58.5" text-anchor="middle" class="mono" fill="var(--ink)">500</text><rect x="20" y="95" width="100" height="34" rx="4" fill="var(--subtle)" stroke="var(--err)" stroke-width="3"/><text x="70.0" y="116.5" text-anchor="middle" fill="var(--ink)">pedido 501</text><text x="140" y="117" text-anchor="start" fill="var(--err)">cheio: fila_insere devolve false e o pedido se perde</text></svg></figure>
+</section>
+<section style="--c:var(--purple)"><div class="rot"><i>3</i>Por que quebra</div><h2>A capacidade é fixa</h2>
+<p>O vetor foi reservado com tamanho fixo. A cura é a mesma da pilha: trocar as gavetas por nós alocados com <code>malloc</code>. Mas a fila tem uma novidade: mexe em duas pontas, e a lista simples só dá a entrada por uma.</p>
+</section>
+<section style="--c:var(--green)"><div class="rot"><i>4</i>O nome</div><h2>O nome: fila encadeada</h2>
+<p>A <b>fila encadeada</b> é uma fila montada sobre uma lista encadeada: cada pedido fica num nó e a fila só recusa um item quando a memória acaba (CELES; RANGEL, 2002). Ela guarda dois ponteiros: o <b>início</b>, que aponta para o próximo a sair, e o <b>fim</b>, que aponta para o último que entrou (FEOFILOFF, 2009). Na fila vazia, os dois valem <code>NULL</code>.</p><div class="chave"><b>Ideia-chave:</b> sai pelo início e entra pelo fim. O contrário não funcionaria: remover o último exigiria achar o penúltimo, O(n).</div>
+</section>
+<section style="--c:var(--teal)"><div class="rot"><i>5</i>Como se resolve</div><h2>Dois ponteiros, dois casos de borda</h2>
+<p>Cada peça remove uma parte do problema. O <code>malloc</code> tira o limite. O <code>inicio</code> dá a retirada em O(1). O <code>fim</code> dá a inserção em O(1) (DEITEL; DEITEL, 2011, cap. 12). Nas bordas: ao inserir na fila vazia, o <code>inicio</code> também recebe o nó novo; ao retirar o último item, o <code>fim</code> também vira <code>NULL</code> (CELES; RANGEL, 2002).</p><figure><svg viewBox="0 0 720 210" role="img" aria-label="Fila encadeada: início no 502, fim no 504; o nó do 501 foi liberado e o 504 foi pendurado depois do 503"><defs><marker id="a3out" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--out)"/></marker><marker id="a3back" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--back)"/></marker><marker id="a3err" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--err)"/></marker><marker id="a3ok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--ok)"/></marker><marker id="a3line" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--line2)"/></marker></defs><rect x="130" y="90" width="70" height="38" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="165.0" y="113.5" text-anchor="middle" class="mono" fill="var(--ink)">502</text><rect x="200" y="90" width="50" height="38" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><line x1="225.0" y1="109.0" x2="320" y2="109.0" stroke="var(--out)" stroke-width="2" marker-end="url(#a3out)"/><rect x="320" y="90" width="70" height="38" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="355.0" y="113.5" text-anchor="middle" class="mono" fill="var(--ink)">503</text><rect x="390" y="90" width="50" height="38" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><line x1="415.0" y1="109.0" x2="510" y2="109.0" stroke="var(--out)" stroke-width="2" marker-end="url(#a3out)"/><rect x="510" y="90" width="70" height="38" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="545.0" y="113.5" text-anchor="middle" class="mono" fill="var(--ink)">504</text><rect x="580" y="90" width="50" height="38" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="638" y="113.5" text-anchor="start" class="mono" fill="var(--ink)">NULL</text><text x="165" y="78" text-anchor="middle" class="mono" fill="var(--ink)">inicio</text><text x="545" y="78" text-anchor="middle" class="mono" fill="var(--ink)">fim</text><text x="165" y="150" text-anchor="start" fill="var(--ink)">retirou o 501: inicio = inicio-&gt;prox; free</text><text x="490" y="170" text-anchor="start" fill="var(--ink)">insere o 504: fim-&gt;prox = novo; fim = novo</text><rect x="10" y="90" width="90" height="38" fill="none" stroke="var(--err)" stroke-width="1.5" stroke-dasharray="5 4"/><text x="55" y="114" text-anchor="middle" class="mono" fill="var(--err)">501</text></svg></figure><pre><code>struct fila {
+    NoFila *inicio; // o próximo a sair; NULL se vazia
+    NoFila *fim;    // o último que entrou; NULL se vazia
+    int n;
+};
+
+bool fila_insere(Fila *f, int valor) {
+    NoFila *novo = malloc(sizeof *novo);
+    if (novo == NULL) return false;
+    novo-&gt;valor = valor;
+    novo-&gt;prox = NULL; // vai ser o último
+    if (f-&gt;fim == NULL) {
+        f-&gt;inicio = novo;    // fila vazia: o novo também é o primeiro
+    } else {
+        f-&gt;fim-&gt;prox = novo; // pendura atrás do último
+    }
+    f-&gt;fim = novo;
+    f-&gt;n++;
+    return true;
+}
+
+bool fila_retira(Fila *f, int *valor) {
+    if (f-&gt;inicio == NULL) return false;
+    NoFila *velho = f-&gt;inicio;
+    *valor = velho-&gt;valor;
+    f-&gt;inicio = velho-&gt;prox;
+    if (f-&gt;inicio == NULL) f-&gt;fim = NULL; // saiu o último
+    free(velho);
+    f-&gt;n--;
+    return true;
+}</code></pre><p>O <code>fila.h</code> não muda. O custo é <code>malloc</code> a cada inserção e <code>free</code> a cada retirada, bem mais caros que escrever numa gaveta: você troca velocidade por não ter limite.</p>
+</section>
+<section style="--c:var(--purple)"><div class="rot"><i>T</i>Termos</div>
+<dl class="termos"><dt>fila encadeada</dt><dd>fila montada sobre lista encadeada, com ponteiros <code>inicio</code> e <code>fim</code>.</dd><dt><code>inicio</code></dt><dd>aponta para o próximo a sair; de onde se retira.</dd><dt><code>fim</code></dt><dd>aponta para o último que entrou; onde se pendura o nó novo.</dd><dt>caso de borda</dt><dd>fila que passa de vazia para um item, ou de um item para vazia.</dd><dt><code>NULL</code> nos dois</dt><dd>estado da fila vazia: <code>inicio</code> e <code>fim</code> valem <code>NULL</code>.</dd></dl></section>
+<section style="--c:var(--amber)"><div class="rot"><i>?</i>Confira</div>
+<div class="check"><p>1. Por que a fila encadeada guarda um ponteiro <code>fim</code>, além do <code>inicio</code>?</p>
+<button data-certo>Para inserir sem andar a lista, em O(1)</button>
+<button>Para contar os itens</button>
+<button>Para liberar mais rápido</button>
+<div class="porque"><code>fim-&gt;prox = novo; fim = novo</code> custa O(1). Sem o <code>fim</code>, achar o último custaria O(n).</div></div>
+<div class="check"><p>2. A fila tem um item e você o retira. O que precisa valer <code>NULL</code> depois?</p>
+<button>Só o <code>inicio</code></button>
+<button data-certo>O <code>inicio</code> e o <code>fim</code></button>
+<button>Só o <code>fim</code></button>
+<div class="porque">Se o <code>fim</code> ficar apontando para o nó liberado, o próximo <code>fila_insere</code> escreve em memória devolvida.</div></div>
+<div class="check"><p>3. Ao inserir numa fila vazia, que ponteiro além do <code>fim</code> precisa ser atualizado?</p>
+<button>O <code>prox</code> do último</button>
+<button data-certo>O <code>inicio</code></button>
+<button>Nenhum</button>
+<div class="porque">O nó novo é primeiro e último ao mesmo tempo. Sem isso, a fila continua "vazia" para sempre.</div></div>
+<div class="check"><p>4. Qual é o preço da fila encadeada em relação ao vetor circular?</p>
+<button>Fica limitada a 8 itens</button>
+<button data-certo><code>malloc</code> e <code>free</code> a cada operação</button>
+<button>Perde o FIFO</button>
+<div class="porque">Essas chamadas são bem mais caras que escrever numa gaveta.</div></div>
+</section>
+<section style="--c:var(--sandc)"><div class="rot"><i>F</i>Fontes</div>
+<ul class="fontes"><li class="proxima">CELES, W.; RANGEL, J. L. Apostila de estruturas de dados. PUC-Rio, 2002.</li><li>FEOFILOFF, P. Algoritmos em linguagem C. Elsevier, 2009.</li><li>DEITEL, P.; DEITEL, H. C: como programar. 6. ed. Pearson, 2011, cap. 12.</li></ul></section>
+</main>
+<script src="aula.js"></script>
+</body>
+</html>

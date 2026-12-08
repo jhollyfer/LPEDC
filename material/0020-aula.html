@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>0020 · While · Aula</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Oxanium:wght@600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="aula.css">
+</head>
+<body>
+<main>
+<nav class="volta"><a href="../index.html#conteudo/03-repeticoes#0020--while">← Assunto 0020 no guia</a></nav>
+<h1>while: repetir enquanto a condição for verdadeira</h1>
+<p class="promessa">No fim você escreve um <code>while</code> com as três peças, conta as voltas e as perguntas e reconhece um laço infinito.</p>
+
+<figure><svg viewBox="0 0 720 94" role="img" aria-label="O while pergunta, roda o corpo, volta à pergunta e sai quando dá falso"><defs><marker id="m1o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--out)"/></marker><marker id="m1b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--back)"/></marker><marker id="m1e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--err)"/></marker><marker id="m1n" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--line2)"/></marker></defs><rect x="10.0" y="12" width="109.6" height="70" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="64.8" y="41.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">saldo = 0</text><text class="mono" x="64.8" y="61.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">antes do laço</text><line x1="122.6" y1="47.0" x2="154.6" y2="47.0" stroke="var(--out)" stroke-width="2" marker-end="url(#m1o)"/><rect x="157.6" y="12" width="109.6" height="70" rx="4" fill="var(--subtle)" stroke="var(--out)" stroke-width="2.8"/><text x="212.4" y="41.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">condição</text><text class="mono" x="212.4" y="61.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">saldo &lt; meta</text><line x1="270.2" y1="47.0" x2="302.2" y2="47.0" stroke="var(--out)" stroke-width="2" marker-end="url(#m1o)"/><rect x="305.2" y="12" width="109.6" height="70" rx="4" fill="var(--subtle)" stroke="var(--out)" stroke-width="2.8"/><text x="360.0" y="41.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">corpo</text><text class="mono" x="360.0" y="61.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">soma o depósito</text><line x1="417.8" y1="47.0" x2="449.8" y2="47.0" stroke="var(--out)" stroke-width="2" marker-end="url(#m1o)"/><rect x="452.8" y="12" width="109.6" height="70" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="507.6" y="41.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">volta</text><text class="mono" x="507.6" y="61.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">à pergunta</text><line x1="565.4" y1="47.0" x2="597.4" y2="47.0" stroke="var(--back)" stroke-width="2" marker-end="url(#m1b)"/><rect x="600.4" y="12" width="109.6" height="70" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="655.2" y="41.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">depois</text><text class="mono" x="655.2" y="61.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">saldo &gt;= meta</text></svg></figure>
+<section style="--c:var(--blue)"><div class="rot"><i>1</i>Cenário</div><h2>O celular de R$ 1.000 no cofrinho</h2>
+<p>Você quer um celular de R$ 1.000 e guarda R$ 150 por mês. O programa tem de dizer em quantos meses você consegue comprar.</p>
+<p>De cabeça você faz assim: guardo, confiro se deu; se não deu, guardo de novo. O que falta ao programa é esse "de novo".</p>
+</section>
+<section style="--c:var(--amber)"><div class="rot"><i>2</i>O que quebra</div><h2>Um <code>if</code> por mês, sem saber quantos</h2>
+<p>Com o que você viu até aqui, seria preciso um <code>if</code> para cada mês, sem saber quantos usar. E se esquecer o <code>saldo = saldo + deposito</code> dentro do laço, <code>while (saldo &lt; meta)</code> pergunta sempre a mesma coisa e o programa trava.</p>
+<p>Em outro erro, <code>while (saldo &lt; meta);</code> tem corpo vazio: o programa nunca chega ao bloco seguinte.</p>
+<figure><svg viewBox="0 0 720 94" role="img" aria-label="Sem mudar o saldo a pergunta dá sempre Sim e o laço nunca acaba"><defs><marker id="m2o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--out)"/></marker><marker id="m2b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--back)"/></marker><marker id="m2e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--err)"/></marker><marker id="m2n" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--line2)"/></marker></defs><rect x="10.0" y="12" width="146.5" height="70" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="83.2" y="41.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">saldo</text><text class="mono" x="83.2" y="61.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">0</text><line x1="159.5" y1="47.0" x2="191.5" y2="47.0" stroke="var(--out)" stroke-width="2" marker-end="url(#m2o)"/><rect x="194.5" y="12" width="146.5" height="70" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="267.8" y="41.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">saldo &lt; 1000</text><text class="mono" x="267.8" y="61.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">Sim</text><line x1="344.0" y1="47.0" x2="376.0" y2="47.0" stroke="var(--out)" stroke-width="2" marker-end="url(#m2o)"/><rect x="379.0" y="12" width="146.5" height="70" rx="4" fill="var(--err-bg)" stroke="var(--err)" stroke-width="2.4"/><text x="452.2" y="41.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">corpo</text><text class="mono" x="452.2" y="61.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">não muda o saldo</text><line x1="528.5" y1="47.0" x2="560.5" y2="47.0" stroke="var(--err)" stroke-width="2" marker-end="url(#m2e)"/><rect x="563.5" y="12" width="146.5" height="70" rx="4" fill="var(--err-bg)" stroke="var(--err)" stroke-width="2.4"/><text x="636.8" y="41.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">de novo</text><text class="mono" x="636.8" y="61.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">Sim, sempre</text></svg></figure></section>
+<section style="--c:var(--purple)"><div class="rot"><i>3</i>Por que quebra</div><h2>Falta a volta e falta a peça que muda</h2>
+<p>Sem repetição o programa só anda para frente. E com repetição, o laço só acaba se o corpo <b>mudar</b> a variável da condição na direção de parar.</p>
+<p>Cada volta deixa o saldo mais perto da meta. Se a terceira peça falta, a condição dá sempre a mesma resposta, e é o <b>laço infinito</b> (BACKES, 2013, cap. 5).</p>
+</section>
+<section style="--c:var(--green)"><div class="rot"><i>4</i>O nome</div><h2>Repetição, iteração e <code>while</code></h2>
+<p><b>Repetição</b> é rodar o mesmo trecho várias vezes. Cada passada é uma <b>iteração</b>, e o trecho é o <b>corpo</b> (DEITEL; DEITEL, 2011, cap. 3). O <b><code>while</code></b> testa a condição <b>antes</b> do corpo: é o laço com teste no início, e o corpo pode rodar zero vezes (BACKES, 2013, cap. 5).</p>
+<p>Use o <code>while</code> quando você não sabe quantas voltas, mas sabe quando parar (CARVALHO, 2010). As três peças: a variável com valor antes do laço, a condição que a usa e o corpo que a muda (DEITEL; DEITEL, 2011, cap. 3).</p>
+<div class="chave"><b>Ideia-chave:</b> um laço que dá 7 voltas faz 8 perguntas, e o corpo precisa mudar a variável da condição.</div>
+</section>
+<section style="--c:var(--teal)"><div class="rot"><i>5</i>Como se resolve</div><h2>Três peças ligadas à mesma variável</h2>
+<p>Cada peça remove uma parte do problema. O <b><code>saldo = 0</code></b> antes do laço remove a comparação com lixo. A <b>condição</b> <code>saldo &lt; meta</code> remove a decisão de quantas voltas. O <b><code>saldo = saldo + deposito</code></b> remove o laço infinito. As <b>chaves</b> removem o <code>;</code> vazio.</p>
+<figure><svg viewBox="0 0 720 94" role="img" aria-label="Sete perguntas dão Sim e a oitava dá Não, com R$ 1.050"><defs><marker id="m3o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--out)"/></marker><marker id="m3b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--back)"/></marker><marker id="m3e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--err)"/></marker><marker id="m3n" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--line2)"/></marker></defs><rect x="10.0" y="12" width="146.5" height="70" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="83.2" y="41.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">saldo 0</text><text class="mono" x="83.2" y="61.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">1ª pergunta Sim</text><line x1="159.5" y1="47.0" x2="191.5" y2="47.0" stroke="var(--out)" stroke-width="2" marker-end="url(#m3o)"/><rect x="194.5" y="12" width="146.5" height="70" rx="4" fill="var(--subtle)" stroke="var(--out)" stroke-width="2.8"/><text x="267.8" y="41.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">+ 150</text><text class="mono" x="267.8" y="61.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">mês 1: 150</text><line x1="344.0" y1="47.0" x2="376.0" y2="47.0" stroke="var(--out)" stroke-width="2" marker-end="url(#m3o)"/><rect x="379.0" y="12" width="146.5" height="70" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="452.2" y="41.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">...</text><text class="mono" x="452.2" y="61.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">sete Sim</text><line x1="528.5" y1="47.0" x2="560.5" y2="47.0" stroke="var(--out)" stroke-width="2" marker-end="url(#m3o)"/><rect x="563.5" y="12" width="146.5" height="70" rx="4" fill="var(--sand-bg)" stroke="var(--back)" stroke-width="2"/><text x="636.8" y="41.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">1050</text><text class="mono" x="636.8" y="61.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">8ª pergunta Não</text></svg></figure><pre>#include &lt;stdio.h&gt;
+
+int main(void) {
+    double meta = 1000.0;    // o celular custa R$ 1000
+    double deposito = 150.0; // quanto você guarda por mês
+    double saldo = 0.0;
+    int meses = 0;
+
+    while (saldo &lt; meta) {   // pergunta ANTES de cada volta
+        saldo = saldo + deposito;
+        meses++;
+        printf("Mês %d: R$ %.2f\n", meses, saldo);
+    }
+    printf("Meta batida em %d meses. Sobra R$ %.2f\n", meses, saldo - meta);
+    return 0;
+}
+</pre>
+<p>Saída: de <code>Mês 1: R$ 150.00</code> até <code>Mês 7: R$ 1050.00</code>, e <code>Meta batida em 7 meses. Sobra R$ 50.00</code>.</p>
+</section>
+
+<section style="--c:var(--purple)"><div class="rot"><i>T</i>Termos</div>
+<dl class="termos">
+<dt>repetição</dt><dd>rodar o mesmo trecho várias vezes. <span class="evite">Evite: "loop" solto</span></dd>
+<dt>iteração</dt><dd>uma passada pelo corpo do laço. <span class="evite">Evite: "volta" é aceitável</span></dd>
+<dt>corpo</dt><dd>o trecho que se repete.</dd>
+<dt>while</dt><dd>o laço que testa a condição antes de cada volta.</dd>
+<dt>laço infinito</dt><dd>o laço cuja condição nunca dá falso. <span class="evite">Evite: "travou"</span></dd>
+<dt>teste de mesa</dt><dd>uma linha por pergunta, uma coluna por variável.</dd>
+</dl></section>
+
+<section style="--c:var(--amber)"><div class="rot"><i>?</i>Confira</div>
+<div class="check"><p>Com <code>int n = 5; while (n &gt; 0) { printf("%d ", n); }</code>, o que acontece?</p>
+<button>Mostra <code>5 4 3 2 1</code></button><button data-certo>Nunca acaba e mostra <code>5 5 5 ...</code></button><button>Não mostra nada</button>
+<div class="porque">O corpo não muda <code>n</code>. Falta <code>n--</code>.</div></div>
+<div class="check"><p>Com <code>int x = 1;</code> e <code>while (x &lt; 20) x *= 3;</code>, quantas voltas dá e quanto vale <code>x</code> no fim?</p>
+<button data-certo>3 voltas e 27</button><button>2 voltas e 9</button><button>4 voltas e 81</button>
+<div class="porque"><code>x</code> passa por 1, 3, 9 e 27. Na quarta pergunta, <code>27 &lt; 20</code> dá falso.</div></div>
+<div class="check"><p>Com <code>int n = 1;</code>, quantas vezes roda <code>while (n &lt; 0) { ... }</code>?</p>
+<button>Uma</button><button data-certo>Zero</button><button>Infinitas</button>
+<div class="porque">O <code>while</code> pergunta antes, e <code>1 &lt; 0</code> dá falso na primeira pergunta.</div></div>
+</section>
+
+<section style="--c:var(--sandc)"><div class="rot"><i>F</i>Fontes</div>
+<ul class="fontes"><li class="proxima">DEITEL; DEITEL, 2011, cap. 3.</li><li>BACKES, 2013, cap. 5.</li><li>CARVALHO, 2010.</li></ul></section>
+</main>
+<script src="aula.js"></script>
+</body>
+</html>

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>0018 · switch, case, break e fall-through · Aula</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Oxanium:wght@600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="aula.css">
+</head>
+<body>
+<main>
+<nav class="volta"><a href="../index.html#conteudo/02-condicionais#0018--switch-case-break-e-fall-through">← Assunto 0018 no guia</a></nav>
+<h1>switch: ir direto ao valor igual</h1>
+<p class="promessa">No fim você escreve um <code>switch</code> com <code>break</code> e <code>default</code> e explica o que acontece quando o <code>break</code> falta.</p>
+
+<figure><svg viewBox="0 0 720 94" role="img" aria-label="O switch pula direto ao case de valor igual e o break sai"><defs><marker id="m7o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--out)"/></marker><marker id="m7b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--back)"/></marker><marker id="m7e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--err)"/></marker><marker id="m7n" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--line2)"/></marker></defs><rect x="10.0" y="12" width="109.6" height="70" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="64.8" y="41.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">código</text><text class="mono" x="64.8" y="61.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">2</text><line x1="122.6" y1="47.0" x2="154.6" y2="47.0" stroke="var(--out)" stroke-width="2" marker-end="url(#m7o)"/><rect x="157.6" y="12" width="109.6" height="70" rx="4" fill="var(--subtle)" stroke="var(--out)" stroke-width="2.8"/><text x="212.4" y="41.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">switch</text><text class="mono" x="212.4" y="61.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">calcula uma vez</text><line x1="270.2" y1="47.0" x2="302.2" y2="47.0" stroke="var(--out)" stroke-width="2" marker-end="url(#m7o)"/><rect x="305.2" y="12" width="109.6" height="70" rx="4" fill="var(--subtle)" stroke="var(--out)" stroke-width="2.8"/><text x="360.0" y="41.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">case 2</text><text class="mono" x="360.0" y="61.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">entra aqui</text><line x1="417.8" y1="47.0" x2="449.8" y2="47.0" stroke="var(--out)" stroke-width="2" marker-end="url(#m7o)"/><rect x="452.8" y="12" width="109.6" height="70" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="507.6" y="41.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">break</text><text class="mono" x="507.6" y="61.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">sai</text><line x1="565.4" y1="47.0" x2="597.4" y2="47.0" stroke="var(--out)" stroke-width="2" marker-end="url(#m7o)"/><rect x="600.4" y="12" width="109.6" height="70" rx="4" fill="var(--sand-bg)" stroke="var(--back)" stroke-width="2"/><text x="655.2" y="41.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">mostra</text><text class="mono" x="655.2" y="61.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">X-Salada</text></svg></figure>
+<section style="--c:var(--blue)"><div class="rot"><i>1</i>Cenário</div><h2>O cardápio numerado da lanchonete</h2>
+<p>Na lanchonete, 1 é X-Burger, 2 é X-Salada e 3 é Misto quente. Você diz "um 2". O atendente não testa se o seu número é maior ou menor que alguma coisa.</p>
+<p>Ele vai direto à linha 2 do cardápio.</p>
+</section>
+<section style="--c:var(--amber)"><div class="rot"><i>2</i>O que quebra</div><h2>X-Salada com o preço do Misto quente</h2>
+<p>Você pede o código 2 e o programa mostra "X-Salada" e também "Misto quente", e o total vira R$ 18,00 em vez de R$ 36,00 para duas unidades: o preço ficou R$ 9,00.</p>
+<p>O <code>case 2</code> esqueceu o <code>break</code>. O compilador não vê erro nisso.</p>
+<figure><svg viewBox="0 0 720 94" role="img" aria-label="Sem o break o case 3 também roda e escreve por cima do preço"><defs><marker id="m8o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--out)"/></marker><marker id="m8b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--back)"/></marker><marker id="m8e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--err)"/></marker><marker id="m8n" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--line2)"/></marker></defs><rect x="10.0" y="12" width="146.5" height="70" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="83.2" y="41.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">código</text><text class="mono" x="83.2" y="61.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">2</text><line x1="159.5" y1="47.0" x2="191.5" y2="47.0" stroke="var(--out)" stroke-width="2" marker-end="url(#m8o)"/><rect x="194.5" y="12" width="146.5" height="70" rx="4" fill="var(--subtle)" stroke="var(--out)" stroke-width="2.8"/><text x="267.8" y="41.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">case 2</text><text class="mono" x="267.8" y="61.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">X-Salada, 18.00</text><line x1="344.0" y1="47.0" x2="376.0" y2="47.0" stroke="var(--err)" stroke-width="2" marker-end="url(#m8e)"/><rect x="379.0" y="12" width="146.5" height="70" rx="4" fill="var(--err-bg)" stroke="var(--err)" stroke-width="2.4"/><text x="452.2" y="41.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">case 3</text><text class="mono" x="452.2" y="61.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">Misto quente, 9.00</text><line x1="528.5" y1="47.0" x2="560.5" y2="47.0" stroke="var(--err)" stroke-width="2" marker-end="url(#m8e)"/><rect x="563.5" y="12" width="146.5" height="70" rx="4" fill="var(--err-bg)" stroke="var(--err)" stroke-width="2.4"/><text x="636.8" y="41.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">preço</text><text class="mono" x="636.8" y="61.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">9.00 (errado)</text></svg></figure></section>
+<section style="--c:var(--purple)"><div class="rot"><i>3</i>Por que quebra</div><h2>O case é um rótulo, não um bloco</h2>
+<p>O <code>case</code> só marca por onde entrar. Depois de entrar, o C executa tudo para baixo e passa pelos <code>case</code> seguintes até achar um <code>break</code> ou o fim do <code>switch</code>.</p>
+<p>O compilador não vê erro, porque passar de um <code>case</code> para o outro é permitido.</p>
+</section>
+<section style="--c:var(--green)"><div class="rot"><i>4</i>O nome</div><h2>Seleção múltipla, <code>break</code> e fall-through</h2>
+<p>O <b><code>switch</code></b> é a <b>seleção múltipla</b>: calcula a expressão uma vez e pula direto ao <code>case</code> de valor igual, ou ao <b><code>default</code></b>, que pega todo o resto (DEITEL; DEITEL, 2011, cap. 4). A expressão precisa ser inteira, e cada <code>case</code> leva uma <b>constante</b>; dois <code>case</code> não têm o mesmo valor (KERNIGHAN; RITCHIE, 1988, cap. 3).</p>
+<p>O <b><code>break</code></b> sai do <code>switch</code>. Sem ele, acontece o <b>fall-through</b>: o fluxo cai no <code>case</code> seguinte (BACKES, 2013, cap. 4). Os valores conhecidos permitem ao compilador montar uma <b>tabela de saltos</b>.</p>
+<div class="chave"><b>Ideia-chave:</b> o <code>case</code> é rótulo, não bloco. Termine cada <code>case</code> com <code>break</code>, salvo quando o fall-through é de propósito.</div>
+</section>
+<section style="--c:var(--teal)"><div class="rot"><i>5</i>Como se resolve</div><h2><code>break</code> no fim de cada caso e <code>default</code> para o resto</h2>
+<p>Cada peça remove uma parte do problema. O <b><code>break</code></b> remove a queda no caso seguinte. O <b><code>default</code></b> trata o código 7 que não existe no cardápio. <b>Dois <code>case</code> seguidos</b> (<code>case 'S': case 's':</code>) aceitam maiúscula e minúscula sem repetir código. Faixas pedem <code>else if</code>, não <code>switch</code>.</p>
+<figure><svg viewBox="0 0 720 94" role="img" aria-label="O switch vai direto ao case 2 e o break sai antes do case 3"><defs><marker id="m9o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--out)"/></marker><marker id="m9b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--back)"/></marker><marker id="m9e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--err)"/></marker><marker id="m9n" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--line2)"/></marker></defs><rect x="10.0" y="12" width="146.5" height="70" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="83.2" y="41.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">código 2</text><text class="mono" x="83.2" y="61.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">n</text><line x1="159.5" y1="47.0" x2="191.5" y2="47.0" stroke="var(--out)" stroke-width="2" marker-end="url(#m9o)"/><rect x="194.5" y="12" width="146.5" height="70" rx="4" fill="var(--subtle)" stroke="var(--out)" stroke-width="2.8"/><text x="267.8" y="41.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">pula ao case 2</text><text class="mono" x="267.8" y="61.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">sem testar o 1</text><line x1="344.0" y1="47.0" x2="376.0" y2="47.0" stroke="var(--out)" stroke-width="2" marker-end="url(#m9o)"/><rect x="379.0" y="12" width="146.5" height="70" rx="4" fill="var(--sand-bg)" stroke="var(--back)" stroke-width="2"/><text x="452.2" y="41.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">preço</text><text class="mono" x="452.2" y="61.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">18.00</text><line x1="528.5" y1="47.0" x2="560.5" y2="47.0" stroke="var(--out)" stroke-width="2" marker-end="url(#m9o)"/><rect x="563.5" y="12" width="146.5" height="70" rx="4" fill="var(--sand-bg)" stroke="var(--back)" stroke-width="2"/><text x="636.8" y="41.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">total</text><text class="mono" x="636.8" y="61.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">R$ 36.00</text></svg></figure><pre>#include &lt;stdio.h&gt;
+
+int main(void) {
+    int codigo = 2;
+    int quantidade = 2;
+    double preco = 0;
+
+    switch (codigo) {
+    case 1:
+        printf("X-Burger\n");
+        preco = 15.00;
+        break;
+    case 2:
+        printf("X-Salada\n");
+        preco = 18.00;
+        break; // sem ele, cairia no case 3
+    case 3:
+        printf("Misto quente\n");
+        preco = 9.00;
+        break;
+    default:
+        printf("Código inválido\n");
+    }
+    printf("Total: R$ %.2f\n", quantidade * preco);
+    return 0;
+}
+</pre>
+<p>Saída: <code>X-Salada</code> e <code>Total: R$ 36.00</code>.</p>
+</section>
+
+<section style="--c:var(--purple)"><div class="rot"><i>T</i>Termos</div>
+<dl class="termos">
+<dt>switch</dt><dd>o comando que pula direto ao <code>case</code> de valor igual ao da expressão.</dd>
+<dt>case</dt><dd>um rótulo com uma constante: marca por onde entrar.</dd>
+<dt>default</dt><dd>o rótulo que pega todo valor sem <code>case</code>.</dd>
+<dt>break</dt><dd>a ordem de sair do <code>switch</code> naquele ponto.</dd>
+<dt>fall-through</dt><dd>passar de um <code>case</code> para o seguinte por falta de <code>break</code>.</dd>
+<dt>constante</dt><dd>um valor conhecido na compilação, o único aceito num <code>case</code>. <span class="evite">Evite: variável</span></dd>
+</dl></section>
+
+<section style="--c:var(--amber)"><div class="rot"><i>?</i>Confira</div>
+<div class="check"><p>Com <code>int mes = 2;</code> e <code>case 1: puts("jan"); case 2: puts("fev"); case 3: puts("mar"); break;</code>, o que sai?</p>
+<button>Só <code>fev</code></button><button data-certo><code>fev</code> e <code>mar</code></button><button><code>jan</code>, <code>fev</code> e <code>mar</code></button>
+<div class="porque">O <code>case 2</code> é só o ponto de entrada. O fluxo cai no <code>case 3</code> até o <code>break</code>.</div></div>
+<div class="check"><p>Como aceitar <code>'S'</code> e <code>'s'</code> sem repetir o código?</p>
+<button><code>case 'S' || 's':</code></button><button data-certo>Dois <code>case</code> seguidos: <code>case 'S': case 's':</code></button><button>Um <code>if</code> dentro do <code>case</code></button>
+<div class="porque">Os dois rótulos seguidos levam ao mesmo trecho, um fall-through de propósito.</div></div>
+<div class="check"><p>O <code>switch</code> serve para separar a nota em faixas (0 a 4, 5 a 7, 8 a 10)?</p>
+<button>Sim, com um <code>case</code> por faixa</button><button data-certo>Não: <code>case</code> compara valor exato; faixas pedem <code>else if</code></button><button>Só com <code>default</code></button>
+<div class="porque">Cada <code>case</code> leva uma constante, não uma comparação.</div></div>
+</section>
+
+<section style="--c:var(--sandc)"><div class="rot"><i>F</i>Fontes</div>
+<ul class="fontes"><li class="proxima">DEITEL; DEITEL, 2011, cap. 4.</li><li>BACKES, 2013, cap. 4.</li><li>KERNIGHAN; RITCHIE, 1988, cap. 3.</li><li>GNU, s.d.</li></ul></section>
+</main>
+<script src="aula.js"></script>
+</body>
+</html>

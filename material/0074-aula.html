@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>0074 · TAD · Aula</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Oxanium:wght@600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="aula.css">
+</head>
+<body>
+<main>
+<nav class="volta"><a href="../index.html#conteudo/10-analise#0074--tad">← Assunto 0074 no guia</a></nav>
+<h1>TAD: separar o que a estrutura faz de como ela guarda</h1>
+<p class="promessa">Ao final você sabe dividir uma estrutura em .h e .c, usar um tipo opaco e dizer o que muda quando a implementação muda.</p>
+
+<figure><svg viewBox="0 0 720 110" role="img" aria-label="Mapa: o cliente inclui só o contador.h, que expõe um tipo opaco; a struct e as funções ficam no contador.c"><defs><marker id="mout" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="var(--out)"/></marker><marker id="mback" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="var(--back)"/></marker><marker id="merr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="var(--err)"/></marker><marker id="mn" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="var(--muted)"/></marker></defs><rect x="10" y="23" width="112" height="64" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="66.0" y="52.0" text-anchor="middle">Cliente</text><text x="66.0" y="68.0" text-anchor="middle">main.c</text><line x1="124" y1="55" x2="154" y2="55" stroke="var(--out)" stroke-width="2" marker-end="url(#mout)"/><rect x="156" y="23" width="112" height="64" rx="4" fill="var(--subtle)" stroke="var(--out)" stroke-width="2.8"/><text x="212.0" y="52.0" text-anchor="middle" font-weight="600">contador.h</text><text x="212.0" y="68.0" text-anchor="middle" font-weight="600">(interface)</text><line x1="270" y1="55" x2="300" y2="55" stroke="var(--out)" stroke-width="2" marker-end="url(#mout)"/><rect x="302" y="23" width="112" height="64" rx="4" fill="var(--subtle)" stroke="var(--out)" stroke-width="2.8"/><text x="358.0" y="52.0" text-anchor="middle" font-weight="600">Contador *</text><text x="358.0" y="68.0" text-anchor="middle" font-weight="600">(tipo opaco)</text><line x1="416" y1="55" x2="446" y2="55" stroke="var(--out)" stroke-width="2" marker-end="url(#mout)"/><rect x="448" y="23" width="112" height="64" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="504.0" y="52.0" text-anchor="middle">contador.c</text><text x="504.0" y="68.0" text-anchor="middle">(implementação)</text><line x1="562" y1="55" x2="592" y2="55" stroke="var(--out)" stroke-width="2" marker-end="url(#mout)"/><rect x="594" y="23" width="112" height="64" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="650.0" y="52.0" text-anchor="middle">Heap</text><text x="650.0" y="68.0" text-anchor="middle">struct escondida</text></svg></figure>
+<section style="--c:var(--blue)"><div class="rot"><i>1</i>Cenário</div><h2>O painel de vagas do estacionamento</h2>
+<p>Na entrada do shopping há um painel: "VAGAS LIVRES: 3". A cancela só abre se houver vaga. Você não sabe se o sistema usa sensor, câmera ou planilha, e nem precisa. Você usa três botões: entrar, sair e ver quantas vagas sobram.</p>
+</section>
+<section style="--c:var(--amber)"><div class="rot"><i>2</i>O que quebra</div><h2>O main mexe onde não devia</h2>
+<p>Os módulos seguintes constroem listas, pilhas, filas e árvores. Se o <code>main</code> puder escrever direto nos campos, <code>vagas-&gt;valor = 99</code> estraga a regra de 0 a 3 vagas. E qualquer mudança no jeito de guardar obriga a reescrever todo programa que usa a estrutura.</p><figure><svg viewBox="0 0 720 200" role="img" aria-label="Se o main mexe nos campos, vagas-&gt;valor = 99 quebra a regra de 0 a 3 vagas"><defs><marker id="mout" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="var(--out)"/></marker><marker id="mback" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="var(--back)"/></marker><marker id="merr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="var(--err)"/></marker><marker id="mn" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="var(--muted)"/></marker></defs><rect x="20" y="30" width="200" height="50" rx="4" fill="var(--subtle)" stroke="var(--err)" stroke-width="2"/><text x="120.0" y="52.0" text-anchor="middle" class="mono">main.c</text><text x="120.0" y="68.0" text-anchor="middle" class="mono">vagas-&gt;valor = 99</text><line x1="222" y1="55" x2="296" y2="55" stroke="var(--err)" stroke-width="2" marker-end="url(#merr)"/><rect x="298" y="30" width="200" height="50" rx="4" fill="var(--subtle)" stroke="var(--err)" stroke-width="2"/><text x="398.0" y="52.0" text-anchor="middle" class="mono">struct contador</text><text x="398.0" y="68.0" text-anchor="middle" class="mono">valor, limite</text><text x="360" y="125" text-anchor="middle" fill="var(--err)">valor 99 com limite 3: a estrutura está estragada</text><text x="360" y="161" text-anchor="middle" fill="var(--muted)">e mudar a struct obriga a reescrever todo programa que usa</text></svg></figure>
+</section>
+<section style="--c:var(--purple)"><div class="rot"><i>3</i>Por que quebra</div><h2>Falta uma parede entre quem usa e quem constrói</h2>
+<p>Sem separação, o cliente depende dos campos, e os campos viram parte do contrato sem querer. O invariante do assunto 0073 (<code>0 &lt;= valor &lt;= limite</code>) só pode ser cumprido se ninguém de fora escrever no valor.</p>
+</section>
+<section style="--c:var(--green)"><div class="rot"><i>4</i>O nome</div><h2>O nome: TAD, interface, implementação e tipo opaco</h2>
+<p><b>Tipo abstrato de dado</b> (TAD) é um tipo definido pelas <b>operações</b> que oferece, não pelo modo como guarda os dados. Quem usa é o <b>cliente</b> (CELES; RANGEL, 2002). A <b>interface</b> (<code>contador.h</code>) declara o tipo e os protótipos com um contrato cada. A <b>implementação</b> (<code>contador.c</code>) define a <code>struct</code> e os corpos. O <b>tipo opaco</b> é um tipo incompleto: <code>typedef struct contador Contador;</code> no <code>.h</code> deixa o cliente ter só <code>Contador *</code>, sem variável, <code>sizeof</code> ou campo (CELES; CERQUEIRA; RANGEL, 2016).</p><div class="chave"><b>Ideia-chave:</b> como o cliente não pode criar a struct, todo TAD opaco tem <code>_cria</code> (faz o <code>malloc</code>) e <code>_libera</code> (faz o <code>free</code>). Mudar a struct recompila só o <code>.c</code>, e o ligador junta de novo os <code>.o</code> (KERNIGHAN; RITCHIE, 1989, seção 4.5).</div>
+</section>
+<section style="--c:var(--teal)"><div class="rot"><i>5</i>Como se resolve</div><h2>Dois arquivos e funções que recusam</h2>
+<p>O <code>.h</code> remove a dependência dos campos. O <code>.c</code> mantém o invariante: <code>contador_incrementa</code> devolve <code>false</code> em vez de passar do limite. O <code>_cria</code> devolve <code>NULL</code> se faltar memória, e o cliente confere. <code>Contador c;</code> dá erro de compilação, e esquecer o <code>contador.c</code> ao compilar à mão dá <code>undefined reference</code>, erro do <b>ligador</b>: <code>gcc cliente.c contador.c -o prog</code>.</p><pre>/* contador.h */
+typedef struct contador Contador;   // tipo opaco
+
+Contador *contador_cria(int limite);
+bool contador_incrementa(Contador *c);
+void contador_libera(Contador *c);
+
+/* contador.c */
+struct contador { int valor; int limite; };
+
+bool contador_incrementa(Contador *c) {
+    if (c-&gt;valor == c-&gt;limite) {
+        return false;     // recusa em vez de quebrar o invariante
+    }
+    c-&gt;valor++;
+    return true;
+}</pre><figure><svg viewBox="0 0 720 230" role="img" aria-label="O cliente vê só o contador.h; o contador.c é compilado em outro .o e o ligador junta os dois"><defs><marker id="mout" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="var(--out)"/></marker><marker id="mback" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="var(--back)"/></marker><marker id="merr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="var(--err)"/></marker><marker id="mn" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="var(--muted)"/></marker></defs><rect x="20" y="40" width="150" height="50" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="95.0" y="70.0" text-anchor="middle" class="mono">main.c</text><line x1="172" y1="65" x2="226" y2="65" stroke="var(--out)" stroke-width="2" marker-end="url(#mout)"/><rect x="228" y="40" width="170" height="50" rx="4" fill="var(--subtle)" stroke="var(--out)" stroke-width="2.8"/><text x="313.0" y="62.0" text-anchor="middle" class="mono" font-weight="600">contador.h</text><text x="313.0" y="78.0" text-anchor="middle" class="mono" font-weight="600">tipo opaco</text><rect x="470" y="40" width="170" height="50" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="555.0" y="62.0" text-anchor="middle" class="mono">contador.c</text><text x="555.0" y="78.0" text-anchor="middle" class="mono">struct e corpos</text><line x1="95" y1="92" x2="95" y2="130" stroke="var(--out)" stroke-width="2" marker-end="url(#mout)"/><line x1="555" y1="92" x2="555" y2="130" stroke="var(--out)" stroke-width="2" marker-end="url(#mout)"/><rect x="20" y="132" width="150" height="40" rx="4" fill="var(--subtle)" stroke="var(--back)" stroke-width="2"/><text x="95.0" y="157.0" text-anchor="middle" class="mono">main.o</text><rect x="470" y="132" width="170" height="40" rx="4" fill="var(--subtle)" stroke="var(--back)" stroke-width="2"/><text x="555.0" y="157.0" text-anchor="middle" class="mono">contador.o</text><line x1="172" y1="152" x2="296" y2="190" stroke="var(--out)" stroke-width="2" marker-end="url(#mout)"/><line x1="468" y1="152" x2="430" y2="190" stroke="var(--out)" stroke-width="2" marker-end="url(#mout)"/><rect x="298" y="172" width="150" height="40" rx="4" fill="var(--subtle)" stroke="var(--out)" stroke-width="1.6"/><text x="373.0" y="197.0" text-anchor="middle" class="mono">executável</text><text x="330" y="21" text-anchor="middle" fill="var(--muted)">o #include só cola o texto do .h; o ligador junta os .o</text></svg></figure>
+</section>
+
+<section style="--c:var(--purple)"><div class="rot"><i>T</i>Termos</div>
+<dl class="termos"><dt>TAD</dt><dd>tipo definido pelas operações que oferece, não pelo modo como guarda os dados.</dd><dt>interface</dt><dd>o <code>.h</code>: o tipo e os protótipos, cada um com seu contrato.</dd><dt>implementação</dt><dd>o <code>.c</code>: a struct e o corpo das funções.</dd><dt>tipo opaco</dt><dd>tipo incompleto no <code>.h</code>: o cliente só tem ponteiro para ele. <span class="evite">Evite: "tipo escondido".</span></dd><dt>cliente</dt><dd>quem usa o TAD, conhecendo só as operações.</dd><dt>ligador (<i>linker</i>)</dt><dd>programa que junta os <code>.o</code> no executável.</dd></dl></section>
+
+<section style="--c:var(--amber)"><div class="rot"><i>?</i>Confira</div>
+<div class="check"><p>1. O cliente escreve <code>Contador c;</code> com o tipo opaco. O que acontece?</p>
+<button>Compila e <code>c</code> começa zerado</button><button data-certo>Não compila: o tipo é incompleto. Use <code>Contador *c = contador_cria(...)</code></button><button>Dá erro só na execução</button>
+<div class="porque">O compilador não sabe o tamanho. No fim, chame <code>contador_libera(c)</code>.</div></div>
+<div class="check"><p>2. A struct de <code>contador.c</code> ganha um campo novo. O que precisa ser recompilado?</p>
+<button data-certo>Só o <code>contador.c</code>; o cliente continua valendo</button><button>Todo cliente</button><button>Só o <code>.h</code></button>
+<div class="porque">O cliente não conhece os campos, então o <code>.o</code> dele continua valendo.</div></div>
+<div class="check"><p>3. <code>gcc cliente.c -o prog</code> mostra <code>undefined reference to 'contador_cria'</code>. De onde vem?</p>
+<button>Do pré-processador</button><button data-certo>Do ligador: falta compilar junto o <code>contador.c</code></button><button>Do compilador, por falta do <code>.h</code></button>
+<div class="porque">Use <code>gcc cliente.c contador.c -o prog</code>.</div></div>
+</section>
+
+<section style="--c:var(--sandc)"><div class="rot"><i>F</i>Fontes</div>
+<ul class="fontes"><li class="proxima">CELES, W.; RANGEL, J. L. <i>Apostila de estruturas de dados</i>. PUC-Rio, 2002. Cap. 9.</li><li>CELES, W.; CERQUEIRA, R.; RANGEL, J. L. <i>Introdução a estruturas de dados</i>. 2. ed. Elsevier, 2016.</li><li>KERNIGHAN, B. W.; RITCHIE, D. M. <i>C: a linguagem de programação padrão ANSI</i>. Campus, 1989. Seção 4.5.</li><li>TENENBAUM, A. M.; LANGSAM, Y.; AUGENSTEIN, M. J. <i>Estruturas de dados usando C</i>. Makron Books, 1995. Cap. 1.</li></ul></section>
+</main>
+<script src="aula.js"></script>
+</body>
+</html>

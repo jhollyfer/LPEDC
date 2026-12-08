@@ -28,7 +28,8 @@
 <p>O <b>pré-processador</b> roda antes do compilador e cuida das linhas que começam com <code>#</code>, as <b>diretivas</b> (DEITEL; DEITEL, 2011, cap. 13). Um <code>#define</code> com parâmetros é uma <b>macro</b>: troca de texto (GNU, s.d.). A <b>compilação condicional</b> (<code>#ifdef</code>, <code>#ifndef</code>, <code>#if</code>, <code>#else</code>, <code>#endif</code>) decide que trecho chega ao compilador (BACKES, 2013, cap. 13).</p><div class="chave"><b>Ideia-chave:</b> a macro é troca de texto antes de compilar. Ponha parênteses em cada parâmetro e em volta da expressão toda.</div>
 </section>
 <section style="--c:var(--teal)"><div class="rot"><i>5</i>Como se resolve</div><h2>Parênteses e #ifdef</h2>
-<p>Os <b>parênteses no parâmetro</b> removem o problema de precedência do argumento; os <b>parênteses em volta de tudo</b> protegem a macro dentro de outra conta, como no <code>100 / QUAD(5)</code>. O <code>#ifdef DEPURAR</code> liga a mensagem de depuração só com <code>gcc -DDEPURAR</code>, sem mexer no arquivo. Para cálculo, prefira uma função pequena (LAGO, s.d.): ela confere tipos e avalia o argumento uma vez.</p><pre>#define QUAD(x) ((x) * (x))   /* parênteses no parâmetro e em volta de tudo */
+<p>Os <b>parênteses no parâmetro</b> removem o problema de precedência do argumento; os <b>parênteses em volta de tudo</b> protegem a macro dentro de outra conta, como no <code>100 / QUAD(5)</code>. O <code>#ifdef DEPURAR</code> liga a mensagem de depuração só com <code>gcc -DDEPURAR</code>, sem mexer no arquivo. Para cálculo, prefira uma função pequena (LAGO, s.d.): ela confere tipos e avalia o argumento uma vez.</p><pre>#include &lt;stdio.h&gt;
+#define QUAD(x) ((x) * (x))   /* parênteses no parâmetro e em volta de tudo */
 
 int main(void) {
     int lado = 2;

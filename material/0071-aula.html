@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>0071 · Eficiência · Aula</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Oxanium:wght@600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="aula.css">
+</head>
+<body>
+<main>
+<nav class="volta"><a href="../index.html#conteudo/10-analise#0071--eficiência">← Assunto 0071 no guia</a></nav>
+<h1>Eficiência: contar passos em vez de segundos</h1>
+<p class="promessa">Ao final você sabe contar a operação dominante de um laço e dizer o custo no melhor, médio e pior caso.</p>
+
+<figure><svg viewBox="0 0 720 110" role="img" aria-label="Mapa: o algoritmo recebe uma entrada de tamanho n, a operação dominante é contada e o resultado é a função de custo"><defs><marker id="mout" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="var(--out)"/></marker><marker id="mback" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="var(--back)"/></marker><marker id="merr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="var(--err)"/></marker><marker id="mn" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="var(--muted)"/></marker></defs><rect x="10" y="23" width="112" height="64" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="66.0" y="52.0" text-anchor="middle">Algoritmo</text><text x="66.0" y="68.0" text-anchor="middle">busca(v, n, alvo)</text><line x1="124" y1="55" x2="154" y2="55" stroke="var(--out)" stroke-width="2" marker-end="url(#mout)"/><rect x="156" y="23" width="112" height="64" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="212.0" y="52.0" text-anchor="middle">Entrada</text><text x="212.0" y="68.0" text-anchor="middle">tamanho n</text><line x1="270" y1="55" x2="300" y2="55" stroke="var(--out)" stroke-width="2" marker-end="url(#mout)"/><rect x="302" y="23" width="112" height="64" rx="4" fill="var(--subtle)" stroke="var(--out)" stroke-width="2.8"/><text x="358.0" y="52.0" text-anchor="middle" font-weight="600">Operação dominante</text><text x="358.0" y="68.0" text-anchor="middle" font-weight="600">v[i] == alvo</text><line x1="416" y1="55" x2="446" y2="55" stroke="var(--out)" stroke-width="2" marker-end="url(#mout)"/><rect x="448" y="23" width="112" height="64" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="504.0" y="52.0" text-anchor="middle">Contador</text><text x="504.0" y="68.0" text-anchor="middle">passos++</text><line x1="562" y1="55" x2="592" y2="55" stroke="var(--out)" stroke-width="2" marker-end="url(#mout)"/><rect x="594" y="23" width="112" height="64" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="650.0" y="52.0" text-anchor="middle">Função de custo</text><text x="650.0" y="68.0" text-anchor="middle">f(n)</text></svg></figure>
+<section style="--c:var(--blue)"><div class="rot"><i>1</i>Cenário</div><h2>O bolo de comandas na padaria</h2>
+<p>Sexta à noite, padaria cheia. Você entrega a comanda 70 e a atendente procura no bolo, uma por uma. Se a sua for a primeira, você sai na hora. Se for a última, espera o bolo inteiro. Com 8 comandas, tanto faz. Com 800, faz diferença.</p>
+</section>
+<section style="--c:var(--amber)"><div class="rot"><i>2</i>O que quebra</div><h2>O relógio não responde</h2>
+<p>O mesmo código leva 2 ms no notebook, 9 ms num Raspberry Pi e 40 ms num computador ocupado. Medir em segundos mistura o algoritmo com a máquina e com a sorte do momento. Para a busca na padaria, o que pesa é quantas comandas ela olha, e não a velocidade das mãos.</p><figure><svg viewBox="0 0 720 200" role="img" aria-label="A mesma busca leva 2 ms, 9 ms ou 40 ms conforme a máquina, mas sempre faz 8 comparações no pior caso"><defs><marker id="mout" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="var(--out)"/></marker><marker id="mback" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="var(--back)"/></marker><marker id="merr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="var(--err)"/></marker><marker id="mn" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="var(--muted)"/></marker></defs><rect x="20" y="30" width="200" height="50" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="120.0" y="52.0" text-anchor="middle">notebook</text><text x="120.0" y="68.0" text-anchor="middle">2 ms</text><rect x="260" y="30" width="200" height="50" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="360.0" y="52.0" text-anchor="middle">Raspberry Pi</text><text x="360.0" y="68.0" text-anchor="middle">9 ms</text><rect x="500" y="30" width="200" height="50" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="600.0" y="52.0" text-anchor="middle">PC ocupado</text><text x="600.0" y="68.0" text-anchor="middle">40 ms</text><text x="360" y="125" text-anchor="middle" fill="var(--err)">o relógio muda de máquina para máquina</text><text x="360" y="165" text-anchor="middle" fill="var(--muted)">o número de comparações é o mesmo: 8 no pior caso</text></svg></figure>
+</section>
+<section style="--c:var(--purple)"><div class="rot"><i>3</i>Por que quebra</div><h2>O custo depende de n e de qual entrada chega</h2>
+<p>A contagem de passos não muda de máquina, mas muda com o tamanho da entrada (n) e com a entrada em si. No bolo de 8 comandas, achar a de cima custa 1 comparação. Achar a de baixo, ou uma que nem está lá, custa 8.</p>
+</section>
+<section style="--c:var(--green)"><div class="rot"><i>4</i>O nome</div><h2>O nome: eficiência, operação dominante e três casos</h2>
+<p><b>Eficiência</b> é o quanto um algoritmo gasta para resolver o problema, medida pela contagem de passos, não pelo relógio (FEOFILOFF, 2009). A <b>operação dominante</b> é a que mais se repete e resume o trabalho: na busca, <code>v[i] == alvo</code>. O <b>melhor caso</b> é a entrada que dá menos trabalho (1 passo), o <b>pior caso</b> a que dá mais (n passos), e o <b>caso médio</b> a média sobre as posições possíveis, (n + 1) / 2 (ZIVIANI, 2010, cap. 1). A contagem como fórmula de n é a <b>função de custo</b> (Ziviani usa <b>função de complexidade</b>); contar passos dá a <b>complexidade temporal</b>.</p><div class="chave"><b>Ideia-chave:</b> a análise olha o pior caso, porque só ele permite prometer algo: "nunca passa de n comparações, com qualquer entrada" (CELES; RANGEL, 2002).</div>
+</section>
+<section style="--c:var(--teal)"><div class="rot"><i>5</i>Como se resolve</div><h2>Um contador no lugar do relógio</h2>
+<p>Uma variável <code>passos</code> somada a cada comparação dá o mesmo número em qualquer máquina e obriga o laço a rodar mesmo com <code>-O2</code>. Ponha o <code>passos++</code> <b>antes</b> do <code>if</code>: depois dele, a comparação que acertou não é contada. Zere o contador antes de cada busca.</p><pre>int passos = 0;   // conta as comparações
+
+int busca(const int v[], int n, int alvo) {
+    for (int i = 0; i &lt; n; i++) {
+        passos++;               // vai comparar v[i] com o alvo
+        if (v[i] == alvo) {
+            return i;
+        }
+    }
+    return -1;
+}</pre><figure><svg viewBox="0 0 720 220" role="img" aria-label="Comanda 41: 1 passo. Comanda 70: 7 passos. Comanda 99, que não está lá: 8 passos"><defs><marker id="mout" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="var(--out)"/></marker><marker id="mback" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="var(--back)"/></marker><marker id="merr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="var(--err)"/></marker><marker id="mn" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="var(--muted)"/></marker></defs><rect x="20" y="30" width="80" height="40" rx="4" fill="var(--subtle)" stroke="var(--out)" stroke-width="1.6"/><text x="60.0" y="55.0" text-anchor="middle" class="mono">41</text><rect x="105" y="30" width="80" height="40" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="145.0" y="55.0" text-anchor="middle" class="mono">17</text><rect x="190" y="30" width="80" height="40" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="230.0" y="55.0" text-anchor="middle" class="mono">88</text><rect x="275" y="30" width="80" height="40" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="315.0" y="55.0" text-anchor="middle" class="mono">23</text><rect x="360" y="30" width="80" height="40" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="400.0" y="55.0" text-anchor="middle" class="mono">56</text><rect x="445" y="30" width="80" height="40" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="485.0" y="55.0" text-anchor="middle" class="mono">9</text><rect x="530" y="30" width="80" height="40" rx="4" fill="var(--subtle)" stroke="var(--back)" stroke-width="2"/><text x="570.0" y="55.0" text-anchor="middle" class="mono">70</text><rect x="615" y="30" width="80" height="40" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="655.0" y="55.0" text-anchor="middle" class="mono">35</text><text x="20" y="101" text-anchor="start" fill="var(--muted)">posições 0 a 7</text><text x="20" y="135" text-anchor="start" fill="var(--muted)">41 -&gt; 1 passo (melhor caso)</text><text x="20" y="161" text-anchor="start" fill="var(--muted)">70 -&gt; 7 passos (a posição 6 é a 7ª comparação)</text><text x="20" y="187" text-anchor="start" fill="var(--err)">99 -&gt; 8 passos (pior caso: percorreu tudo e não achou)</text></svg></figure>
+</section>
+
+<section style="--c:var(--purple)"><div class="rot"><i>T</i>Termos</div>
+<dl class="termos"><dt>eficiência</dt><dd>o quanto um algoritmo gasta para resolver o problema, medido em passos. <span class="evite">Evite: "velocidade".</span></dd><dt>operação dominante</dt><dd>a operação que mais se repete e resume o trabalho do algoritmo.</dd><dt>melhor / pior / médio caso</dt><dd>menor, maior e média do custo sobre as entradas de tamanho n.</dd><dt>função de custo</dt><dd>o custo escrito como fórmula de n. Ziviani a chama função de complexidade.</dd><dt>complexidade temporal</dt><dd>o custo em passos. A espacial conta a memória extra.</dd><dt>contador</dt><dd>variável somada a cada operação dominante, para estudar o custo.</dd></dl></section>
+
+<section style="--c:var(--amber)"><div class="rot"><i>?</i>Confira</div>
+<div class="check"><p>1. Busca linear num vetor de 1000 elementos, com o alvo presente. Quantas comparações no pior caso e no caso médio?</p>
+<button data-certo>1000 e 500,5</button><button>1000 e 1000</button><button>500 e 1</button>
+<div class="porque">O caso médio é (1000 + 1) / 2 = 500,5, se o alvo pode estar em qualquer posição.</div></div>
+<div class="check"><p>2. O <code>passos++</code> fica depois do <code>if (v[i] == alvo) return i;</code>. Quantos passos aparecem ao achar o alvo na primeira posição?</p>
+<button>1</button><button data-certo>0, embora o custo real seja 1</button><button>n</button>
+<div class="porque">A comparação que acertou nunca chega ao <code>passos++</code>. Ponha o contador antes do <code>if</code>.</div></div>
+<div class="check"><p>3. <code>for (i = 0; i &lt; n; i++) for (j = 0; j &lt; n; j++) if (v[i] == v[j]) ...</code>. Quantas comparações com n = 10?</p>
+<button>20</button><button data-certo>100</button><button>10</button>
+<div class="porque">A comparação roda n vezes n.</div></div>
+</section>
+
+<section style="--c:var(--sandc)"><div class="rot"><i>F</i>Fontes</div>
+<ul class="fontes"><li class="proxima">FEOFILOFF, P. <i>Algoritmos em linguagem C</i>. Elsevier, 2009.</li><li>ZIVIANI, N. <i>Projeto de algoritmos</i>. 3. ed. Cengage Learning, 2010. Cap. 1.</li><li>CELES, W.; RANGEL, J. L. <i>Apostila de estruturas de dados</i>. PUC-Rio, 2002.</li></ul></section>
+</main>
+<script src="aula.js"></script>
+</body>
+</html>

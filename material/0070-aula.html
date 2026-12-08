@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>0070 · Juntando tudo · Aula</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Oxanium:wght@600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="aula.css">
+</head>
+<body>
+<main>
+<nav class="volta"><a href="../index.html#conteudo/09-arquivos#0070--juntando-tudo">← Assunto 0070 no guia</a></nav>
+<h1>Juntando tudo: a caderneta de gastos no terminal</h1>
+<p class="promessa">Ao final você sabe combinar argumentos, arquivo binário e arquivo texto num programa que lembra os dados entre execuções.</p>
+
+<figure><svg viewBox="0 0 720 110" role="img" aria-label="Mapa: o argv escolhe o subcomando, o arquivo binário guarda os gastos e o CSV é a saída em texto para a planilha"><defs><marker id="mout" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="var(--out)"/></marker><marker id="mback" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="var(--back)"/></marker><marker id="merr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="var(--err)"/></marker><marker id="mn" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="var(--muted)"/></marker></defs><rect x="10" y="23" width="112" height="64" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="66.0" y="52.0" text-anchor="middle">Terminal</text><text x="66.0" y="68.0" text-anchor="middle">gastos novo ...</text><line x1="124" y1="55" x2="154" y2="55" stroke="var(--out)" stroke-width="2" marker-end="url(#mout)"/><rect x="156" y="23" width="112" height="64" rx="4" fill="var(--subtle)" stroke="var(--out)" stroke-width="2.8"/><text x="212.0" y="52.0" text-anchor="middle" font-weight="600">argv[1]</text><text x="212.0" y="68.0" text-anchor="middle" font-weight="600">(subcomando)</text><line x1="270" y1="55" x2="300" y2="55" stroke="var(--out)" stroke-width="2" marker-end="url(#mout)"/><rect x="302" y="23" width="112" height="64" rx="4" fill="var(--subtle)" stroke="var(--out)" stroke-width="2.8"/><text x="358.0" y="52.0" text-anchor="middle" font-weight="600">Binário</text><text x="358.0" y="68.0" text-anchor="middle" font-weight="600">gastos.dat</text><line x1="416" y1="55" x2="446" y2="55" stroke="var(--out)" stroke-width="2" marker-end="url(#mout)"/><rect x="448" y="23" width="112" height="64" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="504.0" y="52.0" text-anchor="middle">Texto</text><text x="504.0" y="68.0" text-anchor="middle">CSV</text><line x1="562" y1="55" x2="592" y2="55" stroke="var(--out)" stroke-width="2" marker-end="url(#mout)"/><rect x="594" y="23" width="112" height="64" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="650.0" y="60.0" text-anchor="middle">Planilha</text></svg></figure>
+<section style="--c:var(--blue)"><div class="rot"><i>1</i>Cenário</div><h2>A caderneta de papel na gaveta</h2>
+<p>Cada vez que você gasta, abre a caderneta, anota no fim e guarda. No fim do mês, abre e soma. O programa de terminal faz o mesmo, e cada comando é uma execução separada.</p>
+</section>
+<section style="--c:var(--amber)"><div class="rot"><i>2</i>O que quebra</div><h2>Cada execução começa do zero</h2>
+<p>Com quatro comandos (<code>novo</code>, <code>lista</code>, <code>exporta</code>, <code>limpa</code>), o programa roda e termina a cada vez. Sem guardar no disco, o <code>lista</code> nunca enxerga o que o <code>novo</code> anotou.</p><figure><svg viewBox="0 0 720 180" role="img" aria-label="Sem arquivo, cada execução de gastos novo esquece os gastos das anteriores"><defs><marker id="mout" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="var(--out)"/></marker><marker id="mback" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="var(--back)"/></marker><marker id="merr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="var(--err)"/></marker><marker id="mn" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="var(--muted)"/></marker></defs><rect x="20" y="30" width="200" height="50" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="120.0" y="60.0" text-anchor="middle">novo mercado 152.40</text><line x1="222" y1="55" x2="296" y2="55" stroke="var(--err)" stroke-width="2" marker-end="url(#merr)"/><rect x="298" y="30" width="200" height="50" rx="4" fill="var(--subtle)" stroke="var(--err)" stroke-width="2"/><text x="398.0" y="60.0" text-anchor="middle">fim: RAM liberada</text><line x1="500" y1="55" x2="570" y2="55" stroke="var(--err)" stroke-width="2" marker-end="url(#merr)"/><rect x="572" y="30" width="130" height="50" rx="4" fill="var(--subtle)" stroke="var(--err)" stroke-width="2"/><text x="637.0" y="60.0" text-anchor="middle">lista: vazia</text><text x="360" y="125" text-anchor="middle" fill="var(--muted)">cada comando é uma execução separada do programa</text></svg></figure>
+</section>
+<section style="--c:var(--purple)"><div class="rot"><i>3</i>Por que quebra</div><h2>Três problemas diferentes, três ferramentas</h2>
+<p>Escolher o comando é um problema de argumentos. Guardar entre execuções e achar o registro pela posição é um problema de arquivo binário. Entregar à planilha é um problema de texto, porque a planilha não abre um <code>.dat</code>.</p>
+</section>
+<section style="--c:var(--green)"><div class="rot"><i>4</i>O nome</div><h2>O nome: subcomando, CSV e validação</h2>
+<p><b>Subcomando</b>: o <code>argv[1]</code> diz o que fazer, como em <code>git commit</code> (FEOFILOFF, 2009, ap. H). Cada gasto é um <b>registro</b> <code>Gasto</code> de 32 bytes, gravado com <code>fwrite</code> em modo <code>"ab"</code> (DEITEL; DEITEL, 2011, cap. 11). <b>CSV</b> (<i>comma-separated values</i>) é texto em que cada linha é uma linha da planilha e um separador divide as colunas, aqui o <code>;</code> (BACKES, 2013, cap. 12).</p><div class="chave"><b>Ideia-chave:</b> valide antes de gravar. Depois de gravado, o erro fica no arquivo. E <code>"ab"</code> acrescenta sem apagar, enquanto <code>"wb"</code> apagaria os gastos anteriores a cada anotação.</div>
+</section>
+<section style="--c:var(--teal)"><div class="rot"><i>5</i>Como se resolve</div><h2>Cada parte usa o assunto que a resolve</h2>
+<p>O <code>main</code> compara <code>argv[1]</code> com cada nome e chama a função, ou mostra a mensagem de uso. O <code>strtod</code> com <code>*fim != '\0'</code> barra "abc" digitado por engano (LINUX MAN-PAGES PROJECT, s.d.). O <code>memset</code> zera a struct antes de preencher, para os bytes de preenchimento não levarem lixo ao arquivo. O <code>fopen</code> em <code>"rb"</code> devolvendo <code>NULL</code> no <code>lista</code> quase sempre quer dizer "ninguém anotou ainda", e o programa termina com sucesso.</p><pre>int novo(const char *categoria, const char *texto_valor) {
+    Gasto g;
+    char *fim;
+    memset(&amp;g, 0, sizeof g);               // sem lixo no arquivo
+    g.valor = strtod(texto_valor, &amp;fim);
+    if (*fim != &#x27;\0&#x27; || g.valor &lt;= 0) {
+        return 1;                           // valida antes de gravar
+    }
+    strncpy(g.categoria, categoria, sizeof g.categoria - 1);
+    FILE *arq = fopen(ARQUIVO, &quot;ab&quot;);       // sempre no fim
+    if (arq == NULL) {
+        return 1;
+    }
+    fwrite(&amp;g, sizeof g, 1, arq);
+    fclose(arq);
+    return 0;
+}</pre><figure><svg viewBox="0 0 720 220" role="img" aria-label="Três gastos de 32 bytes em gastos.dat: o ftell depois do terceiro vale 96 e 96 / 32 = 3"><defs><marker id="mout" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="var(--out)"/></marker><marker id="mback" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="var(--back)"/></marker><marker id="merr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="var(--err)"/></marker><marker id="mn" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="var(--muted)"/></marker></defs><rect x="20" y="30" width="210" height="50" rx="4" fill="var(--subtle)" stroke="var(--back)" stroke-width="2"/><text x="125.0" y="60.0" text-anchor="middle" class="mono">mercado  152.40</text><rect x="230" y="30" width="210" height="50" rx="4" fill="var(--subtle)" stroke="var(--back)" stroke-width="2"/><text x="335.0" y="60.0" text-anchor="middle" class="mono">luz  98.75</text><rect x="440" y="30" width="210" height="50" rx="4" fill="var(--subtle)" stroke="var(--back)" stroke-width="2"/><text x="545.0" y="60.0" text-anchor="middle" class="mono">farmacia  45.30</text><text x="20" y="105" text-anchor="start" fill="var(--muted)">0</text><text x="230" y="105" text-anchor="start" fill="var(--muted)">32</text><text x="440" y="105" text-anchor="start" fill="var(--muted)">64</text><text x="650" y="105" text-anchor="start" fill="var(--muted)">96</text><rect x="20" y="130" width="300" height="44" rx="4" fill="var(--subtle)" stroke="var(--out)" stroke-width="1.6"/><text x="170.0" y="157.0" text-anchor="middle" class="mono">exporta → mercado;152.40</text><line x1="322" y1="152" x2="400" y2="152" stroke="var(--out)" stroke-width="2" marker-end="url(#mout)"/><rect x="402" y="130" width="298" height="44" rx="4" fill="var(--subtle)" stroke="var(--back)" stroke-width="2"/><text x="551.0" y="157.0" text-anchor="middle" class="mono">/tmp/gastos.csv (texto)</text><text x="360" y="205" text-anchor="middle" fill="var(--muted)">fread do binário, fprintf no texto: um registro vira uma linha</text></svg></figure>
+</section>
+
+<section style="--c:var(--purple)"><div class="rot"><i>T</i>Termos</div>
+<dl class="termos"><dt>subcomando</dt><dd>a primeira palavra depois do programa, que escolhe a ação (<code>novo</code>, <code>lista</code>).</dd><dt>CSV</dt><dd>texto com uma linha por linha da planilha e um separador entre as colunas.</dd><dt><code>"ab"</code></dt><dd>abre para acrescentar bytes no fim. Toda escrita vai ao fim, sem apagar.</dd><dt><code>memset</code></dt><dd>preenche uma região da memória com um byte, aqui 0, para limpar a struct.</dd><dt>validar</dt><dd>conferir a entrada antes de gravar, porque o erro gravado fica no arquivo.</dd></dl></section>
+
+<section style="--c:var(--amber)"><div class="rot"><i>?</i>Confira</div>
+<div class="check"><p>1. Cada <code>Gasto</code> tem 32 bytes e o <code>ftell</code> mostra 160 depois de abrir no fim. Quantos gastos já estão gravados?</p>
+<button>160</button><button data-certo>5</button><button>32</button>
+<div class="porque"><code>160 / sizeof(Gasto)</code> dá 5.</div></div>
+<div class="check"><p>2. O <code>novo</code> abre a caderneta com <code>"wb"</code> em vez de <code>"ab"</code>. O que acontece ao anotar o terceiro gasto?</p>
+<button>Fica com 3 gastos</button><button data-certo>Os dois primeiros somem e fica só o terceiro</button><button>O programa dá erro</button>
+<div class="porque">O <code>"wb"</code> apaga o arquivo na abertura. O <code>"ab"</code> mantém o conteúdo.</div></div>
+<div class="check"><p>3. Por que zerar a struct com <code>memset</code> antes de preencher e gravar com <code>fwrite</code>?</p>
+<button data-certo>O <code>fwrite</code> grava os bytes de preenchimento, que levariam lixo</button><button>O <code>fwrite</code> só aceita memória zerada</button><button>Para o <code>strtod</code> funcionar</button>
+<div class="porque">O <code>fwrite</code> grava a struct inteira, inclusive o preenchimento entre os campos.</div></div>
+</section>
+
+<section style="--c:var(--sandc)"><div class="rot"><i>F</i>Fontes</div>
+<ul class="fontes"><li class="proxima">BACKES, A. <i>Linguagem C: completa e descomplicada</i>. Elsevier, 2013. Cap. 12.</li><li>DEITEL, P.; DEITEL, H. <i>C: como programar</i>. 6. ed. Pearson, 2011. Cap. 11.</li><li>FEOFILOFF, P. <i>Algoritmos em linguagem C</i>. Elsevier, 2009. Apêndice H.</li><li>LINUX MAN-PAGES PROJECT. <i>fopen(3)</i>; <i>strtod(3)</i>.</li></ul></section>
+</main>
+<script src="aula.js"></script>
+</body>
+</html>

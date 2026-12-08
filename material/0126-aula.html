@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>0126 · Permutações · Aula</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Oxanium:wght@600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="aula.css">
+</head>
+<body>
+<main>
+<nav class="volta"><a href="../index.html#conteudo/19-backtracking#0126--permutacoes">← Assunto 0126 no guia</a></nav>
+<h1>Permutações: todas as ordens, trocando e desfazendo</h1>
+<p class="promessa">Você vai explicar como gerar as n! ordens de n elementos com troca, descida recursiva e troca de volta.</p>
+
+<figure><svg viewBox="0 0 720 110" role="img" aria-label="Mapa: grupos, escolher com troca, descer, desfazer, ordens"><defs><marker id="aO" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--out)"/></marker><marker id="aB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--back)"/></marker><marker id="aE" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--err)"/></marker><marker id="aM" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--muted)"/></marker></defs><rect x="2" y="30" width="118" height="48" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="61.0" y="50.5" text-anchor="middle" fill="var(--ink)">3 grupos</text><text x="61.0" y="66.5" text-anchor="middle" fill="var(--ink)">do sarau</text><line x1="120" y1="54.0" x2="152" y2="54.0" stroke="var(--muted)" stroke-width="2" marker-end="url(#aM)"/><rect x="152" y="30" width="118" height="48" rx="4" fill="var(--subtle)" stroke="var(--out)" stroke-width="3"/><text x="211.0" y="50.5" text-anchor="middle" fill="var(--ink)">Escolher: troca</text><text x="211.0" y="66.5" text-anchor="middle" fill="var(--ink)">v[i] com v[j]</text><line x1="270" y1="54.0" x2="302" y2="54.0" stroke="var(--muted)" stroke-width="2" marker-end="url(#aM)"/><rect x="302" y="30" width="118" height="48" rx="4" fill="var(--subtle)" stroke="var(--out)" stroke-width="3"/><text x="361.0" y="50.5" text-anchor="middle" fill="var(--ink)">Descer:</text><text x="361.0" y="66.5" text-anchor="middle" fill="var(--ink)">permuta(v, i+1)</text><line x1="420" y1="54.0" x2="452" y2="54.0" stroke="var(--muted)" stroke-width="2" marker-end="url(#aM)"/><rect x="452" y="30" width="118" height="48" rx="4" fill="var(--subtle)" stroke="var(--out)" stroke-width="3"/><text x="511.0" y="50.5" text-anchor="middle" fill="var(--ink)">Desfazer: troca</text><text x="511.0" y="66.5" text-anchor="middle" fill="var(--ink)">de novo</text><line x1="570" y1="54.0" x2="602" y2="54.0" stroke="var(--muted)" stroke-width="2" marker-end="url(#aM)"/><rect x="602" y="30" width="118" height="48" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="661.0" y="58.5" text-anchor="middle" fill="var(--ink)">n! ordens</text></svg></figure>
+<section style="--c:var(--blue)"><div class="rot"><i>1</i>Cenário</div><h2>Três grupos num sarau</h2>
+<p>Um sarau tem três grupos: rap, samba e forró. A organização quer ver todas as ordens de apresentação para escolher a melhor. Qualquer um dos 3 pode abrir. Para o segundo lugar sobram 2, e para o último sobra 1. São 3 × 2 × 1 = 6 ordens.</p>
+</section>
+<section style="--c:var(--amber)"><div class="rot"><i>2</i>O que quebra</div><h2>Trocar sem devolver bagunça o vetor</h2>
+<p>Você gera as ordens trocando elementos do vetor {Rap, Samba, Forró}. Se esquecer de devolver a troca antes da próxima volta, o programa ainda imprime 6 linhas. Mas elas são: R S F, R F S, F R S, F S R, R S F e R F S. As duas últimas repetem as duas primeiras, e o Samba nunca abre a noite.</p><figure><svg viewBox="0 0 720 130" role="img" aria-label="Sem a troca de volta, saem seis linhas com duas repetidas e ordens que faltam"><defs><marker id="aO" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--out)"/></marker><marker id="aB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--back)"/></marker><marker id="aE" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--err)"/></marker><marker id="aM" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--muted)"/></marker></defs><rect x="20" y="20" width="100" height="32" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="70.0" y="40.5" text-anchor="middle" fill="var(--ink)" class="mono">R S F</text><rect x="134" y="20" width="100" height="32" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="184.0" y="40.5" text-anchor="middle" fill="var(--ink)" class="mono">R F S</text><rect x="248" y="20" width="100" height="32" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="298.0" y="40.5" text-anchor="middle" fill="var(--ink)" class="mono">F R S</text><rect x="362" y="20" width="100" height="32" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="412.0" y="40.5" text-anchor="middle" fill="var(--ink)" class="mono">F S R</text><rect x="476" y="20" width="100" height="32" rx="4" fill="var(--err-bg)" stroke="var(--err)" stroke-width="2.5"/><text x="526.0" y="40.5" text-anchor="middle" fill="var(--ink)" class="mono">R S F</text><rect x="590" y="20" width="100" height="32" rx="4" fill="var(--err-bg)" stroke="var(--err)" stroke-width="2.5"/><text x="640.0" y="40.5" text-anchor="middle" fill="var(--ink)" class="mono">R F S</text><text x="70" y="72" text-anchor="middle" fill="var(--faint)" class="mono" font-size="12">1</text><text x="184" y="72" text-anchor="middle" fill="var(--faint)" class="mono" font-size="12">2</text><text x="298" y="72" text-anchor="middle" fill="var(--faint)" class="mono" font-size="12">3</text><text x="412" y="72" text-anchor="middle" fill="var(--faint)" class="mono" font-size="12">4</text><text x="526" y="72" text-anchor="middle" fill="var(--faint)" class="mono" font-size="12">5</text><text x="640" y="72" text-anchor="middle" fill="var(--faint)" class="mono" font-size="12">6</text><text x="360" y="100" text-anchor="middle" fill="var(--err)" font-size="13">sem desfazer: as ordens 5 e 6 repetem as 1 e 2, e o Samba nunca abre</text><text x="360" y="120" text-anchor="middle" fill="var(--muted)" font-size="12">R = Rap, S = Samba, F = Forró</text></svg></figure>
+</section>
+<section style="--c:var(--purple)"><div class="rot"><i>3</i>Por que quebra</div><h2>O vetor é um só, e todas as chamadas o compartilham</h2>
+<p>Nos subconjuntos, a escolha ficava num parâmetro e se desfazia sozinha. Aqui a troca mexe no <b>vetor</b>, que o C passa como endereço, então todas as chamadas usam o mesmo. Se você não destroca, a próxima volta do laço recebe o vetor bagunçado pela chamada anterior, e os candidatos deixam de ser os que deveriam (TENENBAUM; LANGSAM; AUGENSTEIN, 1995, cap. 3).</p>
+</section>
+<section style="--c:var(--green)"><div class="rot"><i>4</i>O nome</div><h2>Permutação, fatorial e desfazer</h2>
+<p>Uma <b>permutação</b> é um jeito de pôr os n elementos em sequência usando cada um exatamente uma vez. O total é o fatorial, <b>n!</b>: n escolhas para a primeira posição, n - 1 para a segunda, até 1 (FEOFILOFF, 2009).</p><div class="chave"><b>Ideia-chave:</b> tudo o que você altera antes da chamada recursiva, você desfaz depois dela, na ordem inversa.</div>
+</section>
+<section style="--c:var(--teal)"><div class="rot"><i>5</i>Como se resolve</div><h2>Escolher, descer, desfazer</h2>
+<p>A função <code>permuta(v, i)</code> parte de uma garantia: as posições 0 a i - 1 já estão decididas. Os candidatos à posição i estão em <code>v[i..n-1]</code> (WIRTH, 1989). Para cada candidato j, três passos, e cada um remove uma parte do problema:</p><ul><li>escolher: trocar <code>v[i]</code> com <code>v[j]</code> põe o candidato na posição i;</li><li>descer: <code>permuta(v, i + 1)</code> cuida das posições seguintes;</li><li>desfazer: trocar de novo devolve o vetor, para o próximo candidato (FEOFILOFF, 2009).</li></ul><figure><svg viewBox="0 0 720 215" role="img" aria-label="Árvore das seis ordens: três grupos podem abrir, e restam dois para a segunda posição"><defs><marker id="aO" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--out)"/></marker><marker id="aB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--back)"/></marker><marker id="aE" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--err)"/></marker><marker id="aM" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--muted)"/></marker></defs><rect x="310.0" y="7" width="100" height="26" rx="4" fill="var(--subtle)" stroke="var(--out)" stroke-width="2"/><text x="360.0" y="24.5" text-anchor="middle" fill="var(--ink)" class="mono" font-size="11">posição 0</text><line x1="360" y1="33" x2="120" y2="77" stroke="var(--line2)" stroke-width="1.5"/><rect x="70.0" y="77" width="100" height="26" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="120.0" y="94.5" text-anchor="middle" fill="var(--ink)" class="mono" font-size="11">Rap abre</text><line x1="120" y1="103" x2="70" y2="147" stroke="var(--line2)" stroke-width="1.5"/><rect x="30.0" y="147" width="80" height="26" rx="4" fill="var(--ok-bg)" stroke="var(--ok)" stroke-width="2"/><text x="70.0" y="164.5" text-anchor="middle" fill="var(--ink)" class="mono" font-size="11">R S F</text><line x1="120" y1="103" x2="170" y2="147" stroke="var(--line2)" stroke-width="1.5"/><rect x="130.0" y="147" width="80" height="26" rx="4" fill="var(--ok-bg)" stroke="var(--ok)" stroke-width="2"/><text x="170.0" y="164.5" text-anchor="middle" fill="var(--ink)" class="mono" font-size="11">R F S</text><line x1="360" y1="33" x2="360" y2="77" stroke="var(--line2)" stroke-width="1.5"/><rect x="310.0" y="77" width="100" height="26" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="360.0" y="94.5" text-anchor="middle" fill="var(--ink)" class="mono" font-size="11">Samba abre</text><line x1="360" y1="103" x2="310" y2="147" stroke="var(--line2)" stroke-width="1.5"/><rect x="270.0" y="147" width="80" height="26" rx="4" fill="var(--ok-bg)" stroke="var(--ok)" stroke-width="2"/><text x="310.0" y="164.5" text-anchor="middle" fill="var(--ink)" class="mono" font-size="11">S R F</text><line x1="360" y1="103" x2="410" y2="147" stroke="var(--line2)" stroke-width="1.5"/><rect x="370.0" y="147" width="80" height="26" rx="4" fill="var(--ok-bg)" stroke="var(--ok)" stroke-width="2"/><text x="410.0" y="164.5" text-anchor="middle" fill="var(--ink)" class="mono" font-size="11">S F R</text><line x1="360" y1="33" x2="600" y2="77" stroke="var(--line2)" stroke-width="1.5"/><rect x="550.0" y="77" width="100" height="26" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="600.0" y="94.5" text-anchor="middle" fill="var(--ink)" class="mono" font-size="11">Forró abre</text><line x1="600" y1="103" x2="550" y2="147" stroke="var(--line2)" stroke-width="1.5"/><rect x="510.0" y="147" width="80" height="26" rx="4" fill="var(--ok-bg)" stroke="var(--ok)" stroke-width="2"/><text x="550.0" y="164.5" text-anchor="middle" fill="var(--ink)" class="mono" font-size="11">F S R</text><line x1="600" y1="103" x2="650" y2="147" stroke="var(--line2)" stroke-width="1.5"/><rect x="610.0" y="147" width="80" height="26" rx="4" fill="var(--ok-bg)" stroke="var(--ok)" stroke-width="2"/><text x="650.0" y="164.5" text-anchor="middle" fill="var(--ink)" class="mono" font-size="11">F R S</text><text x="360" y="200" text-anchor="middle" fill="var(--muted)" font-size="12">cada folha é uma ordem completa; a saída do programa percorre as folhas da esquerda para a direita</text></svg></figure><pre>#include &lt;stdio.h&gt;
+
+#define N 3
+
+void troca(const char **a, const char **b) {
+    const char *t = *a;
+    *a = *b;
+    *b = t;
+}
+
+void permuta(const char *v[], int i) {
+    if (i == N) {
+        printf("%s, %s, %s\n", v[0], v[1], v[2]);
+        return;
+    }
+    for (int j = i; j &lt; N; j++) {
+        troca(&amp;v[i], &amp;v[j]);    // escolhe
+        permuta(v, i + 1);      // desce
+        troca(&amp;v[i], &amp;v[j]);    // desfaz
+    }
+}
+
+int main(void) {
+    const char *shows[N] = {"Rap", "Samba", "Forró"};
+    permuta(shows, 0);
+    return 0;
+}
+// Saída: Rap, Samba, Forró / Rap, Forró, Samba / Samba, Rap, Forró /
+//        Samba, Forró, Rap / Forró, Samba, Rap / Forró, Rap, Samba</pre><p>O custo é <b>O(n · n!)</b>: n! folhas, e cada uma gasta n passos para mostrar a ordem. 13! vale 6.227.020.800 e já não cabe num <code>int</code> de 32 bits (FEOFILOFF, 2009). As ordens não saem em ordem de dicionário (<b>ordem lexicográfica</b>); para essa ordem, use outro método (KNUTH, 2011). Com textos, troque os ponteiros, não as letras.</p>
+</section>
+
+<section style="--c:var(--purple)"><div class="rot"><i>T</i>Termos</div>
+<dl class="termos"><dt>permutação</dt><dd>jeito de pôr n elementos em sequência usando cada um uma vez. <span class="evite">Evite: "combinação" (nela a ordem não importa).</span></dd>
+<dt>n! (fatorial)</dt><dd>n × (n - 1) × ... × 1; o número de permutações de n elementos.</dd>
+<dt>escolher, descer, desfazer</dt><dd>os três passos de cada tentativa: trocar, chamar a recursão e trocar de volta.</dd>
+<dt>ordem lexicográfica</dt><dd>ordem de dicionário; o método da troca não a produz.</dd>
+<dt>O(n · n!)</dt><dd>custo de gerar e mostrar todas as permutações.</dd>
+<dt>vetor de ponteiros</dt><dd>vetor em que trocar dois elementos troca endereços, e não os textos.</dd>
+</dl></section>
+
+<section style="--c:var(--amber)"><div class="rot"><i>?</i>Confira</div>
+<div class="check"><p>Cinco bandas vão se apresentar numa noite. Quantas ordens existem, e quantas se a de abertura já está decidida?</p>
+<button data-certo>120 e 24</button><button>25 e 5</button><button>120 e 120</button>
+<div class="porque">São 5! = 120 ordens. Com a abertura fixa, sobram 4 bandas para 4 posições: 4! = 24.</div></div>
+<div class="check"><p>O vetor é {1, 2, 3} e você chama permuta(v, 1). O que a função mostra?</p>
+<button>Todas as 6 ordens</button><button data-certo>1 2 3 e 1 3 2</button><button>2 1 3 e 3 1 2</button>
+<div class="porque">A posição 0 já está decidida, e só os elementos de v[1..2] trocam de lugar. Saem 1 2 3 e 1 3 2.</div></div>
+<div class="check"><p>Quantos passos de impressão o programa faz para listar todas as permutações de 10 elementos?</p>
+<button>Cerca de 3,6 mil</button><button data-certo>Cerca de 36 milhões</button><button>Cerca de 10 bilhões</button>
+<div class="porque">São 10! = 3.628.800 folhas, e cada uma gasta 10 passos para mostrar a ordem: cerca de 36 milhões.</div></div>
+</section>
+
+<section style="--c:var(--sandc)"><div class="rot"><i>F</i>Fontes</div>
+<ul class="fontes"><li class="proxima">FEOFILOFF, 2009.</li><li>WIRTH, 1989.</li><li>TENENBAUM; LANGSAM; AUGENSTEIN, 1995, cap. 3.</li><li>KNUTH, 2011.</li></ul></section>
+</main>
+<script src="aula.js"></script>
+</body>
+</html>

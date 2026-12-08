@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>0073 · Invariantes · Aula</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Oxanium:wght@600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="aula.css">
+</head>
+<body>
+<main>
+<nav class="volta"><a href="../index.html#conteudo/10-analise#0073--invariantes">← Assunto 0073 no guia</a></nav>
+<h1>Invariantes de laço: provar que o laço está certo</h1>
+<p class="promessa">Ao final você sabe escrever o invariante de um laço e usar início, manutenção, término e variante para argumentar que ele acerta.</p>
+
+<figure><svg viewBox="0 0 720 110" role="img" aria-label="Mapa: o invariante vale antes da primeira volta, se mantém a cada volta e, no término, entrega a resposta"><defs><marker id="mout" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="var(--out)"/></marker><marker id="mback" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="var(--back)"/></marker><marker id="merr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="var(--err)"/></marker><marker id="mn" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="var(--muted)"/></marker></defs><rect x="10" y="23" width="112" height="64" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="66.0" y="52.0" text-anchor="middle">Entrada</text><text x="66.0" y="68.0" text-anchor="middle">v[0..n-1]</text><line x1="124" y1="55" x2="154" y2="55" stroke="var(--out)" stroke-width="2" marker-end="url(#mout)"/><rect x="156" y="23" width="112" height="64" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="212.0" y="52.0" text-anchor="middle">Início</text><text x="212.0" y="68.0" text-anchor="middle">vale antes da 1ª volta</text><line x1="270" y1="55" x2="300" y2="55" stroke="var(--out)" stroke-width="2" marker-end="url(#mout)"/><rect x="302" y="23" width="112" height="64" rx="4" fill="var(--subtle)" stroke="var(--out)" stroke-width="2.8"/><text x="358.0" y="52.0" text-anchor="middle" font-weight="600">Manutenção</text><text x="358.0" y="68.0" text-anchor="middle" font-weight="600">vale volta a volta</text><line x1="416" y1="55" x2="446" y2="55" stroke="var(--out)" stroke-width="2" marker-end="url(#mout)"/><rect x="448" y="23" width="112" height="64" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="504.0" y="52.0" text-anchor="middle">Término</text><text x="504.0" y="68.0" text-anchor="middle">invariante + parada</text><line x1="562" y1="55" x2="592" y2="55" stroke="var(--out)" stroke-width="2" marker-end="url(#mout)"/><rect x="594" y="23" width="112" height="64" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="650.0" y="52.0" text-anchor="middle">Resposta</text><text x="650.0" y="68.0" text-anchor="middle">maior de v[0..n-1]</text></svg></figure>
+<section style="--c:var(--blue)"><div class="rot"><i>1</i>Cenário</div><h2>O caixa que bate a cada cliente</h2>
+<p>No fim do expediente, o troco inicial mais as vendas tem de bater com o dinheiro da gaveta. Essa conta vale depois de <b>cada</b> cliente, não só no fim. Se em algum momento não bater, o erro foi naquele cliente.</p>
+</section>
+<section style="--c:var(--amber)"><div class="rot"><i>2</i>O que quebra</div><h2>Três testes passaram e o laço está errado</h2>
+<p>Você escreveu um laço que acha o maior Pix e testou com três vetores. Funcionou nos três. Com <code>int maior = 0;</code> e os valores −120, −45, −300, ele devolve 0, que nem está no vetor. Mais testes não bastam: você nunca testa todas as entradas.</p><figure><svg viewBox="0 0 720 200" role="img" aria-label="Três testes passam, mas um quarto com valores negativos devolve 0, que nem está no vetor"><defs><marker id="mout" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="var(--out)"/></marker><marker id="mback" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="var(--back)"/></marker><marker id="merr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="var(--err)"/></marker><marker id="mn" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="var(--muted)"/></marker></defs><rect x="20" y="30" width="200" height="44" rx="4" fill="var(--subtle)" stroke="var(--ok)" stroke-width="2"/><text x="120.0" y="57.0" text-anchor="middle" class="mono">{120, 45, 300} → 300</text><rect x="240" y="30" width="200" height="44" rx="4" fill="var(--subtle)" stroke="var(--ok)" stroke-width="2"/><text x="340.0" y="57.0" text-anchor="middle" class="mono">{5, 9, 7} → 9</text><rect x="460" y="30" width="240" height="44" rx="4" fill="var(--subtle)" stroke="var(--err)" stroke-width="2"/><text x="580.0" y="57.0" text-anchor="middle" class="mono">{-120, -45, -300} → 0</text><text x="360" y="125" text-anchor="middle" fill="var(--err)">int maior = 0; passa nos positivos e erra nos negativos</text><text x="360" y="165" text-anchor="middle" fill="var(--muted)">testar mostra que acerta naqueles vetores, e mais nada</text></svg></figure>
+</section>
+<section style="--c:var(--purple)"><div class="rot"><i>3</i>Por que quebra</div><h2>Teste mostra exemplos, não todas as entradas</h2>
+<p>Passar em casos prova só aqueles casos. Para ter certeza com qualquer entrada, você precisa de um argumento: uma frase que vale a cada volta do laço, como a conta do caixa vale a cada cliente (FEOFILOFF, 2009).</p>
+</section>
+<section style="--c:var(--green)"><div class="rot"><i>4</i>O nome</div><h2>O nome: invariante, variante e contrato</h2>
+<p><b>Invariante de laço</b> é uma relação entre as variáveis que vale no começo de cada volta, logo antes do teste do laço (FEOFILOFF, 2009). Para o maior: <b>"<code>maior</code> é um máximo de <code>v[0..i-1]</code>"</b>. A prova segue o modelo da indução (CORMEN et al., 2024, cap. 2): <b>início</b> (vale antes da 1ª volta), <b>manutenção</b> (vale numa volta, vale na seguinte) e <b>término</b> (invariante mais condição de parada dão a resposta). A <b>variante</b> é uma quantidade inteira que diminui a cada volta e garante a <b>parada</b>: aqui, n − i. O comentário da função é o <b>contrato</b>: o que ela faz, não como.</p><div class="chave"><b>Ideia-chave:</b> início, manutenção e término mostram que, se o laço acabar, a resposta está certa. A variante mostra que ele acaba.</div>
+</section>
+<section style="--c:var(--teal)"><div class="rot"><i>5</i>Como se resolve</div><h2>Começar certo e conferir com assert</h2>
+<p>O erro clássico é o início: <code>maior = v[0]</code> e <code>i = 1</code> fazem o invariante valer antes da 1ª volta, porque um elemento sozinho é o máximo dele mesmo. A manutenção vem de comparar <code>maior</code> com <code>v[i]</code>. No término, <code>i == n</code> e o invariante diz que <code>maior</code> é o máximo do vetor todo. O <code>assert</code>, de <code>&lt;assert.h&gt;</code>, confere o invariante em tempo de execução e some com <code>-DNDEBUG</code> (CPPREFERENCE, s.d.). Por isso nada que o programa precise fazer vai dentro dele.</p><pre>// Recebe n &gt;= 1 e v; devolve um máximo de v[0..n-1].
+int maximo(const int v[], int n) {
+    int maior = v[0];
+    int i = 1;
+    while (i &lt; n) {
+        // invariante: maior é um máximo de v[0..i-1]
+        assert(eh_maximo(v, i, maior));
+        if (v[i] &gt; maior) {
+            maior = v[i];
+        }
+        i++;
+    }
+    return maior;   // aqui i == n
+}</pre><figure><svg viewBox="0 0 720 200" role="img" aria-label="No começo da volta com i = 4, v[0..3] já foi visto e maior vale 300; v[4] e v[5] ainda não"><defs><marker id="mout" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="var(--out)"/></marker><marker id="mback" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="var(--back)"/></marker><marker id="merr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="var(--err)"/></marker><marker id="mn" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="var(--muted)"/></marker></defs><rect x="20" y="40" width="100" height="44" rx="4" fill="var(--subtle)" stroke="var(--back)" stroke-width="2"/><text x="70.0" y="67.0" text-anchor="middle" class="mono">120</text><rect x="130" y="40" width="100" height="44" rx="4" fill="var(--subtle)" stroke="var(--back)" stroke-width="2"/><text x="180.0" y="67.0" text-anchor="middle" class="mono">45</text><rect x="240" y="40" width="100" height="44" rx="4" fill="var(--subtle)" stroke="var(--back)" stroke-width="2"/><text x="290.0" y="67.0" text-anchor="middle" class="mono">300</text><rect x="350" y="40" width="100" height="44" rx="4" fill="var(--subtle)" stroke="var(--back)" stroke-width="2"/><text x="400.0" y="67.0" text-anchor="middle" class="mono">80</text><rect x="460" y="40" width="100" height="44" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="510.0" y="67.0" text-anchor="middle" class="mono">210</text><rect x="570" y="40" width="100" height="44" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="620.0" y="67.0" text-anchor="middle" class="mono">95</text><text x="20" y="115" text-anchor="start" fill="var(--muted)">i = 4</text><line x1="380" y1="104" x2="380" y2="88" stroke="var(--out)" stroke-width="2" marker-end="url(#mout)"/><text x="20" y="155" text-anchor="start" fill="var(--muted)">invariante: maior = 300 é um máximo de v[0..3]</text><text x="20" y="185" text-anchor="start" fill="var(--muted)">variante n - i: 6 - 4 = 2, e diminui 1 por volta até 0</text></svg></figure>
+</section>
+
+<section style="--c:var(--purple)"><div class="rot"><i>T</i>Termos</div>
+<dl class="termos"><dt>invariante de laço</dt><dd>relação entre as variáveis que vale no começo de cada volta.</dd><dt>início / manutenção / término</dt><dd>os três passos da prova: vale antes, se mantém, e dá a resposta quando o laço acaba.</dd><dt>variante</dt><dd>quantidade inteira que diminui a cada volta e garante que o laço para.</dd><dt>contrato</dt><dd>comentário que diz o que a função recebe e devolve, sem dizer como.</dd><dt><code>assert</code></dt><dd>confere uma condição durante a execução e encerra o programa se for falsa.</dd></dl></section>
+
+<section style="--c:var(--amber)"><div class="rot"><i>?</i>Confira</div>
+<div class="check"><p>1. No laço <code>soma = 0; for (i = 0; i &lt; n; i++) soma += v[i];</code>, qual é o invariante?</p>
+<button data-certo><code>soma</code> é a soma de <code>v[0..i-1]</code></button><button><code>soma</code> é a soma de <code>v[0..i]</code></button><button><code>soma</code> é sempre 0</button>
+<div class="porque">Com <code>i = 0</code> o trecho é vazio e a soma de nada é 0.</div></div>
+<div class="check"><p>2. <code>int maior = 0;</code> num laço que acha o maior de {-120, -45, -300}. O que devolve e qual passo falha?</p>
+<button>0, e o término falha</button><button data-certo>0, e o início falha</button><button>-45, e a manutenção falha</button>
+<div class="porque">Antes da primeira volta, <code>maior</code> não é o máximo do trecho visto.</div></div>
+<div class="check"><p>3. Compilado com <code>-DNDEBUG</code>, o que acontece com <code>assert(fp = fopen("dados.txt", "r"));</code>?</p>
+<button data-certo>O <code>assert</code> some e o <code>fopen</code> nunca roda</button><button>O <code>fopen</code> roda mais rápido</button><button>Dá erro de compilação</button>
+<div class="porque">Abra o arquivo numa linha à parte e use o <code>assert</code> só para conferir.</div></div>
+</section>
+
+<section style="--c:var(--sandc)"><div class="rot"><i>F</i>Fontes</div>
+<ul class="fontes"><li class="proxima">FEOFILOFF, P. <i>Algoritmos em linguagem C</i>. Elsevier, 2009.</li><li>CORMEN, T. H.; LEISERSON, C. E.; RIVEST, R. L.; STEIN, C. <i>Algoritmos: teoria e prática</i>. 4. ed. GEN LTC, 2024. Cap. 2.</li><li>CPPREFERENCE. <i>assert</i>.</li></ul></section>
+</main>
+<script src="aula.js"></script>
+</body>
+</html>

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>0082 · Pilha · Aula</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Oxanium:wght@600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="aula.css">
+</head>
+<body>
+<main>
+<nav class="volta"><a href="../index.html#conteudo/12-pilhas-e-filas#0082--pilha">← Assunto 0082 no guia</a></nav>
+<h1>Pilha: só o último a entrar pode sair</h1>
+<p class="promessa">Ao fim, você explica o LIFO, como um vetor com contador implementa push e pop e o que são overflow e underflow.</p>
+<figure><svg viewBox="0 0 720 110" role="img" aria-label="Mapa: main usa pilha.h; a struct guarda itens e n; o topo é itens[n-1]"><defs><marker id="a1out" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--out)"/></marker><marker id="a1back" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--back)"/></marker><marker id="a1err" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--err)"/></marker><marker id="a1ok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--ok)"/></marker><marker id="a1line" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--line2)"/></marker></defs><rect x="10" y="35" width="100" height="44" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="60.0" y="61.5" text-anchor="middle" fill="var(--ink)">main</text><rect x="150" y="35" width="140" height="44" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="220.0" y="53.5" text-anchor="middle" fill="var(--ink)">pilha.h</text><text x="220.0" y="69.5" text-anchor="middle" fill="var(--ink)">push, pop, peek</text><rect x="330" y="35" width="180" height="44" rx="4" fill="var(--subtle)" stroke="var(--out)" stroke-width="3"/><text x="420.0" y="53.5" text-anchor="middle" fill="var(--ink)">struct pilha</text><text x="420.0" y="69.5" text-anchor="middle" fill="var(--ink)">itens[] e n</text><rect x="550" y="35" width="160" height="44" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="630.0" y="53.5" text-anchor="middle" fill="var(--ink)">topo</text><text x="630.0" y="69.5" text-anchor="middle" fill="var(--ink)">itens[n-1]</text><line x1="110" y1="57" x2="150" y2="57" stroke="var(--out)" stroke-width="2" marker-end="url(#a1out)"/><line x1="290" y1="57" x2="330" y2="57" stroke="var(--out)" stroke-width="2" marker-end="url(#a1out)"/><line x1="510" y1="57" x2="550" y2="57" stroke="var(--out)" stroke-width="2" marker-end="url(#a1out)"/></svg></figure>
+<section style="--c:var(--blue)"><div class="rot"><i>1</i>Cenário</div><h2>Desfazer o pedido</h2>
+<p>Você monta um pedido no app de delivery: pizza, refrigerante, pudim. Toca em "desfazer" e sai o pudim, o último que entrou. Toca de novo e sai o refrigerante. É como uma pilha de pratos na pia: você põe em cima e lava o de cima.</p>
+</section>
+<section style="--c:var(--amber)"><div class="rot"><i>2</i>O que quebra</div><h2>Se qualquer item pode sair, a ordem some</h2>
+<p>Num vetor comum, nada impede de tirar a pizza, que está na gaveta 0. Fica um buraco, os outros itens precisam andar e o "desfazer" deixa de ser previsível. Você precisa de uma regra que só deixe mexer no item mais recente.</p><figure><svg viewBox="0 0 720 170" role="img" aria-label="Pedido com pizza, refrigerante e pudim; tirar a pizza em vez do pudim deixa um buraco e quebra a ordem"><defs><marker id="a2out" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--out)"/></marker><marker id="a2back" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--back)"/></marker><marker id="a2err" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--err)"/></marker><marker id="a2ok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--ok)"/></marker><marker id="a2line" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--line2)"/></marker></defs><rect x="20" y="40" width="110" height="44" fill="var(--subtle)" stroke="var(--err)" stroke-width="3"/><text x="75.0" y="66.5" text-anchor="middle" class="mono" fill="var(--ink)">pizza</text><rect x="130" y="40" width="110" height="44" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="185.0" y="66.5" text-anchor="middle" class="mono" fill="var(--ink)">refri</text><rect x="240" y="40" width="110" height="44" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="295.0" y="66.5" text-anchor="middle" class="mono" fill="var(--ink)">pudim</text><line x1="75" y1="100" x2="75" y2="88" stroke="var(--err)" stroke-width="2" marker-end="url(#a2err)"/><text x="75" y="120" text-anchor="middle" fill="var(--err)">saiu a pizza?</text><text x="380" y="68" text-anchor="start" fill="var(--ink)">o &quot;desfazer&quot; devia tirar o pudim, o último</text><text x="380" y="92" text-anchor="start" fill="var(--ink)">e deixa refri e pizza como estavam</text></svg></figure>
+</section>
+<section style="--c:var(--purple)"><div class="rot"><i>3</i>Por que quebra</div><h2>A regra tem de vir da estrutura</h2>
+<p>Se a estrutura expõe todas as posições, qualquer código pode tirar qualquer item, e um erro em outro ponto do programa passa a bagunçar o pedido. Quando a única porta é o topo, o último a entrar é obrigatoriamente o primeiro a sair.</p>
+</section>
+<section style="--c:var(--green)"><div class="rot"><i>4</i>O nome</div><h2>O nome: pilha, topo e LIFO</h2>
+<p>A <b>pilha</b> (<i>stack</i>) é uma sequência que só deixa mexer numa ponta, o <b>topo</b>. Por isso o último a entrar é o primeiro a sair: <b>LIFO</b>, <i>last in, first out</i> (FEOFILOFF, 2009). As operações são <b>empilhar</b> (<i>push</i>), <b>desempilhar</b> (<i>pop</i>), <b>olhar o topo</b> (<i>peek</i>) e <b>está vazia?</b>; no Cormen, PUSH, POP e STACK-EMPTY (CORMEN et al., 2024, cap. 10). Tirar de pilha vazia é <b>underflow</b>; empilhar numa cheia é <b>overflow</b> (TENENBAUM; LANGSAM; AUGENSTEIN, 1995, cap. 2).</p><div class="chave"><b>Ideia-chave:</b> a pilha não oferece ler o terceiro item. É essa falta que garante o LIFO.</div>
+</section>
+<section style="--c:var(--teal)"><div class="rot"><i>5</i>Como se resolve</div><h2>Um vetor e um contador n</h2>
+<p>Cada peça remove uma parte do problema. O TAD (<code>pilha.h</code>) esconde os campos e só deixa as operações. O contador <code>n</code> diz quantos itens há e, ao mesmo tempo, qual é a próxima vaga. Para empilhar, escreva em <code>itens[n]</code> e some 1. Para desempilhar, subtraia 1 e leia <code>itens[n]</code> (CELES; RANGEL, 2002). Os testes de cheia e de vazia devolvem <code>false</code> em vez de ler ou escrever fora do vetor.</p><figure><svg viewBox="0 0 720 260" role="img" aria-label="Pilha com 2590, 800 e 1200 nas gavetas 0, 1 e 2 e n igual a 3; depois do pop, n vale 2 e o 1200 sai da pilha"><defs><marker id="a3out" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--out)"/></marker><marker id="a3back" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--back)"/></marker><marker id="a3err" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--err)"/></marker><marker id="a3ok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--ok)"/></marker><marker id="a3line" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--line2)"/></marker></defs><text x="150" y="22" text-anchor="middle" class="mono" fill="var(--ink)">antes: n = 3</text><rect x="110" y="190" width="90" height="40" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="155.0" y="214.5" text-anchor="middle" class="mono" fill="var(--ink)">2590</text><text x="102" y="214.5" text-anchor="end" class="mono" fill="var(--ink)">0</text><rect x="110" y="150" width="90" height="40" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="155.0" y="174.5" text-anchor="middle" class="mono" fill="var(--ink)">800</text><text x="102" y="174.5" text-anchor="end" class="mono" fill="var(--ink)">1</text><rect x="110" y="110" width="90" height="40" fill="var(--subtle)" stroke="var(--out)" stroke-width="3"/><text x="155.0" y="134.5" text-anchor="middle" class="mono" fill="var(--ink)">1200</text><text x="102" y="134.5" text-anchor="end" class="mono" fill="var(--ink)">2</text><text x="215" y="125" text-anchor="start" class="mono" fill="var(--ink)">topo</text><line x1="300" y1="145" x2="430" y2="145" stroke="var(--out)" stroke-width="2" marker-end="url(#a3out)"/><text x="365" y="135" text-anchor="middle" class="mono" fill="var(--ink)">pop</text><text x="560" y="22" text-anchor="middle" class="mono" fill="var(--ink)">depois: n = 2</text><rect x="520" y="190" width="90" height="40" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="565.0" y="214.5" text-anchor="middle" class="mono" fill="var(--ink)">2590</text><text x="512" y="214.5" text-anchor="end" class="mono" fill="var(--ink)">0</text><rect x="520" y="150" width="90" height="40" fill="var(--subtle)" stroke="var(--out)" stroke-width="3"/><text x="565.0" y="174.5" text-anchor="middle" class="mono" fill="var(--ink)">800</text><text x="512" y="174.5" text-anchor="end" class="mono" fill="var(--ink)">1</text><rect x="520" y="70" width="90" height="40" fill="none" stroke="var(--err)" stroke-width="1.5" stroke-dasharray="5 4"/><text x="565" y="95" text-anchor="middle" class="mono" fill="var(--err)">1200</text><text x="625" y="95" text-anchor="start" fill="var(--err)">fica escrito, fora da pilha</text></svg></figure><pre><code>struct pilha {
+    int itens[CAPACIDADE]; // CAPACIDADE = 100
+    int n;                 // quantos itens estão na pilha
+};
+
+bool pilha_empilha(Pilha *p, int valor) {
+    if (p-&gt;n == CAPACIDADE) {
+        return false; // cheia: estouro (overflow)
+    }
+    p-&gt;itens[p-&gt;n] = valor;
+    p-&gt;n++;
+    return true;
+}
+
+bool pilha_desempilha(Pilha *p, int *valor) {
+    if (p-&gt;n == 0) {
+        return false; // vazia: nada para tirar (underflow)
+    }
+    p-&gt;n--;
+    *valor = p-&gt;itens[p-&gt;n]; // o valor continua no vetor, mas saiu da pilha
+    return true;
+}</code></pre><p>Desempilhar não apaga: o 1200 continua em <code>itens[2]</code> até o próximo <code>push</code> escrever por cima. As duas operações custam O(1). Ler <code>itens[n]</code> antes de diminuir <code>n</code> pega a gaveta vazia acima do topo.</p>
+</section>
+<section style="--c:var(--purple)"><div class="rot"><i>T</i>Termos</div>
+<dl class="termos"><dt>pilha</dt><dd>sequência que só deixa mexer no topo; o último a entrar é o primeiro a sair.</dd><dt>topo</dt><dd>a única ponta da pilha onde se mexe; no vetor, <code>itens[n-1]</code>. <span class="evite">Evite: "cabeça"</span></dd><dt>LIFO</dt><dd><i>last in, first out</i>: o último a entrar é o primeiro a sair.</dd><dt>push / pop / peek</dt><dd>empilhar, desempilhar (devolve o valor) e olhar o topo sem tirar.</dd><dt>overflow</dt><dd>empilhar numa pilha cheia (só existe com vetor de tamanho fixo). <span class="evite">Evite: "estouro de pilha" (é outro erro, de recursão)</span></dd><dt>underflow</dt><dd>desempilhar de uma pilha vazia.</dd><dt>TAD</dt><dd>tipo abstrato de dados: o <code>.h</code> diz o que faz, o <code>.c</code> como.</dd></dl></section>
+<section style="--c:var(--amber)"><div class="rot"><i>?</i>Confira</div>
+<div class="check"><p>1. A pilha está vazia. Você empilha 4, 9 e 2 e desempilha uma vez. Qual valor sai e quem fica no topo?</p>
+<button>Sai o 4, topo 9</button>
+<button data-certo>Sai o 2, topo 9</button>
+<button>Sai o 9, topo 4</button>
+<div class="porque">Sai o 2, <code>n</code> vale 2 e o topo é o 9: o último a entrar sai primeiro.</div></div>
+<div class="check"><p>2. O que <code>pilha_desempilha</code> faz numa pilha vazia?</p>
+<button data-certo>Devolve <code>false</code> sem mexer em nada</button>
+<button>Devolve 0 e faz <code>n</code> valer -1</button>
+<button>Lê <code>itens[-1]</code></button>
+<div class="porque">É um underflow, e a função testa antes de ler <code>itens[n - 1]</code>.</div></div>
+<div class="check"><p>3. Depois do <code>pop</code> do 2, o valor continua escrito em <code>itens[2]</code>?</p>
+<button data-certo>Sim, até o próximo <code>push</code></button>
+<button>Não, o <code>pop</code> zera a gaveta</button>
+<button>Só se <code>n</code> for 0</button>
+<div class="porque">O <code>pop</code> só diminuiu <code>n</code>. O valor fica na gaveta, fora da pilha.</div></div>
+<div class="check"><p>4. Por que <code>pilha_desempilha</code> faz <code>n--</code> antes de ler <code>itens[n]</code>?</p>
+<button data-certo>Porque <code>n</code> é a próxima vaga, e o topo está em <code>n - 1</code></button>
+<button>Porque o compilador exige</button>
+<button>Para liberar a gaveta</button>
+<div class="porque">Ler antes de diminuir pega a gaveta vazia acima do topo.</div></div>
+</section>
+<section style="--c:var(--sandc)"><div class="rot"><i>F</i>Fontes</div>
+<ul class="fontes"><li class="proxima">FEOFILOFF, P. Algoritmos em linguagem C. Elsevier, 2009.</li><li>CORMEN, T. H. et al. Algoritmos: teoria e prática. 4. ed. GEN LTC, 2024, cap. 10.</li><li>CELES, W.; RANGEL, J. L. Apostila de estruturas de dados. PUC-Rio, 2002.</li><li>TENENBAUM, A. M.; LANGSAM, Y.; AUGENSTEIN, M. J. Estruturas de dados usando C. Makron Books, 1995, cap. 2.</li></ul></section>
+</main>
+<script src="aula.js"></script>
+</body>
+</html>

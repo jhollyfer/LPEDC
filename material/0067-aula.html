@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>0067 · Arquivos texto · Aula</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Oxanium:wght@600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="aula.css">
+</head>
+<body>
+<main>
+<nav class="volta"><a href="../index.html#conteudo/09-arquivos#0067--arquivos-texto">← Assunto 0067 no guia</a></nav>
+<h1>Arquivos texto: guardar dados além do fim do programa</h1>
+<p class="promessa">Ao final você sabe gravar e ler linhas de um arquivo texto e fechar o arquivo no momento certo.</p>
+
+<figure><svg viewBox="0 0 720 110" role="img" aria-label="Mapa: o programa abre o arquivo com fopen, grava e lê por um buffer na RAM, e o disco guarda o texto"><defs><marker id="mout" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="var(--out)"/></marker><marker id="mback" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="var(--back)"/></marker><marker id="merr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="var(--err)"/></marker><marker id="mn" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="var(--muted)"/></marker></defs><rect x="10" y="23" width="112" height="64" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="66.0" y="52.0" text-anchor="middle">Programa</text><text x="66.0" y="68.0" text-anchor="middle">(RAM)</text><line x1="124" y1="55" x2="154" y2="55" stroke="var(--out)" stroke-width="2" marker-end="url(#mout)"/><rect x="156" y="23" width="112" height="64" rx="4" fill="var(--subtle)" stroke="var(--out)" stroke-width="2.8"/><text x="212.0" y="52.0" text-anchor="middle" font-weight="600">fopen</text><text x="212.0" y="68.0" text-anchor="middle" font-weight="600">(abre)</text><line x1="270" y1="55" x2="300" y2="55" stroke="var(--out)" stroke-width="2" marker-end="url(#mout)"/><rect x="302" y="23" width="112" height="64" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="358.0" y="52.0" text-anchor="middle">Buffer</text><text x="358.0" y="68.0" text-anchor="middle">(RAM)</text><line x1="416" y1="55" x2="446" y2="55" stroke="var(--out)" stroke-width="2" marker-end="url(#mout)"/><rect x="448" y="23" width="112" height="64" rx="4" fill="var(--subtle)" stroke="var(--out)" stroke-width="2.8"/><text x="504.0" y="60.0" text-anchor="middle" font-weight="600">fprintf / fgets</text><line x1="562" y1="55" x2="592" y2="55" stroke="var(--out)" stroke-width="2" marker-end="url(#mout)"/><rect x="594" y="23" width="112" height="64" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="650.0" y="52.0" text-anchor="middle">Disco</text><text x="650.0" y="68.0" text-anchor="middle">despesas.txt</text></svg></figure>
+<section style="--c:var(--blue)"><div class="rot"><i>1</i>Cenário</div><h2>Despesas de cabeça ou no caderno</h2>
+<p>É a diferença entre guardar as despesas de cabeça e anotar num caderno. De cabeça, você esquece amanhã. No caderno, a anotação continua lá. O caderno do programa é o <b>arquivo</b>.</p>
+</section>
+<section style="--c:var(--amber)"><div class="rot"><i>2</i>O que quebra</div><h2>O programa esquece tudo ao terminar</h2>
+<p>O programa calcula as despesas do mês: mercado R$ 152,40, luz R$ 98,75, internet R$ 99,90. Ao terminar, as variáveis somem. Na próxima execução ele começa do zero, e você teria de digitar tudo de novo.</p><figure><svg viewBox="0 0 720 190" role="img" aria-label="Na primeira execução o programa guarda as despesas na RAM; ao terminar, tudo some; na segunda começa do zero"><defs><marker id="mout" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="var(--out)"/></marker><marker id="mback" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="var(--back)"/></marker><marker id="merr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="var(--err)"/></marker><marker id="mn" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="var(--muted)"/></marker></defs><rect x="20" y="30" width="190" height="50" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="115.0" y="52.0" text-anchor="middle">execução 1</text><text x="115.0" y="68.0" text-anchor="middle">mercado 152.40</text><line x1="212" y1="55" x2="296" y2="55" stroke="var(--out)" stroke-width="2" marker-end="url(#mout)"/><rect x="298" y="30" width="190" height="50" rx="4" fill="var(--subtle)" stroke="var(--err)" stroke-width="2"/><text x="393.0" y="52.0" text-anchor="middle">fim do programa</text><text x="393.0" y="68.0" text-anchor="middle">RAM liberada</text><line x1="490" y1="55" x2="570" y2="55" stroke="var(--err)" stroke-width="2" marker-end="url(#merr)"/><rect x="572" y="30" width="130" height="50" rx="4" fill="var(--subtle)" stroke="var(--err)" stroke-width="2"/><text x="637.0" y="52.0" text-anchor="middle">execução 2</text><text x="637.0" y="68.0" text-anchor="middle">despesas = 0</text><text x="360" y="125" text-anchor="middle" fill="var(--muted)">as variáveis moram na RAM e somem quando o programa acaba</text></svg></figure>
+</section>
+<section style="--c:var(--purple)"><div class="rot"><i>3</i>Por que quebra</div><h2>A RAM é de trabalho, o disco é de guardar</h2>
+<p>As variáveis moram na RAM, que perde o conteúdo quando o programa acaba. O disco mantém o conteúdo mesmo com a máquina desligada. O programa precisa de um jeito de levar os dados da RAM ao disco e de volta.</p>
+</section>
+<section style="--c:var(--green)"><div class="rot"><i>4</i>O nome</div><h2>O nome: arquivo, FILE *, modo e buffer</h2>
+<p><b>Arquivo</b> é uma sequência de bytes no disco, com um nome (BACKES, 2013, cap. 12). Num <b>arquivo texto</b> os bytes são caracteres: 152.40 vira os seis caracteres <code>'1' '5' '2' '.' '4' '0'</code>. <code>fopen(caminho, modo)</code> devolve um <b><code>FILE *</code></b>, ou <code>NULL</code> se falhar. O <b>modo</b> é <code>"r"</code> (ler), <code>"w"</code> (escrever do zero, apaga o que havia) ou <code>"a"</code> (acrescentar no fim). O <b>buffer</b> é a área na RAM em que a biblioteca junta os bytes antes de gravar (CELES; RANGEL, 2002).</p><div class="chave"><b>Ideia-chave:</b> trabalhar com arquivo é abrir, ler ou escrever, e fechar. Tudo o que você abre, você fecha, porque o <code>fclose</code> descarrega o buffer no disco.</div>
+</section>
+<section style="--c:var(--teal)"><div class="rot"><i>5</i>Como se resolve</div><h2>Abrir, usar, testar e fechar</h2>
+<p>O <code>if (arq == NULL)</code> com <code>perror</code> remove o uso de um arquivo que não abriu. O <code>fprintf</code> e o <code>fgets</code> remove a digitação repetida: o primeiro é o <code>printf</code> com o arquivo, o segundo traz uma linha e devolve <code>NULL</code> no fim. O <code>fclose</code> remove a perda dos bytes do buffer. Não use <code>while (!feof(arq))</code>: o <code>feof</code> só fica verdadeiro depois de uma leitura falhar. Teste o retorno da leitura.</p><pre>FILE *arq = fopen(&quot;/tmp/despesas.txt&quot;, &quot;w&quot;);
+if (arq == NULL) {
+    perror(&quot;Erro ao criar o arquivo&quot;);
+    return 1;
+}
+fprintf(arq, &quot;Luz %.2f\n&quot;, 98.75);
+fclose(arq);                       // descarrega o buffer
+
+arq = fopen(&quot;/tmp/despesas.txt&quot;, &quot;r&quot;);
+char linha[100];
+while (fgets(linha, sizeof linha, arq) != NULL) {
+    printf(&quot;%s&quot;, linha);           // a linha já traz o &#x27;\n&#x27;
+}
+fclose(arq);</pre><figure><svg viewBox="0 0 720 200" role="img" aria-label="fprintf copia para o buffer; só o fclose (ou fflush) leva os bytes ao disco"><defs><marker id="mout" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="var(--out)"/></marker><marker id="mback" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="var(--back)"/></marker><marker id="merr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="var(--err)"/></marker><marker id="mn" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="var(--muted)"/></marker></defs><rect x="20" y="50" width="150" height="56" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="95.0" y="75.0" text-anchor="middle">fprintf(arq,</text><text x="95.0" y="91.0" text-anchor="middle">&quot;Luz %.2f\n&quot;)</text><line x1="172" y1="78" x2="236" y2="78" stroke="var(--out)" stroke-width="2" marker-end="url(#mout)"/><rect x="238" y="50" width="200" height="56" rx="4" fill="var(--subtle)" stroke="var(--out)" stroke-width="1.6"/><text x="338.0" y="75.0" text-anchor="middle" class="mono">buffer na RAM</text><text x="338.0" y="91.0" text-anchor="middle" class="mono">Luz 98.75\n</text><line x1="440" y1="78" x2="504" y2="78" stroke="var(--out)" stroke-width="2" marker-end="url(#mout)"/><rect x="506" y="50" width="194" height="56" rx="4" fill="var(--subtle)" stroke="var(--back)" stroke-width="2"/><text x="603.0" y="75.0" text-anchor="middle">disco</text><text x="603.0" y="91.0" text-anchor="middle">/tmp/despesas.txt</text><text x="470" y="135" text-anchor="middle" fill="var(--muted)">fclose ou fflush</text><text x="360" y="175" text-anchor="middle" fill="var(--muted)">se o programa quebrar antes do fclose, o que está no buffer se perde</text></svg></figure>
+</section>
+
+<section style="--c:var(--purple)"><div class="rot"><i>T</i>Termos</div>
+<dl class="termos"><dt>arquivo</dt><dd>sequência de bytes guardada no disco com um nome, que sobrevive ao programa.</dd><dt>arquivo texto</dt><dd>arquivo cujos bytes são caracteres legíveis num editor.</dd><dt><code>FILE *</code></dt><dd>ponteiro que a biblioteca usa para controlar o arquivo. Você só o passa adiante.</dd><dt>modo</dt><dd><code>"r"</code>, <code>"w"</code> ou <code>"a"</code>: o que você quer fazer ao abrir.</dd><dt>buffer</dt><dd>área na RAM em que os bytes esperam antes de ir ao disco.</dd><dt><code>EOF</code></dt><dd>valor que <code>fgetc</code> devolve (um <code>int</code>) quando o arquivo acaba.</dd></dl></section>
+
+<section style="--c:var(--amber)"><div class="rot"><i>?</i>Confira</div>
+<div class="check"><p>1. <code>notas.txt</code> tem 10 linhas e o programa faz <code>fopen("notas.txt", "w")</code> para acrescentar uma. O que acontece?</p>
+<button>A linha entra no fim</button><button data-certo>O arquivo é apagado na abertura e as 10 linhas se perdem</button><button><code>fopen</code> devolve <code>NULL</code></button>
+<div class="porque">Para acrescentar no fim, use o modo <code>"a"</code>.</div></div>
+<div class="check"><p>2. Um arquivo tem 3 linhas. Quantas vezes roda o corpo de <code>while (!feof(arq)) { fgets(linha, 100, arq); printf("%s", linha); }</code>?</p>
+<button>3</button><button data-certo>4</button><button>2</button>
+<div class="porque">O <code>feof</code> só fica verdadeiro depois de uma leitura falhar. Na 4ª volta o <code>fgets</code> falha e o <code>printf</code> repete a última linha.</div></div>
+<div class="check"><p>3. Por que <code>char c = fgetc(arq);</code> é erro quando o laço compara <code>c</code> com <code>EOF</code>?</p>
+<button data-certo>O <code>fgetc</code> devolve <code>int</code>, e num <code>char</code> o <code>EOF</code> se confunde com um byte real</button><button>O <code>fgetc</code> só lê números</button><button><code>EOF</code> é uma string</button>
+<div class="porque">Guarde o resultado num <code>int</code>.</div></div>
+</section>
+
+<section style="--c:var(--sandc)"><div class="rot"><i>F</i>Fontes</div>
+<ul class="fontes"><li class="proxima">BACKES, A. <i>Linguagem C: completa e descomplicada</i>. Elsevier, 2013. Cap. 12.</li><li>KERNIGHAN, B. W.; RITCHIE, D. M. <i>C: a linguagem de programação padrão ANSI</i>. Campus, 1989. Cap. 7.</li><li>CELES, W.; RANGEL, J. L. <i>Apostila de estruturas de dados</i>. PUC-Rio, 2002.</li><li>FEOFILOFF, P. <i>Algoritmos em linguagem C</i>. Elsevier, 2009. Apêndice H.</li></ul></section>
+</main>
+<script src="aula.js"></script>
+</body>
+</html>

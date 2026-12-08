@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>0017 · Ternário: condição ? a : b · Aula</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Oxanium:wght@600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="aula.css">
+</head>
+<body>
+<main>
+<nav class="volta"><a href="../index.html#conteudo/02-condicionais#0017--ternário-condição--a--b">← Assunto 0017 no guia</a></nav>
+<h1>Ternário: uma expressão que escolhe um valor</h1>
+<p class="promessa">No fim você escolhe um valor com <code>condição ? a : b</code>, sabe que só um lado é calculado e cuida da precedência.</p>
+
+<figure><svg viewBox="0 0 720 94" role="img" aria-label="O ternário escolhe entre dois valores e devolve o escolhido"><defs><marker id="m4o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--out)"/></marker><marker id="m4b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--back)"/></marker><marker id="m4e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--err)"/></marker><marker id="m4n" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--line2)"/></marker></defs><rect x="10.0" y="12" width="109.6" height="70" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="64.8" y="41.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">total</text><text class="mono" x="64.8" y="61.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">R$ 150</text><line x1="122.6" y1="47.0" x2="154.6" y2="47.0" stroke="var(--out)" stroke-width="2" marker-end="url(#m4o)"/><rect x="157.6" y="12" width="109.6" height="70" rx="4" fill="var(--subtle)" stroke="var(--out)" stroke-width="2.8"/><text x="212.4" y="41.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">condição</text><text class="mono" x="212.4" y="61.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">total &gt;= 199</text><line x1="270.2" y1="47.0" x2="302.2" y2="47.0" stroke="var(--out)" stroke-width="2" marker-end="url(#m4o)"/><rect x="305.2" y="12" width="109.6" height="70" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="360.0" y="41.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">valor a</text><text class="mono" x="360.0" y="61.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">0.0</text><line x1="417.8" y1="47.0" x2="449.8" y2="47.0" stroke="var(--out)" stroke-width="2" marker-end="url(#m4o)"/><rect x="452.8" y="12" width="109.6" height="70" rx="4" fill="var(--subtle)" stroke="var(--out)" stroke-width="2.8"/><text x="507.6" y="41.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">valor b</text><text class="mono" x="507.6" y="61.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">19.90</text><line x1="565.4" y1="47.0" x2="597.4" y2="47.0" stroke="var(--out)" stroke-width="2" marker-end="url(#m4o)"/><rect x="600.4" y="12" width="109.6" height="70" rx="4" fill="var(--sand-bg)" stroke="var(--back)" stroke-width="2"/><text x="655.2" y="41.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">frete</text><text class="mono" x="655.2" y="61.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">R$ 19.90</text></svg></figure>
+<section style="--c:var(--blue)"><div class="rot"><i>1</i>Cenário</div><h2>O carrinho da loja on-line</h2>
+<p>O carrinho mostra "3 itens" ou "1 item", conforme a quantidade. Ele também mostra o frete, que é zero para compras a partir de R$ 199.</p>
+<p>Nenhuma dessas decisões faz passos diferentes. Cada uma só escolhe o que vai aparecer numa lacuna da tela.</p>
+</section>
+<section style="--c:var(--amber)"><div class="rot"><i>2</i>O que quebra</div><h2>Cinco linhas para escolher um número</h2>
+<p>Com <code>if/else</code>, escolher o frete ocupa cinco linhas e repete <code>frete =</code> nos dois blocos. Com várias escolhas assim, o código cresce sem fazer nada de novo.</p>
+<p>E num cálculo como <code>40 - estudante ? 20 : 0</code>, o resultado dá 20 para todo mundo, porque o ternário tem precedência baixa.</p>
+<figure><svg viewBox="0 0 720 94" role="img" aria-label="Sem parênteses a conta vira (40 - estudante) ? 20 : 0"><defs><marker id="m5o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--out)"/></marker><marker id="m5b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--back)"/></marker><marker id="m5e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--err)"/></marker><marker id="m5n" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--line2)"/></marker></defs><rect x="10.0" y="12" width="146.5" height="70" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="83.2" y="41.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">estudante</text><text class="mono" x="83.2" y="61.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">1</text><line x1="159.5" y1="47.0" x2="191.5" y2="47.0" stroke="var(--out)" stroke-width="2" marker-end="url(#m5o)"/><rect x="194.5" y="12" width="146.5" height="70" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="267.8" y="41.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">40 - 1</text><text class="mono" x="267.8" y="61.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">39</text><line x1="344.0" y1="47.0" x2="376.0" y2="47.0" stroke="var(--out)" stroke-width="2" marker-end="url(#m5o)"/><rect x="379.0" y="12" width="146.5" height="70" rx="4" fill="var(--err-bg)" stroke="var(--err)" stroke-width="2.4"/><text x="452.2" y="41.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">39 ? 20 : 0</text><text class="mono" x="452.2" y="61.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">20</text><line x1="528.5" y1="47.0" x2="560.5" y2="47.0" stroke="var(--err)" stroke-width="2" marker-end="url(#m5e)"/><rect x="563.5" y="12" width="146.5" height="70" rx="4" fill="var(--err-bg)" stroke="var(--err)" stroke-width="2.4"/><text x="636.8" y="41.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">ingresso</text><text class="mono" x="636.8" y="61.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">R$ 20 sempre</text></svg></figure></section>
+<section style="--c:var(--purple)"><div class="rot"><i>3</i>Por que quebra</div><h2>O <code>if</code> é comando, o ternário é expressão</h2>
+<p>O <code>if</code> escolhe quais instruções rodam e não devolve nada. Para guardar um valor numa variável, ele precisa repetir a atribuição nos dois blocos.</p>
+<p>E o ternário fica quase no fim da tabela de precedência, acima só da atribuição. Em <code>40 - estudante ? 20 : 0</code>, a subtração acontece antes de o <code>?:</code> olhar a condição.</p>
+</section>
+<section style="--c:var(--green)"><div class="rot"><i>4</i>O nome</div><h2>Operador ternário</h2>
+<p>O <b>operador ternário</b> é o único do C com três partes: condição, valor se verdade e valor se falso (DEITEL; DEITEL, 2011, cap. 3). Ele é uma <b>expressão</b>: devolve um valor, como <code>2 + 3</code> devolve 5 (BACKES, 2013, cap. 4). Só o lado escolhido é calculado, como no curto-circuito.</p>
+<p>Os dois lados são convertidos para um <b>tipo comum</b>: <code>n &gt; 0 ? n : 0.5</code> dá <code>double</code> (KERNIGHAN; RITCHIE, 1988, cap. 2). A <b>associatividade</b> diz o sentido da conta quando a precedência empata: <code>a = b = c</code> é da direita para a esquerda (CPPREFERENCE, s.d.).</p>
+<div class="chave"><b>Ideia-chave:</b> o ternário devolve um valor, e só o lado escolhido é calculado. Põe parênteses quando ele fica no meio de uma conta.</div>
+</section>
+<section style="--c:var(--teal)"><div class="rot"><i>5</i>Como se resolve</div><h2>Uma linha, um valor</h2>
+<p>Cada peça remove uma parte do problema. O <b>ternário</b> remove as duas atribuições repetidas. O <b><code>b != 0 ? a / b : 0</code></b> remove a divisão por zero, porque só o lado escolhido roda. Os <b>parênteses</b> em <code>40 - (estudante ? 20 : 0)</code> removem a surpresa da precedência. Se cada lado faz várias coisas, volte ao <code>if/else</code>.</p>
+<figure><svg viewBox="0 0 720 94" role="img" aria-label="Com R$ 150 o ternário devolve o lado falso, 19.90"><defs><marker id="m6o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--out)"/></marker><marker id="m6b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--back)"/></marker><marker id="m6e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--err)"/></marker><marker id="m6n" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--line2)"/></marker></defs><rect x="10.0" y="12" width="146.5" height="70" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="83.2" y="41.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">150 &gt;= 199?</text><text class="mono" x="83.2" y="61.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">Não</text><line x1="159.5" y1="47.0" x2="191.5" y2="47.0" stroke="var(--out)" stroke-width="2" marker-end="url(#m6o)"/><rect x="194.5" y="12" width="146.5" height="70" rx="4" fill="var(--subtle)" stroke="var(--out)" stroke-width="2.8"/><text x="267.8" y="41.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">lado falso</text><text class="mono" x="267.8" y="61.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">19.90</text><line x1="344.0" y1="47.0" x2="376.0" y2="47.0" stroke="var(--out)" stroke-width="2" marker-end="url(#m6o)"/><rect x="379.0" y="12" width="146.5" height="70" rx="4" fill="var(--sand-bg)" stroke="var(--back)" stroke-width="2"/><text x="452.2" y="41.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">frete</text><text class="mono" x="452.2" y="61.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">19.90</text><line x1="528.5" y1="47.0" x2="560.5" y2="47.0" stroke="var(--out)" stroke-width="2" marker-end="url(#m6o)"/><rect x="563.5" y="12" width="146.5" height="70" rx="4" fill="var(--sand-bg)" stroke="var(--back)" stroke-width="2"/><text x="636.8" y="41.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">total</text><text class="mono" x="636.8" y="61.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">169.90</text></svg></figure><pre>#include &lt;stdio.h&gt;
+
+int main(void) {
+    int qtd = 3;
+    double total = 150.0;
+
+    double frete = total &gt;= 199 ? 0.0 : 19.90;
+
+    printf("%d %s no carrinho\n", qtd, qtd == 1 ? "item" : "itens");
+    printf("Frete: R$ %.2f\n", frete);
+    printf("Total: R$ %.2f\n", total + frete);
+    return 0;
+}
+</pre>
+<p>Saída: <code>3 itens no carrinho</code>, <code>Frete: R$ 19.90</code> e <code>Total: R$ 169.90</code>.</p>
+</section>
+
+<section style="--c:var(--purple)"><div class="rot"><i>T</i>Termos</div>
+<dl class="termos">
+<dt>operador ternário</dt><dd><code>condição ? a : b</code>: devolve <code>a</code> se verdade, <code>b</code> se falso.</dd>
+<dt>expressão</dt><dd>algo que devolve um valor, e por isso pode ficar à direita de uma atribuição.</dd>
+<dt>tipo comum</dt><dd>o tipo para o qual os dois lados do ternário são convertidos.</dd>
+<dt>associatividade</dt><dd>o sentido em que a conta é feita quando a precedência empata.</dd>
+<dt>precedência</dt><dd>a ordem em que os operadores são calculados.</dd>
+</dl></section>
+
+<section style="--c:var(--amber)"><div class="rot"><i>?</i>Confira</div>
+<div class="check"><p>Com <code>int n = 1;</code>, o que mostra <code>printf("%d %s\n", n, n == 1 ? "ponto" : "pontos");</code>?</p>
+<button><code>1 pontos</code></button><button data-certo><code>1 ponto</code></button><button>Não compila</button>
+<div class="porque"><code>n == 1</code> é verdade, então o ternário devolve o primeiro texto.</div></div>
+<div class="check"><p>Com <code>int est = 0;</code>, o que <code>printf("%d\n", 50 - est ? 25 : 0);</code> mostra?</p>
+<button data-certo>25</button><button>50</button><button>0</button>
+<div class="porque">A conta vira <code>(50 - est) ? 25 : 0</code>, e 50 é verdade. Escreva <code>50 - (est ? 25 : 0)</code>.</div></div>
+<div class="check"><p>Com <code>int b = 0;</code>, a divisão de <code>int r = b != 0 ? 100 / b : -1;</code> acontece?</p>
+<button>Sim, e dá erro</button><button data-certo>Não, e <code>r</code> recebe -1</button><button>Sim, e <code>r</code> recebe 0</button>
+<div class="porque">Só o lado escolhido é calculado.</div></div>
+</section>
+
+<section style="--c:var(--sandc)"><div class="rot"><i>F</i>Fontes</div>
+<ul class="fontes"><li class="proxima">DEITEL; DEITEL, 2011, cap. 3.</li><li>BACKES, 2013, cap. 4.</li><li>KERNIGHAN; RITCHIE, 1988, cap. 2.</li><li>CPPREFERENCE, s.d.</li></ul></section>
+</main>
+<script src="aula.js"></script>
+</body>
+</html>

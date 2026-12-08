@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>0038 · Vetores e funções · Aula</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Oxanium:wght@600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="aula.css">
+</head>
+<body>
+<main>
+<nav class="volta"><a href="../index.html#conteudo/05-vetores-e-strings#0038--vetores-e-funções">← Assunto 0038 no guia</a></nav>
+<h1>Vetor em função: o endereço vai, o tamanho vai à parte</h1>
+<p class="promessa">Você vai dizer o que muda no vetor do <code>main</code> quando uma função mexe nele e por que o tamanho vem como parâmetro.</p>
+<figure><svg viewBox="0 0 720 150" role="img" aria-label="Onde o vetor viaja: o main entrega o endereço do começo, e a função escreve nas gavetas dele"><defs><marker id="aout" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--out)"/></marker><marker id="aback" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--back)"/></marker><marker id="aerr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--err)"/></marker></defs><rect x="20" y="45" width="200" height="70" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="120.0" y="77.0" text-anchor="middle" fill="var(--ink)">main</text><text x="120.0" y="94.0" text-anchor="middle" fill="var(--muted)" font-size="12" class="mono">cardapio[4] na memória</text><line x1="220" y1="80" x2="285" y2="80" stroke="var(--out)" stroke-width="2" marker-end="url(#aout)"/><text x="252.5" y="74.0" text-anchor="middle" fill="var(--muted)" font-size="12" class="mono">endereço</text><rect x="285" y="40" width="170" height="80" rx="4" fill="var(--subtle)" stroke="var(--out)" stroke-width="3"/><text x="370.0" y="77.0" text-anchor="middle" fill="var(--ink)" font-weight="600">reajustar</text><text x="370.0" y="94.0" text-anchor="middle" fill="var(--muted)" font-size="12" class="mono">precos[], n, %</text><line x1="455" y1="80" x2="500" y2="80" stroke="var(--back)" stroke-width="2" marker-end="url(#aback)"/><rect x="500" y="45" width="200" height="70" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="600.0" y="77.0" text-anchor="middle" fill="var(--ink)">mesmas gavetas</text><text x="600.0" y="94.0" text-anchor="middle" fill="var(--muted)" font-size="12" class="mono">13.75, 8.80, ...</text></svg></figure>
+<section style="--c:var(--blue)"><div class="rot"><i>1</i>Cenário</div><h2>Reajuste do cardápio</h2>
+<p>A lanchonete da esquina reajusta o cardápio em 10%: a coxinha de R$ 12,50 passa a R$ 13,75, o suco de R$ 8,00 vai para R$ 8,80. Você escreve uma função <code>reajustar</code> e passa a ela o vetor de preços.</p>
+</section>
+<section style="--c:var(--amber)"><div class="rot"><i>2</i>O que quebra</div><h2>Só o primeiro preço muda</h2>
+<p>Dentro de <code>reajustar</code> você calcula o tamanho com <code>sizeof(precos) / sizeof(precos[0])</code>.</p><p>Passo 1: <code>sizeof(precos)</code> vale 8, o tamanho de um endereço. Passo 2: <code>sizeof(precos[0])</code> vale 8, de um <code>double</code>. Passo 3: <code>n = 1</code>, e o laço reajusta só a coxinha: 13.75, e os outros três ficam como estavam.</p><figure><svg viewBox="0 0 720 140" role="img" aria-label="Com n calculado dentro da função, só a primeira gaveta é reajustada"><defs><marker id="aout" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--out)"/></marker><marker id="aback" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--back)"/></marker><marker id="aerr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--err)"/></marker></defs><rect x="20" y="20" width="150" height="64" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="95.0" y="49.0" text-anchor="middle" fill="var(--ink)">[0]</text><text x="95.0" y="66.0" text-anchor="middle" fill="var(--muted)" font-size="12" class="mono">12.50 → 13.75</text><rect x="190" y="20" width="150" height="64" rx="4" fill="var(--subtle)" stroke="var(--err)" stroke-width="3"/><text x="265.0" y="49.0" text-anchor="middle" fill="var(--ink)">[1]</text><text x="265.0" y="66.0" text-anchor="middle" fill="var(--muted)" font-size="12" class="mono">8.00 (ficou)</text><rect x="360" y="20" width="150" height="64" rx="4" fill="var(--subtle)" stroke="var(--err)" stroke-width="3"/><text x="435.0" y="49.0" text-anchor="middle" fill="var(--ink)">[2]</text><text x="435.0" y="66.0" text-anchor="middle" fill="var(--muted)" font-size="12" class="mono">22.90 (ficou)</text><rect x="530" y="20" width="150" height="64" rx="4" fill="var(--subtle)" stroke="var(--err)" stroke-width="3"/><text x="605.0" y="49.0" text-anchor="middle" fill="var(--ink)">[3]</text><text x="605.0" y="66.0" text-anchor="middle" fill="var(--muted)" font-size="12" class="mono">5.50 (ficou)</text><text x="360" y="120" text-anchor="middle" fill="var(--err)" font-size="13" class="mono">n = sizeof(precos) / sizeof(precos[0]) = 8 / 8 = 1</text></svg></figure>
+</section>
+<section style="--c:var(--purple)"><div class="rot"><i>3</i>Por que quebra</div><h2>O vetor chega como endereço, sem tamanho</h2>
+<p>O C não copia o vetor para dentro da função. Ele entrega o endereço em que o vetor começa (DEITEL; DEITEL, 2011, cap. 6). Um endereço é só um número: não diz quantas gavetas existem. A função não tem como descobrir o tamanho sozinha.</p>
+</section>
+<section style="--c:var(--green)"><div class="rot"><i>4</i>O nome</div><h2>Endereço do vetor, <code>const</code> e o par vetor-tamanho</h2>
+<p>É como emprestar a chave do armário em vez de fazer um armário igual: a função abre as <b>mesmas gavetas</b>, então escreve no vetor original. O parâmetro <code>double precos[]</code> tem colchetes vazios, porque o número dentro deles é ignorado (BACKES, 2013, cap. 9). O <b><code>const</code></b> no parâmetro diz que a função só lê, e o compilador confere (DEITEL; DEITEL, 2011, cap. 6). Um item sozinho, como <code>cardapio[0]</code>, ainda chega por cópia.</p><div class="chave"><b>Ideia-chave:</b> a função recebe o endereço do vetor, não uma cópia. O tamanho precisa ir num parâmetro separado.</div>
+</section>
+<section style="--c:var(--teal)"><div class="rot"><i>5</i>Como se resolve</div><h2>Vetor mais tamanho, e <code>const</code> quando só lê</h2>
+<p>O <b>parâmetro <code>n</code></b> remove o problema do tamanho desconhecido: o <code>main</code>, que declarou o vetor, passa o valor certo. O <b><code>const</code></b> em <code>mostrar</code> remove o risco de ela estragar preços: <code>precos[0] = 0;</code> deixa de compilar. Passar o endereço custa 8 bytes, seja o vetor de 4 itens ou de um milhão (KERNIGHAN; RITCHIE, 1989, cap. 5).</p><pre>#include &lt;stdio.h&gt;
+#define ITENS 4
+
+void mostrar(const double precos[], int n) {     /* só lê */
+    for (int i = 0; i &lt; n; i++) printf("R$ %6.2f\n", precos[i]);
+}
+
+void reajustar(double precos[], int n, double percentual) {  /* escreve */
+    for (int i = 0; i &lt; n; i++)
+        precos[i] = precos[i] * (1 + percentual / 100);
+}
+
+int main(void) {
+    double cardapio[ITENS] = {12.50, 8.00, 22.90, 5.50};
+    reajustar(cardapio, ITENS, 10);              /* nome, sem colchetes */
+    mostrar(cardapio, ITENS);
+    return 0;
+}</pre><figure><svg viewBox="0 0 720 190" role="img" aria-label="A função recebe o endereço de cardapio e o tamanho, e reajusta as quatro gavetas"><defs><marker id="aout" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--out)"/></marker><marker id="aback" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--back)"/></marker><marker id="aerr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--err)"/></marker></defs><rect x="20" y="20" width="150" height="64" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="95.0" y="49.0" text-anchor="middle" fill="var(--ink)">cardapio[0]</text><text x="95.0" y="66.0" text-anchor="middle" fill="var(--muted)" font-size="12" class="mono">12.50 → 13.75</text><rect x="190" y="20" width="150" height="64" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="265.0" y="49.0" text-anchor="middle" fill="var(--ink)">cardapio[1]</text><text x="265.0" y="66.0" text-anchor="middle" fill="var(--muted)" font-size="12" class="mono">8.00 → 8.80</text><rect x="360" y="20" width="150" height="64" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="435.0" y="49.0" text-anchor="middle" fill="var(--ink)">cardapio[2]</text><text x="435.0" y="66.0" text-anchor="middle" fill="var(--muted)" font-size="12" class="mono">22.90 → 25.19</text><rect x="530" y="20" width="150" height="64" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="605.0" y="49.0" text-anchor="middle" fill="var(--ink)">cardapio[3]</text><text x="605.0" y="66.0" text-anchor="middle" fill="var(--muted)" font-size="12" class="mono">5.50 → 6.05</text><line x1="95" y1="150" x2="95" y2="86" stroke="var(--out)" stroke-width="2" marker-end="url(#aout)"/><text x="100" y="172" text-anchor="start" fill="var(--out)" font-size="12" class="mono">endereço do começo, n = 4</text><rect x="260" y="125" width="200" height="50" rx="4" fill="var(--subtle)" stroke="var(--out)" stroke-width="3"/><text x="360.0" y="155.0" text-anchor="middle" fill="var(--ink)" font-weight="600">reajustar(...)</text><line x1="360" y1="125" x2="360" y2="86" stroke="var(--back)" stroke-width="2" marker-end="url(#aback)"/><text x="370" y="108" text-anchor="start" fill="var(--muted)" font-size="12" class="mono">escreve preços novos</text></svg></figure><p>Saída: 13.75, 8.80, 25.19 e 6.05.</p>
+</section>
+
+<section style="--c:var(--purple)"><div class="rot"><i>T</i>Termos</div>
+<dl class="termos"><dt>endereço do vetor</dt><dd>posição na memória em que o vetor começa; é o que a função recebe.</dd><dt><code>const</code> no parâmetro</dt><dd>promessa de que a função não altera o vetor; o compilador confere.</dd><dt>par vetor e tamanho</dt><dd>dois parâmetros que andam juntos: <code>int v[], int n</code>.</dd><dt>passagem por valor</dt><dd>cópia do argumento; o item sozinho do vetor ainda chega assim.</dd><dt><code>sizeof</code> em parâmetro</dt><dd>dá 8, o tamanho de um endereço, não o do vetor. <span class="evite">Evite: usar para achar o tamanho dentro da função.</span></dd></dl></section>
+
+<section style="--c:var(--amber)"><div class="rot"><i>?</i>Confira</div>
+<div class="check"><p>1. Depois de <code>zera(notas, 3);</code>, com <code>void zera(int v[], int n) { for (int i = 0; i &lt; n; i++) v[i] = 0; }</code>, as notas do <code>main</code> mudam?</p>
+<button>não, foi uma cópia</button><button data-certo>sim, as três ficam 0</button><button>só a primeira</button>
+<div class="porque">A função recebeu o endereço do vetor e escreveu nas gavetas do original.</div></div>
+<div class="check"><p>2. Num <code>int v[10]</code> do <code>main</code>, quanto <code>sizeof(v)</code> mostra dentro de <code>void f(int v[])</code>, em 64 bits?</p>
+<button>40</button><button data-certo>8</button><button>10</button>
+<div class="porque">Mostra 8, o tamanho de um endereço, não 40. Por isso o tamanho vai como parâmetro.</div></div>
+<div class="check"><p>3. O que acontece com <code>v[0] = 1;</code> dentro de <code>void mostrar(const int v[], int n)</code>?</p>
+<button>compila e altera</button><button data-certo>a compilação falha</button><button>altera só uma cópia</button>
+<div class="porque">O <code>const</code> proíbe a função de alterar o vetor.</div></div>
+</section>
+
+<section style="--c:var(--sandc)"><div class="rot"><i>F</i>Fontes</div>
+<ul class="fontes"><li class="proxima">DEITEL; DEITEL, 2011, cap. 6.</li><li>BACKES, 2013, cap. 9.</li><li>KERNIGHAN; RITCHIE, 1989, cap. 5.</li></ul></section>
+</main>
+<script src="aula.js"></script>
+</body>
+</html>

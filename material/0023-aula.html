@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>0023 · Break e continue · Aula</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Oxanium:wght@600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="aula.css">
+</head>
+<body>
+<main>
+<nav class="volta"><a href="../index.html#conteudo/03-repeticoes#0023--break-e-continue">← Assunto 0023 no guia</a></nav>
+<h1>break e continue: sair do laço ou pular a volta</h1>
+<p class="promessa">No fim você usa <code>break</code> para sair do laço e <code>continue</code> para pular a volta, e sabe quando o <code>continue</code> pula o passo.</p>
+
+<figure><svg viewBox="0 0 720 94" role="img" aria-label="O continue volta à leitura e o break sai do laço"><defs><marker id="m10o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--out)"/></marker><marker id="m10b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--back)"/></marker><marker id="m10e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--err)"/></marker><marker id="m10n" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--line2)"/></marker></defs><rect x="10.0" y="12" width="109.6" height="70" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="64.8" y="41.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">ler preço</text><text class="mono" x="64.8" y="61.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">12.90, -1, 8.50, 0</text><line x1="122.6" y1="47.0" x2="154.6" y2="47.0" stroke="var(--out)" stroke-width="2" marker-end="url(#m10o)"/><rect x="157.6" y="12" width="109.6" height="70" rx="4" fill="var(--subtle)" stroke="var(--out)" stroke-width="2.8"/><text x="212.4" y="41.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">preço &lt; 0?</text><text class="mono" x="212.4" y="61.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">continue</text><line x1="270.2" y1="47.0" x2="302.2" y2="47.0" stroke="var(--out)" stroke-width="2" marker-end="url(#m10o)"/><rect x="305.2" y="12" width="109.6" height="70" rx="4" fill="var(--subtle)" stroke="var(--out)" stroke-width="2.8"/><text x="360.0" y="41.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">preço == 0?</text><text class="mono" x="360.0" y="61.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">break</text><line x1="417.8" y1="47.0" x2="449.8" y2="47.0" stroke="var(--out)" stroke-width="2" marker-end="url(#m10o)"/><rect x="452.8" y="12" width="109.6" height="70" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="507.6" y="41.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">somar</text><text class="mono" x="507.6" y="61.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">total + preço</text><line x1="565.4" y1="47.0" x2="597.4" y2="47.0" stroke="var(--out)" stroke-width="2" marker-end="url(#m10o)"/><rect x="600.4" y="12" width="109.6" height="70" rx="4" fill="var(--sand-bg)" stroke="var(--back)" stroke-width="2"/><text x="655.2" y="41.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">depois do laço</text><text class="mono" x="655.2" y="61.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">mostra o total</text></svg></figure>
+<section style="--c:var(--blue)"><div class="rot"><i>1</i>Cenário</div><h2>O caixa do mercado</h2>
+<p>A atendente passa os produtos um a um. Se o leitor falha e marca um preço negativo, ela ignora aquela leitura e passa o próximo. Quando a compra acaba, ela digita 0 e fecha a conta.</p>
+<p>São dois atalhos na mesma repetição: "pula este" e "para tudo".</p>
+</section>
+<section style="--c:var(--amber)"><div class="rot"><i>2</i>O que quebra</div><h2>O -1 entra na soma e o laço não fecha</h2>
+<p>Entram 12,90, uma leitura errada de -1, 8,50, 4,00 e o 0. Sem os atalhos, o -1 entra na soma e o total sai R$ 24,40 em vez de R$ 25,40, e o 0 também seria somado como um item.</p>
+<p>Em outro erro, <code>while (i &lt; 10) { if (i == 5) continue; ...; i++; }</code> trava com <code>i</code> valendo 5.</p>
+<figure><svg viewBox="0 0 720 94" role="img" aria-label="Sem o continue o preço negativo entra na soma"><defs><marker id="m11o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--out)"/></marker><marker id="m11b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--back)"/></marker><marker id="m11e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--err)"/></marker><marker id="m11n" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--line2)"/></marker></defs><rect x="10.0" y="12" width="146.5" height="70" rx="4" fill="var(--ok-bg)" stroke="var(--ok)" stroke-width="2"/><text x="83.2" y="41.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">12.90</text><text class="mono" x="83.2" y="61.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">soma</text><line x1="159.5" y1="47.0" x2="191.5" y2="47.0" stroke="var(--out)" stroke-width="2" marker-end="url(#m11o)"/><rect x="194.5" y="12" width="146.5" height="70" rx="4" fill="var(--err-bg)" stroke="var(--err)" stroke-width="2.4"/><text x="267.8" y="41.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">-1</text><text class="mono" x="267.8" y="61.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">soma (errado)</text><line x1="344.0" y1="47.0" x2="376.0" y2="47.0" stroke="var(--err)" stroke-width="2" marker-end="url(#m11e)"/><rect x="379.0" y="12" width="146.5" height="70" rx="4" fill="var(--ok-bg)" stroke="var(--ok)" stroke-width="2"/><text x="452.2" y="41.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">8.50 e 4.00</text><text class="mono" x="452.2" y="61.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">soma</text><line x1="528.5" y1="47.0" x2="560.5" y2="47.0" stroke="var(--out)" stroke-width="2" marker-end="url(#m11o)"/><rect x="563.5" y="12" width="146.5" height="70" rx="4" fill="var(--err-bg)" stroke="var(--err)" stroke-width="2.4"/><text x="636.8" y="41.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">total</text><text class="mono" x="636.8" y="61.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">24.40 (errado)</text></svg></figure></section>
+<section style="--c:var(--purple)"><div class="rot"><i>3</i>Por que quebra</div><h2>Cada atalho mexe numa parte diferente</h2>
+<p>A condição do cabeçalho só olha <b>antes</b> da volta. Quem descobre o problema no <b>meio</b> do corpo precisa de um atalho: sair do laço, ou pular o resto da volta.</p>
+<p>O <code>continue</code> volta à condição. No <code>while</code>, isso pula o passo que estava no fim do corpo; no <code>for</code>, o passo roda de qualquer jeito.</p>
+</section>
+<section style="--c:var(--green)"><div class="rot"><i>4</i>O nome</div><h2><code>break</code>, <code>continue</code> e o <code>while (1)</code></h2>
+<p>O <b><code>break</code></b> sai do laço <b>na hora</b>; o programa segue depois da <code>}</code> (DEITEL; DEITEL, 2011, cap. 4). O <b><code>continue</code></b> abandona só a <b>volta atual</b>: no <code>for</code>, o passo ainda roda; no <code>while</code> e no <code>do...while</code>, vai direto à condição (DEITEL; DEITEL, 2011, cap. 4).</p>
+<p>Os dois quase sempre ficam dentro de um <code>if</code> (BACKES, 2013, cap. 5). O <b><code>while (1)</code></b>, ou <code>for (;;)</code>, deixa a saída com o <code>break</code>, para quando o motivo de parar só aparece depois de ler o dado (KERNIGHAN; RITCHIE, 1988, cap. 3). Os dois valem só para o laço <b>mais interno</b>.</p>
+<div class="chave"><b>Ideia-chave:</b> <code>break</code> sai do laço; <code>continue</code> só pula a volta. No <code>while</code>, o <code>continue</code> pode pular o passo.</div>
+</section>
+<section style="--c:var(--teal)"><div class="rot"><i>5</i>Como se resolve</div><h2>Um <code>continue</code> para o -1, um <code>break</code> para o 0</h2>
+<p>Cada peça remove uma parte do problema. O <b><code>continue</code></b> remove o preço negativo da soma. O <b><code>break</code></b> no 0 remove a necessidade de testar um valor que ainda não foi lido. O <b><code>while (1)</code></b> deixa a decisão de sair no meio do corpo. O <b><code>scanf != 1</code></b> também sai quando a entrada acaba.</p>
+<figure><svg viewBox="0 0 720 94" role="img" aria-label="O -1 é pulado, o 0 encerra, e o total fica em R$ 25,40"><defs><marker id="m12o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--out)"/></marker><marker id="m12b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--back)"/></marker><marker id="m12e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--err)"/></marker><marker id="m12n" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--line2)"/></marker></defs><rect x="10.0" y="12" width="109.6" height="70" rx="4" fill="var(--ok-bg)" stroke="var(--ok)" stroke-width="2"/><text x="64.8" y="41.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">12.90</text><text class="mono" x="64.8" y="61.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">soma</text><line x1="122.6" y1="47.0" x2="154.6" y2="47.0" stroke="var(--out)" stroke-width="2" marker-end="url(#m12o)"/><rect x="157.6" y="12" width="109.6" height="70" rx="4" fill="var(--err-bg)" stroke="var(--err)" stroke-width="2.4"/><text x="212.4" y="41.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">-1</text><text class="mono" x="212.4" y="61.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">continue</text><line x1="270.2" y1="47.0" x2="302.2" y2="47.0" stroke="var(--out)" stroke-width="2" marker-end="url(#m12o)"/><rect x="305.2" y="12" width="109.6" height="70" rx="4" fill="var(--ok-bg)" stroke="var(--ok)" stroke-width="2"/><text x="360.0" y="41.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">8.50 e 4.00</text><text class="mono" x="360.0" y="61.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">soma</text><line x1="417.8" y1="47.0" x2="449.8" y2="47.0" stroke="var(--out)" stroke-width="2" marker-end="url(#m12o)"/><rect x="452.8" y="12" width="109.6" height="70" rx="4" fill="var(--subtle)" stroke="var(--out)" stroke-width="2.8"/><text x="507.6" y="41.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">0</text><text class="mono" x="507.6" y="61.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">break</text><line x1="565.4" y1="47.0" x2="597.4" y2="47.0" stroke="var(--out)" stroke-width="2" marker-end="url(#m12o)"/><rect x="600.4" y="12" width="109.6" height="70" rx="4" fill="var(--sand-bg)" stroke="var(--back)" stroke-width="2"/><text x="655.2" y="41.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">total</text><text class="mono" x="655.2" y="61.0" text-anchor="middle" fill="var(--ink)" style="font-size:12.5px">R$ 25.40</text></svg></figure><pre>#include &lt;stdio.h&gt;
+
+int main(void) {
+    double preco;
+    double total = 0.0;
+    int itens = 0;
+
+    while (1) { // quem decide a saída é o break
+        printf("Preço (0 encerra): ");
+        if (scanf("%lf", &amp;preco) != 1) {
+            break;          // entrada acabou ou não é número
+        }
+        if (preco == 0) {
+            break;          // fim da compra: sai do laço
+        }
+        if (preco &lt; 0) {
+            printf("  leitura inválida, passe de novo\n");
+            continue;       // pula o resto e volta para o while
+        }
+        total = total + preco;
+        itens++;
+    }
+    printf("Itens: %d\nTotal: R$ %.2f\n", itens, total);
+    return 0;
+}
+</pre>
+<p>Com 12.90, -1, 8.50, 4.00 e 0, a saída é <code>Itens: 3</code> e <code>Total: R$ 25.40</code>.</p>
+</section>
+
+<section style="--c:var(--purple)"><div class="rot"><i>T</i>Termos</div>
+<dl class="termos">
+<dt>break</dt><dd>sai do laço (ou do <code>switch</code>) na hora.</dd>
+<dt>continue</dt><dd>abandona só a volta atual e vai para a próxima.</dd>
+<dt>while (1)</dt><dd>laço com condição sempre verdadeira; a saída é um <code>break</code>.</dd>
+<dt>laço mais interno</dt><dd>o laço mais próximo em volta do <code>break</code> ou <code>continue</code>.</dd>
+<dt>goto</dt><dd>salta para um rótulo na função; deve ser evitado.</dd>
+</dl></section>
+
+<section style="--c:var(--amber)"><div class="rot"><i>?</i>Confira</div>
+<div class="check"><p>O que sai em <code>for (int i = 1; i &lt;= 5; i++) { if (i == 3) continue; printf("%d ", i); }</code>?</p>
+<button><code>1 2</code></button><button data-certo><code>1 2 4 5</code></button><button><code>1 2 3 4 5</code></button>
+<div class="porque">O <code>continue</code> pula só a volta do 3, e o passo <code>i++</code> ainda roda.</div></div>
+<div class="check"><p>Com <code>break</code> no lugar do <code>continue</code> do mesmo código, o que sai?</p>
+<button data-certo><code>1 2</code></button><button><code>1 2 4 5</code></button><button><code>1 2 3</code></button>
+<div class="porque">O <code>break</code> encerra o laço inteiro quando <code>i</code> vale 3.</div></div>
+<div class="check"><p><code>int i = 0; while (i &lt; 4) { if (i == 2) continue; i++; }</code> termina?</p>
+<button>Sim, com <code>i</code> valendo 4</button><button data-certo>Não: <code>i</code> fica 2 para sempre</button><button>Sim, com <code>i</code> valendo 2</button>
+<div class="porque">O <code>continue</code> volta à condição sem passar pelo <code>i++</code>.</div></div>
+</section>
+
+<section style="--c:var(--sandc)"><div class="rot"><i>F</i>Fontes</div>
+<ul class="fontes"><li class="proxima">DEITEL; DEITEL, 2011, cap. 4.</li><li>BACKES, 2013, cap. 5.</li><li>KERNIGHAN; RITCHIE, 1988, cap. 3.</li></ul></section>
+</main>
+<script src="aula.js"></script>
+</body>
+</html>

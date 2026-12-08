@@ -28,7 +28,9 @@
 <p>A <b>árvore de chamadas</b> tem um nó para cada chamada, ligado às chamadas que ela faz (DEITEL; DEITEL, 2011, cap. 5). O número de nós de <code>fib(n)</code> cresce como 1,618ⁿ: é o crescimento <b>exponencial</b>. A <b>Torre de Hanói</b> com <code>n</code> discos faz 2ⁿ − 1 movimentos, e não existe solução mais curta; as duas chamadas resolvem pedaços diferentes, sem repetir. O <b>MDC de Euclides</b> usa <code>mdc(a, b) = mdc(b, a % b)</code> e para quando <code>b</code> chega a 0 (DEITEL; DEITEL, 2011, cap. 5).</p><div class="chave"><b>Ideia-chave:</b> desenhe a árvore de chamadas. Se os nós se repetem, a recursão desperdiça trabalho; se cada nó resolve um pedaço novo, ela é natural.</div>
 </section>
 <section style="--c:var(--teal)"><div class="rot"><i>5</i>Como se resolve</div><h2>Laço para Fibonacci, recursão para Hanói e Euclides</h2>
-<p>O <b>laço</b> com <code>anterior</code> e <code>atual</code> remove a repetição: cada termo é calculado uma vez, em <code>n</code> passos. A recursão de <b>Hanói</b> fica, porque o problema exige 2ⁿ − 1 movimentos. O <b>MDC</b> também fica: uma chamada por vez, e o resto diminui depressa.</p><pre>int fib(int n) {              /* laço: n passos, sem repetir */
+<p>O <b>laço</b> com <code>anterior</code> e <code>atual</code> remove a repetição: cada termo é calculado uma vez, em <code>n</code> passos. A recursão de <b>Hanói</b> fica, porque o problema exige 2ⁿ − 1 movimentos. O <b>MDC</b> também fica: uma chamada por vez, e o resto diminui depressa.</p><pre>#include &lt;stdio.h&gt;
+
+int fib(int n) {              /* laço: n passos, sem repetir */
     int anterior = 0, atual = 1;
     for (int i = 0; i &lt; n; i++) {
         int proximo = anterior + atual;

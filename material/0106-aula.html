@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>0106 · Encadeamento · Aula</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Oxanium:wght@600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="aula.css">
+</head>
+<body>
+<main>
+<nav class="volta"><a href="../index.html#conteudo/15-hash#0106--encadeamento">← Assunto 0106 no guia</a></nav>
+<h1>Encadeamento: cada balde guarda uma lista</h1>
+<p class="promessa">Você vai tratar colisões com listas, calcular o fator de carga e dizer quando a busca custa O(1) e quando custa O(n).</p>
+
+<figure><svg viewBox="0 0 720 110" role="img" aria-label="A chave dá o balde, o balde guarda a cabeça de uma lista e só essa lista é percorrida, custando 1 mais alfa na média"><defs><marker id="m4l" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--line2)"/></marker><marker id="m4o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--out)"/></marker><marker id="m4b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--back)"/></marker><marker id="m4e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--err)"/></marker><marker id="m4g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--ok)"/></marker></defs><rect x="10" y="35" width="120" height="50" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="70.0" y="64.5" text-anchor="middle" font-size="13" fill="var(--ink)">Chave</text><rect x="155" y="35" width="120" height="50" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="215.0" y="56.5" text-anchor="middle" font-size="13" fill="var(--ink)">Função hash</text><text x="215.0" y="72.5" text-anchor="middle" font-size="13" fill="var(--ink)">i = h(k) % m</text><rect x="300" y="35" width="120" height="50" rx="4" fill="var(--subtle)" stroke="var(--out)" stroke-width="3"/><text x="360.0" y="56.5" text-anchor="middle" font-size="13" fill="var(--ink)">Balde i:</text><text x="360.0" y="72.5" text-anchor="middle" font-size="13" fill="var(--ink)">cabeça da lista</text><rect x="445" y="35" width="120" height="50" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="505.0" y="56.5" text-anchor="middle" font-size="13" fill="var(--ink)">Percorrer só</text><text x="505.0" y="72.5" text-anchor="middle" font-size="13" fill="var(--ink)">a lista do balde</text><rect x="590" y="35" width="120" height="50" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="650.0" y="56.5" text-anchor="middle" font-size="13" fill="var(--ink)">Θ(1 + α)</text><text x="650.0" y="72.5" text-anchor="middle" font-size="13" fill="var(--ink)">na média</text><line x1="130" y1="60" x2="155" y2="60" stroke="var(--out)" stroke-width="2" marker-end="url(#m4o)"/><line x1="275" y1="60" x2="300" y2="60" stroke="var(--out)" stroke-width="2" marker-end="url(#m4o)"/><line x1="420" y1="60" x2="445" y2="60" stroke="var(--out)" stroke-width="2" marker-end="url(#m4o)"/><line x1="565" y1="60" x2="590" y2="60" stroke="var(--back)" stroke-width="2" marker-end="url(#m4b)"/></svg></figure>
+<section style="--c:var(--blue)"><div class="rot"><i>1</i>Cenário</div><h2>As prateleiras do hortifrúti</h2>
+<p>O estoque tem 5 prateleiras, e cada fruta tem a sua, dada por uma regra. Para achar o kiwi, você olha só a prateleira dele, nunca o estoque inteiro. Chegam banana, uva, pera, kiwi, manga e caju.</p>
+</section>
+<section style="--c:var(--amber)"><div class="rot"><i>2</i>O que quebra</div><h2>Duas frutas, uma vaga</h2>
+<p>Pela regra do assunto 0105, banana, pera e caju caem na prateleira 4. Se cada balde guarda um item só, a pera não tem onde ficar. Se ela sobrescrever a banana, o estoque da banana some. Se for descartada, o estoque da pera some.</p><figure><svg viewBox="0 0 720 185" role="img" aria-label="Banana, pera e caju caem no balde 4 de uma tabela com um item por balde"><defs><marker id="m5l" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--line2)"/></marker><marker id="m5o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--out)"/></marker><marker id="m5b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--back)"/></marker><marker id="m5e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--err)"/></marker><marker id="m5g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--ok)"/></marker></defs><rect x="375" y="15" width="90" height="32" rx="4" fill="var(--err-bg)" stroke="var(--err)" stroke-width="2.5"/><text x="420.0" y="35.5" text-anchor="middle" class="mono" font-size="13" fill="var(--ink)">banana</text><line x1="420" y1="47" x2="585" y2="128" stroke="var(--err)" stroke-width="2" marker-end="url(#m5e)"/><rect x="495" y="15" width="90" height="32" rx="4" fill="var(--err-bg)" stroke="var(--err)" stroke-width="2.5"/><text x="540.0" y="35.5" text-anchor="middle" class="mono" font-size="13" fill="var(--ink)">pera</text><line x1="540" y1="47" x2="585" y2="128" stroke="var(--err)" stroke-width="2" marker-end="url(#m5e)"/><rect x="615" y="15" width="90" height="32" rx="4" fill="var(--err-bg)" stroke="var(--err)" stroke-width="2.5"/><text x="660.0" y="35.5" text-anchor="middle" class="mono" font-size="13" fill="var(--ink)">caju</text><line x1="660" y1="47" x2="585" y2="128" stroke="var(--err)" stroke-width="2" marker-end="url(#m5e)"/><rect x="10" y="128" width="110" height="40" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="65.0" y="152.5" text-anchor="middle" class="mono" font-size="13" fill="var(--ink)">[0]</text><rect x="140" y="128" width="110" height="40" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="195.0" y="152.5" text-anchor="middle" class="mono" font-size="13" fill="var(--ink)">[1]</text><rect x="270" y="128" width="110" height="40" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="325.0" y="152.5" text-anchor="middle" class="mono" font-size="13" fill="var(--ink)">[2]</text><rect x="400" y="128" width="110" height="40" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="455.0" y="152.5" text-anchor="middle" class="mono" font-size="13" fill="var(--ink)">[3]</text><rect x="530" y="128" width="110" height="40" rx="4" fill="var(--err-bg)" stroke="var(--err)" stroke-width="2.5"/><text x="585.0" y="152.5" text-anchor="middle" class="mono" font-size="13" fill="var(--ink)">[4]</text><text x="200" y="60" text-anchor="middle" font-size="13" fill="var(--ink)">cada balde guarda 1 item só</text><text x="200" y="82" text-anchor="middle" font-size="13" fill="var(--err)">banana, pera e caju dão balde 4</text><text x="200" y="104" text-anchor="middle" font-size="13" fill="var(--err)">só uma cabe</text></svg></figure>
+</section>
+<section style="--c:var(--purple)"><div class="rot"><i>3</i>Por que quebra</div><h2>O balde guarda um valor, e a colisão pede vários</h2>
+<p>A função hash não evita colisão, porque há mais chaves possíveis que baldes. O problema é o balde ter lugar para um item só. O balde precisa crescer quando a prateleira recebe mais frutas, sem ocupar outras prateleiras.</p>
+</section>
+<section style="--c:var(--green)"><div class="rot"><i>4</i>O nome</div><h2>Encadeamento</h2>
+<p>No <b>encadeamento</b> (ou encadeamento separado), cada balde guarda a <b>cabeça de uma lista encadeada</b> com todos os itens cujo hash caiu ali (CORMEN et al., 2024, cap. 11). A tabela vira um vetor de ponteiros, <code>No *baldes[m]</code>, e balde vazio é <code>NULL</code>. O custo da busca na média é Θ(1 + α), com <code>α = n / m</code>.</p><div class="chave"><b>Ideia-chave:</b> a tabela nunca enche. α pode passar de 1, e a busca só fica mais lenta. O que decide a velocidade é a função hash.</div>
+</section>
+<section style="--c:var(--teal)"><div class="rot"><i>5</i>Como se resolve</div><h2>Calcular o balde, andar só nessa lista</h2>
+<p>O cálculo do balde remove a busca no estoque inteiro. A lista remove o limite de um item por balde. Inserir no início da lista custa O(1). Buscar anda só pela lista do balde (CELES; RANGEL, 2002): o kiwi está no balde 1 e custa 2 comparações. Se você aumenta <code>m</code> junto com <code>n</code>, α fica constante e a busca é O(1) na média. Uma função ruim que joga tudo no balde 0 faz uma lista só, e a busca volta a O(n) (TENENBAUM; LANGSAM; AUGENSTEIN, 1995, cap. 7).</p><figure><svg viewBox="0 0 720 235" role="img" aria-label="Cinco baldes com listas: o balde 1 guarda manga e kiwi, o balde 4 guarda caju, pera e banana"><defs><marker id="m6l" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--line2)"/></marker><marker id="m6o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--out)"/></marker><marker id="m6b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--back)"/></marker><marker id="m6e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--err)"/></marker><marker id="m6g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--ok)"/></marker></defs><rect x="10" y="15" width="60" height="32" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="40.0" y="35.5" text-anchor="middle" class="mono" font-size="13" fill="var(--ink)">[0]</text><text x="110" y="36" text-anchor="start" class="mono" font-size="12" fill="var(--faint)">NULL</text><rect x="10" y="57" width="60" height="32" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="40.0" y="77.5" text-anchor="middle" class="mono" font-size="13" fill="var(--ink)">[1]</text><line x1="70" y1="73" x2="110" y2="73" stroke="var(--out)" stroke-width="2" marker-end="url(#m6o)"/><rect x="110" y="57" width="110" height="32" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="165.0" y="77.5" text-anchor="middle" class="mono" font-size="12" fill="var(--ink)">manga:20</text><line x1="220" y1="73" x2="260" y2="73" stroke="var(--out)" stroke-width="2" marker-end="url(#m6o)"/><rect x="260" y="57" width="110" height="32" rx="4" fill="var(--subtle)" stroke="var(--out)" stroke-width="3"/><text x="315.0" y="77.5" text-anchor="middle" class="mono" font-size="12" fill="var(--ink)">kiwi:5</text><rect x="10" y="99" width="60" height="32" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="40.0" y="119.5" text-anchor="middle" class="mono" font-size="13" fill="var(--ink)">[2]</text><line x1="70" y1="115" x2="110" y2="115" stroke="var(--out)" stroke-width="2" marker-end="url(#m6o)"/><rect x="110" y="99" width="110" height="32" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="165.0" y="119.5" text-anchor="middle" class="mono" font-size="12" fill="var(--ink)">uva:30</text><rect x="10" y="141" width="60" height="32" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="40.0" y="161.5" text-anchor="middle" class="mono" font-size="13" fill="var(--ink)">[3]</text><text x="110" y="162" text-anchor="start" class="mono" font-size="12" fill="var(--faint)">NULL</text><rect x="10" y="183" width="60" height="32" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="40.0" y="203.5" text-anchor="middle" class="mono" font-size="13" fill="var(--ink)">[4]</text><line x1="70" y1="199" x2="110" y2="199" stroke="var(--out)" stroke-width="2" marker-end="url(#m6o)"/><rect x="110" y="183" width="110" height="32" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="165.0" y="203.5" text-anchor="middle" class="mono" font-size="12" fill="var(--ink)">caju:14</text><line x1="220" y1="199" x2="260" y2="199" stroke="var(--out)" stroke-width="2" marker-end="url(#m6o)"/><rect x="260" y="183" width="110" height="32" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="315.0" y="203.5" text-anchor="middle" class="mono" font-size="12" fill="var(--ink)">pera:8</text><line x1="370" y1="199" x2="410" y2="199" stroke="var(--out)" stroke-width="2" marker-end="url(#m6o)"/><rect x="410" y="183" width="110" height="32" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="465.0" y="203.5" text-anchor="middle" class="mono" font-size="12" fill="var(--ink)">banana:12</text><text x="480" y="50" text-anchor="start" font-size="13" fill="var(--ink)">buscar kiwi: balde 1,</text><text x="480" y="70" text-anchor="start" font-size="13" fill="var(--ink)">2 comparações</text></svg></figure><pre><code>#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+#include &lt;string.h&gt;
+
+#define M 5
+
+typedef struct No {
+    char fruta[12];
+    int caixas;
+    struct No *prox;
+} No;
+
+unsigned hash(const char *s) {
+    unsigned h = 0;
+    for (; *s; s++) h = h * 31 + (unsigned char)*s;
+    return h % M;
+}
+
+void insere(No *baldes[], const char *fruta, int caixas) {
+    unsigned i = hash(fruta);
+    No *n = malloc(sizeof(No));
+    if (n == NULL) exit(1);
+    strcpy(n-&gt;fruta, fruta);           // o nó guarda a sua cópia
+    n-&gt;caixas = caixas;
+    n-&gt;prox = baldes[i];               // entra no início: O(1)
+    baldes[i] = n;
+}
+
+int busca(No *baldes[], const char *fruta, int *comparacoes) {
+    *comparacoes = 0;
+    for (No *p = baldes[hash(fruta)]; p != NULL; p = p-&gt;prox) {
+        (*comparacoes)++;
+        if (strcmp(p-&gt;fruta, fruta) == 0) return p-&gt;caixas; // strcmp, não ==
+    }
+    return -1;
+}
+
+int main(void) {
+    No *baldes[M] = {NULL};
+    insere(baldes, "banana", 12);
+    insere(baldes, "uva", 30);
+    insere(baldes, "pera", 8);
+    insere(baldes, "kiwi", 5);
+    insere(baldes, "manga", 20);
+    insere(baldes, "caju", 14);
+    int comps;
+    int caixas = busca(baldes, "kiwi", &amp;comps);
+    printf("kiwi: %d caixas (%d comparações)\n", caixas, comps);
+    for (int i = 0; i &lt; M; i++) {      // libera cada lista
+        No *p = baldes[i];
+        while (p != NULL) {
+            No *prox = p-&gt;prox;        // guarda antes do free
+            free(p);
+            p = prox;
+        }
+    }
+    return 0;
+}
+// Saída: kiwi: 5 caixas (2 comparações)</code></pre><p>Compare texto com <code>strcmp</code>, nunca com <code>==</code>, que compara endereços. E libere cada nó, guardando o <code>prox</code> antes do <code>free</code>: dar só <code>free(baldes)</code> deixa as listas perdidas (CELES; CERQUEIRA; RANGEL, 2016).</p>
+</section>
+<section style="--c:var(--purple)"><div class="rot"><i>T</i>Termos</div>
+<dl class="termos"><dt>encadeamento</dt><dd>tratamento de colisão em que cada balde guarda uma lista encadeada. <span class="evite">Evite: "chaining" sem explicar</span></dd><dt>cabeça da lista</dt><dd>ponteiro para o primeiro nó da lista de um balde.</dd><dt>fator de carga</dt><dd>α = n / m; em média, o tamanho de cada lista.</dd><dt>pior caso</dt><dd>todas as chaves no mesmo balde: a busca vira O(n).</dd></dl></section>
+<section style="--c:var(--amber)"><div class="rot"><i>?</i>Confira</div>
+<div class="check"><p>1. Com <code>m = 5</code> e <code>h(k) = k % 5</code>, você insere 12, 7 e 22 no início da lista de cada balde. Como fica o balde 2 e quantas comparações custa buscar o 12?</p>
+<button data-certo><code>22 → 7 → 12</code>, 3 comparações</button><button><code>12 → 7 → 22</code>, 1 comparação</button><button><code>22 → 7 → 12</code>, 1 comparação</button>
+<div class="porque">Cada inserção vai ao início: 12, depois 7 na frente, depois 22 na frente. O 12 é o último, e buscar custa 3 comparações.</div></div>
+<div class="check"><p>2. Uma tabela com encadeamento guarda 50 itens em 20 baldes. Qual o fator de carga?</p>
+<button data-certo>2,5</button><button>0,4</button><button>20</button>
+<div class="porque">α = 50 / 20 = 2,5. Em média cada lista tem 2,5 nós, e a busca custa cerca de 1 + α passos.</div></div>
+<div class="check"><p>3. A função hash devolve sempre 0 para 1000 itens. Quantas comparações a busca faz no pior caso?</p>
+<button data-certo>até 1000</button><button>até 10</button><button>1</button>
+<div class="porque">Todos estão na mesma lista. A estrutura é a mesma, mas a busca volta a ser O(n).</div></div>
+<div class="check"><p>4. Por que <code>free(t->baldes)</code> sozinho é um erro?</p>
+<button data-certo>libera o vetor, e os nós das listas ficam perdidos na memória</button><button>libera os nós, mas não o vetor</button><button>não libera nada</button>
+<div class="porque">O vetor guarda só os ponteiros de cabeça. Os nós têm <code>malloc</code> próprio e precisam de <code>free</code> um a um.</div></div>
+</section>
+<section style="--c:var(--sandc)"><div class="rot"><i>F</i>Fontes</div>
+<ul class="fontes"><li class="proxima">CORMEN et al., 2024, cap. 11.</li><li>CELES; RANGEL, 2002.</li><li>TENENBAUM; LANGSAM; AUGENSTEIN, 1995, cap. 7.</li><li>CELES; CERQUEIRA; RANGEL, 2016.</li></ul></section>
+</main>
+<script src="aula.js"></script>
+</body>
+</html>

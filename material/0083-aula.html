@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>0083 · Pilha encadeada · Aula</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Oxanium:wght@600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="aula.css">
+</head>
+<body>
+<main>
+<nav class="volta"><a href="../index.html#conteudo/12-pilhas-e-filas#0083--pilha-encadeada">← Assunto 0083 no guia</a></nav>
+<h1>Pilha encadeada: uma pilha que cresce enquanto houver memória</h1>
+<p class="promessa">Ao fim, você explica por que o topo fica no começo da lista e como push e pop mexem em só duas setas.</p>
+<figure><svg viewBox="0 0 720 110" role="img" aria-label="Mapa: main usa pilha.h, a struct guarda o topo e a lista encadeada de nós no heap com malloc"><defs><marker id="a1out" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--out)"/></marker><marker id="a1back" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--back)"/></marker><marker id="a1err" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--err)"/></marker><marker id="a1ok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--ok)"/></marker><marker id="a1line" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--line2)"/></marker></defs><rect x="10" y="35" width="100" height="44" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="60.0" y="61.5" text-anchor="middle" fill="var(--ink)">main</text><rect x="150" y="35" width="130" height="44" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="215.0" y="53.5" text-anchor="middle" fill="var(--ink)">pilha.h</text><text x="215.0" y="69.5" text-anchor="middle" fill="var(--ink)">(igual ao 0082)</text><rect x="320" y="35" width="150" height="44" rx="4" fill="var(--subtle)" stroke="var(--out)" stroke-width="3"/><text x="395.0" y="53.5" text-anchor="middle" fill="var(--ink)">struct pilha</text><text x="395.0" y="69.5" text-anchor="middle" fill="var(--ink)">topo, n</text><rect x="510" y="35" width="200" height="44" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="610.0" y="53.5" text-anchor="middle" fill="var(--ink)">nós no heap</text><text x="610.0" y="69.5" text-anchor="middle" fill="var(--ink)">valor + prox</text><line x1="110" y1="57" x2="150" y2="57" stroke="var(--out)" stroke-width="2" marker-end="url(#a1out)"/><line x1="280" y1="57" x2="320" y2="57" stroke="var(--out)" stroke-width="2" marker-end="url(#a1out)"/><line x1="470" y1="57" x2="510" y2="57" stroke="var(--out)" stroke-width="2" marker-end="url(#a1out)"/></svg></figure>
+<section style="--c:var(--blue)"><div class="rot"><i>1</i>Cenário</div><h2>Ctrl+Z de uma planilha</h2>
+<p>Na planilha, cada edição de uma célula guarda o valor antigo para o Ctrl+Z. Ninguém sabe quantas edições a pessoa fará antes de desfazer. Pense numa corrente de clipes: você engata um novo na ponta e ela cresce um elo, sem reservar espaço antes.</p>
+</section>
+<section style="--c:var(--amber)"><div class="rot"><i>2</i>O que quebra</div><h2>Com 100 gavetas, a 101ª edição some</h2>
+<p>A pilha do assunto 0082 fica num vetor de 100 posições. Na edição 101, <code>pilha_empilha</code> devolve <code>false</code> e o histórico se perde. Escolher 1 milhão de gavetas só desperdiça memória nos casos comuns.</p><figure><svg viewBox="0 0 720 150" role="img" aria-label="Vetor de 100 posições cheio: a edição 101 dá overflow e o histórico se perde"><defs><marker id="a2out" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--out)"/></marker><marker id="a2back" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--back)"/></marker><marker id="a2err" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--err)"/></marker><marker id="a2ok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--ok)"/></marker><marker id="a2line" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--line2)"/></marker></defs><rect x="20" y="40" width="34" height="36" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="37.0" y="62.5" text-anchor="middle" class="mono" fill="var(--ink)">1</text><rect x="54" y="40" width="34" height="36" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="71.0" y="62.5" text-anchor="middle" class="mono" fill="var(--ink)">2</text><rect x="88" y="40" width="34" height="36" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="105.0" y="62.5" text-anchor="middle" class="mono" fill="var(--ink)">3</text><rect x="122" y="40" width="34" height="36" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="139.0" y="62.5" text-anchor="middle" class="mono" fill="var(--ink)">4</text><rect x="156" y="40" width="34" height="36" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="173.0" y="62.5" text-anchor="middle" class="mono" fill="var(--ink)">5</text><rect x="190" y="40" width="34" height="36" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="207.0" y="62.5" text-anchor="middle" class="mono" fill="var(--ink)">6</text><rect x="224" y="40" width="34" height="36" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="241.0" y="62.5" text-anchor="middle" class="mono" fill="var(--ink)">7</text><rect x="258" y="40" width="34" height="36" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="275.0" y="62.5" text-anchor="middle" class="mono" fill="var(--ink)">8</text><rect x="292" y="40" width="34" height="36" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="309.0" y="62.5" text-anchor="middle" class="mono" fill="var(--ink)">9</text><rect x="326" y="40" width="34" height="36" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="343.0" y="62.5" text-anchor="middle" class="mono" fill="var(--ink)">10</text><text x="370" y="64" text-anchor="start" fill="var(--ink)">... até a gaveta 99</text><rect x="20" y="100" width="150" height="34" rx="4" fill="var(--subtle)" stroke="var(--err)" stroke-width="3"/><text x="95.0" y="121.5" text-anchor="middle" fill="var(--ink)">edição 101</text><text x="190" y="122" text-anchor="start" fill="var(--err)">overflow: pilha_empilha devolve false</text></svg></figure>
+</section>
+<section style="--c:var(--purple)"><div class="rot"><i>3</i>Por que quebra</div><h2>O limite vem do vetor</h2>
+<p>O vetor reserva todas as gavetas de uma vez e lado a lado. O limite é a capacidade escolhida na compilação. Para crescer sem limite fixo, cada item precisa de um espaço próprio, pedido na hora.</p>
+</section>
+<section style="--c:var(--green)"><div class="rot"><i>4</i>O nome</div><h2>O nome: pilha encadeada</h2>
+<p>A <b>pilha encadeada</b> é uma pilha montada sobre a lista encadeada do módulo 11: cada item fica num <b>nó</b> alocado com <code>malloc</code>, com o valor e o endereço do nó seguinte. Ela só "enche" quando o <code>malloc</code> devolve <code>NULL</code> (CELES; RANGEL, 2002). O topo fica no <b>começo</b> da lista: inserir e remover o primeiro nó é O(1), e remover o último exigiria achar o penúltimo, O(n) (FEOFILOFF, 2009).</p><div class="chave"><b>Ideia-chave:</b> a pilha está vazia quando <code>topo == NULL</code>. O <code>pilha.h</code> não muda, só o <code>pilha.c</code>: é para isso que serve o tipo opaco.</div>
+</section>
+<section style="--c:var(--teal)"><div class="rot"><i>5</i>Como se resolve</div><h2>Empilhar é inserir no início</h2>
+<p>Cada peça remove uma parte do problema. O <code>malloc</code> por nó tira o limite. O topo no começo dá O(1). Empilhar: o nó novo recebe o valor, aponta para o antigo topo e vira o topo, nessa ordem (DEITEL; DEITEL, 2011, cap. 12). Desempilhar: guarde o nó do topo, copie o valor, avance o topo e só então dê <code>free</code>.</p><figure><svg viewBox="0 0 720 200" role="img" aria-label="Pilha encadeada com topo no nó 2100, depois 1800, 1500 e NULL; o nó novo aponta primeiro para o antigo topo"><defs><marker id="a3out" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--out)"/></marker><marker id="a3back" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--back)"/></marker><marker id="a3err" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--err)"/></marker><marker id="a3ok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--ok)"/></marker><marker id="a3line" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--line2)"/></marker></defs><rect x="130" y="100" width="70" height="38" fill="var(--subtle)" stroke="var(--out)" stroke-width="3"/><text x="165.0" y="123.5" text-anchor="middle" class="mono" fill="var(--ink)">2100</text><rect x="200" y="100" width="50" height="38" fill="var(--subtle)" stroke="var(--out)" stroke-width="3"/><line x1="225.0" y1="119.0" x2="320" y2="119.0" stroke="var(--out)" stroke-width="2" marker-end="url(#a3out)"/><rect x="320" y="100" width="70" height="38" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="355.0" y="123.5" text-anchor="middle" class="mono" fill="var(--ink)">1800</text><rect x="390" y="100" width="50" height="38" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><line x1="415.0" y1="119.0" x2="510" y2="119.0" stroke="var(--out)" stroke-width="2" marker-end="url(#a3out)"/><rect x="510" y="100" width="70" height="38" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="545.0" y="123.5" text-anchor="middle" class="mono" fill="var(--ink)">1500</text><rect x="580" y="100" width="50" height="38" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="638" y="123.5" text-anchor="start" class="mono" fill="var(--ink)">NULL</text><text x="70" y="125" text-anchor="middle" class="mono" fill="var(--ink)">topo</text><line x1="100" y1="119" x2="128" y2="119" stroke="var(--out)" stroke-width="2" marker-end="url(#a3out)"/><rect x="130" y="20" width="70" height="38" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="165.0" y="43.5" text-anchor="middle" class="mono" fill="var(--ink)">2500</text><rect x="200" y="20" width="50" height="38" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="225.0" y="43.5" text-anchor="middle" class="mono" fill="var(--ink)">prox</text><line x1="225" y1="58" x2="190" y2="98" stroke="var(--back)" stroke-width="2" marker-end="url(#a3back)"/><text x="290" y="45" text-anchor="start" class="mono" fill="var(--ink)">1º: novo-&gt;prox = topo; 2º: topo = novo</text></svg></figure><pre><code>typedef struct no {
+    int valor;
+    struct no *prox; // o nó de baixo
+} No;
+
+struct pilha {
+    No *topo; // NULL quando a pilha está vazia
+    int n;
+};
+
+bool pilha_empilha(Pilha *p, int valor) {
+    No *novo = malloc(sizeof *novo);
+    if (novo == NULL) return false; // só &quot;enche&quot; quando acaba a memória
+    novo-&gt;valor = valor;
+    novo-&gt;prox = p-&gt;topo; // o novo aponta para o antigo topo
+    p-&gt;topo = novo;       // e passa a ser o topo
+    p-&gt;n++;
+    return true;
+}
+
+bool pilha_desempilha(Pilha *p, int *valor) {
+    if (p-&gt;topo == NULL) return false;
+    No *velho = p-&gt;topo;
+    *valor = velho-&gt;valor; // lê ANTES de liberar
+    p-&gt;topo = velho-&gt;prox;
+    free(velho);
+    p-&gt;n--;
+    return true;
+}</code></pre><p>Trocar a ordem das duas atribuições faz o nó apontar para si mesmo e os de baixo vazam. O custo é memória: o nó ocupa 16 bytes em 64 bits contra 4 do item no vetor, quatro vezes mais.</p>
+</section>
+<section style="--c:var(--purple)"><div class="rot"><i>T</i>Termos</div>
+<dl class="termos"><dt>pilha encadeada</dt><dd>pilha montada sobre lista encadeada, com o topo no primeiro nó.</dd><dt>nó</dt><dd>bloco do <code>malloc</code> com o valor e o <code>prox</code>.</dd><dt>topo == NULL</dt><dd>teste de pilha vazia nesta versão (underflow).</dd><dt>tipo opaco</dt><dd>tipo cujos campos ficam no <code>.c</code>, o que permite trocar a implementação.</dd><dt><code>free(velho)</code></dt><dd>devolve o nó removido; vem depois de copiar o valor.</dd></dl></section>
+<section style="--c:var(--amber)"><div class="rot"><i>?</i>Confira</div>
+<div class="check"><p>1. Na pilha encadeada, você empilha o 7 e depois o 9. Quem é o topo e para quem ele aponta?</p>
+<button>Topo 7, aponta para o 9</button>
+<button data-certo>Topo 9, aponta para o 7</button>
+<button>Topo 9, aponta para <code>NULL</code></button>
+<div class="porque">O <code>prox</code> do nó 9 aponta para o 7, e o 7 aponta para <code>NULL</code>.</div></div>
+<div class="check"><p>2. Por que o topo fica no começo da lista, e não no fim?</p>
+<button data-certo>Inserir e remover o primeiro nó custa O(1)</button>
+<button>O fim não existe</button>
+<button>É mais bonito</button>
+<div class="porque">Remover o último exigiria achar o penúltimo, O(n) numa lista simples.</div></div>
+<div class="check"><p>3. Cada item ocupa 4 bytes no vetor e 16 no nó. Quanto gastam 1000 itens em cada versão?</p>
+<button data-certo>4000 e 16000 bytes</button>
+<button>4000 e 8000 bytes</button>
+<button>16000 e 4000 bytes</button>
+<div class="porque">A encadeada gasta quatro vezes mais, mas só recusa um <code>push</code> quando o <code>malloc</code> falha.</div></div>
+<div class="check"><p>4. Qual é o erro de ler <code>velho-&gt;valor</code> depois de <code>free(velho)</code>?</p>
+<button>Nenhum</button>
+<button data-certo>É leitura de memória liberada</button>
+<button>Faz o topo valer NULL</button>
+<div class="porque">É <code>heap-use-after-free</code>: o valor deve ser copiado antes do <code>free</code>.</div></div>
+</section>
+<section style="--c:var(--sandc)"><div class="rot"><i>F</i>Fontes</div>
+<ul class="fontes"><li class="proxima">CELES, W.; RANGEL, J. L. Apostila de estruturas de dados. PUC-Rio, 2002.</li><li>FEOFILOFF, P. Algoritmos em linguagem C. Elsevier, 2009.</li><li>DEITEL, P.; DEITEL, H. C: como programar. 6. ed. Pearson, 2011, cap. 12.</li></ul></section>
+</main>
+<script src="aula.js"></script>
+</body>
+</html>

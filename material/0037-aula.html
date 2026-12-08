@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>0037 · Vetores · Aula</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Oxanium:wght@600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="aula.css">
+</head>
+<body>
+<main>
+<nav class="volta"><a href="../index.html#conteudo/05-vetores-e-strings#0037--vetores">← Assunto 0037 no guia</a></nav>
+<h1>Vetor: um nome, várias gavetas numeradas</h1>
+<p class="promessa">Você vai declarar um vetor, percorrê-lo com <code>for</code> e saber por que o índice vai de 0 a tamanho − 1.</p>
+<figure><svg viewBox="0 0 720 140" role="img" aria-label="Onde o vetor vive: o for usa o índice para escolher uma gaveta do vetor na memória"><defs><marker id="aout" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--out)"/></marker><marker id="aback" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--back)"/></marker><marker id="aerr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--err)"/></marker></defs><rect x="20" y="40" width="110" height="60" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="75.0" y="67.0" text-anchor="middle" fill="var(--ink)">for</text><text x="75.0" y="84.0" text-anchor="middle" fill="var(--muted)" font-size="12" class="mono">i = 0..6</text><line x1="130" y1="70" x2="170" y2="70" stroke="var(--out)" stroke-width="2" marker-end="url(#aout)"/><rect x="170" y="40" width="110" height="60" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="225.0" y="67.0" text-anchor="middle" fill="var(--ink)">índice</text><text x="225.0" y="84.0" text-anchor="middle" fill="var(--muted)" font-size="12" class="mono">passos[i]</text><line x1="280" y1="70" x2="325" y2="70" stroke="var(--out)" stroke-width="2" marker-end="url(#aout)"/><rect x="325" y="30" width="200" height="80" rx="4" fill="var(--subtle)" stroke="var(--out)" stroke-width="3"/><text x="425.0" y="67.0" text-anchor="middle" fill="var(--ink)" font-weight="600">vetor passos</text><text x="425.0" y="84.0" text-anchor="middle" fill="var(--muted)" font-size="12" class="mono">7 gavetas lado a lado</text><line x1="525" y1="70" x2="570" y2="70" stroke="var(--back)" stroke-width="2" marker-end="url(#aback)"/><rect x="570" y="40" width="130" height="60" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="635.0" y="75.0" text-anchor="middle" fill="var(--ink)">total, recorde</text></svg></figure>
+<section style="--c:var(--blue)"><div class="rot"><i>1</i>Cenário</div><h2>Os passos da semana</h2>
+<p>O relógio da academia contou seus passos: 8200 no domingo, 10450 na segunda, e assim até sábado. Você quer o total, a média e o recorde.</p>
+</section>
+<section style="--c:var(--amber)"><div class="rot"><i>2</i>O que quebra</div><h2>Sete variáveis, uma linha de soma para cada</h2>
+<p>Você cria <code>passos_dom</code>, <code>passos_seg</code> e as outras cinco. Para o total, escreve <code>passos_dom + passos_seg + ...</code> com sete termos.</p><p>Passo 1: sete variáveis, sete nomes. Passo 2: no mês seriam 30 nomes, no ano 365. Passo 3: o <code>for</code> não consegue passar de um nome para o seguinte, porque o nome não tem número.</p><figure><svg viewBox="0 0 720 185" role="img" aria-label="Sete variáveis com nomes diferentes: o laço não consegue passar por elas"><defs><marker id="aout" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--out)"/></marker><marker id="aback" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--back)"/></marker><marker id="aerr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--err)"/></marker></defs><rect x="8" y="20" width="92" height="46" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="54.0" y="48.0" text-anchor="middle" fill="var(--ink)">passos_dom</text><rect x="110" y="20" width="92" height="46" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="156.0" y="48.0" text-anchor="middle" fill="var(--ink)">passos_seg</text><rect x="212" y="20" width="92" height="46" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="258.0" y="48.0" text-anchor="middle" fill="var(--ink)">passos_ter</text><rect x="314" y="20" width="92" height="46" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="360.0" y="48.0" text-anchor="middle" fill="var(--ink)">passos_qua</text><rect x="416" y="20" width="92" height="46" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="462.0" y="48.0" text-anchor="middle" fill="var(--ink)">passos_qui</text><rect x="518" y="20" width="92" height="46" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="564.0" y="48.0" text-anchor="middle" fill="var(--ink)">passos_sex</text><rect x="620" y="20" width="92" height="46" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="666.0" y="48.0" text-anchor="middle" fill="var(--ink)">passos_sab</text><rect x="160" y="100" width="400" height="46" rx="4" fill="var(--subtle)" stroke="var(--err)" stroke-width="3"/><text x="360.0" y="128.0" text-anchor="middle" fill="var(--ink)" class="mono">for (...) passos_i ???</text><text x="360" y="170" text-anchor="middle" fill="var(--err)" font-size="13">o nome não tem número: o laço não escolhe entre eles</text></svg></figure>
+</section>
+<section style="--c:var(--purple)"><div class="rot"><i>3</i>Por que quebra</div><h2>Nome não é número</h2>
+<p>O laço varia um número, e o nome da variável é texto fixo escrito por você. Falta uma forma de dar um nome só ao grupo e escolher um item por número.</p>
+</section>
+<section style="--c:var(--green)"><div class="rot"><i>4</i>O nome</div><h2>Vetor, índice e dado homogêneo</h2>
+<p>O <b>vetor</b> (<i>array</i>) é um conjunto de variáveis do mesmo tipo, com um nome só, lado a lado na memória. Como os itens têm o mesmo tipo, é um dado composto <b>homogêneo</b> (TENENBAUM; LANGSAM; AUGENSTEIN, 1995, cap. 1). O <b>índice</b> é a posição entre colchetes e vai de 0 a <code>tamanho - 1</code> (DEITEL; DEITEL, 2011, cap. 6). Começa em 0 porque o índice diz quantos itens pular a partir do começo do bloco (BACKES, 2013, cap. 6).</p><div class="chave"><b>Ideia-chave:</b> um nome, vários itens do mesmo tipo, escolhidos pelo índice. O C não confere o índice: passar do fim é comportamento indefinido.</div>
+</section>
+<section style="--c:var(--teal)"><div class="rot"><i>5</i>Como se resolve</div><h2>Vetor com laço</h2>
+<p>O <b>vetor</b> <code>passos[7]</code> remove os sete nomes: um só. O <b>índice</b> do laço <code>i</code> remove a soma escrita à mão: <code>passos[i]</code> escolhe a gaveta. O <b>#define DIAS 7</b> mantém o tamanho num lugar só. Cuidado com <code>i &lt;= DIAS</code>, que dá uma volta a mais.</p><pre>#include &lt;stdio.h&gt;
+#define DIAS 7
+
+int main(void) {
+    int passos[DIAS] = {8200, 10450, 6300, 12000, 9100, 15300, 7400};
+    int total = 0;
+    int maior = passos[0];
+    int dia_maior = 0;
+    for (int i = 0; i &lt; DIAS; i++) {          /* i &lt; DIAS: último índice é 6 */
+        total += passos[i];
+        if (passos[i] &gt; maior) { maior = passos[i]; dia_maior = i; }
+    }
+    printf("Total: %d, média: %.1f\n", total, (double) total / DIAS);
+    printf("Recorde: %d no dia %d\n", maior, dia_maior + 1);
+    return 0;
+}</pre><figure><svg viewBox="0 0 720 180" role="img" aria-label="O vetor passos com os valores da semana; o recorde está na gaveta 5"><defs><marker id="aout" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--out)"/></marker><marker id="aback" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--back)"/></marker><marker id="aerr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--err)"/></marker></defs><rect x="8" y="40" width="92" height="56" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="54.0" y="65.0" text-anchor="middle" fill="var(--ink)" class="mono">8200</text><text x="54.0" y="82.0" text-anchor="middle" fill="var(--muted)" font-size="12" class="mono">[0]</text><rect x="110" y="40" width="92" height="56" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="156.0" y="65.0" text-anchor="middle" fill="var(--ink)" class="mono">10450</text><text x="156.0" y="82.0" text-anchor="middle" fill="var(--muted)" font-size="12" class="mono">[1]</text><rect x="212" y="40" width="92" height="56" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="258.0" y="65.0" text-anchor="middle" fill="var(--ink)" class="mono">6300</text><text x="258.0" y="82.0" text-anchor="middle" fill="var(--muted)" font-size="12" class="mono">[2]</text><rect x="314" y="40" width="92" height="56" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="360.0" y="65.0" text-anchor="middle" fill="var(--ink)" class="mono">12000</text><text x="360.0" y="82.0" text-anchor="middle" fill="var(--muted)" font-size="12" class="mono">[3]</text><rect x="416" y="40" width="92" height="56" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="462.0" y="65.0" text-anchor="middle" fill="var(--ink)" class="mono">9100</text><text x="462.0" y="82.0" text-anchor="middle" fill="var(--muted)" font-size="12" class="mono">[4]</text><rect x="518" y="40" width="92" height="56" rx="4" fill="var(--subtle)" stroke="var(--out)" stroke-width="3"/><text x="564.0" y="65.0" text-anchor="middle" fill="var(--ink)" font-weight="600" class="mono">15300</text><text x="564.0" y="82.0" text-anchor="middle" fill="var(--muted)" font-size="12" class="mono">[5]</text><rect x="620" y="40" width="92" height="56" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="666.0" y="65.0" text-anchor="middle" fill="var(--ink)" class="mono">7400</text><text x="666.0" y="82.0" text-anchor="middle" fill="var(--muted)" font-size="12" class="mono">[6]</text><line x1="564" y1="150" x2="564" y2="100" stroke="var(--out)" stroke-width="2" marker-end="url(#aout)"/><text x="564" y="168" text-anchor="middle" fill="var(--out)" font-size="12" class="mono">maior: passos[5] = 15300</text><text x="360" y="22" text-anchor="middle" fill="var(--muted)" font-size="12">passos: 7 gavetas de int, 28 bytes seguidos</text></svg></figure><p>Saída: total 68750, média 9821.4, recorde 15300 no dia 6. Inicializar com menos valores que gavetas zera as que sobram; <code>{0}</code> zera tudo. Vetor não se copia com <code>=</code>; copie gaveta por gaveta. No mesmo bloco da declaração, <code>sizeof(v) / sizeof(v[0])</code> dá o número de gavetas (KERNIGHAN; RITCHIE, 1989, cap. 5).</p>
+</section>
+
+<section style="--c:var(--purple)"><div class="rot"><i>T</i>Termos</div>
+<dl class="termos"><dt>vetor</dt><dd>conjunto de variáveis do mesmo tipo, com um nome só, lado a lado na memória. Também <i>array</i>. <span class="evite">Evite: "lista", que é outra estrutura.</span></dd><dt>índice</dt><dd>posição do item entre colchetes, de 0 a tamanho − 1.</dd><dt>gaveta</dt><dd>cada item do vetor; use "elemento" ou "item" no texto formal.</dd><dt>dado homogêneo</dt><dd>composto de itens todos do mesmo tipo.</dd><dt>comportamento indefinido</dt><dd>o que o C não define, como índice fora do vetor: pode não acontecer nada ou o programa cair.</dd><dt><code>sizeof</code></dt><dd>operador que dá o tamanho em bytes.</dd></dl></section>
+
+<section style="--c:var(--amber)"><div class="rot"><i>?</i>Confira</div>
+<div class="check"><p>1. Com <code>int v[5] = {1, 2};</code>, quanto vale <code>v[4]</code>?</p>
+<button data-certo>0</button><button>lixo</button><button>5</button>
+<div class="porque">As gavetas que sobram na inicialização recebem 0.</div></div>
+<div class="check"><p>2. O que está errado em <code>for (i = 0; i &lt;= 5; i++)</code> percorrendo um <code>int v[5]</code>?</p>
+<button>nada</button><button data-certo>dá uma volta a mais e mexe em <code>v[5]</code>, que não existe</button><button>o <code>i</code> devia começar em 1</button>
+<div class="porque">Os índices vão de 0 a 4. O C não confere, e o comportamento é indefinido. O certo é <code>i &lt; 5</code>.</div></div>
+<div class="check"><p>3. Com <code>double d[10];</code> no mesmo bloco, quanto vale <code>sizeof(d) / sizeof(d[0])</code>?</p>
+<button data-certo>10</button><button>80</button><button>8</button>
+<div class="porque">São 80 bytes do vetor divididos pelos 8 bytes de um item.</div></div>
+<div class="check"><p>4. Por que <code>copia = passos;</code> não compila?</p>
+<button data-certo>o nome do vetor não é uma variável que receba outro valor</button><button>porque falta o tamanho</button><button>porque o tipo é <code>int</code></button>
+<div class="porque">Para copiar, passe pelas gavetas num laço e copie uma por uma.</div></div>
+</section>
+
+<section style="--c:var(--sandc)"><div class="rot"><i>F</i>Fontes</div>
+<ul class="fontes"><li class="proxima">DEITEL; DEITEL, 2011, cap. 6.</li><li>BACKES, 2013, cap. 6.</li><li>TENENBAUM; LANGSAM; AUGENSTEIN, 1995, cap. 1.</li><li>KERNIGHAN; RITCHIE, 1989, cap. 5.</li></ul></section>
+</main>
+<script src="aula.js"></script>
+</body>
+</html>

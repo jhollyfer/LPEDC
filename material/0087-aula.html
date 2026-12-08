@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>0087 · Deque · Aula</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Oxanium:wght@600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="aula.css">
+</head>
+<body>
+<main>
+<nav class="volta"><a href="../index.html#conteudo/12-pilhas-e-filas#0087--deque">← Assunto 0087 no guia</a></nav>
+<h1>Deque: inserir e retirar nas duas pontas</h1>
+<p class="promessa">Ao fim, você explica as quatro operações do deque e por que o resto de negativo exige somar a capacidade.</p>
+<figure><svg viewBox="0 0 720 110" role="img" aria-label="Mapa: main usa deque.h; vetor circular com inicio e n, e as quatro operações nas duas pontas"><defs><marker id="a1out" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--out)"/></marker><marker id="a1back" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--back)"/></marker><marker id="a1err" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--err)"/></marker><marker id="a1ok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--ok)"/></marker><marker id="a1line" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--line2)"/></marker></defs><rect x="10" y="35" width="100" height="44" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="60.0" y="61.5" text-anchor="middle" fill="var(--ink)">main</text><rect x="150" y="35" width="150" height="44" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="225.0" y="53.5" text-anchor="middle" fill="var(--ink)">deque.h</text><text x="225.0" y="69.5" text-anchor="middle" fill="var(--ink)">4 operações</text><rect x="340" y="35" width="190" height="44" rx="4" fill="var(--subtle)" stroke="var(--out)" stroke-width="3"/><text x="435.0" y="53.5" text-anchor="middle" fill="var(--ink)">vetor circular</text><text x="435.0" y="69.5" text-anchor="middle" fill="var(--ink)">inicio recua e avança</text><rect x="570" y="35" width="140" height="44" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="640.0" y="53.5" text-anchor="middle" fill="var(--ink)">anterior(i)</text><text x="640.0" y="69.5" text-anchor="middle" fill="var(--ink)">static</text><line x1="110" y1="57" x2="150" y2="57" stroke="var(--out)" stroke-width="2" marker-end="url(#a1out)"/><line x1="300" y1="57" x2="340" y2="57" stroke="var(--out)" stroke-width="2" marker-end="url(#a1out)"/><line x1="530" y1="57" x2="570" y2="57" stroke="var(--out)" stroke-width="2" marker-end="url(#a1out)"/></svg></figure>
+<section style="--c:var(--blue)"><div class="rot"><i>1</i>Cenário</div><h2>Fila de reprodução do app de música</h2>
+<p>A fila de reprodução tem as faixas 5, 8 e 3. Você toca em "tocar em seguida" e a faixa 11 vai para a frente. Depois se arrepende e tira a última faixa adicionada, pelo fim. É como uma fila de embarque com porta nas duas pontas: quem tem prioridade entra pela frente, e quem desiste sai por trás.</p>
+</section>
+<section style="--c:var(--amber)"><div class="rot"><i>2</i>O que quebra</div><h2>Nenhuma das duas serve</h2>
+<p>A pilha mexe numa ponta só. A fila insere numa e retira na outra. A faixa 11 precisa entrar pela frente, e a faixa 3 precisa sair pelo fundo.</p><figure><svg viewBox="0 0 720 170" role="img" aria-label="Fila de reprodução 5, 8, 3: a faixa 11 precisa entrar na frente e a 3 sair pelo fim, mas a fila só insere no fim e retira do início"><defs><marker id="a2out" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--out)"/></marker><marker id="a2back" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--back)"/></marker><marker id="a2err" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--err)"/></marker><marker id="a2ok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--ok)"/></marker><marker id="a2line" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--line2)"/></marker></defs><rect x="150" y="50" width="60" height="38" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="180.0" y="73.5" text-anchor="middle" class="mono" fill="var(--ink)">5</text><rect x="210" y="50" width="60" height="38" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="240.0" y="73.5" text-anchor="middle" class="mono" fill="var(--ink)">8</text><rect x="270" y="50" width="60" height="38" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="300.0" y="73.5" text-anchor="middle" class="mono" fill="var(--ink)">3</text><rect x="20" y="50" width="100" height="38" rx="4" fill="var(--subtle)" stroke="var(--err)" stroke-width="3"/><text x="70.0" y="73.5" text-anchor="middle" fill="var(--ink)">faixa 11</text><line x1="122" y1="69" x2="148" y2="69" stroke="var(--err)" stroke-width="2" marker-end="url(#a2err)"/><text x="150" y="28" text-anchor="middle" class="mono" fill="var(--ink)">frente</text><text x="300" y="28" text-anchor="middle" class="mono" fill="var(--ink)">fundo</text><line x1="300" y1="142" x2="300" y2="92" stroke="var(--err)" stroke-width="2" marker-end="url(#a2err)"/><text x="310" y="125" text-anchor="start" fill="var(--err)">retirar a 3 pelo fim: a fila não deixa</text></svg></figure>
+</section>
+<section style="--c:var(--purple)"><div class="rot"><i>3</i>Por que quebra</div><h2>Cada estrutura trava uma ponta</h2>
+<p>A pilha só mexe no topo. A fila só insere no fim e só retira do início. Para o app, as quatro operações precisam estar liberadas: inserir e retirar, em cada ponta.</p>
+</section>
+<section style="--c:var(--green)"><div class="rot"><i>4</i>O nome</div><h2>O nome: deque</h2>
+<p>O <b>deque</b>, de <i>double-ended queue</i> (pronuncia-se "deck"), também chamado <b>fila dupla</b>, deixa inserir e retirar pela frente e pelo fundo (CELES; RANGEL, 2002). Se só usa o fim, ele é uma <b>pilha</b>; se insere no fim e retira do início, é uma <b>fila</b> (TENENBAUM; LANGSAM; AUGENSTEIN, 1995, cap. 4).</p><div class="chave"><b>Ideia-chave:</b> as quatro operações custam O(1). O que muda da fila circular é que o <code>inicio</code> agora também anda para trás.</div>
+</section>
+<section style="--c:var(--teal)"><div class="rot"><i>5</i>Como se resolve</div><h2>Início que recua, resto que não fica negativo</h2>
+<p>Cada peça remove uma parte do problema. O vetor circular dá O(1) nas duas pontas. Para inserir na frente, o início recua uma gaveta e, se estava na 0, dá a volta para a última. Retirar do fim lê <code>(inicio + n - 1) % CAPACIDADE</code> e diminui <code>n</code> (CELES; RANGEL, 2002). Em C, o resto de negativo é negativo: <code>-1 % 8</code> vale <code>-1</code>, por isso soma-se a capacidade antes (CPPREFERENCE, s.d.).</p><figure><svg viewBox="0 0 720 200" role="img" aria-label="Deque de 8 gavetas com as faixas 5, 8 e 3 nas gavetas 0 a 2; a 11 entra recuando o início de 0 para 7"><defs><marker id="a3out" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--out)"/></marker><marker id="a3back" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--back)"/></marker><marker id="a3err" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--err)"/></marker><marker id="a3ok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--ok)"/></marker><marker id="a3line" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--line2)"/></marker></defs><rect x="40" y="70" width="70" height="40" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="75.0" y="94.5" text-anchor="middle" class="mono" fill="var(--ink)">5</text><rect x="110" y="70" width="70" height="40" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="145.0" y="94.5" text-anchor="middle" class="mono" fill="var(--ink)">8</text><rect x="180" y="70" width="70" height="40" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="215.0" y="94.5" text-anchor="middle" class="mono" fill="var(--ink)">3</text><rect x="250" y="70" width="70" height="40" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><rect x="320" y="70" width="70" height="40" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><rect x="390" y="70" width="70" height="40" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><rect x="460" y="70" width="70" height="40" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><rect x="530" y="70" width="70" height="40" fill="var(--subtle)" stroke="var(--out)" stroke-width="3"/><text x="565.0" y="94.5" text-anchor="middle" class="mono" fill="var(--ink)">11</text><text x="75" y="132" text-anchor="middle" class="mono" fill="var(--ink)">0</text><text x="145" y="132" text-anchor="middle" class="mono" fill="var(--ink)">1</text><text x="215" y="132" text-anchor="middle" class="mono" fill="var(--ink)">2</text><text x="285" y="132" text-anchor="middle" class="mono" fill="var(--ink)">3</text><text x="355" y="132" text-anchor="middle" class="mono" fill="var(--ink)">4</text><text x="425" y="132" text-anchor="middle" class="mono" fill="var(--ink)">5</text><text x="495" y="132" text-anchor="middle" class="mono" fill="var(--ink)">6</text><text x="565" y="132" text-anchor="middle" class="mono" fill="var(--ink)">7</text><text x="565" y="58" text-anchor="middle" class="mono" fill="var(--ink)">inicio = 7</text><path d="M 100 62 C 100 20 560 20 565 66" fill="none" stroke="var(--out)" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#a3out)"/><text x="330" y="34" text-anchor="middle" class="mono" fill="var(--ink)">anterior(0) = (0 - 1 + 8) % 8 = 7</text><text x="40" y="170" text-anchor="start" fill="var(--ink)">ordem: 11 5 8 3 (inicio 7, n = 4)</text></svg></figure><pre><code>#define CAPACIDADE 8
+// gaveta anterior a i, dando a volta: anterior(0) = CAPACIDADE - 1
+static int anterior(int i) {
+    return (i - 1 + CAPACIDADE) % CAPACIDADE;
+}
+
+bool deque_insere_inicio(Deque *d, int valor) {
+    if (d-&gt;n == CAPACIDADE) return false;
+    d-&gt;inicio = anterior(d-&gt;inicio); // o início recua uma gaveta
+    d-&gt;itens[d-&gt;inicio] = valor;
+    d-&gt;n++;
+    return true;
+}
+
+bool deque_retira_fim(Deque *d, int *valor) {
+    if (d-&gt;n == 0) return false;
+    *valor = d-&gt;itens[(d-&gt;inicio + d-&gt;n - 1) % CAPACIDADE]; // o último ocupado
+    d-&gt;n--;
+    return true;
+}</code></pre><p>O <code>static</code> numa função tira o nome da ligação externa: a função fica privada do arquivo (KERNIGHAN; RITCHIE, 1989). Um deque encadeado pede a lista dupla do assunto 0079: retirar do fim exige que o último nó conheça o penúltimo.</p>
+</section>
+<section style="--c:var(--purple)"><div class="rot"><i>T</i>Termos</div>
+<dl class="termos"><dt>deque</dt><dd>fila dupla: inserir e retirar nas duas pontas, todas em O(1). <span class="evite">Evite: "fila de prioridade" (é outra estrutura)</span></dd><dt><code>deque_insere_inicio</code></dt><dd>o <code>inicio</code> recua uma gaveta e o valor entra ali.</dd><dt><code>deque_retira_fim</code></dt><dd>lê o último ocupado e diminui <code>n</code>.</dd><dt><code>static</code> em função</dt><dd>torna a função privada do arquivo, fora da ligação externa.</dd><dt>resto de negativo</dt><dd>em C, <code>-1 % 8</code> vale <code>-1</code>, não 7.</dd></dl></section>
+<section style="--c:var(--amber)"><div class="rot"><i>?</i>Confira</div>
+<div class="check"><p>1. Num deque circular de 8 gavetas com <code>inicio = 0</code>, o que dá errado em <code>(inicio - 1) % 8</code>?</p>
+<button>Dá 7, certo</button>
+<button data-certo>Dá -1 e cai fora do vetor</button>
+<button>Dá 1</button>
+<div class="porque">Em C, <code>-1 % 8</code> vale <code>-1</code>. A conta certa é <code>(inicio - 1 + 8) % 8</code>, que dá 7.</div></div>
+<div class="check"><p>2. Quais operações do deque o fazem se comportar como pilha?</p>
+<button data-certo>Inserir e retirar no fim</button>
+<button>Inserir no fim e retirar no início</button>
+<button>Inserir no início e retirar no fim</button>
+<div class="porque">Tudo na mesma ponta: o último a entrar é o primeiro a sair.</div></div>
+<div class="check"><p>3. Por que o deque encadeado pede uma lista dupla?</p>
+<button data-certo>O último nó precisa conhecer o penúltimo para retirar do fim</button>
+<button>Para gastar menos memória</button>
+<button>Porque lista simples não tem <code>NULL</code></button>
+<div class="porque">Na lista simples, achar o penúltimo custa O(n).</div></div>
+<div class="check"><p>4. Qual é a ordem do deque depois de inserir 5, 8 e 3 no fim e 11 no início?</p>
+<button>5 8 3 11</button>
+<button data-certo>11 5 8 3</button>
+<button>3 8 5 11</button>
+<div class="porque">A 11 entrou pela frente, e as outras ficaram na ordem de chegada.</div></div>
+</section>
+<section style="--c:var(--sandc)"><div class="rot"><i>F</i>Fontes</div>
+<ul class="fontes"><li class="proxima">CELES, W.; RANGEL, J. L. Apostila de estruturas de dados. PUC-Rio, 2002.</li><li>TENENBAUM, A. M.; LANGSAM, Y.; AUGENSTEIN, M. J. Estruturas de dados usando C. Makron Books, 1995, cap. 4.</li><li>KERNIGHAN, B. W.; RITCHIE, D. M. C: a linguagem de programação padrão ANSI. Campus, 1989.</li><li>CPPREFERENCE. Arithmetic operators. Disponível em: https://en.cppreference.com/w/c/language/operator_arithmetic.</li></ul></section>
+</main>
+<script src="aula.js"></script>
+</body>
+</html>
