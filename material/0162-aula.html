@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>0162 · Matriz esparsa · Aula</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Oxanium:wght@600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="aula.css">
+</head>
+<body>
+<main>
+<nav class="volta"><a href="../index.html#conteudo/25-estruturas-extras#0162--matriz-esparsa">← Assunto 0162 no guia</a></nav>
+<h1>Matriz esparsa: não guarde os zeros</h1>
+<p class="promessa">Você vai saber guardar uma tabela quase vazia numa lista por linha e dizer quando isso compensa.</p>
+
+<figure><svg viewBox="0 0 720 130" role="img" aria-label="Mapa: milhões de notas, matriz quase toda zero, zero não se guarda, lista por linha, memória pequena"><defs><marker id="m-out-1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--out)"/></marker><marker id="m-back-1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--back)"/></marker><marker id="m-err-1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--err)"/></marker><marker id="m-ink-1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker><marker id="m-ok-1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--ok)"/></marker></defs><rect x="10" y="40" width="100" height="50" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="60.0" y="62" text-anchor="middle">1 milhão de</text><text x="60.0" y="78" text-anchor="middle">clientes, 50 mil filmes</text><line x1="110" y1="65" x2="140" y2="65" stroke="var(--out)" stroke-width="2" marker-end="url(#m-out-1)"/><rect x="140" y="40" width="100" height="50" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="190.0" y="62" text-anchor="middle">Quase tudo</text><text x="190.0" y="78" text-anchor="middle">é zero</text><line x1="240" y1="65" x2="270" y2="65" stroke="var(--out)" stroke-width="2" marker-end="url(#m-out-1)"/><rect x="270" y="40" width="170" height="50" rx="4" fill="var(--subtle)" stroke="var(--out)" stroke-width="3"/><text x="355.0" y="62" text-anchor="middle">Zero não se guarda:</text><text x="355.0" y="78" text-anchor="middle">lista por linha</text><line x1="440" y1="65" x2="470" y2="65" stroke="var(--out)" stroke-width="2" marker-end="url(#m-out-1)"/><rect x="470" y="40" width="110" height="50" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="525.0" y="62" text-anchor="middle">Só células</text><text x="525.0" y="78" text-anchor="middle">com valor</text><line x1="580" y1="65" x2="610" y2="65" stroke="var(--back)" stroke-width="2" marker-end="url(#m-back-1)"/><rect x="610" y="40" width="100" height="50" rx="4" fill="var(--sand-bg)" stroke="var(--sand-line)" stroke-width="1.2"/><text x="660.0" y="62" text-anchor="middle">320 MB, não</text><text x="660.0" y="78" text-anchor="middle">200 GB</text></svg></figure>
+
+<section style="--c:var(--blue)"><div class="rot"><i>1</i>Cenário</div><h2>Notas de um streaming</h2>
+<p>Um serviço de streaming guarda a nota, de 1 a 5, que cada cliente deu a cada filme. São 1 milhão de clientes e 50 mil filmes. Cada cliente avalia uns 20 filmes.</p>
+</section>
+
+<section style="--c:var(--amber)"><div class="rot"><i>2</i>O que quebra</div><h2>A matriz cheia é quase só zero</h2>
+<p>Numa matriz <code>int</code> cheia, são 5 × 10¹⁰ posições de 4 bytes: 200 GB. Mas há só uns 2 × 10⁷ valores, e mais de 99,9% das posições guardam 0. Para ver isso em pequeno, pense numa locadora com 4 clientes e 8 filmes. A matriz tem 32 posições, e 6 notas chegam: Ana deu 4 ao filme 1 e 5 ao filme 6, Bruno deu 2 ao filme 3, e Davi deu 5, 4 e 1 aos filmes 0, 3 e 7. Bruno apaga a dele. Sobram 5 valores e 27 zeros.</p><figure><svg viewBox="0 0 720 190" role="img" aria-label="Matriz 4 por 8 da locadora: 5 notas e 27 zeros guardados"><defs><marker id="m-out-2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--out)"/></marker><marker id="m-back-2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--back)"/></marker><marker id="m-err-2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--err)"/></marker><marker id="m-ink-2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker><marker id="m-ok-2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--ok)"/></marker></defs><text x="30" y="45" text-anchor="end" fill="var(--muted)">Ana</text><text x="30" y="81" text-anchor="end" fill="var(--muted)">Bruno</text><text x="30" y="117" text-anchor="end" fill="var(--muted)">Carla</text><text x="30" y="153" text-anchor="end" fill="var(--muted)">Davi</text><rect x="40" y="30" width="40" height="30" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="60.0" y="50" text-anchor="middle" class="mono">0</text><rect x="84" y="30" width="40" height="30" rx="4" fill="var(--ok-bg)" stroke="var(--ok)" stroke-width="1.2"/><text x="104.0" y="50" text-anchor="middle" class="mono">4</text><rect x="128" y="30" width="40" height="30" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="148.0" y="50" text-anchor="middle" class="mono">0</text><rect x="172" y="30" width="40" height="30" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="192.0" y="50" text-anchor="middle" class="mono">0</text><rect x="216" y="30" width="40" height="30" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="236.0" y="50" text-anchor="middle" class="mono">0</text><rect x="260" y="30" width="40" height="30" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="280.0" y="50" text-anchor="middle" class="mono">0</text><rect x="304" y="30" width="40" height="30" rx="4" fill="var(--ok-bg)" stroke="var(--ok)" stroke-width="1.2"/><text x="324.0" y="50" text-anchor="middle" class="mono">5</text><rect x="348" y="30" width="40" height="30" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="368.0" y="50" text-anchor="middle" class="mono">0</text><rect x="40" y="66" width="40" height="30" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="60.0" y="86" text-anchor="middle" class="mono">0</text><rect x="84" y="66" width="40" height="30" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="104.0" y="86" text-anchor="middle" class="mono">0</text><rect x="128" y="66" width="40" height="30" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="148.0" y="86" text-anchor="middle" class="mono">0</text><rect x="172" y="66" width="40" height="30" rx="4" fill="var(--ok-bg)" stroke="var(--ok)" stroke-width="1.2"/><text x="192.0" y="86" text-anchor="middle" class="mono">2</text><rect x="216" y="66" width="40" height="30" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="236.0" y="86" text-anchor="middle" class="mono">0</text><rect x="260" y="66" width="40" height="30" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="280.0" y="86" text-anchor="middle" class="mono">0</text><rect x="304" y="66" width="40" height="30" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="324.0" y="86" text-anchor="middle" class="mono">0</text><rect x="348" y="66" width="40" height="30" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="368.0" y="86" text-anchor="middle" class="mono">0</text><rect x="40" y="102" width="40" height="30" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="60.0" y="122" text-anchor="middle" class="mono">0</text><rect x="84" y="102" width="40" height="30" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="104.0" y="122" text-anchor="middle" class="mono">0</text><rect x="128" y="102" width="40" height="30" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="148.0" y="122" text-anchor="middle" class="mono">0</text><rect x="172" y="102" width="40" height="30" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="192.0" y="122" text-anchor="middle" class="mono">0</text><rect x="216" y="102" width="40" height="30" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="236.0" y="122" text-anchor="middle" class="mono">0</text><rect x="260" y="102" width="40" height="30" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="280.0" y="122" text-anchor="middle" class="mono">0</text><rect x="304" y="102" width="40" height="30" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="324.0" y="122" text-anchor="middle" class="mono">0</text><rect x="348" y="102" width="40" height="30" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="368.0" y="122" text-anchor="middle" class="mono">0</text><rect x="40" y="138" width="40" height="30" rx="4" fill="var(--ok-bg)" stroke="var(--ok)" stroke-width="1.2"/><text x="60.0" y="158" text-anchor="middle" class="mono">5</text><rect x="84" y="138" width="40" height="30" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="104.0" y="158" text-anchor="middle" class="mono">0</text><rect x="128" y="138" width="40" height="30" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="148.0" y="158" text-anchor="middle" class="mono">0</text><rect x="172" y="138" width="40" height="30" rx="4" fill="var(--ok-bg)" stroke="var(--ok)" stroke-width="1.2"/><text x="192.0" y="158" text-anchor="middle" class="mono">4</text><rect x="216" y="138" width="40" height="30" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="236.0" y="158" text-anchor="middle" class="mono">0</text><rect x="260" y="138" width="40" height="30" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="280.0" y="158" text-anchor="middle" class="mono">0</text><rect x="304" y="138" width="40" height="30" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="324.0" y="158" text-anchor="middle" class="mono">0</text><rect x="348" y="138" width="40" height="30" rx="4" fill="var(--ok-bg)" stroke="var(--ok)" stroke-width="1.2"/><text x="368.0" y="158" text-anchor="middle" class="mono">1</text><text x="560" y="70" text-anchor="middle">27 de 32 posições</text><text x="560" y="92" text-anchor="middle">guardam 0</text><text x="360" y="185" text-anchor="middle" fill="var(--err)">a matriz cheia gasta memória com cada zero</text></svg></figure>
+</section>
+
+<section style="--c:var(--purple)"><div class="rot"><i>3</i>Por que quebra</div><h2>A matriz cobra por posição, não por dado</h2>
+<p>A matriz cheia reserva uma posição para cada par cliente-filme possível, tenha ele nota ou não. O custo depende do tamanho da tabela, e não de quantos dados existem. Quase toda a memória vai para zeros.</p>
+</section>
+
+<section style="--c:var(--green)"><div class="rot"><i>4</i>O nome</div><h2>Matriz esparsa e a regra do zero</h2>
+<p>Uma matriz quase toda de zeros é uma <b>matriz esparsa</b>. A regra para guardá-la é uma só: <b>zero não se guarda</b>. Só as posições com valor diferente de zero ocupam memória, e qualquer posição não guardada vale 0 (SZWARCFITER; MARKENZON, 2010). Um jeito é o vetor de <b>triplas</b> <code>(linha, coluna, valor)</code>, bom para gravar em arquivo ou para matriz que não muda (CELES; CERQUEIRA; RANGEL, 2004). Para matriz que muda, usa-se a <b>lista por linha</b>: um vetor de ponteiros, um por linha, cada um para uma lista encadeada de <b>células</b> em ordem de coluna.</p>
+<div class="chave"><b>Ideia-chave:</b> ler <code>m[i][j]</code> é andar pela lista da linha <code>i</code> até achar a coluna <code>j</code> ou passar dela. O custo é o número de células da linha, e não o tamanho da matriz.</div>
+</section>
+
+<section style="--c:var(--teal)"><div class="rot"><i>5</i>Como se resolve</div><h2>Gravar tem quatro casos</h2>
+<p>Gravar <code>m[i][j] = v</code> é uma inserção ordenada na lista da linha (assunto 0078). Cada peça remove um problema: a lista elimina a memória dos zeros, e o teste de "valor 0" mantém o "zero não se guarda". Há quatro casos (FEOFILOFF, 2009): a célula existe e <code>v != 0</code>, troca o valor; existe e <code>v == 0</code>, remove a célula; não existe e <code>v == 0</code>, não faz nada; não existe e <code>v != 0</code>, cria uma célula. Cada <code>Celula</code> tem 16 bytes em 64 bits, 4 vezes a posição da matriz cheia. Por isso a lista só ganha quando menos de 1/4 das posições têm valor. No streaming, 2 × 10⁷ células de 16 bytes dão uns 320 MB.</p><figure><svg viewBox="0 0 720 200" role="img" aria-label="Lista por linha da locadora: Ana com 2 células, Bruno e Carla vazias, Davi com 3"><defs><marker id="m-out-3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--out)"/></marker><marker id="m-back-3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--back)"/></marker><marker id="m-err-3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--err)"/></marker><marker id="m-ink-3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker><marker id="m-ok-3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--ok)"/></marker></defs><text x="30" y="44" text-anchor="end" fill="var(--muted)">linha 0</text><text x="30" y="88" text-anchor="end" fill="var(--muted)">linha 1</text><text x="30" y="132" text-anchor="end" fill="var(--muted)">linha 2</text><text x="30" y="176" text-anchor="end" fill="var(--muted)">linha 3</text><rect x="40" y="28" width="50" height="32" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="65.0" y="48" text-anchor="middle" class="mono">[0]</text><rect x="40" y="72" width="50" height="32" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="65.0" y="92" text-anchor="middle" class="mono">[1]</text><rect x="40" y="116" width="50" height="32" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="65.0" y="136" text-anchor="middle" class="mono">[2]</text><rect x="40" y="160" width="50" height="32" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="65.0" y="180" text-anchor="middle" class="mono">[3]</text><line x1="90" y1="44" x2="140" y2="44" stroke="var(--out)" stroke-width="2" marker-end="url(#m-out-3)"/><rect x="140" y="28" width="100" height="32" rx="4" fill="var(--ok-bg)" stroke="var(--ok)" stroke-width="1.2"/><text x="190.0" y="48" text-anchor="middle" class="mono">col 1 | 4</text><line x1="240" y1="44" x2="280" y2="44" stroke="var(--out)" stroke-width="2" marker-end="url(#m-out-3)"/><rect x="280" y="28" width="100" height="32" rx="4" fill="var(--ok-bg)" stroke="var(--ok)" stroke-width="1.2"/><text x="330.0" y="48" text-anchor="middle" class="mono">col 6 | 5</text><rect x="140" y="72" width="100" height="32" rx="4" fill="var(--sand-bg)" stroke="var(--sand-line)" stroke-width="1.2"/><text x="190.0" y="92" text-anchor="middle" class="mono">NULL</text><line x1="90" y1="88" x2="140" y2="88" stroke="var(--out)" stroke-width="2" marker-end="url(#m-out-3)"/><rect x="140" y="116" width="100" height="32" rx="4" fill="var(--sand-bg)" stroke="var(--sand-line)" stroke-width="1.2"/><text x="190.0" y="136" text-anchor="middle" class="mono">NULL</text><line x1="90" y1="132" x2="140" y2="132" stroke="var(--out)" stroke-width="2" marker-end="url(#m-out-3)"/><line x1="90" y1="176" x2="140" y2="176" stroke="var(--out)" stroke-width="2" marker-end="url(#m-out-3)"/><rect x="140" y="160" width="100" height="32" rx="4" fill="var(--ok-bg)" stroke="var(--ok)" stroke-width="1.2"/><text x="190.0" y="180" text-anchor="middle" class="mono">col 0 | 5</text><line x1="240" y1="176" x2="280" y2="176" stroke="var(--out)" stroke-width="2" marker-end="url(#m-out-3)"/><rect x="280" y="160" width="100" height="32" rx="4" fill="var(--ok-bg)" stroke="var(--ok)" stroke-width="1.2"/><text x="330.0" y="180" text-anchor="middle" class="mono">col 3 | 4</text><line x1="380" y1="176" x2="420" y2="176" stroke="var(--out)" stroke-width="2" marker-end="url(#m-out-3)"/><rect x="420" y="160" width="100" height="32" rx="4" fill="var(--ok-bg)" stroke="var(--ok)" stroke-width="1.2"/><text x="470.0" y="180" text-anchor="middle" class="mono">col 7 | 1</text><text x="620" y="60" text-anchor="middle" fill="var(--muted)">Bruno apagou</text><text x="620" y="80" text-anchor="middle" fill="var(--muted)">a nota 2</text></svg></figure><pre>#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+
+typedef struct Celula { int col, valor; struct Celula *prox; } Celula;
+
+#define LINHAS 4
+
+static Celula *linha[LINHAS];
+static int nao_zeros;
+
+static int le(int i, int j) {
+    for (Celula *p = linha[i]; p != NULL &amp;&amp; p-&gt;col &lt;= j; p = p-&gt;prox)
+        if (p-&gt;col == j) return p-&gt;valor;
+    return 0; // não guardado vale 0
+}
+
+static void grava(int i, int j, int v) {
+    Celula *ant = NULL, *p = linha[i];
+    while (p != NULL &amp;&amp; p-&gt;col &lt; j) { ant = p; p = p-&gt;prox; }
+    if (p != NULL &amp;&amp; p-&gt;col == j) {            // a célula existe
+        if (v != 0) { p-&gt;valor = v; return; }  // caso 1: troca
+        if (ant != NULL) ant-&gt;prox = p-&gt;prox;  // caso 2: remove
+        else linha[i] = p-&gt;prox;
+        free(p);
+        nao_zeros--;
+        return;
+    }
+    if (v == 0) return;                        // caso 3: já vale 0
+    Celula *c = malloc(sizeof *c);             // caso 4: cria
+    if (c == NULL) exit(1);
+    c-&gt;col = j; c-&gt;valor = v; c-&gt;prox = p;
+    if (ant != NULL) ant-&gt;prox = c; else linha[i] = c;
+    nao_zeros++;
+}
+
+int main(void) {
+    grava(0, 6, 5); grava(0, 1, 4); grava(1, 3, 2);
+    grava(3, 7, 1); grava(3, 0, 5); grava(3, 3, 4);
+    grava(1, 3, 0);                            // Bruno apaga a nota
+    printf(&quot;Davi deu %d ao filme 3\n&quot;, le(3, 3));
+    printf(&quot;Carla deu %d ao filme 5\n&quot;, le(2, 5));
+    printf(&quot;Notas guardadas: %d de 32\n&quot;, nao_zeros);
+    for (int i = 0; i &lt; LINHAS; i++)
+        while (linha[i] != NULL) { Celula *p = linha[i]; linha[i] = p-&gt;prox; free(p); }
+    return 0;
+}</pre>
+</section>
+
+<section style="--c:var(--purple)"><div class="rot"><i>T</i>Termos</div>
+<dl class="termos"><dt>matriz esparsa</dt><dd>matriz em que quase todas as posições valem 0.</dd>
+<dt>tripla</dt><dd><code>(linha, coluna, valor)</code>: um valor diferente de zero com a posição dele.</dd>
+<dt>lista por linha</dt><dd>vetor de ponteiros, um por linha, cada um para a lista de células daquela linha em ordem de coluna.</dd>
+<dt>célula</dt><dd>nó da lista: guarda a coluna, o valor e o ponteiro para a próxima célula da linha.</dd>
+<dt>"zero não se guarda"</dt><dd>regra: só valores diferentes de zero ocupam memória; o resto vale 0.</dd>
+<dt>inserção ordenada</dt><dd>colocar a célula no lugar certo da lista, para manter a ordem de coluna.</dd>
+</dl></section>
+
+<section style="--c:var(--amber)"><div class="rot"><i>?</i>Confira</div>
+<div class="check"><p>1. Uma matriz <code>int</code> de 5000 × 5000 tem 10.000 valores diferentes de zero. Quantos bytes ocupa cheia e quantos ocupam as células (16 bytes cada)?</p>
+<button data-certo>100.000.000 e 160.000</button><button>100.000.000 e 10.000</button><button>25.000.000 e 160.000</button>
+<div class="porque">Cheia: 25.000.000 posições × 4 bytes = 100.000.000 (100 MB). Células: 10.000 × 16 = 160.000 bytes, mais o vetor de 5000 ponteiros. A lista compensa muito.</div></div>
+<div class="check"><p>2. A linha 2 tem células nas colunas 1 e 4. O que faz <code>grava(2, 4, 0)</code>?</p>
+<button>troca o valor da coluna 4 por 0</button><button data-certo>remove a célula da coluna 4; a linha fica só com a coluna 1</button><button>cria uma célula com valor 0</button>
+<div class="porque">A célula existe e o valor novo é 0, então ela sai da lista e é liberada. Guardar um 0 quebraria a regra "zero não se guarda" e o contador <code>nao_zeros</code>.</div></div>
+<div class="check"><p>3. Uma matriz 200 × 200 tem 12.000 valores diferentes de zero. A lista por linha economiza memória?</p>
+<button>sim, é sempre menor</button><button data-certo>não: a cheia ocupa 160.000 bytes e as células, 192.000</button><button>sim, porque 12.000 é menor que 40.000</button>
+<div class="porque">A lista só ganha quando menos de 1/4 das posições têm valor. Aqui são 12.000 de 40.000, ou 30%, e cada célula custa 4 vezes uma posição.</div></div>
+<div class="check"><p>4. Como se lê <code>m[2][5]</code> quando a linha 2 tem células nas colunas 1 e 4?</p>
+<button>o programa acha a coluna 5 depois da 4</button><button data-certo>o programa passa da coluna 4, não acha a 5 e devolve 0</button><button>o programa dá erro, porque a coluna não existe</button>
+<div class="porque">As células estão em ordem de coluna. A lista acaba sem a coluna 5, e o valor não guardado vale 0.</div></div>
+</section>
+
+<section style="--c:var(--sandc)"><div class="rot"><i>F</i>Fontes</div>
+<ul class="fontes"><li class="proxima">SZWARCFITER; MARKENZON, 2010.</li><li>CELES; CERQUEIRA; RANGEL, 2004.</li><li>FEOFILOFF, 2009.</li></ul></section>
+</main>
+<script src="aula.js"></script>
+</body>
+</html>
