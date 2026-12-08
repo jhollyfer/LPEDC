@@ -9,6 +9,10 @@ Três simulados originais de 20 questões, no formato das provas recentes do PPG
 - **Peso dos temas**: segue [o que caiu de 2016 a 2026](PPGI.md#o-que-caiu-de-2016-a-2026).
 - **Tempo**: 3 minutos por questão, 1 hora por simulado. Pontuação e nota mínima no
   [resumo do edital](PPGI.md#o-que-o-edital-pede).
+- **Como conferir a sua resposta** (a correção do `/quiz`): não basta acertar a letra. Diga **o
+  quê** (a resposta), **por quê** (a regra ou a conta que leva a ela), a **alternativa** (por que a
+  letra mais tentadora está errada) e o **custo** (quando aquilo deixa de valer). Se faltar uma das
+  quatro partes, releia o assunto indicado.
 - **Gabarito**: no fim do arquivo, com o porquê e a coluna **Estude**, que leva ao assunto.
 
 ## 2. Exemplos de uso

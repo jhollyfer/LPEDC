@@ -201,6 +201,74 @@ Marque cada bloco quando fechar o treino dele (questões dos módulos e provas e
 - [ ] **Bloco 7 · Grafos**: questões dos módulos 16, 23 e 29; as questões de grafo de 2022 e 2023.
 - [ ] **Bloco 8 · Técnicas de projeto e NP (o que o cursinho acrescenta)**: questões dos módulos 20, 21 e 29. Como esse bloco está no cursinho e fora do edital, só entre nele depois dos blocos 1 a 7.
 
+### Confira
+
+Uma pergunta por bloco. Responda antes de abrir: se errar, volte ao bloco.
+
+1. Bloco 1. `int v[5]; v[5] = 1;` compila. O que acontece ao rodar?
+
+<details><summary>Resposta</summary>
+
+Comportamento indefinido: os índices vão de 0 a 4, e `v[5]` escreve fora do vetor. Pode não dar erro visível, pode estragar outra variável ou derrubar o programa. O AddressSanitizer acusa.
+
+</details>
+
+2. Bloco 2. Um laço `for (i = 0; i < n; i++)` com outro dentro, `for (j = i; j < n; j++)`. Qual é a ordem do custo?
+
+<details><summary>Resposta</summary>
+
+O(n²). O laço de dentro roda n, n - 1, ..., 1 vezes, e a soma é n(n + 1)/2.
+
+</details>
+
+3. Bloco 3. Uma fila circular num vetor de 8 posições tem `inicio = 6` e 3 elementos. Em que índice entra o próximo?
+
+<details><summary>Resposta</summary>
+
+No índice 1, porque (6 + 3) % 8 = 1. O fim da fila dá a volta no vetor.
+
+</details>
+
+4. Bloco 4. Quantas comparações de chave, no máximo, a busca binária faz num vetor ordenado de 1024 elementos?
+
+<details><summary>Resposta</summary>
+
+Faz 11, com uma comparação de chave por volta. Cada volta corta o trecho ao meio: 1024, 512, ..., 1 são 11 tamanhos.
+
+</details>
+
+5. Bloco 5. As chaves 1, 2, 3, 4, 5, 6, 7 entram nessa ordem numa BST sem balanceamento. Qual é a altura, e quanto custa buscar o 7?
+
+<details><summary>Resposta</summary>
+
+A altura é 6 arestas: a árvore vira uma lista inclinada para a direita. Buscar o 7 passa pelos 7 nós, O(n). Uma AVL ou rubro-negra manteria a altura em O(log n).
+
+</details>
+
+6. Bloco 6. Com `h(k) = k % 10` e sondagem linear, as chaves 12, 22 e 32 entram nessa ordem. Onde fica o 32?
+
+<details><summary>Resposta</summary>
+
+Na posição 4. O 12 ocupa a 2, o 22 colide e vai para a 3, o 32 colide na 2 e na 3 e para na 4.
+
+</details>
+
+7. Bloco 7. Num grafo sem pesos, você quer o caminho com menos arestas da origem até cada vértice. BFS ou DFS?
+
+<details><summary>Resposta</summary>
+
+BFS. Ela visita os vértices em camadas de distância 0, 1, 2..., então a primeira vez que alcança um vértice é pelo menor número de arestas. A DFS não garante isso.
+
+</details>
+
+8. Bloco 8. Moedas de 1, 3 e 4 e troco de 6. O guloso (maior moeda primeiro) acerta?
+
+<details><summary>Resposta</summary>
+
+Não. O guloso dá 4 + 1 + 1, três moedas; o ótimo é 3 + 3, duas. Para esse conjunto de moedas a escolha gulosa não é segura, e a programação dinâmica resolve.
+
+</details>
+
 ### Fechamento
 
 1. Refaça os `[!WARNING]` dos assuntos que mais caem: 0090, 0095, 0099, 0101, 0102 e 0106.

@@ -14,15 +14,23 @@ NP-completos, sempre no nível que a prova cobra.
 ## Como usar este guia
 
 O guia tem módulos, e cada módulo tem **assuntos** com número fixo (`0005 · printf`). Todo assunto
-tem três partes, sempre nesta ordem:
+tem quatro partes, sempre nesta ordem:
 
 1. **Conceito**: a explicação completa em linguagem simples, com a fonte de cada definição.
 2. **Exemplo**: um caso do dia a dia com desenho, fluxograma e um programa que compila sozinho.
    Rode, mude um valor e rode de novo. Outros programas prontos do assunto ficam em `material/`.
-3. **Exercícios**: do ★☆☆ (aquecimento) ao ★★★ (desafio). Cada um é um arquivo em `material/` com
+3. **Confira**: três perguntas que aplicam a ideia num caso novo, com a resposta escondida.
+   Responda antes de abrir; se errar, volte ao conceito.
+4. **Exercícios**: do ★☆☆ (aquecimento) ao ★★★ (desafio). Cada um é um arquivo em `material/` com
    o esqueleto e as dicas; resolva sem olhar a resposta, que fica em `_respostas/`.
 
 No fim de cada módulo vêm a lista do módulo, os desafios e as questões reais de prova com gabarito.
+Cada assunto tem também uma **aula visual** (`material/NNNN-aula.html`, link no começo do
+assunto): um mapa de onde o conceito vive, a escada do problema até a solução com desenhos, os
+termos e perguntas com resposta num clique. Quem usa o Claude Code no repositório tem duas skills:
+`/lesson NNNN` (refaz a aula de um assunto) e `/quiz NNNN` (quiz socrático, uma pergunta por vez,
+com nota no quê, no porquê, na alternativa e no custo).
+
 A ordem do sumário é a ordem de estudo: os módulos com ★ são bônus e entram no ponto em que ajudam.
 
 ## Sumário

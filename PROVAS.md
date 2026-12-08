@@ -19,6 +19,10 @@ As 17 provas de conhecimento de 2016 a 2026, resolvidas questão por questão. O
   - **Assuntos**: o link leva ao módulo em que aquilo se estuda;
   - **Por quê**: a justificativa em uma ou duas frases. Questões de código e simulação foram
     conferidas rodando o programa.
+- **Como conferir a sua resposta** (a correção do `/quiz`): não basta acertar a letra. Diga **o
+  quê** (a resposta), **por quê** (a regra ou a conta que leva a ela), a **alternativa** (por que a
+  letra mais tentadora está errada) e o **custo** (quando aquilo deixa de valer). Se faltar uma das
+  quatro partes, releia o assunto indicado.
 - O resumo do que mais cai está em [`PPGI.md`](PPGI.md#o-que-caiu-de-2016-a-2026).
 
 ## 2. Exemplos de uso

@@ -13,6 +13,9 @@ Mudanças do LPEDC que quem estuda percebe. Formato
 - **Aula visual** em HTML para cada um dos 189 assuntos (`material/NNNN-aula.html`): mapa do
   conceito, a escada do problema até a solução com desenhos, termos, perguntas com resposta num
   clique e fontes. O link está no começo de cada assunto.
+- Confira na `TRILHA.md` (uma pergunta por bloco) e no `PPGI.md`; `PROVAS.md` e `SIMULADOS.md`
+  explicam como conferir a resposta em quatro partes (o quê, por quê, alternativa, custo); o README
+  mostra as quatro partes do assunto, a aula visual e as skills `/lesson` e `/quiz`.
 - Mapas da arquitetura do curso em `docs/ARCHITECTURE.md` e no README.
 - Aula do painel do quiz com **O problema** (o cenário e o que quebra, antes do nome), **Termos**
   (uma linha por termo) e **Confira**.

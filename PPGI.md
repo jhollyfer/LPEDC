@@ -264,6 +264,32 @@ da metade das questões.
 Outras datas: homologação preliminar em 18/11, local da prova em 24/11 e gabarito preliminar no
 dia da prova. Leve caneta azul ou preta e documento com foto. Ninguém entra depois do horário.
 
+### Confira
+
+1. A questão traz um trecho em Python que usa uma lista com `append`. Onde você estuda isso no curso?
+
+<details><summary>Resposta</summary>
+
+No assunto de C com a mesma ideia, que a coluna **Assuntos** do [`PROVAS.md`](PROVAS.md) aponta. A prova cobra a estrutura (aqui, inserir no fim de uma sequência), não a sintaxe do Python.
+
+</details>
+
+2. Uma questão de afirmações traz I, II e III, e você tem certeza de que a II é falsa. O que fazer antes de julgar as outras?
+
+<details><summary>Resposta</summary>
+
+Elimine todas as alternativas que incluem a II. Muitas vezes sobra uma só, e o tempo vai para a questão seguinte.
+
+</details>
+
+3. Faltam duas semanas para a prova. Em que ordem você estuda?
+
+<details><summary>Resposta</summary>
+
+Na ordem da [`TRILHA.md`](TRILHA.md), que respeita as dependências, dando mais tempo ao que mais caiu (seção [O que caiu de 2016 a 2026](#o-que-caiu-de-2016-a-2026)). Feche cada bloco com o Confira e uma prova antiga.
+
+</details>
+
 ## Para ler mais
 
 - CORMEN, T. H.; LEISERSON, C. E.; RIVEST, R. L.; STEIN, C. *Algoritmos: teoria e prática*. 4. ed. Rio de Janeiro: GEN LTC, 2024.
