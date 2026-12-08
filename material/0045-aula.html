@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>0045 · Ponteiros · Aula</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Oxanium:wght@600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="aula.css">
+</head>
+<body>
+<main>
+<nav class="volta"><a href="../index.html#conteudo/06-ponteiros#0045--ponteiros">← Assunto 0045 no guia</a></nav>
+<h1>Ponteiro: variável que guarda um endereço</h1>
+<p class="promessa">Você vai declarar um ponteiro, apontá-lo para uma variável e mudar o valor dela por meio dele.</p>
+<figure><svg viewBox="0 0 720 150" role="img" aria-label="Onde o ponteiro vive: cartao guarda o endereço de pontos, e *cartao chega ao valor"><defs><marker id="aout" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--out)"/></marker><marker id="aback" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--back)"/></marker><marker id="aerr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--err)"/></marker></defs><rect x="20" y="45" width="120" height="60" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="80.0" y="72.0" text-anchor="middle" fill="var(--ink)">pontos</text><text x="80.0" y="89.0" text-anchor="middle" fill="var(--muted)" font-size="12" class="mono">120</text><line x1="140" y1="75" x2="175" y2="75" stroke="var(--out)" stroke-width="2" marker-end="url(#aout)"/><text x="157.5" y="69.0" text-anchor="middle" fill="var(--muted)" font-size="12" class="mono">&amp;</text><rect x="175" y="40" width="150" height="70" rx="4" fill="var(--subtle)" stroke="var(--out)" stroke-width="3"/><text x="250.0" y="72.0" text-anchor="middle" fill="var(--ink)" font-weight="600">cartao</text><text x="250.0" y="89.0" text-anchor="middle" fill="var(--muted)" font-size="12" class="mono">int *</text><line x1="325" y1="75" x2="360" y2="75" stroke="var(--out)" stroke-width="2" marker-end="url(#aout)"/><text x="342.5" y="69.0" text-anchor="middle" fill="var(--muted)" font-size="12" class="mono">*</text><rect x="360" y="45" width="120" height="60" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="420.0" y="72.0" text-anchor="middle" fill="var(--ink)">valor</text><text x="420.0" y="89.0" text-anchor="middle" fill="var(--muted)" font-size="12" class="mono">no endereço</text><line x1="480" y1="75" x2="515" y2="75" stroke="var(--back)" stroke-width="2" marker-end="url(#aback)"/><rect x="515" y="45" width="185" height="60" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="607.5" y="80.0" text-anchor="middle" fill="var(--ink)">compra: +30</text></svg></figure>
+<section style="--c:var(--blue)"><div class="rot"><i>1</i>Cenário</div><h2>O entregador e o endereço</h2>
+<p>O entregador do app de comida não carrega a sua casa no celular. Carrega o endereço. Com ele, chega à porta e entrega o pedido.</p>
+</section>
+<section style="--c:var(--amber)"><div class="rot"><i>2</i>O que quebra</div><h2>A compra que não muda os pontos</h2>
+<p>No caixa da farmácia, o cliente tem <code>pontos = 120</code>. Você passa o valor para outra variável: <code>int cartao = pontos;</code>.</p><p>Passo 1: <code>cartao</code> recebe uma cópia, 120. Passo 2: a compra de R$ 30 soma 30 em <code>cartao</code>, que vira 150. Passo 3: <code>pontos</code> continua 120.</p><figure><svg viewBox="0 0 720 160" role="img" aria-label="Cópia de pontos: a compra soma 30 na cópia e pontos continua 120"><defs><marker id="aout" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--out)"/></marker><marker id="aback" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--back)"/></marker><marker id="aerr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--err)"/></marker></defs><rect x="20" y="20" width="200" height="60" rx="4" fill="var(--subtle)" stroke="var(--err)" stroke-width="3"/><text x="120.0" y="47.0" text-anchor="middle" fill="var(--ink)">pontos</text><text x="120.0" y="64.0" text-anchor="middle" fill="var(--muted)" font-size="12" class="mono">120</text><line x1="220" y1="50" x2="300" y2="50" stroke="var(--out)" stroke-width="2" marker-end="url(#aout)"/><text x="260.0" y="44.0" text-anchor="middle" fill="var(--muted)" font-size="12" class="mono">copia 120</text><rect x="300" y="20" width="200" height="60" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="400.0" y="47.0" text-anchor="middle" fill="var(--ink)">cartao</text><text x="400.0" y="64.0" text-anchor="middle" fill="var(--muted)" font-size="12" class="mono">120 → 150</text><text x="540" y="45" text-anchor="start" fill="var(--err)" font-size="13">pontos não mudou</text><text x="20" y="125" text-anchor="start" fill="var(--ink)" font-size="13" class="mono">int cartao = pontos;  cartao = cartao + 30;</text></svg></figure>
+</section>
+<section style="--c:var(--purple)"><div class="rot"><i>3</i>Por que quebra</div><h2>Uma cópia não é a variável</h2>
+<p>A cópia guarda o valor, não o lugar. Para mudar a variável original, o programa precisa do endereço dela, não do número que ela guarda (assunto 0029).</p>
+</section>
+<section style="--c:var(--green)"><div class="rot"><i>4</i>O nome</div><h2>Ponteiro, desreferência e NULL</h2>
+<p>O <b>ponteiro</b> é uma variável que guarda um endereço em vez de um valor comum; Ziviani usa o nome <b>apontador</b> (ZIVIANI, 2010). <code>int *cartao;</code> lê-se "cartao é um ponteiro para int", e o tipo diz quantos bytes ler no endereço (DEITEL; DEITEL, 2011, cap. 7). <b>Desreferenciar</b> é ir ao endereço guardado: <code>*cartao</code> (KERNIGHAN; RITCHIE, 1989, cap. 5). O <b><code>NULL</code></b> quer dizer "lugar nenhum". O <code>*</code> tem três usos: multiplicação, declaração e desreferência (BACKES, 2013, cap. 10).</p><div class="chave"><b>Ideia-chave:</b> <code>&amp;x</code> dá o endereço, o ponteiro o guarda, <code>*p</code> volta ao valor.</div>
+</section>
+<section style="--c:var(--teal)"><div class="rot"><i>5</i>Como se resolve</div><h2>&amp; para apontar, * para chegar</h2>
+<p>O <b><code>&amp;pontos</code></b> entrega o endereço ao ponteiro. O <b><code>*cartao</code></b> chega à variável original e escreve nela: a mudança vale em <code>pontos</code>. O <b>teste contra <code>NULL</code></b> evita derrubar o programa ao desreferenciar um ponteiro vazio (DEITEL; DEITEL, 2011, cap. 7).</p><pre>#include &lt;stdio.h&gt;
+
+int main(void) {
+    int pontos = 120;
+    int *cartao = NULL;        /* ainda não aponta para nada */
+    cartao = &amp;pontos;          /* guarda o endereço de pontos */
+    if (cartao != NULL) {
+        *cartao = *cartao + 30;   /* muda pontos por meio do ponteiro */
+    }
+    printf("%d\n", pontos);    /* 150 */
+    return 0;
+}</pre><figure><svg viewBox="0 0 720 170" role="img" aria-label="cartao guarda o endereço de pontos; *cartao = *cartao + 30 muda pontos"><defs><marker id="aout" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--out)"/></marker><marker id="aback" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--back)"/></marker><marker id="aerr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--err)"/></marker></defs><rect x="20" y="30" width="210" height="70" rx="4" fill="var(--subtle)" stroke="var(--out)" stroke-width="3"/><text x="125.0" y="62.0" text-anchor="middle" fill="var(--ink)" font-weight="600">cartao</text><text x="125.0" y="79.0" text-anchor="middle" fill="var(--muted)" font-size="12" class="mono">0x7f63…30</text><line x1="230" y1="65" x2="380" y2="65" stroke="var(--out)" stroke-width="2" marker-end="url(#aout)"/><text x="305.0" y="59.0" text-anchor="middle" fill="var(--muted)" font-size="12" class="mono">aponta para</text><rect x="380" y="30" width="200" height="70" rx="4" fill="var(--subtle)" stroke="var(--out)" stroke-width="3"/><text x="480.0" y="62.0" text-anchor="middle" fill="var(--ink)" font-weight="600">pontos</text><text x="480.0" y="79.0" text-anchor="middle" fill="var(--muted)" font-size="12" class="mono">120 → 150</text><text x="125" y="125" text-anchor="middle" fill="var(--muted)" font-size="12" class="mono">&amp;cartao = 0x7f63…40</text><text x="480" y="125" text-anchor="middle" fill="var(--muted)" font-size="12" class="mono">&amp;pontos = 0x7f63…30</text></svg></figure><p>Todo ponteiro para dado tem 8 bytes em 64 bits: o tipo muda a leitura, não o tamanho. Sem valor inicial, <code>int *p;</code> guarda lixo; inicialize com um endereço ou <code>NULL</code>. Em <code>int *a, b;</code> só <code>a</code> é ponteiro.</p>
+</section>
+
+<section style="--c:var(--purple)"><div class="rot"><i>T</i>Termos</div>
+<dl class="termos"><dt>ponteiro</dt><dd>variável que guarda um endereço. Também apontador. <span class="evite">Evite: "ponteiro" para o próprio endereço.</span></dd><dt>desreferenciar</dt><dd>ir ao endereço guardado no ponteiro e ler ou escrever ali, com <code>*</code>.</dd><dt><code>NULL</code></dt><dd>endereço especial que quer dizer "lugar nenhum"; desreferenciá-lo derruba o programa.</dd><dt><code>int *p</code></dt><dd>"p é um ponteiro para int".</dd><dt><i>segmentation fault</i></dt><dd>erro do sistema quando o programa acessa memória proibida.</dd></dl></section>
+
+<section style="--c:var(--amber)"><div class="rot"><i>?</i>Confira</div>
+<div class="check"><p>1. Quanto vale <code>x</code> depois de <code>int x = 5; int *p = &amp;x; *p = 9;</code>?</p>
+<button>5</button><button data-certo>9</button><button>o endereço de <code>x</code></button>
+<div class="porque">O <code>*p = 9;</code> vai ao endereço guardado em <code>p</code>, o de <code>x</code>, e escreve lá.</div></div>
+<div class="check"><p>2. Em <code>int *a, b;</code>, quais variáveis são ponteiros?</p>
+<button data-certo>só <code>a</code></button><button><code>a</code> e <code>b</code></button><button>nenhuma</button>
+<div class="porque">O <code>b</code> é um <code>int</code> comum. Para dois, <code>int *a, *b;</code>.</div></div>
+<div class="check"><p>3. O que acontece em <code>int *p = NULL; *p = 3;</code>?</p>
+<button><code>p</code> passa a apontar para 3</button><button data-certo><code>Segmentation fault</code></button><button>nada</button>
+<div class="porque">Desreferenciar <code>NULL</code> é proibido: o programa cai na hora.</div></div>
+<div class="check"><p>4. Em <code>*p = 5</code>, o <code>*</code> é...</p>
+<button>multiplicação</button><button>declaração de ponteiro</button><button data-certo>desreferência</button>
+<div class="porque">Na frente de um ponteiro já declarado, o <code>*</code> desreferencia.</div></div>
+</section>
+
+<section style="--c:var(--sandc)"><div class="rot"><i>F</i>Fontes</div>
+<ul class="fontes"><li class="proxima">DEITEL; DEITEL, 2011, cap. 7.</li><li>KERNIGHAN; RITCHIE, 1989, cap. 5.</li><li>BACKES, 2013, cap. 10.</li><li>ZIVIANI, 2010.</li></ul></section>
+</main>
+<script src="aula.js"></script>
+</body>
+</html>

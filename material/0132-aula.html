@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>0132 · Inversões e subvetor de soma máxima · Aula</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Oxanium:wght@600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="aula.css">
+</head>
+<body>
+<main>
+<nav class="volta"><a href="../index.html#conteudo/20-dc-e-gulosos#0132--inversões-e-subvetor-de-soma-máxima">← Assunto 0132 no guia</a></nav>
+<h1>Inversões e subvetor de soma máxima</h1>
+<p class="promessa">Você vai explicar como contar os pares fora de ordem em O(n log n) com o merge sort e como o mesmo molde acha o subvetor de soma máxima.</p>
+
+<figure><svg viewBox="0 0 720 110" role="img" aria-label="Mapa: rankings, inversão, dividir ao meio, contar três tipos, total"><defs><marker id="aO" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--out)"/></marker><marker id="aB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--back)"/></marker><marker id="aE" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--err)"/></marker><marker id="aM" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--muted)"/></marker></defs><rect x="2" y="30" width="118" height="48" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="61.0" y="50.5" text-anchor="middle" fill="var(--ink)">Dois</text><text x="61.0" y="66.5" text-anchor="middle" fill="var(--ink)">rankings</text><line x1="120" y1="54.0" x2="152" y2="54.0" stroke="var(--muted)" stroke-width="2" marker-end="url(#aM)"/><rect x="152" y="30" width="118" height="48" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="211.0" y="50.5" text-anchor="middle" fill="var(--ink)">Inversão:</text><text x="211.0" y="66.5" text-anchor="middle" fill="var(--ink)">i &lt; j, v[i] &gt; v[j]</text><line x1="270" y1="54.0" x2="302" y2="54.0" stroke="var(--muted)" stroke-width="2" marker-end="url(#aM)"/><rect x="302" y="30" width="118" height="48" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="361.0" y="50.5" text-anchor="middle" fill="var(--ink)">Dividir</text><text x="361.0" y="66.5" text-anchor="middle" fill="var(--ink)">ao meio</text><line x1="420" y1="54.0" x2="452" y2="54.0" stroke="var(--muted)" stroke-width="2" marker-end="url(#aM)"/><rect x="452" y="30" width="118" height="48" rx="4" fill="var(--subtle)" stroke="var(--out)" stroke-width="3"/><text x="511.0" y="50.5" text-anchor="middle" fill="var(--ink)">Contar: esquerda,</text><text x="511.0" y="66.5" text-anchor="middle" fill="var(--ink)">direita e cruzando</text><line x1="570" y1="54.0" x2="602" y2="54.0" stroke="var(--muted)" stroke-width="2" marker-end="url(#aM)"/><rect x="602" y="30" width="118" height="48" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="661.0" y="50.5" text-anchor="middle" fill="var(--ink)">Total de</text><text x="661.0" y="66.5" text-anchor="middle" fill="var(--ink)">inversões</text></svg></figure>
+<section style="--c:var(--blue)"><div class="rot"><i>1</i>Cenário</div><h2>O top 8 de séries seu e do Caio</h2>
+<p>Você e o Caio montaram o top 8 de séries do ano. Se você põe "Sintonia" antes de "Cidade Invisível" e o Caio faz o contrário, esse par está em desacordo. Você quer saber quanto os dois rankings discordam.</p>
+</section>
+<section style="--c:var(--amber)"><div class="rot"><i>2</i>O que quebra</div><h2>Testar todos os pares é lento</h2>
+<p>Escreva as suas séries em ordem e, embaixo de cada uma, a posição dela no ranking do Caio: <code>3 7 1 5 8 2 6 4</code>. Para contar os pares fora de ordem, o jeito direto testa todos os pares com dois laços. São 28 pares para 8 séries. Para 100 000 itens, quase 5 bilhões.</p><figure><svg viewBox="0 0 720 170" role="img" aria-label="Vetor 3 7 1 5 8 2 6 4 com alguns pares invertidos marcados"><defs><marker id="aO" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--out)"/></marker><marker id="aB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--back)"/></marker><marker id="aE" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--err)"/></marker><marker id="aM" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--muted)"/></marker></defs><text x="20" y="92" text-anchor="start" fill="var(--ink)" font-size="12">séries</text><rect x="110" y="70" width="56" height="34" rx="4" fill="var(--err-bg)" stroke="var(--err)" stroke-width="2.5"/><text x="138.0" y="91.5" text-anchor="middle" fill="var(--ink)" class="mono">3</text><rect x="166" y="70" width="56" height="34" rx="4" fill="var(--err-bg)" stroke="var(--err)" stroke-width="2.5"/><text x="194.0" y="91.5" text-anchor="middle" fill="var(--ink)" class="mono">7</text><rect x="222" y="70" width="56" height="34" rx="4" fill="var(--err-bg)" stroke="var(--err)" stroke-width="2.5"/><text x="250.0" y="91.5" text-anchor="middle" fill="var(--ink)" class="mono">1</text><rect x="278" y="70" width="56" height="34" rx="4" fill="var(--err-bg)" stroke="var(--err)" stroke-width="2.5"/><text x="306.0" y="91.5" text-anchor="middle" fill="var(--ink)" class="mono">5</text><rect x="334" y="70" width="56" height="34" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="362.0" y="91.5" text-anchor="middle" fill="var(--ink)" class="mono">8</text><rect x="390" y="70" width="56" height="34" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="418.0" y="91.5" text-anchor="middle" fill="var(--ink)" class="mono">2</text><rect x="446" y="70" width="56" height="34" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="474.0" y="91.5" text-anchor="middle" fill="var(--ink)" class="mono">6</text><rect x="502" y="70" width="56" height="34" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="530.0" y="91.5" text-anchor="middle" fill="var(--ink)" class="mono">4</text><path d="M138,66 Q194,22 250,66" fill="none" stroke="var(--err)" stroke-width="2" marker-end="url(#aE)"/><path d="M194,66 Q222,28 250,66" fill="none" stroke="var(--err)" stroke-width="2" marker-end="url(#aE)"/><path d="M194,66 Q278,12 306,66" fill="none" stroke="var(--err)" stroke-width="2" marker-end="url(#aE)"/><text x="360" y="130" text-anchor="middle" fill="var(--err)" font-size="13">3 &gt; 1, 7 &gt; 1, 7 &gt; 5: três pares fora de ordem entre os primeiros quatro</text><text x="360" y="152" text-anchor="middle" fill="var(--muted)" font-size="13">são 28 pares no total; com 100 000 itens, quase 5 bilhões de testes</text></svg></figure>
+</section>
+<section style="--c:var(--purple)"><div class="rot"><i>3</i>Por que quebra</div><h2>Os testes de pares repetem trabalho que a ordenação já faz</h2>
+<p>Se o vetor estivesse ordenado, bastaria olhar um par. A intercalação do merge sort já compara os elementos de duas metades ordenadas, e nessa comparação cada vez que um elemento da direita passa na frente de elementos da esquerda é uma inversão achada de uma vez.</p>
+</section>
+<section style="--c:var(--green)"><div class="rot"><i>4</i>O nome</div><h2>Inversão e divisão e conquista</h2>
+<p>Uma <b>inversão</b> é um par de posições i &lt; j com <code>v[i] &gt; v[j]</code> (CORMEN et al., 2024). Dividindo o vetor ao meio, toda inversão está na esquerda, na direita ou <b>cruza</b> o meio (KLEINBERG; TARDOS, 2006, cap. 5). O <b>subvetor de soma máxima</b> é a faixa de posições seguidas de maior soma, e tem os mesmos três casos.</p><div class="chave"><b>Ideia-chave:</b> a recursão conta os dois primeiros casos, e a intercalação conta o terceiro sem trabalho a mais.</div>
+</section>
+<section style="--c:var(--teal)"><div class="rot"><i>5</i>Como se resolve</div><h2>Merge sort com um contador</h2>
+<p>Quando o menor da vez vem da direita, <code>v[j]</code> é menor que todos os que sobram na esquerda: são <code>q - i</code> inversões de uma vez (KLEINBERG; TARDOS, 2006, cap. 5). A função devolve a contagem e deixa o pedaço ordenado, o que custa O(n log n) contra O(n²).</p><figure><svg viewBox="0 0 720 235" role="img" aria-label="Árvore de chamadas da contagem de inversões, com 13 no total"><defs><marker id="aO" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--out)"/></marker><marker id="aB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--back)"/></marker><marker id="aE" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--err)"/></marker><marker id="aM" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--muted)"/></marker></defs><rect x="305.0" y="10" width="110" height="40" rx="4" fill="var(--subtle)" stroke="var(--out)" stroke-width="2"/><text x="360.0" y="26.5" text-anchor="middle" fill="var(--ink)" font-size="12">[0, 8)</text><text x="360.0" y="42.5" text-anchor="middle" fill="var(--ink)" font-size="12">3 + 4 + 6</text><rect x="135.0" y="80" width="110" height="40" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="190.0" y="96.5" text-anchor="middle" fill="var(--ink)" font-size="12">[0, 4)</text><text x="190.0" y="112.5" text-anchor="middle" fill="var(--ink)" font-size="12">0 + 0 + 3</text><rect x="475.0" y="80" width="110" height="40" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="530.0" y="96.5" text-anchor="middle" fill="var(--ink)" font-size="12">[4, 8)</text><text x="530.0" y="112.5" text-anchor="middle" fill="var(--ink)" font-size="12">1 + 1 + 2</text><rect x="50.0" y="150" width="100" height="40" rx="4" fill="var(--ok-bg)" stroke="var(--ok)" stroke-width="2"/><text x="100.0" y="166.5" text-anchor="middle" fill="var(--ink)" font-size="12">[0, 2)</text><text x="100.0" y="182.5" text-anchor="middle" fill="var(--ink)" font-size="12">0</text><rect x="230.0" y="150" width="100" height="40" rx="4" fill="var(--ok-bg)" stroke="var(--ok)" stroke-width="2"/><text x="280.0" y="166.5" text-anchor="middle" fill="var(--ink)" font-size="12">[2, 4)</text><text x="280.0" y="182.5" text-anchor="middle" fill="var(--ink)" font-size="12">0</text><rect x="390.0" y="150" width="100" height="40" rx="4" fill="var(--ok-bg)" stroke="var(--ok)" stroke-width="2"/><text x="440.0" y="166.5" text-anchor="middle" fill="var(--ink)" font-size="12">[4, 6)</text><text x="440.0" y="182.5" text-anchor="middle" fill="var(--ink)" font-size="12">1</text><rect x="570.0" y="150" width="100" height="40" rx="4" fill="var(--ok-bg)" stroke="var(--ok)" stroke-width="2"/><text x="620.0" y="166.5" text-anchor="middle" fill="var(--ink)" font-size="12">[6, 8)</text><text x="620.0" y="182.5" text-anchor="middle" fill="var(--ink)" font-size="12">1</text><line x1="360" y1="50" x2="190" y2="80" stroke="var(--line2)" stroke-width="1.5"/><line x1="360" y1="50" x2="530" y2="80" stroke="var(--line2)" stroke-width="1.5"/><line x1="190" y1="120" x2="100" y2="150" stroke="var(--line2)" stroke-width="1.5"/><line x1="190" y1="120" x2="280" y2="150" stroke="var(--line2)" stroke-width="1.5"/><line x1="530" y1="120" x2="440" y2="150" stroke="var(--line2)" stroke-width="1.5"/><line x1="530" y1="120" x2="620" y2="150" stroke="var(--line2)" stroke-width="1.5"/><text x="360" y="220" text-anchor="middle" fill="var(--muted)" font-size="13">esquerda + direita + cruzando; 3 + 4 + 6 = 13 pares em desacordo de 28</text></svg></figure><pre>#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+
+long long intercala(int v[], int w[], int p, int q, int r) {
+    long long inv = 0;
+    int i = p, j = q, k = 0;
+    while (i &lt; q &amp;&amp; j &lt; r) {
+        if (v[i] &lt;= v[j]) {
+            w[k++] = v[i++];
+        } else {
+            inv += q - i;               // v[j] passa de todos os que sobram
+            w[k++] = v[j++];
+        }
+    }
+    while (i &lt; q) {
+        w[k++] = v[i++];
+    }
+    while (j &lt; r) {
+        w[k++] = v[j++];
+    }
+    for (k = 0; k &lt; r - p; k++) {
+        v[p + k] = w[k];
+    }
+    return inv;
+}
+
+long long conta(int v[], int w[], int p, int r) {
+    if (r - p &lt; 2) {
+        return 0;
+    }
+    int q = p + (r - p) / 2;
+    return conta(v, w, p, q) + conta(v, w, q, r) + intercala(v, w, p, q, r);
+}
+
+int main(void) {
+    int caio[] = {3, 7, 1, 5, 8, 2, 6, 4};
+    int w[8];
+    printf("%lld de 28 pares\n", conta(caio, w, 0, 8));
+    return 0;
+}
+// Saída: 13 de 28 pares</pre><p>O contador é <code>long long</code>: um vetor de 100 000 elementos ao contrário tem 4.999.950.000 inversões, mais que um <code>int</code> de 32 bits. Contar ordena o vetor; conte numa cópia se precisar da ordem original. A soma é <code>inv += q - i</code>, não <code>inv++</code>, e valores iguais não são inversão (o <code>&lt;=</code>).</p><p>O subvetor de soma máxima usa a mesma divisão. Um food truck anotou o lucro de 8 dias, <code>4 -6 3 5 -2 6 -9 2</code>. A melhor faixa está inteira na esquerda (3 5, soma 8), inteira na direita (6) ou cruzando o meio: melhor final da esquerda mais melhor começo da direita (CORMEN et al., 2012, seção 4.1).</p><figure><svg viewBox="0 0 720 130" role="img" aria-label="Subvetor de soma máxima: o trecho 3 5 -2 6 cruza o meio e soma 12"><defs><marker id="aO" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--out)"/></marker><marker id="aB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--back)"/></marker><marker id="aE" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--err)"/></marker><marker id="aM" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--muted)"/></marker></defs><text x="10" y="50" text-anchor="start" fill="var(--ink)" font-size="12">lucro</text><rect x="80" y="30" width="60" height="34" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="110.0" y="51.5" text-anchor="middle" fill="var(--ink)" class="mono">4</text><rect x="140" y="30" width="60" height="34" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="170.0" y="51.5" text-anchor="middle" fill="var(--ink)" class="mono">-6</text><rect x="200" y="30" width="60" height="34" rx="4" fill="var(--subtle)" stroke="var(--back)" stroke-width="2.5"/><text x="230.0" y="51.5" text-anchor="middle" fill="var(--ink)" class="mono">3</text><rect x="260" y="30" width="60" height="34" rx="4" fill="var(--subtle)" stroke="var(--back)" stroke-width="2.5"/><text x="290.0" y="51.5" text-anchor="middle" fill="var(--ink)" class="mono">5</text><rect x="320" y="30" width="60" height="34" rx="4" fill="var(--subtle)" stroke="var(--back)" stroke-width="2.5"/><text x="350.0" y="51.5" text-anchor="middle" fill="var(--ink)" class="mono">-2</text><rect x="380" y="30" width="60" height="34" rx="4" fill="var(--subtle)" stroke="var(--back)" stroke-width="2.5"/><text x="410.0" y="51.5" text-anchor="middle" fill="var(--ink)" class="mono">6</text><rect x="440" y="30" width="60" height="34" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="470.0" y="51.5" text-anchor="middle" fill="var(--ink)" class="mono">-9</text><rect x="500" y="30" width="60" height="34" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="530.0" y="51.5" text-anchor="middle" fill="var(--ink)" class="mono">2</text><text x="320" y="22" text-anchor="middle" fill="var(--muted)" font-size="12">cruza o meio</text><text x="230.0" y="100" text-anchor="middle" fill="var(--muted)" font-size="12">melhor final da esquerda: 3 5 = 8</text><text x="380" y="100" text-anchor="middle" fill="var(--muted)" font-size="12">melhor começo da direita: -2 6 = 4</text><text x="360" y="122" text-anchor="middle" fill="var(--ink)" font-size="13">8 + 4 = 12, maior que 8 (só esquerda) e que 6 (só direita)</text></svg></figure><pre>#include &lt;stdio.h&gt;
+
+long long maxsub(const int v[], int p, int r) {   // v[p..r-1]
+    if (r - p == 1) {
+        return v[p];
+    }
+    int q = p + (r - p) / 2;
+    long long e = maxsub(v, p, q), d = maxsub(v, q, r);
+    long long melhor = e &gt; d ? e : d;
+    long long soma = 0, fim_esq = v[q - 1], ini_dir = v[q];
+    for (int i = q - 1; i &gt;= p; i--) {            // do meio para a esquerda
+        soma += v[i];
+        if (soma &gt; fim_esq) {
+            fim_esq = soma;
+        }
+    }
+    soma = 0;
+    for (int j = q; j &lt; r; j++) {                 // do meio para a direita
+        soma += v[j];
+        if (soma &gt; ini_dir) {
+            ini_dir = soma;
+        }
+    }
+    return fim_esq + ini_dir &gt; melhor ? fim_esq + ini_dir : melhor;
+}
+
+int main(void) {
+    int lucro[] = {4, -6, 3, 5, -2, 6, -9, 2};
+    printf("%lld\n", maxsub(lucro, 0, 8));
+    return 0;
+}
+// Saída: 12</pre><p>O laço do meio para fora é O(n), e o total fica O(n log n).</p>
+</section>
+
+<section style="--c:var(--purple)"><div class="rot"><i>T</i>Termos</div>
+<dl class="termos"><dt>inversão</dt><dd>par de posições i &lt; j com <code>v[i] &gt; v[j]</code>. <span class="evite">Evite: "troca" (inversão é um par, não uma operação).</span></dd>
+<dt>inversão que cruza</dt><dd>par com um elemento em cada metade; a intercalação conta de uma vez.</dd>
+<dt>intercalação</dt><dd>juntar duas metades ordenadas numa só, como no merge sort.</dd>
+<dt><code>q - i</code></dt><dd>quantos elementos ainda sobram na esquerda quando um da direita sai primeiro.</dd>
+<dt>subvetor de soma máxima</dt><dd>faixa de posições seguidas cuja soma é a maior possível. <span class="evite">Evite: "subsequência" (esta pode pular posições).</span></dd>
+<dt>O(n log n)</dt><dd>custo da contagem de inversões, contra O(n²) de testar todos os pares.</dd>
+</dl></section>
+
+<section style="--c:var(--amber)"><div class="rot"><i>?</i>Confira</div>
+<div class="check"><p>Quantas inversões tem o vetor 2 4 1 3?</p>
+<button>2</button><button data-certo>3</button><button>4</button>
+<div class="porque">São 3: os pares (2, 1), (4, 1) e (4, 3). Os pares (2, 4), (2, 3) e (1, 3) estão em ordem.</div></div>
+<div class="check"><p>Quantas inversões tem um vetor de 6 elementos em ordem decrescente?</p>
+<button data-certo>15</button><button>30</button><button>36</button>
+<div class="porque">Todos os pares estão invertidos, e n(n - 1)/2 = 6 · 5 / 2 = 15.</div></div>
+<div class="check"><p>Qual o subvetor de soma máxima de -2 5 -1 4 -3, e quanto soma?</p>
+<button>5, soma 5</button><button data-certo>5 -1 4, soma 8</button><button>5 -1 4 -3, soma 5</button>
+<div class="porque">É 5 -1 4, das posições 1 a 3, com soma 8. O -1 entra porque o 4 que vem depois compensa.</div></div>
+</section>
+
+<section style="--c:var(--sandc)"><div class="rot"><i>F</i>Fontes</div>
+<ul class="fontes"><li class="proxima">KLEINBERG; TARDOS, 2006, cap. 5.</li><li>CORMEN et al., 2024.</li><li>CORMEN et al., 2012, seção 4.1.</li><li>KERNIGHAN; RITCHIE, 1989.</li></ul></section>
+</main>
+<script src="aula.js"></script>
+</body>
+</html>

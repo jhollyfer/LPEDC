@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>0111 · DFS: busca em profundidade · Aula</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Oxanium:wght@600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="aula.css">
+</head>
+<body>
+<main>
+<nav class="volta"><a href="../index.html#conteudo/16-grafos#0111--dfs-busca-em-profundidade">← Assunto 0111 no guia</a></nav>
+<h1>DFS: ir o mais fundo que dá e voltar</h1>
+<p class="promessa">Você vai explorar um grafo com recursão, marcar os visitados e explicar por que a pilha faz o backtracking.</p>
+
+<figure><svg viewBox="0 0 720 110" role="img" aria-label="As trilhas do parque ganham marca de visitado, a DFS desce ao máximo e volta por backtracking usando a pilha, achando ciclos e alcance"><defs><marker id="m7l" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--line2)"/></marker><marker id="m7o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--out)"/></marker><marker id="m7b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--back)"/></marker><marker id="m7e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--err)"/></marker><marker id="m7g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--ok)"/></marker></defs><rect x="10" y="35" width="120" height="50" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="70.0" y="56.5" text-anchor="middle" font-size="13" fill="var(--ink)">Trilhas do</text><text x="70.0" y="72.5" text-anchor="middle" font-size="13" fill="var(--ink)">parque</text><rect x="155" y="35" width="120" height="50" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="215.0" y="56.5" text-anchor="middle" font-size="13" fill="var(--ink)">Marca de</text><text x="215.0" y="72.5" text-anchor="middle" font-size="13" fill="var(--ink)">visitado</text><rect x="300" y="35" width="120" height="50" rx="4" fill="var(--subtle)" stroke="var(--out)" stroke-width="3"/><text x="360.0" y="56.5" text-anchor="middle" font-size="13" fill="var(--ink)">DFS: descer</text><text x="360.0" y="72.5" text-anchor="middle" font-size="13" fill="var(--ink)">ao máximo</text><rect x="445" y="35" width="120" height="50" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="505.0" y="56.5" text-anchor="middle" font-size="13" fill="var(--ink)">Backtracking</text><text x="505.0" y="72.5" text-anchor="middle" font-size="13" fill="var(--ink)">(pilha)</text><rect x="590" y="35" width="120" height="50" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="650.0" y="56.5" text-anchor="middle" font-size="13" fill="var(--ink)">Ciclos e</text><text x="650.0" y="72.5" text-anchor="middle" font-size="13" fill="var(--ink)">alcance</text><line x1="130" y1="60" x2="155" y2="60" stroke="var(--out)" stroke-width="2" marker-end="url(#m7o)"/><line x1="275" y1="60" x2="300" y2="60" stroke="var(--out)" stroke-width="2" marker-end="url(#m7o)"/><line x1="420" y1="60" x2="445" y2="60" stroke="var(--out)" stroke-width="2" marker-end="url(#m7o)"/><line x1="565" y1="60" x2="590" y2="60" stroke="var(--back)" stroke-width="2" marker-end="url(#m7b)"/></svg></figure>
+<section style="--c:var(--blue)"><div class="rot"><i>1</i>Cenário</div><h2>As trilhas do parque</h2>
+<p>Da Sede saem trilhas para o Lago e para a Ponte. Do Lago vai-se à Gruta, da Gruta ao Topo, e do Topo à Bica, onde a trilha acaba. O Topo também liga de volta ao Lago. Você quer passar por todos os lugares alcançáveis.</p>
+</section>
+<section style="--c:var(--amber)"><div class="rot"><i>2</i>O que quebra</div><h2>Sem marca, você anda em círculo</h2>
+<p>Você vai do Lago à Gruta, da Gruta ao Topo e, pela ligação Topo–Lago, volta ao Lago. Como nada lembra que o Lago já foi visto, você refaz Gruta, Topo, Lago, para sempre. No programa, a recursão nunca termina.</p><figure><svg viewBox="0 0 720 215" role="img" aria-label="Sem marca de visitado, a busca gira no ciclo Lago, Gruta, Topo sem nunca terminar"><defs><marker id="m8l" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--line2)"/></marker><marker id="m8o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--out)"/></marker><marker id="m8b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--back)"/></marker><marker id="m8e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--err)"/></marker><marker id="m8g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--ok)"/></marker></defs><line x1="70" y1="110" x2="70" y2="180" stroke="var(--err)" stroke-width="3"/><line x1="70" y1="180" x2="230" y2="180" stroke="var(--err)" stroke-width="3"/><line x1="230" y1="180" x2="70" y2="110" stroke="var(--err)" stroke-width="3"/><rect x="35.0" y="96.0" width="70" height="28" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="70.0" y="114.5" text-anchor="middle" class="mono" font-size="12" fill="var(--ink)">Lago</text><rect x="35.0" y="166.0" width="70" height="28" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="70.0" y="184.5" text-anchor="middle" class="mono" font-size="12" fill="var(--ink)">Gruta</text><rect x="195.0" y="166.0" width="70" height="28" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="230.0" y="184.5" text-anchor="middle" class="mono" font-size="12" fill="var(--ink)">Topo</text><text x="330" y="110" text-anchor="start" font-size="13" fill="var(--err)">Lago, Gruta, Topo, Lago, Gruta...</text><text x="330" y="130" text-anchor="start" font-size="13" fill="var(--err)">sem marca, a recursão nunca acaba</text></svg></figure>
+</section>
+<section style="--c:var(--purple)"><div class="rot"><i>3</i>Por que quebra</div><h2>O grafo tem ciclos, e a memória não existe</h2>
+<p>Numa árvore, voltar a um vértice é impossível. Num grafo, dá para chegar ao mesmo vértice por caminhos diferentes. Sem um registro de quem já foi visitado, o ciclo vira laço infinito. E, na Bica, você também precisa saber para onde voltar: a última bifurcação que ainda tem trilha nova.</p>
+</section>
+<section style="--c:var(--green)"><div class="rot"><i>4</i>O nome</div><h2>Busca em profundidade e backtracking</h2>
+<p>A <b>busca em profundidade</b> (DFS, <i>depth-first search</i>) vai o mais fundo que dá. Quando não há nada novo à frente, ela <b>volta</b> à última escolha pendente: o <b>backtracking</b> (CORMEN et al., 2024, cap. 20). O último vértice visitado é o primeiro retomado, então a DFS usa uma <b>pilha</b>. As arestas por onde ela desce formam a <b>árvore da DFS</b>. Uma <b>aresta de retorno</b> leva a um vértice ainda na pilha, e num grafo não dirigido isso indica um <b>ciclo</b>.</p><div class="chave"><b>Ideia-chave:</b> a pilha de chamadas do C já é a pilha da DFS. Cada quadro guarda o vértice e o ponto do laço onde ele parou.</div>
+</section>
+<section style="--c:var(--teal)"><div class="rot"><i>5</i>Como se resolve</div><h2>Marcar ao chegar e recursar</h2>
+<p>O vetor <code>visitado[]</code> remove o laço infinito, e precisa ser global ou passado por ponteiro: uma cópia local não marcaria nada para as outras chamadas (ZIVIANI, 2010, cap. 7). A recursão remove a pilha manual: quando <code>dfs(Bica)</code> termina, a execução volta para <code>dfs(Topo)</code> e continua o laço (TENENBAUM; LANGSAM; AUGENSTEIN, 1995, cap. 8). Com lista de adjacência, o custo é O(V + E), como na BFS. A DFS diz quem é alcançável e acha ciclos, mas não dá o caminho mais curto. Recursão funda estoura a pilha (8 MB é o comum no Linux): em grafos grandes, use pilha explícita.</p><figure><svg viewBox="0 0 720 225" role="img" aria-label="Árvore da DFS no parque com a ordem da visita e a pilha de chamadas quando a busca está na Bica"><defs><marker id="m9l" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--line2)"/></marker><marker id="m9o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--out)"/></marker><marker id="m9b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--back)"/></marker><marker id="m9e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--err)"/></marker><marker id="m9g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--ok)"/></marker></defs><line x1="70" y1="40" x2="70" y2="110" stroke="var(--ok)" stroke-width="3.2"/><line x1="70" y1="40" x2="230" y2="40" stroke="var(--ok)" stroke-width="3.2"/><line x1="70" y1="110" x2="70" y2="180" stroke="var(--ok)" stroke-width="3.2"/><line x1="70" y1="180" x2="230" y2="180" stroke="var(--ok)" stroke-width="3.2"/><line x1="230" y1="180" x2="390" y2="180" stroke="var(--ok)" stroke-width="3.2"/><line x1="230" y1="180" x2="70" y2="110" stroke="var(--line2)" stroke-width="1.8"/><rect x="35.0" y="26.0" width="70" height="28" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="70.0" y="44.5" text-anchor="middle" class="mono" font-size="12" fill="var(--ink)">Sede</text><rect x="35.0" y="96.0" width="70" height="28" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="70.0" y="114.5" text-anchor="middle" class="mono" font-size="12" fill="var(--ink)">Lago</text><rect x="195.0" y="26.0" width="70" height="28" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="230.0" y="44.5" text-anchor="middle" class="mono" font-size="12" fill="var(--ink)">Ponte</text><rect x="35.0" y="166.0" width="70" height="28" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="70.0" y="184.5" text-anchor="middle" class="mono" font-size="12" fill="var(--ink)">Gruta</text><rect x="195.0" y="166.0" width="70" height="28" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="230.0" y="184.5" text-anchor="middle" class="mono" font-size="12" fill="var(--ink)">Topo</text><rect x="355.0" y="166.0" width="70" height="28" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="390.0" y="184.5" text-anchor="middle" class="mono" font-size="12" fill="var(--ink)">Bica</text><circle cx="112" cy="26" r="10" fill="var(--ok-bg)" stroke="var(--ok)"/><text x="112" y="30" text-anchor="middle" class="mono" font-size="11" fill="var(--ink)">1</text><circle cx="112" cy="96" r="10" fill="var(--ok-bg)" stroke="var(--ok)"/><text x="112" y="100" text-anchor="middle" class="mono" font-size="11" fill="var(--ink)">2</text><circle cx="112" cy="166" r="10" fill="var(--ok-bg)" stroke="var(--ok)"/><text x="112" y="170" text-anchor="middle" class="mono" font-size="11" fill="var(--ink)">3</text><circle cx="272" cy="166" r="10" fill="var(--ok-bg)" stroke="var(--ok)"/><text x="272" y="170" text-anchor="middle" class="mono" font-size="11" fill="var(--ink)">4</text><circle cx="432" cy="166" r="10" fill="var(--ok-bg)" stroke="var(--ok)"/><text x="432" y="170" text-anchor="middle" class="mono" font-size="11" fill="var(--ink)">5</text><circle cx="272" cy="26" r="10" fill="var(--ok-bg)" stroke="var(--ok)"/><text x="272" y="30" text-anchor="middle" class="mono" font-size="11" fill="var(--ink)">6</text><text x="240" y="111" text-anchor="start" font-size="11" fill="var(--faint)">aresta de retorno (Topo-Lago)</text><rect x="520" y="30" width="170" height="170" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="605.0" y="119.5" text-anchor="middle" font-size="13" fill="var(--ink)"></text><text x="605" y="50" text-anchor="middle" font-size="12" fill="var(--ink)">pilha na Bica</text><rect x="535" y="60" width="140" height="22" rx="4" fill="var(--subtle)" stroke="var(--out)" stroke-width="3"/><text x="605.0" y="75.5" text-anchor="middle" class="mono" font-size="12" fill="var(--ink)">Bica</text><rect x="535" y="86" width="140" height="22" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="605.0" y="101.5" text-anchor="middle" class="mono" font-size="12" fill="var(--ink)">Topo</text><rect x="535" y="112" width="140" height="22" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="605.0" y="127.5" text-anchor="middle" class="mono" font-size="12" fill="var(--ink)">Gruta</text><rect x="535" y="138" width="140" height="22" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="605.0" y="153.5" text-anchor="middle" class="mono" font-size="12" fill="var(--ink)">Lago</text><rect x="535" y="164" width="140" height="22" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="605.0" y="179.5" text-anchor="middle" class="mono" font-size="12" fill="var(--ink)">Sede</text></svg></figure><pre><code>#include &lt;stdio.h&gt;
+
+#define V 6
+
+int adj[V][V];
+int visitado[V];                       // global: todas as chamadas veem o mesmo
+const char *nomes[V] = {"Sede", "Lago", "Gruta", "Topo", "Bica", "Ponte"};
+
+void liga(int a, int b) { adj[a][b] = adj[b][a] = 1; }
+
+void dfs(int u, int nivel) {
+    visitado[u] = 1;                   // marca ao chegar
+    printf("%*s%s\n", 2 * nivel, "", nomes[u]);
+    for (int v = 0; v &lt; V; v++) {
+        if (adj[u][v] &amp;&amp; !visitado[v]) {
+            dfs(v, nivel + 1);         // desce; ao voltar, continua o laço
+        }
+    }
+}
+
+int main(void) {
+    liga(0, 1); liga(0, 5); liga(1, 2); liga(2, 3); liga(3, 4); liga(3, 1);
+    dfs(0, 0);
+    return 0;
+}
+// Saída:
+// Sede
+//   Lago
+//     Gruta
+//       Topo
+//         Bica
+//   Ponte</code></pre>
+</section>
+<section style="--c:var(--purple)"><div class="rot"><i>T</i>Termos</div>
+<dl class="termos"><dt>DFS</dt><dd>busca em profundidade: desce o máximo e volta quando não há vértice novo.</dd><dt>backtracking</dt><dd>voltar à última escolha pendente. <span class="evite">Evite: "recuo" solto</span></dd><dt>visitado</dt><dd>marca de que o vértice já foi alcançado.</dd><dt>aresta de retorno</dt><dd>aresta que leva a um vértice ainda na pilha; sinal de ciclo.</dd><dt>ordenação topológica</dt><dd>ordem dos vértices de um grafo dirigido sem ciclos em que toda seta vai da esquerda para a direita.</dd></dl></section>
+<section style="--c:var(--amber)"><div class="rot"><i>?</i>Confira</div>
+<div class="check"><p>1. No grafo 0-1, 0-2, 1-3 e 2-3, a DFS a partir do 0 visita os vizinhos em ordem crescente. Qual a ordem da visita?</p>
+<button data-certo>0, 1, 3, 2</button><button>0, 1, 2, 3</button><button>0, 2, 1, 3</button>
+<div class="porque">A DFS desce 0, 1, 3 e, de 3, o vizinho 2 ainda não visitado. A BFS daria 0, 1, 2, 3.</div></div>
+<div class="check"><p>2. Num triângulo A-B-C, a DFS recursiva roda sem o vetor <code>visitado[]</code>. O que acontece?</p>
+<button data-certo>a recursão não termina e a pilha estoura</button><button>visita cada vértice uma vez</button><button>nada</button>
+<div class="porque">A chama B, B chama C, C chama A, e assim por diante, até a pilha estourar.</div></div>
+<div class="check"><p>3. As tarefas são A→B, A→C, B→D e C→D. Qual é uma ordenação topológica?</p>
+<button data-certo>A, B, C, D</button><button>D, B, C, A</button><button>B, A, D, C</button>
+<div class="porque">Toda seta vai da esquerda para a direita: A antes de B e C, e os dois antes de D.</div></div>
+</section>
+<section style="--c:var(--sandc)"><div class="rot"><i>F</i>Fontes</div>
+<ul class="fontes"><li class="proxima">CORMEN et al., 2024, cap. 20.</li><li>ZIVIANI, 2010, cap. 7.</li><li>TENENBAUM; LANGSAM; AUGENSTEIN, 1995, cap. 8.</li><li>FEOFILOFF, 2009, cap. 5.</li></ul></section>
+</main>
+<script src="aula.js"></script>
+</body>
+</html>

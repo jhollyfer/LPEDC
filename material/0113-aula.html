@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>0113 · Juntando tudo: a central de entregas · Aula</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Oxanium:wght@600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="aula.css">
+</head>
+<body>
+<main>
+<nav class="volta"><a href="../index.html#conteudo/16-grafos#0113--juntando-tudo-a-central-de-entregas">← Assunto 0113 no guia</a></nav>
+<h1>Grafos juntos: qual algoritmo para qual pergunta</h1>
+<p class="promessa">Você vai escolher entre DFS, BFS, Dijkstra e Prim olhando só para a pergunta, e reaproveitar o mesmo mapa nos três primeiros.</p>
+
+<figure><svg viewBox="0 0 720 110" role="img" aria-label="O mapa da transportadora responde a quatro perguntas, com DFS, BFS, Dijkstra e Prim"><defs><marker id="m13l" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--line2)"/></marker><marker id="m13o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--out)"/></marker><marker id="m13b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--back)"/></marker><marker id="m13e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--err)"/></marker><marker id="m13g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--ok)"/></marker></defs><rect x="10" y="35" width="120" height="50" rx="4" fill="var(--subtle)" stroke="var(--out)" stroke-width="3"/><text x="70.0" y="56.5" text-anchor="middle" font-size="13" fill="var(--ink)">Mapa da</text><text x="70.0" y="72.5" text-anchor="middle" font-size="13" fill="var(--ink)">transportadora</text><rect x="155" y="35" width="120" height="50" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="215.0" y="64.5" text-anchor="middle" font-size="13" fill="var(--ink)">DFS: alcança?</text><rect x="300" y="35" width="120" height="50" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="360.0" y="56.5" text-anchor="middle" font-size="13" fill="var(--ink)">BFS: menos</text><text x="360.0" y="72.5" text-anchor="middle" font-size="13" fill="var(--ink)">trechos</text><rect x="445" y="35" width="120" height="50" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="505.0" y="56.5" text-anchor="middle" font-size="13" fill="var(--ink)">Dijkstra:</text><text x="505.0" y="72.5" text-anchor="middle" font-size="13" fill="var(--ink)">menos km</text><rect x="590" y="35" width="120" height="50" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="650.0" y="56.5" text-anchor="middle" font-size="13" fill="var(--ink)">Prim: ligar</text><text x="650.0" y="72.5" text-anchor="middle" font-size="13" fill="var(--ink)">tudo</text><line x1="130" y1="60" x2="155" y2="60" stroke="var(--out)" stroke-width="2" marker-end="url(#m13o)"/><line x1="275" y1="60" x2="300" y2="60" stroke="var(--out)" stroke-width="2" marker-end="url(#m13o)"/><line x1="420" y1="60" x2="445" y2="60" stroke="var(--out)" stroke-width="2" marker-end="url(#m13o)"/><line x1="565" y1="60" x2="590" y2="60" stroke="var(--back)" stroke-width="2" marker-end="url(#m13b)"/></svg></figure>
+<section style="--c:var(--blue)"><div class="rot"><i>1</i>Cenário</div><h2>A central de entregas</h2>
+<p>Uma transportadora tem um centro de distribuição (CD) e seis lugares: Centro, Feira, Morro, Porto, Vila e a Ilha, que só tem balsa. Ela faz perguntas diferentes sobre o mesmo mapa: dá para chegar em todos? Qual rota tem menos trechos? Qual roda menos quilômetros? Como ligar todos com o mínimo de estrada?</p>
+</section>
+<section style="--c:var(--amber)"><div class="rot"><i>2</i>O que quebra</div><h2>Um algoritmo só responde errado às outras</h2>
+<p>A BFS acha CD, Centro, Vila: 2 trechos, mas 6 + 10 = 16 km. O Dijkstra acha CD, Feira, Morro, Porto, Vila: 4 trechos e 2 + 3 + 2 + 3 = 10 km. Usar a BFS para "menos quilômetros" dá a rota errada, sem aviso. E a rota até a Ilha nem existe.</p><figure><svg viewBox="0 0 720 245" role="img" aria-label="A BFS escolhe a rota de dois trechos e dezesseis quilômetros, mas existe outra de quatro trechos e dez quilômetros"><defs><marker id="m14l" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--line2)"/></marker><marker id="m14o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--out)"/></marker><marker id="m14b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--back)"/></marker><marker id="m14e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--err)"/></marker><marker id="m14g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--ok)"/></marker></defs><line x1="60" y1="110" x2="230" y2="40" stroke="var(--err)" stroke-width="3.2"/><line x1="230" y1="40" x2="620" y2="90" stroke="var(--err)" stroke-width="3.2"/><line x1="60" y1="110" x2="190" y2="180" stroke="var(--line2)" stroke-width="1.8"/><line x1="190" y1="180" x2="350" y2="180" stroke="var(--line2)" stroke-width="1.8"/><line x1="350" y1="180" x2="500" y2="180" stroke="var(--line2)" stroke-width="1.8"/><line x1="500" y1="180" x2="620" y2="90" stroke="var(--line2)" stroke-width="1.8"/><rect x="133.0" y="66.0" width="24" height="18" fill="var(--bg)"/><text x="145.0" y="79.0" text-anchor="middle" class="mono" font-size="12" fill="var(--ink)">6</text><rect x="413.0" y="56.0" width="24" height="18" fill="var(--bg)"/><text x="425.0" y="69.0" text-anchor="middle" class="mono" font-size="12" fill="var(--ink)">10</text><rect x="113.0" y="136.0" width="24" height="18" fill="var(--bg)"/><text x="125.0" y="149.0" text-anchor="middle" class="mono" font-size="12" fill="var(--ink)">2</text><rect x="258.0" y="171.0" width="24" height="18" fill="var(--bg)"/><text x="270.0" y="184.0" text-anchor="middle" class="mono" font-size="12" fill="var(--ink)">3</text><rect x="413.0" y="171.0" width="24" height="18" fill="var(--bg)"/><text x="425.0" y="184.0" text-anchor="middle" class="mono" font-size="12" fill="var(--ink)">2</text><rect x="548.0" y="126.0" width="24" height="18" fill="var(--bg)"/><text x="560.0" y="139.0" text-anchor="middle" class="mono" font-size="12" fill="var(--ink)">3</text><rect x="28.0" y="96.0" width="64" height="28" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="60.0" y="114.5" text-anchor="middle" class="mono" font-size="12" fill="var(--ink)">CD</text><rect x="198.0" y="26.0" width="64" height="28" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="230.0" y="44.5" text-anchor="middle" class="mono" font-size="12" fill="var(--ink)">Centro</text><rect x="158.0" y="166.0" width="64" height="28" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="190.0" y="184.5" text-anchor="middle" class="mono" font-size="12" fill="var(--ink)">Feira</text><rect x="318.0" y="166.0" width="64" height="28" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="350.0" y="184.5" text-anchor="middle" class="mono" font-size="12" fill="var(--ink)">Morro</text><rect x="468.0" y="166.0" width="64" height="28" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="500.0" y="184.5" text-anchor="middle" class="mono" font-size="12" fill="var(--ink)">Porto</text><rect x="588.0" y="76.0" width="64" height="28" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="620.0" y="94.5" text-anchor="middle" class="mono" font-size="12" fill="var(--ink)">Vila</text><rect x="638.0" y="186.0" width="64" height="28" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="670.0" y="204.5" text-anchor="middle" class="mono" font-size="12" fill="var(--ink)">Ilha</text><text x="540" y="120" text-anchor="start" font-size="12" fill="var(--err)">BFS: CD, Centro, Vila</text><text x="540" y="138" text-anchor="start" font-size="12" fill="var(--err)">2 trechos, 16 km</text><text x="350" y="232" text-anchor="middle" font-size="12" fill="var(--faint)">a Ilha só tem balsa: nenhuma rota chega a ela</text></svg></figure>
+</section>
+<section style="--c:var(--purple)"><div class="rot"><i>3</i>Por que quebra</div><h2>Cada pergunta mede uma coisa diferente</h2>
+<p>Alcançar, contar trechos, somar quilômetros e ligar tudo são perguntas distintas. A BFS mede arestas, o Dijkstra mede pesos, a DFS só mede alcance. Se você não decide primeiro o que quer dizer "menor", a ferramenta errada devolve um caminho que parece certo.</p>
+</section>
+<section style="--c:var(--green)"><div class="rot"><i>4</i>O nome</div><h2>DFS, BFS, Dijkstra e árvore geradora mínima</h2>
+<p>DFS, BFS e Dijkstra marcam quem foi visto, anotam <code>pai[]</code> e repetem um laço que tira um vértice e descobre os vizinhos. Muda só a <b>ordem de saída</b>: o mais recente (pilha), o mais antigo (fila), o de menor <code>dist</code> (CORMEN et al., 2024, caps. 20 e 22). A <b>árvore geradora mínima</b> alcança todos os vértices sem ciclo e com a menor soma de pesos (CORMEN et al., 2024, cap. 21). O <b>Prim</b> é quase igual ao Dijkstra, mas compara só o custo da aresta que liga <code>v</code> à árvore.</p><div class="chave"><b>Ideia-chave:</b> troque a estrutura que guarda os pendentes e você troca o algoritmo.</div>
+</section>
+<section style="--c:var(--teal)"><div class="rot"><i>5</i>Como se resolve</div><h2>Verificar o alcance, depois escolher a medida</h2>
+<p>A DFS roda primeiro e remove o risco de calcular rota para o que não existe (TENENBAUM; LANGSAM; AUGENSTEIN, 1995, cap. 8). Com trechos de custo igual, a BFS resolve em O(V + E). Com quilometragens diferentes, o Dijkstra (FEOFILOFF, 2009, cap. 5). Para ligar tudo com o mínimo de estrada, o Prim. No código, a <code>struct Grafo</code> junta número de vértices, nomes e matriz, e as funções recebem <code>const Grafo *</code>: 8 bytes passam em vez de copiar a struct, e o <code>const</code> promete não alterar o mapa (KERNIGHAN; RITCHIE, 1989). Como <code>bfs</code> e <code>dijkstra</code> preenchem o mesmo <code>pai[]</code>, uma só <code>rota</code> mostra os dois.</p><figure><svg viewBox="0 0 720 240" role="img" aria-label="DFS, BFS e Dijkstra compartilham o mesmo laço e diferem só na estrutura que guarda os vértices pendentes"><defs><marker id="m15l" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--line2)"/></marker><marker id="m15o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--out)"/></marker><marker id="m15b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--back)"/></marker><marker id="m15e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--err)"/></marker><marker id="m15g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--ok)"/></marker></defs><rect x="20" y="20" width="200" height="40" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="120.0" y="36.5" text-anchor="middle" font-size="12" fill="var(--ink)">DFS: pilha</text><text x="120.0" y="52.5" text-anchor="middle" font-size="12" fill="var(--ink)">sai o mais recente</text><rect x="260" y="20" width="200" height="40" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="360.0" y="36.5" text-anchor="middle" font-size="12" fill="var(--ink)">BFS: fila</text><text x="360.0" y="52.5" text-anchor="middle" font-size="12" fill="var(--ink)">sai o mais antigo</text><rect x="500" y="20" width="200" height="40" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="600.0" y="36.5" text-anchor="middle" font-size="12" fill="var(--ink)">Dijkstra: menor dist</text><text x="600.0" y="52.5" text-anchor="middle" font-size="12" fill="var(--ink)">sai o de menor dist</text><line x1="120" y1="60" x2="120" y2="100" stroke="var(--out)" stroke-width="2" marker-end="url(#m15o)"/><line x1="360" y1="60" x2="360" y2="100" stroke="var(--out)" stroke-width="2" marker-end="url(#m15o)"/><line x1="600" y1="60" x2="600" y2="100" stroke="var(--out)" stroke-width="2" marker-end="url(#m15o)"/><rect x="20" y="100" width="680" height="60" rx="4" fill="var(--subtle)" stroke="var(--out)" stroke-width="3"/><text x="360.0" y="134.5" text-anchor="middle" font-size="13" fill="var(--ink)">o mesmo laço: tira um vértice u, descobre os vizinhos, marca e anota pai[]</text><line x1="360" y1="160" x2="360" y2="190" stroke="var(--back)" stroke-width="2" marker-end="url(#m15b)"/><rect x="180" y="190" width="360" height="34" rx="4" fill="var(--sand-bg)" stroke="var(--back)" stroke-width="2.5"/><text x="360.0" y="211.5" text-anchor="middle" font-size="13" fill="var(--ink)">só muda a estrutura dos pendentes</text></svg></figure><pre><code>#include &lt;stdio.h&gt;
+
+#define V 7
+#define INF 1000000000
+
+typedef struct {
+    int n;
+    const char *nomes[V];
+    int km[V][V];                      // 0: sem trecho direto
+} Grafo;
+
+static void liga(Grafo *g, int a, int b, int km) { g-&gt;km[a][b] = g-&gt;km[b][a] = km; }
+
+void dfs(const Grafo *g, int u, int visto[]) {
+    visto[u] = 1;
+    for (int v = 0; v &lt; g-&gt;n; v++)
+        if (g-&gt;km[u][v] &amp;&amp; !visto[v]) dfs(g, v, visto);
+}
+
+void bfs(const Grafo *g, int s, int pai[]) {
+    int dist[V], fila[V], ini = 0, fim = 0;
+    for (int i = 0; i &lt; g-&gt;n; i++) { dist[i] = -1; pai[i] = -1; }
+    dist[s] = 0;
+    fila[fim++] = s;
+    while (ini &lt; fim) {
+        int u = fila[ini++];
+        for (int v = 0; v &lt; g-&gt;n; v++)
+            if (g-&gt;km[u][v] &amp;&amp; dist[v] == -1) { dist[v] = dist[u] + 1; pai[v] = u; fila[fim++] = v; }
+    }
+}
+
+void dijkstra(const Grafo *g, int s, int pai[]) {
+    int dist[V], fixo[V] = {0};
+    for (int i = 0; i &lt; g-&gt;n; i++) { dist[i] = INF; pai[i] = -1; }
+    dist[s] = 0;
+    for (int passo = 0; passo &lt; g-&gt;n; passo++) {
+        int u = -1;
+        for (int i = 0; i &lt; g-&gt;n; i++)
+            if (!fixo[i] &amp;&amp; (u == -1 || dist[i] &lt; dist[u])) u = i;
+        if (dist[u] == INF) break;
+        fixo[u] = 1;
+        for (int v = 0; v &lt; g-&gt;n; v++)
+            if (g-&gt;km[u][v] &amp;&amp; dist[u] + g-&gt;km[u][v] &lt; dist[v]) { dist[v] = dist[u] + g-&gt;km[u][v]; pai[v] = u; }
+    }
+}
+
+void rota(const Grafo *g, const int pai[], int v, int *trechos, int *km) {
+    if (pai[v] == -1) { printf("%s", g-&gt;nomes[v]); return; }
+    rota(g, pai, pai[v], trechos, km);
+    printf(" -&gt; %s", g-&gt;nomes[v]);
+    (*trechos)++;
+    *km += g-&gt;km[pai[v]][v];
+}
+
+int main(void) {
+    Grafo g = {.n = 7, .nomes = {"CD", "Centro", "Feira", "Morro", "Porto", "Vila", "Ilha"}};
+    liga(&amp;g, 0, 1, 6); liga(&amp;g, 1, 5, 10); liga(&amp;g, 0, 2, 2);
+    liga(&amp;g, 2, 3, 3); liga(&amp;g, 3, 4, 2); liga(&amp;g, 4, 5, 3);
+
+    int visto[V] = {0}, alcance = 0;
+    dfs(&amp;g, 0, visto);
+    for (int i = 0; i &lt; g.n; i++) alcance += visto[i];
+    printf("Alcançáveis a partir do CD: %d de %d\n", alcance, g.n);
+
+    int pai[V], trechos, km;
+    bfs(&amp;g, 0, pai);
+    trechos = km = 0;
+    printf("Menos trechos: ");
+    rota(&amp;g, pai, 5, &amp;trechos, &amp;km);
+    printf(" (%d trechos, %d km)\n", trechos, km);
+
+    dijkstra(&amp;g, 0, pai);
+    trechos = km = 0;
+    printf("Menos km:      ");
+    rota(&amp;g, pai, 5, &amp;trechos, &amp;km);
+    printf(" (%d trechos, %d km)\n", trechos, km);
+    return 0;
+}
+// Saída:
+// Alcançáveis a partir do CD: 6 de 7
+// Menos trechos: CD -&gt; Centro -&gt; Vila (2 trechos, 16 km)
+// Menos km:      CD -&gt; Feira -&gt; Morro -&gt; Porto -&gt; Vila (4 trechos, 10 km)</code></pre><p>Na matriz de pesos, <code>0</code> quer dizer "sem aresta". Se um trecho puder custar zero, use outra marca, como <code>-1</code>.</p>
+</section>
+<section style="--c:var(--purple)"><div class="rot"><i>T</i>Termos</div>
+<dl class="termos"><dt>alcançável</dt><dd>vértice a que existe um caminho a partir da origem.</dd><dt>árvore geradora mínima</dt><dd>conjunto de arestas que liga todos os vértices, sem ciclo, com a menor soma de pesos.</dd><dt>Prim</dt><dd>algoritmo da árvore geradora mínima; fixa o vértice de menor chave e atualiza os vizinhos.</dd><dt>inicializador designado</dt><dd><code>{.n = 7, ...}</code>: cita pelo nome só os campos que interessam; o resto começa zerado.</dd><dt><code>const Grafo *</code></dt><dd>ponteiro que passa 8 bytes e promete não alterar o grafo.</dd></dl></section>
+<section style="--c:var(--amber)"><div class="rot"><i>?</i>Confira</div>
+<div class="check"><p>1. Que algoritmo responde: rota com menos quilômetros?</p>
+<button data-certo>Dijkstra</button><button>BFS</button><button>DFS</button>
+<div class="porque">Quilômetros são pesos nas arestas. A BFS conta arestas, e a DFS só diz o que é alcançável.</div></div>
+<div class="check"><p>2. Que algoritmo liga 8 cidades com o mínimo de cabo?</p>
+<button data-certo>Prim, que acha a árvore geradora mínima</button><button>BFS</button><button>Dijkstra a partir de uma cidade</button>
+<div class="porque">Ligar todos os vértices com a menor soma de pesos, sem ciclo, é a árvore geradora mínima. O Dijkstra minimiza o caminho até cada vértice, não o total de cabo.</div></div>
+<div class="check"><p>3. O triângulo tem A-B = 2, B-C = 2 e A-C = 3. Qual a soma das arestas na árvore geradora mínima?</p>
+<button data-certo>4</button><button>5</button><button>7</button>
+<div class="porque">A árvore usa A-B e B-C: 2 + 2 = 4. O Dijkstra a partir de A usaria A-B (2) e A-C (3), somando 5: ele minimiza distâncias, não o total.</div></div>
+<div class="check"><p>4. Um trecho custa R$ 0 e a matriz usa <code>0</code> como "sem aresta". O que acontece?</p>
+<button data-certo>o trecho é ignorado, como se não existisse</button><button>a busca funciona normalmente</button><button>a matriz fica maior</button>
+<div class="porque">O teste <code>km[u][v] != 0</code> trata o trecho como ausente. Use <code>-1</code> como marca de ausência.</div></div>
+</section>
+<section style="--c:var(--sandc)"><div class="rot"><i>F</i>Fontes</div>
+<ul class="fontes"><li class="proxima">CORMEN et al., 2024, caps. 20, 21 e 22.</li><li>FEOFILOFF, 2009, cap. 5.</li><li>TENENBAUM; LANGSAM; AUGENSTEIN, 1995, cap. 8.</li><li>KERNIGHAN; RITCHIE, 1989.</li></ul></section>
+</main>
+<script src="aula.js"></script>
+</body>
+</html>

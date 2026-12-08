@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>0154 · Bellman-Ford: pesos negativos · Aula</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Oxanium:wght@600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="aula.css">
+</head>
+<body>
+<main>
+<nav class="volta"><a href="../index.html#conteudo/23-grafos-avancados#0154--bellman-ford-pesos-negativos">← Assunto 0154 no guia</a></nav>
+<h1>Bellman-Ford: caminhos com trechos negativos</h1>
+<p class="promessa">Você vai saber achar o menor custo quando alguns trechos pagam mais do que custam.</p>
+
+<figure><svg viewBox="0 0 720 130" role="img" aria-label="Mapa: mapa do motoboy com trecho negativo, Dijkstra erra, relaxar, Bellman-Ford em V-1 rodadas, rodada extra"><defs><marker id="m-out-1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--out)"/></marker><marker id="m-back-1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--back)"/></marker><marker id="m-err-1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--err)"/></marker><marker id="m-ink-1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker><marker id="m-ok-1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--ok)"/></marker></defs><rect x="10" y="40" width="100" height="50" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="60.0" y="62" text-anchor="middle">Trecho de</text><text x="60.0" y="78" text-anchor="middle">custo -4</text><line x1="110" y1="65" x2="140" y2="65" stroke="var(--err)" stroke-width="2" marker-end="url(#m-err-1)"/><rect x="140" y="40" width="100" height="50" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="190.0" y="62" text-anchor="middle">Dijkstra</text><text x="190.0" y="78" text-anchor="middle">fixa cedo</text><line x1="240" y1="65" x2="270" y2="65" stroke="var(--out)" stroke-width="2" marker-end="url(#m-out-1)"/><rect x="270" y="40" width="170" height="50" rx="4" fill="var(--subtle)" stroke="var(--out)" stroke-width="3"/><text x="355.0" y="62" text-anchor="middle">Relaxar tudo,</text><text x="355.0" y="78" text-anchor="middle">V - 1 rodadas</text><line x1="440" y1="65" x2="470" y2="65" stroke="var(--out)" stroke-width="2" marker-end="url(#m-out-1)"/><rect x="470" y="40" width="110" height="50" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="525.0" y="62" text-anchor="middle">Rodada extra:</text><text x="525.0" y="78" text-anchor="middle">ciclo negativo?</text><line x1="580" y1="65" x2="610" y2="65" stroke="var(--back)" stroke-width="2" marker-end="url(#m-back-1)"/><rect x="610" y="40" width="100" height="50" rx="4" fill="var(--sand-bg)" stroke="var(--sand-line)" stroke-width="1.2"/><text x="660.0" y="62" text-anchor="middle">Menor custo</text><text x="660.0" y="78" text-anchor="middle">até Casa</text></svg></figure>
+
+<section style="--c:var(--blue)"><div class="rot"><i>1</i>Cenário</div><h2>O motoboy que ganha em alguns trechos</h2>
+<p>O motoboy sai da Base e quer chegar em Casa gastando o mínimo. Em alguns trechos ele aproveita uma corrida que paga mais do que a gasolina custa. Do Shopping ao Centro, ele gasta R$ 2 e recebe R$ 6 de uma entrega. O custo líquido desse trecho é R$ -4. Os outros trechos têm custo positivo.</p>
+</section>
+
+<section style="--c:var(--amber)"><div class="rot"><i>2</i>O que quebra</div><h2>O Dijkstra fixa o Centro cedo demais</h2>
+<p>O Dijkstra fixa, a cada passo, o vértice mais perto da origem e nunca mais mexe nele. Da Base, o Centro custa R$ 4 direto e o Shopping custa R$ 6. O Dijkstra fixa o Centro com 4 antes de olhar o Shopping. Mas Base, Shopping, Centro custa 6 - 4 = R$ 2. O valor errado passa para os vértices seguintes, e o Dijkstra diz que Casa custa R$ 12, quando custa R$ 10.</p><figure><svg viewBox="0 0 720 170" role="img" aria-label="Base, Shopping e Centro: o Dijkstra fixa o Centro com 4, mas o caminho por Shopping custa 2"><defs><marker id="m-out-2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--out)"/></marker><marker id="m-back-2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--back)"/></marker><marker id="m-err-2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--err)"/></marker><marker id="m-ink-2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker><marker id="m-ok-2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--ok)"/></marker></defs><rect x="20" y="65" width="100" height="40" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="70.0" y="90" text-anchor="middle">Base</text><rect x="310" y="15" width="100" height="40" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="360.0" y="40" text-anchor="middle">Shopping</text><rect x="600" y="65" width="100" height="40" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="650.0" y="90" text-anchor="middle">Centro</text><line x1="120" y1="78" x2="310" y2="40" stroke="var(--out)" stroke-width="2" marker-end="url(#m-out-2)"/><text x="205" y="48" text-anchor="middle" class="mono">6</text><line x1="410" y1="40" x2="600" y2="78" stroke="var(--out)" stroke-width="2" marker-end="url(#m-out-2)"/><text x="520" y="48" text-anchor="middle" class="mono" fill="var(--err)">-4</text><line x1="120" y1="95" x2="600" y2="95" stroke="var(--err)" stroke-width="2" marker-end="url(#m-err-2)"/><text x="360" y="120" text-anchor="middle" fill="var(--err)">4: o Dijkstra fixa aqui</text><text x="360" y="150" text-anchor="middle" fill="var(--ok)">6 - 4 = 2 é menor, mas o Centro já foi fixado</text></svg></figure>
+</section>
+
+<section style="--c:var(--purple)"><div class="rot"><i>3</i>Por que quebra</div><h2>Peso negativo quebra a suposição do Dijkstra</h2>
+<p>O Dijkstra só é seguro se somar um peso nunca diminui o custo. Assim, nenhum caminho que passa por um vértice mais distante chega mais barato (CORMEN et al., 2024, cap. 22). Com peso negativo, passar por um vértice mais distante pode baixar o custo. Um valor fixado cedo pode estar errado, e o algoritmo não volta atrás.</p>
+</section>
+
+<section style="--c:var(--green)"><div class="rot"><i>4</i>O nome</div><h2>Relaxar e o algoritmo de Bellman-Ford</h2>
+<p><b>Relaxar</b> a aresta <code>u -&gt; v</code> de custo <code>c</code> é perguntar se chegar a <code>v</code> por <code>u</code> melhora o que você já sabe: <code>dist[u] + c &lt; dist[v]</code>. Se melhora, atualiza <code>dist[v]</code> e anota <code>anterior[v] = u</code> (CORMEN et al., 2024, cap. 22). O <b>algoritmo de Bellman-Ford</b> não fixa vértice nenhum cedo. Ele faz <b>V - 1 rodadas</b>, e em cada uma relaxa todas as arestas (BELLMAN, 1958). Um <b>ciclo negativo</b> é um ciclo de soma menor que zero; se dá para chegar nele, o caminho mínimo não existe.</p>
+<div class="chave"><b>Ideia-chave:</b> um caminho mínimo tem no máximo V - 1 arestas. A rodada k deixa certa a k-ésima aresta de cada caminho, e V - 1 rodadas bastam.</div>
+</section>
+
+<section style="--c:var(--teal)"><div class="rot"><i>5</i>Como se resolve</div><h2>Rodadas, parada antecipada e rodada extra</h2>
+<p>Cada peça remove uma parte do problema. Começar com INFINITO e relaxar remove a necessidade de acertar de primeira, porque um valor errado numa rodada é corrigido na seguinte. Parar quando uma rodada não muda nada remove rodadas inúteis. Uma rodada extra remove a dúvida do ciclo negativo: se alguma aresta ainda melhora um valor, há ciclo. O custo é O(V · E), contra O((V + E) log V) do Dijkstra com heap.</p><figure><svg viewBox="0 0 720 170" role="img" aria-label="Valores de dist do Centro e da Casa por rodada: Casa passa por 12 e termina em 10"><defs><marker id="m-out-3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--out)"/></marker><marker id="m-back-3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--back)"/></marker><marker id="m-err-3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--err)"/></marker><marker id="m-ink-3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker><marker id="m-ok-3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--ok)"/></marker></defs><text x="150" y="25" text-anchor="middle" fill="var(--muted)">início</text><text x="260" y="25" text-anchor="middle" fill="var(--muted)">rodada 1</text><text x="370" y="25" text-anchor="middle" fill="var(--muted)">rodada 2</text><text x="480" y="25" text-anchor="middle" fill="var(--muted)">rodada 3</text><text x="590" y="25" text-anchor="middle" fill="var(--muted)">rodada 4</text><text x="60" y="70" text-anchor="middle">Centro</text><text x="60" y="125" text-anchor="middle">Casa</text><rect x="120" y="45" width="60" height="36" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="150.0" y="68" text-anchor="middle" class="mono">∞</text><rect x="230" y="45" width="60" height="36" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="260.0" y="68" text-anchor="middle" class="mono">4</text><rect x="340" y="45" width="60" height="36" rx="4" fill="var(--ok-bg)" stroke="var(--ok)" stroke-width="1.2"/><text x="370.0" y="68" text-anchor="middle" class="mono">2</text><rect x="450" y="45" width="60" height="36" rx="4" fill="var(--ok-bg)" stroke="var(--ok)" stroke-width="1.2"/><text x="480.0" y="68" text-anchor="middle" class="mono">2</text><rect x="560" y="45" width="60" height="36" rx="4" fill="var(--ok-bg)" stroke="var(--ok)" stroke-width="1.2"/><text x="590.0" y="68" text-anchor="middle" class="mono">2</text><rect x="120" y="100" width="60" height="36" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="150.0" y="122" text-anchor="middle" class="mono">∞</text><rect x="230" y="100" width="60" height="36" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="260.0" y="122" text-anchor="middle" class="mono">∞</text><rect x="340" y="100" width="60" height="36" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="370.0" y="122" text-anchor="middle" class="mono">∞</text><rect x="450" y="100" width="60" height="36" rx="4" fill="var(--err-bg)" stroke="var(--err)" stroke-width="1.2"/><text x="480.0" y="122" text-anchor="middle" class="mono">12</text><rect x="560" y="100" width="60" height="36" rx="4" fill="var(--ok-bg)" stroke="var(--ok)" stroke-width="1.2"/><text x="590.0" y="122" text-anchor="middle" class="mono">10</text><text x="360" y="160" text-anchor="middle" fill="var(--muted)">o 12 é o valor errado do Dijkstra; a rodada 4 o corrige</text></svg></figure><pre>#include &lt;stdio.h&gt;
+#include &lt;stdbool.h&gt;
+#include &lt;limits.h&gt;
+
+#define V 6
+#define E 9
+#define INFINITO INT_MAX
+
+typedef struct { int de, para, custo; } Trecho;
+
+int main(void) {
+    const char *lugares[V] = {&quot;Base&quot;, &quot;Shopping&quot;, &quot;Centro&quot;, &quot;Faculdade&quot;, &quot;Hospital&quot;, &quot;Casa&quot;};
+    Trecho t[E] = {{4, 5, 3}, {3, 5, 6}, {3, 4, -2}, {2, 3, 9}, {2, 4, 5},
+                   {1, 3, 7}, {1, 2, -4}, {0, 2, 4}, {0, 1, 6}};
+    int dist[V];
+    for (int v = 0; v &lt; V; v++) dist[v] = INFINITO;
+    dist[0] = 0;
+
+    for (int rodada = 1; rodada &lt; V; rodada++) {   // V - 1 rodadas
+        bool mudou = false;
+        for (int k = 0; k &lt; E; k++) {
+            if (dist[t[k].de] != INFINITO &amp;&amp; dist[t[k].de] + t[k].custo &lt; dist[t[k].para]) {
+                dist[t[k].para] = dist[t[k].de] + t[k].custo;
+                mudou = true;
+            }
+        }
+        if (!mudou) break;                         // nada mudou: as próximas também não mudam
+    }
+    bool ciclo_negativo = false;                   // rodada extra
+    for (int k = 0; k &lt; E; k++)
+        if (dist[t[k].de] != INFINITO &amp;&amp; dist[t[k].de] + t[k].custo &lt; dist[t[k].para])
+            ciclo_negativo = true;
+
+    for (int v = 0; v &lt; V; v++) printf(&quot;%s: R$ %d\n&quot;, lugares[v], dist[v]);
+    printf(&quot;ciclo negativo? %s\n&quot;, ciclo_negativo ? &quot;sim&quot; : &quot;não&quot;);
+    return 0;
+}</pre>
+</section>
+
+<section style="--c:var(--purple)"><div class="rot"><i>T</i>Termos</div>
+<dl class="termos"><dt>peso negativo</dt><dd>custo de aresta menor que zero; aqui, um trecho que paga mais do que custa.</dd>
+<dt>relaxar</dt><dd>testar se chegar a <code>v</code> por <code>u</code> melhora a distância conhecida, e atualizá-la se melhora. <span class="evite">Evite: "atualizar" solto.</span></dd>
+<dt>rodada</dt><dd>uma passada que relaxa todas as arestas do grafo.</dd>
+<dt>ciclo negativo</dt><dd>ciclo cuja soma de pesos é menor que zero; cada volta baixa o custo.</dd>
+<dt>rodada extra</dt><dd>V-ésima rodada, feita só para ver se algum valor ainda melhora; se melhora, há ciclo negativo.</dd>
+<dt>INFINITO</dt><dd>valor de <code>dist</code> de quem ainda não foi alcançado; é preciso testar antes de somar.</dd>
+</dl></section>
+
+<section style="--c:var(--amber)"><div class="rot"><i>?</i>Confira</div>
+<div class="check"><p>1. Ao relaxar <code>u -&gt; v</code> de custo -2, com <code>dist[u] = 9</code> e <code>dist[v] = 8</code>, o que acontece?</p>
+<button>nada, porque 9 &gt; 8</button><button data-certo><code>dist[v]</code> passa a 7 e <code>anterior[v]</code> passa a ser <code>u</code></button><button><code>dist[v]</code> passa a 11</button>
+<div class="porque"><code>9 + (-2) = 7</code>, que é menor que 8. A aresta melhora o valor, então <code>dist[v]</code> vira 7 e o melhor caminho passa a chegar por <code>u</code>.</div></div>
+<div class="check"><p>2. As arestas são <code>a -&gt; b</code> (2), <code>b -&gt; c</code> (-3) e <code>c -&gt; a</code> (1), com origem em <code>a</code>. O que o Bellman-Ford informa?</p>
+<button>ciclo negativo</button><button data-certo>sem ciclo negativo, com distâncias 0, 2 e -1</button><button>distâncias infinitas</button>
+<div class="porque">A volta custa 2 - 3 + 1 = 0, que não é negativo. Então <code>dist</code> fica 0, 2 e -1, e a rodada extra não acha melhora.</div></div>
+<div class="check"><p>3. Um grafo tem 50 vértices e 200 arestas. Quantos relaxamentos o Bellman-Ford faz, no máximo, antes da rodada extra?</p>
+<button data-certo>9.800</button><button>10.000</button><button>200</button>
+<div class="porque">São V - 1 = 49 rodadas de 200 arestas, 9.800. A rodada extra soma mais 200.</div></div>
+<div class="check"><p>4. Uma rede tem 1 milhão de arestas, todas com custo positivo. Qual algoritmo usar para os caminhos mínimos?</p>
+<button>Bellman-Ford, que é sempre mais seguro</button><button data-certo>Dijkstra com heap, que é mais rápido sem peso negativo</button><button>nenhum dos dois</button>
+<div class="porque">Sem peso negativo, o Dijkstra é correto e custa O((V + E) log V), contra O(V · E) do Bellman-Ford.</div></div>
+</section>
+
+<section style="--c:var(--sandc)"><div class="rot"><i>F</i>Fontes</div>
+<ul class="fontes"><li>BELLMAN, 1958.</li><li class="proxima">CORMEN et al., 2024, cap. 22.</li></ul></section>
+</main>
+<script src="aula.js"></script>
+</body>
+</html>
