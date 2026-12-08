@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>0139 · Troco com programação dinâmica · Aula</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Oxanium:wght@600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="aula.css">
+</head>
+<body>
+<main>
+<nav class="volta"><a href="../index.html#conteudo/21-programacao-dinamica#0139--troco-com-programação-dinâmica">← Assunto 0139 no guia</a></nav>
+<h1>Troco com programação dinâmica: o último selo</h1>
+<p class="promessa">Você vai explicar como a tabela dp acha o menor número de selos para qualquer conjunto de valores, onde o guloso erra.</p>
+
+<figure><svg viewBox="0 0 720 110" role="img" aria-label="Mapa: carta de 8 reais, último selo, recorrência, tabela, quais selos"><defs><marker id="aO" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--out)"/></marker><marker id="aB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--back)"/></marker><marker id="aE" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--err)"/></marker><marker id="aM" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--muted)"/></marker></defs><rect x="2" y="30" width="118" height="48" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="61.0" y="50.5" text-anchor="middle" fill="var(--ink)">Carta de</text><text x="61.0" y="66.5" text-anchor="middle" fill="var(--ink)">R$ 8</text><line x1="120" y1="54.0" x2="152" y2="54.0" stroke="var(--muted)" stroke-width="2" marker-end="url(#aM)"/><rect x="152" y="30" width="118" height="48" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="211.0" y="50.5" text-anchor="middle" fill="var(--ink)">Último selo s:</text><text x="211.0" y="66.5" text-anchor="middle" fill="var(--ink)">1, 4 ou 5</text><line x1="270" y1="54.0" x2="302" y2="54.0" stroke="var(--muted)" stroke-width="2" marker-end="url(#aM)"/><rect x="302" y="30" width="118" height="48" rx="4" fill="var(--subtle)" stroke="var(--out)" stroke-width="3"/><text x="361.0" y="50.5" text-anchor="middle" fill="var(--ink)">dp[v] = 1 +</text><text x="361.0" y="66.5" text-anchor="middle" fill="var(--ink)">mín dp[v - s]</text><line x1="420" y1="54.0" x2="452" y2="54.0" stroke="var(--muted)" stroke-width="2" marker-end="url(#aM)"/><rect x="452" y="30" width="118" height="48" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="511.0" y="50.5" text-anchor="middle" fill="var(--ink)">Tabela dp de</text><text x="511.0" y="66.5" text-anchor="middle" fill="var(--ink)">0 até 8</text><line x1="570" y1="54.0" x2="602" y2="54.0" stroke="var(--muted)" stroke-width="2" marker-end="url(#aM)"/><rect x="602" y="30" width="118" height="48" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="661.0" y="50.5" text-anchor="middle" fill="var(--ink)">ultimo[v]:</text><text x="661.0" y="66.5" text-anchor="middle" fill="var(--ink)">quais selos</text></svg></figure>
+<section style="--c:var(--blue)"><div class="rot"><i>1</i>Cenário</div><h2>Os selos dos Correios</h2>
+<p>No balcão dos Correios só há selos de R$ 1, R$ 4 e R$ 5, e a sua carta custa R$ 8 de porte. Você quer colar o menor número de selos que somam exatamente R$ 8.</p>
+</section>
+<section style="--c:var(--amber)"><div class="rot"><i>2</i>O que quebra</div><h2>O maior selo que cabe estraga o resto</h2>
+<p>O atendente guloso pega o maior selo que cabe, R$ 5, e completa com três de R$ 1: quatro selos. Mas dois selos de R$ 4 resolvem com dois.</p><figure><svg viewBox="0 0 720 150" role="img" aria-label="Carta de 8 reais: o guloso usa quatro selos e dois de 4 bastam"><defs><marker id="aO" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--out)"/></marker><marker id="aB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--back)"/></marker><marker id="aE" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--err)"/></marker><marker id="aM" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--muted)"/></marker></defs><text x="10" y="40" text-anchor="start" fill="var(--ink)" font-size="12">guloso</text><rect x="90" y="20" width="64" height="36" rx="4" fill="var(--err-bg)" stroke="var(--err)" stroke-width="2.5"/><text x="122.0" y="42.5" text-anchor="middle" fill="var(--ink)" class="mono">R$ 5</text><rect x="160" y="20" width="64" height="36" rx="4" fill="var(--err-bg)" stroke="var(--err)" stroke-width="2.5"/><text x="192.0" y="42.5" text-anchor="middle" fill="var(--ink)" class="mono">R$ 1</text><rect x="230" y="20" width="64" height="36" rx="4" fill="var(--err-bg)" stroke="var(--err)" stroke-width="2.5"/><text x="262.0" y="42.5" text-anchor="middle" fill="var(--ink)" class="mono">R$ 1</text><rect x="300" y="20" width="64" height="36" rx="4" fill="var(--err-bg)" stroke="var(--err)" stroke-width="2.5"/><text x="332.0" y="42.5" text-anchor="middle" fill="var(--ink)" class="mono">R$ 1</text><text x="390" y="43" text-anchor="start" fill="var(--err)">4 selos</text><text x="10" y="100" text-anchor="start" fill="var(--ink)" font-size="12">melhor</text><rect x="90" y="80" width="64" height="36" rx="4" fill="var(--ok-bg)" stroke="var(--ok)" stroke-width="2"/><text x="122.0" y="102.5" text-anchor="middle" fill="var(--ink)" class="mono">R$ 4</text><rect x="160" y="80" width="64" height="36" rx="4" fill="var(--ok-bg)" stroke="var(--ok)" stroke-width="2"/><text x="192.0" y="102.5" text-anchor="middle" fill="var(--ink)" class="mono">R$ 4</text><text x="250" y="103" text-anchor="start" fill="var(--ok)">2 selos</text><text x="360" y="140" text-anchor="middle" fill="var(--muted)" font-size="13">o maior selo que cabe estraga o resto: o sistema {1, 4, 5} não é canônico</text></svg></figure>
+</section>
+<section style="--c:var(--purple)"><div class="rot"><i>3</i>Por que quebra</div><h2>O guloso não volta atrás, e o problema tem escolhas demais</h2>
+<p>O guloso fica com uma escolha e nunca a revê. É o mesmo erro das fichas {1, 3, 4} do assunto 0133: o sistema não é canônico. Testar todas as combinações repetiria subproblemas, como nos degraus. É preciso testar todas as escolhas sem repetir trabalho.</p>
+</section>
+<section style="--c:var(--green)"><div class="rot"><i>4</i>O nome</div><h2>Troco mínimo e dp[v]</h2>
+<p>O <b>troco mínimo</b> recebe um conjunto de valores e quer o menor número de peças que somam exatamente um total (CORMEN et al., 2024, cap. 14). Olhe o <b>último selo</b>: ele foi de R$ 1, 4 ou 5, e antes dele havia um valor menor, já pago com o mínimo. Seja <code>dp[v]</code> o menor número de selos que somam exatamente v reais: <code>dp[v] = 1 + mín(dp[v - s])</code>, para os selos s com <code>s ≤ v</code>, e <code>dp[0] = 0</code> (LINTZMAYER; MOTA, 2023).</p><div class="chave"><b>Ideia-chave:</b> a subestrutura ótima garante que olhar só o último selo basta: tirando-o de uma solução ótima, o que sobra também é ótimo (CORMEN et al., 2024, cap. 14).</div>
+</section>
+<section style="--c:var(--teal)"><div class="rot"><i>5</i>Como se resolve</div><h2>Encher a tabela de 1 até o total, guardar o último selo</h2>
+<p>Para R$ 8: com último selo de R$ 1, antes sobram 7 e <code>dp[7] = 3</code>, total 4. Com R$ 4, sobram 4 e <code>dp[4] = 1</code>, total 2. Com R$ 5, sobram 3 e <code>dp[3] = 3</code>, total 4. O menor é 2. Cada peça remove uma parte do problema: a tabela guarda cada subproblema uma vez; o <code>ultimo[v]</code> guarda o selo que deu o mínimo, e andar para trás (<code>v -= ultimo[v]</code>) diz quais selos são (ZIVIANI, 2010, cap. 2).</p><figure><svg viewBox="0 0 720 170" role="img" aria-label="Tabela dp de 0 a 8: dp[8] escolhe dp[4], pelo selo de R$ 4"><defs><marker id="aO" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--out)"/></marker><marker id="aB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--back)"/></marker><marker id="aE" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--err)"/></marker><marker id="aM" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--muted)"/></marker></defs><g transform="translate(0,34)"><rect x="90" y="60" width="60" height="36" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="120.0" y="82.5" text-anchor="middle" fill="var(--ink)" class="mono">0</text><rect x="150" y="60" width="60" height="36" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="180.0" y="82.5" text-anchor="middle" fill="var(--ink)" class="mono">1</text><rect x="210" y="60" width="60" height="36" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="240.0" y="82.5" text-anchor="middle" fill="var(--ink)" class="mono">2</text><rect x="270" y="60" width="60" height="36" rx="4" fill="var(--bg)" stroke="var(--line2)" stroke-width="1"/><text x="300.0" y="82.5" text-anchor="middle" fill="var(--faint)" class="mono">3</text><rect x="330" y="60" width="60" height="36" rx="4" fill="var(--subtle)" stroke="var(--back)" stroke-width="2.5"/><text x="360.0" y="82.5" text-anchor="middle" fill="var(--ink)" class="mono">1</text><rect x="390" y="60" width="60" height="36" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="420.0" y="82.5" text-anchor="middle" fill="var(--ink)" class="mono">1</text><rect x="450" y="60" width="60" height="36" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.5"/><text x="480.0" y="82.5" text-anchor="middle" fill="var(--ink)" class="mono">2</text><rect x="510" y="60" width="60" height="36" rx="4" fill="var(--bg)" stroke="var(--line2)" stroke-width="1"/><text x="540.0" y="82.5" text-anchor="middle" fill="var(--faint)" class="mono">3</text><rect x="570" y="60" width="60" height="36" rx="4" fill="var(--subtle)" stroke="var(--back)" stroke-width="2.5"/><text x="600.0" y="82.5" text-anchor="middle" fill="var(--ink)" class="mono">2</text><text x="30" y="83" text-anchor="start" fill="var(--ink)" class="mono">dp</text><text x="120" y="116" text-anchor="middle" fill="var(--faint)" class="mono" font-size="11">v = 0</text><text x="180" y="116" text-anchor="middle" fill="var(--faint)" class="mono" font-size="11">v = 1</text><text x="240" y="116" text-anchor="middle" fill="var(--faint)" class="mono" font-size="11">v = 2</text><text x="300" y="116" text-anchor="middle" fill="var(--faint)" class="mono" font-size="11">v = 3</text><text x="360" y="116" text-anchor="middle" fill="var(--faint)" class="mono" font-size="11">v = 4</text><text x="420" y="116" text-anchor="middle" fill="var(--faint)" class="mono" font-size="11">v = 5</text><text x="480" y="116" text-anchor="middle" fill="var(--faint)" class="mono" font-size="11">v = 6</text><text x="540" y="116" text-anchor="middle" fill="var(--faint)" class="mono" font-size="11">v = 7</text><text x="600" y="116" text-anchor="middle" fill="var(--faint)" class="mono" font-size="11">v = 8</text><path d="M360,57 Q480,-18 594,57" fill="none" stroke="var(--back)" stroke-width="2" marker-end="url(#aB)"/><path d="M540,57 Q570,30 582,57" fill="none" stroke="var(--muted)" stroke-width="2" marker-end="url(#aM)"/><path d="M300,57 Q450.0,-50 606,57" fill="none" stroke="var(--muted)" stroke-width="2" marker-end="url(#aM)"/><text x="360" y="150" text-anchor="middle" fill="var(--muted)" font-size="13">dp[8] olha dp[7] + 1 = 4, dp[4] + 1 = 2 e dp[3] + 1 = 4; fica com o menor, o selo de R$ 4</text></g></svg></figure><pre>#include &lt;stdio.h&gt;
+
+#define MAX 100
+#define INF 1000000     // maior que qualquer resposta, e aguenta um + 1
+
+void minimo_selos(const int selo[], int k, int total, int dp[], int ultimo[]) {
+    dp[0] = 0;
+    for (int v = 1; v &lt;= total; v++) {
+        dp[v] = INF;
+        for (int s = 0; s &lt; k; s++) {
+            if (selo[s] &lt;= v &amp;&amp; dp[v - selo[s]] + 1 &lt; dp[v]) {
+                dp[v] = dp[v - selo[s]] + 1;
+                ultimo[v] = selo[s];
+            }
+        }
+    }
+}
+
+int main(void) {
+    int selo[] = {1, 4, 5};
+    int dp[MAX + 1], ultimo[MAX + 1];
+    minimo_selos(selo, 3, 8, dp, ultimo);
+    printf("%d selos:", dp[8]);
+    for (int v = 8; v &gt; 0; v -= ultimo[v]) {
+        printf(" %d", ultimo[v]);
+    }
+    printf("\n");
+    return 0;
+}
+// Saída: 2 selos: 4 4</pre><p>Um valor impossível guarda "infinito": só com selos de R$ 4 e R$ 5 não dá para pagar R$ 3. Com <code>INT_MAX</code>, a conta <code>+ 1</code> estoura o <code>int</code>. O custo é <b>O(total × k)</b> de tempo e O(total) de memória (LINTZMAYER; MOTA, 2023).</p>
+</section>
+
+<section style="--c:var(--purple)"><div class="rot"><i>T</i>Termos</div>
+<dl class="termos"><dt>troco mínimo</dt><dd>menor número de peças que somam exatamente um total.</dd>
+<dt><code>dp[v]</code></dt><dd>menor número de selos que somam exatamente v reais.</dd>
+<dt>último selo</dt><dd>a peça escolhida por último; o que sobra é um subproblema menor.</dd>
+<dt><code>ultimo[v]</code></dt><dd>o selo que deu o mínimo em v; permite recuperar quais selos.</dd>
+<dt>infinito</dt><dd>valor maior que qualquer resposta real, para valores impossíveis; precisa aguentar um + 1. <span class="evite">Evite: <code>INT_MAX</code> (estoura no + 1).</span></dd>
+<dt>O(total × k)</dt><dd>custo: total subproblemas, cada um testando k selos.</dd>
+</dl></section>
+
+<section style="--c:var(--amber)"><div class="rot"><i>?</i>Confira</div>
+<div class="check"><p>Os selos são R$ 1, R$ 3 e R$ 4, e a carta custa R$ 6. Quanto vale dp[6], e quais selos saem?</p>
+<button>3, com 4 + 1 + 1</button><button data-certo>2, com dois selos de R$ 3</button><button>2, com 4 + 2</button>
+<div class="porque">O último selo de R$ 3 leva a dp[3] = 1, que dá 2. O de R$ 4 leva a dp[2] = 2 e o de R$ 1 a dp[5] = 2, os dois com total 3.</div></div>
+<div class="check"><p>Só há selos de R$ 4 e R$ 5. É possível pagar R$ 11?</p>
+<button>Sim, 4 + 4 + 3</button><button data-certo>Não: dp[11] fica infinito, porque tirar um selo leva a dp[7] ou dp[6], impossíveis</button><button>Sim, 5 + 5 + 1</button>
+<div class="porque">Nenhuma soma de 4 e 5 dá 11.</div></div>
+<div class="check"><p>São 2000 reais de total e 4 tipos de selo. Quantas comparações do mínimo o laço faz?</p>
+<button data-certo>Cerca de 8000, O(total × k)</button><button>Cerca de 2000, O(total)</button><button>Cerca de 4 milhões</button>
+<div class="porque">São 2000 valores, cada um testando 4 selos.</div></div>
+</section>
+
+<section style="--c:var(--sandc)"><div class="rot"><i>F</i>Fontes</div>
+<ul class="fontes"><li class="proxima">CORMEN et al., 2024, cap. 14.</li><li>LINTZMAYER; MOTA, 2023.</li><li>ZIVIANI, 2010, cap. 2.</li><li>KERNIGHAN; RITCHIE, 1989.</li></ul></section>
+</main>
+<script src="aula.js"></script>
+</body>
+</html>

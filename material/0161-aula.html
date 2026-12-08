@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>0161 · Juntando tudo · Aula</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Oxanium:wght@600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="aula.css">
+</head>
+<body>
+<main>
+<nav class="volta"><a href="../index.html#conteudo/24-busca-de-padroes#0161--juntando-tudo">← Assunto 0161 no guia</a></nav>
+<h1>Mini-grep: escolher o algoritmo medindo</h1>
+<p class="promessa">Você vai saber trocar o algoritmo de busca por um ponteiro para função e dizer qual trabalha menos.</p>
+
+<figure><svg viewBox="0 0 720 130" role="img" aria-label="Mapa: avisos do condomínio, grep, assinatura comum, ponteiro para função Busca, quatro algoritmos medidos"><defs><marker id="m-out-1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--out)"/></marker><marker id="m-back-1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--back)"/></marker><marker id="m-err-1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--err)"/></marker><marker id="m-ink-1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker><marker id="m-ok-1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--ok)"/></marker></defs><rect x="10" y="40" width="100" height="50" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="60.0" y="62" text-anchor="middle">8 avisos</text><text x="60.0" y="78" text-anchor="middle">e "garagem"</text><line x1="110" y1="65" x2="140" y2="65" stroke="var(--out)" stroke-width="2" marker-end="url(#m-out-1)"/><rect x="140" y="40" width="100" height="50" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="190.0" y="62" text-anchor="middle">Laço de</text><text x="190.0" y="78" text-anchor="middle">linhas do grep</text><line x1="240" y1="65" x2="270" y2="65" stroke="var(--out)" stroke-width="2" marker-end="url(#m-out-1)"/><rect x="270" y="40" width="170" height="50" rx="4" fill="var(--subtle)" stroke="var(--out)" stroke-width="3"/><text x="355.0" y="62" text-anchor="middle">Ponteiro para</text><text x="355.0" y="78" text-anchor="middle">função Busca</text><line x1="440" y1="65" x2="470" y2="65" stroke="var(--out)" stroke-width="2" marker-end="url(#m-out-1)"/><rect x="470" y="40" width="110" height="50" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="525.0" y="62" text-anchor="middle">4 algoritmos</text><text x="525.0" y="78" text-anchor="middle">mesma assinatura</text><line x1="580" y1="65" x2="610" y2="65" stroke="var(--back)" stroke-width="2" marker-end="url(#m-back-1)"/><rect x="610" y="40" width="100" height="50" rx="4" fill="var(--sand-bg)" stroke="var(--sand-line)" stroke-width="1.2"/><text x="660.0" y="62" text-anchor="middle">Comparações</text><text x="660.0" y="78" text-anchor="middle">contadas</text></svg></figure>
+
+<section style="--c:var(--blue)"><div class="rot"><i>1</i>Cenário</div><h2>O grep da garagem</h2>
+<p>O síndico quer ler só os avisos do condomínio que falam da garagem. No terminal, <code>grep garagem avisos.txt</code> resolve: o <b>grep</b> mostra as linhas de um arquivo que contêm um padrão (KERNIGHAN; RITCHIE, 1989). Aqui são 8 avisos, e o grep mostra as linhas 3, 5 e 8. A linha 3 tem duas ocorrências, então o total é 4.</p>
+</section>
+
+<section style="--c:var(--amber)"><div class="rot"><i>2</i>O que quebra</div><h2>O algoritmo com a melhor garantia perde</h2>
+<p>Você escolhe o KMP, porque ele garante O(n + m) em qualquer caso. Mede as comparações de letra nas 8 linhas. A força bruta faz 348. O KMP faz 368, mais que ela. O Horspool faz 83 e o Rabin-Karp faz 28, contando só a conferência letra a letra. O algoritmo com a melhor garantia não é o que trabalha menos neste texto.</p><figure><svg viewBox="0 0 720 190" role="img" aria-label="Comparações de letra nas 8 linhas: força bruta 348, KMP 368, Horspool 83, Rabin-Karp 28"><defs><marker id="m-out-2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--out)"/></marker><marker id="m-back-2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--back)"/></marker><marker id="m-err-2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--err)"/></marker><marker id="m-ink-2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker><marker id="m-ok-2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--ok)"/></marker></defs><text x="110" y="38" text-anchor="end">força bruta</text><rect x="120" y="20" width="454" height="26" rx="4" fill="var(--subtle)" stroke="var(--out)" stroke-width="1.5"/><text x="581.9130434782609" y="38" text-anchor="start" class="mono">348</text><text x="110" y="78" text-anchor="end">KMP</text><rect x="120" y="60" width="480" height="26" rx="4" fill="var(--err-bg)" stroke="var(--err)" stroke-width="1.5"/><text x="608.0" y="78" text-anchor="start" class="mono">368</text><text x="110" y="118" text-anchor="end">Horspool</text><rect x="120" y="100" width="108" height="26" rx="4" fill="var(--subtle)" stroke="var(--out)" stroke-width="1.5"/><text x="236.26086956521738" y="118" text-anchor="start" class="mono">83</text><text x="110" y="158" text-anchor="end">Rabin-Karp</text><rect x="120" y="140" width="37" height="26" rx="4" fill="var(--subtle)" stroke="var(--out)" stroke-width="1.5"/><text x="164.52173913043478" y="158" text-anchor="start" class="mono">28</text></svg></figure>
+</section>
+
+<section style="--c:var(--purple)"><div class="rot"><i>3</i>Por que quebra</div><h2>A garantia é de pior caso, não do caso comum</h2>
+<p>Num texto do dia a dia, a força bruta falha na primeira letra de quase todo alinhamento, e o custo fica perto de <code>n</code>. O KMP faz comparações a mais quando recua. A garantia dele vale para o pior caso, que quase nunca aparece num aviso de condomínio. O Horspool pula letras. O número do Rabin-Karp só conta a conferência: as contas de hash ficam de fora, então ele não é tempo.</p>
+</section>
+
+<section style="--c:var(--green)"><div class="rot"><i>4</i>O nome</div><h2>Assinatura, ponteiro para função e a tabela de escolha</h2>
+<p>Para trocar de algoritmo sem reescrever o programa, os quatro precisam ter a mesma <b>assinatura</b>: a lista de tipos dos parâmetros e do retorno. Um <b>ponteiro para função</b> é uma variável que guarda o endereço de uma função e permite chamá-la depois (KERNIGHAN; RITCHIE, 1989). O <code>typedef</code> da assinatura cria o tipo <code>Busca</code>. O <b>preparo</b> é o que o algoritmo calcula antes de ler o texto, e a <b>memória extra</b> é o que ele guarda além do texto e do padrão.</p>
+<table><tr><th></th><th>preparo</th><th>pior caso</th><th>caso comum</th><th>ponto forte</th></tr>
+<tr><td>força bruta</td><td>nenhum</td><td>O(n·m)</td><td>perto de <code>n</code></td><td>simples</td></tr>
+<tr><td>KMP</td><td>tabela π, O(m)</td><td>O(n + m)</td><td>entre <code>n</code> e <code>2n</code></td><td>garantia</td></tr>
+<tr><td>Horspool</td><td>saltos</td><td>O(n·m)</td><td>perto de <code>n / m</code></td><td>pula letras</td></tr>
+<tr><td>Rabin-Karp</td><td>hash, O(m)</td><td>O(n·m)</td><td>O(n + m)</td><td>vários padrões</td></tr></table>
+<div class="chave"><b>Ideia-chave:</b> nenhum dos quatro é o melhor em tudo. Escolha pelo texto, pelo padrão e pela garantia que você precisa.</div>
+</section>
+
+<section style="--c:var(--teal)"><div class="rot"><i>5</i>Como se resolve</div><h2>Um vetor de nome e ponteiro</h2>
+<p>O programa guarda um vetor de structs <code>{nome, busca}</code>. Para trocar de algoritmo, você troca o índice: <code>algs[a].busca(...)</code>. A assinatura comum remove a reescrita do laço de linhas. O contador de comparações é somado dentro de cada busca, e não zerado, para juntar o custo do arquivo inteiro. Como o contador não é tempo, meça segundos com <code>clock()</code> em textos grandes (KERNIGHAN; RITCHIE, 1989).</p><figure><svg viewBox="0 0 720 200" role="img" aria-label="Laço do grep chama algs[a].busca, que aponta para um dos quatro algoritmos"><defs><marker id="m-out-3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--out)"/></marker><marker id="m-back-3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--back)"/></marker><marker id="m-err-3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--err)"/></marker><marker id="m-ink-3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker><marker id="m-ok-3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--ok)"/></marker></defs><rect x="10" y="75" width="150" height="50" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="85.0" y="96" text-anchor="middle">laço das 8 linhas</text><text x="85.0" y="112" text-anchor="middle">do grep</text><line x1="160" y1="100" x2="230" y2="100" stroke="var(--out)" stroke-width="2" marker-end="url(#m-out-3)"/><rect x="230" y="75" width="170" height="50" rx="4" fill="var(--subtle)" stroke="var(--out)" stroke-width="3"/><text x="315.0" y="96" text-anchor="middle">algs[a].busca(...)</text><text x="315.0" y="112" text-anchor="middle">tipo Busca</text><line x1="400" y1="90" x2="470" y2="32" stroke="var(--out)" stroke-width="2" marker-end="url(#m-out-3)"/><line x1="400" y1="95" x2="470" y2="78" stroke="var(--out)" stroke-width="2" marker-end="url(#m-out-3)"/><line x1="400" y1="105" x2="470" y2="125" stroke="var(--out)" stroke-width="2" marker-end="url(#m-out-3)"/><line x1="400" y1="110" x2="470" y2="170" stroke="var(--out)" stroke-width="2" marker-end="url(#m-out-3)"/><rect x="470" y="10" width="220" height="40" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="580.0" y="34" text-anchor="middle">força bruta</text><rect x="470" y="58" width="220" height="40" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="580.0" y="82" text-anchor="middle">KMP</text><rect x="470" y="106" width="220" height="40" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="580.0" y="130" text-anchor="middle">Horspool</text><rect x="470" y="154" width="220" height="40" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="580.0" y="178" text-anchor="middle">Rabin-Karp</text></svg></figure><pre>#include &lt;stdio.h&gt;
+#include &lt;string.h&gt;
+
+typedef int (*Busca)(const char *t, int n, const char *p, int m, long *comp);
+
+static int forca_bruta(const char *t, int n, const char *p, int m, long *comp) {
+    int achou = 0;
+    for (int i = 0; i &lt;= n - m; i++) {
+        int j = 0;
+        while (j &lt; m) {
+            (*comp)++;
+            if (t[i + j] != p[j]) break;
+            j++;
+        }
+        if (j == m) achou++;
+    }
+    return achou;
+}
+
+static int horspool(const char *t, int n, const char *p, int m, long *comp) {
+    int salto[256], achou = 0;
+    for (int c = 0; c &lt; 256; c++) salto[c] = m;
+    for (int j = 0; j &lt; m - 1; j++) salto[(unsigned char)p[j]] = m - 1 - j;
+    for (int i = 0; i &lt;= n - m; ) {
+        int j = m - 1;
+        while (j &gt;= 0) {
+            (*comp)++;
+            if (t[i + j] != p[j]) break;
+            j--;
+        }
+        if (j &lt; 0) achou++;
+        i += salto[(unsigned char)t[i + m - 1]];
+    }
+    return achou;
+}
+
+typedef struct { const char *nome; Busca busca; } Algoritmo;
+
+int main(void) {
+    const char *avisos[8] = {
+        &quot;Aviso: a piscina fecha na segunda para limpeza&quot;,
+        &quot;Reunião de condomínio sexta às 19h no salão&quot;,
+        &quot;A garagem do bloco B será pintada; tire o carro da garagem até quinta&quot;,
+        &quot;Achados e perdidos: uma chave de carro na portaria&quot;,
+        &quot;Proibido lavar carro na garagem&quot;,
+        &quot;Mudanças só de segunda a sábado, das 8h às 18h&quot;,
+        &quot;Festa junina no salão: traga um prato&quot;,
+        &quot;Interfone da garagem com defeito&quot;};
+    Algoritmo algs[] = {{&quot;força bruta&quot;, forca_bruta}, {&quot;Horspool&quot;, horspool}};
+    const char *padrao = &quot;garagem&quot;;
+    int m = (int)strlen(padrao);
+
+    for (int a = 0; a &lt; 2; a++) {
+        long comp = 0;
+        int total = 0;
+        for (int l = 0; l &lt; 8; l++)
+            total += algs[a].busca(avisos[l], (int)strlen(avisos[l]), padrao, m, &amp;comp);
+        printf(&quot;%d ocorrências, %3ld comparações: %s\n&quot;, total, comp, algs[a].nome);
+    }
+    return 0;
+}</pre>
+</section>
+
+<section style="--c:var(--purple)"><div class="rot"><i>T</i>Termos</div>
+<dl class="termos"><dt>grep</dt><dd>programa que mostra as linhas de um arquivo que contêm um padrão.</dd>
+<dt>padrão fixo</dt><dd>palavra exata, sem os curingas do grep de verdade.</dd>
+<dt>assinatura</dt><dd>lista de tipos dos parâmetros e do retorno de uma função.</dd>
+<dt>ponteiro para função</dt><dd>variável que guarda o endereço de uma função e permite chamá-la depois.</dd>
+<dt>preparo</dt><dd>o que o algoritmo calcula antes de ler o texto: tabela π, tabela de saltos, hash do padrão.</dd>
+<dt>caso comum</dt><dd>o que o algoritmo faz num texto do dia a dia, diferente do pior caso.</dd>
+<dt><code>clock()</code></dt><dd>função de <code>&lt;time.h&gt;</code> que devolve o tempo de processador em tiques. <span class="evite">Evite: medir tempo com contagem de comparações.</span></dd>
+</dl></section>
+
+<section style="--c:var(--amber)"><div class="rot"><i>?</i>Confira</div>
+<div class="check"><p>1. Você tem 500 palavras de 6 letras para procurar no mesmo texto de uma vez. Qual dos quatro algoritmos combina melhor?</p>
+<button>Horspool, que pula letras</button><button data-certo>Rabin-Karp, que compara hashes de janelas do mesmo tamanho</button><button>KMP, por causa da tabela π</button>
+<div class="porque">O Rabin-Karp trata cada janela como um número e compara o hash dela com os 500 hashes dos padrões, que têm o mesmo tamanho. Custa quase o mesmo que procurar um padrão só.</div></div>
+<div class="check"><p>2. Por que o contador de comparações de letra não diz qual algoritmo é mais rápido em segundos?</p>
+<button data-certo>porque conta só comparações de letra; multiplicações do Rabin-Karp e consultas à tabela do Horspool ficam de fora</button><button>porque o contador é impreciso</button><button>porque só funciona com <code>clock()</code></button>
+<div class="porque">O contador não depende da máquina, mas não é tempo. Para o tempo, meça com <code>clock()</code> em textos de milhões de letras.</div></div>
+<div class="check"><p>3. Num texto comum, qual faz menos comparações, a força bruta ou o KMP?</p>
+<button>o KMP, sempre, por causa da garantia O(n + m)</button><button data-certo>a força bruta pode fazer menos, porque falha cedo e o KMP faz comparações a mais ao recuar</button><button>são sempre iguais</button>
+<div class="porque">Nas 8 linhas do condomínio, a força bruta fez 348 e o KMP, 368. A garantia do KMP é de pior caso. A vantagem dele só aparece quando o texto repete pedaços do começo do padrão.</div></div>
+<div class="check"><p>4. Por que <code>"garagem"</code> não acha <code>"GARAGEM"</code>?</p>
+<button>porque o algoritmo ignora maiúsculas</button><button data-certo>porque maiúscula e minúscula são bytes diferentes</button><button>porque o texto está em UTF-8</button>
+<div class="porque">Os algoritmos trabalham com bytes. <code>g</code> e <code>G</code> são bytes diferentes, e a comparação de letra falha na primeira.</div></div>
+</section>
+
+<section style="--c:var(--sandc)"><div class="rot"><i>F</i>Fontes</div>
+<ul class="fontes"><li>KERNIGHAN; RITCHIE, 1989.</li><li>CORMEN et al., 2024, cap. 32.</li><li class="proxima">ZIVIANI, 2010, cap. 8.</li></ul></section>
+</main>
+<script src="aula.js"></script>
+</body>
+</html>
