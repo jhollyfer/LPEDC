@@ -1,4 +1,4 @@
-/* Aulas visuais (skill aula, estilo de .claude/skills/aula/STYLE.md). Um arquivo para as 189 aulas. */
+/* Aulas visuais (skill lesson, estilo de .claude/skills/lesson/STYLE.md). Um arquivo para as 189 aulas. */
 :root{color-scheme:light;--bg:#FFFFFF;--subtle:#F5F7F9;--ink:#1B2632;--body:#263444;--muted:#4A5D72;--faint:#677A8E;--line:#E3E8ED;--line2:#CBD3DB;--sand-bg:#FCFAF7;--sand-line:#E6D5C1;--sand:#5B4630;--term:#5A4BD1;--term-bg:#ECEAFB;--ok:#2F8A5B;--ok-bg:#E3F3EA;--err:#B83A31;--err-bg:#FBE6E3;--focus:#3767A8;--out:#3767A8;--back:#C9A96E;--blue:#3767A8;--amber:#B87A12;--purple:#5A4BD1;--green:#2F8A5B;--teal:#0E7C86;--sandc:#8A6A3F}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--body);font:16px/1.65 Onest,system-ui,-apple-system,"Segoe UI",sans-serif}

@@ -99,7 +99,7 @@ Uma frase que puxa o fluxograma:
   diagrama da ideia e o fluxograma mostram o **mesmo cenário com os mesmos valores**.
 - **Confira** (opcional, `DECISIONS.md` #18): no fim do `texto.md`, `{{confira}}` e de 3 a 5
   perguntas numeradas que aplicam o conceito num caso novo, cada uma seguida de
-  `<details><summary>Resposta</summary>` com 1 a 3 frases. A skill `aula` (`.claude/skills/aula/`)
+  `<details><summary>Resposta</summary>` com 1 a 3 frases. A skill `lesson` (`.claude/skills/lesson/`)
   escreve essa seção e confere a escada do conceito.
 - Assunto difícil (ponteiros, recursão, árvores) pode ter `### Passo a passo` depois do código,
   com um teste de mesa em tabela; o gerador o rebaixa para `####`.

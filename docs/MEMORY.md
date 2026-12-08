@@ -19,7 +19,7 @@ arquitetura do curso) e `video-aula` (vídeo narrado; saída fora do commit). O 
 Confira entrou nos 189 assuntos, e as 73 aulas do painel ganharam "O problema", "Termos" e
 "Confira" (campos `problema`, `termos`, `confira`, exigidos pelo `quiz.mjs --check`). As respostas
 foram escritas por agentes e conferidas à mão, quase nenhuma compilada: o dono ainda não leu.
-Cada assunto tem também a aula visual `material/NNNN-aula.html` (skill `aula --html`, o `/lesson`
+Cada assunto tem também a aula visual `material/NNNN-aula.html` (skill `lesson --html`, o `/lesson`
 do ganeko), com link no Conceito, e a arquitetura tem mapas gerados por script em
 `docs/architecture/` (skill `mapas`). Os erros que os agentes apontaram no texto foram corrigidos
 (0015, 0036, 0040, 0070, 0135, 0144, 0163, aulas 0070 e 0173); a citação de CORMEN 2012 no 0132
@@ -90,7 +90,7 @@ frase), "BST" como nome, uma comparação de chave por volta na busca binária.
 
 ## Próximos passos
 
-- Ler por amostra o Confira dos módulos e das aulas; corrigir o que estiver errado com `/aula`.
+- Ler por amostra o Confira dos módulos e das aulas; corrigir o que estiver errado com `/lesson`.
 - Quando sair o gabarito definitivo da 070/2026, conferir as letras e anuladas em `PROVAS.md`,
   `provas-ppgi-ufam/2026-070-prova-conhecimento.md` e `_gerador/provas/2026-070.json`.
 - O plano de estudo do `PPGI.md` ("Comece aqui") ainda é o de 09/11 a 27/11; decidir com o dono se

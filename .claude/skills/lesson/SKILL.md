@@ -1,5 +1,5 @@
 ---
-name: aula
+name: lesson
 description: Melhora um assunto do LPEDC pela escada da aula (cenário, o que quebra, por quê, nome, solução) e escreve o Confira; com --html, gera também uma aula visual em HTML do assunto.
 disable-model-invocation: true
 argument-hint: "<NNNN | módulo, ex.: 0005 ou 02-> [--html] [--dark]"

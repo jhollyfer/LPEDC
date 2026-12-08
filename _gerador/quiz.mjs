@@ -228,7 +228,7 @@ function conferirAulas() {
     }
     if (!Array.isArray(a.caracteristicas) || a.caracteristicas.length < 2) e.push(`aula ${num}: menos de 2 características`)
     for (const campo of ['vantagens', 'desvantagens']) if (a[campo] && !Array.isArray(a[campo])) e.push(`aula ${num}: "${campo}" não é lista`)
-    // escada da skill aula (DECISIONS.md #18): o problema antes do nome, termos e perguntas de aplicar
+    // escada da skill lesson (DECISIONS.md #18): o problema antes do nome, termos e perguntas de aplicar
     if (!a.problema?.trim()) e.push(`aula ${num}: sem "problema" (cenário, o que quebra e por quê)`)
     if (!Array.isArray(a.termos) || a.termos.length < 2 || a.termos.some((t) => !t.termo || !t.def)) e.push(`aula ${num}: "termos" precisa de 2 ou mais { termo, def }`)
     if (!Array.isArray(a.confira) || a.confira.length < 3 || a.confira.length > 5 || a.confira.some((c) => !c.p || !c.r)) e.push(`aula ${num}: "confira" precisa de 3 a 5 { p, r }`)

@@ -5,7 +5,7 @@ disable-model-invocation: true
 argument-hint: "<concept, link, file or lesson slug> [--tts kokoro] [--voice pm_alex]"
 ---
 
-> Adaptada de ganeko-skills (MIT, `../LICENSE-ganeko-skills`). Converse em pt-BR e narre em português (`"lang": "pt"`, voz `pm_alex` no Kokoro). No LPEDC, a fonte é um assunto `NNNN` ou um `material/NNNN-aula.html` da skill `aula`, e a saída vai para `material/NNNN-video/` (fora do commit, por causa do tamanho). Precisa de Python 3.10+, Node 18+ e ffmpeg; rode `scripts/setup.sh` uma vez.
+> Adaptada de ganeko-skills (MIT, `../LICENSE-ganeko-skills`). Converse em pt-BR e narre em português (`"lang": "pt"`, voz `pm_alex` no Kokoro). No LPEDC, a fonte é um assunto `NNNN` ou um `material/NNNN-aula.html` da skill `lesson`, e a saída vai para `material/NNNN-video/` (fora do commit, por causa do tamanho). Precisa de Python 3.10+, Node 18+ e ffmpeg; rode `scripts/setup.sh` uma vez.
 
 
 A **video lesson** is one continuous animated scene, synced word by word to one narrator, that explains one concept. The **source** can be anything: a topic, a link, a PDF, code, notes, or a `lesson.html` from the `lesson` skill. Everything is written to `./lessons/<slug>/` (an existing lesson keeps its folder). Scripts live in this skill's folder (`scripts/`, `tts/`); first run needs `scripts/setup.sh`.

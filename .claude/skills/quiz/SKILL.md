@@ -1,6 +1,6 @@
 ---
 name: quiz
-description: Quiz socrático sobre um assunto do LPEDC, um módulo, uma questão de prova do PPGI ou um arquivo, uma pergunta com nota por vez. Use para "/quiz", "me testa sobre…". Ensinar do zero é a skill aula.
+description: Quiz socrático sobre um assunto do LPEDC, um módulo, uma questão de prova do PPGI ou um arquivo, uma pergunta com nota por vez. Use para "/quiz", "me testa sobre…". Ensinar do zero é a skill lesson.
 argument-hint: "<NNNN | módulo | prova, ex.: 2026-070 q12 | caminho>"
 ---
 

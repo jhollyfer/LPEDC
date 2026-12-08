@@ -230,7 +230,7 @@ for (const modulo of readdirSync(pastaModulos).filter((n) => /^\d{2}-/.test(n)).
     capitulos.push([
       `## ${titulo}`, '',
       '### Conceito', '', conceito, '',
-      // a aula visual do assunto (skill aula, material/NNNN-aula.html), quando existe
+      // a aula visual do assunto (skill lesson, material/NNNN-aula.html), quando existe
       ...(existsSync(join(MAT, `${pasta.slice(0, 4)}-aula.html`)) ? [`Aula visual, com mapa, desenhos e perguntas: [${pasta.slice(0, 4)}-aula.html](material/${pasta.slice(0, 4)}-aula.html).`, ''] : []),
       '### Exemplo', '', trabalhado, '', exemplosDoAssunto(pasta), '',
       ...(confira ? ['### Confira', '', confira, ''] : []),
