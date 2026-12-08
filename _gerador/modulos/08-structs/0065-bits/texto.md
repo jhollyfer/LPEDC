@@ -123,3 +123,29 @@ int main(void) {
 escrever?" é um `&` com a máscara. Se sobrou algum bit ligado, a resposta é Sim:
 
 {{fluxograma}}
+
+{{confira}}
+
+1. Quanto vale `13 & 6`?
+
+<details><summary>Resposta</summary>
+
+Vale 4. Em binário, `1101 & 0110` dá `0100`, porque só o bit 2 está ligado nos dois.
+
+</details>
+
+2. Com `p = 4` (`LER`), quanto vale `p` depois de `p |= ESCREVER;` e de `p &= ~LER;`, sendo `ESCREVER` igual a 2?
+
+<details><summary>Resposta</summary>
+
+Vale 2. O `|=` leva `p` de `100` a `110` (6), e o `&= ~LER` desliga o bit 2 e deixa `010`.
+
+</details>
+
+3. Escreva um teste que diz se o bit 3 de `x` (um `unsigned`) está ligado.
+
+<details><summary>Resposta</summary>
+
+`if (x & (1u << 3))`, ou `if ((x >> 3) & 1u)`. A máscara `1u << 3` vale 8 e deixa só o bit 3 passar.
+
+</details>

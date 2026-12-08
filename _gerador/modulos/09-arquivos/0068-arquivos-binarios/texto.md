@@ -126,3 +126,29 @@ O programa não usa laço para chegar ao café. São dois `fseek` e um `fread`, 
 com 3 milhões:
 
 {{fluxograma}}
+
+{{confira}}
+
+1. Um `Produto` ocupa 32 bytes. Em que byte do arquivo começa o registro 5, e como o programa chega lá?
+
+<details><summary>Resposta</summary>
+
+No byte 160, porque 5 vezes 32 dá 160. O comando é `fseek(arq, 5 * sizeof(Produto), SEEK_SET);`.
+
+</details>
+
+2. Um arquivo binário tem 640 bytes e cada registro tem 32. Como descobrir quantos registros ele tem, e qual é a resposta?
+
+<details><summary>Resposta</summary>
+
+Faça `fseek(arq, 0, SEEK_END)`, depois `ftell(arq)` e divida por `sizeof(Produto)`. São 640 / 32 = 20 registros.
+
+</details>
+
+3. Uma struct tem o campo `char *nome` e é gravada com `fwrite`. O que vai para o arquivo no lugar do nome?
+
+<details><summary>Resposta</summary>
+
+O endereço do ponteiro, 8 bytes que não significam nada na próxima execução. O texto do nome nem é gravado. Use `char nome[20]`, que fica dentro da struct.
+
+</details>

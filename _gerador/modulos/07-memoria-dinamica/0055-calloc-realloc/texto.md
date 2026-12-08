@@ -103,3 +103,29 @@ int main(void) {
 O programa pergunta "encheu?" a cada Pix, mas só desvia para o `realloc` duas vezes:
 
 {{fluxograma}}
+
+{{confira}}
+
+1. Depois de `int *c = calloc(4, sizeof(int));`, quanto vale `c[3]`? E se o bloco viesse de `malloc(4 * sizeof(int))`?
+
+<details><summary>Resposta</summary>
+
+Com o `calloc`, `c[3]` vale 0. Com o `malloc`, vale lixo, e você precisaria zerar o bloco num laço.
+
+</details>
+
+2. `p = realloc(p, 400);` falha por falta de memória. O que acontece com `p` e com o bloco antigo?
+
+<details><summary>Resposta</summary>
+
+O `realloc` devolve `NULL`, e `p` passa a valer `NULL`. O bloco antigo continua no heap, mas ninguém guarda o endereço dele, e ele vaza. Use um ponteiro temporário e só copie para `p` depois de conferir.
+
+</details>
+
+3. O vetor começa com capacidade 1 e dobra ao encher. Quantos `realloc` são feitos até guardar 9 elementos?
+
+<details><summary>Resposta</summary>
+
+Quatro. A capacidade vai 1, 2, 4, 8 e 16: o 2º, o 3º, o 5º e o 9º elemento acham o bloco cheio e forçam a dobra.
+
+</details>

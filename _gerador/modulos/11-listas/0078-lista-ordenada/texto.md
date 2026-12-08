@@ -140,3 +140,29 @@ Para as 10:15, o laço roda uma vez, `ant` é o 09:00 e o caminho termina em
 `ant->prox = novo`. Para as 9:00, `ant == NULL` e o novo vira o início:
 
 {{fluxograma}}
+
+{{confira}}
+
+1. A lista ordenada é `10 -> 20 -> 30` e entra o 25. Onde o laço para, e quais duas setas são religadas?
+
+<details><summary>Resposta</summary>
+
+O laço para com `p` no 30 e `ant` no 20. Primeiro `novo->prox = p`, depois `ant->prox = novo`.
+
+</details>
+
+2. Na mesma lista `10 -> 20 -> 30`, entra o 5. O que acontece com `ant` e com o início?
+
+<details><summary>Resposta</summary>
+
+O laço nem anda, então `ant` continua `NULL`. O nó novo aponta para o 10 e vira o início da lista.
+
+</details>
+
+3. Na lista `10 -> 20 -> 20 -> 30`, onde entra um novo 20 com `p->valor < valor` no laço? E com `<=`?
+
+<details><summary>Resposta</summary>
+
+Com `<`, entra antes dos dois 20 já existentes. Com `<=`, entra depois deles.
+
+</details>

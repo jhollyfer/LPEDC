@@ -106,3 +106,29 @@ int main(void) {
 O programa só bloqueia o Pix se for horário noturno **e** o valor passar do limite:
 
 {{fluxograma}}
+
+{{confira}}
+
+1. Com `typedef double Reais;` e `typedef double Dolares;`, a linha `Dolares d = r;` compila quando `r` é `Reais`?
+
+<details><summary>Resposta</summary>
+
+Compila, porque os dois apelidos são o mesmo tipo, `double`. O `typedef` cria sinônimo, não tipo novo. Para o compilador barrar a mistura, embrulhe cada valor numa struct.
+
+</details>
+
+2. Como você daria o apelido `Byte` ao tipo `unsigned char`?
+
+<details><summary>Resposta</summary>
+
+`typedef unsigned char Byte;`. Escreva a declaração de uma variável, `unsigned char Byte;`, e ponha `typedef` na frente.
+
+</details>
+
+3. Dado `typedef struct { int dia; int mes; } Data;`, a declaração `struct Data d2;` compila?
+
+<details><summary>Resposta</summary>
+
+Não. A struct foi declarada sem nome, e só o apelido `Data` existe. Escreva `Data d2;`.
+
+</details>

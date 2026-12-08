@@ -65,7 +65,7 @@ inteiro, com o tipo do erro (`heap-use-after-free`, `heap-buffer-overflow`,
 ---
 
 > [!NOTE]
-> Cada assunto tem três partes: **Conceito** (a explicação), **Exemplo** (um programa que compila sozinho: rode e compare com a saída no fim do código) e **Exercícios** (cada um é um arquivo em `material/` com o esqueleto e o espaço para a resposta; resoluções em `_respostas/11-listas/`).
+> Cada assunto tem estas partes: **Conceito** (a explicação), **Exemplo** (um programa que compila sozinho: rode e compare com a saída no fim do código), **Confira** (perguntas para aplicar a ideia num caso novo, com a resposta escondida) e **Exercícios** (cada um é um arquivo em `material/` com o esqueleto e o espaço para a resposta; resoluções em `_respostas/11-listas/`).
 
 ## 0075 · Vetor dinâmico
 
@@ -221,6 +221,32 @@ Mais exemplos para rodar:
 
 - [`A149.c`](material/A149.c): Quantas vezes o vetor mudou de casa
 - [`A150.c`](material/A150.c): Inserir e remover no meio: todo mundo se mexe
+
+### Confira
+
+1. Um vetor dinâmico começa com capacidade 2 e dobra ao encher. Quantos `realloc` acontecem até guardar 9 despesas, e qual é a capacidade final?
+
+<details><summary>Resposta</summary>
+
+Três `realloc`, e a capacidade final é 16. O 3º item leva a capacidade a 4, o 5º a 8 e o 9º a 16.
+
+</details>
+
+2. Uma lista em vetor tem 1000 itens e você remove o da posição 0. Quantos itens são deslocados, e qual é o custo?
+
+<details><summary>Resposta</summary>
+
+Os 999 restantes andam uma casa para trás, e o custo é O(n). Remover do fim não desloca ninguém.
+
+</details>
+
+3. Por que `lista_libera` dá `free` no vetor de itens antes de dar `free` na struct?
+
+<details><summary>Resposta</summary>
+
+Porque o vetor é lido pelo campo `itens` da struct. Depois do `free` da struct, ler esse campo é ler memória devolvida.
+
+</details>
 
 ### Exercícios
 
@@ -478,6 +504,32 @@ Mais exemplos para rodar:
 - [`A151.c`](material/A151.c): Andando pelas setas: o terceiro nó e a lista vazia
 - [`A152.c`](material/A152.c): Inserir no fim com um ponteiro para o último
 
+### Confira
+
+1. A lista é `20 -> 10` e o programa executa `inicio = lista_insere_inicio(inicio, 30);`. Para quem aponta o `prox` do nó novo, e quem é o início?
+
+<details><summary>Resposta</summary>
+
+O `prox` do nó novo aponta para o nó 20, e o início passa a ser o nó 30. A lista fica `30 -> 20 -> 10`.
+
+</details>
+
+2. Quantas setas você segue para chegar ao 4º nó de uma lista, partindo do início?
+
+<details><summary>Resposta</summary>
+
+Três. Cada seta leva ao nó seguinte, então chegar ao nó de índice `i` custa `i` passos, O(i).
+
+</details>
+
+3. Dentro de `typedef struct no { int valor; No *prox; } No;`, o que o compilador diz sobre `No *prox`?
+
+<details><summary>Resposta</summary>
+
+Diz `unknown type name 'No'`, porque o apelido só passa a existir depois do `;`. Dentro das chaves, escreva `struct no *prox;`.
+
+</details>
+
 ### Exercícios
 
 **Exercício E451** · ★☆☆
@@ -733,6 +785,32 @@ Mais exemplos para rodar:
 - [`A153.c`](material/A153.c): Buscar por condição e tirar o último
 - [`A154.c`](material/A154.c): Nó-cabeça: a remoção sem caso especial
 
+### Confira
+
+1. A lista é `31 -> 17 -> 42 -> 8` e você remove o 42. Qual seta muda, e o que vem depois?
+
+<details><summary>Resposta</summary>
+
+O `prox` do nó 17 passa a apontar para o nó 8 (`ant->prox = p->prox`). Só depois disso vem o `free` do nó 42.
+
+</details>
+
+2. Ao remover o 31, o primeiro nó, `ant` ainda vale `NULL`. O que muda no lugar da seta do anterior?
+
+<details><summary>Resposta</summary>
+
+Muda o próprio início da lista: `*inicio = p->prox`. Por isso a função recebe `No **inicio` e quem chama passa `&inicio`.
+
+</details>
+
+3. O que está errado em `while (p->valor != valor && p != NULL)`, e como corrigir?
+
+<details><summary>Resposta</summary>
+
+Quando o valor não está na lista, `p` vira `NULL` e `p->valor` é lido antes do teste, derrubando o programa. Troque a ordem: `p != NULL && p->valor != valor`.
+
+</details>
+
 ### Exercícios
 
 **Exercício E457** · ★☆☆
@@ -985,6 +1063,32 @@ Mais exemplos para rodar:
 - [`A155.c`](material/A155.c): Tabela do campeonato: maior primeiro
 - [`A156.c`](material/A156.c): A chamada da turma em ordem alfabética
 
+### Confira
+
+1. A lista ordenada é `10 -> 20 -> 30` e entra o 25. Onde o laço para, e quais duas setas são religadas?
+
+<details><summary>Resposta</summary>
+
+O laço para com `p` no 30 e `ant` no 20. Primeiro `novo->prox = p`, depois `ant->prox = novo`.
+
+</details>
+
+2. Na mesma lista `10 -> 20 -> 30`, entra o 5. O que acontece com `ant` e com o início?
+
+<details><summary>Resposta</summary>
+
+O laço nem anda, então `ant` continua `NULL`. O nó novo aponta para o 10 e vira o início da lista.
+
+</details>
+
+3. Na lista `10 -> 20 -> 20 -> 30`, onde entra um novo 20 com `p->valor < valor` no laço? E com `<=`?
+
+<details><summary>Resposta</summary>
+
+Com `<`, entra antes dos dois 20 já existentes. Com `<=`, entra depois deles.
+
+</details>
+
 ### Exercícios
 
 **Exercício E463** · ★☆☆
@@ -1222,6 +1326,32 @@ Mais exemplos para rodar:
 - [`A157.c`](material/A157.c): Mexendo nas duas pontas: a fila do pronto-socorro
 - [`A158.c`](material/A158.c): O controle remoto: canal seguinte e canal anterior
 
+### Confira
+
+1. Quanto dá `sizeof(No)` de um nó com `int valor` e dois ponteiros, num PC de 64 bits?
+
+<details><summary>Resposta</summary>
+
+Dá 24: 4 do `int`, 4 de preenchimento e 8 de cada ponteiro. O nó da lista simples tem 16.
+
+</details>
+
+2. Na lista `1 <-> 2 <-> 3`, você remove o 2. Quais duas setas mudam?
+
+<details><summary>Resposta</summary>
+
+O `prox` do 1 passa a apontar para o 3, e o `ant` do 3 passa a apontar para o 1. Depois vem o `free` do nó 2.
+
+</details>
+
+3. A lista tem um único nó e você o remove. Como ficam `inicio`, `fim` e `tamanho`?
+
+<details><summary>Resposta</summary>
+
+`inicio` e `fim` ficam `NULL`, e `tamanho` fica 0. O nó sozinho é primeiro e último ao mesmo tempo, então passa pelos dois `if`.
+
+</details>
+
 ### Exercícios
 
 **Exercício E469** · ★☆☆
@@ -1457,6 +1587,32 @@ Mais exemplos para rodar:
 
 - [`A159.c`](material/A159.c): A playlist no repetir: um nó só, as duas pontas e o meio
 - [`A160.c`](material/A160.c): Batata quente: quem sobra na roda?
+
+### Confira
+
+1. Por que a lista circular guarda o ponteiro para o último nó, e não para o primeiro?
+
+<details><summary>Resposta</summary>
+
+Porque o primeiro está a uma seta de distância, em `ultimo->prox`, e as duas pontas ficam a O(1). Guardando o primeiro, achar o último custaria dar a volta no anel, O(n).
+
+</details>
+
+2. Um laço `while (p != NULL)` percorre uma lista circular com 3 nós. O que acontece?
+
+<details><summary>Resposta</summary>
+
+Ele nunca termina, porque nenhum `prox` é `NULL`. Use um `do-while` que para quando `p` volta ao ponto de partida.
+
+</details>
+
+3. As mesas estão em roda, `3 -> 7 -> 12 -> 15`, e `ultimo` aponta para o 15. Depois de `ultimo = ultimo->prox;`, quem é o primeiro?
+
+<details><summary>Resposta</summary>
+
+O primeiro passa a ser o 7, e o 3 vira o último. Nenhum nó mudou: só o ponteiro de referência andou uma casa.
+
+</details>
 
 ### Exercícios
 
@@ -1698,6 +1854,32 @@ Mais exemplos para rodar:
 
 - [`A161.c`](material/A161.c): A trilha do trajeto até o trabalho
 - [`A162.c`](material/A162.c): Salvar a playlist no arquivo e carregar de volta
+
+### Confira
+
+1. Quando a faixa removida é a atual, para onde o cursor vai?
+
+<details><summary>Resposta</summary>
+
+Para a faixa seguinte, ou para a anterior se a removida era a última. Se ele ficasse onde estava, apontaria para memória liberada.
+
+</details>
+
+2. Por que `playlist_proxima(p)->titulo` é perigoso na última música com repetir desligado?
+
+<details><summary>Resposta</summary>
+
+A função devolve `NULL` nesse caso, e `->titulo` acessa um ponteiro nulo. Guarde o retorno numa variável e teste antes de usar.
+
+</details>
+
+3. Você guarda o `const Musica *` devolvido por `playlist_proxima` e remove essa faixa depois. O que acontece com o ponteiro?
+
+<details><summary>Resposta</summary>
+
+Ele fica solto, apontando para memória liberada. O ponteiro aponta para dentro da faixa, e a faixa foi devolvida com `free`.
+
+</details>
 
 ### Exercícios
 

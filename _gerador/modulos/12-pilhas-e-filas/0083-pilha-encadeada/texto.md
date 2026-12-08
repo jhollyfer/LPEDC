@@ -150,3 +150,29 @@ Ao empilhar o 2100, o novo nó aponta primeiro para o topo antigo. Só depois o
 topo muda:
 
 {{fluxograma}}
+
+{{confira}}
+
+1. Na pilha encadeada, você empilha o 7 e depois o 9. Quem é o topo, e para quem o nó do topo aponta?
+
+<details><summary>Resposta</summary>
+
+O topo é o nó 9, e o `prox` dele aponta para o nó 7. O 7 aponta para `NULL`.
+
+</details>
+
+2. Por que o topo fica no começo da lista, e não no fim?
+
+<details><summary>Resposta</summary>
+
+Inserir e remover o primeiro nó custa O(1), pois só o ponteiro de entrada muda. Remover o último exigiria achar o penúltimo, O(n) numa lista simples.
+
+</details>
+
+3. Cada item ocupa 4 bytes no vetor e 16 bytes num nó. Quanto gastam 1000 itens em cada versão?
+
+<details><summary>Resposta</summary>
+
+4000 bytes no vetor e 16000 bytes na pilha encadeada, quatro vezes mais. Em troca, a encadeada só recusa um `push` quando o `malloc` falha.
+
+</details>

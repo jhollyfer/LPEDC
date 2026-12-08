@@ -107,3 +107,29 @@ A pergunta sobre o primeiro byte descobre a endianness da máquina. Numa máquin
 mesmo programa seguiria pelo outro caminho:
 
 {{fluxograma}}
+
+{{confira}}
+
+1. Quanto dá `sizeof(union { int i; double d; })` num PC de 64 bits?
+
+<details><summary>Resposta</summary>
+
+Dá 8. O tamanho da union é o do maior campo, e o `int` fica sobre os primeiros 4 bytes do `double`.
+
+</details>
+
+2. Depois de `u.i = 5; u.d = 2.5;`, `u.i` ainda vale 5?
+
+<details><summary>Resposta</summary>
+
+Não. Gravar `u.d` escreveu por cima dos mesmos bytes, e `u.i` passa a ser um pedaço dos bytes do `2.5`, com valor que depende da máquina. A union só guarda um campo por vez.
+
+</details>
+
+3. Num PC little-endian, você grava `numero = 300` (`0x0000012C`) numa `Endereco`. Quanto vale `bytes[0]`?
+
+<details><summary>Resposta</summary>
+
+Vale `0x2C`, que é 44. No little-endian o byte menos significativo fica no endereço menor, e `bytes[1]` vale 1.
+
+</details>

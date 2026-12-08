@@ -216,3 +216,29 @@ O cliente fala com o TAD só pelas funções. Quem decide "lotado" é o
 `contador_incrementa`, que devolve `false`:
 
 {{fluxograma}}
+
+{{confira}}
+
+1. O cliente escreve `Contador c;` com o tipo opaco do `contador.h`. O que acontece, e qual é o jeito certo?
+
+<details><summary>Resposta</summary>
+
+Não compila: o tipo é incompleto, e o compilador não sabe o tamanho dele. O jeito certo é `Contador *c = contador_cria(...);`, e `contador_libera(c)` no fim.
+
+</details>
+
+2. A struct de `contador.c` ganha um campo novo. O que precisa ser recompilado?
+
+<details><summary>Resposta</summary>
+
+Só o `contador.c`, e depois o ligador junta de novo os `.o`. O cliente não conhece os campos, então o `.o` dele continua valendo.
+
+</details>
+
+3. Compilando só `gcc cliente.c -o prog`, aparece `undefined reference to 'contador_cria'`. De onde vem o erro?
+
+<details><summary>Resposta</summary>
+
+Do ligador, que não achou o corpo da função. Falta compilar junto o `contador.c`: `gcc cliente.c contador.c -o prog`.
+
+</details>

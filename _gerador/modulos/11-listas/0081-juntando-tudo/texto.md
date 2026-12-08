@@ -139,3 +139,29 @@ Em "Tempo Perdido" não há próxima. Com repetir desligado, a função devolve
 `NULL`. Com repetir ligado, o `atual` volta ao início:
 
 {{fluxograma}}
+
+{{confira}}
+
+1. Quando a faixa removida é a atual, para onde o cursor vai?
+
+<details><summary>Resposta</summary>
+
+Para a faixa seguinte, ou para a anterior se a removida era a última. Se ele ficasse onde estava, apontaria para memória liberada.
+
+</details>
+
+2. Por que `playlist_proxima(p)->titulo` é perigoso na última música com repetir desligado?
+
+<details><summary>Resposta</summary>
+
+A função devolve `NULL` nesse caso, e `->titulo` acessa um ponteiro nulo. Guarde o retorno numa variável e teste antes de usar.
+
+</details>
+
+3. Você guarda o `const Musica *` devolvido por `playlist_proxima` e remove essa faixa depois. O que acontece com o ponteiro?
+
+<details><summary>Resposta</summary>
+
+Ele fica solto, apontando para memória liberada. O ponteiro aponta para dentro da faixa, e a faixa foi devolvida com `free`.
+
+</details>

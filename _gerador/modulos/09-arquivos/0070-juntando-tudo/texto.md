@@ -205,3 +205,29 @@ achar um igual. Se o comando é desconhecido, ou se faltam argumentos, o program
 mensagem de uso:
 
 {{fluxograma}}
+
+{{confira}}
+
+1. Cada `Gasto` tem 32 bytes e `ftell` mostra 160 depois de abrir o arquivo no fim. Quantos gastos já estão gravados?
+
+<details><summary>Resposta</summary>
+
+Cinco, porque `160 / sizeof(Gasto)` dá 5.
+
+</details>
+
+2. O comando `novo` abre a caderneta com `"wb"` em vez de `"ab"`. O que acontece quando você anota o terceiro gasto?
+
+<details><summary>Resposta</summary>
+
+A abertura apaga o arquivo, então os dois primeiros gastos somem e fica só o terceiro. O `"ab"` é o que mantém o conteúdo e escreve no fim.
+
+</details>
+
+3. Por que zerar a struct com `memset` antes de preencher os campos e gravar com `fwrite`?
+
+<details><summary>Resposta</summary>
+
+Porque o `fwrite` grava a struct inteira, inclusive os bytes de preenchimento entre os campos. Sem o `memset`, esses bytes levariam lixo da memória para o arquivo.
+
+</details>

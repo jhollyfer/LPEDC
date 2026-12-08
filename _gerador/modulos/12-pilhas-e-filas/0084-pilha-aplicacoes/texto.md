@@ -146,3 +146,29 @@ A conta do bar, `(35 + 25) * 3 / 4`, dividida por 4 amigos, vira
 | `/` | tira 4 e 180, empilha 180 / 4 | 45 |
 
 Cada um paga R$ 45. O A168 faz essa tabela em C.
+
+{{confira}}
+
+1. A expressão `{ ( } )` tem dois parênteses e duas chaves. Está balanceada?
+
+<details><summary>Resposta</summary>
+
+Não. O `}` chega e encontra o `(` no topo da pilha, e o par não combina. Contar aberturas e fechamentos não pega esse erro.
+
+</details>
+
+2. Calcule a pós-fixa `8 3 - 2 *`.
+
+<details><summary>Resposta</summary>
+
+O resultado é 10. O `-` desempilha 3 e 8 e empilha `8 - 3 = 5`, e o `*` empilha `5 * 2 = 10`.
+
+</details>
+
+3. Ao fim da leitura de `{ [ (`, a pilha tem 3 itens. A conferência final dá que resultado?
+
+<details><summary>Resposta</summary>
+
+A expressão está desbalanceada. A pilha deveria terminar vazia, e as três aberturas sobraram sem fechamento.
+
+</details>

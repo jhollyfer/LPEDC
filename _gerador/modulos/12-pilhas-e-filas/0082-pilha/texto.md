@@ -139,3 +139,29 @@ int main(void) {
 O desfazer testa se a pilha está vazia antes de diminuir `n`:
 
 {{fluxograma}}
+
+{{confira}}
+
+1. A pilha está vazia. Você empilha 4, 9 e 2 e desempilha uma vez. Qual valor sai, quanto vale `n` e quem está no topo?
+
+<details><summary>Resposta</summary>
+
+Sai o 2, `n` vale 2 e o topo é o 9. O último a entrar é o primeiro a sair.
+
+</details>
+
+2. O que `pilha_desempilha` faz numa pilha vazia?
+
+<details><summary>Resposta</summary>
+
+Devolve `false` sem mexer em nada. Tirar de uma pilha vazia é um underflow, e a função testa antes de ler `itens[n - 1]`.
+
+</details>
+
+3. Depois do `pop` do 2, o valor continua escrito em `itens[2]`?
+
+<details><summary>Resposta</summary>
+
+Sim. O `pop` só diminuiu `n` para 2, e o 2 fica na gaveta até o próximo `push` escrever por cima.
+
+</details>

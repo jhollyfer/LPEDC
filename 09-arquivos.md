@@ -58,7 +58,7 @@ sudo apt install strace     # Debian / Ubuntu
 ---
 
 > [!NOTE]
-> Cada assunto tem três partes: **Conceito** (a explicação), **Exemplo** (um programa que compila sozinho: rode e compare com a saída no fim do código) e **Exercícios** (cada um é um arquivo em `material/` com o esqueleto e o espaço para a resposta; resoluções em `_respostas/09-arquivos/`).
+> Cada assunto tem estas partes: **Conceito** (a explicação), **Exemplo** (um programa que compila sozinho: rode e compare com a saída no fim do código), **Confira** (perguntas para aplicar a ideia num caso novo, com a resposta escondida) e **Exercícios** (cada um é um arquivo em `material/` com o esqueleto e o espaço para a resposta; resoluções em `_respostas/09-arquivos/`).
 
 ## 0067 · Arquivos texto
 
@@ -181,6 +181,32 @@ Mais exemplos para rodar:
 
 - [`A133.c`](material/A133.c): A linha maior que o buffer
 - [`A134.c`](material/A134.c): Acrescentar e somar
+
+### Confira
+
+1. `notas.txt` tem 10 linhas e o programa faz `fopen("notas.txt", "w")` para acrescentar uma nota. O que acontece?
+
+<details><summary>Resposta</summary>
+
+O arquivo é apagado na abertura e fica vazio, então as 10 linhas se perdem. Para acrescentar no fim, use o modo `"a"`.
+
+</details>
+
+2. Um arquivo tem 3 linhas, todas terminadas em `\n`. Quantas vezes roda o corpo de `while (!feof(arq)) { fgets(linha, 100, arq); printf("%s", linha); }`?
+
+<details><summary>Resposta</summary>
+
+Roda 4 vezes. O `feof` só fica verdadeiro depois de uma leitura falhar, então na 4ª volta o `fgets` falha e o `printf` repete a última linha. Teste o retorno: `while (fgets(linha, 100, arq) != NULL)`.
+
+</details>
+
+3. Por que `char c = fgetc(arq);` é um erro quando o laço compara `c` com `EOF`?
+
+<details><summary>Resposta</summary>
+
+O `fgetc` devolve um `int`, e `EOF` vale -1. Num `char`, o valor se confunde com um byte real (ou nunca é igual a -1, se o `char` não tem sinal). Guarde o resultado num `int`.
+
+</details>
 
 ### Exercícios
 
@@ -412,6 +438,32 @@ Mais exemplos para rodar:
 - [`A135.c`](material/A135.c): Ler em lotes: o retorno do fread
 - [`A136.c`](material/A136.c): O mesmo número em texto e em binário
 
+### Confira
+
+1. Um `Produto` ocupa 32 bytes. Em que byte do arquivo começa o registro 5, e como o programa chega lá?
+
+<details><summary>Resposta</summary>
+
+No byte 160, porque 5 vezes 32 dá 160. O comando é `fseek(arq, 5 * sizeof(Produto), SEEK_SET);`.
+
+</details>
+
+2. Um arquivo binário tem 640 bytes e cada registro tem 32. Como descobrir quantos registros ele tem, e qual é a resposta?
+
+<details><summary>Resposta</summary>
+
+Faça `fseek(arq, 0, SEEK_END)`, depois `ftell(arq)` e divida por `sizeof(Produto)`. São 640 / 32 = 20 registros.
+
+</details>
+
+3. Uma struct tem o campo `char *nome` e é gravada com `fwrite`. O que vai para o arquivo no lugar do nome?
+
+<details><summary>Resposta</summary>
+
+O endereço do ponteiro, 8 bytes que não significam nada na próxima execução. O texto do nome nem é gravado. Use `char nome[20]`, que fica dentro da struct.
+
+</details>
+
 ### Exercícios
 
 **Exercício E403** · ★☆☆
@@ -610,6 +662,32 @@ Mais exemplos para rodar:
 
 - [`A137.c`](material/A137.c): Opções com hífen
 - [`A138.c`](material/A138.c): O que chega no argv
+
+### Confira
+
+1. Em `./racha 187.40 4`, quanto vale `argc` e o que é `argv[2]`?
+
+<details><summary>Resposta</summary>
+
+`argc` vale 3, porque o nome do programa conta. `argv[2]` é a string `"4"`, e não o número 4.
+
+</details>
+
+2. Em `./prog "São Paulo" RJ`, quanto vale `argc`? E se as aspas fossem tiradas?
+
+<details><summary>Resposta</summary>
+
+Vale 3 com as aspas, porque o shell entrega `São Paulo` como um argumento só. Sem aspas vale 4, porque ele separa nos espaços.
+
+</details>
+
+3. O que `atoi("12abc")` devolve, e o que a `strtol` faria de diferente?
+
+<details><summary>Resposta</summary>
+
+O `atoi` devolve 12 e não avisa que sobrou lixo. A `strtol` deixa o `fim` apontando para o `'a'`, e o teste `*fim != '\0'` permite recusar a entrada.
+
+</details>
 
 ### Exercícios
 
@@ -915,6 +993,32 @@ Mais exemplos para rodar:
 
 - [`A139.c`](material/A139.c): Apagar um registro do meio
 - [`A140.c`](material/A140.c): Do texto para o binário
+
+### Confira
+
+1. Cada `Gasto` tem 32 bytes e `ftell` mostra 160 depois de abrir o arquivo no fim. Quantos gastos já estão gravados?
+
+<details><summary>Resposta</summary>
+
+Cinco, porque `160 / sizeof(Gasto)` dá 5.
+
+</details>
+
+2. O comando `novo` abre a caderneta com `"wb"` em vez de `"ab"`. O que acontece quando você anota o terceiro gasto?
+
+<details><summary>Resposta</summary>
+
+A abertura apaga o arquivo, então os dois primeiros gastos somem e fica só o terceiro. O `"ab"` é o que mantém o conteúdo e escreve no fim.
+
+</details>
+
+3. Por que zerar a struct com `memset` antes de preencher os campos e gravar com `fwrite`?
+
+<details><summary>Resposta</summary>
+
+Porque o `fwrite` grava a struct inteira, inclusive os bytes de preenchimento entre os campos. Sem o `memset`, esses bytes levariam lixo da memória para o arquivo.
+
+</details>
 
 ### Exercícios
 

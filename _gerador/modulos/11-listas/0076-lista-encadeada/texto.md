@@ -132,3 +132,29 @@ O laço pergunta "ainda tem nó?" antes de cada passo. O `p` vai do 80 ao 20,
 vira `NULL` e o laço para com total R$ 155:
 
 {{fluxograma}}
+
+{{confira}}
+
+1. A lista é `20 -> 10` e o programa executa `inicio = lista_insere_inicio(inicio, 30);`. Para quem aponta o `prox` do nó novo, e quem é o início?
+
+<details><summary>Resposta</summary>
+
+O `prox` do nó novo aponta para o nó 20, e o início passa a ser o nó 30. A lista fica `30 -> 20 -> 10`.
+
+</details>
+
+2. Quantas setas você segue para chegar ao 4º nó de uma lista, partindo do início?
+
+<details><summary>Resposta</summary>
+
+Três. Cada seta leva ao nó seguinte, então chegar ao nó de índice `i` custa `i` passos, O(i).
+
+</details>
+
+3. Dentro de `typedef struct no { int valor; No *prox; } No;`, o que o compilador diz sobre `No *prox`?
+
+<details><summary>Resposta</summary>
+
+Diz `unknown type name 'No'`, porque o apelido só passa a existir depois do `;`. Dentro das chaves, escreva `struct no *prox;`.
+
+</details>

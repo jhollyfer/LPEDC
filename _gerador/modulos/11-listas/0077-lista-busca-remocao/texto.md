@@ -152,3 +152,29 @@ Na saída do 42, `ant` é o 17 (não `NULL`) e o caminho vai por `ant->prox =
 p->prox`. Na saída do 31, iria por `início = p->prox`:
 
 {{fluxograma}}
+
+{{confira}}
+
+1. A lista é `31 -> 17 -> 42 -> 8` e você remove o 42. Qual seta muda, e o que vem depois?
+
+<details><summary>Resposta</summary>
+
+O `prox` do nó 17 passa a apontar para o nó 8 (`ant->prox = p->prox`). Só depois disso vem o `free` do nó 42.
+
+</details>
+
+2. Ao remover o 31, o primeiro nó, `ant` ainda vale `NULL`. O que muda no lugar da seta do anterior?
+
+<details><summary>Resposta</summary>
+
+Muda o próprio início da lista: `*inicio = p->prox`. Por isso a função recebe `No **inicio` e quem chama passa `&inicio`.
+
+</details>
+
+3. O que está errado em `while (p->valor != valor && p != NULL)`, e como corrigir?
+
+<details><summary>Resposta</summary>
+
+Quando o valor não está na lista, `p` vira `NULL` e `p->valor` é lido antes do teste, derrubando o programa. Troque a ordem: `p != NULL && p->valor != valor`.
+
+</details>

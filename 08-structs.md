@@ -55,7 +55,7 @@ gcc ~/LPEDC/material/A117.c -o ~/LPEDC/material/A117 && ~/LPEDC/material/A117
 ---
 
 > [!NOTE]
-> Cada assunto tem três partes: **Conceito** (a explicação), **Exemplo** (um programa que compila sozinho: rode e compare com a saída no fim do código) e **Exercícios** (cada um é um arquivo em `material/` com o esqueleto e o espaço para a resposta; resoluções em `_respostas/08-structs/`).
+> Cada assunto tem estas partes: **Conceito** (a explicação), **Exemplo** (um programa que compila sozinho: rode e compare com a saída no fim do código), **Confira** (perguntas para aplicar a ideia num caso novo, com a resposta escondida) e **Exercícios** (cada um é um arquivo em `material/` com o esqueleto e o espaço para a resposta; resoluções em `_respostas/08-structs/`).
 
 ## 0059 · Struct
 
@@ -182,6 +182,32 @@ Mais exemplos para rodar:
 
 - [`A117.c`](material/A117.c): A matrícula na academia
 - [`A118.c`](material/A118.c): A ficha copiada
+
+### Confira
+
+1. `struct ponto { int x; int y; };` e depois `struct ponto a = {3, 4}; struct ponto b = a; b.x = 9;`. Quanto vale `a.x`?
+
+<details><summary>Resposta</summary>
+
+Vale 3. A atribuição `b = a` cria uma cópia independente, e mudar `b.x` não mexe em `a`.
+
+</details>
+
+2. Quanto dá o `sizeof` de `struct { char a; int b; char c; }` num PC comum, e por quê?
+
+<details><summary>Resposta</summary>
+
+Dá 12. O `a` ocupa 1 byte, o compilador pula 3 para alinhar o `int` em 4, o `b` ocupa 4, o `c` ocupa 1, e mais 3 bytes de preenchimento fecham a struct num múltiplo de 4.
+
+</details>
+
+3. Com `struct pedido p = {.quantidade = 3};`, quanto valem `p.tamanho` e `p.preco`?
+
+<details><summary>Resposta</summary>
+
+Os dois valem zero: `p.tamanho` é o caractere de código 0 e `p.preco` é 0.0. O campo que você não cita na inicialização começa zerado.
+
+</details>
 
 ### Exercícios
 
@@ -368,6 +394,32 @@ Mais exemplos para rodar:
 
 - [`A119.c`](material/A119.c): A frota de ônibus
 - [`A120.c`](material/A120.c): A cor do site
+
+### Confira
+
+1. Com `typedef double Reais;` e `typedef double Dolares;`, a linha `Dolares d = r;` compila quando `r` é `Reais`?
+
+<details><summary>Resposta</summary>
+
+Compila, porque os dois apelidos são o mesmo tipo, `double`. O `typedef` cria sinônimo, não tipo novo. Para o compilador barrar a mistura, embrulhe cada valor numa struct.
+
+</details>
+
+2. Como você daria o apelido `Byte` ao tipo `unsigned char`?
+
+<details><summary>Resposta</summary>
+
+`typedef unsigned char Byte;`. Escreva a declaração de uma variável, `unsigned char Byte;`, e ponha `typedef` na frente.
+
+</details>
+
+3. Dado `typedef struct { int dia; int mes; } Data;`, a declaração `struct Data d2;` compila?
+
+<details><summary>Resposta</summary>
+
+Não. A struct foi declarada sem nome, e só o apelido `Data` existe. Escreva `Data d2;`.
+
+</details>
 
 ### Exercícios
 
@@ -558,6 +610,32 @@ Mais exemplos para rodar:
 
 - [`A121.c`](material/A121.c): O estoque da farmácia
 - [`A122.c`](material/A122.c): A classificação ordenada
+
+### Confira
+
+1. Um `Time` ocupa 32 bytes e `Time tabela[3];` está no mesmo bloco da conta `sizeof tabela / sizeof tabela[0]`. Quanto dá?
+
+<details><summary>Resposta</summary>
+
+Dá 3, porque 96 bytes divididos por 32 bytes são 3 times. Essa conta mede o número de elementos do vetor.
+
+</details>
+
+2. O que faz `tabela[0] = tabela[2];`?
+
+<details><summary>Resposta</summary>
+
+Copia o time inteiro (nome e números) da posição 2 para a posição 0, e o time que estava na posição 0 se perde. Para trocar os dois de lugar, guarde um deles antes numa variável auxiliar `Time`.
+
+</details>
+
+3. Dentro de `void f(Time t[])`, a conta `sizeof t / sizeof t[0]` conta os times?
+
+<details><summary>Resposta</summary>
+
+Não. Dentro da função, `t` é um ponteiro de 8 bytes num PC de 64 bits, e a conta dá `8 / 32`, que é 0. Passe o número de elementos como parâmetro.
+
+</details>
 
 ### Exercícios
 
@@ -789,6 +867,32 @@ Mais exemplos para rodar:
 - [`A123.c`](material/A123.c): As comandas do bar
 - [`A124.c`](material/A124.c): O preço da cópia
 
+### Confira
+
+1. `void zerar(Cartao c) { c.saldo = 0; }` e `zerar(meu);` no `main`. O saldo de `meu` muda?
+
+<details><summary>Resposta</summary>
+
+Não. A função recebeu uma cópia da struct, e zerou o saldo da cópia. Para mudar o original, receba `Cartao *c` e escreva `c->saldo = 0;`.
+
+</details>
+
+2. Escreva `c->saldo` sem usar a seta, sendo `c` um `Cartao *`.
+
+<details><summary>Resposta</summary>
+
+`(*c).saldo`. Os parênteses são obrigatórios, porque o ponto tem prioridade maior que o `*`.
+
+</details>
+
+3. Uma struct tem `double leituras[1000]`. Quantos bytes uma chamada por valor copia, e quantos uma por ponteiro?
+
+<details><summary>Resposta</summary>
+
+Por valor, mais de 8000 bytes, porque são 1000 `double` de 8 bytes. Por ponteiro, só 8 bytes. Se a função apenas lê, use `const` no ponteiro.
+
+</details>
+
 ### Exercícios
 
 **Exercício E367** · ★☆☆
@@ -992,6 +1096,32 @@ Mais exemplos para rodar:
 
 - [`A125.c`](material/A125.c): As formas de pagamento
 - [`A126.c`](material/A126.c): O troco em notas
+
+### Confira
+
+1. Em `enum { A, B, C = 10, D }`, quanto valem `B` e `D`?
+
+<details><summary>Resposta</summary>
+
+`B` vale 1 e `D` vale 11. Sem valor escrito, o nome vale o anterior mais 1.
+
+</details>
+
+2. Com `Status s = ENTREGUE;` (o último nome, valor 3), o que acontece depois de `s++;`?
+
+<details><summary>Resposta</summary>
+
+`s` passa a valer 4, que não é etapa nenhuma, e o compilador não reclama. O C não confere se o valor de um enum é válido.
+
+</details>
+
+3. Você acrescenta `ATRASADO` ao enum e esquece de tratá-lo num `switch` sem `default`. O que o `gcc -Wall` faz?
+
+<details><summary>Resposta</summary>
+
+Avisa `enumeration value 'ATRASADO' not handled in switch`. Se o `switch` tivesse `default`, o aviso não apareceria.
+
+</details>
 
 ### Exercícios
 
@@ -1210,6 +1340,32 @@ Mais exemplos para rodar:
 
 - [`A127.c`](material/A127.c): A balança da feira
 - [`A128.c`](material/A128.c): Um pagamento, três formas
+
+### Confira
+
+1. Quanto dá `sizeof(union { int i; double d; })` num PC de 64 bits?
+
+<details><summary>Resposta</summary>
+
+Dá 8. O tamanho da union é o do maior campo, e o `int` fica sobre os primeiros 4 bytes do `double`.
+
+</details>
+
+2. Depois de `u.i = 5; u.d = 2.5;`, `u.i` ainda vale 5?
+
+<details><summary>Resposta</summary>
+
+Não. Gravar `u.d` escreveu por cima dos mesmos bytes, e `u.i` passa a ser um pedaço dos bytes do `2.5`, com valor que depende da máquina. A union só guarda um campo por vez.
+
+</details>
+
+3. Num PC little-endian, você grava `numero = 300` (`0x0000012C`) numa `Endereco`. Quanto vale `bytes[0]`?
+
+<details><summary>Resposta</summary>
+
+Vale `0x2C`, que é 44. No little-endian o byte menos significativo fica no endereço menor, e `bytes[1]` vale 1.
+
+</details>
 
 ### Exercícios
 
@@ -1441,6 +1597,32 @@ Mais exemplos para rodar:
 
 - [`A129.c`](material/A129.c): Os ingredientes da pizza
 - [`A130.c`](material/A130.c): O chmod 755
+
+### Confira
+
+1. Quanto vale `13 & 6`?
+
+<details><summary>Resposta</summary>
+
+Vale 4. Em binário, `1101 & 0110` dá `0100`, porque só o bit 2 está ligado nos dois.
+
+</details>
+
+2. Com `p = 4` (`LER`), quanto vale `p` depois de `p |= ESCREVER;` e de `p &= ~LER;`, sendo `ESCREVER` igual a 2?
+
+<details><summary>Resposta</summary>
+
+Vale 2. O `|=` leva `p` de `100` a `110` (6), e o `&= ~LER` desliga o bit 2 e deixa `010`.
+
+</details>
+
+3. Escreva um teste que diz se o bit 3 de `x` (um `unsigned`) está ligado.
+
+<details><summary>Resposta</summary>
+
+`if (x & (1u << 3))`, ou `if ((x >> 3) & 1u)`. A máscara `1u << 3` vale 8 e deixa só o bit 3 passar.
+
+</details>
 
 ### Exercícios
 
@@ -1687,6 +1869,32 @@ Mais exemplos para rodar:
 
 - [`A131.c`](material/A131.c): Os alunos da academia
 - [`A132.c`](material/A132.c): A comanda e o pagamento
+
+### Confira
+
+1. Um item tem `tags = VEGANO | PICANTE` (bits 0 e 2) e o cliente filtra com a máscara `VEGANO | SEM_GLUTEN` (bits 0 e 1). O item passa?
+
+<details><summary>Resposta</summary>
+
+Não. `101 & 011` dá `001`, que é diferente da máscara `011`: falta o sem glúten.
+
+</details>
+
+2. Por que, num vetor que cresce com `realloc`, é melhor guardar o índice do item do que `&c->itens[0]`?
+
+<details><summary>Resposta</summary>
+
+O `realloc` pode levar o vetor para outro endereço, e o ponteiro guardado fica solto. O índice continua valendo depois da mudança.
+
+</details>
+
+3. O cardápio começa com capacidade 0 e dobra de 2 em diante. Quantos `realloc` são feitos até guardar 9 itens?
+
+<details><summary>Resposta</summary>
+
+Quatro. A capacidade vai de 0 para 2, 4, 8 e 16, e o 9º item é o que força a última dobra.
+
+</details>
 
 ### Exercícios
 

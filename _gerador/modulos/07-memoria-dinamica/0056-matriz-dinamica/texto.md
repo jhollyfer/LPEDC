@@ -123,3 +123,29 @@ A criação é um laço com uma saída de erro. Se o `malloc` de uma linha falha
 libera as linhas que já existem:
 
 {{fluxograma}}
+
+{{confira}}
+
+1. Matriz de 2 linhas e 3 colunas em bloco único. Em que posição do vetor fica a linha 1, coluna 2?
+
+<details><summary>Resposta</summary>
+
+Na posição 5, pois `i * colunas + j` vale `1 * 3 + 2`. É o último dos 6 elementos.
+
+</details>
+
+2. Uma matriz `int **m` de 4 linhas e 5 colunas, pelo vetor de ponteiros. Quantos `malloc` e quantos `free` são feitos?
+
+<details><summary>Resposta</summary>
+
+Cinco de cada: um para o vetor de 4 ponteiros e um por linha. O `free` vai primeiro em cada linha e por último no vetor de ponteiros.
+
+</details>
+
+3. Por que `free(m)` antes de liberar cada `m[i]` é um erro?
+
+<details><summary>Resposta</summary>
+
+Depois do `free(m)`, os endereços das linhas se perdem, e os 4 blocos das linhas ficam no heap sem ninguém para liberá-los. Além disso, ler `m[i]` depois do `free(m)` é uso depois do free.
+
+</details>

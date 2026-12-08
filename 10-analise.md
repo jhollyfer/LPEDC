@@ -54,7 +54,7 @@ gcc ~/LPEDC/material/A147.c ~/LPEDC/material/0074-conta.c ~/LPEDC/material/0074-
 ---
 
 > [!NOTE]
-> Cada assunto tem três partes: **Conceito** (a explicação), **Exemplo** (um programa que compila sozinho: rode e compare com a saída no fim do código) e **Exercícios** (cada um é um arquivo em `material/` com o esqueleto e o espaço para a resposta; resoluções em `_respostas/10-analise/`).
+> Cada assunto tem estas partes: **Conceito** (a explicação), **Exemplo** (um programa que compila sozinho: rode e compare com a saída no fim do código), **Confira** (perguntas para aplicar a ideia num caso novo, com a resposta escondida) e **Exercícios** (cada um é um arquivo em `material/` com o esqueleto e o espaço para a resposta; resoluções em `_respostas/10-analise/`).
 
 ## 0071 · Eficiência: contar passos
 
@@ -185,6 +185,32 @@ Mais exemplos para rodar:
 
 - [`A141.c`](material/A141.c): Contar tudo: a busca com sentinela
 - [`A142.c`](material/A142.c): Três tarefas, três ritmos
+
+### Confira
+
+1. Uma busca linear num vetor de 1000 elementos, com o alvo presente. Quantas comparações no pior caso e no caso médio?
+
+<details><summary>Resposta</summary>
+
+No pior caso, 1000. No caso médio, (1000 + 1) / 2 = 500,5, se o alvo pode estar em qualquer posição com a mesma chance.
+
+</details>
+
+2. O `passos++` de uma busca fica depois do `if (v[i] == alvo) return i;`. Quantos passos aparecem ao achar o alvo na primeira posição?
+
+<details><summary>Resposta</summary>
+
+Aparecem 0, mas o custo real é 1. A comparação que acertou nunca chega ao `passos++`. Ponha o contador antes do `if`.
+
+</details>
+
+3. `for (i = 0; i < n; i++) for (j = 0; j < n; j++) if (v[i] == v[j]) ...`. Quantas comparações acontecem com n = 10?
+
+<details><summary>Resposta</summary>
+
+Cem. A comparação é a operação dominante, e ela roda n vezes n.
+
+</details>
 
 ### Exercícios
 
@@ -441,6 +467,32 @@ Mais exemplos para rodar:
 
 - [`A143.c`](material/A143.c): A base do log não importa
 - [`A144.c`](material/A144.c): A constante grande perde no fim
+
+### Confira
+
+1. Qual é a classe de `3n² + 20n + 5` na notação O?
+
+<details><summary>Resposta</summary>
+
+É O(n²). A constante 3 e os termos menores 20n e 5 saem, e o n² manda quando n cresce.
+
+</details>
+
+2. Um laço começa com `n = 64` e faz `n = n / 2` a cada volta até chegar a 1. Quantas voltas, e qual é a classe?
+
+<details><summary>Resposta</summary>
+
+São 6 voltas, porque 2⁶ = 64. A classe é O(log n).
+
+</details>
+
+3. `for (i = 0; i < strlen(s); i++)` com `s` de 1000 caracteres. Qual é a classe, e por quê?
+
+<details><summary>Resposta</summary>
+
+É O(n²). O `strlen` percorre a string e é chamado a cada volta, então são cerca de 1000 voltas de 1000 passos.
+
+</details>
 
 ### Exercícios
 
@@ -710,6 +762,32 @@ Mais exemplos para rodar:
 
 - [`A145.c`](material/A145.c): Dois invariantes no mesmo extrato
 - [`A146.c`](material/A146.c): Fichas e troco: o invariante da divisão
+
+### Confira
+
+1. No laço `soma = 0; for (i = 0; i < n; i++) soma += v[i];`, qual é o invariante, e por que ele vale antes da primeira volta?
+
+<details><summary>Resposta</summary>
+
+`soma` é a soma de `v[0..i-1]`. Com `i = 0`, o trecho é vazio e a soma de nada é 0, que é o valor inicial de `soma`.
+
+</details>
+
+2. `int maior = 0;` num laço que acha o maior de {-120, -45, -300}. O que ele devolve, e qual passo da prova falha?
+
+<details><summary>Resposta</summary>
+
+Devolve 0, que nem está no vetor. Falha o início: antes da primeira volta, `maior` não é o máximo do trecho já visto. Comece com `maior = v[0]`.
+
+</details>
+
+3. Compilado com `-DNDEBUG`, o que acontece com `assert(fp = fopen("dados.txt", "r"));`?
+
+<details><summary>Resposta</summary>
+
+O `assert` some, e o `fopen` nunca roda. O `fp` fica sem valor, e o programa quebra mais adiante. Abra o arquivo numa linha à parte e use o `assert` só para conferir.
+
+</details>
 
 ### Exercícios
 
@@ -1036,6 +1114,32 @@ Mais exemplos para rodar:
 
 - [`A147.c`](material/A147.c): Duas salas, dois contadores
 - [`A148.c`](material/A148.c): A conta que nunca fica negativa
+
+### Confira
+
+1. O cliente escreve `Contador c;` com o tipo opaco do `contador.h`. O que acontece, e qual é o jeito certo?
+
+<details><summary>Resposta</summary>
+
+Não compila: o tipo é incompleto, e o compilador não sabe o tamanho dele. O jeito certo é `Contador *c = contador_cria(...);`, e `contador_libera(c)` no fim.
+
+</details>
+
+2. A struct de `contador.c` ganha um campo novo. O que precisa ser recompilado?
+
+<details><summary>Resposta</summary>
+
+Só o `contador.c`, e depois o ligador junta de novo os `.o`. O cliente não conhece os campos, então o `.o` dele continua valendo.
+
+</details>
+
+3. Compilando só `gcc cliente.c -o prog`, aparece `undefined reference to 'contador_cria'`. De onde vem o erro?
+
+<details><summary>Resposta</summary>
+
+Do ligador, que não achou o corpo da função. Falta compilar junto o `contador.c`: `gcc cliente.c contador.c -o prog`.
+
+</details>
 
 ### Exercícios
 

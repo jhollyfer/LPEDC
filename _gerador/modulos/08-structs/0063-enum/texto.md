@@ -105,3 +105,29 @@ int main(void) {
 etapa seguinte:
 
 {{fluxograma}}
+
+{{confira}}
+
+1. Em `enum { A, B, C = 10, D }`, quanto valem `B` e `D`?
+
+<details><summary>Resposta</summary>
+
+`B` vale 1 e `D` vale 11. Sem valor escrito, o nome vale o anterior mais 1.
+
+</details>
+
+2. Com `Status s = ENTREGUE;` (o último nome, valor 3), o que acontece depois de `s++;`?
+
+<details><summary>Resposta</summary>
+
+`s` passa a valer 4, que não é etapa nenhuma, e o compilador não reclama. O C não confere se o valor de um enum é válido.
+
+</details>
+
+3. Você acrescenta `ATRASADO` ao enum e esquece de tratá-lo num `switch` sem `default`. O que o `gcc -Wall` faz?
+
+<details><summary>Resposta</summary>
+
+Avisa `enumeration value 'ATRASADO' not handled in switch`. Se o `switch` tivesse `default`, o aviso não apareceria.
+
+</details>

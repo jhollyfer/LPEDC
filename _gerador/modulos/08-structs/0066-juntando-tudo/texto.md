@@ -153,3 +153,29 @@ O fluxograma é o da função `filtrar`: um laço que passa pelo vetor e faz uma
 por item. Ele serve para qualquer máscara:
 
 {{fluxograma}}
+
+{{confira}}
+
+1. Um item tem `tags = VEGANO | PICANTE` (bits 0 e 2) e o cliente filtra com a máscara `VEGANO | SEM_GLUTEN` (bits 0 e 1). O item passa?
+
+<details><summary>Resposta</summary>
+
+Não. `101 & 011` dá `001`, que é diferente da máscara `011`: falta o sem glúten.
+
+</details>
+
+2. Por que, num vetor que cresce com `realloc`, é melhor guardar o índice do item do que `&c->itens[0]`?
+
+<details><summary>Resposta</summary>
+
+O `realloc` pode levar o vetor para outro endereço, e o ponteiro guardado fica solto. O índice continua valendo depois da mudança.
+
+</details>
+
+3. O cardápio começa com capacidade 0 e dobra de 2 em diante. Quantos `realloc` são feitos até guardar 9 itens?
+
+<details><summary>Resposta</summary>
+
+Quatro. A capacidade vai de 0 para 2, 4, 8 e 16, e o 9º item é o que força a última dobra.
+
+</details>

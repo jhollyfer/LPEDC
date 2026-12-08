@@ -116,3 +116,29 @@ int main(void) {
 A struct não muda os passos do programa. Ela só leva os dados juntos, num pacote:
 
 {{fluxograma}}
+
+{{confira}}
+
+1. `struct ponto { int x; int y; };` e depois `struct ponto a = {3, 4}; struct ponto b = a; b.x = 9;`. Quanto vale `a.x`?
+
+<details><summary>Resposta</summary>
+
+Vale 3. A atribuição `b = a` cria uma cópia independente, e mudar `b.x` não mexe em `a`.
+
+</details>
+
+2. Quanto dá o `sizeof` de `struct { char a; int b; char c; }` num PC comum, e por quê?
+
+<details><summary>Resposta</summary>
+
+Dá 12. O `a` ocupa 1 byte, o compilador pula 3 para alinhar o `int` em 4, o `b` ocupa 4, o `c` ocupa 1, e mais 3 bytes de preenchimento fecham a struct num múltiplo de 4.
+
+</details>
+
+3. Com `struct pedido p = {.quantidade = 3};`, quanto valem `p.tamanho` e `p.preco`?
+
+<details><summary>Resposta</summary>
+
+Os dois valem zero: `p.tamanho` é o caractere de código 0 e `p.preco` é 0.0. O campo que você não cita na inicialização começa zerado.
+
+</details>

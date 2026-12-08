@@ -149,3 +149,29 @@ log ganhou 4 passos. O fluxograma mostra o laço do O(log n) com n = 1024:
 "n > 1?" responde Sim só 10 vezes:
 
 {{fluxograma}}
+
+{{confira}}
+
+1. Qual é a classe de `3n² + 20n + 5` na notação O?
+
+<details><summary>Resposta</summary>
+
+É O(n²). A constante 3 e os termos menores 20n e 5 saem, e o n² manda quando n cresce.
+
+</details>
+
+2. Um laço começa com `n = 64` e faz `n = n / 2` a cada volta até chegar a 1. Quantas voltas, e qual é a classe?
+
+<details><summary>Resposta</summary>
+
+São 6 voltas, porque 2⁶ = 64. A classe é O(log n).
+
+</details>
+
+3. `for (i = 0; i < strlen(s); i++)` com `s` de 1000 caracteres. Qual é a classe, e por quê?
+
+<details><summary>Resposta</summary>
+
+É O(n²). O `strlen` percorre a string e é chamado a cada volta, então são cerca de 1000 voltas de 1000 passos.
+
+</details>

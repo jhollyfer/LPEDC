@@ -152,3 +152,29 @@ No fluxograma, o invariante fica na seta que volta ao losango "i < 6?". Toda
 vez que o caminho passa ali, a frase é verdadeira:
 
 {{fluxograma}}
+
+{{confira}}
+
+1. No laço `soma = 0; for (i = 0; i < n; i++) soma += v[i];`, qual é o invariante, e por que ele vale antes da primeira volta?
+
+<details><summary>Resposta</summary>
+
+`soma` é a soma de `v[0..i-1]`. Com `i = 0`, o trecho é vazio e a soma de nada é 0, que é o valor inicial de `soma`.
+
+</details>
+
+2. `int maior = 0;` num laço que acha o maior de {-120, -45, -300}. O que ele devolve, e qual passo da prova falha?
+
+<details><summary>Resposta</summary>
+
+Devolve 0, que nem está no vetor. Falha o início: antes da primeira volta, `maior` não é o máximo do trecho já visto. Comece com `maior = v[0]`.
+
+</details>
+
+3. Compilado com `-DNDEBUG`, o que acontece com `assert(fp = fopen("dados.txt", "r"));`?
+
+<details><summary>Resposta</summary>
+
+O `assert` some, e o `fopen` nunca roda. O `fp` fica sem valor, e o programa quebra mais adiante. Abra o arquivo numa linha à parte e use o `assert` só para conferir.
+
+</details>

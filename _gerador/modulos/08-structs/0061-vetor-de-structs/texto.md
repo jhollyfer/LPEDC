@@ -110,3 +110,29 @@ int main(void) {
 partir dos campos de cada struct:
 
 {{fluxograma}}
+
+{{confira}}
+
+1. Um `Time` ocupa 32 bytes e `Time tabela[3];` está no mesmo bloco da conta `sizeof tabela / sizeof tabela[0]`. Quanto dá?
+
+<details><summary>Resposta</summary>
+
+Dá 3, porque 96 bytes divididos por 32 bytes são 3 times. Essa conta mede o número de elementos do vetor.
+
+</details>
+
+2. O que faz `tabela[0] = tabela[2];`?
+
+<details><summary>Resposta</summary>
+
+Copia o time inteiro (nome e números) da posição 2 para a posição 0, e o time que estava na posição 0 se perde. Para trocar os dois de lugar, guarde um deles antes numa variável auxiliar `Time`.
+
+</details>
+
+3. Dentro de `void f(Time t[])`, a conta `sizeof t / sizeof t[0]` conta os times?
+
+<details><summary>Resposta</summary>
+
+Não. Dentro da função, `t` é um ponteiro de 8 bytes num PC de 64 bits, e a conta dá `8 / 32`, que é 0. Passe o número de elementos como parâmetro.
+
+</details>

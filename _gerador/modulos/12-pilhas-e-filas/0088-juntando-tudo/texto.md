@@ -186,3 +186,29 @@ As perguntas de erro só aparecem na avaliação. É nela que a falta de operand
 e a divisão por zero aparecem:
 
 {{fluxograma}}
+
+{{confira}}
+
+1. Converta `2 + 3 * 4` para pós-fixa e calcule.
+
+<details><summary>Resposta</summary>
+
+A pós-fixa é `2 3 4 * +`, e o resultado é 14. O `*` tem precedência maior, então o `+` fica esperando na pilha até o fim.
+
+</details>
+
+2. Converta `8 - 3 - 2` para pós-fixa. Quanto dá o resultado?
+
+<details><summary>Resposta</summary>
+
+A pós-fixa é `8 3 - 2 -`, e o resultado é 3. Com "maior ou igual", o primeiro `-` sai da pilha antes de o segundo entrar.
+
+</details>
+
+3. Por que os operadores viram códigos negativos no `enum`?
+
+<details><summary>Resposta</summary>
+
+Porque a fila só guarda `int` e os números são sempre `>= 0`. Assim `t >= 0` é número e `t < 0` é operador.
+
+</details>

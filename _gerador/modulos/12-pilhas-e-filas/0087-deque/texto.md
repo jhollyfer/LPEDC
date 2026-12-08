@@ -131,3 +131,29 @@ Na entrada da faixa 11, o caminho só é diferente do da fila no recuo do
 início com `anterior`, que soma 8 antes do `%`:
 
 {{fluxograma}}
+
+{{confira}}
+
+1. Num deque em vetor circular de 8 gavetas com `inicio = 0`, o que dá errado em `(inicio - 1) % 8`, e qual é a conta certa?
+
+<details><summary>Resposta</summary>
+
+Em C, `-1 % 8` vale `-1`, e o índice -1 cai fora do vetor. A conta certa é `(inicio - 1 + 8) % 8`, que dá 7.
+
+</details>
+
+2. Quais operações do deque fazem ele se comportar como pilha?
+
+<details><summary>Resposta</summary>
+
+`deque_insere_fim` e `deque_retira_fim`: tudo na mesma ponta. O último a entrar é o primeiro a sair.
+
+</details>
+
+3. Por que o deque encadeado pede uma lista dupla?
+
+<details><summary>Resposta</summary>
+
+Retirar do fim exige que o último nó conheça o penúltimo, que vira o novo fim. Na lista simples, achar o penúltimo custa O(n).
+
+</details>

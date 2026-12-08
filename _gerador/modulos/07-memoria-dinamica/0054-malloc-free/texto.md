@@ -112,3 +112,29 @@ Todo caminho que sai do programa depois do `malloc` passa por um `free`. Isso in
 erro no meio da leitura, que é a mais fácil de esquecer:
 
 {{fluxograma}}
+
+{{confira}}
+
+1. Para guardar 10 `int`, alguém escreveu `int *v = malloc(10);`. Quantos `int` cabem de fato e como corrigir?
+
+<details><summary>Resposta</summary>
+
+Cabem 2 `int`, porque o `malloc` conta em bytes e 10 bytes dão 8 para dois `int`, com 2 sobrando. Corrija para `malloc(10 * sizeof *v)`, que pede 40 bytes.
+
+</details>
+
+2. `char *s = malloc(5); free(s); free(s);`. Qual é o erro, e o que o ASan diz?
+
+<details><summary>Resposta</summary>
+
+É um free duplo, que é comportamento indefinido. O ASan diz `attempting double-free`. Se você fizer `s = NULL;` depois do primeiro `free`, o segundo `free(s)` não faz nada.
+
+</details>
+
+3. `int *p = malloc(3 * sizeof *p);` e logo depois `printf("%d", p[0]);`. O que sai?
+
+<details><summary>Resposta</summary>
+
+Um valor imprevisível, o lixo que estava no bloco, porque o `malloc` não zera nada. Atribua `p[0]` antes de ler, ou use `calloc`. Também falta conferir se `p` é `NULL`.
+
+</details>

@@ -140,3 +140,29 @@ São duas perguntas, uma por ponta. O vagão de 87 passa pelos dois Não. O
 primeiro vagão daria Sim na primeira, e o último daria Sim na segunda:
 
 {{fluxograma}}
+
+{{confira}}
+
+1. Quanto dá `sizeof(No)` de um nó com `int valor` e dois ponteiros, num PC de 64 bits?
+
+<details><summary>Resposta</summary>
+
+Dá 24: 4 do `int`, 4 de preenchimento e 8 de cada ponteiro. O nó da lista simples tem 16.
+
+</details>
+
+2. Na lista `1 <-> 2 <-> 3`, você remove o 2. Quais duas setas mudam?
+
+<details><summary>Resposta</summary>
+
+O `prox` do 1 passa a apontar para o 3, e o `ant` do 3 passa a apontar para o 1. Depois vem o `free` do nó 2.
+
+</details>
+
+3. A lista tem um único nó e você o remove. Como ficam `inicio`, `fim` e `tamanho`?
+
+<details><summary>Resposta</summary>
+
+`inicio` e `fim` ficam `NULL`, e `tamanho` fica 0. O nó sozinho é primeiro e último ao mesmo tempo, então passa pelos dois `if`.
+
+</details>

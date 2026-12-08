@@ -103,3 +103,29 @@ O quadro de `abrir_comanda` é criado na chamada e some no `return`. O bloco do 
 existindo depois do `return` e só acaba no `free`:
 
 {{fluxograma}}
+
+{{confira}}
+
+1. `int *f(void) { int x = 5; return &x; }` e, no `main`, `printf("%d", *f());`. Por que é erro?
+
+<details><summary>Resposta</summary>
+
+O `x` mora no quadro de `f`, que some no `return`, então o endereço devolvido aponta para uma memória que já não é sua. O gcc avisa `function returns address of local variable`. Para o valor sobreviver, peça o bloco ao heap com `malloc`.
+
+</details>
+
+2. Em `int v = 3; int *p = malloc(sizeof *p); *p = v;`, onde mora cada um: `v`, `p` e o bloco apontado por `p`?
+
+<details><summary>Resposta</summary>
+
+`v` e `p` moram na pilha, no quadro da função. O bloco de 4 bytes mora no heap. Só o bloco precisa de `free`, porque o quadro se desfaz sozinho no `return`.
+
+</details>
+
+3. Um programa precisa de um vetor de 3 milhões de `int` (12 MB). Declarar como variável local resolve?
+
+<details><summary>Resposta</summary>
+
+Não. A pilha tem 8 MiB por padrão no Linux, e 12 MB não cabem. Peça os bytes ao heap com `malloc(3000000 * sizeof(int))`.
+
+</details>

@@ -118,3 +118,29 @@ O `free` precisa vir antes do `return`. O `return` destrói `copia`, a única va
 onde o bloco estava:
 
 {{fluxograma}}
+
+{{confira}}
+
+1. Uma função faz `char *b = malloc(32);`, usa o bloco e retorna sem `free`. Ela é chamada 1000 vezes. Quanto vaza?
+
+<details><summary>Resposta</summary>
+
+32000 bytes, 32 por chamada. O endereço de `b` some com o quadro da função, e o LeakSanitizer reporta `detected memory leaks`.
+
+</details>
+
+2. `int *p = malloc(4); *p = 7; free(p); printf("%d", *p);`. Que erro é esse e o que o ASan diz?
+
+<details><summary>Resposta</summary>
+
+É uso depois do free, e o ASan para com `heap-use-after-free`. O programa pode até mostrar 7, mas só por sorte.
+
+</details>
+
+3. `int *v = malloc(3 * sizeof *v); v[3] = 1;`. Qual é o problema?
+
+<details><summary>Resposta</summary>
+
+Os índices válidos são 0, 1 e 2, então `v[3]` escreve depois do fim do bloco. O ASan diz `heap-buffer-overflow`.
+
+</details>

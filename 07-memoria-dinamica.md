@@ -66,7 +66,7 @@ A regra do módulo: **todo `malloc` tem um `free`, e você não usa nenhum ponte
 ---
 
 > [!NOTE]
-> Cada assunto tem três partes: **Conceito** (a explicação), **Exemplo** (um programa que compila sozinho: rode e compare com a saída no fim do código) e **Exercícios** (cada um é um arquivo em `material/` com o esqueleto e o espaço para a resposta; resoluções em `_respostas/07-memoria-dinamica/`).
+> Cada assunto tem estas partes: **Conceito** (a explicação), **Exemplo** (um programa que compila sozinho: rode e compare com a saída no fim do código), **Confira** (perguntas para aplicar a ideia num caso novo, com a resposta escondida) e **Exercícios** (cada um é um arquivo em `material/` com o esqueleto e o espaço para a resposta; resoluções em `_respostas/07-memoria-dinamica/`).
 
 ## 0053 · Pilha e heap
 
@@ -180,6 +180,32 @@ Mais exemplos para rodar:
 
 - [`A105.c`](material/A105.c): Um bloco, três funções
 - [`A106.c`](material/A106.c): O mapa da memória
+
+### Confira
+
+1. `int *f(void) { int x = 5; return &x; }` e, no `main`, `printf("%d", *f());`. Por que é erro?
+
+<details><summary>Resposta</summary>
+
+O `x` mora no quadro de `f`, que some no `return`, então o endereço devolvido aponta para uma memória que já não é sua. O gcc avisa `function returns address of local variable`. Para o valor sobreviver, peça o bloco ao heap com `malloc`.
+
+</details>
+
+2. Em `int v = 3; int *p = malloc(sizeof *p); *p = v;`, onde mora cada um: `v`, `p` e o bloco apontado por `p`?
+
+<details><summary>Resposta</summary>
+
+`v` e `p` moram na pilha, no quadro da função. O bloco de 4 bytes mora no heap. Só o bloco precisa de `free`, porque o quadro se desfaz sozinho no `return`.
+
+</details>
+
+3. Um programa precisa de um vetor de 3 milhões de `int` (12 MB). Declarar como variável local resolve?
+
+<details><summary>Resposta</summary>
+
+Não. A pilha tem 8 MiB por padrão no Linux, e 12 MB não cabem. Peça os bytes ao heap com `malloc(3000000 * sizeof(int))`.
+
+</details>
 
 ### Exercícios
 
@@ -402,6 +428,32 @@ Mais exemplos para rodar:
 - [`A107.c`](material/A107.c): A foto que não cabe na pilha
 - [`A108.c`](material/A108.c): Quem cria e quem libera
 
+### Confira
+
+1. Para guardar 10 `int`, alguém escreveu `int *v = malloc(10);`. Quantos `int` cabem de fato e como corrigir?
+
+<details><summary>Resposta</summary>
+
+Cabem 2 `int`, porque o `malloc` conta em bytes e 10 bytes dão 8 para dois `int`, com 2 sobrando. Corrija para `malloc(10 * sizeof *v)`, que pede 40 bytes.
+
+</details>
+
+2. `char *s = malloc(5); free(s); free(s);`. Qual é o erro, e o que o ASan diz?
+
+<details><summary>Resposta</summary>
+
+É um free duplo, que é comportamento indefinido. O ASan diz `attempting double-free`. Se você fizer `s = NULL;` depois do primeiro `free`, o segundo `free(s)` não faz nada.
+
+</details>
+
+3. `int *p = malloc(3 * sizeof *p);` e logo depois `printf("%d", p[0]);`. O que sai?
+
+<details><summary>Resposta</summary>
+
+Um valor imprevisível, o lixo que estava no bloco, porque o `malloc` não zera nada. Atribua `p[0]` antes de ler, ou use `calloc`. Também falta conferir se `p` é `NULL`.
+
+</details>
+
 ### Exercícios
 
 **Exercício E320** · ★☆☆
@@ -590,6 +642,32 @@ Mais exemplos para rodar:
 
 - [`A109.c`](material/A109.c): A lista que nasce do NULL
 - [`A110.c`](material/A110.c): A enquete com calloc
+
+### Confira
+
+1. Depois de `int *c = calloc(4, sizeof(int));`, quanto vale `c[3]`? E se o bloco viesse de `malloc(4 * sizeof(int))`?
+
+<details><summary>Resposta</summary>
+
+Com o `calloc`, `c[3]` vale 0. Com o `malloc`, vale lixo, e você precisaria zerar o bloco num laço.
+
+</details>
+
+2. `p = realloc(p, 400);` falha por falta de memória. O que acontece com `p` e com o bloco antigo?
+
+<details><summary>Resposta</summary>
+
+O `realloc` devolve `NULL`, e `p` passa a valer `NULL`. O bloco antigo continua no heap, mas ninguém guarda o endereço dele, e ele vaza. Use um ponteiro temporário e só copie para `p` depois de conferir.
+
+</details>
+
+3. O vetor começa com capacidade 1 e dobra ao encher. Quantos `realloc` são feitos até guardar 9 elementos?
+
+<details><summary>Resposta</summary>
+
+Quatro. A capacidade vai 1, 2, 4, 8 e 16: o 2º, o 3º, o 5º e o 9º elemento acham o bloco cheio e forçam a dobra.
+
+</details>
 
 ### Exercícios
 
@@ -795,6 +873,32 @@ Mais exemplos para rodar:
 
 - [`A111.c`](material/A111.c): Trocar linhas sem copiar
 - [`A112.c`](material/A112.c): O mapa do cinema num bloco só
+
+### Confira
+
+1. Matriz de 2 linhas e 3 colunas em bloco único. Em que posição do vetor fica a linha 1, coluna 2?
+
+<details><summary>Resposta</summary>
+
+Na posição 5, pois `i * colunas + j` vale `1 * 3 + 2`. É o último dos 6 elementos.
+
+</details>
+
+2. Uma matriz `int **m` de 4 linhas e 5 colunas, pelo vetor de ponteiros. Quantos `malloc` e quantos `free` são feitos?
+
+<details><summary>Resposta</summary>
+
+Cinco de cada: um para o vetor de 4 ponteiros e um por linha. O `free` vai primeiro em cada linha e por último no vetor de ponteiros.
+
+</details>
+
+3. Por que `free(m)` antes de liberar cada `m[i]` é um erro?
+
+<details><summary>Resposta</summary>
+
+Depois do `free(m)`, os endereços das linhas se perdem, e os 4 blocos das linhas ficam no heap sem ninguém para liberá-los. Além disso, ler `m[i]` depois do `free(m)` é uso depois do free.
+
+</details>
 
 ### Exercícios
 
@@ -1019,6 +1123,32 @@ Mais exemplos para rodar:
 
 - [`A113.c`](material/A113.c): Todo caminho de saída libera
 - [`A114.c`](material/A114.c): Free, NULL e valgrind
+
+### Confira
+
+1. Uma função faz `char *b = malloc(32);`, usa o bloco e retorna sem `free`. Ela é chamada 1000 vezes. Quanto vaza?
+
+<details><summary>Resposta</summary>
+
+32000 bytes, 32 por chamada. O endereço de `b` some com o quadro da função, e o LeakSanitizer reporta `detected memory leaks`.
+
+</details>
+
+2. `int *p = malloc(4); *p = 7; free(p); printf("%d", *p);`. Que erro é esse e o que o ASan diz?
+
+<details><summary>Resposta</summary>
+
+É uso depois do free, e o ASan para com `heap-use-after-free`. O programa pode até mostrar 7, mas só por sorte.
+
+</details>
+
+3. `int *v = malloc(3 * sizeof *v); v[3] = 1;`. Qual é o problema?
+
+<details><summary>Resposta</summary>
+
+Os índices válidos são 0, 1 e 2, então `v[3]` escreve depois do fim do bloco. O ASan diz `heap-buffer-overflow`.
+
+</details>
 
 ### Exercícios
 
@@ -1277,6 +1407,32 @@ Mais exemplos para rodar:
 
 - [`A115.c`](material/A115.c): A agenda em que cada linha cresce sozinha
 - [`A116.c`](material/A116.c): Uma linha de qualquer tamanho
+
+### Confira
+
+1. Quantos bytes `duplicar` pede ao `malloc` para o nome "Dona Cida"?
+
+<details><summary>Resposta</summary>
+
+10 bytes. O texto tem 9 caracteres, e o `+ 1` reserva o lugar do `'\0'`.
+
+</details>
+
+2. Dona Cida deve R$ 12,50 e faz outra compra de R$ 4,70. Quanto fica na conta, em centavos?
+
+<details><summary>Resposta</summary>
+
+Fica 1720, que é R$ 17,20. Em centavos, `1250 + 470` é uma soma de inteiros, sem erro de arredondamento.
+
+</details>
+
+3. Por que `crescer` recebe `char ***nomes` e não `char **nomes`?
+
+<details><summary>Resposta</summary>
+
+Porque o `realloc` pode mudar o bloco de lugar, e a função precisa trocar o ponteiro `nomes` do `main`. Para mudar uma variável de quem chamou, recebe-se o endereço dela, e o endereço de um `char **` é um `char ***`.
+
+</details>
 
 ### Exercícios
 

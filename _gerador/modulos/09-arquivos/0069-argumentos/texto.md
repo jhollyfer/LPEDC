@@ -109,3 +109,29 @@ O programa faz duas perguntas antes da conta. Veio a quantidade certa de argumen
 números válidos? Ele só faz a divisão no caminho verde:
 
 {{fluxograma}}
+
+{{confira}}
+
+1. Em `./racha 187.40 4`, quanto vale `argc` e o que é `argv[2]`?
+
+<details><summary>Resposta</summary>
+
+`argc` vale 3, porque o nome do programa conta. `argv[2]` é a string `"4"`, e não o número 4.
+
+</details>
+
+2. Em `./prog "São Paulo" RJ`, quanto vale `argc`? E se as aspas fossem tiradas?
+
+<details><summary>Resposta</summary>
+
+Vale 3 com as aspas, porque o shell entrega `São Paulo` como um argumento só. Sem aspas vale 4, porque ele separa nos espaços.
+
+</details>
+
+3. O que `atoi("12abc")` devolve, e o que a `strtol` faria de diferente?
+
+<details><summary>Resposta</summary>
+
+O `atoi` devolve 12 e não avisa que sobrou lixo. A `strtol` deixa o `fim` apontando para o `'a'`, e o teste `*fim != '\0'` permite recusar a entrada.
+
+</details>

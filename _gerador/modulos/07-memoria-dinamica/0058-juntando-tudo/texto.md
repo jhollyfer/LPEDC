@@ -174,3 +174,29 @@ achou, cresce o caderno quando ele está cheio e cria a linha. Todo caminho de e
 `liberar`:
 
 {{fluxograma}}
+
+{{confira}}
+
+1. Quantos bytes `duplicar` pede ao `malloc` para o nome "Dona Cida"?
+
+<details><summary>Resposta</summary>
+
+10 bytes. O texto tem 9 caracteres, e o `+ 1` reserva o lugar do `'\0'`.
+
+</details>
+
+2. Dona Cida deve R$ 12,50 e faz outra compra de R$ 4,70. Quanto fica na conta, em centavos?
+
+<details><summary>Resposta</summary>
+
+Fica 1720, que é R$ 17,20. Em centavos, `1250 + 470` é uma soma de inteiros, sem erro de arredondamento.
+
+</details>
+
+3. Por que `crescer` recebe `char ***nomes` e não `char **nomes`?
+
+<details><summary>Resposta</summary>
+
+Porque o `realloc` pode mudar o bloco de lugar, e a função precisa trocar o ponteiro `nomes` do `main`. Para mudar uma variável de quem chamou, recebe-se o endereço dela, e o endereço de um `char **` é um `char ***`.
+
+</details>

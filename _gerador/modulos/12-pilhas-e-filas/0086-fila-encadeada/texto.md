@@ -134,3 +134,29 @@ Na entrada do 504 a fila não estava vazia: o caminho passa por
 `fim->prox = novo`. Na fila vazia, o `inicio` recebe o novo nó:
 
 {{fluxograma}}
+
+{{confira}}
+
+1. Por que a fila encadeada guarda um ponteiro `fim`, além do `inicio`?
+
+<details><summary>Resposta</summary>
+
+Para inserir sem andar a lista: `fim->prox = novo; fim = novo` custa O(1). Sem o `fim`, achar o último nó custaria O(n).
+
+</details>
+
+2. A fila tem um item e você o retira. O que precisa valer `NULL` depois?
+
+<details><summary>Resposta</summary>
+
+O `inicio` e também o `fim`. Se o `fim` ficar apontando para o nó liberado, o próximo `fila_insere` escreve em memória devolvida.
+
+</details>
+
+3. Ao inserir numa fila vazia, que ponteiro além do `fim` precisa ser atualizado?
+
+<details><summary>Resposta</summary>
+
+O `inicio`, porque o nó novo é ao mesmo tempo o primeiro e o último. Sem isso, a fila continua "vazia" para sempre.
+
+</details>

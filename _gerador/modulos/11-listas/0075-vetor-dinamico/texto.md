@@ -145,3 +145,29 @@ int main(void) {
 dobra e só então o valor entra em `itens[4]`:
 
 {{fluxograma}}
+
+{{confira}}
+
+1. Um vetor dinâmico começa com capacidade 2 e dobra ao encher. Quantos `realloc` acontecem até guardar 9 despesas, e qual é a capacidade final?
+
+<details><summary>Resposta</summary>
+
+Três `realloc`, e a capacidade final é 16. O 3º item leva a capacidade a 4, o 5º a 8 e o 9º a 16.
+
+</details>
+
+2. Uma lista em vetor tem 1000 itens e você remove o da posição 0. Quantos itens são deslocados, e qual é o custo?
+
+<details><summary>Resposta</summary>
+
+Os 999 restantes andam uma casa para trás, e o custo é O(n). Remover do fim não desloca ninguém.
+
+</details>
+
+3. Por que `lista_libera` dá `free` no vetor de itens antes de dar `free` na struct?
+
+<details><summary>Resposta</summary>
+
+Porque o vetor é lido pelo campo `itens` da struct. Depois do `free` da struct, ler esse campo é ler memória devolvida.
+
+</details>

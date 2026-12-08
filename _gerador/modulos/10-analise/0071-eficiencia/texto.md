@@ -120,3 +120,29 @@ O laço tem duas saídas: "achou?" responde Sim, ou as comandas acabam. Cada
 volta pelo losango de baixo soma um passo:
 
 {{fluxograma}}
+
+{{confira}}
+
+1. Uma busca linear num vetor de 1000 elementos, com o alvo presente. Quantas comparações no pior caso e no caso médio?
+
+<details><summary>Resposta</summary>
+
+No pior caso, 1000. No caso médio, (1000 + 1) / 2 = 500,5, se o alvo pode estar em qualquer posição com a mesma chance.
+
+</details>
+
+2. O `passos++` de uma busca fica depois do `if (v[i] == alvo) return i;`. Quantos passos aparecem ao achar o alvo na primeira posição?
+
+<details><summary>Resposta</summary>
+
+Aparecem 0, mas o custo real é 1. A comparação que acertou nunca chega ao `passos++`. Ponha o contador antes do `if`.
+
+</details>
+
+3. `for (i = 0; i < n; i++) for (j = 0; j < n; j++) if (v[i] == v[j]) ...`. Quantas comparações acontecem com n = 10?
+
+<details><summary>Resposta</summary>
+
+Cem. A comparação é a operação dominante, e ela roda n vezes n.
+
+</details>

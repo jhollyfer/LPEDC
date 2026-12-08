@@ -58,7 +58,7 @@ marca o item que sai e cinza marca a gaveta que virou vaga.
 ---
 
 > [!NOTE]
-> Cada assunto tem três partes: **Conceito** (a explicação), **Exemplo** (um programa que compila sozinho: rode e compare com a saída no fim do código) e **Exercícios** (cada um é um arquivo em `material/` com o esqueleto e o espaço para a resposta; resoluções em `_respostas/12-pilhas-e-filas/`).
+> Cada assunto tem estas partes: **Conceito** (a explicação), **Exemplo** (um programa que compila sozinho: rode e compare com a saída no fim do código), **Confira** (perguntas para aplicar a ideia num caso novo, com a resposta escondida) e **Exercícios** (cada um é um arquivo em `material/` com o esqueleto e o espaço para a resposta; resoluções em `_respostas/12-pilhas-e-filas/`).
 
 ## 0082 · Pilha
 
@@ -208,6 +208,32 @@ Mais exemplos para rodar:
 
 - [`A163.c`](material/A163.c): As bordas da pilha: cheia e vazia
 - [`A164.c`](material/A164.c): Decimal para binário: a pilha inverte a ordem
+
+### Confira
+
+1. A pilha está vazia. Você empilha 4, 9 e 2 e desempilha uma vez. Qual valor sai, quanto vale `n` e quem está no topo?
+
+<details><summary>Resposta</summary>
+
+Sai o 2, `n` vale 2 e o topo é o 9. O último a entrar é o primeiro a sair.
+
+</details>
+
+2. O que `pilha_desempilha` faz numa pilha vazia?
+
+<details><summary>Resposta</summary>
+
+Devolve `false` sem mexer em nada. Tirar de uma pilha vazia é um underflow, e a função testa antes de ler `itens[n - 1]`.
+
+</details>
+
+3. Depois do `pop` do 2, o valor continua escrito em `itens[2]`?
+
+<details><summary>Resposta</summary>
+
+Sim. O `pop` só diminuiu `n` para 2, e o 2 fica na gaveta até o próximo `push` escrever por cima.
+
+</details>
 
 ### Exercícios
 
@@ -462,6 +488,32 @@ Mais exemplos para rodar:
 - [`A165.c`](material/A165.c): Desfazer e refazer com duas pilhas
 - [`A166.c`](material/A166.c): Sem teto: 100 mil itens na pilha encadeada
 
+### Confira
+
+1. Na pilha encadeada, você empilha o 7 e depois o 9. Quem é o topo, e para quem o nó do topo aponta?
+
+<details><summary>Resposta</summary>
+
+O topo é o nó 9, e o `prox` dele aponta para o nó 7. O 7 aponta para `NULL`.
+
+</details>
+
+2. Por que o topo fica no começo da lista, e não no fim?
+
+<details><summary>Resposta</summary>
+
+Inserir e remover o primeiro nó custa O(1), pois só o ponteiro de entrada muda. Remover o último exigiria achar o penúltimo, O(n) numa lista simples.
+
+</details>
+
+3. Cada item ocupa 4 bytes no vetor e 16 bytes num nó. Quanto gastam 1000 itens em cada versão?
+
+<details><summary>Resposta</summary>
+
+4000 bytes no vetor e 16000 bytes na pilha encadeada, quatro vezes mais. Em troca, a encadeada só recusa um `push` quando o `malloc` falha.
+
+</details>
+
 ### Exercícios
 
 **Exercício E493** · ★☆☆
@@ -706,6 +758,32 @@ Mais exemplos para rodar:
 
 - [`A167.c`](material/A167.c): Parênteses dentro de aspas não contam
 - [`A168.c`](material/A168.c): A conta do bar em notação pós-fixa
+
+### Confira
+
+1. A expressão `{ ( } )` tem dois parênteses e duas chaves. Está balanceada?
+
+<details><summary>Resposta</summary>
+
+Não. O `}` chega e encontra o `(` no topo da pilha, e o par não combina. Contar aberturas e fechamentos não pega esse erro.
+
+</details>
+
+2. Calcule a pós-fixa `8 3 - 2 *`.
+
+<details><summary>Resposta</summary>
+
+O resultado é 10. O `-` desempilha 3 e 8 e empilha `8 - 3 = 5`, e o `*` empilha `5 * 2 = 10`.
+
+</details>
+
+3. Ao fim da leitura de `{ [ (`, a pilha tem 3 itens. A conferência final dá que resultado?
+
+<details><summary>Resposta</summary>
+
+A expressão está desbalanceada. A pilha deveria terminar vazia, e as três aberturas sobraram sem fechamento.
+
+</details>
 
 ### Exercícios
 
@@ -960,6 +1038,32 @@ Mais exemplos para rodar:
 - [`A169.c`](material/A169.c): Só as 8 últimas corridas: a mais antiga dá lugar
 - [`A170.c`](material/A170.c): Painel cheio: a fila circular reaproveita as vagas
 
+### Confira
+
+1. Fila circular com `CAPACIDADE` 8, `inicio` em 6 e `n` valendo 3. Em que gaveta entra o próximo item?
+
+<details><summary>Resposta</summary>
+
+Na gaveta 1, porque `(6 + 3) % 8` dá 1. A conta dá a volta no vetor sozinha.
+
+</details>
+
+2. Com 8 gavetas e o método de sacrificar uma gaveta, quantos itens cabem na fila?
+
+<details><summary>Resposta</summary>
+
+Cabem 7. Sem a gaveta sacrificada, a fila cheia e a fila vazia teriam `inicio == fim`, e não dava para distinguir uma da outra.
+
+</details>
+
+3. Com `inicio` em 7 e 8 gavetas, qual é o novo `inicio` depois de uma retirada?
+
+<details><summary>Resposta</summary>
+
+É 0, porque `(7 + 1) % 8` dá 0. O índice volta à primeira gaveta.
+
+</details>
+
 ### Exercícios
 
 **Exercício E505** · ★☆☆
@@ -1195,6 +1299,32 @@ Mais exemplos para rodar:
 - [`A171.c`](material/A171.c): Pedágio na sexta: a fila cresce, esvazia e recomeça
 - [`A172.c`](material/A172.c): Simulando o caixa do mercado
 
+### Confira
+
+1. Por que a fila encadeada guarda um ponteiro `fim`, além do `inicio`?
+
+<details><summary>Resposta</summary>
+
+Para inserir sem andar a lista: `fim->prox = novo; fim = novo` custa O(1). Sem o `fim`, achar o último nó custaria O(n).
+
+</details>
+
+2. A fila tem um item e você o retira. O que precisa valer `NULL` depois?
+
+<details><summary>Resposta</summary>
+
+O `inicio` e também o `fim`. Se o `fim` ficar apontando para o nó liberado, o próximo `fila_insere` escreve em memória devolvida.
+
+</details>
+
+3. Ao inserir numa fila vazia, que ponteiro além do `fim` precisa ser atualizado?
+
+<details><summary>Resposta</summary>
+
+O `inicio`, porque o nó novo é ao mesmo tempo o primeiro e o último. Sem isso, a fila continua "vazia" para sempre.
+
+</details>
+
 ### Exercícios
 
 **Exercício E511** · ★☆☆
@@ -1425,6 +1555,32 @@ Mais exemplos para rodar:
 
 - [`A173.c`](material/A173.c): Desfazer com limite: o deque esquece o mais antigo
 - [`A174.c`](material/A174.c): Palíndromo com deque: compara as duas pontas
+
+### Confira
+
+1. Num deque em vetor circular de 8 gavetas com `inicio = 0`, o que dá errado em `(inicio - 1) % 8`, e qual é a conta certa?
+
+<details><summary>Resposta</summary>
+
+Em C, `-1 % 8` vale `-1`, e o índice -1 cai fora do vetor. A conta certa é `(inicio - 1 + 8) % 8`, que dá 7.
+
+</details>
+
+2. Quais operações do deque fazem ele se comportar como pilha?
+
+<details><summary>Resposta</summary>
+
+`deque_insere_fim` e `deque_retira_fim`: tudo na mesma ponta. O último a entrar é o primeiro a sair.
+
+</details>
+
+3. Por que o deque encadeado pede uma lista dupla?
+
+<details><summary>Resposta</summary>
+
+Retirar do fim exige que o último nó conheça o penúltimo, que vira o novo fim. Na lista simples, achar o penúltimo custa O(n).
+
+</details>
 
 ### Exercícios
 
@@ -1704,6 +1860,32 @@ Mais exemplos para rodar:
 
 - [`A175.c`](material/A175.c): A calculadora que explica o erro
 - [`A176.c`](material/A176.c): Palíndromo com uma fila e uma pilha
+
+### Confira
+
+1. Converta `2 + 3 * 4` para pós-fixa e calcule.
+
+<details><summary>Resposta</summary>
+
+A pós-fixa é `2 3 4 * +`, e o resultado é 14. O `*` tem precedência maior, então o `+` fica esperando na pilha até o fim.
+
+</details>
+
+2. Converta `8 - 3 - 2` para pós-fixa. Quanto dá o resultado?
+
+<details><summary>Resposta</summary>
+
+A pós-fixa é `8 3 - 2 -`, e o resultado é 3. Com "maior ou igual", o primeiro `-` sai da pilha antes de o segundo entrar.
+
+</details>
+
+3. Por que os operadores viram códigos negativos no `enum`?
+
+<details><summary>Resposta</summary>
+
+Porque a fila só guarda `int` e os números são sempre `>= 0`. Assim `t >= 0` é número e `t < 0` é operador.
+
+</details>
 
 ### Exercícios
 

@@ -155,3 +155,29 @@ A senha 39 entra com `inicio = 4` e `n = 4`. O `%` manda essa senha para a
 gaveta 0:
 
 {{fluxograma}}
+
+{{confira}}
+
+1. Fila circular com `CAPACIDADE` 8, `inicio` em 6 e `n` valendo 3. Em que gaveta entra o próximo item?
+
+<details><summary>Resposta</summary>
+
+Na gaveta 1, porque `(6 + 3) % 8` dá 1. A conta dá a volta no vetor sozinha.
+
+</details>
+
+2. Com 8 gavetas e o método de sacrificar uma gaveta, quantos itens cabem na fila?
+
+<details><summary>Resposta</summary>
+
+Cabem 7. Sem a gaveta sacrificada, a fila cheia e a fila vazia teriam `inicio == fim`, e não dava para distinguir uma da outra.
+
+</details>
+
+3. Com `inicio` em 7 e 8 gavetas, qual é o novo `inicio` depois de uma retirada?
+
+<details><summary>Resposta</summary>
+
+É 0, porque `(7 + 1) % 8` dá 0. O índice volta à primeira gaveta.
+
+</details>

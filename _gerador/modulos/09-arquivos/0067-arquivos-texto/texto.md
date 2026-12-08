@@ -112,3 +112,29 @@ A leitura é um laço que testa o retorno do `fgets`. O programa sabe que o arqu
 uma leitura falha:
 
 {{fluxograma}}
+
+{{confira}}
+
+1. `notas.txt` tem 10 linhas e o programa faz `fopen("notas.txt", "w")` para acrescentar uma nota. O que acontece?
+
+<details><summary>Resposta</summary>
+
+O arquivo é apagado na abertura e fica vazio, então as 10 linhas se perdem. Para acrescentar no fim, use o modo `"a"`.
+
+</details>
+
+2. Um arquivo tem 3 linhas, todas terminadas em `\n`. Quantas vezes roda o corpo de `while (!feof(arq)) { fgets(linha, 100, arq); printf("%s", linha); }`?
+
+<details><summary>Resposta</summary>
+
+Roda 4 vezes. O `feof` só fica verdadeiro depois de uma leitura falhar, então na 4ª volta o `fgets` falha e o `printf` repete a última linha. Teste o retorno: `while (fgets(linha, 100, arq) != NULL)`.
+
+</details>
+
+3. Por que `char c = fgetc(arq);` é um erro quando o laço compara `c` com `EOF`?
+
+<details><summary>Resposta</summary>
+
+O `fgetc` devolve um `int`, e `EOF` vale -1. Num `char`, o valor se confunde com um byte real (ou nunca é igual a -1, se o `char` não tem sinal). Guarde o resultado num `int`.
+
+</details>

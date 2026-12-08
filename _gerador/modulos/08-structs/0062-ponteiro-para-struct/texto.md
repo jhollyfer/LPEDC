@@ -119,3 +119,29 @@ A pergunta do saldo fica dentro da função, e o laço das três chamadas fica n
 encontra o saldo que a volta anterior deixou:
 
 {{fluxograma}}
+
+{{confira}}
+
+1. `void zerar(Cartao c) { c.saldo = 0; }` e `zerar(meu);` no `main`. O saldo de `meu` muda?
+
+<details><summary>Resposta</summary>
+
+Não. A função recebeu uma cópia da struct, e zerou o saldo da cópia. Para mudar o original, receba `Cartao *c` e escreva `c->saldo = 0;`.
+
+</details>
+
+2. Escreva `c->saldo` sem usar a seta, sendo `c` um `Cartao *`.
+
+<details><summary>Resposta</summary>
+
+`(*c).saldo`. Os parênteses são obrigatórios, porque o ponto tem prioridade maior que o `*`.
+
+</details>
+
+3. Uma struct tem `double leituras[1000]`. Quantos bytes uma chamada por valor copia, e quantos uma por ponteiro?
+
+<details><summary>Resposta</summary>
+
+Por valor, mais de 8000 bytes, porque são 1000 `double` de 8 bytes. Por ponteiro, só 8 bytes. Se a função apenas lê, use `const` no ponteiro.
+
+</details>

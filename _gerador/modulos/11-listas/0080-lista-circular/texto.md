@@ -128,3 +128,29 @@ voltei ao primeiro?". Com 4 mesas, a resposta é Não três vezes e Sim na
 quarta:
 
 {{fluxograma}}
+
+{{confira}}
+
+1. Por que a lista circular guarda o ponteiro para o último nó, e não para o primeiro?
+
+<details><summary>Resposta</summary>
+
+Porque o primeiro está a uma seta de distância, em `ultimo->prox`, e as duas pontas ficam a O(1). Guardando o primeiro, achar o último custaria dar a volta no anel, O(n).
+
+</details>
+
+2. Um laço `while (p != NULL)` percorre uma lista circular com 3 nós. O que acontece?
+
+<details><summary>Resposta</summary>
+
+Ele nunca termina, porque nenhum `prox` é `NULL`. Use um `do-while` que para quando `p` volta ao ponto de partida.
+
+</details>
+
+3. As mesas estão em roda, `3 -> 7 -> 12 -> 15`, e `ultimo` aponta para o 15. Depois de `ultimo = ultimo->prox;`, quem é o primeiro?
+
+<details><summary>Resposta</summary>
+
+O primeiro passa a ser o 7, e o 3 vira o último. Nenhum nó mudou: só o ponteiro de referência andou uma casa.
+
+</details>
