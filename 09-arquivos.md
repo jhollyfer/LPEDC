@@ -126,6 +126,8 @@ Você já usou três arquivos sem abrir nenhum. `stdin` (o teclado), `stdout` (a
 > leitura (`fgets(...) != NULL`, `fscanf(...) == 2`). Com `fgetc`, guarde em
 > `int`, não em `char`: num `char`, o `EOF` (-1) se confunde com um byte real.
 
+Aula visual, com mapa, desenhos e perguntas: [0067-aula.html](material/0067-aula.html).
+
 ### Exemplo
 
 O programa grava as três despesas do mês (mercado, luz, internet) em `/tmp/despesas.txt`. Depois
@@ -370,6 +372,8 @@ A tabela resume o que muda entre os dois tipos de arquivo:
 > `char nome[20]`. E um `.bin` pode não ser lido igual em outra máquina
 > (tamanho do `int`, alinhamento, ordem dos bytes): para trocar dados, use texto.
 
+Aula visual, com mapa, desenhos e perguntas: [0068-aula.html](material/0068-aula.html).
+
 ### Exemplo
 
 O estoque do mercadinho tem três produtos de 32 bytes cada. Um `fwrite` grava os três (96
@@ -606,6 +610,8 @@ seguinte se o anterior devolveu 0.
 > pelos nomes dos arquivos da pasta antes de o programa rodar; use aspas
 > (`'*'`) ou outro símbolo, como `x`.
 
+Aula visual, com mapa, desenhos e perguntas: [0069-aula.html](material/0069-aula.html).
+
 ### Exemplo
 
 Fim do rodízio de pizza: conta de R$ 187,40 para 4 pessoas. O comando `./racha 187.40 4` chega
@@ -834,6 +840,8 @@ gastos ao mesmo tempo não escrevem um por cima do outro (LINUX MAN-PAGES PROJEC
 > anotação, sem aviso. E não leia, por outro `FILE *`, o que acabou de
 > escrever antes do `fclose` (ou `fflush`): os bytes ainda estão no buffer, e
 > a leitura acha o arquivo vazio ou pela metade.
+
+Aula visual, com mapa, desenhos e perguntas: [0070-aula.html](material/0070-aula.html).
 
 ### Exemplo
 

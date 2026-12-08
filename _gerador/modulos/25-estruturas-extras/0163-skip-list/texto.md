@@ -150,7 +150,7 @@ do 47: avança uma vez no andar 2, uma no andar 1 e nenhuma no andar 0:
 
 {{confira}}
 
-1. Na skip list do exemplo (andares: 5 e 18 em 1, 12 e 40 em 2, 23 e 56 em 3, 31 e 47 em 1), por onde passa a busca do km 31?
+1. Na skip list do exemplo, por onde passa a busca do km 31?
 
 <details><summary>Resposta</summary>
 

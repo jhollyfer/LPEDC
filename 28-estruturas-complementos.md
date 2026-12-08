@@ -135,6 +135,8 @@ muda. Por isso todo laço sabe onde parar: começa em `L->nil.prox` e segue enqu
 > passe `&L->nil` para `sent_remove`: a sentinela não veio do `malloc`, e o `free` derruba o
 > programa.
 
+Aula visual, com mapa, desenhos e perguntas: [0174-aula.html](material/0174-aula.html).
+
 ### Exemplo
 
 Uma barbearia guarda as fichas de espera. Chegam 12, 25 e 7. Depois a 25 desiste e sai. A busca
@@ -394,6 +396,8 @@ antecessor andam no máximo por um caminho da raiz até uma folha. Por isso cust
 > "sucessor" **menor** que `x`. E toda inserção, remoção ou rotação precisa acertar também o
 > `pai` (o da raiz fica `NULL`).
 
+Aula visual, com mapa, desenhos e perguntas: [0175-aula.html](material/0175-aula.html).
+
 ### Exemplo
 
 Os horários de ônibus de uma rodoviária entram numa BST na ordem 8h00, 6h15, 10h30, 7h00, 6h50,
@@ -648,6 +652,8 @@ comportamento indefinido.
 > Se você copiar da inserção o teste `avr_fator(r->esq) <= 0`, o código faz a dupla com fator 0
 > e deixa a árvore torta. Só o sinal **contrário** pede a dupla. E uma rotação não encerra o
 > conserto: todo ancestral passa pelo `rebalanceia`.
+
+Aula visual, com mapa, desenhos e perguntas: [0176-aula.html](material/0176-aula.html).
 
 ### Exemplo
 
@@ -950,6 +956,8 @@ rotações** (SZWARCFITER; MARKENZON, 2010).
 > rotação no caso 3. Na prova, lembre que `bh(x)` **não conta o próprio x** e **conta a folha
 > `T.nil`**.
 
+Aula visual, com mapa, desenhos e perguntas: [0177-aula.html](material/0177-aula.html).
+
 ### Exemplo
 
 Uma central de entregas recebe os pacotes 50, 30, 70, 20, 25, 40 e 45, quase em ordem. O 20 tem
@@ -1247,6 +1255,8 @@ multiplicação e um deslocamento. O processador faz as duas bem mais depressa q
 > com `k = 2`, e isso é comportamento indefinido. Outra coisa: pegue os bits **de cima** (`>> (32 - p)`), não
 > os de baixo (`& (m - 1)`). Os de baixo repetem o problema da divisão por 2^p.
 
+Aula visual, com mapa, desenhos e perguntas: [0178-aula.html](material/0178-aula.html).
+
 ### Exemplo
 
 Um atacadão registra fardos de 16 unidades pelo número do último item: 16, 32, 48 até 160. Com
@@ -1498,6 +1508,8 @@ direto pela lápide. A inserção pode reaproveitar a posição (TENENBAUM; LANG
 > O passo `h₂(k)` **não pode ser 0** nem ter fator comum com `m`. Com `m = 12` e passo 4, a
 > chave visita só 3 posições. Na quadrática com carga acima de 1/2, a inserção pode falhar **com
 > posições livres**.
+
+Aula visual, com mapa, desenhos e perguntas: [0179-aula.html](material/0179-aula.html).
 
 ### Exemplo
 
@@ -1775,6 +1787,8 @@ radix do assunto 0121, que quebra a chave em dígitos e usa poucas casas por pas
 > cidade e, dentro dela, por nota", ordene pela nota e por último pela cidade. E a última
 > passada **tem** que ser estável.
 
+Aula visual, com mapa, desenhos e perguntas: [0180-aula.html](material/0180-aula.html).
+
 ### Exemplo
 
 Uma professora ordena a turma pela nota do simulado (0 a 10), e quem empata fica na ordem da
@@ -2014,6 +2028,8 @@ sem mudar uma linha dele (CELES; CERQUEIRA; RANGEL, 2016).
 > Quando duas estruturas guardam a mesma informação, elas precisam mudar **juntas**. Se o
 > cancelamento zerar só a árvore (`x->cpf`) e esquecer a hash (`p->horario`), a paciente nunca
 > mais consegue marcar.
+
+Aula visual, com mapa, desenhos e perguntas: [0181-aula.html](material/0181-aula.html).
 
 ### Exemplo
 

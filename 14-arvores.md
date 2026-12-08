@@ -131,6 +131,8 @@ irmão seguinte.
 > ganha 1 a mais; não misture. Na hora de liberar, primeiro as subárvores: com
 > `free(n)` **antes** dos filhos, o laço lê memória já devolvida.
 
+Aula visual, com mapa, desenhos e perguntas: [0097-aula.html](material/0097-aula.html).
+
 ### Exemplo
 
 As pastas de um computador: `casa` tem `fotos`, `contas` e `musica`, e `luz`
@@ -500,6 +502,8 @@ cada nó tem um filho só, dá um milhão de quadros, e a pilha estoura.
 > não 30. Para mostrar a fórmula certa, abra `(` antes de cada subárvore e
 > feche depois (exemplo A196).
 
+Aula visual, com mapa, desenhos e perguntas: [0098-aula.html](material/0098-aula.html).
+
 ### Exemplo
 
 A conta do churrasco é `=(8-3)*(4+2)` = 30: são 8 pessoas, 3 não bebem, e cada
@@ -774,6 +778,8 @@ chaves chegam, e o assunto 0101 trata de corrigir isso.
 > de altura 6 (exemplo A198). E sem `raiz = bst_insere(raiz, ...)` o nó criado
 > se perde.
 
+Aula visual, com mapa, desenhos e perguntas: [0099-aula.html](material/0099-aula.html).
+
 ### Exemplo
 
 A catraca da academia procura matrículas. Sete alunos chegaram na ordem 50,
@@ -1036,6 +1042,8 @@ Cormen faz.
 > `bst_remove(raiz->esq, 20);` sem atribuir o retorno dá `free` no 20 mas deixa
 > o pai apontando para o endereço antigo: **ponteiro solto**, que o
 > AddressSanitizer acusa como `heap-use-after-free`. Vale também para `raiz`.
+
+Aula visual, com mapa, desenhos e perguntas: [0100-aula.html](material/0100-aula.html).
 
 ### Exemplo
 
@@ -1323,6 +1331,8 @@ diferentes (CORMEN et al., 2024, caps. 13 e 18).
 > No zigue-zague, a rotação simples **não conserta**.
 > Por isso o código olha o fator do **filho**. E ligue a nova raiz de volta no
 > pai (`return rot_esquerda(r)`); senão o pai aponta para o nó que desceu.
+
+Aula visual, com mapa, desenhos e perguntas: [0101-aula.html](material/0101-aula.html).
 
 ### Exemplo
 
@@ -1624,6 +1634,8 @@ memória do assunto 0053.
 > heap. Confira `f + 1 < h->n` antes de ler `v[f + 1]`, e numa questão veja em
 > que índice o vetor começa.
 
+Aula visual, com mapa, desenhos e perguntas: [0102-aula.html](material/0102-aula.html).
+
 ### Exemplo
 
 No pronto-socorro, chegam pacientes com gravidade 40, 70, 20, 90, 50 e 30. O
@@ -1888,6 +1900,8 @@ LANGSAM; AUGENSTEIN, 1995, cap. 6).
 > (`n`). Com `desce(v, n, 0)`, a raiz trata os já ordenados como filhos e
 > desfaz o trabalho, sem aviso: os índices continuam válidos.
 
+Aula visual, com mapa, desenhos e perguntas: [0103-aula.html](material/0103-aula.html).
+
 ### Exemplo
 
 Os tempos da corrida de rua chegaram como 52, 18, 73, 40, 91, 25 e 66. Depois
@@ -2138,6 +2152,8 @@ versão.
 > O ponteiro de `cad_busca` aponta para dentro de um nó e vale só até a próxima
 > remoção: `cad_remove` pode liberar esse nó ou copiar outro aluno por cima
 > dele. Busque de novo depois de mexer na árvore e nunca altere `a->matricula`.
+
+Aula visual, com mapa, desenhos e perguntas: [0104-aula.html](material/0104-aula.html).
 
 ### Exemplo
 

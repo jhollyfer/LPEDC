@@ -119,6 +119,8 @@ quando o grafo é pequeno ou **denso**, quer dizer, com muitas arestas. Use list
 > `adj[b][a] = 1`. Se você esquece um deles, cria um grafo dirigido sem querer. O erro só
 > aparece quando a busca não acha um caminho que existe.
 
+Aula visual, com mapa, desenhos e perguntas: [0109-aula.html](material/0109-aula.html).
+
 ### Exemplo
 
 Cinco ciclovias ligam Centro, Praia, Feira, Parque e Estádio. Elas valem nos dois sentidos e não
@@ -368,6 +370,8 @@ assunto 0112 (CORMEN et al., 2024, cap. 22).
 > [!WARNING]
 > Marque o vértice como descoberto **ao pôr na fila**, não ao tirar. Se você marca ao tirar, um
 > vértice com dois vizinhos já vistos entra duas vezes, e a fila estoura.
+
+Aula visual, com mapa, desenhos e perguntas: [0110-aula.html](material/0110-aula.html).
 
 ### Exemplo
 
@@ -637,6 +641,8 @@ longa só porque foi a primeira que ela tentou. Para distância, use a BFS (FEOF
 > pode empilhar um milhão de chamadas. Em grafos grandes, use pilha explícita com `malloc`, como
 > no A222.
 
+Aula visual, com mapa, desenhos e perguntas: [0111-aula.html](material/0111-aula.html).
+
 ### Exemplo
 
 Da Sede do parque saem trilhas para o Lago e a Ponte. A DFS desce por Lago, Gruta, Topo e Bica.
@@ -849,6 +855,8 @@ V) (CORMEN et al., 2024, cap. 22).
 > valor vira negativo e "ganha" no `<`. Por isso o código só escolhe `u` com
 > `dist[u] != INFINITO`. Um INFINITO folgado (`1000000000`) também evita o estouro
 > (CPPREFERENCE, s.d.).
+
+Aula visual, com mapa, desenhos e perguntas: [0112-aula.html](material/0112-aula.html).
 
 ### Exemplo
 
@@ -1114,6 +1122,8 @@ não cita, como `km`, começa zerado (ISO/IEC, 2018).
 > [!WARNING]
 > Na matriz de pesos, `0` quer dizer "sem aresta". Isso só funciona se nenhum peso real for
 > zero. Se um trecho pode custar R$ 0, use outra marca, como `-1`.
+
+Aula visual, com mapa, desenhos e perguntas: [0113-aula.html](material/0113-aula.html).
 
 ### Exemplo
 

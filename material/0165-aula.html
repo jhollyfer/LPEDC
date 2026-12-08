@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>0165 · Juntando tudo · Aula</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Oxanium:wght@600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="aula.css">
+</head>
+<body>
+<main>
+<nav class="volta"><a href="../index.html#conteudo/25-estruturas-extras#0165--juntando-tudo">← Assunto 0165 no guia</a></nav>
+<h1>Escolher a estrutura medindo, não adivinhando</h1>
+<p class="promessa">Você vai saber montar uma bancada justa que compara BST, AVL, skip list e lista autoajustável.</p>
+
+<figure><svg viewBox="0 0 720 130" role="img" aria-label="Mapa: catálogo da loja, quatro estruturas candidatas, interface comum, medição justa, custo médio por busca"><defs><marker id="m-out-1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--out)"/></marker><marker id="m-back-1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--back)"/></marker><marker id="m-err-1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--err)"/></marker><marker id="m-ink-1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker><marker id="m-ok-1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--ok)"/></marker></defs><rect x="10" y="40" width="100" height="50" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="60.0" y="62" text-anchor="middle">1000 produtos,</text><text x="60.0" y="78" text-anchor="middle">10 mil consultas</text><line x1="110" y1="65" x2="140" y2="65" stroke="var(--out)" stroke-width="2" marker-end="url(#m-out-1)"/><rect x="140" y="40" width="100" height="50" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="190.0" y="62" text-anchor="middle">4 estruturas</text><text x="190.0" y="78" text-anchor="middle">candidatas</text><line x1="240" y1="65" x2="270" y2="65" stroke="var(--out)" stroke-width="2" marker-end="url(#m-out-1)"/><rect x="270" y="40" width="170" height="50" rx="4" fill="var(--subtle)" stroke="var(--out)" stroke-width="3"/><text x="355.0" y="62" text-anchor="middle">Interface comum:</text><text x="355.0" y="78" text-anchor="middle">ponteiros p/ função</text><line x1="440" y1="65" x2="470" y2="65" stroke="var(--out)" stroke-width="2" marker-end="url(#m-out-1)"/><rect x="470" y="40" width="110" height="50" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="525.0" y="62" text-anchor="middle">Mesmas chaves,</text><text x="525.0" y="78" text-anchor="middle">mesmas buscas</text><line x1="580" y1="65" x2="610" y2="65" stroke="var(--back)" stroke-width="2" marker-end="url(#m-back-1)"/><rect x="610" y="40" width="100" height="50" rx="4" fill="var(--sand-bg)" stroke="var(--sand-line)" stroke-width="1.2"/><text x="660.0" y="62" text-anchor="middle">Custo médio</text><text x="660.0" y="78" text-anchor="middle">por busca</text></svg></figure>
+
+<section style="--c:var(--blue)"><div class="rot"><i>1</i>Cenário</div><h2>A loja com a promoção</h2>
+<p>Uma loja virtual tem 1000 produtos e recebe 10 mil consultas por dia. Os 20 produtos da promoção levam 80% delas. Você precisa escolher a estrutura que guarda o catálogo, e tem quatro candidatas: BST, AVL, skip list e lista com mover para a frente. Cada uma faz uma promessa diferente.</p>
+</section>
+
+<section style="--c:var(--amber)"><div class="rot"><i>2</i>O que quebra</div><h2>Testar uma ordem só engana</h2>
+<p>Você testa a BST com as chaves embaralhadas e mede 11,9 comparações por busca. Ótimo. Mas o catálogo vem de uma planilha já ordenada, com as chaves em ordem crescente. Na hora de usar, a BST faz 569,7 comparações por busca, porque cada chave nova vai para a direita da anterior e a árvore vira uma lista. Um teste que muda a ordem das chaves, ou as buscas, mede a ordem, e não a estrutura.</p><figure><svg viewBox="0 0 720 140" role="img" aria-label="BST: 11,9 comparações com chaves embaralhadas e 569,7 com chaves em ordem crescente"><defs><marker id="m-out-2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--out)"/></marker><marker id="m-back-2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--back)"/></marker><marker id="m-err-2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--err)"/></marker><marker id="m-ink-2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker><marker id="m-ok-2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--ok)"/></marker></defs><text x="110" y="43" text-anchor="end">embaralhada</text><rect x="120" y="26" width="10" height="26" rx="4" fill="var(--subtle)" stroke="var(--out)" stroke-width="1.5"/><text x="140" y="43" text-anchor="start" class="mono">11,9</text><text x="110" y="95" text-anchor="end">crescente</text><rect x="120" y="78" width="500" height="26" rx="4" fill="var(--err-bg)" stroke="var(--err)" stroke-width="1.5"/><text x="628" y="95" text-anchor="start" class="mono">569,7</text></svg></figure>
+</section>
+
+<section style="--c:var(--purple)"><div class="rot"><i>3</i>Por que quebra</div><h2>A estrutura não é a única coisa que varia</h2>
+<p>A altura da BST depende da ordem em que as chaves chegam. Se o teste de uma estrutura usa chaves embaralhadas e o de outra usa chaves em ordem, a diferença no resultado pode vir da ordem, e não da estrutura. O mesmo vale para as buscas sorteadas e para o que se conta como custo.</p>
+</section>
+
+<section style="--c:var(--green)"><div class="rot"><i>4</i>O nome</div><h2>Medição justa e interface comum</h2>
+<p>A medição é <b>justa</b> quando só a estrutura muda. Todas recebem as mesmas chaves, na mesma ordem. Todas respondem às mesmas buscas, sorteadas uma vez e guardadas num vetor. E todas usam o mesmo <b>custo</b>: o número de chaves que a busca comparou, que não depende da máquina. A AVL garante altura perto de log₂ n e paga com rotações. A skip list promete O(log n) esperado sem rotação (PUGH, 1990). A lista com mover para a frente custa O(n) no pior caso e aposta nos itens mais procurados. Para o programa que mede não conhecer cada estrutura, elas ficam atrás de uma <b>interface comum</b>: uma struct de ponteiros para função, com a estrutura passada como <code>void *</code> (KERNIGHAN; RITCHIE, 1989).</p>
+<div class="chave"><b>Ideia-chave:</b> para acrescentar um concorrente, ponha mais uma struct no vetor. O teste não muda.</div>
+</section>
+
+<section style="--c:var(--teal)"><div class="rot"><i>5</i>Como se resolve</div><h2>A bancada e os resultados</h2>
+<p>Quem mede chama <code>e-&gt;busca(d, chave, &amp;custo)</code> sem saber o que há do outro lado. A interface comum remove a dependência de cada estrutura, e o vetor de buscas sorteado uma vez remove a diferença entre as consultas. Os custos médios por busca, com as mesmas 10 mil consultas:</p>
+<table><tr><th></th><th>embaralhada</th><th>crescente</th></tr>
+<tr><td>BST</td><td>11,9</td><td>569,7</td></tr><tr><td>AVL</td><td>8,9</td><td>9,1</td></tr>
+<tr><td>skip list</td><td>16,4</td><td>18,3</td></tr><tr><td>lista com mover para a frente</td><td>114,6</td><td>114,5</td></tr></table>
+<p>A AVL e a skip list quase não mudam com a ordem. A lista perde: os 20% de consultas fora da promoção custam centenas de comparações cada. A chamada indireta tem um custo de tempo, o salto de ler o ponteiro, que o contador de chaves não vê. Só um cronômetro mostra.</p><figure><svg viewBox="0 0 720 200" role="img" aria-label="A bancada chama e-&gt;busca, que aponta para BST, AVL, skip list ou lista com mover para a frente"><defs><marker id="m-out-3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--out)"/></marker><marker id="m-back-3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--back)"/></marker><marker id="m-err-3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--err)"/></marker><marker id="m-ink-3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker><marker id="m-ok-3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--ok)"/></marker></defs><rect x="10" y="75" width="160" height="50" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="90.0" y="96" text-anchor="middle">bancada: mede</text><text x="90.0" y="112" text-anchor="middle">as 10 mil buscas</text><line x1="170" y1="100" x2="240" y2="100" stroke="var(--out)" stroke-width="2" marker-end="url(#m-out-3)"/><rect x="240" y="75" width="190" height="50" rx="4" fill="var(--subtle)" stroke="var(--out)" stroke-width="3"/><text x="335.0" y="96" text-anchor="middle">e->busca(d, chave,</text><text x="335.0" y="112" text-anchor="middle">&custo)</text><line x1="430" y1="90" x2="500" y2="32" stroke="var(--out)" stroke-width="2" marker-end="url(#m-out-3)"/><line x1="430" y1="95" x2="500" y2="78" stroke="var(--out)" stroke-width="2" marker-end="url(#m-out-3)"/><line x1="430" y1="105" x2="500" y2="125" stroke="var(--out)" stroke-width="2" marker-end="url(#m-out-3)"/><line x1="430" y1="110" x2="500" y2="170" stroke="var(--out)" stroke-width="2" marker-end="url(#m-out-3)"/><rect x="500" y="10" width="200" height="40" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="600.0" y="34" text-anchor="middle">BST</text><rect x="500" y="58" width="200" height="40" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="600.0" y="82" text-anchor="middle">AVL</text><rect x="500" y="106" width="200" height="40" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="600.0" y="130" text-anchor="middle">skip list</text><rect x="500" y="154" width="200" height="40" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="600.0" y="178" text-anchor="middle">lista com mover para a frente</text></svg></figure><pre>#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+#include &lt;stdbool.h&gt;
+
+typedef struct Estrutura {
+    const char *nome;
+    void *(*cria)(void);
+    void (*insere)(void *d, int chave);
+    bool (*busca)(void *d, int chave, int *custo);
+} Estrutura;
+
+typedef struct NoA { int chave; struct NoA *esq, *dir; } NoA;
+typedef struct NoL { int chave; struct NoL *prox; } NoL;
+
+static void *cria_ptr(void) { void *p = calloc(1, sizeof(void *)); if (p == NULL) exit(1); return p; }
+
+static void bst_insere(void *d, int chave) {
+    NoA **pp = d;
+    while (*pp != NULL) pp = chave &lt; (*pp)-&gt;chave ? &amp;(*pp)-&gt;esq : &amp;(*pp)-&gt;dir;
+    NoA *n = calloc(1, sizeof *n);
+    if (n == NULL) exit(1);
+    n-&gt;chave = chave;
+    *pp = n;
+}
+
+static bool bst_busca(void *d, int chave, int *custo) {
+    for (NoA *p = *(NoA **)d; p != NULL; p = chave &lt; p-&gt;chave ? p-&gt;esq : p-&gt;dir) {
+        (*custo)++;
+        if (chave == p-&gt;chave) return true;
+    }
+    return false;
+}
+
+static void lista_insere(void *d, int chave) {
+    NoL **pp = d;
+    while (*pp != NULL) pp = &amp;(*pp)-&gt;prox;
+    NoL *n = calloc(1, sizeof *n);
+    if (n == NULL) exit(1);
+    n-&gt;chave = chave;
+    *pp = n;
+}
+
+static bool lista_busca(void *d, int chave, int *custo) { // mover para a frente
+    NoL **ini = d, *ant = NULL;
+    for (NoL *p = *ini; p != NULL; ant = p, p = p-&gt;prox) {
+        (*custo)++;
+        if (p-&gt;chave == chave) {
+            if (ant != NULL) { ant-&gt;prox = p-&gt;prox; p-&gt;prox = *ini; *ini = p; }
+            return true;
+        }
+    }
+    return false;
+}
+
+int main(void) { // programa curto: sem free
+    const Estrutura bancada[] = {{&quot;BST&quot;, cria_ptr, bst_insere, bst_busca},
+                                 {&quot;lista MTF&quot;, cria_ptr, lista_insere, lista_busca}};
+    int emb[] = {4, 2, 6, 1, 3, 5, 7}, cresc[] = {1, 2, 3, 4, 5, 6, 7};
+    int *ordens[] = {emb, cresc};
+    const char *rotulo[] = {&quot;embaralhada&quot;, &quot;crescente&quot;};
+    for (int e = 0; e &lt; 2; e++) {
+        for (int o = 0; o &lt; 2; o++) {
+            void *d = bancada[e].cria();
+            for (int i = 0; i &lt; 7; i++) bancada[e].insere(d, ordens[o][i]);
+            int c1 = 0, c2 = 0;
+            bancada[e].busca(d, 7, &amp;c1); // duas buscas pelo mesmo produto
+            bancada[e].busca(d, 7, &amp;c2);
+            printf(&quot;%-9s %-11s: %d e %d comparações\n&quot;, bancada[e].nome, rotulo[o], c1, c2);
+        }
+    }
+    return 0;
+}</pre>
+</section>
+
+<section style="--c:var(--purple)"><div class="rot"><i>T</i>Termos</div>
+<dl class="termos"><dt>BST</dt><dd>árvore binária de busca; a altura depende da ordem de chegada das chaves.</dd>
+<dt>AVL</dt><dd>BST que mantém a altura perto de log₂ n com rotações.</dd>
+<dt>skip list</dt><dd>lista com andares sorteados; O(log n) esperado, sem rotação.</dd>
+<dt>interface comum</dt><dd>struct de ponteiros para função, uma para cada operação, igual para todas as estruturas.</dd>
+<dt><code>void *</code></dt><dd>ponteiro genérico, que aponta para qualquer coisa.</dd>
+<dt>chamada indireta</dt><dd>chamada em que a função só é descoberta na hora, lendo um ponteiro.</dd>
+<dt>custo</dt><dd>número de chaves que a busca comparou; não depende da máquina. <span class="evite">Evite: tempo medido a olho.</span></dd>
+</dl></section>
+
+<section style="--c:var(--amber)"><div class="rot"><i>?</i>Confira</div>
+<div class="check"><p>1. Uma BST recebe as chaves 1 a 7 em ordem crescente. Quantas comparações custa buscar o 7?</p>
+<button>3</button><button data-certo>7</button><button>4</button>
+<div class="porque">Cada chave nova vai para a direita da anterior, e a árvore vira uma lista de 7 nós. Na AVL, as rotações mantêm a altura baixa.</div></div>
+<div class="check"><p>2. Você quer incluir um quinto concorrente na bancada. O que muda no programa que mede?</p>
+<button data-certo>só o vetor de concorrentes: entra mais uma struct com os ponteiros das operações</button><button>a função que mede, que precisa conhecer a estrutura nova</button><button>as chaves e as buscas, que precisam ser sorteadas de novo</button>
+<div class="porque">A função que mede chama <code>e-&gt;busca</code> sem saber o que há do outro lado. As mesmas chaves e buscas valem para todos.</div></div>
+<div class="check"><p>3. A chamada <code>e-&gt;busca(d, chave, &amp;custo)</code> tem um custo extra de tempo. Por que ele não aparece na contagem?</p>
+<button data-certo>porque o contador só soma as chaves comparadas; o salto da chamada indireta só aparece num cronômetro</button><button>porque a chamada indireta não custa nada</button><button>porque o contador é zerado a cada busca</button>
+<div class="porque">O salto lê o ponteiro para descobrir a função e impede o compilador de copiar o corpo no lugar da chamada. Isso é tempo, não chave comparada.</div></div>
+<div class="check"><p>4. Por que gerar as buscas dentro da função que mede, em vez de antes, quebra a comparação?</p>
+<button>porque fica mais lento</button><button data-certo>porque o sorteio continua de onde parou, e cada concorrente recebe consultas diferentes</button><button>porque a função que mede não pode sortear</button>
+<div class="porque">As estruturas precisam responder às mesmas buscas. Sorteie uma vez, antes, e guarde num vetor.</div></div>
+</section>
+
+<section style="--c:var(--sandc)"><div class="rot"><i>F</i>Fontes</div>
+<ul class="fontes"><li>PUGH, 1990.</li><li class="proxima">KERNIGHAN; RITCHIE, 1989.</li><li>CORMEN et al., 2024.</li></ul></section>
+</main>
+<script src="aula.js"></script>
+</body>
+</html>

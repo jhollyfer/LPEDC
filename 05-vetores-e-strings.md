@@ -132,6 +132,8 @@ passe pelas gavetas num laço e copie uma por uma (BACKES, 2013, cap. 6).
 > Com as flags de estudo, o programa acusa `index 7 out of bounds` e para com
 > `stack-buffer-overflow`.
 
+Aula visual, com mapa, desenhos e perguntas: [0037-aula.html](material/0037-aula.html).
+
 ### Exemplo
 
 O relógio contou os passos da semana: 7 gavetas, uma por dia. O laço soma e
@@ -356,6 +358,8 @@ ponteiro (KERNIGHAN; RITCHIE, 1989, cap. 5).
 > `sizeof(cardapio)` vale 32 (4 × 8 bytes). Em `reajustar`, `sizeof(precos)`
 > vale 8, o tamanho de um endereço, e o laço passa por 1 item em vez de 4. O
 > gcc avisa (`-Wsizeof-array-argument`). Passe o tamanho como parâmetro.
+
+Aula visual, com mapa, desenhos e perguntas: [0038-aula.html](material/0038-aula.html).
 
 ### Exemplo
 
@@ -603,6 +607,8 @@ grande, isso deixa o programa bem mais lento, com o mesmo resultado.
 > da esquerda, e `m[1, 2]` vira `m[2]`, a linha inteira. E não troque os
 > limites: com `int m[3][4]`, o laço das linhas vai até 3 e o das colunas até
 > 4. Se você trocar, o laço lê `m[3][...]`, fora da matriz.
+
+Aula visual, com mapa, desenhos e perguntas: [0039-aula.html](material/0039-aula.html).
 
 ### Exemplo
 
@@ -858,6 +864,8 @@ indefinido. O jeito seguro é converter antes:
 > `isalpha(c)`. E não confunda `'0'` (o caractere zero, código 48) com `0`
 > (o número zero, que é o caractere nulo `'\0'`).
 
+Aula visual, com mapa, desenhos e perguntas: [0040-aula.html](material/0040-aula.html).
+
 ### Exemplo
 
 A placa `bra2e19` vira `BRA2E19`. O `toupper` troca cada minúscula pela
@@ -942,7 +950,7 @@ Mostra `C 67`. O `%c` mostra o símbolo do código 67, e o `%d` mostra o própri
 
 <details><summary>Resposta</summary>
 
-Porque o `EOF` é um número negativo que não cabe como um caractere a mais. Num `char` ele pode se confundir com um byte de verdade, ou nunca aparecer. Guarde o resultado num `int`.
+Porque o `EOF` é um valor negativo, fora dos códigos dos caracteres. Num `char`, ele pode se confundir com um byte de verdade, ou nunca ser igual. Guarde o resultado num `int`.
 
 </details>
 
@@ -1117,6 +1125,8 @@ cada nome tem até 9 caracteres mais o `'\0'` (CELES; CERQUEIRA; RANGEL, 2016).
 > falha de segurança muito conhecida. E `strcmp` devolve **0 quando são
 > iguais**. Como 0 é falso, `if (strcmp(a, b))` quer dizer "se forem
 > diferentes". Escreva `== 0`.
+
+Aula visual, com mapa, desenhos e perguntas: [0041-aula.html](material/0041-aula.html).
 
 ### Exemplo
 
@@ -1357,6 +1367,8 @@ no C11. Use o `fgets`.
 > com `while ((c = getchar()) != '\n' && c != EOF) {}`, com `int c`. Não use
 > `fflush(stdin)`: é comportamento indefinido.
 
+Aula visual, com mapa, desenhos e perguntas: [0042-aula.html](material/0042-aula.html).
+
 ### Exemplo
 
 No cadastro, a pessoa digita "Maria Clara" num `char nome[40]`. O `fgets` copia
@@ -1595,6 +1607,8 @@ O A086 ordena uma lista assim (KERNIGHAN; RITCHIE, 1989, cap. 5).
 > matriz. Com `>=`, ganha o último. A regra do empate fica escondida no
 > operador, então escolha de propósito. E `"boto "`, com espaço no fim, é
 > inválido para o `strcmp`: `normalizar` não corta espaços.
+
+Aula visual, com mapa, desenhos e perguntas: [0043-aula.html](material/0043-aula.html).
 
 ### Exemplo
 

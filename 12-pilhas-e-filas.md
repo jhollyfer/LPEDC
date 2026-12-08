@@ -131,6 +131,8 @@ RANGEL, 2002).
 > Aqui `n` é a próxima vaga: empilha em `itens[n]` e depois `n++`; desempilha
 > com `n--` e depois lê. Muitos autores usam `topo = -1`: não misture convenções.
 
+Aula visual, com mapa, desenhos e perguntas: [0082-aula.html](material/0082-aula.html).
+
 ### Exemplo
 
 No app de delivery, os preços entram em centavos (2590, 800 e 1200) nas
@@ -391,6 +393,8 @@ nunca recusa um `push` enquanto houver memória livre.
 > `novo->prox = p->topo`, o nó aponta para **ele mesmo** e os de baixo vazam.
 > No desempilhar, ler `velho->valor` **depois** do `free` é
 > `heap-use-after-free`.
+
+Aula visual, com mapa, desenhos e perguntas: [0083-aula.html](material/0083-aula.html).
 
 ### Exemplo
 
@@ -667,6 +671,8 @@ tempo é O(n) para uma string de n caracteres. A pilha nunca passa de n itens
 > em que a inversão aparece. Nos parênteses, esquecer o teste final de pilha
 > vazia faz `{ [ (` passar como balanceada.
 
+Aula visual, com mapa, desenhos e perguntas: [0084-aula.html](material/0084-aula.html).
+
 ### Exemplo
 
 Em `{ x = v[(i + 1)] }` sobram os delimitadores `{ [ ( ) ] }`. Os três
@@ -941,6 +947,8 @@ desempenho: quando a capacidade é potência de 2, `i % 8` dá o mesmo que
 > fim 2, dá -2. Use o contador `n` ou `(fim - inicio + CAPACIDADE) %
 > CAPACIDADE`.
 
+Aula visual, com mapa, desenhos e perguntas: [0085-aula.html](material/0085-aula.html).
+
 ### Exemplo
 
 Na lotérica, o painel guarda 8 senhas. Chegam as senhas 31 a 36 (gavetas 0 a
@@ -1203,6 +1211,8 @@ velocidade por não ter limite de tamanho.
 > liberado, e o próximo `fila_insere` escreve `fim->prox` em memória liberada
 > (`heap-use-after-free`). Inserir na fila vazia sem atualizar o `inicio`
 > deixa a fila "vazia" para sempre.
+
+Aula visual, com mapa, desenhos e perguntas: [0086-aula.html](material/0086-aula.html).
 
 ### Exemplo
 
@@ -1467,6 +1477,8 @@ cada nó aponta para o próximo e para o anterior (CELES; RANGEL, 2002).
 > capacidade antes: `(inicio - 1 + CAPACIDADE) % CAPACIDADE`
 > (CPPREFERENCE, s.d.).
 
+Aula visual, com mapa, desenhos e perguntas: [0087-aula.html](material/0087-aula.html).
+
 ### Exemplo
 
 No app de música, as faixas 5, 8 e 3 entram pelo fim, nas gavetas 0, 1 e 2.
@@ -1728,6 +1740,8 @@ cada símbolo entra e sai da fila uma vez, e de cada pilha no máximo uma vez.
 > O "maior **ou igual**" muda o resultado. Só com "maior", `8 - 3 - 2` vira
 > `8 3 2 - -`, que dá 7; o certo é `(8 - 3) - 2 = 3`. Mesma precedência
 > associa **à esquerda**: o que já está na pilha sai antes do novo.
+
+Aula visual, com mapa, desenhos e perguntas: [0088-aula.html](material/0088-aula.html).
 
 ### Exemplo
 

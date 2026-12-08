@@ -137,6 +137,8 @@ você não pode mais ler o campo `itens`.
 > antigo se perde. E um `int *p = &itens[0]` guardado antes de inserir pode
 > apontar para o bloco que o `realloc` liberou. Guarde o índice.
 
+Aula visual, com mapa, desenhos e perguntas: [0075-aula.html](material/0075-aula.html).
+
 ### Exemplo
 
 As despesas de uma viagem, numa lista que começa com espaço para 2. A 3ª
@@ -441,6 +443,8 @@ bits: 4 do `int`, 4 de preenchimento para alinhar o ponteiro e 8 do ponteiro.
 > aviso e está errado: o novo início se perde e o nó vira vazamento. No
 > `libera`, o erro comum é ler `p->prox` depois de `free(p)`.
 
+Aula visual, com mapa, desenhos e perguntas: [0076-aula.html](material/0076-aula.html).
+
 ### Exemplo
 
 Chegam quatro Pix: R$ 20, 45, 10 e 80, e o 80 aparece primeiro no extrato.
@@ -695,6 +699,8 @@ tem o anterior na mão, remover custa O(1).
 > `p->valor` é lido antes de testar `p` e quebra quando o valor não está na
 > lista. Com `p != NULL` primeiro, o curto-circuito (assunto 0013) evita a
 > leitura.
+
+Aula visual, com mapa, desenhos e perguntas: [0077-aula.html](material/0077-aula.html).
 
 ### Exemplo
 
@@ -990,6 +996,8 @@ contrário: busca rápida e inserção lenta. A tabela compara os dois:
 > `ant->prox = novo` sem o `if` derruba o programa. Teste início, meio e fim,
 > e também um valor repetido.
 
+Aula visual, com mapa, desenhos e perguntas: [0078-aula.html](material/0078-aula.html).
+
 ### Exemplo
 
 A agenda de uma clínica tem 09:00, 14:30 e 16:00 quando chega a ligação das
@@ -1258,6 +1266,8 @@ por nó. É o preço de poder voltar e de remover em O(1).
 > remoção, `p->ant->prox` no primeiro nó acessa `NULL`. E se você esquecer de
 > atualizar o `fim`, ele fica apontando para memória liberada.
 
+Aula visual, com mapa, desenhos e perguntas: [0079-aula.html](material/0079-aula.html).
+
 ### Exemplo
 
 Um trem de minério tem vagões de 98, 105, 87 e 110 toneladas, e o de 87 está
@@ -1518,6 +1528,8 @@ nós, remove o nó e repete, até sobrar um nó que aponta para ele mesmo
 > termina. No `libera`, **corte o círculo** antes (`ultimo->prox = NULL`) e
 > trate como lista comum. Sem o corte, o seguinte do último é o primeiro, que
 > já foi liberado.
+
+Aula visual, com mapa, desenhos e perguntas: [0080-aula.html](material/0080-aula.html).
 
 ### Exemplo
 
@@ -1780,6 +1792,8 @@ memória liberada.
 > ponteiro e teste antes de usar. Copie texto com
 > `snprintf(destino, sizeof destino, "%s", origem)`, que corta em vez de
 > estourar o vetor como o `strcpy`.
+
+Aula visual, com mapa, desenhos e perguntas: [0081-aula.html](material/0081-aula.html).
 
 ### Exemplo
 

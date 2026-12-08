@@ -143,6 +143,8 @@ inteiro com sinal é comportamento indefinido. Por isso o exemplo usa `long`.
 > melhor caso faz 1 comparação. E testar até 100 mil **não prova** nada além
 > disso: só acha candidatos. A prova é a conta `n² - 10n - 20 ≥ 0`.
 
+Aula visual, com mapa, desenhos e perguntas: [0166-aula.html](material/0166-aula.html).
+
 ### Exemplo
 
 O fechamento de um caixa custa `f(n) = 3n² + 10n + 20` passos. Até `n = 11`,
@@ -412,6 +414,8 @@ A tabela reúne as quatro somas que mais aparecem em laços:
 > é a mesma (Θ(n²)), mas o **número exato** muda, e a resposta sai errada.
 > Teste com `n = 1` e `n = 2` à mão.
 
+Aula visual, com mapa, desenhos e perguntas: [0167-aula.html](material/0167-aula.html).
+
 ### Exemplo
 
 Numa reunião de condomínio, cada morador que chega aperta a mão de quem já
@@ -662,6 +666,8 @@ A tabela resume tempo e espaço extra dos algoritmos que você já viu:
 > milhão de elementos, a pilha de 8 MB estoura em *segmentation fault*. O
 > laço usa Θ(1). Procure a **profundidade máxima**, não só os `malloc`.
 
+Aula visual, com mapa, desenhos e perguntas: [0168-aula.html](material/0168-aula.html).
+
 ### Exemplo
 
 Um motorista quer a rota do dia ao contrário. Em cima, a cópia: 6 gavetas a
@@ -884,6 +890,8 @@ quadros, e não bytes.
 > centavo, que não está no vetor). Com o preço do meio, ela faz 1 passo. Os
 > pares fazem `n(n-1)/2` testes em **qualquer** entrada. Diga qual caso a
 > entrada representa.
+
+Aula visual, com mapa, desenhos e perguntas: [0169-aula.html](material/0169-aula.html).
 
 ### Exemplo
 

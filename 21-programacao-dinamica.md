@@ -136,6 +136,8 @@ subproblemas, porque ela calcula só essa parte.
 > recalculada. O tempo volta a ser exponencial, mas a resposta continua certa, e por
 > isso o erro passa despercebido.
 
+Aula visual, com mapa, desenhos e perguntas: [0138-aula.html](material/0138-aula.html).
+
 ### Exemplo
 
 Subir 35 degraus de um em um ou de dois em dois. Pelo último passo,
@@ -410,6 +412,8 @@ juntos já chegam aos 8 MB da pilha padrão do Linux. Nesse caso, aloque os veto
 > **estoura** o `int`. Use `1000000` ou `total + 1`, ou teste `dp[v - selo[s]] != INF`
 > antes de somar.
 
+Aula visual, com mapa, desenhos e perguntas: [0139-aula.html](material/0139-aula.html).
+
 ### Exemplo
 
 Nos Correios só há selos de R$ 1, R$ 4 e R$ 5, e a carta custa R$ 8. O guloso cola 5 + 1
@@ -657,6 +661,8 @@ mochila 0/1 continua NP-difícil (assunto 0186) (LINTZMAYER; MOTA, 2023).
 > Na recuperação, o teste é "o valor **mudou**?", e não "dá para levar?". Outro cuidado:
 > confira `peso[i] <= c` antes de ler `t[i - 1][c - peso[i]]`. Com índice negativo, o C
 > lê outra linha da matriz sem avisar.
+
+Aula visual, com mapa, desenhos e perguntas: [0140-aula.html](material/0140-aula.html).
 
 ### Exemplo
 
@@ -933,6 +939,8 @@ letras, o caminho de volta precisa da tabela inteira (KLEINBERG; TARDOS, 2006, c
 > Subsequência não é **substring** (pedaço contíguo, de letras seguidas). A maior
 > substring comum de MORANGO e MANGA é `ANG` (3), e a LCS tem 4. Outro cuidado: a linha
 > `i` fala de `a[i - 1]`. Escrever `a[i] == b[j]` compila e dá a resposta errada.
+
+Aula visual, com mapa, desenhos e perguntas: [0141-aula.html](material/0141-aula.html).
 
 ### Exemplo
 
@@ -1232,6 +1240,8 @@ palavras, como o que se usa para comparar trechos de DNA
 > ARTES dariam 2. Na volta, confira `i > 0` e `j > 0` antes de ler `d[i - 1][...]` ou
 > `a[i - 1]`.
 
+Aula visual, com mapa, desenhos e perguntas: [0142-aula.html](material/0142-aula.html).
+
 ### Exemplo
 
 Um corretor ordena as sugestões pelo número de edições. CARTA e ARTES distam 3: remover
@@ -1528,6 +1538,8 @@ diferenças, então ele roda rápido no caso mais comum.
 > Sem tirar o `'\n'`, "banana\n" e "banana" são diferentes para o `strcmp`, e o diff
 > acusa uma mudança que você não vê. Lembre que a última linha do arquivo pode vir
 > **sem** `'\n'`.
+
+Aula visual, com mapa, desenhos e perguntas: [0143-aula.html](material/0143-aula.html).
 
 ### Exemplo
 

@@ -140,6 +140,8 @@ recibo.
 > O segundo é esquecer o `return` numa função que não é `void`: o `-Wall` avisa
 > `control reaches end of non-void function`, e quem chamou recebe lixo.
 
+Aula visual, com mapa, desenhos e perguntas: [0028-aula.html](material/0028-aula.html).
+
 ### Exemplo
 
 O app de corrida cobra R$ 5,00 de bandeirada mais R$ 2,50 por km. O `main`
@@ -346,6 +348,8 @@ argumentos", e `linha(5)` compila sem aviso (BACKES, 2013, cap. 9). Use sempre
 > `void trocar(int a, int b)`, a troca acontece entre as cópias e nada muda no
 > `main`. Para a função mexer numa variável sua, passe o **endereço** dela (o
 > `&` do `scanf`, assunto 0046).
+
+Aula visual, com mapa, desenhos e perguntas: [0029-aula.html](material/0029-aula.html).
 
 ### Exemplo
 
@@ -568,6 +572,8 @@ A tabela resume os três tipos de variável:
 > inicialização acontece uma vez. O contrário também engana: uma local **sem**
 > inicialização começa com lixo, não com 0. E esconder nomes compila sem aviso
 > com `-Wall`: só o `-Wshadow` reclama.
+
+Aula visual, com mapa, desenhos e perguntas: [0030-aula.html](material/0030-aula.html).
 
 ### Exemplo
 
@@ -802,6 +808,8 @@ evitar.
 > um quadro antigo acabou de liberar, e ninguém apaga essa memória. Uma
 > `int soma;` pode nascer com o valor que outra função deixou ali. O `-Wall`
 > avisa `may be used uninitialized`.
+
+Aula visual, com mapa, desenhos e perguntas: [0031-aula.html](material/0031-aula.html).
 
 ### Exemplo
 
@@ -1048,6 +1056,8 @@ máximo de 2.147.483.647 e estoura.
 > chamada empilha um quadro, a pilha acaba e o programa morre com **stack
 > overflow** (`Segmentation fault`).
 
+Aula visual, com mapa, desenhos e perguntas: [0032-aula.html](material/0032-aula.html).
+
 ### Exemplo
 
 Os 5 amigos podem sentar nas 5 cadeiras de 5 × 4 × 3 × 2 × 1 = 120 jeitos. Na
@@ -1267,6 +1277,8 @@ passos bastam, mesmo para números enormes.
 > Fibonacci recursivo serve para aprender recursão e custo, não para
 > calcular. E `fib(47)` = 2.971.215.073 não cabe num `int` de 32 bits, que vai
 > até 2.147.483.647. Com `long long`, a conta vai até `fib(92)`.
+
+Aula visual, com mapa, desenhos e perguntas: [0033-aula.html](material/0033-aula.html).
 
 ### Exemplo
 
@@ -1496,6 +1508,8 @@ passam a enxergar a mesma variável (BACKES, 2013, cap. 13).
 > função existe duas vezes e o ligador reclama `multiple definition of`. O
 > include guard **não** resolve: ele evita repetição dentro de um `.c`, não
 > entre arquivos. E nunca escreva `#include "conversao.c"`.
+
+Aula visual, com mapa, desenhos e perguntas: [0034-aula.html](material/0034-aula.html).
 
 ### Exemplo
 
@@ -1751,6 +1765,8 @@ condicional, `__LINE__` e o operador `#`.
 > incrementar `x` duas vezes. E não ponha `;` no `#define`:
 > `#define TAXA 0.05;` faz `preco * TAXA + 1` virar `preco * 0.05; + 1`.
 
+Aula visual, com mapa, desenhos e perguntas: [0035-aula.html](material/0035-aula.html).
+
 ### Exemplo
 
 O terreno tem `lado + 3` metros de lado, com `lado = 2`.
@@ -1971,6 +1987,8 @@ e o que ela usa do módulo:
 > mas também soma 1 no contador de vendidos. Se você chama a função duas vezes
 > para o mesmo pedido, o item é contado em dobro. Quando a função muda estado,
 > diga isso no nome (`registrar_pedido`) ou separe em duas.
+
+Aula visual, com mapa, desenhos e perguntas: [0036-aula.html](material/0036-aula.html).
 
 ### Exemplo
 

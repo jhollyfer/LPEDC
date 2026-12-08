@@ -156,10 +156,10 @@ São 7: um `filho` e depois 6 `irmao`. O vetor de filhos chegava direto pelo ín
 
 </details>
 
-3. A raiz tem um filho `a`, e `a` tem três filhos folhas, `b`, `c` e `d`. Qual é a altura em níveis, e quanto dá a fórmula errada `1 + maior(altura(filho), altura(irmao))`?
+3. A raiz tem um filho `a`, e `a` tem três filhos folhas, `b`, `c` e `d`. Qual é a altura (em arestas, com a árvore vazia valendo -1), e quanto dá a fórmula errada `1 + maior(altura(filho), altura(irmao))`?
 
 <details><summary>Resposta</summary>
 
-A altura certa é 3. A fórmula errada dá 5, porque conta cada irmão como um andar: `d` vale 1, `c` vale 2, `b` vale 3, `a` vale 4 e a raiz vale 5.
+A altura certa é 2 (raiz, `a`, uma folha). A fórmula errada dá 4, porque conta cada irmão como um andar: `d` vale 0, `c` vale 1, `b` vale 2, `a` vale 3 e a raiz vale 4.
 
 </details>

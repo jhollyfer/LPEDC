@@ -112,6 +112,8 @@ O(n), mas cada volta faz uma pergunta a menos.
 > Com `if (v[i] == x) return i; else return -1;` dentro do laço, a função olha
 > só o primeiro elemento e desiste. "Não achei" só vale **depois** do laço.
 
+Aula visual, com mapa, desenhos e perguntas: [0089-aula.html](material/0089-aula.html).
+
 ### Exemplo
 
 A catraca da academia procura a matrícula 1290 entre 6 alunos ativos. Ela
@@ -363,6 +365,8 @@ Esse bug ficou anos escondido em bibliotecas usadas no mundo todo (BLOCH,
 > `while (ini < fim)` deixa de olhar o último candidato e `fim = meio` pode
 > nunca encolher. Escolha um estilo (fechado ou semiaberto `[ini, fim)`) e
 > siga as regras dele.
+
+Aula visual, com mapa, desenhos e perguntas: [0090-aula.html](material/0090-aula.html).
 
 ### Exemplo
 
@@ -619,6 +623,8 @@ assuntos desfazem as mesmas inversões com menos trabalho.
 > Use uma variável auxiliar. Com `j < n` no laço interno, a última volta lê
 > `v[n]`, fora do vetor.
 
+Aula visual, com mapa, desenhos e perguntas: [0091-aula.html](material/0091-aula.html).
+
 ### Exemplo
 
 Cinco restaurantes prometem entregar em 42, 17, 35, 8 e 23 minutos. Na
@@ -859,6 +865,8 @@ isso a memória extra é **O(1)** (FEOFILOFF, 2009).
 > Trocar **dentro** do laço que procura o menor ordena, mas perde a vantagem
 > das poucas trocas. Esquecer de reiniciar `menor = i` a cada passada faz
 > `menor` apontar para a parte pronta.
+
+Aula visual, com mapa, desenhos e perguntas: [0092-aula.html](material/0092-aula.html).
 
 ### Exemplo
 
@@ -1118,6 +1126,8 @@ você arruma a cada compra (FEOFILOFF, 2009).
 > [!WARNING]
 > Escreva `while (i >= 0 && v[i] > x)`. Na ordem inversa, com `i = -1` o
 > programa lê `v[-1]`. O curto-circuito do `&&` (assunto 0013) protege o vetor.
+
+Aula visual, com mapa, desenhos e perguntas: [0093-aula.html](material/0093-aula.html).
 
 ### Exemplo
 
@@ -1381,6 +1391,8 @@ tinha chegado antes (FEOFILOFF, 2009).
 > Com o intervalo semiaberto, o caso base é `r - p < 2`. Com
 > `if (p >= r) return;`, um pedaço de 1 elemento passa direto e a chamada
 > recebe o mesmo pedaço para sempre: **estouro de pilha**.
+
+Aula visual, com mapa, desenhos e perguntas: [0094-aula.html](material/0094-aula.html).
 
 ### Exemplo
 
@@ -1657,6 +1669,8 @@ o lado maior com um laço. Isso limita a profundidade a `log₂ n` níveis.
 > Com `quick_sort(v, p, j)`, o pivô entra de novo no pedaço da esquerda. Se é
 > o maior (`j == r`), a chamada recebe o mesmo pedaço e nunca para: estouro de
 > pilha. As chamadas precisam bater com o que a separação promete sobre `j`.
+
+Aula visual, com mapa, desenhos e perguntas: [0095-aula.html](material/0095-aula.html).
 
 ### Exemplo
 
@@ -1941,6 +1955,8 @@ binária genérica e recebe a mesma função de comparação que ordenou o vetor
 > `return *(const int *) a - *(const int *) b;` passa nos testes pequenos,
 > mas com sinais opostos e valores grandes (`INT_MAX` e `-5`) a subtração dá
 > **overflow**. Escreva `return (x > y) - (x < y);`.
+
+Aula visual, com mapa, desenhos e perguntas: [0096-aula.html](material/0096-aula.html).
 
 ### Exemplo
 

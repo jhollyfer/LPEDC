@@ -125,6 +125,8 @@ de 1, mais colisões aparecem e mais devagar a tabela fica (CORMEN et al.,
 > multiplica cada letra por uma potência de 31 que depende da posição dela
 > (exemplo A210).
 
+Aula visual, com mapa, desenhos e perguntas: [0105-aula.html](material/0105-aula.html).
+
 ### Exemplo
 
 O guarda-volumes da academia tem 7 armários, e a regra é "soma dos códigos das
@@ -362,6 +364,8 @@ RANGEL, 2016).
 > compara **endereços**. Pode funcionar com literais e quebra com chave vinda
 > do teclado. O nó guarda a sua **cópia** da chave, porque o buffer de quem
 > chamou é reaproveitado.
+
+Aula visual, com mapa, desenhos e perguntas: [0106-aula.html](material/0106-aula.html).
 
 ### Exemplo
 
@@ -657,6 +661,8 @@ os bytes vizinhos do que você acabou de ler (TENENBAUM; LANGSAM; AUGENSTEIN,
 > `LIVRE`, a busca pelo 1104 começa na 4, vê a 5 livre e conclui "não está",
 > embora ele esteja na 6. Use a lápide (exemplo A214).
 
+Aula visual, com mapa, desenhos e perguntas: [0107-aula.html](material/0107-aula.html).
+
 ### Exemplo
 
 O estacionamento do condomínio tem 11 vagas, e a vaga é o apartamento com
@@ -923,6 +929,8 @@ isso o `free(lista)` vem antes de `contador_libera` (CELES; CERQUEIRA; RANGEL,
 > do "ã" em UTF-8 são negativos num `char` com sinal (assunto 0105), e
 > `isalpha(s[i])` com negativo é **comportamento indefinido**. Converta:
 > `isalpha((unsigned char)s[i])`.
+
+Aula visual, com mapa, desenhos e perguntas: [0108-aula.html](material/0108-aula.html).
 
 ### Exemplo
 

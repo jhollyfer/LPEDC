@@ -125,6 +125,8 @@ de devolver continua ocupado até o programa acabar (FEOFILOFF, 2009, ap. F).
 > Há três saídas: quem chama empresta o vetor, a variável vira `static` ou o bloco
 > vem do heap.
 
+Aula visual, com mapa, desenhos e perguntas: [0053-aula.html](material/0053-aula.html).
+
 ### Exemplo
 
 A função `abrir_comanda` monta a comanda da mesa 4 com três itens (R$ 18, 25 e 7). A variável
@@ -362,6 +364,8 @@ como encontrá-lo.
 > próprio ponteiro: `int *v = malloc(n * sizeof *v);`. Se `v` virar `double *`, a conta
 > acompanha.
 
+Aula visual, com mapa, desenhos e perguntas: [0054-aula.html](material/0054-aula.html).
+
 ### Exemplo
 
 O programa pergunta quantas corridas de aplicativo houve no mês (4). Depois pede ao heap
@@ -582,6 +586,8 @@ capacidade. Assim os `realloc` ficam raros: para guardar 1000 elementos começan
 > antigo fica no heap sem dono, com os dados perdidos. Use um temporário. E
 > não guarde `&v[3]` antes de um `realloc`: o bloco pode ter mudado de lugar.
 
+Aula visual, com mapa, desenhos e perguntas: [0055-aula.html](material/0055-aula.html).
+
 ### Exemplo
 
 Os Pix de uma vaquinha vão chegando: R$ 50, 120, 35, 80 e 15. O vetor começa com capacidade 2.
@@ -793,6 +799,8 @@ escrever `m[i][j]` e ter linhas de tamanhos diferentes.
 > `int **m = malloc(linhas * sizeof(int));` é bug: num PC de 64 bits, `int`
 > tem 4 bytes e `int *` tem 8. Você aloca metade do necessário e as últimas
 > linhas são gravadas fora do bloco. Escreva `sizeof *m`.
+
+Aula visual, com mapa, desenhos e perguntas: [0056-aula.html](material/0056-aula.html).
 
 ### Exemplo
 
@@ -1059,6 +1067,8 @@ quatro erros e a mensagem do ASan para cada um:
 > o que acontece: o programa pode funcionar hoje e quebrar com outro compilador. Rode com o
 > ASan (flags de estudo) e, na dúvida, com `valgrind ./programa`.
 
+Aula visual, com mapa, desenhos e perguntas: [0057-aula.html](material/0057-aula.html).
+
 ### Exemplo
 
 A função `total_do_pedido` copia os 4 preços de um pedido para um bloco de 16 bytes e soma. A
@@ -1272,6 +1282,8 @@ saldo" numa coisa só, e um vetor de `struct cliente` precisa de um `realloc` s�
 > dentro de `duplicar`. São 2 `malloc` no começo e 5 nomes (os `realloc` só
 > trocam um bloco por outro), então `liberar` faz 5 + 2 `free`. Confira com
 > `valgrind ./programa` a linha `All heap blocks were freed`.
+
+Aula visual, com mapa, desenhos e perguntas: [0058-aula.html](material/0058-aula.html).
 
 ### Exemplo
 

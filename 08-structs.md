@@ -134,6 +134,8 @@ lixo diferente nesses bytes. Para saber se dois pedidos são iguais, compare cam
 > `strcpy(cliente.nome, "Ana")`). E o `;` depois da `}` do molde é
 > obrigatório: sem ele, o erro aparece numa linha seguinte.
 
+Aula visual, com mapa, desenhos e perguntas: [0059-aula.html](material/0059-aula.html).
+
 ### Exemplo
 
 O pedido de açaí: copo M, 2 unidades, R$ 18,50 cada. O programa multiplica dois campos, chega a
@@ -344,6 +346,8 @@ compilador deixa você misturar dois apelidos do mesmo tipo, como o alerta abaix
 > `typedef struct { double v; } Reais;`. E `typedef int *PInt;` esconde que
 > `PInt a, b;` são ponteiros.
 
+Aula visual, com mapa, desenhos e perguntas: [0060-aula.html](material/0060-aula.html).
+
 ### Exemplo
 
 Um Pix de R$ 1.500,00 às 22h passa do limite noturno de R$ 1.000,00, que vale entre 20h e 6h.
@@ -549,6 +553,8 @@ juntos, e o laço pode calcular algo com eles, como os pontos (3 por vitória, 1
 > lê lixo ou derruba o programa, como num vetor de `int`. E ao ordenar,
 > troque o time **inteiro** (`tabela[i] = tabela[j]`): trocar só o nome
 > embaralha nomes e pontos.
+
+Aula visual, com mapa, desenhos e perguntas: [0061-aula.html](material/0061-aula.html).
 
 ### Exemplo
 
@@ -786,6 +792,8 @@ muda nada, e faz o compilador barrar uma mudança por engano (CELES; RANGEL, 200
 > Outros dois erros comuns: `*c.saldo` não compila (use `c->saldo`), e
 > `return &cartao;` de uma struct local devolve um endereço que morre no
 > `return`.
+
+Aula visual, com mapa, desenhos e perguntas: [0062-aula.html](material/0062-aula.html).
 
 ### Exemplo
 
@@ -1039,6 +1047,8 @@ um nome igual. Por isso projetos maiores usam prefixo: `STATUS_ENTREGUE`, `PAG_P
 > traduz o enum para texto precisa tratar o valor inválido depois do
 > `switch`. E dois enums com `ENTREGUE` não compilam: use prefixo.
 
+Aula visual, com mapa, desenhos e perguntas: [0063-aula.html](material/0063-aula.html).
+
 ### Exemplo
 
 O pedido no app de delivery passa por quatro etapas. A variável `s` começa em `RECEBIDO` e
@@ -1283,6 +1293,8 @@ s.d.). Numa máquina big-endian elas não fazem nada. Numa little-endian, invert
 > economizar espaço, ler um campo diferente do último gravado dá lixo, e o C
 > não avisa: guarde um enum com a etiqueta e confira antes de ler. E ler os
 > bytes de um número depende da endianness: a saída muda entre máquinas.
+
+Aula visual, com mapa, desenhos e perguntas: [0064-aula.html](material/0064-aula.html).
 
 ### Exemplo
 
@@ -1537,6 +1549,8 @@ Nesses casos, prefira máscaras explícitas (BACKES, 2013, cap. 13).
 > se os dois são diferentes de zero. E use **unsigned**: deslocar negativo, ou
 > por casas demais (`1u << 32`), é comportamento indefinido.
 
+Aula visual, com mapa, desenhos e perguntas: [0065-aula.html](material/0065-aula.html).
+
 ### Exemplo
 
 As permissões de `ls -l` (`rwx`) são três bits: `LER` = 4, `ESCREVER` = 2, `EXECUTAR` = 1. Um
@@ -1757,6 +1771,8 @@ fim. O preenchimento do fim existe para o próximo item do vetor também começa
 > em `it` não muda o cardápio. E `Item *p = &c->itens[0]` fica **solto** após o
 > próximo `realloc`, porque o vetor pode ter mudado de endereço. Em vetor que
 > cresce, guarde índices, não ponteiros.
+
+Aula visual, com mapa, desenhos e perguntas: [0066-aula.html](material/0066-aula.html).
 
 ### Exemplo
 

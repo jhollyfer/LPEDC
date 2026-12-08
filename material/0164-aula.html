@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>0164 · Listas autoajustáveis · Aula</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Oxanium:wght@600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="aula.css">
+</head>
+<body>
+<main>
+<nav class="volta"><a href="../index.html#conteudo/25-estruturas-extras#0164--listas-autoajustáveis">← Assunto 0164 no guia</a></nav>
+<h1>Lista autoajustável: o mais usado fica à mão</h1>
+<p class="promessa">Você vai saber fazer a lista trazer os itens mais procurados para a frente e dizer quanto isso economiza.</p>
+
+<figure><svg viewBox="0 0 720 130" role="img" aria-label="Mapa: armário da cozinha, busca sequencial custa a posição, política de ajuste, mover para a frente, custo menor"><defs><marker id="m-out-1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--out)"/></marker><marker id="m-back-1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--back)"/></marker><marker id="m-err-1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--err)"/></marker><marker id="m-ink-1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker><marker id="m-ok-1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--ok)"/></marker></defs><rect x="10" y="40" width="100" height="50" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="60.0" y="62" text-anchor="middle">Sal na frente</text><text x="60.0" y="78" text-anchor="middle">do armário</text><line x1="110" y1="65" x2="140" y2="65" stroke="var(--out)" stroke-width="2" marker-end="url(#m-out-1)"/><rect x="140" y="40" width="100" height="50" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="190.0" y="62" text-anchor="middle">Busca custa</text><text x="190.0" y="78" text-anchor="middle">a posição</text><line x1="240" y1="65" x2="270" y2="65" stroke="var(--out)" stroke-width="2" marker-end="url(#m-out-1)"/><rect x="270" y="40" width="170" height="50" rx="4" fill="var(--subtle)" stroke="var(--out)" stroke-width="3"/><text x="355.0" y="62" text-anchor="middle">Política: mover</text><text x="355.0" y="78" text-anchor="middle">o item achado</text><line x1="440" y1="65" x2="470" y2="65" stroke="var(--out)" stroke-width="2" marker-end="url(#m-out-1)"/><rect x="470" y="40" width="110" height="50" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="525.0" y="62" text-anchor="middle">Favoritos</text><text x="525.0" y="78" text-anchor="middle">vão à frente</text><line x1="580" y1="65" x2="610" y2="65" stroke="var(--back)" stroke-width="2" marker-end="url(#m-back-1)"/><rect x="610" y="40" width="100" height="50" rx="4" fill="var(--sand-bg)" stroke="var(--sand-line)" stroke-width="1.2"/><text x="660.0" y="62" text-anchor="middle">13 em vez</text><text x="660.0" y="78" text-anchor="middle">de 23</text></svg></figure>
+
+<section style="--c:var(--blue)"><div class="rot"><i>1</i>Cenário</div><h2>O sal na frente do armário</h2>
+<p>Na cozinha, o sal fica na frente do armário e o cravo, lá no fundo. Ninguém planejou isso. Cada pote usado volta para a frente, e os mais usados acabam sempre à mão. Uma lista pode fazer o mesmo com os itens mais procurados. Na agenda do celular, meia dúzia de contatos recebe quase todas as ligações.</p>
+</section>
+
+<section style="--c:var(--amber)"><div class="rot"><i>2</i>O que quebra</div><h2>A ordem fixa não acompanha o uso</h2>
+<p>Uma agenda tem Ana, Bia, Caio, Duda e Edu, nessa ordem. Chegam cinco ligações: Edu, Edu, Caio, Edu, Edu. A busca sequencial passa pela lista do começo até achar, e custa a posição do item: Edu custa 5 comparações todas as vezes, e Caio custa 3. O total é 5 + 5 + 3 + 5 + 5 = 23 comparações. O Edu recebeu quatro das cinco ligações e continua no fim.</p><figure><svg viewBox="0 0 720 190" role="img" aria-label="Custo de cada ligação na lista fixa: 5, 5, 3, 5 e 5"><defs><marker id="m-out-2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--out)"/></marker><marker id="m-back-2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--back)"/></marker><marker id="m-err-2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--err)"/></marker><marker id="m-ink-2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker><marker id="m-ok-2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--ok)"/></marker></defs><text x="70" y="38" text-anchor="end">Edu</text><rect x="80" y="22" width="300" height="24" rx="4" fill="var(--subtle)" stroke="var(--out)" stroke-width="1.5"/><text x="388" y="38" text-anchor="start" class="mono">5</text><text x="70" y="72" text-anchor="end">Edu</text><rect x="80" y="56" width="300" height="24" rx="4" fill="var(--subtle)" stroke="var(--out)" stroke-width="1.5"/><text x="388" y="72" text-anchor="start" class="mono">5</text><text x="70" y="106" text-anchor="end">Caio</text><rect x="80" y="90" width="180" height="24" rx="4" fill="var(--subtle)" stroke="var(--out)" stroke-width="1.5"/><text x="268" y="106" text-anchor="start" class="mono">3</text><text x="70" y="140" text-anchor="end">Edu</text><rect x="80" y="124" width="300" height="24" rx="4" fill="var(--subtle)" stroke="var(--out)" stroke-width="1.5"/><text x="388" y="140" text-anchor="start" class="mono">5</text><text x="70" y="174" text-anchor="end">Edu</text><rect x="80" y="158" width="300" height="24" rx="4" fill="var(--subtle)" stroke="var(--out)" stroke-width="1.5"/><text x="388" y="174" text-anchor="start" class="mono">5</text><text x="560" y="100" text-anchor="middle" class="mono">total 23</text></svg></figure>
+</section>
+
+<section style="--c:var(--purple)"><div class="rot"><i>3</i>Por que quebra</div><h2>Ninguém sabe antes quem são os favoritos</h2>
+<p>Se todos os itens fossem procurados com a mesma frequência, a ordem não faria diferença. Quase nunca é assim. Só que você não sabe, ao montar a lista, quem vai receber mais ligações. Uma ordem fixa escolhida de antemão erra, e a lista precisa descobrir sozinha.</p>
+</section>
+
+<section style="--c:var(--green)"><div class="rot"><i>4</i>O nome</div><h2>Lista autoajustável e as três políticas</h2>
+<p>A <b>lista autoajustável</b> traz o item achado para mais perto do começo a cada busca bem-sucedida (TENENBAUM; LANGSAM; AUGENSTEIN, 1995, cap. 7). A regra de quanto o item anda é a <b>política</b>. <b>Mover para a frente</b> (<i>move-to-front</i>) faz o item achado virar o primeiro (CORTÉS, 2015). A <b>transposição</b> troca o item achado com o vizinho da frente. A <b>contagem</b> guarda quantas vezes cada nó foi achado e mantém a lista em ordem decrescente desse contador.</p>
+<div class="chave"><b>Ideia-chave:</b> a busca passa a escrever na lista, além de ler. Mover para a frente nunca gasta mais que o dobro da melhor ordem fixa em qualquer sequência de buscas (SLEATOR; TARJAN, 1985).</div>
+</section>
+
+<section style="--c:var(--teal)"><div class="rot"><i>5</i>Como se resolve</div><h2>Três atribuições de ponteiro</h2>
+<p>Mover para a frente combina com lista encadeada: tirar o nó do lugar e pô-lo no início são três atribuições, <code>ant-&gt;prox = p-&gt;prox</code>, <code>p-&gt;prox = inicio</code> e <code>inicio = p</code>. Num vetor, levar o décimo item para a frente exigiria copiar os nove anteriores. Com essa política, as cinco ligações custam 5, 1, 4, 2 e 1, ou 13 comparações, contra 23 da lista fixa. O defeito é a rapidez: um contato procurado uma vez só também pula para a frente e empurra os favoritos uma casa para trás. A transposição anda uma casa só, e por isso reage devagar.</p><figure><svg viewBox="0 0 720 260" role="img" aria-label="Lista depois de cada ligação com mover para a frente: Edu, Edu, Caio, Edu, Edu"><defs><marker id="m-out-3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--out)"/></marker><marker id="m-back-3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--back)"/></marker><marker id="m-err-3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--err)"/></marker><marker id="m-ink-3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker><marker id="m-ok-3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--ok)"/></marker></defs><text x="14" y="41" text-anchor="start" class="mono">Edu</text><rect x="70" y="24" width="92" height="30" rx="4" fill="var(--ok-bg)" stroke="var(--ok)" stroke-width="1.2"/><text x="116.0" y="44" text-anchor="middle">Edu</text><rect x="170" y="24" width="92" height="30" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="216.0" y="44" text-anchor="middle">Ana</text><rect x="270" y="24" width="92" height="30" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="316.0" y="44" text-anchor="middle">Bia</text><rect x="370" y="24" width="92" height="30" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="416.0" y="44" text-anchor="middle">Caio</text><rect x="470" y="24" width="92" height="30" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="516.0" y="44" text-anchor="middle">Duda</text><text x="580" y="41" text-anchor="start" class="mono">custo 5</text><text x="14" y="85" text-anchor="start" class="mono">Edu</text><rect x="70" y="68" width="92" height="30" rx="4" fill="var(--ok-bg)" stroke="var(--ok)" stroke-width="1.2"/><text x="116.0" y="88" text-anchor="middle">Edu</text><rect x="170" y="68" width="92" height="30" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="216.0" y="88" text-anchor="middle">Ana</text><rect x="270" y="68" width="92" height="30" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="316.0" y="88" text-anchor="middle">Bia</text><rect x="370" y="68" width="92" height="30" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="416.0" y="88" text-anchor="middle">Caio</text><rect x="470" y="68" width="92" height="30" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="516.0" y="88" text-anchor="middle">Duda</text><text x="580" y="85" text-anchor="start" class="mono">custo 1</text><text x="14" y="129" text-anchor="start" class="mono">Caio</text><rect x="70" y="112" width="92" height="30" rx="4" fill="var(--ok-bg)" stroke="var(--ok)" stroke-width="1.2"/><text x="116.0" y="132" text-anchor="middle">Caio</text><rect x="170" y="112" width="92" height="30" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="216.0" y="132" text-anchor="middle">Edu</text><rect x="270" y="112" width="92" height="30" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="316.0" y="132" text-anchor="middle">Ana</text><rect x="370" y="112" width="92" height="30" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="416.0" y="132" text-anchor="middle">Bia</text><rect x="470" y="112" width="92" height="30" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="516.0" y="132" text-anchor="middle">Duda</text><text x="580" y="129" text-anchor="start" class="mono">custo 4</text><text x="14" y="173" text-anchor="start" class="mono">Edu</text><rect x="70" y="156" width="92" height="30" rx="4" fill="var(--ok-bg)" stroke="var(--ok)" stroke-width="1.2"/><text x="116.0" y="176" text-anchor="middle">Edu</text><rect x="170" y="156" width="92" height="30" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="216.0" y="176" text-anchor="middle">Caio</text><rect x="270" y="156" width="92" height="30" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="316.0" y="176" text-anchor="middle">Ana</text><rect x="370" y="156" width="92" height="30" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="416.0" y="176" text-anchor="middle">Bia</text><rect x="470" y="156" width="92" height="30" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="516.0" y="176" text-anchor="middle">Duda</text><text x="580" y="173" text-anchor="start" class="mono">custo 2</text><text x="14" y="217" text-anchor="start" class="mono">Edu</text><rect x="70" y="200" width="92" height="30" rx="4" fill="var(--ok-bg)" stroke="var(--ok)" stroke-width="1.2"/><text x="116.0" y="220" text-anchor="middle">Edu</text><rect x="170" y="200" width="92" height="30" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="216.0" y="220" text-anchor="middle">Caio</text><rect x="270" y="200" width="92" height="30" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="316.0" y="220" text-anchor="middle">Ana</text><rect x="370" y="200" width="92" height="30" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="416.0" y="220" text-anchor="middle">Bia</text><rect x="470" y="200" width="92" height="30" rx="4" fill="var(--subtle)" stroke="var(--line2)" stroke-width="1.2"/><text x="516.0" y="220" text-anchor="middle">Duda</text><text x="580" y="217" text-anchor="start" class="mono">custo 1</text></svg></figure><pre>#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+#include &lt;string.h&gt;
+
+typedef struct No { const char *nome; struct No *prox; } No;
+
+static No *inicio;
+
+static int busca_mtf(const char *nome) {
+    int custo = 0;
+    No *ant = NULL, *p = inicio;
+    while (p != NULL) {
+        custo++;
+        if (strcmp(p-&gt;nome, nome) == 0) break;
+        ant = p;
+        p = p-&gt;prox;
+    }
+    if (p != NULL &amp;&amp; ant != NULL) { // achou e não é o primeiro: religa no início
+        ant-&gt;prox = p-&gt;prox;
+        p-&gt;prox = inicio;
+        inicio = p;
+    }
+    return custo;
+}
+
+int main(void) {
+    const char *nomes[] = {&quot;Ana&quot;, &quot;Bia&quot;, &quot;Caio&quot;, &quot;Duda&quot;, &quot;Edu&quot;};
+    for (int i = 4; i &gt;= 0; i--) {
+        No *n = malloc(sizeof *n);
+        if (n == NULL) exit(1);
+        n-&gt;nome = nomes[i];
+        n-&gt;prox = inicio;
+        inicio = n;
+    }
+    const char *liga[] = {&quot;Edu&quot;, &quot;Edu&quot;, &quot;Caio&quot;, &quot;Edu&quot;, &quot;Edu&quot;};
+    int total = 0, fixo = 0;
+    for (int k = 0; k &lt; 5; k++) {
+        for (int i = 0; i &lt; 5; i++)
+            if (strcmp(nomes[i], liga[k]) == 0) fixo += i + 1; // custo na ordem original
+        int c = busca_mtf(liga[k]);
+        total += c;
+        printf(&quot;%-4s custo %d -&gt;&quot;, liga[k], c);
+        for (No *p = inicio; p != NULL; p = p-&gt;prox) printf(&quot; %s&quot;, p-&gt;nome);
+        printf(&quot;\n&quot;);
+    }
+    printf(&quot;Total: %d comparações (sem ajuste: %d)\n&quot;, total, fixo);
+    while (inicio != NULL) { No *p = inicio; inicio = p-&gt;prox; free(p); }
+    return 0;
+}</pre>
+</section>
+
+<section style="--c:var(--purple)"><div class="rot"><i>T</i>Termos</div>
+<dl class="termos"><dt>lista autoajustável</dt><dd>lista que reordena os itens conforme as buscas, trazendo os achados para a frente.</dd>
+<dt>política</dt><dd>regra que decide quanto o item achado anda.</dd>
+<dt>mover para a frente</dt><dd>o item achado vira o primeiro da lista. <span class="evite">Evite: "MTF" sem explicar.</span></dd>
+<dt>transposição</dt><dd>o item achado troca de lugar com o vizinho da frente.</dd>
+<dt>contagem</dt><dd>cada nó guarda quantas vezes foi achado, e a lista fica em ordem decrescente do contador.</dd>
+<dt>análise competitiva</dt><dd>comparar um algoritmo com um adversário que conhece todas as buscas antes.</dd>
+</dl></section>
+
+<section style="--c:var(--amber)"><div class="rot"><i>?</i>Confira</div>
+<div class="check"><p>1. A lista é <code>P Q R S T</code> e a busca por <code>S</code> usa mover para a frente. Qual o custo e como fica a lista?</p>
+<button data-certo>custo 4; lista <code>S P Q R T</code></button><button>custo 4; lista <code>P Q S R T</code></button><button>custo 1; lista <code>S P Q R T</code></button>
+<div class="porque">O <code>S</code> é achado na quarta posição, 4 comparações, e religado no início. A ordem dos outros se mantém.</div></div>
+<div class="check"><p>2. A lista é <code>X Y Z W</code> e a busca por <code>W</code> usa transposição. Como fica a lista?</p>
+<button><code>W X Y Z</code></button><button data-certo><code>X Y W Z</code></button><button><code>X Y Z W</code>, sem mudança</button>
+<div class="porque">O <code>W</code> troca de lugar com o vizinho da frente, o <code>Z</code>, e anda uma casa só. A busca custou 4 comparações.</div></div>
+<div class="check"><p>3. Por que mover para a frente combina mais com lista encadeada do que com vetor?</p>
+<button>porque a lista encadeada é menor</button><button data-certo>na lista são três atribuições de ponteiro; no vetor, levar o décimo item para a frente copia os nove anteriores</button><button>porque o vetor não aceita busca sequencial</button>
+<div class="porque">Mover o nó é só religar ponteiros. No vetor, abrir espaço no começo obriga a deslocar todos os itens anteriores uma casa para trás.</div></div>
+<div class="check"><p>4. Um contato procurado uma única vez, com mover para a frente, vai para o início. O que acontece com os favoritos?</p>
+<button>nada</button><button data-certo>cada um desce uma casa</button><button>são removidos da lista</button>
+<div class="porque">O item novo ocupa o primeiro lugar e empurra os outros uma casa para trás. É o defeito da rapidez: um acesso isolado bagunça um pouco a ordem.</div></div>
+</section>
+
+<section style="--c:var(--sandc)"><div class="rot"><i>F</i>Fontes</div>
+<ul class="fontes"><li>TENENBAUM; LANGSAM; AUGENSTEIN, 1995, cap. 7.</li><li class="proxima">SLEATOR; TARJAN, 1985.</li><li>CORTÉS, 2015.</li><li>CORMEN et al., 2024.</li></ul></section>
+</main>
+<script src="aula.js"></script>
+</body>
+</html>

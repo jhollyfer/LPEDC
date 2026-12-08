@@ -110,6 +110,8 @@ outro (ZIVIANI, 2010, cap. 4).
 > erro aparece. No laço de dentro, use `j >= h`, não `j > 0`. Com `j > 0`, `v[j - h]` lê antes
 > do começo do vetor.
 
+Aula visual, com mapa, desenhos e perguntas: [0119-aula.html](material/0119-aula.html).
+
 ### Exemplo
 
 O motorista da van recebe 10 pacotes fora da ordem de rota. Com `n = 10`, os saltos são 4 e 1.
@@ -342,6 +344,8 @@ intervalo curto.
 > Com o terceiro laço da frente para trás, os empates saem **invertidos**, e nenhum erro
 > aparece. E a chave tem que caber em `c`: a nota 5 ou -1 vira `c[5]` ou `c[-1]`, que é escrita
 > fora do vetor.
+
+Aula visual, com mapa, desenhos e perguntas: [0120-aula.html](material/0120-aula.html).
 
 ### Exemplo
 
@@ -600,6 +604,8 @@ MARKENZON, 2010).
 > [!WARNING]
 > Se a passada distribuir da frente para trás, os empates se invertem e o resultado sai fora de
 > ordem, sem nenhum erro. O número de passadas vem do **maior** elemento, não do primeiro.
+
+Aula visual, com mapa, desenhos e perguntas: [0121-aula.html](material/0121-aula.html).
 
 ### Exemplo
 
@@ -867,6 +873,8 @@ vazios.
 > isso o exemplo a põe no último balde. O bucket sort precisa **conhecer o intervalo**: um valor
 > fora da faixa escreve fora do vetor.
 
+Aula visual, com mapa, desenhos e perguntas: [0122-aula.html](material/0122-aula.html).
+
 ### Exemplo
 
 A secretária da escola põe cada prova no envelope da sua nota inteira (a de 6,4 vai para o 6).
@@ -1129,6 +1137,8 @@ novo, e no pior caso são `n` quadros (SEDGEWICK, 1998, cap. 7).
 > As posições começam em 0: "o 3º menor" é `k = 2`, e `quickselect(v, n, 3)` devolve o 4º. O
 > quickselect também **muda a ordem do vetor**. Para manter a ordem original, passe uma cópia.
 
+Aula visual, com mapa, desenhos e perguntas: [0123-aula.html](material/0123-aula.html).
+
 ### Exemplo
 
 São nove aluguéis anotados, de R$ 980 a R$ 3100, e o típico é a mediana. O pivô 1300 cai na
@@ -1385,6 +1395,8 @@ do relatório, depois dos maiores valores. O exercício E726 mostra o conserto.
 > Chave fora da faixa escreve fora do vetor: um registro com
 > `segundo = 86400` faz `c[86400]` estourar. Confira a faixa antes de usar o
 > valor como índice.
+
+Aula visual, com mapa, desenhos e perguntas: [0124-aula.html](material/0124-aula.html).
 
 ### Exemplo
 

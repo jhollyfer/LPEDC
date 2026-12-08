@@ -149,6 +149,8 @@ custa O(V) por vez. São umas 2E voltas, e o total vai a O(V · E) (HIERHOLZER; 
 > separados têm todos os graus 2 e nenhum circuito euleriano. Não confunda: o euleriano passa
 > por toda **aresta**; o hamiltoniano (assunto 0183), por todo **vértice**.
 
+Aula visual, com mapa, desenhos e perguntas: [0182-aula.html](material/0182-aula.html).
+
 ### Exemplo
 
 O caminhão da coleta de lixo precisa passar por todas as 8 ruas de um bairro de 6 esquinas e
@@ -447,6 +449,8 @@ vértice já entrou custa O(1), em vez de olhar a rota inteira. Mesmo assim, no 
 > tentativa que falhou fica marcado como usado para sempre. Aí o programa diz "não existe" para
 > grafos que têm ciclo.
 
+Aula visual, com mapa, desenhos e perguntas: [0183-aula.html](material/0183-aula.html).
+
 ### Exemplo
 
 Um carro-forte abastece cinco agências e volta à base, parando uma vez em cada. A primeira
@@ -687,6 +691,8 @@ uma aresta de cruzamento, que não existe). Por isso tirar a raiz separa as duas
 > Se você usar `low[v] >= tin[u]` também na raiz, o teste sempre dá verdadeiro e marca a raiz
 > como articulação mesmo quando ela não é. E se trocar `>` por `>=` na ponte, o código acusa uma
 > ponte falsa em toda aresta que entra num ciclo.
+
+Aula visual, com mapa, desenhos e perguntas: [0184-aula.html](material/0184-aula.html).
 
 ### Exemplo
 
@@ -959,6 +965,8 @@ Converter só o resultado não adianta, porque o estouro já aconteceu.
 > zero no lugar de 9000. Preencha por tamanho de cadeia. E lembre que `Ai` é `p[i-1] × p[i]`:
 > `p` tem n + 1 números.
 
+Aula visual, com mapa, desenhos e perguntas: [0185-aula.html](material/0185-aula.html).
+
 ### Exemplo
 
 Uma rede de farmácias multiplica quatro tabelas: 10 × 30, 30 × 5, 5 × 60 e 60 × 10. Numa ordem
@@ -1230,6 +1238,8 @@ for (int v = 1; v <= 4; v++) {
 > **NP não quer dizer "não polinomial"**. NP-completo quer dizer "sem algoritmo polinomial
 > conhecido", não "impossível". E reduzir A a B mostra que B é **pelo menos tão difícil** quanto
 > A, não o contrário (assunto 0187).
+
+Aula visual, com mapa, desenhos e perguntas: [0186-aula.html](material/0186-aula.html).
 
 ### Exemplo
 
@@ -1514,6 +1524,8 @@ atribuição que satisfaz a fórmula dá essa clique. Como o 3-SAT é NP-complet
 > difícil conhecido **a X**. Reduzir X a SAT só mostra que X não é mais difícil que SAT. E a
 > redução precisa ser polinomial.
 
+Aula visual, com mapa, desenhos e perguntas: [0187-aula.html](material/0187-aula.html).
+
 ### Exemplo
 
 Uma síndica quer a maior comissão sem nenhum par que já brigou, e o sobrinho tem um programa que
@@ -1768,6 +1780,8 @@ nenhum fator constante é possível, a menos que P = NP (CORMEN et al., 2024, ca
 > "Aproximado" não é "chute": o fator vale para **toda** entrada e vem com prova. E o guloso
 > "pega o vértice de maior grau" para cobertura **não** tem fator constante. O 2-aproximado é o
 > "pega as duas pontas".
+
+Aula visual, com mapa, desenhos e perguntas: [0188-aula.html](material/0188-aula.html).
 
 ### Exemplo
 
@@ -2034,6 +2048,8 @@ o ponto `j` está em S. A expressão `s >> j & 1` testa se o ponto `j` está em 
 > A garantia de 2 × ótimo só vale com a **desigualdade triangular**. Com distâncias quaisquer,
 > nenhum algoritmo polinomial tem fator constante, a menos que P = NP. O Held-Karp é **exato** e
 > exponencial. A árvore é **aproximada** e polinomial.
+
+Aula visual, com mapa, desenhos e perguntas: [0189-aula.html](material/0189-aula.html).
 
 ### Exemplo
 

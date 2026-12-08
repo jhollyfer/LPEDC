@@ -129,6 +129,8 @@ mais comum, a diferença some.
 > `1 + maior(altura(r->filho), altura(r->irmao))`, conta cada irmão como um
 > andar: no orçamento dá 6 em vez de 3. Só `filho` desce um nível.
 
+Aula visual, com mapa, desenhos e perguntas: [0144-aula.html](material/0144-aula.html).
+
 ### Exemplo
 
 O orçamento de uma reforma em tópicos, com 10 nós. Os tópicos que só agrupam
@@ -231,11 +233,11 @@ São 7: um `filho` e depois 6 `irmao`. O vetor de filhos chegava direto pelo ín
 
 </details>
 
-3. A raiz tem um filho `a`, e `a` tem três filhos folhas, `b`, `c` e `d`. Qual é a altura em níveis, e quanto dá a fórmula errada `1 + maior(altura(filho), altura(irmao))`?
+3. A raiz tem um filho `a`, e `a` tem três filhos folhas, `b`, `c` e `d`. Qual é a altura (em arestas, com a árvore vazia valendo -1), e quanto dá a fórmula errada `1 + maior(altura(filho), altura(irmao))`?
 
 <details><summary>Resposta</summary>
 
-A altura certa é 3. A fórmula errada dá 5, porque conta cada irmão como um andar: `d` vale 1, `c` vale 2, `b` vale 3, `a` vale 4 e a raiz vale 5.
+A altura certa é 2 (raiz, `a`, uma folha). A fórmula errada dá 4, porque conta cada irmão como um andar: `d` vale 0, `c` vale 1, `b` vale 2, `a` vale 3 e a raiz vale 4.
 
 </details>
 
@@ -445,6 +447,8 @@ rotações. O assunto 0177 trata dela (CORMEN et al., 2024, cap. 13).
 > Na rotação, quem sobe herda a cor de quem desce (`x->vermelho = h->vermelho`);
 > sem isso, a altura preta se desencontra. E a raiz pode ficar vermelha após
 > uma inversão no topo: `rn_insere` a pinta de preto em **toda** inserção.
+
+Aula visual, com mapa, desenhos e perguntas: [0145-aula.html](material/0145-aula.html).
 
 ### Exemplo
 
@@ -757,6 +761,8 @@ todas no mesmo nível.
 > "ordem m" muda de livro para livro (m filhos no Knuth, de m a 2m registros no
 > Ziviani); o curso usa o `t` do Cormen.
 
+Aula visual, com mapa, desenhos e perguntas: [0146-aula.html](material/0146-aula.html).
+
 ### Exemplo
 
 O acervo de uma biblioteca recebe 11 livros: 40, 10, 70, 20, 50, 80, 30, 60, 90,
@@ -1043,6 +1049,8 @@ filho de uma letra leva mais passos.
 > Achar o nó não é achar a palavra: a busca olha o `fim`
 > (`return n != NULL && n->fim;`). E o índice só vale de `'a'` a `'z'`:
 > `'B' - 'a'` dá -31 e `'ã'` não é um `char` só em UTF-8.
+
+Aula visual, com mapa, desenhos e perguntas: [0147-aula.html](material/0147-aula.html).
 
 ### Exemplo
 
@@ -1340,6 +1348,8 @@ fecha um ciclo (CORMEN et al., 2024, cap. 19).
 > `pai[acha(a)] = acha(b)`. Testar `pai[a] == pai[b]` falha com mais de um nível:
 > o teste é `acha(a) == acha(b)`. E `tam[x]` só vale na raiz.
 
+Aula visual, com mapa, desenhos e perguntas: [0148-aula.html](material/0148-aula.html).
+
 ### Exemplo
 
 Uma turma tem oito colegas, de 0 (Ana) a 7 (Hugo), e sete amizades. Quem se
@@ -1624,6 +1634,8 @@ as duas.
 > `cor_proxima` só reconhece `'a'` a `'z'`: maiúscula e acento viram separadores
 > ("Hoje" sai "oje"; "pão" sai "p" e "o"). E `cor_sugere` usa um vetor de
 > `COR_MAX + 1` posições, porque pôr uma letra aumenta a palavra.
+
+Aula visual, com mapa, desenhos e perguntas: [0149-aula.html](material/0149-aula.html).
 
 ### Exemplo
 

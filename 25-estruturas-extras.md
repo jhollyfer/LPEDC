@@ -140,6 +140,8 @@ streaming, os 2 × 10⁷ valores dão 2 × 10⁷ células de 16 bytes, uns
 > ficaria guardando um 0 e `nao_zeros` ficaria errado. Toda operação que pode
 > gerar zero (gravar, somar, subtrair) precisa remover a célula.
 
+Aula visual, com mapa, desenhos e perguntas: [0162-aula.html](material/0162-aula.html).
+
 ### Exemplo
 
 Uma locadora tem 4 clientes (linhas 0 a 3) e 8 filmes (colunas 0 a 7). Chegam
@@ -429,6 +431,8 @@ que o nó precisa, `sizeof(NoSkip) + andares * sizeof(NoSkip *)`
 > só do andar 0 e for liberado, a cabeça continua apontando para ele no andar
 > 2. Isso é um ponteiro solto (assunto 0057). O E976 pede essa remoção.
 
+Aula visual, com mapa, desenhos e perguntas: [0163-aula.html](material/0163-aula.html).
+
 ### Exemplo
 
 As paradas de uma rodovia, nos km 5 a 56, entram com andares prontos: o 23 e o
@@ -518,7 +522,7 @@ Mais exemplos para rodar:
 
 ### Confira
 
-1. Na skip list do exemplo (andares: 5 e 18 em 1, 12 e 40 em 2, 23 e 56 em 3, 31 e 47 em 1), por onde passa a busca do km 31?
+1. Na skip list do exemplo, por onde passa a busca do km 31?
 
 <details><summary>Resposta</summary>
 
@@ -709,6 +713,8 @@ com um adversário que conhece o futuro se chama **análise competitiva**
 > Se o nó achado já é o primeiro, `ant` é `NULL` e `ant->prox = p->prox`
 > derruba o programa (o E982 cobre esse caso). E sem `l->inicio = p`, o nó
 > some da lista e vaza memória.
+
+Aula visual, com mapa, desenhos e perguntas: [0164-aula.html](material/0164-aula.html).
 
 ### Exemplo
 
@@ -991,6 +997,8 @@ cada. O A329 mostra a partir de que ponto ela passa a ganhar.
 > Não gere as buscas **dentro** da função que mede. O sorteio continua de
 > onde parou, e cada concorrente recebe consultas diferentes. Sorteie uma
 > vez, antes, e guarde num vetor.
+
+Aula visual, com mapa, desenhos e perguntas: [0165-aula.html](material/0165-aula.html).
 
 ### Exemplo
 

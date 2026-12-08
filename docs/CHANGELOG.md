@@ -10,6 +10,10 @@ Mudanças do LPEDC que quem estuda percebe. Formato
 
 - Seção **Confira** em todos os assuntos: três perguntas para aplicar a ideia num caso novo, com a
   resposta escondida, entre o exemplo e os exercícios.
+- **Aula visual** em HTML para cada um dos 189 assuntos (`material/NNNN-aula.html`): mapa do
+  conceito, a escada do problema até a solução com desenhos, termos, perguntas com resposta num
+  clique e fontes. O link está no começo de cada assunto.
+- Mapas da arquitetura do curso em `docs/ARCHITECTURE.md` e no README.
 - Aula do painel do quiz com **O problema** (o cenário e o que quebra, antes do nome), **Termos**
   (uma linha por termo) e **Confira**.
 

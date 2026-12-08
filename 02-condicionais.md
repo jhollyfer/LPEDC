@@ -139,6 +139,8 @@ essa troca causa dentro de um `if`.
 > 0.30000000000000004. Pergunte se os dois estão perto o bastante,
 > `fabs(a - b) < 1e-9`, ou guarde dinheiro em **centavos** num `int`.
 
+Aula visual, com mapa, desenhos e perguntas: [0012-aula.html](material/0012-aula.html).
+
 ### Exemplo
 
 Fim de jogo, mandante 2 x 1 visitante. Os dois placares viram três perguntas.
@@ -348,6 +350,8 @@ OU.
 > curto-circuito e tem precedência **menor** que a do `==`. Por isso
 > `if (x & 1 == 0)` vira `x & (1 == 0)`, que é sempre 0. O certo é
 > `(x & 1) == 0` ou `x % 2 == 0`. O `-Wall` avisa: "suggest parentheses".
+
+Aula visual, com mapa, desenhos e perguntas: [0013-aula.html](material/0013-aula.html).
 
 ### Exemplo
 
@@ -564,6 +568,8 @@ original se não passou.
 > **sempre**, e todo mundo ganha desconto. O `-Wextra` avisa ("suggest
 > braces around empty body"). No fim da linha do `if` nunca vai `;`.
 
+Aula visual, com mapa, desenhos e perguntas: [0014-aula.html](material/0014-aula.html).
+
 ### Exemplo
 
 No mercado, compras a partir de R$ 200 ganham 10% de desconto. Entram
@@ -769,6 +775,8 @@ memória.
 > **`=` no lugar de `==`** compila e dá resultado errado sem aviso. Com
 > `if (saldo = 0)`, o saldo vira zero e o `else` roda sempre. Compile com
 > `-Wall` ou escreva a constante à esquerda, `if (0 == saldo)`.
+
+Aula visual, com mapa, desenhos e perguntas: [0015-aula.html](material/0015-aula.html).
 
 ### Exemplo
 
@@ -992,6 +1000,8 @@ do `if` de dentro, a dúvida some, porque o bloco fecha antes do `else`.
 >
 > O `else` é do segundo `if`: com 4 pessoas aparece "Restaurante vazio.". O
 > `-Wall` avisa. A solução são **chaves** em volta do `if` de dentro.
+
+Aula visual, com mapa, desenhos e perguntas: [0016-aula.html](material/0016-aula.html).
 
 ### Exemplo
 
@@ -1251,6 +1261,8 @@ fácil de ler.
 > `40 - (estudante ? 20 : 0)`. No meio de uma conta, ponha o ternário entre
 > parênteses.
 
+Aula visual, com mapa, desenhos e perguntas: [0017-aula.html](material/0017-aula.html).
+
 ### Exemplo
 
 No carrinho da loja, o frete é zero a partir de R$ 199. Entram R$ 150, a
@@ -1459,6 +1471,8 @@ reconhece esse comentário e não reclama (GNU, s.d.).
 > também "Misto quente" e o preço vira **9.00**, porque o `case 3` também
 > rodou e escreveu por cima do preço. O compilador não vê erro. O `-Wextra`
 > avisa ("this statement may fall through").
+
+Aula visual, com mapa, desenhos e perguntas: [0018-aula.html](material/0018-aula.html).
 
 ### Exemplo
 
@@ -1680,6 +1694,8 @@ de 40% e vale sobre a energia e a bandeira, mas não sobre a iluminação.
 > **A ordem dos passos faz parte da regra.** O desconto entra antes de somar
 > a iluminação. Teste um caso que passe por todos os ramos: 150 kWh, verde,
 > social dá 120 + 0 - 48 + 15 = **R$ 87.00**.
+
+Aula visual, com mapa, desenhos e perguntas: [0019-aula.html](material/0019-aula.html).
 
 ### Exemplo
 

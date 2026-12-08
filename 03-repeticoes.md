@@ -137,6 +137,8 @@ a última pergunta é a que responde "não" e faz o laço terminar.
 > recuo. O gcc avisa este caso com `-Wmisleading-indentation`, mas não avisa
 > nada sobre o `;` vazio. Use chaves sempre.
 
+Aula visual, com mapa, desenhos e perguntas: [0020-aula.html](material/0020-aula.html).
+
 ### Exemplo
 
 Um celular de R$ 1.000, guardando R$ 150 por mês. "saldo < 1000?" responde
@@ -349,6 +351,8 @@ ou "até" antes de contar as voltas.
 > `while (parcelas >= 1 && parcelas <= 12)` faz o programa ao contrário: ele
 > repete com o 4 e aceita o 15. Para inverter uma condição com `&&`, use De
 > Morgan (assunto 0013): o contrário de `a && b` é `!a || !b`.
+
+Aula visual, com mapa, desenhos e perguntas: [0021-aula.html](material/0021-aula.html).
 
 ### Exemplo
 
@@ -599,6 +603,8 @@ voltas. O carnê, de 1 a 6 com `<=`, dá 6 voltas.
 > `for (double x = 0.1; x != 1.0; x += 0.1)` nunca termina, porque 0,1 não é
 > exato em binário e `x` pula o 1,0.
 
+Aula visual, com mapa, desenhos e perguntas: [0022-aula.html](material/0022-aula.html).
+
 ### Exemplo
 
 Uma TV de R$ 1.800 em 6 parcelas. O carnê começa com `parcela = 1` uma vez
@@ -818,6 +824,8 @@ deve evitar.
 > chega a 5, o `continue` volta à pergunta **sem** passar pelo `i++`. Aí `i`
 > fica 5 para sempre. No `for`, o mesmo código funciona, porque o `i++` está
 > no cabeçalho e roda mesmo com `continue`.
+
+Aula visual, com mapa, desenhos e perguntas: [0023-aula.html](material/0023-aula.html).
 
 ### Exemplo
 
@@ -1082,6 +1090,8 @@ poltronas encerra a fileira atual, não o mapa.
 > Pergunte: isto acontece **uma vez por poltrona**, **uma vez por fileira** ou
 > **uma vez no programa**? A resposta diz em que nível o comando vai.
 
+Aula visual, com mapa, desenhos e perguntas: [0024-aula.html](material/0024-aula.html).
+
 ### Exemplo
 
 O mapa de um cinema com 4 fileiras (A a D) de 5 poltronas. O desenho mostra
@@ -1313,6 +1323,8 @@ A tabela junta os padrões para você consultar:
 > -4 °C, o programa diz que o dia mais quente teve 0 °C, um dia que nunca
 > existiu. Comece com o **primeiro valor lido** ou com `INT_MIN` (e `INT_MAX`
 > para o menor), de `<limits.h>`.
+
+Aula visual, com mapa, desenhos e perguntas: [0025-aula.html](material/0025-aula.html).
 
 ### Exemplo
 
@@ -1590,6 +1602,8 @@ e existem bibliotecas de criptografia feitas para isso.
 > a mesma e o dado "sorteia" 4, 4, 4... O `srand` vai uma vez só, no começo
 > do `main`. E ele não devolve nada (é `void`): quem sorteia é o `rand`.
 
+Aula visual, com mapa, desenhos e perguntas: [0026-aula.html](material/0026-aula.html).
+
 ### Exemplo
 
 No jogo de tabuleiro, só sai da prisão quem tira **dupla**. A semente 2022
@@ -1782,6 +1796,8 @@ estiverem no código. É isso que o alerta manda conferir.
 > nunca perde, e o programa está errado sem dar erro nenhum. Antes de escrever
 > um `while`, diga **todas** as formas de sair dele. Depois confira se cada
 > uma está na condição ou num `break`.
+
+Aula visual, com mapa, desenhos e perguntas: [0027-aula.html](material/0027-aula.html).
 
 ### Exemplo
 

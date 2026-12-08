@@ -123,6 +123,8 @@ bem menor. A pilha guarda só os quadros de um caminho da raiz até a folha. Sã
 > `== 1`, só o item 0 é reconhecido. Com `int`, `1 << i` vale até `i = 30`. Acima disso,
 > use `1ULL << i`.
 
+Aula visual, com mapa, desenhos e perguntas: [0125-aula.html](material/0125-aula.html).
+
 ### Exemplo
 
 Na fila do açaí há três complementos: granola (R$ 2), banana (R$ 3) e paçoca
@@ -358,6 +360,8 @@ bytes por elemento, seja qual for o tamanho do nome.
 > faltando. A regra: tudo o que você altera antes da chamada recursiva, você desfaz
 > depois dela, na ordem inversa.
 
+Aula visual, com mapa, desenhos e perguntas: [0126-aula.html](material/0126-aula.html).
+
 ### Exemplo
 
 Num sarau, três grupos (rap, samba e forró) se apresentam em todas as ordens possíveis.
@@ -583,6 +587,8 @@ visita na prática. Em muitos problemas a diferença é enorme (ROVAI, 2018).
 > no lugar de `>`, descarta as somas que batem o alvo, e a saída fica vazia. A ordem dos
 > testes também importa: teste "fechou" antes de "acabaram os itens".
 
+Aula visual, com mapa, desenhos e perguntas: [0127-aula.html](material/0127-aula.html).
+
 ### Exemplo
 
 Um cartão-presente de R$ 35 não dá troco. Na vitrine: atlas (R$ 30), mangá (R$ 20),
@@ -802,6 +808,8 @@ mesma linha com `false` desmarca as três.
 > O índice da ↘ é `l - c + N - 1`, não `l - c`. Para (0, 3), `diag2[-3]` escreve
 > **fora** do vetor. Outro erro é desmarcar só a coluna e esquecer as diagonais: aí o
 > programa acha menos soluções.
+
+Aula visual, com mapa, desenhos e perguntas: [0128-aula.html](material/0128-aula.html).
 
 ### Exemplo
 
@@ -1056,6 +1064,8 @@ balde de tinta dos editores de imagem (CASTILHO; SILVA; WEINGAERTNER, 2020).
 > (0, 0), e assim segue até a pilha estourar (*stack overflow*). Marque a casa **antes**
 > de chamar os vizinhos.
 
+Aula visual, com mapa, desenhos e perguntas: [0129-aula.html](material/0129-aula.html).
+
 ### Exemplo
 
 Num labirinto de milho 6 × 7, os números do desenho mostram a ordem dos passos. A busca
@@ -1300,6 +1310,8 @@ caracteres (assunto 0040). Então a distância entre `'7'` e `'0'` é exatamente
 > No desfazer, as duas coisas voltam: `g[l][c] = 0` **e** `marca(..., false)`. Sem o
 > `g[l][c] = 0`, a casa fica com o último dígito tentado. Aí o `while` passa a tratar a
 > casa como **dada**, e a grade sai errada.
+
+Aula visual, com mapa, desenhos e perguntas: [0130-aula.html](material/0130-aula.html).
 
 ### Exemplo
 

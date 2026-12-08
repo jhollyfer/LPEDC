@@ -141,6 +141,8 @@ São exemplos `i = i++`, `v[i] = i++` e `printf("%d %d", i, i++)`
 > `a || b && c`, mas **não** `compra + compra >= 50 ? 0 : frete`. Na
 > dúvida, use parênteses.
 
+Aula visual, com mapa, desenhos e perguntas: [0170-aula.html](material/0170-aula.html).
+
 ### Exemplo
 
 Três pacotes de café a R$ 18 mais R$ 12 de frete, com frete grátis a partir
@@ -381,6 +383,8 @@ negativo com `<<` é indefinido, e com `>>` depende da implementação. Com
 > `>= 0` e, ao passar de 0, vira 18446744073709551615. Escreva
 > `for (size_t i = n; i-- > 0;)`. E `strlen(a) - strlen(b) > 0` é
 > verdadeiro sempre que os tamanhos diferem.
+
+Aula visual, com mapa, desenhos e perguntas: [0171-aula.html](material/0171-aula.html).
 
 ### Exemplo
 
@@ -624,6 +628,8 @@ limite da pilha, e `m[i][j]` continua funcionando como numa matriz comum
 > negativo ou gigante. Use VLA só para tamanhos pequenos e conferidos. Para
 > o resto, use `malloc`, que devolve `NULL` quando falha.
 
+Aula visual, com mapa, desenhos e perguntas: [0172-aula.html](material/0172-aula.html).
+
 ### Exemplo
 
 Uma planilha de treinos em que alunos e semanas só chegam na digitação. Com 3
@@ -860,6 +866,8 @@ resultado de testar uma permissão de uma pessoa.
 > `efetivas(u) & (mascara == mascara)`, isto é, `efetivas(u) & 1`: só olha
 > o bit de ENTRAR (o gcc avisa). E `p = p | ~IMPRIMIR` no lugar de
 > `p = p & ~IMPRIMIR` **liga todas as outras** permissões, sem aviso.
+
+Aula visual, com mapa, desenhos e perguntas: [0173-aula.html](material/0173-aula.html).
 
 ### Exemplo
 

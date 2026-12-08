@@ -139,6 +139,8 @@ conta.
 > padrão maior que o texto `n - m` **dá a volta**, vira um número enorme e o
 > laço lê além do `'\0'`.
 
+Aula visual, com mapa, desenhos e perguntas: [0157-aula.html](material/0157-aula.html).
+
 ### Exemplo
 
 Procure "ana" em "banana bacana". São 11 alinhamentos, com ocorrências no 1, no
@@ -410,6 +412,8 @@ pior caso.
 > existem (o E947 testa isso). E os livros usam convenções diferentes para a
 > tabela (começando em 1, deslocada, com -1): misturar convenções dá erro de
 > um.
+
+Aula visual, com mapa, desenhos e perguntas: [0158-aula.html](material/0158-aula.html).
 
 ### Exemplo
 
@@ -694,6 +698,8 @@ dia ele é tão rápido quanto o Boyer-Moore.
 > fora do vetor sem erro de compilação. Converta: `salto[(unsigned char) c]`.
 > E não ponha a última letra do padrão na tabela.
 
+Aula visual, com mapa, desenhos e perguntas: [0159-aula.html](material/0159-aula.html).
+
 ### Exemplo
 
 Procure "MANGA" (`m = 5`) na placa "A BANCA VENDE MANGA" (19 letras). Os saltos
@@ -955,6 +961,8 @@ mesmo tamanho ao mesmo tempo custa quase o mesmo que procurar um.
 > `ht - t[i] * pot` fica negativo com frequência, e um hash negativo nunca
 > bate com o do padrão: a busca **perde ocorrências** sem erro. Por isso a
 > linha é `(ht - t[i] * pot % Q + Q) % Q`.
+
+Aula visual, com mapa, desenhos e perguntas: [0160-aula.html](material/0160-aula.html).
 
 ### Exemplo
 
@@ -1237,6 +1245,8 @@ Horspool, que pula letras, costuma ser o mais rápido em texto comum.
 > "Reunião" tem 7 letras e 8 bytes, as posições que o grep mostra são de
 > byte, e "garagem" não acha "GARAGEM", porque maiúscula e minúscula são
 > bytes diferentes (E963 e E951).
+
+Aula visual, com mapa, desenhos e perguntas: [0161-aula.html](material/0161-aula.html).
 
 ### Exemplo
 

@@ -141,6 +141,8 @@ grafo com as setas invertidas. O custo também é O(V + E) (SEDGEWICK; WAYNE,
 > encontram não são ciclo. Pergunte "ainda está na pilha?", não "já vi?". No
 > grafo **não dirigido**, o pai sempre parece ciclo: ignore-o.
 
+Aula visual, com mapa, desenhos e perguntas: [0150-aula.html](material/0150-aula.html).
+
 ### Exemplo
 
 Uma planilha de reforma vira um grafo. A seta `a -> b` diz "a fórmula de `a`
@@ -434,6 +436,8 @@ decrescente. O exemplo A301 mostra essa versão em C (CORMEN et al., 2024, cap.
 > coluna. Pela linha dá o de saída e acusa ciclo que não existe. Sem
 > `feitas < V`, um ciclo gera uma lista incompleta que parece certa.
 
+Aula visual, com mapa, desenhos e perguntas: [0151-aula.html](material/0151-aula.html).
+
 ### Exemplo
 
 Uma obra tem oito serviços. Não dá para levantar parede sem fundação nem
@@ -720,6 +724,8 @@ no lugar dela. A árvore muda, mas o custo mínimo, R$ 21 mil, é o mesmo.
 > Testar `pai[a] != pai[b]` no lugar de `acha(a) != acha(b)` é o erro clássico:
 > `pai` não é o representante. E no `qsort`, `x->custo - y->custo` estoura perto
 > de `INT_MAX`; use `(x->custo > y->custo) - (x->custo < y->custo)`.
+
+Aula visual, com mapa, desenhos e perguntas: [0152-aula.html](material/0152-aula.html).
 
 ### Exemplo
 
@@ -1027,6 +1033,8 @@ a árvore do Dijkstra gasta 21 m. A tabela resume:
 > Sem `if (na_rede[it.v]) continue;`, o total soma cano que ninguém instala
 > (aqui, 49 m). Sem `!na_rede[w]`, o heap enche de itens inúteis e `CAP` pode
 > estourar. Prim e Kruskal só valem para grafo **não dirigido**.
+
+Aula visual, com mapa, desenhos e perguntas: [0153-aula.html](material/0153-aula.html).
 
 ### Exemplo
 
@@ -1351,6 +1359,8 @@ al., 2024, cap. 22).
 > e um vértice inalcançável "melhora" outro com distância falsa. Em grafo **não
 > dirigido**, uma aresta negativa já é um ciclo negativo (ir e voltar).
 
+Aula visual, com mapa, desenhos e perguntas: [0154-aula.html](material/0154-aula.html).
+
 ### Exemplo
 
 Um motoboy vai da Base para Casa, e alguns trechos pagam mais que a gasolina.
@@ -1660,6 +1670,8 @@ AUGENSTEIN, 1995, cap. 8).
 > `d[k][j]` ainda não estão prontos. E `d[i][k] + d[k][j]` precisa do teste de
 > INFINITO: com `INT_MAX`, estoura.
 
+Aula visual, com mapa, desenhos e perguntas: [0155-aula.html](material/0155-aula.html).
+
 ### Exemplo
 
 Um aplicativo de corrida quer o tempo de cada bairro a cada outro, com ruas de
@@ -1929,6 +1941,8 @@ copiar tudo a cada chamada, e o `const` garante que a função só lê.
 > Na matriz com "0 = sem aresta", uma aresta de peso **zero** some. Não misture
 > as perguntas: Floyd-Warshall com 100 mil vértices é inviável (10¹⁵ passos), e
 > a árvore mínima não dá caminho mínimo (21 m contra 18 m no 0153).
+
+Aula visual, com mapa, desenhos e perguntas: [0156-aula.html](material/0156-aula.html).
 
 ### Exemplo
 

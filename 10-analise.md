@@ -132,6 +132,8 @@ apagar um laço se ninguém usa o resultado dele. O contador, impresso no
 > outra, ele acumula. Confira o caso mais simples à mão: achar na primeira
 > posição custa 1.
 
+Aula visual, com mapa, desenhos e perguntas: [0071-aula.html](material/0071-aula.html).
+
 ### Exemplo
 
 Na padaria, a moça procura sua comanda no bolo, uma por uma. A comanda 70 está
@@ -381,6 +383,8 @@ custo quando o n dobra.
 > não do tempo para um n específico. Um algoritmo de 100n passos perde de um
 > de n² para n menor que 100. E um laço O(n) que chama, a cada volta, uma função O(n) dá
 > **O(n²)**. É o que acontece com o `strlen(s)` na condição do `for`.
+
+Aula visual, com mapa, desenhos e perguntas: [0072-aula.html](material/0072-aula.html).
 
 ### Exemplo
 
@@ -672,6 +676,8 @@ versão final ela não custa nada.
 > Comece com `maior = v[0]` e i = 1. E nunca ponha dentro do `assert` algo que
 > o programa precisa fazer, como `assert(fp = fopen(...))`: com `-DNDEBUG`,
 > some.
+
+Aula visual, com mapa, desenhos e perguntas: [0073-aula.html](material/0073-aula.html).
 
 ### Exemplo
 
@@ -975,6 +981,8 @@ Toda estrutura dos módulos 11 a 16 segue o mesmo molde. Para um TAD `x`:
 > a `struct` para o `.h`. Se falta uma operação, acrescente uma função. E
 > esquecer o `contador.c` ao compilar à mão dá `undefined reference`, erro do
 > **ligador**.
+
+Aula visual, com mapa, desenhos e perguntas: [0074-aula.html](material/0074-aula.html).
 
 ### Exemplo
 

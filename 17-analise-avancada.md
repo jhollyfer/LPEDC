@@ -131,6 +131,8 @@ tamanho caindo pela metade, dá uma linha de `log n` nós. Duas chamadas, com o 
 > cada chamada. `2 T(n/2) + 1` (achar o máximo dividindo o vetor) dá Θ(n). `2 T(n-1) + 1`
 > (Hanói) dá Θ(2ⁿ): para `n = 30`, é mais de um bilhão de chamadas.
 
+Aula visual, com mapa, desenhos e perguntas: [0114-aula.html](material/0114-aula.html).
+
 ### Exemplo
 
 A chefe da contabilidade confere um lote de notas, divide em dois e passa cada metade a um
@@ -429,6 +431,8 @@ estoura. Prefira `if (n <= 1)`.
 > (Hanói) não existe `b`, porque `n - 1` não é `n` dividido por nenhum número. Use a árvore, que
 > dá Θ(2ⁿ).
 
+Aula visual, com mapa, desenhos e perguntas: [0115-aula.html](material/0115-aula.html).
+
 ### Exemplo
 
 Um revisor lê as `n` páginas de um contrato e repassa **metade** a `a` estagiários, que fazem o
@@ -665,6 +669,8 @@ jeito seguro: guarde o resultado num ponteiro separado e confira `NULL` antes de
 > 10, 20, 30... Isso dá quase **500 milhões** de cópias para 100.000 inserções, contra 131.071
 > dobrando. Qualquer fator maior que 1 (1,5 ou 2) dá O(1) amortizado. Somar uma constante não
 > dá.
+
+Aula visual, com mapa, desenhos e perguntas: [0116-aula.html](material/0116-aula.html).
 
 ### Exemplo
 
@@ -921,6 +927,8 @@ o que o merge sort gasta:
 > para quem não compara: o counting sort (módulo 18) usa o valor como **índice** e escapa do
 > limite.
 
+Aula visual, com mapa, desenhos e perguntas: [0117-aula.html](material/0117-aula.html).
+
 ### Exemplo
 
 Nos Correios, há três encomendas e uma balança de dois pratos. São `3! = 6` ordens, e altura 2
@@ -1170,6 +1178,8 @@ entre eles não mudam.
 > Na classe n log n, dobrar `n` **não** dá ×2 exato: de 8 mil para 16 mil, dá 2,15. Com `n`
 > pequeno, as constantes e o cache distorcem as razões. Meça com tamanhos grandes e com a
 > **mesma entrada**. Para isso, o `memcpy` do `mede` restaura o vetor antes de cada ordenação.
+
+Aula visual, com mapa, desenhos e perguntas: [0118-aula.html](material/0118-aula.html).
 
 ### Exemplo
 

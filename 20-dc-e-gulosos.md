@@ -123,6 +123,8 @@ repetem, use a programação dinâmica, do módulo 21.
 > **duas** chamadas por nível. O custo vira T(n) = 2T(n/2) + O(1), que é O(n). Guarde a
 > metade numa variável e use a variável duas vezes.
 
+Aula visual, com mapa, desenhos e perguntas: [0131-aula.html](material/0131-aula.html).
+
 ### Exemplo
 
 Numa corrente de mensagens, cada um repassa para 3 contatos: na rodada 20, saem 3²⁰. A
@@ -342,6 +344,8 @@ O(n log n) (CORMEN et al., 2012, seção 4.1).
 > A soma é `inv += q - i`, e não `inv++`, porque o `v[j]` que sai está fora de ordem com
 > **todos** de `v[i]` a `v[q - 1]`. O `<=` da comparação também importa: valores iguais
 > **não** são inversão.
+
+Aula visual, com mapa, desenhos e perguntas: [0132-aula.html](material/0132-aula.html).
 
 ### Exemplo
 
@@ -608,6 +612,8 @@ qualquer sistema de moedas, com um custo maior (CORMEN et al., 2024, cap. 15).
 > 38 moedas de 5 centavos para R$ 1,90. Outro cuidado: use **centavos** em `int`. Em
 > `double`, `1.90 - 1.00 - 0.50 - 0.25 - 0.10` não dá 0,05 exato.
 
+Aula visual, com mapa, desenhos e perguntas: [0133-aula.html](material/0133-aula.html).
+
 ### Exemplo
 
 Dois trocos: o de R$ 1,90 na padaria, em que o guloso acerta, e o de 6 créditos no
@@ -835,6 +841,8 @@ Com `>`, a reserva das 10h às 11h seria recusada sem motivo.
 > [!WARNING]
 > Os outros critérios falham sem dar erro, só com resposta pior. "Começa primeiro" e
 > "mais curto primeiro" rodam até o fim e aceitam menos pedidos.
+
+Aula visual, com mapa, desenhos e perguntas: [0134-aula.html](material/0134-aula.html).
 
 ### Exemplo
 
@@ -1088,6 +1096,8 @@ e o guloso pela razão pode errar. A mochila 0/1 se resolve com programação di
 > Esse guloso só vale na versão **fracionária**. Veja com capacidade 10 e três itens
 > indivisíveis: (6, R$ 30), (5, R$ 20) e (5, R$ 20). Ele leva o primeiro e faz R$ 30,
 > mas os dois de 5 dão R$ 40.
+
+Aula visual, com mapa, desenhos e perguntas: [0135-aula.html](material/0135-aula.html).
 
 ### Exemplo
 
@@ -1343,6 +1353,8 @@ compactado guarda a árvore, ou guarda as frequências e a regra de desempate
 > Se o desempate mudar entre codificar e decodificar, os códigos mudam e a frase sai
 > trocada. Outro cuidado: indexe a frequência por `(unsigned char)*p`. Com `char` com
 > sinal, os bytes de acento em UTF-8 são negativos, e `freq[*p]` lê fora do vetor.
+
+Aula visual, com mapa, desenhos e perguntas: [0136-aula.html](material/0136-aula.html).
 
 ### Exemplo
 
@@ -1628,6 +1640,8 @@ original.
 > [!WARNING]
 > Sem o `descarrega` no fim, os bits do byte incompleto se perdem. Teste a ida e a volta
 > comparando **byte a byte**, e abra os arquivos em modo binário (`"rb"`, `"wb"`).
+
+Aula visual, com mapa, desenhos e perguntas: [0137-aula.html](material/0137-aula.html).
 
 ### Exemplo
 

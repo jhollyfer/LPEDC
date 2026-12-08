@@ -120,6 +120,8 @@ com a pilha e as outras regiões.
 > `(void *)`. E não conclua nada da ordem de variáveis soltas: o compilador
 > arruma essas variáveis como quiser. Só num vetor a ordem é garantida.
 
+Aula visual, com mapa, desenhos e perguntas: [0044-aula.html](material/0044-aula.html).
+
 ### Exemplo
 
 No cadastro da academia, a idade (`int`), a mensalidade (`double`) e o plano
@@ -339,6 +341,8 @@ bytes como `int` porque `cartao` é um `int *` (BACKES, 2013, cap. 10).
 > variável e dar problema só depois. Inicialize com um endereço ou `NULL`. E
 > em `int *a, b;` só `a` é ponteiro. Para dois, escreva `int *a, *b;`.
 
+Aula visual, com mapa, desenhos e perguntas: [0045-aula.html](material/0045-aula.html).
+
 ### Exemplo
 
 No caixa da farmácia, o cliente tem 120 pontos. O ponteiro `cartao` começa em
@@ -551,6 +555,8 @@ como `const int *p`. A função pode ler `*p`, e o compilador recusa qualquer
 > no lugar de um endereço. O compilador avisa e, se rodar, o programa cai.
 > Se você esquece o `*` na função (`a = b;`), troca só os ponteiros locais,
 > que são cópias. Quem mexe no dado de quem chamou é sempre `*a`.
+
+Aula visual, com mapa, desenhos e perguntas: [0046-aula.html](material/0046-aula.html).
 
 ### Exemplo
 
@@ -783,6 +789,8 @@ velocidade. Prefira o índice, que quase sempre fica mais claro.
 > avança o ponteiro. `(*p)++` soma 1 no valor. E passar do fim
 > (`p <= kwh + 5`) dá `stack-buffer-overflow` no AddressSanitizer.
 
+Aula visual, com mapa, desenhos e perguntas: [0047-aula.html](material/0047-aula.html).
+
 ### Exemplo
 
 O consumo de luz de 5 meses está em `kwh`. O ponteiro `p` começa em `0x1000`
@@ -1008,6 +1016,8 @@ não precisam mudar.
 > `const char *` para apontar para literal, ou `char s[]` quando precisar
 > mudar o texto. E `==` entre strings compara endereços: use `strcmp`.
 
+Aula visual, com mapa, desenhos e perguntas: [0048-aula.html](material/0048-aula.html).
+
 ### Exemplo
 
 No crachá, `nome` é uma cópia na pilha, e o laço passa cada letra para
@@ -1222,6 +1232,8 @@ que passar por um vetor com os itens colados. Esse é um tema do módulo 10.
 > `p`**, como se fosse endereço, e o próximo `*p` derruba o programa. O
 > compilador avisa. Para a função mudar o seu ponteiro, passe `&posto`, não
 > `posto`: sem o `&`, ela recebe uma cópia.
+
+Aula visual, com mapa, desenhos e perguntas: [0049-aula.html](material/0049-aula.html).
 
 ### Exemplo
 
@@ -1454,6 +1466,8 @@ diferença não aparece.
 > o `int` quando os números têm sinais opostos e são grandes (`signed integer
 > overflow`), e a ordem sai errada. Use `return (x > y) - (x < y);`. E não
 > esqueça os parênteses: `int *f(int)` é função, não ponteiro.
+
+Aula visual, com mapa, desenhos e perguntas: [0050-aula.html](material/0050-aula.html).
 
 ### Exemplo
 
@@ -1696,6 +1710,8 @@ aliasing*, que proíbe acessar um objeto por um ponteiro de outro tipo.
 > uma variável de 4, e o AddressSanitizer acusa `stack-buffer-overflow`. Use o
 > `sizeof` da própria variável, nunca um número digitado à mão.
 
+Aula visual, com mapa, desenhos e perguntas: [0051-aula.html](material/0051-aula.html).
+
 ### Exemplo
 
 A `troca` do assunto 0046 só troca `int`. A `troca_generica` recebe dois
@@ -1916,6 +1932,8 @@ por nome, podem existir ao mesmo tempo sobre os mesmos dados. É a ideia dos
 > **ponteiros**. Aqui os dois têm 8 bytes e o erro não aparece. Com
 > `int *ordem[]` e `sizeof(int)`, o `qsort` trocaria meio ponteiro. Escreva
 > sempre `sizeof ordem[0]`.
+
+Aula visual, com mapa, desenhos e perguntas: [0052-aula.html](material/0052-aula.html).
 
 ### Exemplo
 

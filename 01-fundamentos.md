@@ -195,6 +195,8 @@ deles.
 > gcc reclama (`expected ';' before ...`) na linha **seguinte**, onde ele
 > percebe a falta.
 
+Aula visual, com mapa, desenhos e perguntas: [0001-aula.html](material/0001-aula.html).
+
 ### Exemplo
 
 Um aviso de três linhas para o painel de LED de uma padaria. O `padaria.c`
@@ -389,6 +391,8 @@ O curso usa `snake_case`, que são palavras em minúscula ligadas por `_`:
 > memória. `int total; printf("%d", total);` pode mostrar 0, 32767 ou -1294,
 > e o gcc avisa `'total' is used uninitialized`. Inicialize sempre. E o
 > decimal do C é o **ponto**: `72,5` nem compila.
+
+Aula visual, com mapa, desenhos e perguntas: [0002-aula.html](material/0002-aula.html).
 
 ### Exemplo
 
@@ -625,6 +629,8 @@ quer dizer, o programa pode fazer qualquer coisa (ISO/IEC, 2018).
 > -2147483648, mas não conte com isso. Com as flags de estudo, o gcc acusa
 > `signed integer overflow`. Escolha um tipo que caiba.
 
+Aula visual, com mapa, desenhos e perguntas: [0003-aula.html](material/0003-aula.html).
+
 ### Exemplo
 
 A catraca de um estádio conta torcedores num `unsigned short` (16 bits). No
@@ -831,6 +837,8 @@ zero. O `%` não é escape: para mostrar um `%` no `printf`, escreva `%%`
 > `#define TARIFA 4.90;`, `2 * TARIFA` vira `2 * 4.90;` e não compila; com
 > `#define TARIFA = 4.90`, vira `2 * = 4.90`. O erro aparece na linha em que
 > o nome é **usado**, não na do `#define`.
+
+Aula visual, com mapa, desenhos e perguntas: [0004-aula.html](material/0004-aula.html).
 
 ### Exemplo
 
@@ -1063,6 +1071,8 @@ arquivo. Então tudo o que você aprende aqui vale lá também
 > 'int'`). Nunca ignore esse aviso. E no `printf` não vai `&`: ele quer o
 > valor, não o endereço.
 
+Aula visual, com mapa, desenhos e perguntas: [0005-aula.html](material/0005-aula.html).
+
 ### Exemplo
 
 O cupom do mercado sai com colunas alinhadas. Na linha do arroz, `%-10s`
@@ -1262,6 +1272,8 @@ módulo 02, o `if` vai usar esse número para decidir o que fazer.
 > num lugar qualquer: `Segmentation fault` ou outra variável estragada. O
 > gcc avisa (`expects argument of type 'int *'`). Ler `double` com `%f`
 > também compila e dá número errado.
+
+Aula visual, com mapa, desenhos e perguntas: [0006-aula.html](material/0006-aula.html).
 
 ### Exemplo
 
@@ -1494,6 +1506,8 @@ a conta está errada. Confira o divisor antes de dividir.
 > divisão é entre dois `int` **antes** de ir para o `double`. Escreva
 > `(a + b) / 2.0`. E `a + b / 2` divide só o `b`.
 
+Aula visual, com mapa, desenhos e perguntas: [0007-aula.html](material/0007-aula.html).
+
 ### Exemplo
 
 Cinco amigos dividem três pizzas de 8 fatias e uma conta de R$ 159. O `/`
@@ -1692,6 +1706,8 @@ comportamento indefinido (ISO/IEC, 2018).
 > os parênteses mandam dividir primeiro: `523 / 41` dá 12, e o cast só
 > transforma esse 12 em 12.0. O mesmo vale para `double media = soma / n;`
 > com dois inteiros. Converta um operando: `(double) soma / n`.
+
+Aula visual, com mapa, desenhos e perguntas: [0008-aula.html](material/0008-aula.html).
 
 ### Exemplo
 
@@ -1892,6 +1908,8 @@ acumulador de um laço, e o `++` vira o contador.
 > **comportamento indefinido**: o padrão não define a ordem, e cada
 > compilador faz de um jeito. O `-Wall` avisa (`operation on 'i' may be undefined`).
 
+Aula visual, com mapa, desenhos e perguntas: [0009-aula.html](material/0009-aula.html).
+
 ### Exemplo
 
 Um bilhete único com R$ 20,00 recebe uma recarga e paga duas viagens. O saldo
@@ -2088,6 +2106,8 @@ não existe com `-std=c17`. Crie o seu com `#define PI 3.14159265358979`
 > `pow(27, 1/3)` dá **1**, não 3: `1/3` é divisão inteira e vale 0, e todo
 > número elevado a 0 é 1. Escreva `1.0 / 3`. Do mesmo jeito, `ceil(7 / 2)`
 > dá 3, não 4: o `ceil` recebe o 3 já cortado.
+
+Aula visual, com mapa, desenhos e perguntas: [0010-aula.html](material/0010-aula.html).
 
 ### Exemplo
 
@@ -2303,6 +2323,8 @@ completo para você acompanhar.
 > Sem o cast, `consumo / DIAS` seria `257 / 30` entre dois `int` e daria 8.
 > A ordem também importa: com o `ceil` antes do `* 100`, `ceil(76.4133)`
 > daria R$ 77. Faça o teste de mesa antes de confiar numa fórmula.
+
+Aula visual, com mapa, desenhos e perguntas: [0011-aula.html](material/0011-aula.html).
 
 ### Exemplo
 
