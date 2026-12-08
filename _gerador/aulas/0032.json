@@ -146,5 +146,38 @@
   "Deitel e Deitel, *C: como programar*, 6. ed., cap. 5 (recursão).",
   "Backes, *Linguagem C: completa e descomplicada*, cap. 9 (funções e recursão).",
   "Ziviani, *Projeto de algoritmos*, 3. ed., cap. 2 (recursividade)."
+ ],
+ "problema": "Alguém quer saber quantos degraus tem uma escada para o porão sem enxergar o fim. Ele diz: \"não sei, mas pergunto ao de baixo e somo 1\". O de baixo faz o mesmo, e assim por diante. Se ninguém chega ao último degrau e responde \"sou o último, é 1\", a pergunta desce para sempre e ninguém responde. No programa, `soma(n)` que devolve `n + soma(n - 1)` passa por 3, 2, 1, 0, -1, -2 e continua, até falhar, porque nada manda parar.",
+ "termos": [
+  {
+   "termo": "função recursiva",
+   "def": "função que chama a si mesma com um problema menor"
+  },
+  {
+   "termo": "caso base",
+   "def": "situação em que a função responde direto, sem nova chamada"
+  },
+  {
+   "termo": "caso recursivo",
+   "def": "situação em que a função reduz o problema e usa a resposta da chamada menor"
+  },
+  {
+   "termo": "árvore de chamadas",
+   "def": "desenho das chamadas, uma por nó; o tempo acompanha os nós e a memória, os níveis"
+  }
+ ],
+ "confira": [
+  {
+   "p": "Em `int f(int n) { if (n == 0) return 0; return n + f(n - 1); }`, quanto vale `f(4)`?",
+   "r": "10. É 4 + 3 + 2 + 1 + 0."
+  },
+  {
+   "p": "Qual a saída de `g(3)` em `void g(int n) { if (n > 0) { g(n - 1); printf(\"%d \", n); } }`?",
+   "r": "`1 2 3`. O `printf` fica depois da chamada, então roda na volta, quando a mais profunda termina primeiro."
+  },
+  {
+   "p": "O que acontece com `h(0)` em `int h(int n) { if (n == 1) return 1; return h(n - 1) * 2; }`?",
+   "r": "Estouro de pilha. Partindo de 0, o `n` desce para -1, -2, ... e nunca chega ao caso base `n == 1`."
+  }
  ]
 }

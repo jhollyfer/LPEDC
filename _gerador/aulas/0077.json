@@ -133,5 +133,38 @@
   "Feofiloff, *Algoritmos em linguagem C*, cap. 4 (listas encadeadas: busca e remoção).",
   "Celes e Rangel, *Apostila de estruturas de dados* (PUC-Rio), cap. 10 (listas encadeadas).",
   "Cormen et al., *Algoritmos: teoria e prática*, 4. ed., cap. 10 (listas ligadas e sentinelas)."
+ ],
+ "problema": "Na caça ao tesouro com pistas encadeadas, uma pista foi cancelada. Quem a descarta sem religar a anterior à seguinte corta a cadeia, e as pistas depois dela ficam inalcançáveis. E quem queima o papel antes de ler onde ele apontava perde o caminho. Com nós: a lista é 4 → 7 → 9 e o 7 vai sair. Se o nó do 7 é devolvido com `free` antes de copiar `p->prox`, o endereço do 9 se perde, e a lista fica quebrada.",
+ "termos": [
+  {
+   "termo": "busca sequencial",
+   "def": "percorrer os nós, comparando um por um, até achar ou chegar a `NULL`"
+  },
+  {
+   "termo": "nó anterior",
+   "def": "o nó que aponta para o nó a remover; na lista simples é preciso carregá-lo"
+  },
+  {
+   "termo": "religar",
+   "def": "fazer o anterior apontar para o seguinte do removido"
+  },
+  {
+   "termo": "`free`",
+   "def": "devolve o nó ao heap, depois de lidos os dados de que ainda se precisa"
+  }
+ ],
+ "confira": [
+  {
+   "p": "Na lista `2 → 4 → 6`, com `p` no 4 e `ant` no 2, quais comandos removem o 4?",
+   "r": "`ant->prox = p->prox;` e depois `free(p);`. A ordem importa: o `free` vem por último."
+  },
+  {
+   "p": "Remover o primeiro nó muda o que de diferente?",
+   "r": "O início da lista, que é de quem chamou: `*inicio = p->prox;`. Por isso a função recebe `No **` ou devolve o início novo."
+  },
+  {
+   "p": "O que há de errado em `while (p->valor != x && p != NULL)`?",
+   "r": "`p->valor` é lido antes de testar `p`. Se `x` não está na lista, `p` chega a `NULL` e a leitura derruba o programa. O certo é `p != NULL && p->valor != x`."
+  }
  ]
 }

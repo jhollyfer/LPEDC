@@ -149,5 +149,43 @@
   "Ziviani, *Projeto de algoritmos*, 3. ed., cap. 1 (função de complexidade, melhor, pior e caso médio).",
   "Celes, Cerqueira e Rangel, *Introdução a estruturas de dados*, 2. ed. (tipos abstratos de dados e eficiência).",
   "Cormen et al., *Algoritmos: teoria e prática*, 4. ed., cap. 2 (análise de algoritmos)."
+ ],
+ "problema": "Ana e Beto procuram o nome \"Rui\" numa lista de 1.000 nomes. Ana confere um por um, e Beto olha mais rápido porque tem um computador novo. Quando a lista passa para 1.000.000 de nomes, qual dos dois ganha? Medir segundos mistura o método com a máquina, o dia e o que mais estava rodando. Para comparar métodos de forma justa, é preciso uma medida que não dependa do computador: quantos passos cada método dá para uma lista de tamanho n.",
+ "termos": [
+  {
+   "termo": "função de custo (complexidade)",
+   "def": "fórmula do número de passos em função de n"
+  },
+  {
+   "termo": "tamanho da entrada",
+   "def": "o n do qual o custo depende"
+  },
+  {
+   "termo": "operação dominante",
+   "def": "a operação que se conta, como as comparações de uma busca"
+  },
+  {
+   "termo": "melhor, médio e pior caso",
+   "def": "o custo para a entrada mais favorável, a típica e a mais desfavorável"
+  },
+  {
+   "termo": "complexidade temporal",
+   "def": "o custo medido em passos, e não em memória",
+   "evite": "tempo de relógio"
+  }
+ ],
+ "confira": [
+  {
+   "p": "Qual a função de custo de `for (i = 0; i < n; i++) soma += v[i];`, contando as somas?",
+   "r": "`f(n) = n`: uma soma por volta, e o laço faz n voltas."
+  },
+  {
+   "p": "Quais são o melhor e o pior caso de uma busca sequencial em n itens?",
+   "r": "Melhor: 1 comparação, com a chave na primeira posição. Pior: n comparações, com a chave na última posição ou ausente."
+  },
+  {
+   "p": "Por que contar passos em vez de segundos?",
+   "r": "O mesmo algoritmo leva tempos diferentes em máquinas diferentes, mas dá o mesmo número de passos em todas. A contagem permite comparar métodos."
+  }
  ]
 }

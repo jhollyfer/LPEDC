@@ -97,5 +97,38 @@
   "Deitel e Deitel, *C: como programar*, 6. ed., cap. 4 (os comandos `break` e `continue`).",
   "Backes, *Linguagem C: completa e descomplicada*, cap. 5 (comandos de repetição).",
   "Kernighan e Ritchie, *C: a linguagem de programação padrão ANSI*, cap. 3 (controle de fluxo)."
+ ],
+ "problema": "Uma bibliotecária confere uma pilha de 50 livros atrás de um com etiqueta vermelha. Se ela só sabe \"conferir os 50\", continua mesmo depois de achar o livro no 3º, e gasta 47 conferências à toa. Outro dia, alguns livros chegam sem etiqueta e ela quer ignorar só aquele e seguir para o próximo, sem abandonar o trabalho. São dois pedidos diferentes: parar tudo e pular só esta volta. Um laço que só termina quando a condição fica falsa não sabe fazer nenhum dos dois.",
+ "termos": [
+  {
+   "termo": "break",
+   "def": "comando que encerra o laço mais interno na hora"
+  },
+  {
+   "termo": "continue",
+   "def": "comando que abandona a volta atual e passa para a próxima"
+  },
+  {
+   "termo": "laço mais interno",
+   "def": "o laço que está imediatamente em volta do comando"
+  },
+  {
+   "termo": "ponto de saída",
+   "def": "lugar do código onde o laço pode terminar"
+  }
+ ],
+ "confira": [
+  {
+   "p": "Qual a saída de `for (i = 1; i <= 5; i++) { if (i == 3) continue; printf(\"%d \", i); }`?",
+   "r": "`1 2 4 5`. Quando `i` vale 3, o `continue` pula o `printf` e o `for` segue para o passo `i++`."
+  },
+  {
+   "p": "O que acontece em `i = 0; while (i < 5) { if (i == 2) continue; i++; }`?",
+   "r": "Laço infinito. Quando `i` vale 2, o `continue` volta direto à condição sem passar pelo `i++`, e `i` fica parado em 2."
+  },
+  {
+   "p": "Dois `for` aninhados, `i` e `j` de 0 a 2. No de dentro: `if (j == 1) break; cont++;`. Quanto vale `cont` no fim?",
+   "r": "3. Para cada `i`, só `j = 0` conta; em `j = 1` o `break` encerra o laço de dentro. O de fora faz as 3 voltas normalmente: 3 · 1 = 3."
+  }
  ]
 }

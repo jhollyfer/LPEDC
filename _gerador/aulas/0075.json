@@ -149,5 +149,38 @@
   "Feofiloff, *Algoritmos em linguagem C*, cap. 3 (vetores).",
   "Cormen et al., *Algoritmos: teoria e prática*, 4. ed., cap. 16 (análise amortizada: tabelas dinâmicas).",
   "Celes, Cerqueira e Rangel, *Introdução a estruturas de dados*, 2. ed. (tipos abstratos de dados)."
+ ],
+ "problema": "Uma agenda de dentista guarda os horários em um caderno de 10 linhas, em ordem. Para encaixar um paciente na 2ª linha, a secretária apaga e reescreve as linhas 2 a 10, uma abaixo, para abrir lugar. Com 10 linhas é curto; com 10.000, cansa. Quando as linhas acabam, é preciso trocar de caderno e copiar tudo. Guardar os itens colados, para consultar a posição `i` de imediato, tem esse preço.",
+ "termos": [
+  {
+   "termo": "lista sequencial",
+   "def": "lista guardada em um vetor, com os itens lado a lado na ordem da lista"
+  },
+  {
+   "termo": "vetor dinâmico",
+   "def": "vetor no heap que cresce sob demanda"
+  },
+  {
+   "termo": "capacidade",
+   "def": "quantos itens o vetor comporta antes de precisar crescer"
+  },
+  {
+   "termo": "custo amortizado",
+   "def": "custo médio por operação numa sequência delas, contando as raras operações caras"
+  }
+ ],
+ "confira": [
+  {
+   "p": "Na lista `{5, 6, 7, 8}`, inserir 9 no índice 1 desloca quem? Qual o custo?",
+   "r": "Desloca 6, 7 e 8 uma casa para a direita, e o 9 entra no índice 1. O custo é `O(n)`."
+  },
+  {
+   "p": "Se o vetor dobra de capacidade quando enche, por que inserir no fim é `O(1)` amortizado?",
+   "r": "Só a inserção que dobra copia os n itens. As outras custam `O(1)`, e o custo da cópia se espalha por elas."
+  },
+  {
+   "p": "Alguém guarda `int *p = &itens[2];` e depois insere itens, o que causa um `realloc`. O que pode acontecer com `p`?",
+   "r": "O `realloc` pode mover o bloco, e `p` fica apontando para memória liberada. Guarde o índice, não o endereço."
+  }
  ]
 }

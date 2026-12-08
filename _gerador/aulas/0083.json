@@ -118,5 +118,42 @@
   "Celes e Rangel, *Apostila de estruturas de dados* (PUC-Rio), pilhas e filas.",
   "Deitel e Deitel, *C: como programar*, 6. ed., cap. 12 (estruturas de dados: pilhas).",
   "Tenenbaum, Langsam e Augenstein, *Estruturas de dados usando C*, cap. 4 (filas e listas)."
+ ],
+ "problema": "Uma pilha em vetor com 100 posições exige o tamanho decidido antes. Um programa que empilha 101 itens tem a 101ª recusada, mesmo com a memória do computador quase toda livre. Reservar 1 milhão de posições \"por garantia\" desperdiça espaço quando só 5 itens são usados. Cada item que entra deveria pedir só o espaço dele.",
+ "termos": [
+  {
+   "termo": "pilha encadeada",
+   "def": "pilha montada sobre uma lista encadeada"
+  },
+  {
+   "termo": "topo",
+   "def": "o primeiro nó da lista"
+  },
+  {
+   "termo": "push",
+   "def": "inserir um nó no início"
+  },
+  {
+   "termo": "pop",
+   "def": "remover o nó do início"
+  },
+  {
+   "termo": "pilha vazia",
+   "def": "`topo == NULL`"
+  }
+ ],
+ "confira": [
+  {
+   "p": "Com a pilha `topo → 4`, quais passos empilham o 7?",
+   "r": "Cria o nó, faz `novo->prox = topo;` e depois `topo = novo;`. Se trocar a ordem, o nó aponta para si mesmo e a pilha se perde."
+  },
+  {
+   "p": "O que significa `topo == NULL` e o que isso causa num `pop`?",
+   "r": "Pilha vazia. Um `pop` nesse estado é *underflow* e deve ser recusado."
+  },
+  {
+   "p": "Qual o custo de `push` e `pop` na pilha encadeada?",
+   "r": "`O(1)` para os dois: só mexem no primeiro nó."
+  }
  ]
 }

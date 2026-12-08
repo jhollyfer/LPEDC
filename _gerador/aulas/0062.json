@@ -130,5 +130,38 @@
   "Backes, *Linguagem C: completa e descomplicada*, cap. 8 (struct).",
   "Feofiloff, *Algoritmos em linguagem C*, ap. E (estruturas).",
   "Celes e Rangel, *Apostila de estruturas de dados* (PUC-Rio), estruturas e listas encadeadas."
+ ],
+ "problema": "Uma ficha de aluno tem nome, matrícula e nota, e uma função deve corrigir a nota. Passada por valor, a função corrige a cópia da ficha inteira, e a ficha original continua errada. Se ela recebe só o lugar da ficha, corrige a original e copia 8 bytes, mas escrever `(*p).nota` toda vez é cansativo, e sem os parênteses o `.` age antes do `*` e a conta quebra. Chegar a um campo por esse lugar pede uma forma curta e segura.",
+ "termos": [
+  {
+   "termo": "ponteiro para struct",
+   "def": "variável que guarda o endereço de uma struct"
+  },
+  {
+   "termo": "seta `->`",
+   "def": "operador que acessa um campo por ponteiro; `p->x` é `(*p).x`"
+  },
+  {
+   "termo": "campo",
+   "def": "cada variável dentro da struct"
+  },
+  {
+   "termo": "`sizeof *p`",
+   "def": "tamanho da struct apontada; `sizeof p` é o do ponteiro"
+  }
+ ],
+ "confira": [
+  {
+   "p": "Com `struct A { int x; }; struct A a; struct A *p = &a; p->x = 4;`, quanto vale `a.x`?",
+   "r": "4. A seta escreve no campo da própria `a`."
+  },
+  {
+   "p": "Qual escrita equivale a `p->x`: `(*p).x` ou `*p.x`?",
+   "r": "`(*p).x`. Em `*p.x`, o `.` age antes do `*` e a expressão não é válida para ponteiro."
+  },
+  {
+   "p": "O que acontece em `printf(\"%d\", p->x)` quando `p == NULL`?",
+   "r": "O programa derruba com `Segmentation fault`: a seta lê um campo num endereço que não existe. Teste `p != NULL` antes."
+  }
  ]
 }

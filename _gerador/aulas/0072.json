@@ -167,5 +167,38 @@
   "Ziviani, *Projeto de algoritmos*, 3. ed., cap. 1 (função de complexidade, melhor, pior e caso médio, notação O).",
   "Feofiloff, *Algoritmos em linguagem C*, partes sobre análise de algoritmos.",
   "Tenenbaum, Langsam e Augenstein, *Estruturas de dados usando C*, seção 6.1 (eficiência e notação O)."
+ ],
+ "problema": "Duas lojas cobram a entrega: a A pede R$ 100 fixos mais R$ 1 por km, e a B pede R$ 2 por km sem taxa. Para 10 km, A custa 110 e B custa 20. Para 1.000 km, A custa 1.100 e B custa 2.000. A taxa fixa pesou no começo e deixou de importar; quem decide é quanto o preço cresce a cada km. Num programa, com `f(n) = 3n² + 50n + 7` passos, o `50n` pesa em n = 10, mas em n = 10.000 quase só o termo em `n²` conta.",
+ "termos": [
+  {
+   "termo": "notação O",
+   "def": "teto para o crescimento de f(n): `f(n) ≤ c · g(n)` a partir de certo `n₀`"
+  },
+  {
+   "termo": "constante",
+   "def": "fator fixo que a notação O ignora: `3n` e `100n` são `O(n)`"
+  },
+  {
+   "termo": "termo dominante",
+   "def": "o termo que mais cresce, e que fica na notação O"
+  },
+  {
+   "termo": "logaritmo",
+   "def": "quantas vezes se divide n por 2 até chegar a 1; a base não importa na notação O"
+  }
+ ],
+ "confira": [
+  {
+   "p": "Qual a notação O de `f(n) = 5n² + 3n + 100`?",
+   "r": "`O(n²)`. Descartam-se as constantes e os termos que crescem menos."
+  },
+  {
+   "p": "Qual o custo de `for (i = 1; i < n; i *= 2)`?",
+   "r": "`O(log n)`. O `i` dobra a cada volta, então são cerca de `log₂ n` voltas."
+  },
+  {
+   "p": "`3n` é `O(n²)`?",
+   "r": "Sim, porque `3n ≤ 3n²` para n ≥ 1, e O é um teto. Mas o teto mais justo é `O(n)`, e é esse que se responde."
+  }
  ]
 }

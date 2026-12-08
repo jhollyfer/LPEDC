@@ -61,5 +61,38 @@
   "Deitel e Deitel, *C: como programar*, 6. ed., cap. 10 (manipulação de bits).",
   "Kernighan e Ritchie, *C: a linguagem de programação*, 2. ed., seção 2.9 (operadores bit a bit).",
   "Backes, *Linguagem C: completa e descomplicada*, operadores bit a bit."
+ ],
+ "problema": "Uma loja tem 8 luzes num painel. Para guardar quais estão acesas, ela cria 8 variáveis `int`, 32 bytes para 8 respostas de sim ou não. Para apagar só a luz 5, mexe em uma variável específica, e para testar várias de uma vez escreve oito `if`. Num único número cabem as 8 respostas, um bit para cada luz. Falta um jeito de mexer em um bit sem estragar os vizinhos.",
+ "termos": [
+  {
+   "termo": "bit",
+   "def": "a menor unidade de informação, 0 ou 1"
+  },
+  {
+   "termo": "operador bit a bit",
+   "def": "operador que age casa por casa: `&`, `|`, `^`, `~`, `<<`, `>>`"
+  },
+  {
+   "termo": "máscara",
+   "def": "número que escolhe quais bits testar, ligar ou desligar"
+  },
+  {
+   "termo": "deslocamento",
+   "def": "`<<` e `>>` movem os bits para a esquerda ou a direita"
+  }
+ ],
+ "confira": [
+  {
+   "p": "Como ligar o bit 2 de `x`, com `x = 1`? Qual o resultado?",
+   "r": "`x |= (1u << 2);` dá 5. A máscara `1u << 2` vale 4, e o OU liga esse bit sem mexer nos outros."
+  },
+  {
+   "p": "Como testar se `x` é ímpar, usando máscara?",
+   "r": "`x & 1`. Dá 1 se o bit 0 está ligado (ímpar) e 0 se não está."
+  },
+  {
+   "p": "Com `x = 13` (1101 em binário), qual o resultado de `x &= ~1u;`?",
+   "r": "12. O `~1u` tem o bit 0 desligado e os demais ligados, então o E desliga só o bit 0: 1101 vira 1100."
+  }
  ]
 }

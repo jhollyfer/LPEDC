@@ -43,5 +43,39 @@
   "Deitel e Deitel, *C: como programar*, 6. ed., cap. 3 (estruturas de repetição).",
   "Backes, *Linguagem C: completa e descomplicada*, cap. 5 (comandos de repetição).",
   "Kernighan e Ritchie, *C: a linguagem de programação*, 2. ed., seção 3.5 (while e for)."
+ ],
+ "problema": "Um caixa de mercado atende enquanto houver gente na fila. Se ele fosse escrito como \"atenda um cliente e depois olhe se há fila\", atenderia alguém numa fila de 0 pessoas e registraria a venda número 1 sem cliente nenhum. O teste precisa vir antes da primeira volta. E o que é testado precisa mudar dentro do corpo: se a fila nunca diminui, a pergunta \"ainda há gente?\" tem sempre a mesma resposta e o atendimento nunca acaba.",
+ "termos": [
+  {
+   "termo": "laço",
+   "def": "trecho de código que se repete"
+  },
+  {
+   "termo": "condição",
+   "def": "expressão testada antes de cada volta; o laço continua enquanto ela for verdadeira"
+  },
+  {
+   "termo": "pré-teste",
+   "def": "teste feito antes do corpo, o que permite zero voltas"
+  },
+  {
+   "termo": "laço infinito",
+   "def": "laço cuja condição nunca fica falsa",
+   "evite": "laço eterno"
+  }
+ ],
+ "confira": [
+  {
+   "p": "Em `int n = 10; while (n > 10) n--;`, quantas voltas o corpo faz e quantas vezes a condição é testada?",
+   "r": "Zero voltas e um teste. A condição já é falsa na primeira vez e o corpo nunca roda."
+  },
+  {
+   "p": "Em `int i = 0; while (i < 4) { i += 2; }`, quantas voltas e quantos testes?",
+   "r": "Duas voltas e três testes. Com k voltas, a condição é testada k + 1 vezes: `i` vale 0, 2 e 4."
+  },
+  {
+   "p": "Qual o valor final de `x` em `int x = 1; while (x < 100) x *= 2;`?",
+   "r": "128. O `x` passa por 1, 2, 4, 8, 16, 32 e 64 (sete voltas) e para ao chegar a 128, que não é menor que 100."
+  }
  ]
 }

@@ -90,5 +90,39 @@
   "Deitel e Deitel, *C: como programar*, 6. ed., cap. 4 (repetição controlada por contador e o comando `for`).",
   "Backes, *Linguagem C: completa e descomplicada*, cap. 5 (comandos de repetição).",
   "Kernighan e Ritchie, *C: a linguagem de programação padrão ANSI*, cap. 3 (controle de fluxo)."
+ ],
+ "problema": "Uma professora quer imprimir a tabuada do 3, de 1 a 10. Escrevendo o repetidor com as peças espalhadas, ela dá o valor 1 antes, testa `<= 10` numa linha e soma 1 no fim do corpo. Basta esquecer a última peça para o programa mostrar `3 x 1` para sempre. Ou escrever `< 10` no lugar de `<= 10`: a tabuada termina no 9 e ninguém avisa.",
+ "termos": [
+  {
+   "termo": "contador",
+   "def": "variável que conta as voltas do laço"
+  },
+  {
+   "termo": "cabeçalho do `for`",
+   "def": "as três partes entre parênteses: início, condição e passo"
+  },
+  {
+   "termo": "passo",
+   "def": "a atualização do contador, que roda depois do corpo a cada volta"
+  },
+  {
+   "termo": "erro por um",
+   "def": "uma volta a mais ou a menos, por trocar `<` por `<=` ou o valor inicial",
+   "evite": "erro de limite"
+  }
+ ],
+ "confira": [
+  {
+   "p": "Em `for (i = 5; i > 0; i -= 2)`, quantas voltas e quanto vale `i` ao sair?",
+   "r": "Três voltas (`i` vale 5, 3 e 1) e `i` sai valendo -1, o primeiro valor que falha na condição."
+  },
+  {
+   "p": "Quantas voltas fazem `for (i = 0; i <= 4; i++)` e `for (i = 0; i < 4; i++)`?",
+   "r": "Cinco e quatro. Com início em 0, `i < n` faz n voltas e `i <= n` faz n + 1."
+  },
+  {
+   "p": "Com `int v[6];`, o que há de errado em `for (i = 0; i <= 6; i++) v[i] = 0;`?",
+   "r": "A última volta escreve em `v[6]`, que não existe: os índices válidos são de 0 a 5. É comportamento indefinido, e o compilador não avisa."
+  }
  ]
 }

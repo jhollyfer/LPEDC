@@ -181,5 +181,38 @@
   "Tenenbaum, Langsam e Augenstein, *Estruturas de dados usando C*, cap. 4 (filas e listas).",
   "Celes e Rangel, *Apostila de estruturas de dados* (PUC-Rio), pilhas e filas.",
   "Laureano, *Estrutura de dados com algoritmos e C*, cap. 4 (fila)."
+ ],
+ "problema": "Num banco, a pessoa que chegou primeiro é atendida primeiro. Se fosse como um monte de pratos, quem acabou de chegar passaria na frente, e o primeiro da fila poderia esperar a manhã toda enquanto novos clientes são atendidos. Numa impressora, \"imprimir o último pedido primeiro\" deixaria o primeiro documento sem sair enquanto chegassem outros. Esse tipo de serviço exige que o item mais antigo saia primeiro.",
+ "termos": [
+  {
+   "termo": "fila",
+   "def": "sequência em que se insere no fim e se retira no início"
+  },
+  {
+   "termo": "FIFO",
+   "def": "primeiro a entrar, primeiro a sair"
+  },
+  {
+   "termo": "início e fim",
+   "def": "as duas pontas: de onde sai e por onde entra"
+  },
+  {
+   "termo": "fila circular",
+   "def": "fila em vetor em que os índices voltam a 0 com `% CAP`"
+  }
+ ],
+ "confira": [
+  {
+   "p": "Entram A, B e C, e retira-se uma vez. Quem sai?",
+   "r": "A, o mais antigo."
+  },
+  {
+   "p": "Numa fila circular com `CAP = 5`, o `fim` está em 4. Para onde vai ao inserir?",
+   "r": "Para `(4 + 1) % 5 = 0`: o índice dá a volta."
+  },
+  {
+   "p": "Por que só com `inicio` e `fim` não se distingue fila vazia de cheia?",
+   "r": "Nos dois casos `inicio == fim`. A solução é guardar a quantidade `n` ou deixar uma posição sempre livre."
+  }
  ]
 }

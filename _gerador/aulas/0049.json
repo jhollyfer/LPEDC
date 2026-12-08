@@ -121,5 +121,38 @@
   "Backes, *Linguagem C: completa e descomplicada*, cap. 10 (ponteiro para ponteiro).",
   "Deitel e Deitel, *C: como programar*, 6. ed., cap. 7 (ponteiros em C).",
   "Kernighan e Ritchie, *C: a linguagem de programação padrão ANSI*, cap. 5 (vetores de apontadores)."
+ ],
+ "problema": "Num fichário, um bilhete guarda o lugar de uma gaveta. Um colega precisa trocar esse bilhete por outro que aponte para outra gaveta. Se você lhe der uma fotocópia do bilhete, ele rasga a cópia e o bilhete do fichário continua igual. No programa, `inserir(lista, 7)` recebe uma cópia do ponteiro `lista`: o nó novo vira o início só na cópia, e no `main` a lista continua vazia. Para trocar o bilhete de verdade, a função precisa saber onde ele mora.",
+ "termos": [
+  {
+   "termo": "ponteiro para ponteiro",
+   "def": "variável que guarda o endereço de outro ponteiro; `int **pp;`"
+  },
+  {
+   "termo": "nível de indireção",
+   "def": "cada `*` na declaração é um passo a mais até o dado"
+  },
+  {
+   "termo": "`**pp`",
+   "def": "chega ao dado final, depois de dois passos"
+  },
+  {
+   "termo": "`*pp`",
+   "def": "chega ao ponteiro apontado, um passo"
+  }
+ ],
+ "confira": [
+  {
+   "p": "Depois de `int x = 1; int *p = &x; int **pp = &p; **pp = 9;`, quanto vale `x`?",
+   "r": "9. Os dois `*` percorrem `pp`, depois `p`, e chegam em `x`."
+  },
+  {
+   "p": "Com as mesmas variáveis, o que faz `*pp = NULL;`?",
+   "r": "Muda `p` para `NULL`. O `x` continua valendo 1, mas `p` deixa de apontar para ele."
+  },
+  {
+   "p": "Em `int main(int argc, char **argv)`, o que é `argv[1][0]`?",
+   "r": "O primeiro caractere do primeiro argumento. `argv` é um vetor de ponteiros para `char`, e `argv[1]` é uma string."
+  }
  ]
 }

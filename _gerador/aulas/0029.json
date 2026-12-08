@@ -154,5 +154,38 @@
   "Deitel e Deitel, *C: como programar*, 6. ed., cap. 5 (chamada por valor e por referência).",
   "Kernighan e Ritchie, *C: a linguagem de programação padrão ANSI*, cap. 4 (funções e argumentos).",
   "Backes, *Linguagem C: completa e descomplicada*, cap. 9 (passagem de parâmetros)."
+ ],
+ "problema": "Bia empresta uma fotocópia do caderno e pede que Caio corrija o erro da página 3. Caio rabisca a cópia e devolve tudo, e o caderno de Bia continua com o erro. No programa, `void zerar(int x) { x = 0; }` é chamada com `zerar(nota)` e `nota` vale 8. Depois da chamada, `nota` ainda vale 8: a função recebeu uma cópia do 8, mexeu nela, e a cópia sumiu quando a função terminou.",
+ "termos": [
+  {
+   "termo": "parâmetro formal",
+   "def": "variável escrita na definição da função"
+  },
+  {
+   "termo": "argumento (parâmetro real)",
+   "def": "valor ou variável escrito na chamada"
+  },
+  {
+   "termo": "passagem por valor",
+   "def": "o argumento é copiado para o parâmetro, que é uma variável local nova"
+  },
+  {
+   "termo": "endereço",
+   "def": "posição da variável na memória; passá-lo permite alterar a variável original"
+  }
+ ],
+ "confira": [
+  {
+   "p": "Qual a saída de `void f(int x) { x = x + 1; }` seguida de `int a = 4; f(a); printf(\"%d\", a);`?",
+   "r": "4. A função mexeu na cópia `x`, e `a` não mudou."
+  },
+  {
+   "p": "`void g(int v[]) { v[0] = 99; }` é chamada com `int w[3] = {1, 2, 3}; g(w);`. Quanto vale `w[0]`?",
+   "r": "99. O vetor chega como o endereço do primeiro item, então `v[0]` é o mesmo `w[0]`."
+  },
+  {
+   "p": "`void h(int *p) { p = NULL; }` é chamada com `h(q)`, sendo `q` um `int *` que aponta para `a`. O que muda em `q`?",
+   "r": "Nada: `q` continua apontando para `a`. O ponteiro também vai por valor, e `h` mudou só a cópia `p`."
+  }
  ]
 }

@@ -100,5 +100,38 @@
   "Feofiloff, *Algoritmos em linguagem C*, ap. D (endereços e ponteiros).",
   "Backes, *Linguagem C: completa e descomplicada*, cap. 10 (ponteiros).",
   "Deitel e Deitel, *C: como programar*, 6. ed., cap. 7 (ponteiros em C)."
+ ],
+ "problema": "Numa rua, cada casa tem um número, e o carteiro precisa dele, não do nome do morador. Se a família ocupa dois andares, o número é o do térreo, e o tamanho da família se sabe por outro meio. No computador, o nome `idade` ajuda quem escreve o programa, mas o processador só encontra dados por números. Sem entender essa numeração, não dá para explicar por que duas variáveis vizinhas ficam como ficam ou por que `&idade` mostra um número tão estranho.",
+ "termos": [
+  {
+   "termo": "byte",
+   "def": "a menor unidade da memória com número próprio"
+  },
+  {
+   "termo": "endereço",
+   "def": "número do primeiro byte ocupado por uma variável"
+  },
+  {
+   "termo": "`sizeof`",
+   "def": "quantidade de bytes que um tipo ou variável ocupa"
+  },
+  {
+   "termo": "alinhamento",
+   "def": "regra de colocar dados em endereços convenientes, que pode deixar folgas"
+  }
+ ],
+ "confira": [
+  {
+   "p": "Um `int` de 4 bytes começa no endereço 0x1000. Quais bytes ocupa e qual é o endereço dele?",
+   "r": "Ocupa de 0x1000 a 0x1003, e o endereço é 0x1000, o do primeiro byte."
+  },
+  {
+   "p": "Em `double v[3];`, se `&v[0]` vale 2000, quanto vale `&v[2]`?",
+   "r": "2016. O `double` ocupa 8 bytes: 2000 + 2 · 8."
+  },
+  {
+   "p": "Duas execuções do mesmo programa mostram valores diferentes para `&x`. Isso é erro?",
+   "r": "Não. O sistema escolhe onde pôr o programa a cada execução (ASLR), então não se conta com um endereço fixo."
+  }
  ]
 }

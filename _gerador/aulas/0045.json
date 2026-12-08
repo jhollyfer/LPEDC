@@ -126,5 +126,38 @@
   "Deitel e Deitel, *C: como programar*, 6. ed., cap. 7 (ponteiros em C).",
   "Backes, *Linguagem C: completa e descomplicada*, cap. 10 (ponteiros).",
   "Kernighan e Ritchie, *C: a linguagem de programação padrão ANSI*, cap. 5 (apontadores e vetores)."
+ ],
+ "problema": "Em vez de entregar uma cópia da chave de casa, você anota num papel \"chave na gaveta 12\". Quem lê o papel abre a gaveta e usa ou troca a chave original. No programa, `idade` guarda 30 e uma função precisa alterar essa mesma `idade`, não uma cópia. Se só vai o valor 30, a função não tem como saber onde está a original. É preciso guardar numa variável não o 30, mas o lugar onde o 30 mora, e saber quantos bytes ler de lá.",
+ "termos": [
+  {
+   "termo": "ponteiro (apontador)",
+   "def": "variável que guarda um endereço"
+  },
+  {
+   "termo": "`&`",
+   "def": "operador que devolve o endereço de uma variável"
+  },
+  {
+   "termo": "desreferência",
+   "def": "`*p` acessa o dado que está no endereço guardado em `p`"
+  },
+  {
+   "termo": "`NULL`",
+   "def": "valor que significa \"lugar nenhum\"; não pode ser desreferenciado"
+  }
+ ],
+ "confira": [
+  {
+   "p": "Qual o valor de `x` depois de `int x = 5; int *p = &x; *p = 8;`?",
+   "r": "8. `*p` é o próprio `x`, e a escrita altera a variável original."
+  },
+  {
+   "p": "Em `int *a, b;`, qual é o tipo de `b`?",
+   "r": "`int`. O `*` pertence só a `a`; para os dois serem ponteiros, é `int *a, *b;`."
+  },
+  {
+   "p": "O que há de errado em `int *p; *p = 3;`?",
+   "r": "`p` não foi inicializado e guarda lixo, então `*p = 3` escreve num lugar desconhecido (comportamento indefinido, provável `Segmentation fault`). É preciso apontar `p` para uma variável ou para um bloco do `malloc` antes."
+  }
  ]
 }

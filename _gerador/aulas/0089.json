@@ -140,5 +140,38 @@
   "Ziviani, *Projeto de algoritmos*, 3. ed., cap. 5 (pesquisa sequencial).",
   "Tenenbaum, Langsam e Augenstein, *Estruturas de dados usando C*, cap. 7 (busca).",
   "Feofiloff, *Algoritmos em linguagem C*, capítulo de busca em vetor."
+ ],
+ "problema": "Uma pessoa procura uma meia na gaveta bagunçada e vai tirando uma a uma. Se a gaveta tem 10 meias, tudo bem; se tem 10.000 e a meia não está lá, ela só descobre isso depois de olhar todas. No programa: procurando o 40 em `{12, 7, 40, 3}`, acha na 3ª posição. Procurando o 99, olha as 4 e só então responde que não existe.",
+ "termos": [
+  {
+   "termo": "busca sequencial (linear)",
+   "def": "compara a chave com cada posição, da primeira à última, até achar ou acabar"
+  },
+  {
+   "termo": "chave",
+   "def": "o valor que se procura"
+  },
+  {
+   "termo": "comparação",
+   "def": "a operação que se conta no custo de uma busca"
+  },
+  {
+   "termo": "melhor, médio e pior caso",
+   "def": "1 comparação, `(n + 1) / 2` e `n` comparações"
+  }
+ ],
+ "confira": [
+  {
+   "p": "Num vetor de 8 itens, quantas comparações faz a busca sequencial de uma chave ausente?",
+   "r": "8, todas as posições. A ausência é o pior caso."
+  },
+  {
+   "p": "Com a chave presente e todas as posições igualmente prováveis, quantas comparações em média num vetor de 9 itens?",
+   "r": "5, pela fórmula `(n + 1) / 2`."
+  },
+  {
+   "p": "Se o vetor está ordenado, a busca sequencial fica mais rápida no pior caso?",
+   "r": "Não: continua `O(n)`. A ordem só ajuda a busca binária, que faz `O(log n)`."
+  }
  ]
 }

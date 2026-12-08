@@ -140,5 +140,38 @@
   "Backes, *Linguagem C: completa e descomplicada*, cap. 6 (vetores e matrizes).",
   "Deitel e Deitel, *C: como programar*, 6. ed., cap. 6 (arrays multidimensionais).",
   "Kernighan e Ritchie, *C: a linguagem de programação padrão ANSI*, cap. 5 (vetores multidimensionais)."
+ ],
+ "problema": "Uma escola quer guardar as notas de 3 turmas com 4 alunos cada. Um vetor de 12 notas serve, mas achar \"o 2º aluno da turma 3\" exige a conta `(3 - 1) * 4 + (2 - 1)`, e errar essa conta troca o aluno de turma. Guardar em três vetores separados impede de percorrer todas as turmas num laço. Os dados têm duas direções, turma e aluno, e um vetor comum só tem uma.",
+ "termos": [
+  {
+   "termo": "matriz",
+   "def": "vetor de vetores; em `int m[L][C]` há `L` linhas de `C` itens"
+  },
+  {
+   "termo": "linha",
+   "def": "um dos vetores de dentro; escolhida pelo primeiro índice"
+  },
+  {
+   "termo": "coluna",
+   "def": "a posição dentro da linha; escolhida pelo segundo índice"
+  },
+  {
+   "termo": "diagonal principal",
+   "def": "as células `m[i][i]`"
+  }
+ ],
+ "confira": [
+  {
+   "p": "Com `int m[3][5];`, quantas células há e qual é o último índice válido?",
+   "r": "15 células, e o último é `m[2][4]`."
+  },
+  {
+   "p": "Quais células somam a diagonal principal de uma matriz 4 por 4?",
+   "r": "`m[0][0]`, `m[1][1]`, `m[2][2]` e `m[3][3]`: um só laço, com `m[i][i]`."
+  },
+  {
+   "p": "Em `int m[3][4]`, em que posição do bloco contínuo está `m[1][2]`?",
+   "r": "Na posição 6, pela fórmula `i × C + j`: 1 · 4 + 2."
+  }
  ]
 }

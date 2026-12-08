@@ -140,5 +140,38 @@
   "Feofiloff, *Algoritmos em linguagem C*, cap. 5 (recursão).",
   "Backes, *Linguagem C: completa e descomplicada*, cap. 9 (recursão).",
   "Ziviani, *Projeto de algoritmos*, 3. ed., cap. 2 (recursividade)."
+ ],
+ "problema": "Para saber o 30º termo de 1, 1, 2, 3, 5, ..., alguém pensa: \"é a soma do 29º com o 28º\". Para saber o 29º, ele precisa do 28º de novo, e o 28º também é pedido pelo 30º diretamente. O mesmo termo é recalculado várias vezes. Com poucos termos é só um incômodo, mas com 30 termos são quase 2,7 milhões de chamadas, para um valor que um caderno resolve com 30 somas.",
+ "termos": [
+  {
+   "termo": "Fibonacci",
+   "def": "sequência em que cada termo é a soma dos dois anteriores"
+  },
+  {
+   "termo": "Torre de Hanói",
+   "def": "problema de mover n discos entre três pinos, sempre um por vez e sem pôr disco maior sobre menor"
+  },
+  {
+   "termo": "MDC (máximo divisor comum)",
+   "def": "maior inteiro que divide os dois números; Euclides usa `mdc(a, b) = mdc(b, a % b)`"
+  },
+  {
+   "termo": "crescimento exponencial",
+   "def": "custo que multiplica por uma constante a cada unidade a mais em n"
+  }
+ ],
+ "confira": [
+  {
+   "p": "Quantos movimentos faz a Torre de Hanói com 5 discos?",
+   "r": "31. São `2ⁿ - 1` movimentos: 2⁵ - 1."
+  },
+  {
+   "p": "Como Euclides calcula `mdc(48, 18)`?",
+   "r": "6. Os passos: `mdc(48, 18)`, `mdc(18, 12)`, `mdc(12, 6)`, `mdc(6, 0)`, que devolve 6."
+  },
+  {
+   "p": "Com `fib(0) = 0` e `fib(1) = 1`, quantas chamadas faz `fib(3)`, contando a primeira?",
+   "r": "5. `fib(3)` chama `fib(2)` e `fib(1)`, e `fib(2)` chama `fib(1)` e `fib(0)`: 1 + 2 + 2 = 5."
+  }
  ]
 }

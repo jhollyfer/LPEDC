@@ -119,5 +119,38 @@
   "Deitel e Deitel, *C: como programar*, 6. ed., cap. 4 (estruturas de repetição).",
   "Backes, *Linguagem C: completa e descomplicada*, cap. 5 (comandos de repetição e aninhamento).",
   "Celes, Cerqueira e Rangel, *Introdução a estruturas de dados*, 2. ed., capítulo de controle de fluxo."
+ ],
+ "problema": "Uma escola tem 3 turmas com 4 alunos cada, e a secretaria quer listar nome por nome. Um laço só percorre as turmas ou os alunos, mas não os dois. Quem copia o trecho dos alunos três vezes, uma por turma, vai ter de copiar uma quarta quando a escola abrir outra turma. O que se quer é rodar os 4 alunos inteiros, do começo ao fim, para cada turma, sem copiar o código.",
+ "termos": [
+  {
+   "termo": "laço aninhado",
+   "def": "laço dentro do corpo de outro laço"
+  },
+  {
+   "termo": "laço externo",
+   "def": "o laço de fora; cada volta dele dispara o laço de dentro inteiro"
+  },
+  {
+   "termo": "laço interno",
+   "def": "o laço de dentro; recomeça do início a cada volta do externo"
+  },
+  {
+   "termo": "tempo quadrático",
+   "def": "custo `O(n²)`, típico de dois laços aninhados até n"
+  }
+ ],
+ "confira": [
+  {
+   "p": "Com `n = 5` e `m = 3`, quanto vale `cont` depois de `for (i = 0; i < n; i++) for (j = 0; j < m; j++) cont++;`?",
+   "r": "15. As voltas de dentro se multiplicam: 5 · 3."
+  },
+  {
+   "p": "E depois de `for (i = 0; i < 5; i++) for (j = 0; j < i; j++) cont++;`?",
+   "r": "10. Para `i` de 0 a 4, o de dentro faz 0, 1, 2, 3 e 4 voltas: n(n - 1)/2 = 5 · 4 / 2."
+  },
+  {
+   "p": "Dois laços aninhados até `n`, sem dependência entre eles. Se `n` dobra, o que acontece com o número de voltas?",
+   "r": "Quadruplica. Como o custo é `n²`, dobrar `n` dá `(2n)² = 4n²`."
+  }
  ]
 }

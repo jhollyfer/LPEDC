@@ -109,5 +109,38 @@
     }
    }
   }
+ ],
+ "problema": "Numa caça ao tesouro, cada pista diz onde está a próxima, e as pistas estão espalhadas pela cidade. Para chegar à 5ª, você passa pelas quatro primeiras. Em compensação, acrescentar uma pista nova só pede escrever na anterior onde está a nova, sem mexer nas outras. Um vetor de 100 itens precisaria deslocar todos para abrir um lugar no começo, e de 100 lugares reservados juntos. O que se quer é uma sequência que cresce e encolhe um item por vez, sem deslocar nada.",
+ "termos": [
+  {
+   "termo": "nó",
+   "def": "bloco que guarda um dado e o endereço do próximo nó"
+  },
+  {
+   "termo": "`prox`",
+   "def": "campo do nó que guarda o endereço do nó seguinte"
+  },
+  {
+   "termo": "cabeça (início)",
+   "def": "ponteiro para o primeiro nó; é a própria lista"
+  },
+  {
+   "termo": "lista encadeada (ligada)",
+   "def": "sequência de nós ligados por ponteiros; o último aponta para `NULL`"
+  }
+ ],
+ "confira": [
+  {
+   "p": "Na lista `3 → 5 → 9`, por quantos nós se passa para ler o 9?",
+   "r": "Por três, contando o 9. O acesso é sequencial: começa na cabeça e segue `prox`."
+  },
+  {
+   "p": "Quanto custa inserir no início e como?",
+   "r": "`O(1)`: `novo->prox = inicio; inicio = novo;`. Nenhum outro nó é tocado."
+  },
+  {
+   "p": "Por que a busca binária não serve numa lista encadeada ordenada?",
+   "r": "Porque não há acesso ao meio por índice. Chegar ao meio custa `O(n)` passos, e o ganho da busca binária desaparece."
+  }
  ]
 }

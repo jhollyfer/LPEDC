@@ -179,5 +179,38 @@
   "Deitel e Deitel, *C: como programar*, 6. ed., cap. 6 (arrays).",
   "Backes, *Linguagem C: completa e descomplicada*, cap. 6 (vetores e matrizes).",
   "Tenenbaum, Langsam e Augenstein, *Estruturas de dados usando C*, cap. 1 (vetores em C)."
+ ],
+ "problema": "Uma professora guarda a nota de 30 alunos em variáveis soltas, `nota1`, `nota2`, ..., `nota30`. Para somar, ela escreve 30 termos, e não consegue usar um laço, porque o laço não sabe \"ir para a variável seguinte\" pelo nome. Se a turma passa a ter 31 alunos, ela cria mais uma variável e reescreve a soma. Os dados são do mesmo tipo e tratados do mesmo jeito, mas cada um tem um nome diferente.",
+ "termos": [
+  {
+   "termo": "vetor (arranjo)",
+   "def": "conjunto de variáveis do mesmo tipo, lado a lado, com um nome só"
+  },
+  {
+   "termo": "índice",
+   "def": "número que escolhe um item do vetor; vai de 0 a n - 1"
+  },
+  {
+   "termo": "elemento",
+   "def": "cada item guardado no vetor"
+  },
+  {
+   "termo": "acesso direto",
+   "def": "ler o item `i` em `O(1)`, por conta de endereço"
+  }
+ ],
+ "confira": [
+  {
+   "p": "Com `int v[5];`, quais índices são válidos e o que ocorre com `v[5] = 1;`?",
+   "r": "Os de 0 a 4. `v[5] = 1;` compila, mas escreve fora do vetor: comportamento indefinido."
+  },
+  {
+   "p": "Como remover o item do índice 1 de `{10, 20, 30, 40}` mantendo a ordem, e quanto custa?",
+   "r": "Desloca o 30 e o 40 uma casa para a esquerda e diminui o tamanho. O custo é `O(n)`."
+  },
+  {
+   "p": "Se `&v[0]` é 1000 e o `int` tem 4 bytes, qual é `&v[2]`?",
+   "r": "1008. Cada item está 4 bytes depois do anterior: 1000 + 2 · 4."
+  }
  ]
 }

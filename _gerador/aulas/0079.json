@@ -149,5 +149,38 @@
   "Tenenbaum, Langsam e Augenstein, *Estruturas de dados usando C*, cap. 4 (filas e listas).",
   "Celes e Rangel, *Apostila de estruturas de dados* (PUC-Rio), cap. 10 (listas encadeadas).",
   "Feofiloff, *Algoritmos em linguagem C*, cap. 4 (listas encadeadas)."
+ ],
+ "problema": "Num trem, cada vagão sabe só qual é o seguinte. Um passageiro no vagão 5 quer voltar ao 4, e só consegue indo ao início e caminhando de novo. Para tirar um vagão do meio é preciso estar no vagão anterior, porque só ele sabe para onde apontar. Se cada vagão também souber quem vem antes, o passageiro anda nos dois sentidos, e o vagão a retirar sabe sozinho quem religar.",
+ "termos": [
+  {
+   "termo": "lista duplamente encadeada (ligada)",
+   "def": "lista em que cada nó tem `prox` e `ant`"
+  },
+  {
+   "termo": "`ant`",
+   "def": "campo do nó que guarda o endereço do nó anterior"
+  },
+  {
+   "termo": "extremos",
+   "def": "o primeiro e o último nó, guardados por ponteiros `inicio` e `fim`"
+  },
+  {
+   "termo": "percurso nos dois sentidos",
+   "def": "andar pelos `prox` para a frente e pelos `ant` para trás"
+  }
+ ],
+ "confira": [
+  {
+   "p": "Para remover um nó `p` do meio, quais duas atribuições religam os vizinhos?",
+   "r": "`p->ant->prox = p->prox;` e `p->prox->ant = p->ant;`. Depois, `free(p)`."
+  },
+  {
+   "p": "Buscar um valor numa lista dupla, com ponteiro para o fim, melhora o custo?",
+   "r": "Não. Continua `O(n)`: andar para os dois lados não cria atalho."
+  },
+  {
+   "p": "Em 64 bits, quanto ocupa um nó com um `int` e dois ponteiros?",
+   "r": "24 bytes: 4 do `int`, 4 de folga de alinhamento e 8 para cada ponteiro."
+  }
  ]
 }

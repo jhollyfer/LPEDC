@@ -129,5 +129,42 @@
   "Tenenbaum, Langsam e Augenstein, *Estruturas de dados usando C*, cap. 2 (a pilha).",
   "Celes e Rangel, *Apostila de estruturas de dados* (PUC-Rio), pilhas e filas.",
   "Laureano, *Estrutura de dados com algoritmos e C*, cap. 3 (pilha)."
+ ],
+ "problema": "Num monte de pratos, o último que você lava fica em cima e é o primeiro que alguém pega. Para pegar o do fundo, é preciso tirar todos os de cima. Um editor de texto que desfaz suas ações usa a mesma ordem: a última que você fez é a primeira desfeita. Se as ações ficassem numa lista da qual se pode tirar de qualquer lugar, nada garantiria essa ordem, e o desfazer poderia desfazer a ação errada.",
+ "termos": [
+  {
+   "termo": "pilha",
+   "def": "sequência que só insere e remove numa ponta, o topo"
+  },
+  {
+   "termo": "topo",
+   "def": "a ponta onde se insere e se remove"
+  },
+  {
+   "termo": "LIFO",
+   "def": "último a entrar, primeiro a sair"
+  },
+  {
+   "termo": "empilhar e desempilhar (push e pop)",
+   "def": "inserir e remover no topo"
+  },
+  {
+   "termo": "underflow",
+   "def": "tentar desempilhar de uma pilha vazia"
+  }
+ ],
+ "confira": [
+  {
+   "p": "Empilha-se 1, 2 e 3, e desempilha-se duas vezes. O que sai e o que fica?",
+   "r": "Saem 3 e depois 2; fica o 1."
+  },
+  {
+   "p": "Como se chama desempilhar de uma pilha vazia?",
+   "r": "*Underflow*. O contrário, empilhar numa pilha cheia, é *overflow*, e só existe na versão em vetor."
+  },
+  {
+   "p": "Empilha-se `'a'`, `'b'` e `'c'` e desempilha-se tudo. Em que ordem saem?",
+   "r": "`c`, `b`, `a`: a ordem inversa da entrada."
+  }
  ]
 }

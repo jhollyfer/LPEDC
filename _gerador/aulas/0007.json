@@ -108,5 +108,39 @@
   "Deitel e Deitel, *C: como programar*, 6. ed., cap. 2 (aritmética em C e precedência).",
   "Backes, *Linguagem C: completa e descomplicada*, cap. 3 (operadores).",
   "Feofiloff, *Algoritmos em linguagem C*, apêndice C (números inteiros)."
+ ],
+ "problema": "Uma escola tem 25 alunos e monta equipes de 4. O programa calcula `double equipes = 25 / 4;` e mostra 6.0, quando o professor esperava 6.25. Não aparece nenhum aviso. A conta `25 / 4` acontece entre dois `int` e já entrega 6, sem a parte fracionária, antes de o valor chegar à variável `double`. O tipo de quem recebe o resultado não entra na conta.",
+ "termos": [
+  {
+   "termo": "divisão inteira",
+   "def": "divisão entre dois inteiros, que descarta a parte fracionária do resultado",
+   "evite": "arredondamento"
+  },
+  {
+   "termo": "resto (módulo)",
+   "def": "o que sobra da divisão inteira, calculado com `%`"
+  },
+  {
+   "termo": "precedência",
+   "def": "a ordem em que os operadores agem numa expressão sem parênteses"
+  },
+  {
+   "termo": "associatividade",
+   "def": "a direção, da esquerda para a direita, em que operadores de mesmo nível agem"
+  }
+ ],
+ "confira": [
+  {
+   "p": "Com `int a = 17, b = 5;`, quanto valem `a / b`, `a % b` e `a / (double) b`?",
+   "r": "Valem 3, 2 e 3.4. O `(double)` torna um dos lados real, e então a divisão é real."
+  },
+  {
+   "p": "Quanto valem `-9 / 4` e `-9 % 4`?",
+   "r": "`-9 / 4` vale -2 e `-9 % 4` vale -1. A divisão corta em direção ao zero e o resto leva o sinal do dividendo. Confere: `(-2) * 4 + (-1) == -9`."
+  },
+  {
+   "p": "Qual o valor de `20 - 6 / 4 * 2`?",
+   "r": "18. Primeiro `6 / 4` dá 1 (divisão inteira), depois `1 * 2` dá 2, e só então `20 - 2`."
+  }
  ]
 }

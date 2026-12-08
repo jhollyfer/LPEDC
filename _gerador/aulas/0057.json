@@ -124,5 +124,42 @@
   "Deitel e Deitel, *C: como programar*, 6. ed., cap. 12 (alocação dinâmica e vazamento).",
   "Kernighan e Ritchie, *C: a linguagem de programação padrão ANSI*, seção 8.7 (um alocador de memória).",
   "Google, *AddressSanitizer* (documentação do projeto sanitizers)."
+ ],
+ "problema": "Um programa de agenda pede um bloco de memória para cada contato, mas, ao apagar um contato, esquece de devolver o bloco. Com 10 contatos nada acontece. Num laço de 1 milhão de voltas, esquecendo 100 bytes em cada, o programa fica com cerca de 100 MB que nunca voltam, até a memória acabar. Em outro dia, ele devolve o bloco e lê o contato mesmo assim: aparece o nome certo, por sorte, e ele conclui que está tudo bem. Nenhum aviso de compilação, nos dois casos.",
+ "termos": [
+  {
+   "termo": "vazamento",
+   "def": "bloco que nunca é devolvido ao heap e fica perdido até o programa terminar"
+  },
+  {
+   "termo": "ponteiro solto (pendente)",
+   "def": "ponteiro que ainda guarda o endereço de um bloco já devolvido"
+  },
+  {
+   "termo": "free duplo",
+   "def": "chamar `free` duas vezes no mesmo bloco"
+  },
+  {
+   "termo": "estouro",
+   "def": "acessar fora dos limites do bloco"
+  },
+  {
+   "termo": "comportamento indefinido",
+   "def": "o padrão não define o que acontece; pode até dar a saída certa"
+  }
+ ],
+ "confira": [
+  {
+   "p": "Em `int *p = malloc(3 * sizeof(int)); p[3] = 1;`, qual o erro?",
+   "r": "Estouro: o bloco tem os índices 0, 1 e 2. `p[3]` escreve depois do fim, o que pode estragar o bloco vizinho."
+  },
+  {
+   "p": "O que há de errado em `char *s = malloc(8); s = malloc(16);`?",
+   "r": "Vazamento. O endereço do primeiro bloco foi sobrescrito sem `free`, e ninguém mais consegue devolvê-lo."
+  },
+  {
+   "p": "Depois de `free(p)`, `printf(\"%d\", *p)` imprime o valor antigo. Isso prova que o código está correto?",
+   "r": "Não. Ler depois do `free` é comportamento indefinido; o valor antigo pode ter ficado por sorte, e o erro aparece em outra execução."
+  }
  ]
 }

@@ -149,5 +149,38 @@
   "Tenenbaum, Langsam e Augenstein, *Estruturas de dados usando C*, cap. 4 (filas e listas).",
   "Celes e Rangel, *Apostila de estruturas de dados* (PUC-Rio), cap. 10 (listas encadeadas).",
   "Cormen et al., *Algoritmos: teoria e prática*, 4. ed., cap. 10 (lista duplamente ligada circular com sentinela)."
+ ],
+ "problema": "Num rodízio de 4 pessoas lavando a louça, depois da quarta volta a vez da primeira. Se a lista termina em \"ninguém\" (`NULL`), alguém precisa dizer \"volte ao começo\" a cada rodada. Pior: um programa que percorre a lista até achar `NULL` para no fim da última pessoa e não sabe voltar. Para um rodízio sem fim, a cadeia deveria se fechar em anel.",
+ "termos": [
+  {
+   "termo": "lista circular",
+   "def": "lista encadeada em que o último nó aponta para o primeiro"
+  },
+  {
+   "termo": "anel",
+   "def": "a cadeia fechada, sem nó que aponte para `NULL`"
+  },
+  {
+   "termo": "condição de parada",
+   "def": "voltar ao nó de onde o percurso saiu, no lugar de chegar a `NULL`"
+  },
+  {
+   "termo": "cortar o anel",
+   "def": "fazer `ultimo->prox = NULL` antes de liberar a lista"
+  }
+ ],
+ "confira": [
+  {
+   "p": "Numa lista circular de um nó só, para onde aponta `prox`?",
+   "r": "Para o próprio nó."
+  },
+  {
+   "p": "Num percurso com `p = inicio; do { ...; p = p->prox; } while (p != inicio);`, por que `do-while`?",
+   "r": "Porque `p == inicio` já na primeira vez. Com `while`, a condição seria falsa de cara e o laço não rodaria nenhuma volta."
+  },
+  {
+   "p": "Antes de liberar uma lista circular inteira, o que fazer primeiro?",
+   "r": "Cortar o anel com `ultimo->prox = NULL`. Sem isso, o percurso volta ao primeiro nó, que já foi liberado."
+  }
  ]
 }

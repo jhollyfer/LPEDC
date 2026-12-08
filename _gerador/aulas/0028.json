@@ -80,5 +80,42 @@
   "Deitel e Deitel, *C: como programar*, 6. ed., cap. 5 (funções).",
   "Backes, *Linguagem C: completa e descomplicada*, cap. 9 (funções).",
   "Kernighan e Ritchie, *C: a linguagem de programação padrão ANSI*, cap. 4 (funções e estrutura de programas)."
+ ],
+ "problema": "Uma loja calcula o preço com 10% de desconto em três pontos do programa: no caixa, na nota e no relatório. Cada ponto tem sua cópia da mesma conta. Quando o desconto passa para 15%, o programador corrige duas cópias e esquece a terceira: para um produto de 100, o caixa cobra 85 e a nota diz 90. O mesmo cálculo repetido em vários lugares obriga a lembrar de todos, e basta esquecer um.",
+ "termos": [
+  {
+   "termo": "função",
+   "def": "bloco de código com nome, que recebe dados, faz uma tarefa e pode devolver um resultado"
+  },
+  {
+   "termo": "parâmetro",
+   "def": "variável da definição que recebe o dado enviado na chamada"
+  },
+  {
+   "termo": "`return`",
+   "def": "comando que encerra a função e devolve um valor a quem chamou"
+  },
+  {
+   "termo": "protótipo",
+   "def": "declaração do nome, dos tipos dos parâmetros e do retorno, antes da definição"
+  },
+  {
+   "termo": "procedimento",
+   "def": "sub-rotina `void`, que não devolve valor"
+  }
+ ],
+ "confira": [
+  {
+   "p": "Em `int f(int x) { if (x > 0) return 1; return 2; }`, quanto vale `f(0)`?",
+   "r": "2. O `if` falha e o primeiro `return` alcançado é o segundo."
+  },
+  {
+   "p": "`soma` está definida depois do `main`, sem protótipo, e o `main` a chama. O que acontece com o gcc 14?",
+   "r": "Erro de compilação (`implicit declaration`): quando chega à chamada, o compilador ainda não conhece a função. A solução é um protótipo antes do `main`, como `int soma(int, int);`."
+  },
+  {
+   "p": "`void imprimir(int n)` pode ser usada em `int y = imprimir(3);`?",
+   "r": "Não. Uma função `void` não devolve valor, então não há nada para guardar em `y`, e o código não compila."
+  }
  ]
 }

@@ -113,5 +113,39 @@
   "Deitel e Deitel, *C: como programar*, 6. ed., cap. 3 (repetição controlada por contador e por sentinela).",
   "Backes, *Linguagem C: completa e descomplicada*, cap. 5 (comandos de repetição).",
   "Celes, Cerqueira e Rangel, *Introdução a estruturas de dados*, 2. ed., capítulo de controle de fluxo."
+ ],
+ "problema": "Um professor quer a menor temperatura de uma semana e lê as medidas uma a uma, guardando a menor em `menor`. Ele começa com `menor = 0` e as medidas são 3, 8 e 1 graus. O programa responde 0, um valor que nem estava na lista. Em outro programa, ele quer o produto de 4 notas e começa a variável em 0: o resultado sai 0 sempre. Nos dois casos o laço estava certo; o valor com que a variável começou estragou a resposta.",
+ "termos": [
+  {
+   "termo": "contador",
+   "def": "variável que conta quantas vezes algo aconteceu; começa em 0"
+  },
+  {
+   "termo": "acumulador",
+   "def": "variável que junta resultados parciais; começa em 0 na soma e em 1 no produto"
+  },
+  {
+   "termo": "flag",
+   "def": "variável 0 ou 1 que lembra se um fato aconteceu pelo menos uma vez",
+   "evite": "bandeira"
+  },
+  {
+   "termo": "sentinela",
+   "def": "valor especial que marca o fim dos dados e não é dado"
+  }
+ ],
+ "confira": [
+  {
+   "p": "Qual o valor inicial do acumulador para o produto dos itens de `{2, 3, 4}`, e quanto dá?",
+   "r": "Começa em 1 e dá 24. Começando em 0, o produto seria 0 de qualquer jeito."
+  },
+  {
+   "p": "Maior valor de `{-5, -2, -9}` com `maior = 0` no início: o que o programa devolve? Como corrigir?",
+   "r": "Devolve 0, que não está no vetor. Corrija começando com o primeiro item: `maior = v[0]`, e então o resultado é -2."
+  },
+  {
+   "p": "Soma de números lidos até aparecer -1 (sentinela). Para a entrada 4 7 -1, quanto vale a soma?",
+   "r": "11. O laço testa o valor antes de somar, então o -1 não entra na soma."
+  }
  ]
 }

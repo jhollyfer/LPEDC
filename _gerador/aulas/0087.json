@@ -116,5 +116,38 @@
   "Celes e Rangel, *Apostila de estruturas de dados* (PUC-Rio), filas e deque.",
   "Tenenbaum, Langsam e Augenstein, *Estruturas de dados usando C*, cap. 4 (filas e listas).",
   "Cormen et al., *Algoritmos: teoria e prática*, 4. ed., cap. 10 (pilhas, filas e o exercício do deque)."
+ ],
+ "problema": "Uma fila de atendimento comum aceita entrada só no fim e saída só no início. Um paciente de urgência precisa entrar na frente, e um que desiste no fim da fila precisa sair por trás. Nem a fila nem a pilha deixam entrar e sair pelas duas pontas, e o programador acaba deslocando itens para forçar, gastando tempo. O que se quer é uma sequência com as duas pontas abertas.",
+ "termos": [
+  {
+   "termo": "deque (fila dupla)",
+   "def": "sequência que insere e retira nas duas pontas"
+  },
+  {
+   "termo": "extremidades",
+   "def": "a frente e o fundo, onde as operações acontecem"
+  },
+  {
+   "termo": "aritmética modular",
+   "def": "uso de `%` para os índices darem a volta"
+  },
+  {
+   "termo": "vetor circular",
+   "def": "vetor tratado como anel, com `inicio` e `n`"
+  }
+ ],
+ "confira": [
+  {
+   "p": "Como usar um deque como pilha?",
+   "r": "Insere e retira sempre pelo mesmo lado, por exemplo pelo fundo."
+  },
+  {
+   "p": "Num deque em vetor circular com `CAP = 8` e `inicio = 0`, qual a posição ao inserir na frente?",
+   "r": "`(0 - 1 + 8) % 8 = 7`. O `+ CAP` evita índice negativo em C."
+  },
+  {
+   "p": "Como usar um deque como fila?",
+   "r": "Insere no fundo e retira na frente."
+  }
  ]
 }

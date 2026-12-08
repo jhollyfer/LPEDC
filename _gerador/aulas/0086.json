@@ -112,5 +112,38 @@
   "Celes e Rangel, *Apostila de estruturas de dados* (PUC-Rio), pilhas e filas.",
   "Deitel e Deitel, *C: como programar*, 6. ed., cap. 12 (estruturas de dados: filas).",
   "Tenenbaum, Langsam e Augenstein, *Estruturas de dados usando C*, cap. 4 (filas e listas)."
+ ],
+ "problema": "Uma fila em lista encadeada guarda só o ponteiro do início. Para inserir um cliente novo no fim, o programa percorre todos os nós até o último. Com 10 clientes são 10 passos; com 100.000, são 100.000 para cada cliente que chega. Retirar do início é rápido, mas inserir no fim é lento. Uma fila usada o dia todo não pode gastar tanto só para saber onde está o último.",
+ "termos": [
+  {
+   "termo": "fila encadeada",
+   "def": "fila montada sobre uma lista encadeada"
+  },
+  {
+   "termo": "`inicio`",
+   "def": "ponteiro para o próximo a sair"
+  },
+  {
+   "termo": "`fim`",
+   "def": "ponteiro para o último que entrou"
+  },
+  {
+   "termo": "FIFO",
+   "def": "primeiro a entrar, primeiro a sair"
+  }
+ ],
+ "confira": [
+  {
+   "p": "Ao inserir o primeiro item numa fila vazia, o que se atualiza?",
+   "r": "O `inicio` e o `fim`: os dois passam a apontar para o nó novo."
+  },
+  {
+   "p": "Ao retirar o último item, o que mais se atualiza além do `inicio`?",
+   "r": "O `fim`, que vira `NULL`. Esquecer isso deixa um ponteiro para memória liberada."
+  },
+  {
+   "p": "Qual o custo de inserir com o ponteiro `fim`, e sem ele?",
+   "r": "`O(1)` com ele, e `O(n)` sem ele, porque é preciso andar até o último nó."
+  }
  ]
 }

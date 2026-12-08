@@ -151,5 +151,38 @@
   "Backes, *Linguagem C: completa e descomplicada*, cap. 13 (ponteiro para função).",
   "Deitel e Deitel, *C: como programar*, 6. ed., cap. 7 (ponteiros para funções).",
   "Celes e Rangel, *Apostila de estruturas de dados* (PUC-Rio), ponteiros e ordenação genérica."
+ ],
+ "problema": "Um programa ordena uma lista de forma crescente ou decrescente, conforme o usuário escolhe. Sem um jeito de passar a regra de comparação, o programador escreve duas cópias inteiras da ordenação, uma para cada regra. Se achar um erro numa delas, precisa lembrar de corrigir a outra. A regra de comparação também é código, e o que se quer é entregá-la à ordenação como se entrega um número.",
+ "termos": [
+  {
+   "termo": "ponteiro para função",
+   "def": "variável que guarda o endereço do código de uma função"
+  },
+  {
+   "termo": "assinatura",
+   "def": "tipos dos parâmetros e do retorno; faz parte do tipo do ponteiro"
+  },
+  {
+   "termo": "chamada indireta",
+   "def": "chamar a função pelo endereço guardado, em vez de pelo nome"
+  },
+  {
+   "termo": "função de comparação",
+   "def": "função passada para que outra função decida a ordem"
+  }
+ ],
+ "confira": [
+  {
+   "p": "Com `int dobro(int n)` e `int (*f)(int) = dobro;`, quanto vale `f(4)`?",
+   "r": "8. `f` aponta para `dobro`, e chamar por `f` é o mesmo que chamar `dobro`."
+  },
+  {
+   "p": "Qual a diferença entre `int *g(int)` e `int (*g)(int)`?",
+   "r": "O primeiro é uma função que devolve `int *`. O segundo é um ponteiro para função que recebe `int` e devolve `int`. Os parênteses mudam o significado."
+  },
+  {
+   "p": "Posso atribuir `double raiz(double)` a `int (*f)(int)`?",
+   "r": "Não. A assinatura é diferente, então os tipos são incompatíveis, e chamar por esse ponteiro seria comportamento indefinido."
+  }
  ]
 }

@@ -129,5 +129,38 @@
   "Feofiloff, *Algoritmos em linguagem C*, ap. F (alocação dinâmica de memória).",
   "Kernighan e Ritchie, *C: a linguagem de programação padrão ANSI*, seção 8.7 (um alocador de memória).",
   "Deitel e Deitel, *C: como programar*, 6. ed., cap. 12 (alocação dinâmica)."
+ ],
+ "problema": "Uma turma abre inscrições sem saber quantos alunos virão. Com `int notas[30]`, se vierem 12 alunos sobram 18 lugares, e se vierem 45 faltam 15. Pior: a variável local some quando a função que a criou termina, então um vetor criado numa função não serve para a outra. Falta pedir memória durante a execução, no tamanho certo, e mantê-la até que o programa diga que não precisa mais.",
+ "termos": [
+  {
+   "termo": "heap",
+   "def": "região da memória onde os blocos pedidos em execução ficam até serem devolvidos"
+  },
+  {
+   "termo": "`malloc`",
+   "def": "reserva um bloco com o número de bytes pedido e devolve o endereço, ou `NULL`"
+  },
+  {
+   "termo": "`free`",
+   "def": "devolve um bloco ao heap"
+  },
+  {
+   "termo": "`calloc`",
+   "def": "como o `malloc`, mas entrega o bloco zerado"
+  }
+ ],
+ "confira": [
+  {
+   "p": "Como pedir espaço para 10 `int`?",
+   "r": "`malloc(10 * sizeof(int))`. O `malloc` conta em bytes, então multiplica-se pelo tamanho do tipo."
+  },
+  {
+   "p": "Depois de `int *v = malloc(5 * sizeof(int));`, o `printf(\"%d\", v[0])` imprime 0?",
+   "r": "Não há garantia. O bloco vem com lixo; para vir zerado, use `calloc`."
+  },
+  {
+   "p": "O que há de errado em `free(p); free(p);`?",
+   "r": "É um free duplo, comportamento indefinido. Depois do primeiro `free`, faça `p = NULL;`, porque `free(NULL)` não faz nada."
+  }
  ]
 }

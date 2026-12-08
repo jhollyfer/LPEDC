@@ -173,5 +173,38 @@
   "Backes, *Linguagem C: completa e descomplicada*, cap. 9 (funções, pilha e recursão).",
   "Deitel e Deitel, *C: como programar*, 6. ed., cap. 5 (pilha de chamadas e registros de ativação).",
   "Celes, Cerqueira e Rangel, *Introdução a estruturas de dados*, 2. ed., capítulo de funções (pilha de execução)."
+ ],
+ "problema": "Um cozinheiro faz o bolo e, no meio, precisa preparar a calda por outra receita. Ele deixa a receita do bolo aberta na página 2, separa as medidas e vai para a da calda. Terminada a calda, volta à página 2 com tudo como estava. Se fizesse a calda no mesmo lugar, as medidas se misturariam. Um programa em que `f` chama `g` precisa guardar onde `f` parou e os valores locais dela, e devolver tudo na volta, sempre começando pela última chamada.",
+ "termos": [
+  {
+   "termo": "quadro (registro de ativação)",
+   "def": "bloco da pilha com parâmetros, variáveis locais e ponto de retorno de uma chamada"
+  },
+  {
+   "termo": "pilha de chamadas",
+   "def": "região da memória onde os quadros das funções em andamento são empilhados"
+  },
+  {
+   "termo": "LIFO",
+   "def": "último a entrar, primeiro a sair"
+  },
+  {
+   "termo": "estouro de pilha (*stack overflow*)",
+   "def": "acabar o espaço da pilha, em geral por recursão sem parada"
+  }
+ ],
+ "confira": [
+  {
+   "p": "`main` chama `a`, que chama `b`, que chama `c`. Quantos quadros existem enquanto `c` roda e qual sai primeiro?",
+   "r": "Quatro: `main`, `a`, `b` e `c`. O de `c` sai primeiro, porque é o último empilhado."
+  },
+  {
+   "p": "O que há de errado em `int *f(void) { int x = 5; return &x; }`?",
+   "r": "Devolve o endereço de uma variável local. O quadro de `f` sai da pilha no `return`, e a memória de `x` pode ser reaproveitada."
+  },
+  {
+   "p": "O que acontece ao chamar `r(0)` em `void r(int n) { r(n + 1); }`?",
+   "r": "Cada chamada empilha um quadro novo e nada manda parar. A pilha acaba e o programa termina com `Segmentation fault` (estouro de pilha)."
+  }
  ]
 }

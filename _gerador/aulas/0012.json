@@ -102,5 +102,40 @@
   "Deitel e Deitel, *C: como programar*, 6. ed., cap. 2 (operadores de igualdade e relacionais).",
   "Kernighan e Ritchie, *C: a linguagem de programação padrão ANSI*, cap. 2 (operadores relacionais e lógicos).",
   "Backes, *Linguagem C: completa e descomplicada*, cap. 3 (operadores)."
+ ],
+ "problema": "Um portão de parque só deve abrir para quem tem 12 anos ou mais. A programadora escreve `if (idade = 12)` e testa com uma criança de 5 anos: o portão abre. Além disso, a idade da criança passa a valer 12. O C não reclamou, porque aceitou a linha como uma atribuição e usou o valor atribuído, 12, como condição. Como 12 é diferente de 0, o teste deu verdadeiro.",
+ "termos": [
+  {
+   "termo": "operador relacional",
+   "def": "operador que compara dois valores e produz 0 ou 1: `<`, `<=`, `>`, `>=`, `==`, `!=`"
+  },
+  {
+   "termo": "verdadeiro e falso em C",
+   "def": "falso é o valor 0; qualquer outro valor conta como verdadeiro"
+  },
+  {
+   "termo": "atribuição",
+   "def": "`=` guarda um valor numa variável",
+   "evite": "comparação"
+  },
+  {
+   "termo": "igualdade",
+   "def": "`==` testa se dois valores são iguais",
+   "evite": "atribuição"
+  }
+ ],
+ "confira": [
+  {
+   "p": "Com `int a = 2, b = 5;`, o que `printf(\"%d\", a < b < 1);` imprime?",
+   "r": "Imprime 0. O C lê `(a < b) < 1`: `2 < 5` vale 1, e `1 < 1` vale 0."
+  },
+  {
+   "p": "O corpo de `if (-3)` executa?",
+   "r": "Executa. Só o 0 é falso; -3 conta como verdadeiro."
+  },
+  {
+   "p": "Com `int x = 3;`, quanto vale `(x > 1) + (x > 2) + (x > 3)`?",
+   "r": "2. Cada comparação vale 0 ou 1: 1 + 1 + 0."
+  }
  ]
 }

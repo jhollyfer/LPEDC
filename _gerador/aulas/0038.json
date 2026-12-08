@@ -141,5 +141,38 @@
   "Deitel e Deitel, *C: como programar*, 6. ed., cap. 6 (passando arrays para funções).",
   "Backes, *Linguagem C: completa e descomplicada*, cap. 9 (passagem de vetores para funções).",
   "Kernighan e Ritchie, *C: a linguagem de programação padrão ANSI*, cap. 5 (apontadores e vetores)."
+ ],
+ "problema": "Uma pasta de 1 milhão de fichas é emprestada a um colega para corrigir erros. Se ele recebe uma fotocópia de tudo, gasta uma montanha de papel e as correções não voltam à pasta original. O que funciona é dar a ele o lugar da prateleira onde a pasta está, para que trabalhe nas fichas de verdade. Um programa que copiasse 1 milhão de `int` a cada chamada seria lento, e `zerar(v)` zeraria só a cópia.",
+ "termos": [
+  {
+   "termo": "vetor como parâmetro",
+   "def": "a função recebe o endereço do primeiro item, não os itens"
+  },
+  {
+   "termo": "`const`",
+   "def": "marca que a função só lê o vetor e não pode alterá-lo"
+  },
+  {
+   "termo": "tamanho `n` separado",
+   "def": "a função não sabe o tamanho do vetor; ele vai em outro parâmetro"
+  },
+  {
+   "termo": "decaimento para ponteiro",
+   "def": "o nome do vetor, em uma chamada, vira o endereço do primeiro item"
+  }
+ ],
+ "confira": [
+  {
+   "p": "Com `void f(int v[], int n) { v[0] = 7; }` e `int a[3] = {1, 2, 3}; f(a, 3);`, quanto vale `a[0]`?",
+   "r": "7. A função escreve nas mesmas gavetas do vetor de quem chamou."
+  },
+  {
+   "p": "Dentro de `void f(int v[])`, chamada com `int a[10]`, quanto vale `sizeof(v)`?",
+   "r": "8, em 64 bits: o tamanho de um endereço. Não é 40, o tamanho do vetor."
+  },
+  {
+   "p": "`void f(int x) { x = 9; }` chamada com `f(a[1])` altera `a[1]`?",
+   "r": "Não. Um item sozinho vai por valor, como qualquer `int`."
+  }
  ]
 }
