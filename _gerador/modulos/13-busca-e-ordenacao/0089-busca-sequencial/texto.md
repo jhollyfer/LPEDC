@@ -111,3 +111,29 @@ O laço faz duas perguntas por volta. `i < n?` protege o vetor e `v[i] == x?`
 é a busca. O caminho dá três voltas antes de sair pelo Sim:
 
 {{fluxograma}}
+
+{{confira}}
+
+1. No vetor `{5, 9, 5, 2}`, a busca sequencial procura `x = 5`. Qual índice ela devolve e quantas comparações faz?
+
+<details><summary>Resposta</summary>
+
+Devolve 0, com 1 comparação. A função para no primeiro elemento igual e nunca olha o segundo 5.
+
+</details>
+
+2. Num vetor de 1000 elementos sem o valor procurado, quantas comparações a busca faz? E se o vetor dobrar para 2000?
+
+<details><summary>Resposta</summary>
+
+Faz 1000 comparações, e com 2000 elementos faz 2000. Para dizer "não tem" é preciso olhar todos, e por isso o custo é O(n).
+
+</details>
+
+3. Num laço `for`, o `return -1;` foi escrito logo depois do `if (v[i] == x) return i;`, ainda dentro do laço. O que a função devolve para `v = {3, 8, 1}` e `x = 8`?
+
+<details><summary>Resposta</summary>
+
+Devolve -1, embora o 8 esteja na posição 1. Na primeira volta o 3 não é o 8, e o `return -1` encerra a função antes de olhar o resto.
+
+</details>

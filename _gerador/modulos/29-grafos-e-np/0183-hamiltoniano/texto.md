@@ -116,3 +116,29 @@ O fluxograma mostra uma chamada de `hamilton(pos)`. O trabalho está no laço qu
 vizinho e na linha que desfaz a escolha:
 
 {{fluxograma}}
+
+{{confira}}
+
+1. Um grafo tem 8 vértices e todo vértice tem grau pelo menos 4. Ele tem ciclo hamiltoniano?
+
+<details><summary>Resposta</summary>
+
+Tem. Pela condição de Dirac, `V = 8 ≥ 3` e todo grau é maior ou igual a `V/2 = 4`. A condição é só suficiente: sem ela, nada se conclui.
+
+</details>
+
+2. Um vértice central ligado a 3 folhas tem ciclo hamiltoniano?
+
+<details><summary>Resposta</summary>
+
+Não. Cada folha tem grau 1, e num ciclo todo vértice precisa de duas arestas, uma para entrar e outra para sair.
+
+</details>
+
+3. Com 10 vértices e `rota[0]` fixa, quantas ordens o backtracking testa no pior caso?
+
+<details><summary>Resposta</summary>
+
+São 362 880, que é 9! (`(V - 1)!`). Fixar o primeiro vértice divide o trabalho por `V`, e o backtracking poda ordens que não têm vias.
+
+</details>

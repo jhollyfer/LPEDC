@@ -136,3 +136,29 @@ O fluxograma segue o cancelamento das 9h00. A Ana fica sem horário. Como a fila
 o Diego assume o horário e sai da fila:
 
 {{fluxograma}}
+
+{{confira}}
+
+1. Qual estrutura da agenda responde "qual a próxima consulta depois das 8h45", e por que a hash não serve?
+
+<details><summary>Resposta</summary>
+
+A rubro-negra, com o teto de 845 e o sucessor se o horário estiver vago. A hash espalha as chaves de propósito, então perde a ordem e não sabe qual horário vem depois de outro.
+
+</details>
+
+2. Por que uma estrutura guarda o CPF, e não um ponteiro, para se referir à outra?
+
+<details><summary>Resposta</summary>
+
+Porque cada estrutura mexe nos próprios nós: a rotação troca quem é filho de quem e a sondagem pode mover o paciente. Um ponteiro para dentro da outra poderia ficar apontando para o lugar errado. A chave sempre acha o dado.
+
+</details>
+
+3. Uma paciente desmarca e ninguém espera por aquele horário. O que muda na árvore e na hash?
+
+<details><summary>Resposta</summary>
+
+Na árvore, o nó fica com `cpf = 0`, marcando o horário vago, porque ela não tem remoção. Na hash, o horário da paciente é apagado. Se só uma delas mudar, as duas passam a discordar.
+
+</details>

@@ -171,3 +171,29 @@ entra no laço, `maior` fica em -1 e ela devolve 0. Em `casa`, os filhos
 respondem 1, 2 e 0, e a função devolve 2 + 1 = 3:
 
 {{fluxograma}}
+
+{{confira}}
+
+1. A raiz `A` tem filhos `B`, `C` e `D`. `C` tem o filho `E`, e `E` tem o filho `F`. Qual a altura da árvore, qual a profundidade de `F` e quantas são as folhas?
+
+<details><summary>Resposta</summary>
+
+A altura é 3 e a profundidade de `F` também é 3, pelo caminho `A`, `C`, `E`, `F`. As folhas são `B`, `D` e `F`, ou seja, 3.
+
+</details>
+
+2. Qual é a altura da árvore vazia e a de uma árvore com só a raiz, contando arestas?
+
+<details><summary>Resposta</summary>
+
+A vazia vale -1 e a de um nó só vale 0. A altura de um nó é 1 mais a maior altura dos filhos, e sem filhos o caminho mais longo tem 0 arestas.
+
+</details>
+
+3. Uma árvore tem raiz, um filho e um neto, todos com `malloc`. Em que ordem se dá `free`, e o que quebra se a raiz for liberada primeiro?
+
+<details><summary>Resposta</summary>
+
+Libera-se o neto, depois o filho e por último a raiz. Se a raiz sai primeiro, o endereço do filho se perde (vazamento) ou é lido de memória já devolvida.
+
+</details>

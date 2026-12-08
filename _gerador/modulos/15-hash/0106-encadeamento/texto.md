@@ -142,3 +142,29 @@ No fluxograma da busca, o hash leva ao balde e o resto é o laço de lista. O
 0, que está vazio, e sai pelo Não:
 
 {{fluxograma}}
+
+{{confira}}
+
+1. Com `m = 5` e `h(k) = k % 5`, insira 12, 7 e 22 no início da lista de cada balde. Como fica o balde 2 e quantas comparações custa buscar o 12?
+
+<details><summary>Resposta</summary>
+
+O balde 2 fica `22 → 7 → 12`, porque cada inserção vai ao início. Buscar o 12 faz 3 comparações.
+
+</details>
+
+2. Uma tabela com encadeamento guarda 50 itens em 20 baldes. Qual o fator de carga e o que ele diz?
+
+<details><summary>Resposta</summary>
+
+α = 50 / 20 = 2,5. Em média cada lista tem 2,5 nós, e a busca custa cerca de 1 + α passos. A tabela funciona, só fica mais lenta.
+
+</details>
+
+3. A função hash devolve sempre 0 para 1000 itens. Quantas comparações a busca faz no pior caso?
+
+<details><summary>Resposta</summary>
+
+Até 1000, porque todos estão na mesma lista. A estrutura é a mesma, mas a busca volta a ser O(n).
+
+</details>

@@ -153,3 +153,29 @@ sucesso. Se nenhuma das duas vale, a busca anda uma vaga. O 1104 é achado na
 6. O 303 para na 7, que está livre:
 
 {{fluxograma}}
+
+{{confira}}
+
+1. Com `m = 10` e sondagem linear, insira 15, 25 e 35. Em que posições ficam e quantas sondagens custa buscar o 35?
+
+<details><summary>Resposta</summary>
+
+Ficam nas posições 5, 6 e 7, e buscar o 35 custa 3 sondagens. Todas as chaves começam na posição 5.
+
+</details>
+
+2. Na tabela do exercício anterior, o 25 é removido e a posição 6 volta a `LIVRE`. O que acontece na busca do 35?
+
+<details><summary>Resposta</summary>
+
+A busca vê a posição 6 livre e conclui que o 35 não está, embora ele esteja na 7. Com a lápide (`REMOVIDA`), a busca passa pela posição 6 e acha o 35.
+
+</details>
+
+3. Uma tabela de 20 posições guarda 16 itens com endereçamento aberto. O que fazer?
+
+<details><summary>Resposta</summary>
+
+α = 16 / 20 = 0,8, acima dos 70% a 75% recomendados. Crie uma tabela maior e reinsira tudo, porque o agrupamento primário piora rápido.
+
+</details>

@@ -158,3 +158,29 @@ tem fator +1. Por isso são duas rotações:
 | 25 | 20 (fb -2; filho 40 com +1) | direita-esquerda | direita no 40, esquerda no 20 | 30 |
 
 Sem a AVL, a sequência daria uma BST de altura 4.
+
+{{confira}}
+
+1. Numa AVL vazia, insira 5, 10 e 15. Qual rotação acontece e quem fica na raiz?
+
+<details><summary>Resposta</summary>
+
+Rotação à esquerda no 5, caso direita-direita (fator -2, filho com -1). O 10 sobe para a raiz, com o 5 à esquerda e o 15 à direita.
+
+</details>
+
+2. Numa AVL vazia, insira 30, 10 e 20. Que caso é esse e como fica a árvore?
+
+<details><summary>Resposta</summary>
+
+É o caso esquerda-direita (o 30 tem fator +2 e o filho 10 tem -1). Gira-se à esquerda no 10 e depois à direita no 30, e o 20 vira a raiz, com 10 e 30 de filhos.
+
+</details>
+
+3. Mil pedidos chegam em ordem crescente. Qual a altura da BST comum e qual o limite da AVL?
+
+<details><summary>Resposta</summary>
+
+A BST comum tem altura 999. A AVL não passa de cerca de 1,44 · log₂ 1000, uns 14, e por isso a busca continua O(log n).
+
+</details>

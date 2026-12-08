@@ -166,3 +166,29 @@ O conserto de três inserções. "Pai" e "avô" são os de `z` no início da lin
 
 São duas rotações no 25, uma no 45 e nenhuma no 20 e no 40. A altura negra só cresce quando o
 caso 1 chega à raiz: a árvore cresce **por cima**.
+
+{{confira}}
+
+1. Numa rubro-negra clássica, você insere 10, 20 e 30 nessa ordem. Como fica a árvore?
+
+<details><summary>Resposta</summary>
+
+O 20 vira a raiz, preto, com o 10 e o 30 vermelhos. Ao inserir o 30, o pai (20) é vermelho e o tio é `T.nil`, que é preto, com `z` em linha. É o caso 3: pinta o 20 de preto, o 10 de vermelho e gira à esquerda no 10.
+
+</details>
+
+2. Uma árvore rubro-negra tem 7 nós. Qual o limite superior da altura?
+
+<details><summary>Resposta</summary>
+
+A altura é no máximo 6, porque `h ≤ 2 log₂(n + 1)` e `2 · log₂ 8 = 6`.
+
+</details>
+
+3. No caso 1 (tio vermelho), por que o laço continua depois de recolorir?
+
+<details><summary>Resposta</summary>
+
+Porque o avô virou vermelho e pode ter um pai vermelho, o que quebraria a propriedade 4. Então `z` passa a ser o avô e o conserto repete lá em cima, sem rotação.
+
+</details>

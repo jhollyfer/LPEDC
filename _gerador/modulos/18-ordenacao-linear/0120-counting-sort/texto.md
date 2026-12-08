@@ -132,3 +132,29 @@ o contador da nota:
 | 0 | A3 | c[3] = 5 | saida[4] | 0 1 3 4 7 |
 
 No fim, cada `c[x]` aponta para o **começo** do bloco de `x`.
+
+{{confira}}
+
+1. O counting sort recebe as notas `{2, 0, 2, 1}`, com `k = 3`. Quanto vale `c` depois da contagem e depois da acumulação?
+
+<details><summary>Resposta</summary>
+
+Depois da contagem, `c = {1, 1, 2}`. Depois da acumulação, `c = {1, 2, 4}`.
+
+</details>
+
+2. Por que o counting sort é ruim para 1000 chaves inteiras entre 0 e 1 bilhão?
+
+<details><summary>Resposta</summary>
+
+O vetor `c` teria 1 bilhão de contadores (4 GB), e o custo Θ(n + k) seria dominado pelo `k`. Ele só serve para chaves num intervalo curto.
+
+</details>
+
+3. O terceiro laço passa pela entrada da frente para trás. Para `{A2, B2}`, em que ordem saem os dois?
+
+<details><summary>Resposta</summary>
+
+Saem `B2, A2`, invertidos. Com `c[2] = 2`, o `A` pega a vaga 1 e o `B` pega a vaga 0. Por isso o laço vai de trás para a frente.
+
+</details>

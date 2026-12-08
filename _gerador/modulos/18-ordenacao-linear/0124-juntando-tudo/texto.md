@@ -159,3 +159,29 @@ O radix levou menos de um terço do tempo do `qsort`. Os quatro primeiros do dia
 de valor. Isso mostra que a segunda ordenação manteve a ordem deixada pela primeira.
 
 {{fluxograma}}
+
+{{confira}}
+
+1. O sistema ordena 1 milhão de alunos pela nota, inteira de 0 a 10. Qual método serve melhor e qual o custo?
+
+<details><summary>Resposta</summary>
+
+O counting sort, com `k = 11` contadores e custo Θ(n + 11), linear. A chave é um inteiro num intervalo pequeno.
+
+</details>
+
+2. Você precisa ordenar por turma e, dentro de cada turma, por nome, com um método estável por passada. Em que ordem faz as passadas?
+
+<details><summary>Resposta</summary>
+
+Primeiro por nome, depois por turma. A estabilidade da passada por turma mantém a ordem de nomes dentro de cada turma.
+
+</details>
+
+3. Como testar uma ordenação nova, escrita à mão, sem confiar só em olhar a saída?
+
+<details><summary>Resposta</summary>
+
+Ordene uma cópia dos dados com o `qsort` e a outra com o seu método, e compare posição por posição. Se alguma for diferente, o erro está no seu código.
+
+</details>

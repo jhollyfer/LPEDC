@@ -152,3 +152,29 @@ O fluxograma mostra o verificador, que custa O(tamanho da fórmula). A força br
 verificador até 2ⁿ vezes:
 
 {{fluxograma}}
+
+{{confira}}
+
+1. Na fórmula `(x1 ou x2) e (não x1 ou não x2)`, a atribuição `x1 = verdadeiro` e `x2 = verdadeiro` a satisfaz?
+
+<details><summary>Resposta</summary>
+
+Não. A primeira cláusula fica verdadeira, mas a segunda tem `não x1` e `não x2` ambos falsos. Uma única cláusula falsa derruba a fórmula. A atribuição `x1 = verdadeiro` e `x2 = falso` satisfaz as duas.
+
+</details>
+
+2. Com 20 variáveis, quantas atribuições a força bruta testa no pior caso?
+
+<details><summary>Resposta</summary>
+
+Testa 2²⁰ = 1 048 576. Cada variável dobra o número de atribuições, e a máscara conta de 0 a 2²⁰ - 1.
+
+</details>
+
+3. O ciclo hamiltoniano está em NP. Qual é o certificado e o que o verificador confere?
+
+<details><summary>Resposta</summary>
+
+O certificado é a rota, uma sequência com os V vértices. O verificador confere que cada vértice aparece uma vez, que vértices vizinhos na rota têm aresta e que o último se liga ao primeiro. Isso é polinomial, na ordem de V passos com a matriz de adjacência.
+
+</details>

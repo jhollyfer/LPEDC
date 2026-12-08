@@ -53,7 +53,7 @@ outros arquivos usam matriz e são completos.
 ---
 
 > [!NOTE]
-> Cada assunto tem três partes: **Conceito** (a explicação), **Exemplo** (um programa que compila sozinho: rode e compare com a saída no fim do código) e **Exercícios** (cada um é um arquivo em `material/` com o esqueleto e o espaço para a resposta; resoluções em `_respostas/16-grafos/`).
+> Cada assunto tem estas partes: **Conceito** (a explicação), **Exemplo** (um programa que compila sozinho: rode e compare com a saída no fim do código), **Confira** (perguntas para aplicar a ideia num caso novo, com a resposta escondida) e **Exercícios** (cada um é um arquivo em `material/` com o esqueleto e o espaço para a resposta; resoluções em `_respostas/16-grafos/`).
 
 ## 0109 · Grafos
 
@@ -183,6 +183,32 @@ Mais exemplos para rodar:
 
 - [`A217.c`](material/A217.c): Quilômetros na matriz e a vila isolada
 - [`A218.c`](material/A218.c): Quem segue quem: lista de adjacência
+
+### Confira
+
+1. Num grafo não dirigido com 4 vértices e as arestas 0-1, 1-2 e 1-3, qual o grau de cada vértice e quanto vale a soma dos graus?
+
+<details><summary>Resposta</summary>
+
+Os graus são 1, 3, 1 e 1, e a soma é 6, o dobro das 3 arestas. A matriz fica simétrica.
+
+</details>
+
+2. Um grafo tem 6 vértices e 7 arestas. Quanto vale a soma dos graus?
+
+<details><summary>Resposta</summary>
+
+Vale 14. Cada aresta soma 1 no grau de cada ponta, então o total é sempre `2E`.
+
+</details>
+
+3. Um grafo tem 50.000 vértices e 100.000 arestas. Matriz ou lista de adjacência?
+
+<details><summary>Resposta</summary>
+
+Lista. A matriz teria 2,5 bilhões de casas (uns 10 GB de `int`), quase todas zero, e a lista ocupa O(V + E), uns 150 mil elementos.
+
+</details>
 
 ### Exercícios
 
@@ -436,6 +462,32 @@ Mais exemplos para rodar:
 - [`A219.c`](material/A219.c): As ondas da BFS e quem fica de fora
 - [`A220.c`](material/A220.c): O robô no galpão: BFS numa grade
 
+### Confira
+
+1. Grafo com as arestas 0-1, 0-2, 1-3, 2-3 e 3-4. Qual a `dist` de cada vértice na BFS a partir do 0, e o caminho até o 4?
+
+<details><summary>Resposta</summary>
+
+As distâncias são 0, 1, 1, 2 e 3. O caminho é `0, 1, 3, 4`, porque o 1 sai da fila antes do 2 e descobre o 3 primeiro (`pai[3] = 1`).
+
+</details>
+
+2. Entre A e B há uma rua de 10 minutos. Também há A-C com 1 minuto e C-B com 1 minuto. O que a BFS devolve e qual o caminho mínimo?
+
+<details><summary>Resposta</summary>
+
+A BFS devolve a rua direta `A, B` (1 aresta, 10 minutos). O mínimo é `A, C, B`, com 2 minutos. Com pesos diferentes, use o Dijkstra.
+
+</details>
+
+3. No grafo do primeiro exercício, o vértice só é marcado ao sair da fila. Quantas vezes o 3 entra na fila?
+
+<details><summary>Resposta</summary>
+
+Entra 2 vezes. Quando o 1 sai, o 3 ainda não está marcado e entra. Quando o 2 sai, o 3 ainda não foi retirado e entra de novo.
+
+</details>
+
 ### Exercícios
 
 **Exercício E655** · ★☆☆
@@ -641,6 +693,32 @@ Mais exemplos para rodar:
 
 - [`A221.c`](material/A221.c): Cabos do escritório: arestas de árvore e de retorno
 - [`A222.c`](material/A222.c): A pilha que a recursão escondia
+
+### Confira
+
+1. No grafo 0-1, 0-2, 1-3 e 2-3, a DFS a partir do 0 visita os vizinhos em ordem crescente. Qual a ordem da visita, e qual a da BFS?
+
+<details><summary>Resposta</summary>
+
+A DFS visita `0, 1, 3, 2` e a BFS visita `0, 1, 2, 3`. A DFS desce de 1 até 3 e só depois volta para o 2.
+
+</details>
+
+2. Num triângulo A-B-C, a DFS recursiva roda sem o vetor `visitado[]`. O que acontece?
+
+<details><summary>Resposta</summary>
+
+A recursão nunca para: A chama B, B chama C, C chama A de novo. A pilha de chamadas estoura.
+
+</details>
+
+3. As tarefas são A→B, A→C, B→D e C→D. Dê uma ordenação topológica.
+
+<details><summary>Resposta</summary>
+
+`A, B, C, D` serve, e `A, C, B, D` também. Toda seta vai da esquerda para a direita, e o D só vem depois de B e de C.
+
+</details>
 
 ### Exercícios
 
@@ -870,6 +948,32 @@ Mais exemplos para rodar:
 
 - [`A223.c`](material/A223.c): O entregador que para quando chega
 - [`A224.c`](material/A224.c): Passagens de ônibus e a cidade sem rota
+
+### Confira
+
+1. Casa-A custa 2, Casa-B custa 7, A-B custa 3 e B-C custa 1. Qual a `dist` final de A, B e C a partir de Casa?
+
+<details><summary>Resposta</summary>
+
+Vale 2, 5 e 6. A rota até B passa pelo A (2 + 3 = 5, menor que 7), e a rota até C passa pelo B.
+
+</details>
+
+2. Num grafo dirigido, S→A pesa 2, S→B pesa 3, A→C pesa 1 e B→A pesa -2. O que o Dijkstra devolve para C e qual o valor real?
+
+<details><summary>Resposta</summary>
+
+Devolve 3, mas o caminho `S, B, A, C` custa 2. A aresta negativa chega depois de o A ter sido fixado, e o resultado sai errado, sem aviso.
+
+</details>
+
+3. Com 1000 vértices e matriz de pesos, quantas operações, aproximadamente, faz o Dijkstra? E com lista e heap, se `E` é 3000?
+
+<details><summary>Resposta</summary>
+
+Com matriz é O(V²), cerca de 1 milhão. Com lista e heap é O((V + E) log V), cerca de 4000 · 10 = 40 mil.
+
+</details>
 
 ### Exercícios
 
@@ -1150,6 +1254,32 @@ Mais exemplos para rodar:
 
 - [`A225.c`](material/A225.c): Mudanças: BFS ou Dijkstra, destino por destino
 - [`A226.c`](material/A226.c): Fibra óptica pelo menor custo: o algoritmo de Prim
+
+### Confira
+
+1. Que algoritmo responde cada pedido: (a) rota com menos trechos, (b) rota com menos quilômetros, (c) ligar 8 cidades com o mínimo de cabo?
+
+<details><summary>Resposta</summary>
+
+(a) BFS, porque todo trecho conta igual. (b) Dijkstra, que soma pesos. (c) Prim, que acha a árvore geradora mínima.
+
+</details>
+
+2. O triângulo tem A-B = 2, B-C = 2 e A-C = 3. Qual a soma das arestas escolhidas pelo Dijkstra a partir de A e pelo Prim a partir de A?
+
+<details><summary>Resposta</summary>
+
+O Dijkstra usa A-B e A-C (soma 5), porque `dist[C] = 3` é menor que 2 + 2. O Prim usa A-B e B-C (soma 4), porque só compara o custo da aresta.
+
+</details>
+
+3. Um trecho custa R$ 0 e a matriz usa `0` como "sem aresta". O que acontece?
+
+<details><summary>Resposta</summary>
+
+O algoritmo trata o trecho como inexistente e pode dizer que o destino é inalcançável. Use `-1` como marca de "sem aresta".
+
+</details>
 
 ### Exercícios
 

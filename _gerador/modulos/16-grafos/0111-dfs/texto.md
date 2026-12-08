@@ -108,3 +108,29 @@ Cada chamada só verifica se tem vizinho novo. Se tem, desce. Se não tem, volta
 Sede, Lago, Ponte, Gruta, Topo, Bica. O A221 conta ciclos e o A222 usa pilha explícita:
 
 {{fluxograma}}
+
+{{confira}}
+
+1. No grafo 0-1, 0-2, 1-3 e 2-3, a DFS a partir do 0 visita os vizinhos em ordem crescente. Qual a ordem da visita, e qual a da BFS?
+
+<details><summary>Resposta</summary>
+
+A DFS visita `0, 1, 3, 2` e a BFS visita `0, 1, 2, 3`. A DFS desce de 1 até 3 e só depois volta para o 2.
+
+</details>
+
+2. Num triângulo A-B-C, a DFS recursiva roda sem o vetor `visitado[]`. O que acontece?
+
+<details><summary>Resposta</summary>
+
+A recursão nunca para: A chama B, B chama C, C chama A de novo. A pilha de chamadas estoura.
+
+</details>
+
+3. As tarefas são A→B, A→C, B→D e C→D. Dê uma ordenação topológica.
+
+<details><summary>Resposta</summary>
+
+`A, B, C, D` serve, e `A, C, B, D` também. Toda seta vai da esquerda para a direita, e o D só vem depois de B e de C.
+
+</details>

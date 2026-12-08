@@ -157,3 +157,29 @@ A ordem de chegada entra como desempate na `compara`. Por isso o caminho
 termina no `qsort`:
 
 {{fluxograma}}
+
+{{confira}}
+
+1. Por que `return *(const double *) a - *(const double *) b;` não serve como comparação do `qsort` para `double`?
+
+<details><summary>Resposta</summary>
+
+Porque o `int` devolvido trunca a diferença: 0,5 - 0,2 = 0,3 vira 0, e a função diz que os dois empatam. Escreva `return (x > y) - (x < y);`.
+
+</details>
+
+2. Como é a chamada do `qsort` para `char nomes[20][30]`, com a função `cmp` que usa `strcmp`?
+
+<details><summary>Resposta</summary>
+
+É `qsort(nomes, 20, sizeof nomes[0], cmp);`, com `sizeof nomes[0]` valendo 30. A `cmp` converte os dois ponteiros para `const char *` e devolve `strcmp(a, b)`.
+
+</details>
+
+3. São 20 pedidos quase em ordem de horário, e a ordem de chegada deve ser mantida entre os iguais. Qual método da tabela serve melhor?
+
+<details><summary>Resposta</summary>
+
+O insertion sort. Ele é estável, faz perto de `n - 1` comparações em vetor quase ordenado e usa O(1) de memória extra.
+
+</details>

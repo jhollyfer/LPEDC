@@ -110,3 +110,29 @@ int main(void) {
 No fluxograma, a pergunta real é sobre 4294967295:
 
 {{fluxograma}}
+
+{{confira}}
+
+1. Com `unsigned a = 5, b = 7;`, quanto vale `a - b`?
+
+<details><summary>Resposta</summary>
+
+Vale 4294967294. A conta sem sinal é feita módulo 2³², e `5 - 7` é `-2`, que vira `4294967296 - 2`. Isso é definido pela norma.
+
+</details>
+
+2. Com `unsigned char x = 250;`, quanto vale `x + 10` e quanto fica em `x` depois de `x = x + 10;`?
+
+<details><summary>Resposta</summary>
+
+A soma vale 260, porque o `x` vira `int` antes da conta. Guardar em `x` corta o excesso e sobra 4 (260 - 256).
+
+</details>
+
+3. A expressão `-1 < 1u` é verdadeira ou falsa?
+
+<details><summary>Resposta</summary>
+
+É falsa, vale 0. O `1u` é `unsigned`, então o `-1` vira 4294967295 antes da comparação, e esse valor não é menor que 1.
+
+</details>

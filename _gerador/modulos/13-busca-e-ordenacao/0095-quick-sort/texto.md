@@ -153,3 +153,29 @@ São seis comparações. Depois vêm `[12 7]` (1), `[35 29 51 48]` (3) e `[35 29
 O pivô fica fora das duas chamadas, e por isso o problema sempre diminui:
 
 {{fluxograma}}
+
+{{confira}}
+
+1. Com pivô no último elemento, a separação de Lomuto rearranja `{9, 3, 7, 5}`. Como fica o vetor e que posição `j` ela devolve?
+
+<details><summary>Resposta</summary>
+
+Fica `{3, 5, 7, 9}` e devolve `j = 1`. Só o 3 é menor ou igual ao pivô 5. Ele vai para a frente, e o pivô troca com o 9 e cai na posição 1.
+
+</details>
+
+2. O quick sort com pivô no fim recebe `{1, 2, 3, 4, 5}`. Que caso é esse e quantas comparações as separações fazem?
+
+<details><summary>Resposta</summary>
+
+É o pior caso, O(n²). Cada pivô é o maior do pedaço, um lado fica vazio, e as comparações são 4 + 3 + 2 + 1 = 10.
+
+</details>
+
+3. O quick sort ordena `{2a, 2b, 1}` com pivô no fim. Em que ordem ficam os dois 2?
+
+<details><summary>Resposta</summary>
+
+Ficam `2b` antes de `2a`. O 1 é o pivô e, na troca final, vai para a posição 0, e o `2a` vai parar no fim. O quick sort é instável.
+
+</details>

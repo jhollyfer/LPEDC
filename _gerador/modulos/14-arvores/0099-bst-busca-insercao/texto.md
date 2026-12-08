@@ -133,3 +133,29 @@ Cada volta faz no máximo duas perguntas e desce um nível. O caminho verde é a
 busca do 60:
 
 {{fluxograma}}
+
+{{confira}}
+
+1. Insira 15, 8, 20 e 12, nessa ordem, numa BST vazia. Onde o 12 entra e quantas comparações a descida faz?
+
+<details><summary>Resposta</summary>
+
+O 12 entra como filho direito do 8. Ele é comparado com o 15 (menor, vai à esquerda) e com o 8 (maior, vai à direita) e cai num `NULL`: 2 comparações.
+
+</details>
+
+2. Inserir 1, 2, 3 e 4 nessa ordem numa BST. Qual a altura e quantas comparações custa buscar o 4?
+
+<details><summary>Resposta</summary>
+
+A altura é 3, porque a árvore vira uma lista, e a busca do 4 faz 4 comparações. A forma da BST depende da ordem de chegada das chaves.
+
+</details>
+
+3. Na BST do primeiro exercício, qual o sucessor do 8 e como achá-lo?
+
+<details><summary>Resposta</summary>
+
+É o 12. O sucessor é o menor da subárvore direita: desce-se uma vez à direita e depois à esquerda até não dar mais.
+
+</details>

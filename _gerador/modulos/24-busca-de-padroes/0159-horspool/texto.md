@@ -156,3 +156,29 @@ Foram 10 comparações, e a força bruta faz 19. No fluxograma, o quanto o `i`
 avança vem da tabela, pela última letra da janela:
 
 {{fluxograma}}
+
+{{confira}}
+
+1. Monte a tabela de saltos do Horspool para `"ABACA"`. Quanto salta o `A`, o `B`, o `C` e o `Z`?
+
+<details><summary>Resposta</summary>
+
+`A` salta 2, `B` salta 3, `C` salta 1 e `Z` salta 5. Com `m = 5`, o salto é `m - 1 - j` da ocorrência mais à direita, sem contar a última letra. O `A` vale 2 porque a posição 2 sobrescreve a posição 0, e o último `A` fica de fora.
+
+</details>
+
+2. Procure `"ABC"` em `"XXABC"`. Em que alinhamentos o padrão é testado?
+
+<details><summary>Resposta</summary>
+
+Nos alinhamentos 0 e 2. No 0, a janela é `XXA`, o `A` falha contra o `C` e salta 2, porque `salto['A'] = 3 - 1 - 0 = 2`. No 2 a janela é `ABC` e a ocorrência é achada.
+
+</details>
+
+3. Num texto comum, o Horspool é mais rápido com padrão de 3 letras ou de 30? Por quê?
+
+<details><summary>Resposta</summary>
+
+Com 30 letras. A maioria das letras do texto não está no padrão e salta perto de `m`, então a busca olha mais ou menos `n / m` letras. Quanto maior o `m`, menos letras ela olha.
+
+</details>

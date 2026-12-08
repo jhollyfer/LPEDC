@@ -142,3 +142,29 @@ O laço faz três perguntas por volta. Cada volta mexe em `ini` **ou** em `fim`,
 nunca nos dois:
 
 {{fluxograma}}
+
+{{confira}}
+
+1. Num vetor ordenado de 1000 elementos, quantas voltas a busca binária faz no máximo?
+
+<details><summary>Resposta</summary>
+
+Faz no máximo 10 voltas, porque ⌊log₂ 1000⌋ + 1 = 9 + 1. Cada volta descarta metade do que sobrou.
+
+</details>
+
+2. Em `v = {10, 20, 30, 40, 50, 60, 70}`, a busca binária procura `x = 60`. Que valores de `meio` ela visita?
+
+<details><summary>Resposta</summary>
+
+Visita o índice 3 (valor 40) e depois o 5 (valor 60), e devolve 5 em 2 voltas. Como 40 < 60, `ini` vai para 4 e o novo meio é 4 + (6 - 4) / 2 = 5.
+
+</details>
+
+3. Você roda a busca binária de `x = 1` em `{9, 3, 7, 1, 5}`, que não está ordenado. O que ela devolve?
+
+<details><summary>Resposta</summary>
+
+Devolve -1, embora o 1 esteja no vetor. O meio é o 7, que é maior que 1, e a busca descarta a direita, onde o 1 está. Num vetor desordenado a resposta sai errada, sem aviso.
+
+</details>

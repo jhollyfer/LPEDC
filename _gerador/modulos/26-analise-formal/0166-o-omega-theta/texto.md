@@ -167,3 +167,29 @@ A função `n0_teto` empurra o `n₀` para depois de cada falha. Com `c = 1000`,
 teto linear vale até 329 e depois falha para sempre:
 
 {{fluxograma}}
+
+{{confira}}
+
+1. Mostre que `f(n) = 2n + 5` é O(n) dando `c` e `n₀`.
+
+<details><summary>Resposta</summary>
+
+Serve `c = 3` e `n₀ = 5`. A desigualdade `2n + 5 ≤ 3n` vira `n ≥ 5`, e vale para todo `n ≥ 5`. Qualquer par maior também serve.
+
+</details>
+
+2. `n²` é O(n)? Justifique.
+
+<details><summary>Resposta</summary>
+
+Não. Para `n² ≤ c · n` é preciso `n ≤ c`. Seja qual for o `c` proposto, qualquer `n > c` quebra a desigualdade, então nenhum par `c`, `n₀` serve.
+
+</details>
+
+3. O melhor caso da busca sequencial faz 1 comparação, para qualquer `n`. Esse custo é Ω(n)?
+
+<details><summary>Resposta</summary>
+
+Não, ele é Θ(1). Um custo constante 1 não fica acima de `c · n` para `n` grande, porque `c · n` cresce sem parar. A notação descreve o caso que você escolheu.
+
+</details>

@@ -132,3 +132,29 @@ O laço de dentro (`j`) faz uma passada. O de fora repete enquanto a bandeira
 indicar troca:
 
 {{fluxograma}}
+
+{{confira}}
+
+1. Quantas inversões tem `{3, 1, 2}`, e quantas trocas o bubble sort faz nele?
+
+<details><summary>Resposta</summary>
+
+Tem 2 inversões, os pares (3, 1) e (3, 2), e o bubble sort faz 2 trocas. Cada troca de vizinhos desfaz exatamente uma inversão.
+
+</details>
+
+2. O vetor `{1, 2, 3, 4, 5}` já está em ordem. Com a bandeira `trocou`, quantas comparações o bubble sort faz?
+
+<details><summary>Resposta</summary>
+
+Faz 4 comparações. A primeira passada não troca nada, a bandeira continua `false` e o laço para.
+
+</details>
+
+3. Em `{2, 3, 4, 1}`, quantas passadas o bubble sort precisa para colocar o 1 na frente?
+
+<details><summary>Resposta</summary>
+
+Precisa de 3 passadas. O 1 só anda uma casa para a esquerda por passada, enquanto os maiores sobem de uma vez.
+
+</details>

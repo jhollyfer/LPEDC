@@ -62,7 +62,7 @@ Com a mesma semente, a saída é sempre a mesma.
 ---
 
 > [!NOTE]
-> Cada assunto tem três partes: **Conceito** (a explicação), **Exemplo** (um programa que compila sozinho: rode e compare com a saída no fim do código) e **Exercícios** (cada um é um arquivo em `material/` com o esqueleto e o espaço para a resposta; resoluções em `_respostas/25-estruturas-extras/`).
+> Cada assunto tem estas partes: **Conceito** (a explicação), **Exemplo** (um programa que compila sozinho: rode e compare com a saída no fim do código), **Confira** (perguntas para aplicar a ideia num caso novo, com a resposta escondida) e **Exercícios** (cada um é um arquivo em `material/` com o esqueleto e o espaço para a resposta; resoluções em `_respostas/25-estruturas-extras/`).
 
 ## 0162 · Matriz esparsa
 
@@ -234,6 +234,32 @@ Mais exemplos para rodar:
 
 - [`A323.c`](material/A323.c): As entregas em triplas
 - [`A324.c`](material/A324.c): O total de cada pedido
+
+### Confira
+
+1. Uma matriz `int` de 10 000 × 10 000 tem só 50 000 valores diferentes de zero. Quantos bytes ocupa cheia e quantos ocupam as células da lista por linha (16 bytes cada)?
+
+<details><summary>Resposta</summary>
+
+Cheia, ocupa 400 000 000 bytes (400 MB). As células ocupam 800 000 bytes (50 000 × 16), mais o vetor de 10 000 ponteiros. A lista por linha compensa muito aqui.
+
+</details>
+
+2. A linha 2 tem células nas colunas 1 e 4. O que `esp_define(m, 2, 1, 0)` faz?
+
+<details><summary>Resposta</summary>
+
+Remove a célula da coluna 1, que é a primeira da lista. Como `ant` é `NULL`, o código faz `m->linha[2] = p->prox`, libera a célula e diminui `nao_zeros`. A linha fica só com a coluna 4.
+
+</details>
+
+3. Uma matriz 100 × 100 tem 3 000 valores diferentes de zero. A lista por linha economiza memória?
+
+<details><summary>Resposta</summary>
+
+Não. A matriz cheia ocupa 40 000 bytes (10 000 × 4) e as células ocupam 48 000 bytes (3 000 × 16). A lista só ganha quando menos de 1/4 das posições têm valor.
+
+</details>
 
 ### Exercícios
 
@@ -489,6 +515,32 @@ Mais exemplos para rodar:
 
 - [`A325.c`](material/A325.c): A moeda decide os andares
 - [`A326.c`](material/A326.c): A agenda do barbeiro
+
+### Confira
+
+1. Na skip list do exemplo (andares: 5 e 18 em 1, 12 e 40 em 2, 23 e 56 em 3, 31 e 47 em 1), por onde passa a busca do km 31?
+
+<details><summary>Resposta</summary>
+
+Ela olha 4 nós. No andar 2, avança até o 23 e vê o 56, que passou. No andar 1, vê o 40, que passou. No andar 0, vê o 31 e para, e o próximo do 23 é a chave procurada.
+
+</details>
+
+2. Com `SKIP_MAX` igual a 12, o nó ocupa 104 bytes. Quanto ocupa, com o vetor flexível, um nó de 2 andares (em 64 bits)?
+
+<details><summary>Resposta</summary>
+
+Ocupa 24 bytes: 8 dos dois `int` (`chave` e `andares`) mais 2 ponteiros de 8 bytes. O `malloc` pede só `sizeof(NoSkip) + 2 * sizeof(NoSkip *)`.
+
+</details>
+
+3. Por que o custo da skip list é O(log n) esperado, e não garantido no pior caso?
+
+<details><summary>Resposta</summary>
+
+Porque os andares vêm da moeda. Numa sequência de azar, todos os nós podem ficar só no andar 0, e a busca vira O(n). Isso é muito improvável, e na média dos sorteios o custo é O(log n).
+
+</details>
 
 ### Exercícios
 
@@ -751,6 +803,32 @@ Mais exemplos para rodar:
 - [`A327.c`](material/A327.c): A gaveta de temperos num vetor
 - [`A328.c`](material/A328.c): Quando mover para a frente atrapalha
 
+### Confira
+
+1. A lista é `A B C D E` e a busca por `D` usa mover para a frente. Qual o custo e como fica a lista?
+
+<details><summary>Resposta</summary>
+
+O custo é 4 comparações e a lista fica `D A B C E`. O `D` é achado na quarta posição e religado no início.
+
+</details>
+
+2. A lista é `A B C D` e a busca por `C` usa transposição. Como fica a lista?
+
+<details><summary>Resposta</summary>
+
+Fica `A C B D`. O `C` troca de lugar com o vizinho da frente, o `B`, e anda uma casa só. A busca custou 3 comparações.
+
+</details>
+
+3. Por que mover para a frente combina mais com lista encadeada do que com vetor?
+
+<details><summary>Resposta</summary>
+
+Na lista, tirar o nó e pô-lo no início são três atribuições de ponteiro. No vetor, levar o décimo item para a frente obriga a copiar os nove anteriores uma casa para trás.
+
+</details>
+
 ### Exercícios
 
 **Exercício E979** · ★☆☆
@@ -992,6 +1070,32 @@ Mais exemplos para rodar:
 
 - [`A329.c`](material/A329.c): Quando a lista MTF ganha
 - [`A330.c`](material/A330.c): Um concorrente novo na bancada
+
+### Confira
+
+1. Uma BST recebe as chaves 1 a 7 em ordem crescente. Quantas comparações custa buscar o 7?
+
+<details><summary>Resposta</summary>
+
+Custa 7. Cada chave nova vai para a direita da anterior, e a árvore vira uma lista de altura 7. Na AVL as rotações mantêm a altura em 3.
+
+</details>
+
+2. Você quer incluir um quinto concorrente na bancada. O que muda no programa que mede?
+
+<details><summary>Resposta</summary>
+
+Só o vetor `CONCORRENTES`: entra mais uma struct `Estrutura` com os ponteiros das operações, e `NUM_CONCORRENTES` aumenta em 1. A função `mede` chama `e->busca`, sem saber o que há do outro lado.
+
+</details>
+
+3. A chamada `e->busca(d, chave, &custo)` tem um custo extra de tempo. Por que ele não aparece na contagem de comparações?
+
+<details><summary>Resposta</summary>
+
+Porque o contador só soma as chaves comparadas. O salto da chamada indireta, que lê o ponteiro para descobrir a função, só aparece num cronômetro como `clock()`.
+
+</details>
 
 ### Exercícios
 

@@ -64,7 +64,7 @@ gcc ~/LPEDC/material/A197.c ~/LPEDC/material/0099-bst.c -o ~/LPEDC/material/A197
 ---
 
 > [!NOTE]
-> Cada assunto tem três partes: **Conceito** (a explicação), **Exemplo** (um programa que compila sozinho: rode e compare com a saída no fim do código) e **Exercícios** (cada um é um arquivo em `material/` com o esqueleto e o espaço para a resposta; resoluções em `_respostas/14-arvores/`).
+> Cada assunto tem estas partes: **Conceito** (a explicação), **Exemplo** (um programa que compila sozinho: rode e compare com a saída no fim do código), **Confira** (perguntas para aplicar a ideia num caso novo, com a resposta escondida) e **Exercícios** (cada um é um arquivo em `material/` com o esqueleto e o espaço para a resposta; resoluções em `_respostas/14-arvores/`).
 
 ## 0097 · Árvores
 
@@ -246,6 +246,32 @@ Mais exemplos para rodar:
 
 - [`A193.c`](material/A193.c): Os mesmos nós, alturas diferentes
 - [`A194.c`](material/A194.c): O organograma com dois ponteiros
+
+### Confira
+
+1. A raiz `A` tem filhos `B`, `C` e `D`. `C` tem o filho `E`, e `E` tem o filho `F`. Qual a altura da árvore, qual a profundidade de `F` e quantas são as folhas?
+
+<details><summary>Resposta</summary>
+
+A altura é 3 e a profundidade de `F` também é 3, pelo caminho `A`, `C`, `E`, `F`. As folhas são `B`, `D` e `F`, ou seja, 3.
+
+</details>
+
+2. Qual é a altura da árvore vazia e a de uma árvore com só a raiz, contando arestas?
+
+<details><summary>Resposta</summary>
+
+A vazia vale -1 e a de um nó só vale 0. A altura de um nó é 1 mais a maior altura dos filhos, e sem filhos o caminho mais longo tem 0 arestas.
+
+</details>
+
+3. Uma árvore tem raiz, um filho e um neto, todos com `malloc`. Em que ordem se dá `free`, e o que quebra se a raiz for liberada primeiro?
+
+<details><summary>Resposta</summary>
+
+Libera-se o neto, depois o filho e por último a raiz. Se a raiz sai primeiro, o endereço do filho se perde (vazamento) ou é lido de memória já devolvida.
+
+</details>
 
 ### Exercícios
 
@@ -565,6 +591,32 @@ Mais exemplos para rodar:
 - [`A195.c`](material/A195.c): Duas árvores com a mesma em ordem
 - [`A196.c`](material/A196.c): Calculando a árvore de expressão
 
+### Confira
+
+1. Uma árvore binária tem raiz 1, filho esquerdo 2, filho direito 3, e o 2 tem o filho esquerdo 4. Quais as saídas em pré-ordem, em ordem e pós-ordem?
+
+<details><summary>Resposta</summary>
+
+Pré-ordem: `1 2 4 3`. Em ordem: `4 2 1 3`. Pós-ordem: `4 2 3 1`. A única diferença é o momento do `printf` em relação às duas chamadas.
+
+</details>
+
+2. A conta `2+3*4` vira uma árvore de expressão. O que a pós-ordem mostra e quanto vale a conta?
+
+<details><summary>Resposta</summary>
+
+Mostra `2 3 4 * +`, e a conta vale 14. A raiz é o `+`, com o 2 à esquerda e o `*` à direita (3 e 4).
+
+</details>
+
+3. Uma árvore binária tem 10 nós. Quantos ponteiros `NULL` ela tem?
+
+<details><summary>Resposta</summary>
+
+Tem 11. São 20 ponteiros no total, e só 9 apontam para um nó, porque todo nó menos a raiz tem pai.
+
+</details>
+
 ### Exercícios
 
 **Exercício E583** · ★☆☆
@@ -806,6 +858,32 @@ Mais exemplos para rodar:
 
 - [`A197.c`](material/A197.c): Onde cada pedido vai morar
 - [`A198.c`](material/A198.c): A ordem de chegada muda a árvore
+
+### Confira
+
+1. Insira 15, 8, 20 e 12, nessa ordem, numa BST vazia. Onde o 12 entra e quantas comparações a descida faz?
+
+<details><summary>Resposta</summary>
+
+O 12 entra como filho direito do 8. Ele é comparado com o 15 (menor, vai à esquerda) e com o 8 (maior, vai à direita) e cai num `NULL`: 2 comparações.
+
+</details>
+
+2. Inserir 1, 2, 3 e 4 nessa ordem numa BST. Qual a altura e quantas comparações custa buscar o 4?
+
+<details><summary>Resposta</summary>
+
+A altura é 3, porque a árvore vira uma lista, e a busca do 4 faz 4 comparações. A forma da BST depende da ordem de chegada das chaves.
+
+</details>
+
+3. Na BST do primeiro exercício, qual o sucessor do 8 e como achá-lo?
+
+<details><summary>Resposta</summary>
+
+É o 12. O sucessor é o menor da subárvore direita: desce-se uma vez à direita e depois à esquerda até não dar mais.
+
+</details>
 
 ### Exercícios
 
@@ -1055,6 +1133,32 @@ Mais exemplos para rodar:
 
 - [`A199.c`](material/A199.c): Quando o sucessor também tem filho
 - [`A200.c`](material/A200.c): Até a raiz vai embora
+
+### Confira
+
+1. Na BST `15 (8 (-, 12), 20)`, remova o 8. O que acontece?
+
+<details><summary>Resposta</summary>
+
+O 8 tem um filho só, então o 12 sobe para o lugar dele. A árvore fica com 15 na raiz, 12 à esquerda e 20 à direita.
+
+</details>
+
+2. Numa BST com raiz 15, filhos 8 e 20, e o 20 tendo os filhos 18 e 25, remova a raiz. Quem assume?
+
+<details><summary>Resposta</summary>
+
+O 18, o sucessor: desce-se à direita (20) e à esquerda (18). A chave 18 é copiada para a raiz e o 18 antigo, que era folha, é removido.
+
+</details>
+
+3. Numa BST de um nó só, `raiz = bst_remove(raiz, chave)` é trocado por `bst_remove(raiz, chave);`. O que dá errado?
+
+<details><summary>Resposta</summary>
+
+A função libera o nó, mas `raiz` continua apontando para ele, e vira um ponteiro solto. A raiz nova, que seria `NULL`, nunca é guardada.
+
+</details>
 
 ### Exercícios
 
@@ -1311,6 +1415,32 @@ Mais exemplos para rodar:
 
 - [`A201.c`](material/A201.c): Os quatro casos, três chaves cada
 - [`A202.c`](material/A202.c): Mil pedidos: BST comum contra AVL
+
+### Confira
+
+1. Numa AVL vazia, insira 5, 10 e 15. Qual rotação acontece e quem fica na raiz?
+
+<details><summary>Resposta</summary>
+
+Rotação à esquerda no 5, caso direita-direita (fator -2, filho com -1). O 10 sobe para a raiz, com o 5 à esquerda e o 15 à direita.
+
+</details>
+
+2. Numa AVL vazia, insira 30, 10 e 20. Que caso é esse e como fica a árvore?
+
+<details><summary>Resposta</summary>
+
+É o caso esquerda-direita (o 30 tem fator +2 e o filho 10 tem -1). Gira-se à esquerda no 10 e depois à direita no 30, e o 20 vira a raiz, com 10 e 30 de filhos.
+
+</details>
+
+3. Mil pedidos chegam em ordem crescente. Qual a altura da BST comum e qual o limite da AVL?
+
+<details><summary>Resposta</summary>
+
+A BST comum tem altura 999. A AVL não passa de cerca de 1,44 · log₂ 1000, uns 14, e por isso a busca continua O(log n).
+
+</details>
 
 ### Exercícios
 
@@ -1589,6 +1719,32 @@ Mais exemplos para rodar:
 - [`A203.c`](material/A203.c): O leilão com vagas contadas
 - [`A204.c`](material/A204.c): Fila de prioridade com nome
 
+### Confira
+
+1. No heap de máximo `[50 30 40 10 20]` (raiz em `v[0]`), insira o 45. Como fica o vetor?
+
+<details><summary>Resposta</summary>
+
+Fica `[50 30 45 10 20 40]`. O 45 entra no índice 5, o pai (índice 2) é o 40 e eles trocam. O novo pai é o 50, que é maior, e a subida para.
+
+</details>
+
+2. No heap `[50 30 45 10 20 40]`, remova o máximo. Como fica o vetor?
+
+<details><summary>Resposta</summary>
+
+Fica `[45 30 40 10 20]`. O 40, o último, vai para a raiz e desce pelo maior filho, o 45 (filhos 30 e 45), e para no índice 2, que já não tem filhos.
+
+</details>
+
+3. Quantas trocas, no máximo, uma inserção faz num heap de 1000 elementos?
+
+<details><summary>Resposta</summary>
+
+No máximo 9, a altura da árvore, ⌊log₂ 1000⌋. O elemento novo só sobe pelo caminho até a raiz.
+
+</details>
+
 ### Exercícios
 
 **Exercício E607** · ★☆☆
@@ -1828,6 +1984,32 @@ Mais exemplos para rodar:
 
 - [`A205.c`](material/A205.c): Empate na chegada: o heapsort não é estável
 - [`A206.c`](material/A206.c): Heapsort não tem dia ruim
+
+### Confira
+
+1. Na fase 1 do heapsort, construa o heap de `[4 9 7 2]`. Quais pais descem e como fica o vetor?
+
+<details><summary>Resposta</summary>
+
+Os pais são os índices 1 e 0 (`n / 2 - 1 = 1`). O 9 já é maior que o filho 2 e fica. O 4 troca com o 9, e o vetor vira `[9 4 7 2]`.
+
+</details>
+
+2. Em `[9 4 7 2]`, faça a primeira volta da fase 2. Como fica o vetor?
+
+<details><summary>Resposta</summary>
+
+Fica `[7 4 2 | 9]`. O 9 troca com o 2 e fica no fim. O heap encolhe para 3 posições, e o 2 desce trocando com o 7.
+
+</details>
+
+3. Quantas voltas a fase 2 faz para ordenar 1000 elementos?
+
+<details><summary>Resposta</summary>
+
+Faz 999 voltas, uma por elemento, até sobrar só um. Cada volta custa no máximo log₂ 1000 trocas na descida.
+
+</details>
 
 ### Exercícios
 
@@ -2078,6 +2260,32 @@ Mais exemplos para rodar:
 
 - [`A207.c`](material/A207.c): Trocar a matrícula não é editar o campo
 - [`A208.c`](material/A208.c): A recepção digitando comandos
+
+### Confira
+
+1. Entre 1 milhão de alunos, o pódio pede os 3 que mais treinaram. Qual o custo pela estratégia da cópia com heap, e por que é melhor que ordenar?
+
+<details><summary>Resposta</summary>
+
+O custo é O(n) para montar o heap mais 3 descidas de cerca de 20 trocas, e ordenar tudo custaria O(n log n). Para os k maiores, não é preciso ordenar o resto.
+
+</details>
+
+2. Você guarda o ponteiro de `cad_busca` para a matrícula 60, remove a matrícula 30 e só depois altera o aluno pelo ponteiro. Qual o risco?
+
+<details><summary>Resposta</summary>
+
+A remoção pode liberar o nó ou copiar o sucessor por cima dele, e o ponteiro passa a apontar para outro aluno ou para memória devolvida. Busque de novo depois de mexer na árvore.
+
+</details>
+
+3. Um trecho do programa faz `a->matricula = 99;` num nó da BST de matrículas. O que acontece com as buscas?
+
+<details><summary>Resposta</summary>
+
+O nó continua no lugar que a matrícula antiga lhe deu, e esse lugar não serve para o 99. A busca pelo 99 desce por um caminho em que ele não está e devolve "não achou".
+
+</details>
 
 ### Exercícios
 

@@ -133,3 +133,29 @@ No fluxograma, o `?:` é uma pergunta escondida. No `certo`, ela olha só o
 `compra`:
 
 {{fluxograma}}
+
+{{confira}}
+
+1. Com `int x = 6;`, quanto vale `x & 3 == 3`?
+
+<details><summary>Resposta</summary>
+
+Vale 0. O `==` tem precedência maior que o `&`, então a expressão é `x & (3 == 3)`, ou seja, `6 & 1`, que dá 0. Para testar os bits, escreva `(x & 3) == 3`.
+
+</details>
+
+2. Com `int i = 0;`, o que faz `int r = (i != 0) && (10 / i > 1);`?
+
+<details><summary>Resposta</summary>
+
+`r` fica 0 e não há divisão por zero. O `&&` tem curto-circuito: como `i != 0` deu 0, o lado direito nem é calculado.
+
+</details>
+
+3. Quanto vale `100 / 10 / 2`, e por quê?
+
+<details><summary>Resposta</summary>
+
+Vale 5. A divisão agrupa da esquerda para a direita, então a conta é `(100 / 10) / 2`. O agrupamento `100 / (10 / 2)` daria 20.
+
+</details>

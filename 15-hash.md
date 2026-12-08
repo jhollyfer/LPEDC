@@ -54,7 +54,7 @@ direita. O vermelho marca colisão.
 ---
 
 > [!NOTE]
-> Cada assunto tem três partes: **Conceito** (a explicação), **Exemplo** (um programa que compila sozinho: rode e compare com a saída no fim do código) e **Exercícios** (cada um é um arquivo em `material/` com o esqueleto e o espaço para a resposta; resoluções em `_respostas/15-hash/`).
+> Cada assunto tem estas partes: **Conceito** (a explicação), **Exemplo** (um programa que compila sozinho: rode e compare com a saída no fim do código), **Confira** (perguntas para aplicar a ideia num caso novo, com a resposta escondida) e **Exercícios** (cada um é um arquivo em `material/` com o esqueleto e o espaço para a resposta; resoluções em `_respostas/15-hash/`).
 
 ## 0105 · A ideia e a função hash
 
@@ -182,6 +182,32 @@ Mais exemplos para rodar:
 
 - [`A209.c`](material/A209.c): DDD direto no vetor
 - [`A210.c`](material/A210.c): Anagramas: soma contra polinômio
+
+### Confira
+
+1. Com `h(k) = k % 7`, em que baldes caem as chaves 15, 22 e 38? Alguma colide?
+
+<details><summary>Resposta</summary>
+
+Caem nos baldes 1, 1 e 3. O 15 e o 22 colidem, porque os dois deixam resto 1 na divisão por 7.
+
+</details>
+
+2. Com `m = 8`, as chaves 16, 24 e 40 caem em que balde? O que isso mostra sobre `m` potência de 2?
+
+<details><summary>Resposta</summary>
+
+As três caem no balde 0. Com `m = 2^p`, o resto guarda só os `p` bits de baixo, e chaves que repetem esses bits colidem. Prefira `m` primo.
+
+</details>
+
+3. A função soma os códigos das letras e tira o resto por 7. "sal" e "las" caem no mesmo balde?
+
+<details><summary>Resposta</summary>
+
+Caem: as duas somam 320 (115 + 97 + 108), e 320 % 7 = 5. A soma não vê a ordem das letras.
+
+</details>
 
 ### Exercícios
 
@@ -430,6 +456,32 @@ Mais exemplos para rodar:
 
 - [`A211.c`](material/A211.c): Poucos baldes: a tabela não enche
 - [`A212.c`](material/A212.c): Fim de feira: atualizar, remover e o fator de carga
+
+### Confira
+
+1. Com `m = 5` e `h(k) = k % 5`, insira 12, 7 e 22 no início da lista de cada balde. Como fica o balde 2 e quantas comparações custa buscar o 12?
+
+<details><summary>Resposta</summary>
+
+O balde 2 fica `22 → 7 → 12`, porque cada inserção vai ao início. Buscar o 12 faz 3 comparações.
+
+</details>
+
+2. Uma tabela com encadeamento guarda 50 itens em 20 baldes. Qual o fator de carga e o que ele diz?
+
+<details><summary>Resposta</summary>
+
+α = 50 / 20 = 2,5. Em média cada lista tem 2,5 nós, e a busca custa cerca de 1 + α passos. A tabela funciona, só fica mais lenta.
+
+</details>
+
+3. A função hash devolve sempre 0 para 1000 itens. Quantas comparações a busca faz no pior caso?
+
+<details><summary>Resposta</summary>
+
+Até 1000, porque todos estão na mesma lista. A estrutura é a mesma, mas a busca volta a ser O(n).
+
+</details>
 
 ### Exercícios
 
@@ -704,6 +756,32 @@ Mais exemplos para rodar:
 - [`A213.c`](material/A213.c): Garagem lotando: a volta no fim e a tabela cheia
 - [`A214.c`](material/A214.c): O carro do 301 saiu: a marca de removida
 
+### Confira
+
+1. Com `m = 10` e sondagem linear, insira 15, 25 e 35. Em que posições ficam e quantas sondagens custa buscar o 35?
+
+<details><summary>Resposta</summary>
+
+Ficam nas posições 5, 6 e 7, e buscar o 35 custa 3 sondagens. Todas as chaves começam na posição 5.
+
+</details>
+
+2. Na tabela do exercício anterior, o 25 é removido e a posição 6 volta a `LIVRE`. O que acontece na busca do 35?
+
+<details><summary>Resposta</summary>
+
+A busca vê a posição 6 livre e conclui que o 35 não está, embora ele esteja na 7. Com a lápide (`REMOVIDA`), a busca passa pela posição 6 e acha o 35.
+
+</details>
+
+3. Uma tabela de 20 posições guarda 16 itens com endereçamento aberto. O que fazer?
+
+<details><summary>Resposta</summary>
+
+α = 16 / 20 = 0,8, acima dos 70% a 75% recomendados. Crie uma tabela maior e reinsira tudo, porque o agrupamento primário piora rápido.
+
+</details>
+
 ### Exercícios
 
 **Exercício E637** · ★☆☆
@@ -948,6 +1026,32 @@ Mais exemplos para rodar:
 
 - [`A215.c`](material/A215.c): Enquete da pizzaria: contar e consultar
 - [`A216.c`](material/A216.c): Contando as palavras de qualquer texto (entrada padrão)
+
+### Confira
+
+1. O contador converte as letras com `tolower` em ambiente C comum e trata bytes acima de 127 como letras. Quantas palavras diferentes há em "Pão pão PÃO"?
+
+<details><summary>Resposta</summary>
+
+Há 2: `pão` (contada 2 vezes) e `pÃo`. O `tolower` só mexe nas letras ASCII, e os bytes do `Ã` ficam como estão.
+
+</details>
+
+2. Um texto tem 100.000 palavras e 1000 diferentes. Quantas comparações faz a busca sequencial e quantas a tabela, aproximadamente?
+
+<details><summary>Resposta</summary>
+
+A busca sequencial faz até cerca de 10⁸ comparações (N · d), e a tabela faz cerca de 10⁵ passos (O(N)), mais o `qsort` de 1000 itens.
+
+</details>
+
+3. Por que `m = 31` é má escolha com o hash polinomial de base 31, e quais palavras colidem?
+
+<details><summary>Resposta</summary>
+
+Porque toda parcela multiplicada por 31 some no resto, e o balde passa a depender só da última letra. "gato" e "pato" caem no mesmo balde.
+
+</details>
 
 ### Exercícios
 

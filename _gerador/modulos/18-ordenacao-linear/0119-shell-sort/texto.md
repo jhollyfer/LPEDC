@@ -124,3 +124,29 @@ Esta é a rodada com `h = 4`. Cada `v[i]` se compara só com quem está 4, 8, ..
 | 7 | 51 | v[3] = 40 | nada | 9 17 28 40 62 73 85 51 94 33 |
 | 8 | 94 | v[4] = 62 | nada | 9 17 28 40 62 73 85 51 94 33 |
 | 9 | 33 | v[5] = 73, depois v[1] = 17 | 73 pula para v[9]; 33 vai para v[5] | 9 17 28 40 62 33 85 51 94 73 |
+
+{{confira}}
+
+1. Com `n = 40`, quais saltos a sequência de Knuth usa, na ordem?
+
+<details><summary>Resposta</summary>
+
+Usa 13, 4 e 1. Como `n / 3 = 13`, o laço gera 1, 4, 13 e para, porque 13 não é menor que 13.
+
+</details>
+
+2. Faça uma rodada com `h = 2` em `{5, 4, 3, 2, 1}`. Como fica o vetor?
+
+<details><summary>Resposta</summary>
+
+Fica `{1, 2, 3, 4, 5}`. A fileira das posições 0, 2 e 4 (5, 3, 1) vira 1, 3, 5, e a das posições 1 e 3 (4, 2) vira 2, 4.
+
+</details>
+
+3. O shell sort com `{4, 3, 2, 1}` faz só a rodada `h = 2` e não faz a de `h = 1`. Como termina o vetor?
+
+<details><summary>Resposta</summary>
+
+Termina `{2, 1, 4, 3}`, fora de ordem. Sem a rodada final com `h = 1`, os vizinhos nunca se comparam.
+
+</details>

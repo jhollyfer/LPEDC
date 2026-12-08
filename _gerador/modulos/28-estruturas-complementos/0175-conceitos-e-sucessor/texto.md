@@ -135,3 +135,29 @@ O fluxograma segue o sucessor das 7h30. O laço sobe duas vezes vindo da direita
 6h15 é filho esquerdo do 8h00, e o laço para:
 
 {{fluxograma}}
+
+{{confira}}
+
+1. Uma BST tem raiz 5, filhos 3 e 8, e o 3 tem um filho esquerdo 1. Quanto valem a altura da raiz, a profundidade do 1 e o fator de balanceamento da raiz?
+
+<details><summary>Resposta</summary>
+
+A altura da raiz é 2, a profundidade do 1 é 2 e o fator da raiz é 1. A esquerda tem altura 1 (a subárvore do 3) e a direita tem altura 0 (o 8), e `1 - 0` dá 1.
+
+</details>
+
+2. Na mesma árvore, qual o sucessor do 1 e qual o do 8?
+
+<details><summary>Resposta</summary>
+
+O sucessor do 1 é o 3, e o do 8 não existe. O 1 não tem filho direito e é filho esquerdo do 3, então o 3 é o primeiro ancestral a que se chega vindo da esquerda. O 8 é a maior chave: a subida só passa por filhos direitos e acaba em `NULL`.
+
+</details>
+
+3. Qual a altura de uma árvore vazia e a de uma folha?
+
+<details><summary>Resposta</summary>
+
+Vazia vale -1 e folha vale 0, pela convenção do Cormen que conta em arestas. Assim a conta `1 + max(altura(esq), altura(dir))` dá certo também no nó sem filhos.
+
+</details>

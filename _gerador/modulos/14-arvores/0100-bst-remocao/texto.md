@@ -147,3 +147,29 @@ O caminho verde é a chamada que encontra o 30. Ela cai no caso de dois filhos,
 copia o 35 e faz uma **segunda remoção**, a do 35, que termina no caso fácil:
 
 {{fluxograma}}
+
+{{confira}}
+
+1. Na BST `15 (8 (-, 12), 20)`, remova o 8. O que acontece?
+
+<details><summary>Resposta</summary>
+
+O 8 tem um filho só, então o 12 sobe para o lugar dele. A árvore fica com 15 na raiz, 12 à esquerda e 20 à direita.
+
+</details>
+
+2. Numa BST com raiz 15, filhos 8 e 20, e o 20 tendo os filhos 18 e 25, remova a raiz. Quem assume?
+
+<details><summary>Resposta</summary>
+
+O 18, o sucessor: desce-se à direita (20) e à esquerda (18). A chave 18 é copiada para a raiz e o 18 antigo, que era folha, é removido.
+
+</details>
+
+3. Numa BST de um nó só, `raiz = bst_remove(raiz, chave)` é trocado por `bst_remove(raiz, chave);`. O que dá errado?
+
+<details><summary>Resposta</summary>
+
+A função libera o nó, mas `raiz` continua apontando para ele, e vira um ponteiro solto. A raiz nova, que seria `NULL`, nunca é guardada.
+
+</details>

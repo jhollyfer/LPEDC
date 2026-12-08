@@ -142,3 +142,29 @@ O laço de dentro para por um de dois motivos: o vetor acabou ou ele achou
 alguém que não é maior:
 
 {{fluxograma}}
+
+{{confira}}
+
+1. No insertion sort, a mão `{3, 5, 8}` recebe o 4. Quantos deslocamentos e quantas comparações o encaixe faz?
+
+<details><summary>Resposta</summary>
+
+Faz 2 deslocamentos (8 e 5) e 3 comparações, com 8, 5 e 3. O 3 não é maior que 4, o laço para e o 4 entra na posição 1.
+
+</details>
+
+2. Quantas comparações o insertion sort faz em 1000 elementos já ordenados?
+
+<details><summary>Resposta</summary>
+
+Faz 999, uma por elemento a partir do segundo, e nenhum deslocamento. É o melhor caso, O(n).
+
+</details>
+
+3. No laço de encaixe, trocar `v[i] > x` por `v[i] >= x` muda alguma coisa para dois elementos de chave 4?
+
+<details><summary>Resposta</summary>
+
+Muda: o método deixa de ser estável. O elemento novo empurra o 4 que já estava na mão e entra antes dele, e a ordem de chegada se inverte.
+
+</details>

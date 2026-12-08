@@ -142,3 +142,29 @@ Lendo a saída de `n = 1024` para `n = 2048`:
 As cinco fichas conferem. A soma e a soma recursiva têm o **mesmo tempo** e
 espaços diferentes: a recursiva empilha um quadro por elemento. O merge sort
 usa o vetor auxiliar (Θ(n), que domina) e a pilha (Θ(log n), 12 e 13 quadros).
+
+{{confira}}
+
+1. Uma função mede 12 500 passos com `n = 500` e 50 000 passos com `n = 1000`. Qual a classe provável?
+
+<details><summary>Resposta</summary>
+
+Θ(n²). A razão `f(2n) / f(n)` é 4, que é o comportamento de n². Para confirmar, compare também o número exato com a fórmula.
+
+</details>
+
+2. Por que o `custo_bytes` não serve para medir o espaço de uma recursão funda?
+
+<details><summary>Resposta</summary>
+
+Porque ele só soma os bytes pedidos ao `malloc`, ou seja, o heap. Os quadros da pilha não passam por ele, por isso o módulo conta quadros vivos ao mesmo tempo (`custo_prof_max`).
+
+</details>
+
+3. Uma busca binária achou o preço do meio em 1 passo. Isso desmente a ficha Θ(log n) do pior caso?
+
+<details><summary>Resposta</summary>
+
+Não. Esse 1 passo é o melhor caso. A ficha do pior caso só se confere com uma entrada que o represente, como um preço que não está no vetor.
+
+</details>

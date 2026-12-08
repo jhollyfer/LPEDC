@@ -65,7 +65,7 @@ não pode ser usada direto como índice (0159).
 ---
 
 > [!NOTE]
-> Cada assunto tem três partes: **Conceito** (a explicação), **Exemplo** (um programa que compila sozinho: rode e compare com a saída no fim do código) e **Exercícios** (cada um é um arquivo em `material/` com o esqueleto e o espaço para a resposta; resoluções em `_respostas/24-busca-de-padroes/`).
+> Cada assunto tem estas partes: **Conceito** (a explicação), **Exemplo** (um programa que compila sozinho: rode e compare com a saída no fim do código), **Confira** (perguntas para aplicar a ideia num caso novo, com a resposta escondida) e **Exercícios** (cada um é um arquivo em `material/` com o esqueleto e o espaço para a resposta; resoluções em `_respostas/24-busca-de-padroes/`).
 
 ## 0157 · Força bruta
 
@@ -221,6 +221,32 @@ Mais exemplos para rodar:
 
 - [`A313.c`](material/A313.c): O strstr e as risadas do grupo
 - [`A314.c`](material/A314.c): O pior caso: um código cheio de zeros
+
+### Confira
+
+1. Procure `"aa"` em `"aaaa"` com a força bruta. Quantas ocorrências e quantas comparações de letra?
+
+<details><summary>Resposta</summary>
+
+Três ocorrências, nas posições 0, 1 e 2, com 6 comparações. Com `n = 4` e `m = 2` há 3 alinhamentos, e em todos as duas letras batem. As ocorrências se sobrepõem, e a força bruta acha todas.
+
+</details>
+
+2. Com `n = 10` e `m = 4`, quantos alinhamentos existem e qual o máximo de comparações?
+
+<details><summary>Resposta</summary>
+
+São 7 alinhamentos (`n - m + 1`) e no máximo 28 comparações (`7 · 4`). O último alinhamento é `i = 6`, porque dali o padrão ainda cabe até a posição 9.
+
+</details>
+
+3. Dado `char *texto = "abcabc";` e `char *p = strstr(texto, "bc");`, o que vale `strstr(p + 1, "bc") - texto`?
+
+<details><summary>Resposta</summary>
+
+Vale 4. O `p` aponta para a posição 1. Buscando a partir de `p + 1`, o `strstr` acha o "bc" que começa na posição 4 e devolve esse ponteiro, e a diferença com `texto` é a posição.
+
+</details>
 
 ### Exercícios
 
@@ -496,6 +522,32 @@ Mais exemplos para rodar:
 - [`A315.c`](material/A315.c): Todas as bordas de uma palavra
 - [`A316.c`](material/A316.c): O refrão que se repete
 
+### Confira
+
+1. Calcule a tabela π do padrão `aabaa`.
+
+<details><summary>Resposta</summary>
+
+`pi = [0, 1, 0, 1, 2]`. Os pedaços são `a`, `aa`, `aab`, `aaba` e `aabaa`, e as bordas são vazia, `a`, vazia, `a` e `aa`.
+
+</details>
+
+2. Com o padrão `aabaa`, a busca casou 4 letras (`k = 4`) e a próxima letra do texto é `b`. Quanto vale `k` no fim?
+
+<details><summary>Resposta</summary>
+
+Vale 0. O `b` não é `padrao[4]`, que é `a`, então `k = pi[3] = 1`. Em `padrao[1]`, que é `a`, o `b` também falha, e `k = pi[0] = 0`. Em `padrao[0]` ele falha de novo, e `k` fica em 0.
+
+</details>
+
+3. Num texto de 1000 letras, no máximo quantas comparações a fase de busca do KMP faz, sem contar a tabela?
+
+<details><summary>Resposta</summary>
+
+No máximo 2000. O `k` sobe no máximo 1 por letra, e cada recuo diminui o `k`, então os recuos nunca passam das subidas. Subidas e recuos somam `2n`.
+
+</details>
+
 ### Exercícios
 
 **Exercício E943** · ★☆☆
@@ -737,6 +789,32 @@ Mais exemplos para rodar:
 
 - [`A317.c`](material/A317.c): Padrão comprido, busca mais rápida
 - [`A318.c`](material/A318.c): Acentos são bytes: por que unsigned char
+
+### Confira
+
+1. Monte a tabela de saltos do Horspool para `"ABACA"`. Quanto salta o `A`, o `B`, o `C` e o `Z`?
+
+<details><summary>Resposta</summary>
+
+`A` salta 2, `B` salta 3, `C` salta 1 e `Z` salta 5. Com `m = 5`, o salto é `m - 1 - j` da ocorrência mais à direita, sem contar a última letra. O `A` vale 2 porque a posição 2 sobrescreve a posição 0, e o último `A` fica de fora.
+
+</details>
+
+2. Procure `"ABC"` em `"XXABC"`. Em que alinhamentos o padrão é testado?
+
+<details><summary>Resposta</summary>
+
+Nos alinhamentos 0 e 2. No 0, a janela é `XXA`, o `A` falha contra o `C` e salta 2, porque `salto['A'] = 3 - 1 - 0 = 2`. No 2 a janela é `ABC` e a ocorrência é achada.
+
+</details>
+
+3. Num texto comum, o Horspool é mais rápido com padrão de 3 letras ou de 30? Por quê?
+
+<details><summary>Resposta</summary>
+
+Com 30 letras. A maioria das letras do texto não está no padrão e salta perto de `m`, então a busca olha mais ou menos `n / m` letras. Quanto maior o `m`, menos letras ela olha.
+
+</details>
 
 ### Exercícios
 
@@ -982,6 +1060,32 @@ Mais exemplos para rodar:
 - [`A319.c`](material/A319.c): O tamanho do primo e os alarmes falsos
 - [`A320.c`](material/A320.c): Vários padrões numa passada só: o filtro de spoiler
 
+### Confira
+
+1. Com `q = 7`, as janelas `25` e `53` colidem? Qual o nome disso?
+
+<details><summary>Resposta</summary>
+
+Colidem. Os dois números deixam resto 4: `25 % 7 = 4` e `53 % 7 = 4`. Quando o padrão é `25` e a janela é `53`, isso é um falso positivo, e só a conferência letra a letra mostra que são diferentes.
+
+</details>
+
+2. Sem módulo, base 10 e `m = 3`, calcule o hash da janela `392` a partir da janela `539` no texto `5392`.
+
+<details><summary>Resposta</summary>
+
+Dá 392. A conta é `(539 - 5 · 100) * 10 + 2`: tira o 5 com o peso 100, desloca uma casa e soma o 2 que entrou. Tudo em O(1).
+
+</details>
+
+3. Em C, com `Q = 13`, quanto vale `(3 - 5) % 13` e como evitar o problema?
+
+<details><summary>Resposta</summary>
+
+Vale `-2`, porque o resto de um negativo é negativo em C. Some `Q` antes de tirar o resto: `(3 - 5 + 13) % 13` dá 11.
+
+</details>
+
 ### Exercícios
 
 **Exercício E955** · ★☆☆
@@ -1223,6 +1327,32 @@ Mais exemplos para rodar:
 
 - [`A321.c`](material/A321.c): O cronômetro: 2 milhões de letras, quatro algoritmos
 - [`A322.c`](material/A322.c): O mini-grep de verdade: arquivo, argumentos e algoritmo
+
+### Confira
+
+1. Você tem 500 palavras de 6 letras para procurar no mesmo texto de uma vez. Qual dos quatro algoritmos combina melhor com isso?
+
+<details><summary>Resposta</summary>
+
+O Rabin-Karp. Ele trata cada janela como um número e compara o hash dela com os 500 hashes dos padrões, que têm o mesmo tamanho. Isso custa quase o mesmo que procurar um padrão só.
+
+</details>
+
+2. Por que o contador de comparações de letra não serve para dizer qual algoritmo é mais rápido em segundos?
+
+<details><summary>Resposta</summary>
+
+Porque ele só conta comparações de letra. As multiplicações e restos do Rabin-Karp e as consultas à tabela do Horspool ficam de fora. Para o tempo, meça com `clock()` em textos grandes.
+
+</details>
+
+3. Escreva a chamada que conta quantas vezes `"ana"` aparece em `"banana"` usando o KMP por um ponteiro `Busca`, sem guardar posições.
+
+<details><summary>Resposta</summary>
+
+`long c = 0; Busca b = pb_kmp; int total = b("banana", 6, "ana", 3, NULL, 0, &c);`. Com `pos` igual a `NULL` a função só conta, e `total` vale 2 (posições 1 e 3).
+
+</details>
 
 ### Exercícios
 

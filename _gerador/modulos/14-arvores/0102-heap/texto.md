@@ -156,3 +156,29 @@ maior:
 | tira o 90, o 20 vai para `v[0]` | `[20 70 30 40 50]` | 0 | 70, 30 | 70 (índice 1) | sim |
 | | `[70 20 30 40 50]` | 1 | 40, 50 | 50 (índice 4) | sim |
 | | `[70 50 30 40 20]` | 4 | (nenhum) | | para |
+
+{{confira}}
+
+1. No heap de máximo `[50 30 40 10 20]` (raiz em `v[0]`), insira o 45. Como fica o vetor?
+
+<details><summary>Resposta</summary>
+
+Fica `[50 30 45 10 20 40]`. O 45 entra no índice 5, o pai (índice 2) é o 40 e eles trocam. O novo pai é o 50, que é maior, e a subida para.
+
+</details>
+
+2. No heap `[50 30 45 10 20 40]`, remova o máximo. Como fica o vetor?
+
+<details><summary>Resposta</summary>
+
+Fica `[45 30 40 10 20]`. O 40, o último, vai para a raiz e desce pelo maior filho, o 45 (filhos 30 e 45), e para no índice 2, que já não tem filhos.
+
+</details>
+
+3. Quantas trocas, no máximo, uma inserção faz num heap de 1000 elementos?
+
+<details><summary>Resposta</summary>
+
+No máximo 9, a altura da árvore, ⌊log₂ 1000⌋. O elemento novo só sobe pelo caminho até a raiz.
+
+</details>

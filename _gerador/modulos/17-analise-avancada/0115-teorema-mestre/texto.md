@@ -140,3 +140,29 @@ Com `a = 1`, é o caso 3: Θ(n), total `2n - 1`. Com `a = 2`, é o caso 2: Θ(n 
 como uma receita. O caminho marcado é o de `a = 2`:
 
 {{fluxograma}}
+
+{{confira}}
+
+1. Pelo teorema mestre, quanto vale `T(n) = 4 T(n/2) + n`?
+
+<details><summary>Resposta</summary>
+
+Vale Θ(n²). Aqui `a = 4` e `b^k = 2`, então `a > b^k` (caso 1) e o custo é Θ(n^(log₂ 4)).
+
+</details>
+
+2. Quanto vale `T(n) = 3 T(n/3) + n`?
+
+<details><summary>Resposta</summary>
+
+Vale Θ(n log n). Aqui `a = 3 = b^k = 3` (caso 2), e cada nível custa `n`.
+
+</details>
+
+3. Quanto vale `T(n) = T(n/2) + n²`?
+
+<details><summary>Resposta</summary>
+
+Vale Θ(n²). Aqui `a = 1 < b^k = 4` (caso 3), e a raiz pesa mais que o resto.
+
+</details>

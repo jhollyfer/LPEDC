@@ -148,3 +148,29 @@ corte que venceu está em negrito:
 `s[1][4] = 2` corta em `(A1 A2)(A3 A4)`. Da esquerda para a direita, `((A1 A2) A3) A4` custaria
 10500. A pior ordem, `(A1 (A2 A3)) A4`, custaria 33000. O A370 multiplica matrizes reais na
 ordem ótima.
+
+{{confira}}
+
+1. Quantas multiplicações escalares custa `A` (2 × 3) vezes `B` (3 × 4), e qual o tamanho do resultado?
+
+<details><summary>Resposta</summary>
+
+Custa 24 (`2 · 3 · 4`) e o resultado é 2 × 4. São `p · r = 8` casas, cada uma com uma soma de `q = 3` produtos.
+
+</details>
+
+2. Para `A` (10 × 100), `B` (100 × 5) e `C` (5 × 50), qual parentização é a mais barata e quanto custa?
+
+<details><summary>Resposta</summary>
+
+`(A B) C`, com 7500 multiplicações: `10·100·5 + 10·5·50 = 5000 + 2500`. A ordem `A (B C)` custa 75 000, dez vezes mais.
+
+</details>
+
+3. Quantos números tem o vetor `p` de uma cadeia de 6 matrizes?
+
+<details><summary>Resposta</summary>
+
+Tem 7. Matrizes vizinhas dividem uma dimensão, então a cadeia de `n` matrizes pede `n + 1` números, e `Ai` tem `p[i-1]` linhas e `p[i]` colunas.
+
+</details>

@@ -147,3 +147,29 @@ O laço de dentro avança no andar e o de fora desce. O caminho verde é a busca
 do 47: avança uma vez no andar 2, uma no andar 1 e nenhuma no andar 0:
 
 {{fluxograma}}
+
+{{confira}}
+
+1. Na skip list do exemplo (andares: 5 e 18 em 1, 12 e 40 em 2, 23 e 56 em 3, 31 e 47 em 1), por onde passa a busca do km 31?
+
+<details><summary>Resposta</summary>
+
+Ela olha 4 nós. No andar 2, avança até o 23 e vê o 56, que passou. No andar 1, vê o 40, que passou. No andar 0, vê o 31 e para, e o próximo do 23 é a chave procurada.
+
+</details>
+
+2. Com `SKIP_MAX` igual a 12, o nó ocupa 104 bytes. Quanto ocupa, com o vetor flexível, um nó de 2 andares (em 64 bits)?
+
+<details><summary>Resposta</summary>
+
+Ocupa 24 bytes: 8 dos dois `int` (`chave` e `andares`) mais 2 ponteiros de 8 bytes. O `malloc` pede só `sizeof(NoSkip) + 2 * sizeof(NoSkip *)`.
+
+</details>
+
+3. Por que o custo da skip list é O(log n) esperado, e não garantido no pior caso?
+
+<details><summary>Resposta</summary>
+
+Porque os andares vêm da moeda. Numa sequência de azar, todos os nós podem ficar só no andar 0, e a busca vira O(n). Isso é muito improvável, e na média dos sorteios o custo é O(log n).
+
+</details>

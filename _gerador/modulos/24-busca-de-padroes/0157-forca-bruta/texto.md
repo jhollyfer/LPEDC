@@ -145,3 +145,29 @@ O laço de fora avança o alinhamento `i`, e o de dentro avança a letra `j`. O
 `i` sempre avança 1, tenha achado ou não:
 
 {{fluxograma}}
+
+{{confira}}
+
+1. Procure `"aa"` em `"aaaa"` com a força bruta. Quantas ocorrências e quantas comparações de letra?
+
+<details><summary>Resposta</summary>
+
+Três ocorrências, nas posições 0, 1 e 2, com 6 comparações. Com `n = 4` e `m = 2` há 3 alinhamentos, e em todos as duas letras batem. As ocorrências se sobrepõem, e a força bruta acha todas.
+
+</details>
+
+2. Com `n = 10` e `m = 4`, quantos alinhamentos existem e qual o máximo de comparações?
+
+<details><summary>Resposta</summary>
+
+São 7 alinhamentos (`n - m + 1`) e no máximo 28 comparações (`7 · 4`). O último alinhamento é `i = 6`, porque dali o padrão ainda cabe até a posição 9.
+
+</details>
+
+3. Dado `char *texto = "abcabc";` e `char *p = strstr(texto, "bc");`, o que vale `strstr(p + 1, "bc") - texto`?
+
+<details><summary>Resposta</summary>
+
+Vale 4. O `p` aponta para a posição 1. Buscando a partir de `p + 1`, o `strstr` acha o "bc" que começa na posição 4 e devolve esse ponteiro, e a diferença com `texto` é a posição.
+
+</details>

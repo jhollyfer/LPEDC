@@ -161,3 +161,29 @@ São duas operações por janela, com qualquer `m`. Quando `q` é grande, a
 conferência letra a letra quase nunca roda:
 
 {{fluxograma}}
+
+{{confira}}
+
+1. Com `q = 7`, as janelas `25` e `53` colidem? Qual o nome disso?
+
+<details><summary>Resposta</summary>
+
+Colidem. Os dois números deixam resto 4: `25 % 7 = 4` e `53 % 7 = 4`. Quando o padrão é `25` e a janela é `53`, isso é um falso positivo, e só a conferência letra a letra mostra que são diferentes.
+
+</details>
+
+2. Sem módulo, base 10 e `m = 3`, calcule o hash da janela `392` a partir da janela `539` no texto `5392`.
+
+<details><summary>Resposta</summary>
+
+Dá 392. A conta é `(539 - 5 · 100) * 10 + 2`: tira o 5 com o peso 100, desloca uma casa e soma o 2 que entrou. Tudo em O(1).
+
+</details>
+
+3. Em C, com `Q = 13`, quanto vale `(3 - 5) % 13` e como evitar o problema?
+
+<details><summary>Resposta</summary>
+
+Vale `-2`, porque o resto de um negativo é negativo em C. Some `Q` antes de tirar o resto: `(3 - 5 + 13) % 13` dá 11.
+
+</details>

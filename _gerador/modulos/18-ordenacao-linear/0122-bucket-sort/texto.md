@@ -144,3 +144,29 @@ int main(void) {
 O custo escondido está no `insere_ordenado`, que anda pela lista do balde:
 
 {{fluxograma}}
+
+{{confira}}
+
+1. As notas `{7,2; 3,9; 7,8; 0,5}` vão para baldes pela parte inteira. Quem cai junto e qual a saída?
+
+<details><summary>Resposta</summary>
+
+O 7,2 e o 7,8 caem juntos no balde 7. A saída é `0,5; 3,9; 7,2; 7,8`.
+
+</details>
+
+2. Preços de 0 a 100 usam 10 baldes com `(int)(x / 10)`. O que acontece com o preço 100,0?
+
+<details><summary>Resposta</summary>
+
+O balde calculado é 10, que não existe, e o programa escreve fora do vetor. Use 11 baldes ou ponha o máximo no último balde.
+
+</details>
+
+3. Os 1000 valores a ordenar estão todos entre 5,0 e 5,9, e os baldes são pela parte inteira. Qual o custo?
+
+<details><summary>Resposta</summary>
+
+O pior caso, O(n²). Tudo cai no balde 5, e ordenar esse balde por inserção custa O(n²).
+
+</details>

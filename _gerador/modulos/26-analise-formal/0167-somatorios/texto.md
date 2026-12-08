@@ -131,3 +131,29 @@ Com `n = 8`, cada volta de `i` soma `i` apertos ao total:
 | 5 | 5 | 15 |
 | 6 | 6 | 21 |
 | 7 | 7 | **28** |
+
+{{confira}}
+
+1. Num laço com `for (i = 0; i < n; i++)` por fora e `for (j = 0; j <= i; j++)` por dentro, quantas vezes o corpo roda com `n = 4`?
+
+<details><summary>Resposta</summary>
+
+Roda 10 vezes: `1 + 2 + 3 + 4`. A fórmula é `n(n+1)/2`. Com `j < i` seriam 6 (`n(n-1)/2`). A classe é Θ(n²) nos dois casos.
+
+</details>
+
+2. Com `int n = 70000;`, o que há de errado em `long apertos = n * (n - 1) / 2;`?
+
+<details><summary>Resposta</summary>
+
+A conta `n * (n - 1)` é feita em `int` e passa de 4,9 bilhões, acima do maior `int`. O estouro com sinal é comportamento indefinido, e guardar o resultado num `long` não conserta. Declare `long n = 70000;` antes de multiplicar.
+
+</details>
+
+3. Quantas vezes roda o corpo de `for (t = 1; t < n; t *= 2) for (j = 0; j < t; j++)` com `n = 16`? Qual a classe?
+
+<details><summary>Resposta</summary>
+
+Roda 15 vezes: `1 + 2 + 4 + 8`, com `t` valendo 1, 2, 4 e 8. É uma soma geométrica, que fica abaixo de `2n`, então a classe é Θ(n).
+
+</details>

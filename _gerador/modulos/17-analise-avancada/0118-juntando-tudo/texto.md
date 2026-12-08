@@ -178,3 +178,29 @@ A previsão do merge sort, de `n = 16.000` para `N = 1.000.000`:
 | comparações medidas | (rodando) | 18,7 milhões |
 | fator n² (insertion) | (1.000.000 / 16.000)² | 62,5² = 3.906 |
 | comparações previstas | 64.831.293 · 3.906 | 253 bilhões |
+
+{{confira}}
+
+1. Um algoritmo Θ(n²) levou 0,2 s com `n = 10.000`. Que tempo se espera para `n = 40.000`?
+
+<details><summary>Resposta</summary>
+
+Cerca de 3,2 s. O tamanho quadruplica, e o custo é multiplicado por `4² = 16`.
+
+</details>
+
+2. Um algoritmo Θ(n log n) levou 1 s com `n = 100.000`. Que tempo se espera para `n = 1.000.000`?
+
+<details><summary>Resposta</summary>
+
+Cerca de 12 s, porque o fator é `(10⁶ · log₂ 10⁶) / (10⁵ · log₂ 10⁵)`, ou seja, 19,93 / 1,66 ≈ 12.
+
+</details>
+
+3. Por que `(clock() - ini) / CLOCKS_PER_SEC` mostra 0 para um trecho que levou 0,3 s, e como consertar?
+
+<details><summary>Resposta</summary>
+
+Os dois lados são inteiros no Linux, e a divisão inteira de 0,3 dá 0. Use `1000.0 * (clock() - ini) / CLOCKS_PER_SEC`.
+
+</details>

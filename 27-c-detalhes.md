@@ -50,7 +50,7 @@ porque os avisos pegam vários erros do módulo.
 ---
 
 > [!NOTE]
-> Cada assunto tem três partes: **Conceito** (a explicação), **Exemplo** (um programa que compila sozinho: rode e compare com a saída no fim do código) e **Exercícios** (cada um é um arquivo em `material/` com o esqueleto e o espaço para a resposta; resoluções em `_respostas/27-c-detalhes/`).
+> Cada assunto tem estas partes: **Conceito** (a explicação), **Exemplo** (um programa que compila sozinho: rode e compare com a saída no fim do código), **Confira** (perguntas para aplicar a ideia num caso novo, com a resposta escondida) e **Exercícios** (cada um é um arquivo em `material/` com o esqueleto e o espaço para a resposta; resoluções em `_respostas/27-c-detalhes/`).
 
 ## 0170 · Precedência e ordem de avaliação
 
@@ -194,6 +194,32 @@ Mais exemplos para rodar:
 
 - [`A339.c`](material/A339.c): O lado direito que nem roda
 - [`A340.c`](material/A340.c): A ordem que o padrão não promete
+
+### Confira
+
+1. Com `int x = 6;`, quanto vale `x & 3 == 3`?
+
+<details><summary>Resposta</summary>
+
+Vale 0. O `==` tem precedência maior que o `&`, então a expressão é `x & (3 == 3)`, ou seja, `6 & 1`, que dá 0. Para testar os bits, escreva `(x & 3) == 3`.
+
+</details>
+
+2. Com `int i = 0;`, o que faz `int r = (i != 0) && (10 / i > 1);`?
+
+<details><summary>Resposta</summary>
+
+`r` fica 0 e não há divisão por zero. O `&&` tem curto-circuito: como `i != 0` deu 0, o lado direito nem é calculado.
+
+</details>
+
+3. Quanto vale `100 / 10 / 2`, e por quê?
+
+<details><summary>Resposta</summary>
+
+Vale 5. A divisão agrupa da esquerda para a direita, então a conta é `(100 / 10) / 2`. O agrupamento `100 / (10 / 2)` daria 20.
+
+</details>
 
 ### Exercícios
 
@@ -404,6 +430,32 @@ Mais exemplos para rodar:
 
 - [`A341.c`](material/A341.c): Descendo com size_t sem cair do zero
 - [`A342.c`](material/A342.c): Promoção, conversão e deslocamento
+
+### Confira
+
+1. Com `unsigned a = 5, b = 7;`, quanto vale `a - b`?
+
+<details><summary>Resposta</summary>
+
+Vale 4294967294. A conta sem sinal é feita módulo 2³², e `5 - 7` é `-2`, que vira `4294967296 - 2`. Isso é definido pela norma.
+
+</details>
+
+2. Com `unsigned char x = 250;`, quanto vale `x + 10` e quanto fica em `x` depois de `x = x + 10;`?
+
+<details><summary>Resposta</summary>
+
+A soma vale 260, porque o `x` vira `int` antes da conta. Guardar em `x` corta o excesso e sobra 4 (260 - 256).
+
+</details>
+
+3. A expressão `-1 < 1u` é verdadeira ou falsa?
+
+<details><summary>Resposta</summary>
+
+É falsa, vale 0. O `1u` é `unsigned`, então o `-1` vira 4294967295 antes da comparação, e esse valor não é menor que 1.
+
+</details>
 
 ### Exercícios
 
@@ -639,6 +691,32 @@ Mais exemplos para rodar:
 
 - [`A343.c`](material/A343.c): O sizeof que é calculado na hora
 - [`A344.c`](material/A344.c): A matriz grande vai para o heap
+
+### Confira
+
+1. Com `int n = 5; int v[n];`, quanto valem `sizeof v` e `sizeof v / sizeof v[0]`?
+
+<details><summary>Resposta</summary>
+
+Valem 20 e 5. O `sizeof` de um VLA é calculado na execução: `5 * sizeof(int)`, com `int` de 4 bytes.
+
+</details>
+
+2. O protótipo `void soma(int m[l][c], int l, int c)` está certo? Se não, como corrigir?
+
+<details><summary>Resposta</summary>
+
+Está errado, porque `l` e `c` são usados em `m[l][c]` antes de serem declarados. Escreva `void soma(int l, int c, int m[l][c])`, com as dimensões antes da matriz.
+
+</details>
+
+3. `int v[n] = {0};` compila no C17? Como zerar o vetor?
+
+<details><summary>Resposta</summary>
+
+Não, é erro: um VLA não aceita inicializador. Declare `int v[n];` e zere com um laço, ou chame `memset(v, 0, sizeof v)`.
+
+</details>
 
 ### Exercícios
 
@@ -879,6 +957,32 @@ Mais exemplos para rodar:
 
 - [`A345.c`](material/A345.c): Auditoria: quem fugiu do pacote do papel
 - [`A346.c`](material/A346.c): O que a equipe inteira tem
+
+### Confira
+
+1. Com `unsigned p = ENTRAR | IMPRIMIR;`, quanto vale `p & ~IMPRIMIR`?
+
+<details><summary>Resposta</summary>
+
+Vale 1, que é só `ENTRAR`. O `~IMPRIMIR` tem todos os bits ligados, menos o da impressora, e o `&` apaga esse bit de `p`.
+
+</details>
+
+2. Com `p = 0b00011` (ENTRAR e REUNIAO) e `mascara = ENTRAR | IMPRIMIR`, quanto vale `(p & mascara) == mascara`?
+
+<details><summary>Resposta</summary>
+
+Vale 0, falso. O `p & mascara` dá só o bit de `ENTRAR`, que é diferente da máscara, porque falta a impressora.
+
+</details>
+
+3. Por que `p = p | ~IMPRIMIR` não serve para tirar a impressora?
+
+<details><summary>Resposta</summary>
+
+O `|` só liga bits, nunca desliga. Como o `~IMPRIMIR` tem todos os outros bits ligados, o resultado liga todas as outras permissões. Para apagar, use `p & ~IMPRIMIR`.
+
+</details>
 
 ### Exercícios
 

@@ -152,3 +152,29 @@ mesmo:
 
 O conserto no 28 **encurtou** a subárvore e levou o desequilíbrio ao 20. Se o
 28 tivesse voltado à altura 2, a remoção pararia ali.
+
+{{confira}}
+
+1. Depois de uma remoção, um nó tem fator 2 e o filho esquerdo dele tem fator 0. Qual rotação resolve, e o desequilíbrio sobe para o avô?
+
+<details><summary>Resposta</summary>
+
+Uma rotação simples à direita no nó. A subárvore mantém a altura que tinha antes da remoção, então o desequilíbrio não sobe e o conserto para ali.
+
+</details>
+
+2. Um nó tem fator -2 e o filho direito dele tem fator 1. Qual rotação resolve?
+
+<details><summary>Resposta</summary>
+
+A dupla: rotação à direita no filho e depois à esquerda no nó. O sinal do filho (positivo) é contrário ao do pai (negativo), e só nesse caso a simples não basta.
+
+</details>
+
+3. Numa AVL com raiz 10, filhos 5 e 15, e o 15 com filhos 12 e 20, você remove o 10. Que chave ocupa a raiz?
+
+<details><summary>Resposta</summary>
+
+O 12, o sucessor do 10 (o mínimo da subárvore direita). A raiz recebe a cópia da chave 12, e o nó original do 12 é removido da subárvore direita.
+
+</details>

@@ -154,3 +154,29 @@ int main(void) {
 O fluxograma é um laço pela equipe, com uma comparação de bits por pessoa:
 
 {{fluxograma}}
+
+{{confira}}
+
+1. Com `unsigned p = ENTRAR | IMPRIMIR;`, quanto vale `p & ~IMPRIMIR`?
+
+<details><summary>Resposta</summary>
+
+Vale 1, que é só `ENTRAR`. O `~IMPRIMIR` tem todos os bits ligados, menos o da impressora, e o `&` apaga esse bit de `p`.
+
+</details>
+
+2. Com `p = 0b00011` (ENTRAR e REUNIAO) e `mascara = ENTRAR | IMPRIMIR`, quanto vale `(p & mascara) == mascara`?
+
+<details><summary>Resposta</summary>
+
+Vale 0, falso. O `p & mascara` dá só o bit de `ENTRAR`, que é diferente da máscara, porque falta a impressora.
+
+</details>
+
+3. Por que `p = p | ~IMPRIMIR` não serve para tirar a impressora?
+
+<details><summary>Resposta</summary>
+
+O `|` só liga bits, nunca desliga. Como o `~IMPRIMIR` tem todos os outros bits ligados, o resultado liga todas as outras permissões. Para apagar, use `p & ~IMPRIMIR`.
+
+</details>

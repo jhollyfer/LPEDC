@@ -124,3 +124,29 @@ Foram 8 + 5 + 3 = 16 comparações (o quick sort completo faz 18). Cada volta do
 laço escolhe um lado e descarta o outro:
 
 {{fluxograma}}
+
+{{confira}}
+
+1. Qual o 3º menor elemento de `{9, 2, 7, 4, 5}` e qual `k` o quickselect usa?
+
+<details><summary>Resposta</summary>
+
+É o 5, com `k = 2`. Ordenado, o vetor é `2 4 5 7 9`, e o 5 está na posição 2 (contando a partir de 0).
+
+</details>
+
+2. Qual `k` dá a mediana de um vetor de 1001 elementos?
+
+<details><summary>Resposta</summary>
+
+É `k = 500`, ou seja, `n / 2`. Na posição 500 há 500 elementos antes e 500 depois.
+
+</details>
+
+3. O quickselect com pivô no fim busca o mínimo (`k = 0`) num vetor de 1000 elementos já ordenado. Quantas comparações, aproximadamente?
+
+<details><summary>Resposta</summary>
+
+Cerca de 500 mil (`999 + 998 + ... + 1 = 499.500`). O pivô é sempre o maior, e cada separação descarta só um elemento. É o pior caso O(n²).
+
+</details>

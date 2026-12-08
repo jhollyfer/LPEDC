@@ -55,7 +55,7 @@ comparações. Os tempos variam de uma execução para outra. As comparações n
 ---
 
 > [!NOTE]
-> Cada assunto tem três partes: **Conceito** (a explicação), **Exemplo** (um programa que compila sozinho: rode e compare com a saída no fim do código) e **Exercícios** (cada um é um arquivo em `material/` com o esqueleto e o espaço para a resposta; resoluções em `_respostas/17-analise-avancada/`).
+> Cada assunto tem estas partes: **Conceito** (a explicação), **Exemplo** (um programa que compila sozinho: rode e compare com a saída no fim do código), **Confira** (perguntas para aplicar a ideia num caso novo, com a resposta escondida) e **Exercícios** (cada um é um arquivo em `material/` com o esqueleto e o espaço para a resposta; resoluções em `_respostas/17-analise-avancada/`).
 
 ## 0114 · Recorrências e árvore de recursão
 
@@ -225,6 +225,32 @@ Mais exemplos para rodar:
 
 - [`A227.c`](material/A227.c): Duas chamadas, destinos diferentes
 - [`A228.c`](material/A228.c): Hanói: a árvore em que cada nível dobra
+
+### Confira
+
+1. Uma função com `f(n/2)` mais um laço de `n` voltas tem `T(n) = T(n/2) + n`. Quanto vale o custo?
+
+<details><summary>Resposta</summary>
+
+Vale Θ(n). Os níveis custam `n`, `n/2`, `n/4`, ..., uma soma que fica abaixo de `2n`.
+
+</details>
+
+2. Uma função chama `f(n - 1)` e depois faz um laço de `n` voltas. Qual a recorrência e o custo?
+
+<details><summary>Resposta</summary>
+
+A recorrência é `T(n) = T(n-1) + n`, que dá Θ(n²). A árvore é uma linha em que os nós custam `n`, `n-1`, ..., 1.
+
+</details>
+
+3. Na auditoria `T(n) = 2 T(n/2) + n` com `n = 16`, quantas chamadas há e quantos quadros ficam vivos ao mesmo tempo, no máximo?
+
+<details><summary>Resposta</summary>
+
+Há `2n - 1 = 31` chamadas, e no máximo 5 quadros vivos (`log₂ 16 + 1`), os de um caminho da raiz até uma folha.
+
+</details>
 
 ### Exercícios
 
@@ -472,6 +498,32 @@ Mais exemplos para rodar:
 - [`A229.c`](material/A229.c): A tabela do teorema mestre em código
 - [`A230.c`](material/A230.c): Quando a tabela não serve: medindo na mão
 
+### Confira
+
+1. Pelo teorema mestre, quanto vale `T(n) = 4 T(n/2) + n`?
+
+<details><summary>Resposta</summary>
+
+Vale Θ(n²). Aqui `a = 4` e `b^k = 2`, então `a > b^k` (caso 1) e o custo é Θ(n^(log₂ 4)).
+
+</details>
+
+2. Quanto vale `T(n) = 3 T(n/3) + n`?
+
+<details><summary>Resposta</summary>
+
+Vale Θ(n log n). Aqui `a = 3 = b^k = 3` (caso 2), e cada nível custa `n`.
+
+</details>
+
+3. Quanto vale `T(n) = T(n/2) + n²`?
+
+<details><summary>Resposta</summary>
+
+Vale Θ(n²). Aqui `a = 1 < b^k = 4` (caso 3), e a raiz pesa mais que o resto.
+
+</details>
+
 ### Exercícios
 
 **Exercício E685** · ★☆☆
@@ -705,6 +757,32 @@ Mais exemplos para rodar:
 - [`A231.c`](material/A231.c): O contador binário da catraca
 - [`A232.c`](material/A232.c): Pilha de pratos com multipop
 
+### Confira
+
+1. Um vetor começa com capacidade 1 e dobra ao encher. Para 20 inserções, quantas cópias de elemento acontecem, e o total passa de `3n`?
+
+<details><summary>Resposta</summary>
+
+Acontecem 31 cópias (1 + 2 + 4 + 8 + 16, nas inserções 2, 3, 5, 9 e 17). Com as 20 escritas o total é 51, abaixo de `3 · 20 = 60`.
+
+</details>
+
+2. Um contador binário de 3 bits parte de 000 e soma 1 sete vezes. Quantos bits trocam no total?
+
+<details><summary>Resposta</summary>
+
+Trocam 11: o bit 0 troca 7 vezes, o bit 1 troca 3 e o bit 2 troca 1. É menos que `2 · 7 = 14`.
+
+</details>
+
+3. Alguém diz: "a inserção é O(1) amortizado, então cada inserção leva tempo constante". Está certo?
+
+<details><summary>Resposta</summary>
+
+Não. A inserção que enche o vetor copia tudo e custa O(n). O O(1) amortizado vale para o total, na pior sequência.
+
+</details>
+
 ### Exercícios
 
 **Exercício E691** · ★☆☆
@@ -922,6 +1000,32 @@ Mais exemplos para rodar:
 
 - [`A233.c`](material/A233.c): Quem encosta no limite
 - [`A234.c`](material/A234.c): O adversário que esconde a ordem
+
+### Confira
+
+1. Qual o mínimo de comparações no pior caso para ordenar 4 elementos por comparação?
+
+<details><summary>Resposta</summary>
+
+São 5. Há `4! = 24` ordens, e uma árvore de altura 4 só tem 16 folhas, enquanto a de altura 5 tem 32.
+
+</details>
+
+2. Aproximadamente, quantas comparações um método por comparação faz no mínimo para ordenar 1 milhão de números?
+
+<details><summary>Resposta</summary>
+
+Cerca de 18,5 milhões, que é `log₂(10⁶!)`. É um pouco abaixo de `n log₂ n`, que dá uns 20 milhões.
+
+</details>
+
+3. Você ordena mil notas inteiras de 0 a 10 contando quantas vezes cada nota aparece. Isso viola o limite Ω(n log n)?
+
+<details><summary>Resposta</summary>
+
+Não. O limite vale só para quem ordena por comparação, e contar usa a nota como índice de vetor.
+
+</details>
 
 ### Exercícios
 
@@ -1208,6 +1312,32 @@ Mais exemplos para rodar:
 
 - [`A235.c`](material/A235.c): A entrada também decide: quatro vetores, quatro ordenações
 - [`A236.c`](material/A236.c): Cronômetro honesto: repetir e tirar a mediana
+
+### Confira
+
+1. Um algoritmo Θ(n²) levou 0,2 s com `n = 10.000`. Que tempo se espera para `n = 40.000`?
+
+<details><summary>Resposta</summary>
+
+Cerca de 3,2 s. O tamanho quadruplica, e o custo é multiplicado por `4² = 16`.
+
+</details>
+
+2. Um algoritmo Θ(n log n) levou 1 s com `n = 100.000`. Que tempo se espera para `n = 1.000.000`?
+
+<details><summary>Resposta</summary>
+
+Cerca de 12 s, porque o fator é `(10⁶ · log₂ 10⁶) / (10⁵ · log₂ 10⁵)`, ou seja, 19,93 / 1,66 ≈ 12.
+
+</details>
+
+3. Por que `(clock() - ini) / CLOCKS_PER_SEC` mostra 0 para um trecho que levou 0,3 s, e como consertar?
+
+<details><summary>Resposta</summary>
+
+Os dois lados são inteiros no Linux, e a divisão inteira de 0,3 dá 0. Use `1000.0 * (clock() - ini) / CLOCKS_PER_SEC`.
+
+</details>
 
 ### Exercícios
 

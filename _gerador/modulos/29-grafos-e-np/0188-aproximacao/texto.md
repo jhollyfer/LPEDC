@@ -132,3 +132,29 @@ Para cada carga, o first fit procura a primeira viagem com espaço ou abre uma n
 no pior caso:
 
 {{fluxograma}}
+
+{{confira}}
+
+1. Com viagens de capacidade 10 e cargas 6, 6, 4 e 4, qual o limite inferior de viagens e quantas o first fit usa?
+
+<details><summary>Resposta</summary>
+
+O limite inferior é 2 (`20 / 10`) e o first fit usa 2. O primeiro 6 abre a viagem 1, o segundo 6 não cabe nela e abre a 2, e cada 4 cai na primeira viagem com 4 t livres.
+
+</details>
+
+2. No caminho `a - b - c - d`, o algoritmo 2-aproximado de cobertura escolhe a aresta `a-b` primeiro. Que cobertura ele devolve e qual a ótima?
+
+<details><summary>Resposta</summary>
+
+Devolve `{a, b, c, d}`, de tamanho 4: depois de pôr `a` e `b`, a aresta `c-d` ainda está descoberta, e ele põe as duas pontas. A ótima é `{b, c}`, de tamanho 2, então o fator 2 aparece inteiro.
+
+</details>
+
+3. A garantia de 2 × ótimo do caixeiro viajante vale para distâncias quaisquer?
+
+<details><summary>Resposta</summary>
+
+Não, só com a desigualdade triangular. Ela é o que garante que pular uma cidade repetida só encurta a rota. Sem ela, nenhum fator constante é possível, a menos que P = NP.
+
+</details>

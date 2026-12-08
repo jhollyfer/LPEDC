@@ -138,3 +138,29 @@ Na linear, o 20 cai no meio do bloco e vai para o 8. Na quadrática, 31, 44 e 57
 57 na dupla: `(5 + 10) % 13 = 2` está livre:
 
 {{fluxograma}}
+
+{{confira}}
+
+1. Com `m = 13` e posição inicial 3, quais as quatro primeiras posições da sondagem quadrática com `c₁ = 0` e `c₂ = 1`?
+
+<details><summary>Resposta</summary>
+
+São 3, 4, 7 e 12. As somas são `3 + 0`, `3 + 1`, `3 + 4` e `3 + 9`, todas módulo 13.
+
+</details>
+
+2. Com `m = 13`, `h₁(k) = k % 13` e `h₂(k) = 1 + k % 12`, quais as três primeiras posições da chave 18 na dispersão dupla?
+
+<details><summary>Resposta</summary>
+
+São 5, 12 e 6. A posição inicial é `18 % 13 = 5` e o passo é `1 + 18 % 12 = 7`. A terceira vale `(5 + 14) % 13 = 6`.
+
+</details>
+
+3. Por que remover uma chave marcando a posição como livre quebra a busca?
+
+<details><summary>Resposta</summary>
+
+Porque outra chave pode ter passado por essa posição ocupada e ido para mais adiante. A busca dela pararia na posição livre e diria que a chave não existe. A lápide faz a busca seguir em frente.
+
+</details>

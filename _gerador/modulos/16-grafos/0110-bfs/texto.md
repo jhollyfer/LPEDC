@@ -147,3 +147,29 @@ distância, e nada acontece:
 | Otto | Rita | 3 | Pedro, Rita |
 | Pedro | nenhum (Rita já tem dist) | | Rita |
 | Rita | nenhum | | (vazia) |
+
+{{confira}}
+
+1. Grafo com as arestas 0-1, 0-2, 1-3, 2-3 e 3-4. Qual a `dist` de cada vértice na BFS a partir do 0, e o caminho até o 4?
+
+<details><summary>Resposta</summary>
+
+As distâncias são 0, 1, 1, 2 e 3. O caminho é `0, 1, 3, 4`, porque o 1 sai da fila antes do 2 e descobre o 3 primeiro (`pai[3] = 1`).
+
+</details>
+
+2. Entre A e B há uma rua de 10 minutos. Também há A-C com 1 minuto e C-B com 1 minuto. O que a BFS devolve e qual o caminho mínimo?
+
+<details><summary>Resposta</summary>
+
+A BFS devolve a rua direta `A, B` (1 aresta, 10 minutos). O mínimo é `A, C, B`, com 2 minutos. Com pesos diferentes, use o Dijkstra.
+
+</details>
+
+3. No grafo do primeiro exercício, o vértice só é marcado ao sair da fila. Quantas vezes o 3 entra na fila?
+
+<details><summary>Resposta</summary>
+
+Entra 2 vezes. Quando o 1 sai, o 3 ainda não está marcado e entra. Quando o 2 sai, o 3 ainda não foi retirado e entra de novo.
+
+</details>

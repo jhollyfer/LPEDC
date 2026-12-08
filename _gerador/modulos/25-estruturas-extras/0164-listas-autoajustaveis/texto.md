@@ -143,3 +143,29 @@ Até achar, é a busca de sempre. Depois do "Sim", o nó que não é o primeiro 
 religado no início. O caminho verde é Caio, achado na quarta volta:
 
 {{fluxograma}}
+
+{{confira}}
+
+1. A lista é `A B C D E` e a busca por `D` usa mover para a frente. Qual o custo e como fica a lista?
+
+<details><summary>Resposta</summary>
+
+O custo é 4 comparações e a lista fica `D A B C E`. O `D` é achado na quarta posição e religado no início.
+
+</details>
+
+2. A lista é `A B C D` e a busca por `C` usa transposição. Como fica a lista?
+
+<details><summary>Resposta</summary>
+
+Fica `A C B D`. O `C` troca de lugar com o vizinho da frente, o `B`, e anda uma casa só. A busca custou 3 comparações.
+
+</details>
+
+3. Por que mover para a frente combina mais com lista encadeada do que com vetor?
+
+<details><summary>Resposta</summary>
+
+Na lista, tirar o nó e pô-lo no início são três atribuições de ponteiro. No vetor, levar o décimo item para a frente obriga a copiar os nove anteriores uma casa para trás.
+
+</details>

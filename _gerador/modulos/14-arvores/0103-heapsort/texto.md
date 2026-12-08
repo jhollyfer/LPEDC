@@ -146,3 +146,29 @@ A fase 1. Os pais são os índices 2, 1 e 0 (`n / 2 - 1 = 2`):
 | `v[2] = 73` | 25 e 66 | 73 já é o maior: fica | `52 18 73 40 91 25 66` |
 | `v[1] = 18` | 40 e 91 | troca com o 91 | `52 91 73 40 18 25 66` |
 | `v[0] = 52` | 91 e 73 | troca com o 91; depois, filhos 40 e 18: fica | `91 52 73 40 18 25 66` |
+
+{{confira}}
+
+1. Na fase 1 do heapsort, construa o heap de `[4 9 7 2]`. Quais pais descem e como fica o vetor?
+
+<details><summary>Resposta</summary>
+
+Os pais são os índices 1 e 0 (`n / 2 - 1 = 1`). O 9 já é maior que o filho 2 e fica. O 4 troca com o 9, e o vetor vira `[9 4 7 2]`.
+
+</details>
+
+2. Em `[9 4 7 2]`, faça a primeira volta da fase 2. Como fica o vetor?
+
+<details><summary>Resposta</summary>
+
+Fica `[7 4 2 | 9]`. O 9 troca com o 2 e fica no fim. O heap encolhe para 3 posições, e o 2 desce trocando com o 7.
+
+</details>
+
+3. Quantas voltas a fase 2 faz para ordenar 1000 elementos?
+
+<details><summary>Resposta</summary>
+
+Faz 999 voltas, uma por elemento, até sobrar só um. Cada volta custa no máximo log₂ 1000 trocas na descida.
+
+</details>

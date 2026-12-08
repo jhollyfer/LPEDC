@@ -128,3 +128,29 @@ e 160). O fluxograma segue a função em ordem: confere o `p` (deslocar 32 bits 
 indefinido), multiplica, deixa o `uint32_t` cortar o produto e desloca:
 
 {{fluxograma}}
+
+{{confira}}
+
+1. Com `k % 8`, onde caem as chaves 8, 16, 24 e 32? Que tamanho de tabela resolve?
+
+<details><summary>Resposta</summary>
+
+Todas caem no balde 0, porque `k % 8` guarda só os 3 bits de baixo, e esses números têm esses bits zerados. Com `m = 7`, que é primo, elas caem nos baldes 1, 2, 3 e 4.
+
+</details>
+
+2. Com `s = 2654435769u`, `k = 1` e `m = 16`, em que balde cai a chave? Confira com a conta em `double`.
+
+<details><summary>Resposta</summary>
+
+No balde 9. O produto `1 * s` cabe em 32 bits, e `s >> 28` dá 9. Em `double`, `0,618... * 16 = 9,88...`, e a parte inteira também é 9.
+
+</details>
+
+3. Por que o produto da multiplicação precisa ser `uint32_t`, e não `int`?
+
+<details><summary>Resposta</summary>
+
+Porque a conta tem que dar a volta módulo 2³², e isso só é definido para tipos sem sinal. Com `int`, o produto estoura, e estouro de inteiro com sinal é comportamento indefinido.
+
+</details>

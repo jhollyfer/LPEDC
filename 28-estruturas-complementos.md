@@ -70,7 +70,7 @@ posições olhadas e verde marca onde a chave foi achada.
 ---
 
 > [!NOTE]
-> Cada assunto tem três partes: **Conceito** (a explicação), **Exemplo** (um programa que compila sozinho: rode e compare com a saída no fim do código) e **Exercícios** (cada um é um arquivo em `material/` com o esqueleto e o espaço para a resposta; resoluções em `_respostas/28-estruturas-complementos/`).
+> Cada assunto tem estas partes: **Conceito** (a explicação), **Exemplo** (um programa que compila sozinho: rode e compare com a saída no fim do código), **Confira** (perguntas para aplicar a ideia num caso novo, com a resposta escondida) e **Exercícios** (cada um é um arquivo em `material/` com o esqueleto e o espaço para a resposta; resoluções em `_respostas/28-estruturas-complementos/`).
 
 ## 0174 · Lista com sentinela
 
@@ -226,6 +226,32 @@ Mais exemplos para rodar:
 
 - [`A347.c`](material/A347.c): Vazia, um nó, vários: o mesmo código
 - [`A348.c`](material/A348.c): Juntar duas filas em O(1)
+
+### Confira
+
+1. Como se testa se uma `ListaS *L` está vazia, e qual ponteiro você usa para inserir no fim?
+
+<details><summary>Resposta</summary>
+
+Está vazia quando `L->nil.prox == &L->nil`. Para inserir no fim, chame a inserção com `y = L->nil.ant`, o último nó. Se a lista estiver vazia, o último é a própria sentinela, e o código é o mesmo.
+
+</details>
+
+2. Por que o laço `while (x->chave != chave)` de `sent_busca` sempre termina?
+
+<details><summary>Resposta</summary>
+
+Porque a chave procurada foi guardada na sentinela antes do laço. Se nenhum nó real a tem, o laço dá a volta e para na sentinela, que sempre bate.
+
+</details>
+
+3. A lista é `[ 12 7 ]` e você chama `sent_busca(L, 3)`. O que a função devolve e como interpretar?
+
+<details><summary>Resposta</summary>
+
+Devolve `&L->nil`. O laço passou pelo 12 e pelo 7 e parou na sentinela, então a chave 3 não está na lista.
+
+</details>
 
 ### Exercícios
 
@@ -452,6 +478,32 @@ Mais exemplos para rodar:
 
 - [`A349.c`](material/A349.c): Em ordem sem recursão e sem pilha
 - [`A350.c`](material/A350.c): O próximo ônibus a partir de agora
+
+### Confira
+
+1. Uma BST tem raiz 5, filhos 3 e 8, e o 3 tem um filho esquerdo 1. Quanto valem a altura da raiz, a profundidade do 1 e o fator de balanceamento da raiz?
+
+<details><summary>Resposta</summary>
+
+A altura da raiz é 2, a profundidade do 1 é 2 e o fator da raiz é 1. A esquerda tem altura 1 (a subárvore do 3) e a direita tem altura 0 (o 8), e `1 - 0` dá 1.
+
+</details>
+
+2. Na mesma árvore, qual o sucessor do 1 e qual o do 8?
+
+<details><summary>Resposta</summary>
+
+O sucessor do 1 é o 3, e o do 8 não existe. O 1 não tem filho direito e é filho esquerdo do 3, então o 3 é o primeiro ancestral a que se chega vindo da esquerda. O 8 é a maior chave: a subida só passa por filhos direitos e acaba em `NULL`.
+
+</details>
+
+3. Qual a altura de uma árvore vazia e a de uma folha?
+
+<details><summary>Resposta</summary>
+
+Vazia vale -1 e folha vale 0, pela convenção do Cormen que conta em arestas. Assim a conta `1 + max(altura(esq), altura(dir))` dá certo também no nó sem filhos.
+
+</details>
 
 ### Exercícios
 
@@ -706,6 +758,32 @@ Mais exemplos para rodar:
 
 - [`A351.c`](material/A351.c): Esvaziando pela esquerda
 - [`A352.c`](material/A352.c): Fator 0 no filho: o caso que só a remoção tem
+
+### Confira
+
+1. Depois de uma remoção, um nó tem fator 2 e o filho esquerdo dele tem fator 0. Qual rotação resolve, e o desequilíbrio sobe para o avô?
+
+<details><summary>Resposta</summary>
+
+Uma rotação simples à direita no nó. A subárvore mantém a altura que tinha antes da remoção, então o desequilíbrio não sobe e o conserto para ali.
+
+</details>
+
+2. Um nó tem fator -2 e o filho direito dele tem fator 1. Qual rotação resolve?
+
+<details><summary>Resposta</summary>
+
+A dupla: rotação à direita no filho e depois à esquerda no nó. O sinal do filho (positivo) é contrário ao do pai (negativo), e só nesse caso a simples não basta.
+
+</details>
+
+3. Numa AVL com raiz 10, filhos 5 e 15, e o 15 com filhos 12 e 20, você remove o 10. Que chave ocupa a raiz?
+
+<details><summary>Resposta</summary>
+
+O 12, o sucessor do 10 (o mínimo da subárvore direita). A raiz recebe a cópia da chave 12, e o nó original do 12 é removido da subárvore direita.
+
+</details>
 
 ### Exercícios
 
@@ -975,6 +1053,32 @@ Mais exemplos para rodar:
 - [`A353.c`](material/A353.c): A altura que a rubro-negra garante
 - [`A354.c`](material/A354.c): Quantas vezes cada caso aparece
 
+### Confira
+
+1. Numa rubro-negra clássica, você insere 10, 20 e 30 nessa ordem. Como fica a árvore?
+
+<details><summary>Resposta</summary>
+
+O 20 vira a raiz, preto, com o 10 e o 30 vermelhos. Ao inserir o 30, o pai (20) é vermelho e o tio é `T.nil`, que é preto, com `z` em linha. É o caso 3: pinta o 20 de preto, o 10 de vermelho e gira à esquerda no 10.
+
+</details>
+
+2. Uma árvore rubro-negra tem 7 nós. Qual o limite superior da altura?
+
+<details><summary>Resposta</summary>
+
+A altura é no máximo 6, porque `h ≤ 2 log₂(n + 1)` e `2 · log₂ 8 = 6`.
+
+</details>
+
+3. No caso 1 (tio vermelho), por que o laço continua depois de recolorir?
+
+<details><summary>Resposta</summary>
+
+Porque o avô virou vermelho e pode ter um pai vermelho, o que quebraria a propriedade 4. Então `z` passa a ser o avô e o conserto repete lá em cima, sem rotação.
+
+</details>
+
 ### Exercícios
 
 **Exercício E1057** · ★☆☆
@@ -1211,6 +1315,32 @@ Mais exemplos para rodar:
 
 - [`A355.c`](material/A355.c): Potência de 2 só enxerga os bits de baixo
 - [`A356.c`](material/A356.c): Multiplicação com double e com deslocamento
+
+### Confira
+
+1. Com `k % 8`, onde caem as chaves 8, 16, 24 e 32? Que tamanho de tabela resolve?
+
+<details><summary>Resposta</summary>
+
+Todas caem no balde 0, porque `k % 8` guarda só os 3 bits de baixo, e esses números têm esses bits zerados. Com `m = 7`, que é primo, elas caem nos baldes 1, 2, 3 e 4.
+
+</details>
+
+2. Com `s = 2654435769u`, `k = 1` e `m = 16`, em que balde cai a chave? Confira com a conta em `double`.
+
+<details><summary>Resposta</summary>
+
+No balde 9. O produto `1 * s` cabe em 32 bits, e `s >> 28` dá 9. Em `double`, `0,618... * 16 = 9,88...`, e a parte inteira também é 9.
+
+</details>
+
+3. Por que o produto da multiplicação precisa ser `uint32_t`, e não `int`?
+
+<details><summary>Resposta</summary>
+
+Porque a conta tem que dar a volta módulo 2³², e isso só é definido para tipos sem sinal. Com `int`, o produto estoura, e estouro de inteiro com sinal é comportamento indefinido.
+
+</details>
 
 ### Exercícios
 
@@ -1450,6 +1580,32 @@ Mais exemplos para rodar:
 
 - [`A357.c`](material/A357.c): Medindo os agrupamentos
 - [`A358.c`](material/A358.c): Lápides que se acumulam
+
+### Confira
+
+1. Com `m = 13` e posição inicial 3, quais as quatro primeiras posições da sondagem quadrática com `c₁ = 0` e `c₂ = 1`?
+
+<details><summary>Resposta</summary>
+
+São 3, 4, 7 e 12. As somas são `3 + 0`, `3 + 1`, `3 + 4` e `3 + 9`, todas módulo 13.
+
+</details>
+
+2. Com `m = 13`, `h₁(k) = k % 13` e `h₂(k) = 1 + k % 12`, quais as três primeiras posições da chave 18 na dispersão dupla?
+
+<details><summary>Resposta</summary>
+
+São 5, 12 e 6. A posição inicial é `18 % 13 = 5` e o passo é `1 + 18 % 12 = 7`. A terceira vale `(5 + 14) % 13 = 6`.
+
+</details>
+
+3. Por que remover uma chave marcando a posição como livre quebra a busca?
+
+<details><summary>Resposta</summary>
+
+Porque outra chave pode ter passado por essa posição ocupada e ido para mais adiante. A busca dela pararia na posição livre e diria que a chave não existe. A lápide faz a busca seguir em frente.
+
+</details>
 
 ### Exercícios
 
@@ -1692,6 +1848,32 @@ Mais exemplos para rodar:
 - [`A359.c`](material/A359.c): A tabela do campeonato com qsort
 - [`A360.c`](material/A360.c): Duas passadas estáveis viram uma chave composta
 
+### Confira
+
+1. Você ordena 5000 registros com chaves inteiras de 100 a 199 pelo pigeonhole. Quantas casas são criadas, em que casa entra a chave 137 e qual o custo?
+
+<details><summary>Resposta</summary>
+
+São 100 casas (`199 - 100 + 1`), a chave 137 entra na casa de índice 37 e o custo é O(n + r), ou seja, O(5000 + 100).
+
+</details>
+
+2. Para ordenar pessoas por sobrenome e, no empate, por nome, usando duas passadas estáveis, qual campo se ordena primeiro?
+
+<details><summary>Resposta</summary>
+
+Primeiro o nome, depois o sobrenome. A última passada decide a ordem principal, e como ela é estável, quem empata no sobrenome mantém a ordem do nome.
+
+</details>
+
+3. A ordenação por seleção, rodando em `[3a, 3b, 1]`, mantém a ordem dos dois 3?
+
+<details><summary>Resposta</summary>
+
+Não. Na primeira volta, o menor (1) troca com o primeiro elemento (`3a`) e o vetor fica `[1, 3b, 3a]`. A troca entre posições distantes pôs o `3a` depois do `3b`.
+
+</details>
+
 ### Exercícios
 
 **Exercício E1075** · ★☆☆
@@ -1926,6 +2108,32 @@ Mais exemplos para rodar:
 
 - [`A361.c`](material/A361.c): Um dia cheio, marcado em ordem
 - [`A362.c`](material/A362.c): Encaixes ao longo do dia
+
+### Confira
+
+1. Qual estrutura da agenda responde "qual a próxima consulta depois das 8h45", e por que a hash não serve?
+
+<details><summary>Resposta</summary>
+
+A rubro-negra, com o teto de 845 e o sucessor se o horário estiver vago. A hash espalha as chaves de propósito, então perde a ordem e não sabe qual horário vem depois de outro.
+
+</details>
+
+2. Por que uma estrutura guarda o CPF, e não um ponteiro, para se referir à outra?
+
+<details><summary>Resposta</summary>
+
+Porque cada estrutura mexe nos próprios nós: a rotação troca quem é filho de quem e a sondagem pode mover o paciente. Um ponteiro para dentro da outra poderia ficar apontando para o lugar errado. A chave sempre acha o dado.
+
+</details>
+
+3. Uma paciente desmarca e ninguém espera por aquele horário. O que muda na árvore e na hash?
+
+<details><summary>Resposta</summary>
+
+Na árvore, o nó fica com `cpf = 0`, marcando o horário vago, porque ela não tem remoção. Na hash, o horário da paciente é apagado. Se só uma delas mudar, as duas passam a discordar.
+
+</details>
 
 ### Exercícios
 

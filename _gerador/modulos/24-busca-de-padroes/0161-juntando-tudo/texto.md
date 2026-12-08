@@ -157,3 +157,29 @@ O grep é um laço que passa pelas linhas e chama a busca em cada uma:
 O KMP fez **mais** comparações que a força bruta, porque em texto comum ela
 falha na primeira letra. O número do Rabin-Karp só conta a conferência letra a
 letra. As contas de hash das 317 janelas não entram.
+
+{{confira}}
+
+1. Você tem 500 palavras de 6 letras para procurar no mesmo texto de uma vez. Qual dos quatro algoritmos combina melhor com isso?
+
+<details><summary>Resposta</summary>
+
+O Rabin-Karp. Ele trata cada janela como um número e compara o hash dela com os 500 hashes dos padrões, que têm o mesmo tamanho. Isso custa quase o mesmo que procurar um padrão só.
+
+</details>
+
+2. Por que o contador de comparações de letra não serve para dizer qual algoritmo é mais rápido em segundos?
+
+<details><summary>Resposta</summary>
+
+Porque ele só conta comparações de letra. As multiplicações e restos do Rabin-Karp e as consultas à tabela do Horspool ficam de fora. Para o tempo, meça com `clock()` em textos grandes.
+
+</details>
+
+3. Escreva a chamada que conta quantas vezes `"ana"` aparece em `"banana"` usando o KMP por um ponteiro `Busca`, sem guardar posições.
+
+<details><summary>Resposta</summary>
+
+`long c = 0; Busca b = pb_kmp; int total = b("banana", 6, "ana", 3, NULL, 0, &c);`. Com `pos` igual a `NULL` a função só conta, e `total` vale 2 (posições 1 e 3).
+
+</details>

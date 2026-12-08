@@ -149,3 +149,29 @@ palavra diferente, que cria o nó com 0). Os dois caminhos se juntam no
 `vezes++`:
 
 {{fluxograma}}
+
+{{confira}}
+
+1. O contador converte as letras com `tolower` em ambiente C comum e trata bytes acima de 127 como letras. Quantas palavras diferentes há em "Pão pão PÃO"?
+
+<details><summary>Resposta</summary>
+
+Há 2: `pão` (contada 2 vezes) e `pÃo`. O `tolower` só mexe nas letras ASCII, e os bytes do `Ã` ficam como estão.
+
+</details>
+
+2. Um texto tem 100.000 palavras e 1000 diferentes. Quantas comparações faz a busca sequencial e quantas a tabela, aproximadamente?
+
+<details><summary>Resposta</summary>
+
+A busca sequencial faz até cerca de 10⁸ comparações (N · d), e a tabela faz cerca de 10⁵ passos (O(N)), mais o `qsort` de 1000 itens.
+
+</details>
+
+3. Por que `m = 31` é má escolha com o hash polinomial de base 31, e quais palavras colidem?
+
+<details><summary>Resposta</summary>
+
+Porque toda parcela multiplicada por 31 some no resto, e o balde passa a depender só da última letra. "gato" e "pato" caem no mesmo balde.
+
+</details>

@@ -161,3 +161,29 @@ int main(void) {
 caminho verde é Bruno apagando a nota: a coluna 3 existe e o valor novo é 0:
 
 {{fluxograma}}
+
+{{confira}}
+
+1. Uma matriz `int` de 10 000 × 10 000 tem só 50 000 valores diferentes de zero. Quantos bytes ocupa cheia e quantos ocupam as células da lista por linha (16 bytes cada)?
+
+<details><summary>Resposta</summary>
+
+Cheia, ocupa 400 000 000 bytes (400 MB). As células ocupam 800 000 bytes (50 000 × 16), mais o vetor de 10 000 ponteiros. A lista por linha compensa muito aqui.
+
+</details>
+
+2. A linha 2 tem células nas colunas 1 e 4. O que `esp_define(m, 2, 1, 0)` faz?
+
+<details><summary>Resposta</summary>
+
+Remove a célula da coluna 1, que é a primeira da lista. Como `ant` é `NULL`, o código faz `m->linha[2] = p->prox`, libera a célula e diminui `nao_zeros`. A linha fica só com a coluna 4.
+
+</details>
+
+3. Uma matriz 100 × 100 tem 3 000 valores diferentes de zero. A lista por linha economiza memória?
+
+<details><summary>Resposta</summary>
+
+Não. A matriz cheia ocupa 40 000 bytes (10 000 × 4) e as células ocupam 48 000 bytes (3 000 × 16). A lista só ganha quando menos de 1/4 das posições têm valor.
+
+</details>

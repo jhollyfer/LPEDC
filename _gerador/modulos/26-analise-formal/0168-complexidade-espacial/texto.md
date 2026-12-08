@@ -150,3 +150,29 @@ O `i` anda da esquerda e o `j` da direita até se cruzarem. São 3 trocas para
 6 paradas, tempo Θ(n) e espaço extra Θ(1):
 
 {{fluxograma}}
+
+{{confira}}
+
+1. Uma busca binária recursiva procura numa lista de 1 milhão de elementos. Quantos quadros ficam empilhados, no máximo, e qual o espaço extra?
+
+<details><summary>Resposta</summary>
+
+Uns 20 quadros, porque `log₂ 1 000 000` é perto de 20. O espaço extra é Θ(log n), todo da pilha. A versão com laço usa Θ(1).
+
+</details>
+
+2. Dentro de `main`, você declara `int tabela[2000000];` (sem `static`). Qual o risco?
+
+<details><summary>Resposta</summary>
+
+O vetor ocupa 8 000 000 bytes na pilha, quase todo o limite típico de 8 MB (8 388 608 bytes), e o programa pode terminar em *segmentation fault*. Com `static` ou `malloc`, ele sai da pilha.
+
+</details>
+
+3. Merge sort e heapsort custam Θ(n log n) de tempo. Qual dos dois é in-place?
+
+<details><summary>Resposta</summary>
+
+O heapsort, com espaço extra Θ(1). O merge sort usa um vetor auxiliar de Θ(n) para a intercalação.
+
+</details>

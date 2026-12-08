@@ -136,3 +136,29 @@ O laço não sabe qual estrutura está medindo. Cada volta cria um concorrente,
 insere, busca e mostra o custo médio:
 
 {{fluxograma}}
+
+{{confira}}
+
+1. Uma BST recebe as chaves 1 a 7 em ordem crescente. Quantas comparações custa buscar o 7?
+
+<details><summary>Resposta</summary>
+
+Custa 7. Cada chave nova vai para a direita da anterior, e a árvore vira uma lista de altura 7. Na AVL as rotações mantêm a altura em 3.
+
+</details>
+
+2. Você quer incluir um quinto concorrente na bancada. O que muda no programa que mede?
+
+<details><summary>Resposta</summary>
+
+Só o vetor `CONCORRENTES`: entra mais uma struct `Estrutura` com os ponteiros das operações, e `NUM_CONCORRENTES` aumenta em 1. A função `mede` chama `e->busca`, sem saber o que há do outro lado.
+
+</details>
+
+3. A chamada `e->busca(d, chave, &custo)` tem um custo extra de tempo. Por que ele não aparece na contagem de comparações?
+
+<details><summary>Resposta</summary>
+
+Porque o contador só soma as chaves comparadas. O salto da chamada indireta, que lê o ponteiro para descobrir a função, só aparece num cronômetro como `clock()`.
+
+</details>

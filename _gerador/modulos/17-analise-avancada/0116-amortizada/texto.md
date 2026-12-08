@@ -147,3 +147,29 @@ fluxograma segue a 9ª inserção, a mais cara. Nela o vetor tem 8 de 8 posiçõ
 caminho passa pela mudança inteira:
 
 {{fluxograma}}
+
+{{confira}}
+
+1. Um vetor começa com capacidade 1 e dobra ao encher. Para 20 inserções, quantas cópias de elemento acontecem, e o total passa de `3n`?
+
+<details><summary>Resposta</summary>
+
+Acontecem 31 cópias (1 + 2 + 4 + 8 + 16, nas inserções 2, 3, 5, 9 e 17). Com as 20 escritas o total é 51, abaixo de `3 · 20 = 60`.
+
+</details>
+
+2. Um contador binário de 3 bits parte de 000 e soma 1 sete vezes. Quantos bits trocam no total?
+
+<details><summary>Resposta</summary>
+
+Trocam 11: o bit 0 troca 7 vezes, o bit 1 troca 3 e o bit 2 troca 1. É menos que `2 · 7 = 14`.
+
+</details>
+
+3. Alguém diz: "a inserção é O(1) amortizado, então cada inserção leva tempo constante". Está certo?
+
+<details><summary>Resposta</summary>
+
+Não. A inserção que enche o vetor copia tudo e custa O(n). O O(1) amortizado vale para o total, na pior sequência.
+
+</details>

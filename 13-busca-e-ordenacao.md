@@ -56,7 +56,7 @@ AddressSanitizer e o UBSan param o programa nos erros de índice e de overflow.
 ---
 
 > [!NOTE]
-> Cada assunto tem três partes: **Conceito** (a explicação), **Exemplo** (um programa que compila sozinho: rode e compare com a saída no fim do código) e **Exercícios** (cada um é um arquivo em `material/` com o esqueleto e o espaço para a resposta; resoluções em `_respostas/13-busca-e-ordenacao/`).
+> Cada assunto tem estas partes: **Conceito** (a explicação), **Exemplo** (um programa que compila sozinho: rode e compare com a saída no fim do código), **Confira** (perguntas para aplicar a ideia num caso novo, com a resposta escondida) e **Exercícios** (cada um é um arquivo em `material/` com o esqueleto e o espaço para a resposta; resoluções em `_respostas/13-busca-e-ordenacao/`).
 
 ## 0089 · Busca sequencial
 
@@ -178,6 +178,32 @@ Mais exemplos para rodar:
 
 - [`A177.c`](material/A177.c): Quantas vezes o aluno passou na catraca
 - [`A178.c`](material/A178.c): A sentinela no fim da fila
+
+### Confira
+
+1. No vetor `{5, 9, 5, 2}`, a busca sequencial procura `x = 5`. Qual índice ela devolve e quantas comparações faz?
+
+<details><summary>Resposta</summary>
+
+Devolve 0, com 1 comparação. A função para no primeiro elemento igual e nunca olha o segundo 5.
+
+</details>
+
+2. Num vetor de 1000 elementos sem o valor procurado, quantas comparações a busca faz? E se o vetor dobrar para 2000?
+
+<details><summary>Resposta</summary>
+
+Faz 1000 comparações, e com 2000 elementos faz 2000. Para dizer "não tem" é preciso olhar todos, e por isso o custo é O(n).
+
+</details>
+
+3. Num laço `for`, o `return -1;` foi escrito logo depois do `if (v[i] == x) return i;`, ainda dentro do laço. O que a função devolve para `v = {3, 8, 1}` e `x = 8`?
+
+<details><summary>Resposta</summary>
+
+Devolve -1, embora o 8 esteja na posição 1. Na primeira volta o 3 não é o 8, e o `return -1` encerra a função antes de olhar o resto.
+
+</details>
 
 ### Exercícios
 
@@ -424,6 +450,32 @@ Mais exemplos para rodar:
 - [`A179.c`](material/A179.c): Um milhão de notas fiscais
 - [`A180.c`](material/A180.c): Em qual faixa de frete cai o pacote?
 
+### Confira
+
+1. Num vetor ordenado de 1000 elementos, quantas voltas a busca binária faz no máximo?
+
+<details><summary>Resposta</summary>
+
+Faz no máximo 10 voltas, porque ⌊log₂ 1000⌋ + 1 = 9 + 1. Cada volta descarta metade do que sobrou.
+
+</details>
+
+2. Em `v = {10, 20, 30, 40, 50, 60, 70}`, a busca binária procura `x = 60`. Que valores de `meio` ela visita?
+
+<details><summary>Resposta</summary>
+
+Visita o índice 3 (valor 40) e depois o 5 (valor 60), e devolve 5 em 2 voltas. Como 40 < 60, `ini` vai para 4 e o novo meio é 4 + (6 - 4) / 2 = 5.
+
+</details>
+
+3. Você roda a busca binária de `x = 1` em `{9, 3, 7, 1, 5}`, que não está ordenado. O que ela devolve?
+
+<details><summary>Resposta</summary>
+
+Devolve -1, embora o 1 esteja no vetor. O meio é o 7, que é maior que 1, e a busca descarta a direita, onde o 1 está. Num vetor desordenado a resposta sai errada, sem aviso.
+
+</details>
+
 ### Exercícios
 
 **Exercício E535** · ★☆☆
@@ -654,6 +706,32 @@ Mais exemplos para rodar:
 - [`A181.c`](material/A181.c): Anagramas: borbulhando as letras
 - [`A182.c`](material/A182.c): A bandeirinha que economiza passadas
 
+### Confira
+
+1. Quantas inversões tem `{3, 1, 2}`, e quantas trocas o bubble sort faz nele?
+
+<details><summary>Resposta</summary>
+
+Tem 2 inversões, os pares (3, 1) e (3, 2), e o bubble sort faz 2 trocas. Cada troca de vizinhos desfaz exatamente uma inversão.
+
+</details>
+
+2. O vetor `{1, 2, 3, 4, 5}` já está em ordem. Com a bandeira `trocou`, quantas comparações o bubble sort faz?
+
+<details><summary>Resposta</summary>
+
+Faz 4 comparações. A primeira passada não troca nada, a bandeira continua `false` e o laço para.
+
+</details>
+
+3. Em `{2, 3, 4, 1}`, quantas passadas o bubble sort precisa para colocar o 1 na frente?
+
+<details><summary>Resposta</summary>
+
+Precisa de 3 passadas. O 1 só anda uma casa para a esquerda por passada, enquanto os maiores sobem de uma vez.
+
+</details>
+
 ### Exercícios
 
 **Exercício E541** · ★☆☆
@@ -866,6 +944,32 @@ Mais exemplos para rodar:
 
 - [`A183.c`](material/A183.c): Selection não se importa com a ordem de entrada
 - [`A184.c`](material/A184.c): A troca que passa por cima
+
+### Confira
+
+1. O selection sort ordena `{2a, 2b, 1}`, em que `2a` e `2b` têm a mesma chave. Em que ordem saem?
+
+<details><summary>Resposta</summary>
+
+Saem `1, 2b, 2a`. Na primeira passada o 1 troca com `2a` e manda `2a` para o fim, depois de `2b`. O selection sort é instável.
+
+</details>
+
+2. Quantas comparações o selection sort faz em 100 elementos já ordenados? E quantas trocas no máximo?
+
+<details><summary>Resposta</summary>
+
+Faz 4950 comparações, porque `100 · 99 / 2` não depende da ordem dos dados, e no máximo 99 trocas, uma por passada.
+
+</details>
+
+3. Depois de duas passadas em `{9, 4, 7, 1, 6}`, como fica o vetor e quantas trocas houve?
+
+<details><summary>Resposta</summary>
+
+Fica `{1, 4, 7, 9, 6}`, com 1 troca. Na primeira passada o 1 troca com o 9. Na segunda, o menor de `{4, 7, 9, 6}` já é o 4, e nada se troca.
+
+</details>
 
 ### Exercícios
 
@@ -1102,6 +1206,32 @@ Mais exemplos para rodar:
 
 - [`A185.c`](material/A185.c): A triagem que respeita a ordem de chegada
 - [`A186.c`](material/A186.c): Quase em ordem custa quase nada
+
+### Confira
+
+1. No insertion sort, a mão `{3, 5, 8}` recebe o 4. Quantos deslocamentos e quantas comparações o encaixe faz?
+
+<details><summary>Resposta</summary>
+
+Faz 2 deslocamentos (8 e 5) e 3 comparações, com 8, 5 e 3. O 3 não é maior que 4, o laço para e o 4 entra na posição 1.
+
+</details>
+
+2. Quantas comparações o insertion sort faz em 1000 elementos já ordenados?
+
+<details><summary>Resposta</summary>
+
+Faz 999, uma por elemento a partir do segundo, e nenhum deslocamento. É o melhor caso, O(n).
+
+</details>
+
+3. No laço de encaixe, trocar `v[i] > x` por `v[i] >= x` muda alguma coisa para dois elementos de chave 4?
+
+<details><summary>Resposta</summary>
+
+Muda: o método deixa de ser estável. O elemento novo empurra o 4 que já estava na mão e entra antes dele, e a ordem de chegada se inverte.
+
+</details>
 
 ### Exercícios
 
@@ -1354,6 +1484,32 @@ Mais exemplos para rodar:
 - [`A187.c`](material/A187.c): Merge sort sem recursão, de baixo para cima
 - [`A188.c`](material/A188.c): Os pedidos das duas lojas numa fila só
 
+### Confira
+
+1. Intercale `{2, 9}` com `{4, 5, 6}`. Quantas comparações a intercalação faz?
+
+<details><summary>Resposta</summary>
+
+Faz 4 comparações (2×4, 9×4, 9×5, 9×6) e o resultado é `{2, 4, 5, 6, 9}`. O 9 é o último e vai para o fim sem comparação, então o máximo é `n - 1`.
+
+</details>
+
+2. Quantos níveis de divisão tem o merge sort em 16 elementos, e quanto trabalho de intercalação, aproximadamente?
+
+<details><summary>Resposta</summary>
+
+Tem 4 níveis de intercalação, porque log₂ 16 = 4. Cada nível passa pelos 16 elementos, o que dá cerca de 64 operações.
+
+</details>
+
+3. Quanta memória extra o rascunho do merge sort gasta para 2 milhões de `int` de 4 bytes?
+
+<details><summary>Resposta</summary>
+
+Gasta 8 MB, porque o rascunho tem o mesmo tamanho do vetor (2.000.000 × 4 bytes). Esse é o preço do O(n log n) garantido.
+
+</details>
+
 ### Exercícios
 
 **Exercício E559** · ★☆☆
@@ -1598,6 +1754,32 @@ Mais exemplos para rodar:
 
 - [`A189.c`](material/A189.c): Duas pontas que se encontram: a separação de Hoare
 - [`A190.c`](material/A190.c): O pior caso: vetor que já chega em ordem
+
+### Confira
+
+1. Com pivô no último elemento, a separação de Lomuto rearranja `{9, 3, 7, 5}`. Como fica o vetor e que posição `j` ela devolve?
+
+<details><summary>Resposta</summary>
+
+Fica `{3, 5, 7, 9}` e devolve `j = 1`. Só o 3 é menor ou igual ao pivô 5. Ele vai para a frente, e o pivô troca com o 9 e cai na posição 1.
+
+</details>
+
+2. O quick sort com pivô no fim recebe `{1, 2, 3, 4, 5}`. Que caso é esse e quantas comparações as separações fazem?
+
+<details><summary>Resposta</summary>
+
+É o pior caso, O(n²). Cada pivô é o maior do pedaço, um lado fica vazio, e as comparações são 4 + 3 + 2 + 1 = 10.
+
+</details>
+
+3. O quick sort ordena `{2a, 2b, 1}` com pivô no fim. Em que ordem ficam os dois 2?
+
+<details><summary>Resposta</summary>
+
+Ficam `2b` antes de `2a`. O 1 é o pivô e, na troca final, vai para a posição 0, e o `2a` vai parar no fim. O quick sort é instável.
+
+</details>
 
 ### Exercícios
 
@@ -1845,6 +2027,32 @@ Mais exemplos para rodar:
 
 - [`A191.c`](material/A191.c): Duas vitrines do mesmo cardápio com qsort
 - [`A192.c`](material/A192.c): Cinco algoritmos, a mesma corrida
+
+### Confira
+
+1. Por que `return *(const double *) a - *(const double *) b;` não serve como comparação do `qsort` para `double`?
+
+<details><summary>Resposta</summary>
+
+Porque o `int` devolvido trunca a diferença: 0,5 - 0,2 = 0,3 vira 0, e a função diz que os dois empatam. Escreva `return (x > y) - (x < y);`.
+
+</details>
+
+2. Como é a chamada do `qsort` para `char nomes[20][30]`, com a função `cmp` que usa `strcmp`?
+
+<details><summary>Resposta</summary>
+
+É `qsort(nomes, 20, sizeof nomes[0], cmp);`, com `sizeof nomes[0]` valendo 30. A `cmp` converte os dois ponteiros para `const char *` e devolve `strcmp(a, b)`.
+
+</details>
+
+3. São 20 pedidos quase em ordem de horário, e a ordem de chegada deve ser mantida entre os iguais. Qual método da tabela serve melhor?
+
+<details><summary>Resposta</summary>
+
+O insertion sort. Ele é estável, faz perto de `n - 1` comparações em vetor quase ordenado e usa O(1) de memória extra.
+
+</details>
 
 ### Exercícios
 

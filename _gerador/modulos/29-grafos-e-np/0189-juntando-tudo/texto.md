@@ -184,3 +184,29 @@ mostra a decisão de um programa real: com poucos pontos, usa o exato; com muito
 aproximado e melhora o resultado:
 
 {{fluxograma}}
+
+{{confira}}
+
+1. Com 9 pontos e a farmácia fixa como partida, quantas rotas a força bruta testa?
+
+<details><summary>Resposta</summary>
+
+Testa 40 320, que é 8! (`(n - 1)!` com `n = 9`). Fixar o ponto de partida divide por `n` o total de ordens.
+
+</details>
+
+2. Qual a máscara do conjunto `{0, 2, 3}` e como testar, em C, se o ponto 2 está nele?
+
+<details><summary>Resposta</summary>
+
+A máscara vale 13 (`1 + 4 + 8`, binário `1101`). O teste é `13 >> 2 & 1`, que dá 1. O `>>` tem precedência maior que o `&`, então não precisa de parênteses.
+
+</details>
+
+3. Na redução do ciclo hamiltoniano ao TSP (arestas de G custam 1, as que faltam custam 2), a menor volta de G com 5 vértices custa 6. O que se conclui?
+
+<details><summary>Resposta</summary>
+
+G não tem ciclo hamiltoniano. Uma volta de custo 5 usaria só arestas de G, e ela não existe. A de custo 6 precisa de pelo menos uma aresta que falta em G.
+
+</details>

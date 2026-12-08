@@ -162,3 +162,29 @@ A pilha de chamadas da em ordem, a partir da raiz `*`. Cada linha é um
 | `*` → `+` → `4` | 4 | `8 - 3 * 4` |
 | `*` → `+` | + | `8 - 3 * 4 +` |
 | `*` → `+` → `2` | 2 | `8 - 3 * 4 + 2` |
+
+{{confira}}
+
+1. Uma árvore binária tem raiz 1, filho esquerdo 2, filho direito 3, e o 2 tem o filho esquerdo 4. Quais as saídas em pré-ordem, em ordem e pós-ordem?
+
+<details><summary>Resposta</summary>
+
+Pré-ordem: `1 2 4 3`. Em ordem: `4 2 1 3`. Pós-ordem: `4 2 3 1`. A única diferença é o momento do `printf` em relação às duas chamadas.
+
+</details>
+
+2. A conta `2+3*4` vira uma árvore de expressão. O que a pós-ordem mostra e quanto vale a conta?
+
+<details><summary>Resposta</summary>
+
+Mostra `2 3 4 * +`, e a conta vale 14. A raiz é o `+`, com o 2 à esquerda e o `*` à direita (3 e 4).
+
+</details>
+
+3. Uma árvore binária tem 10 nós. Quantos ponteiros `NULL` ela tem?
+
+<details><summary>Resposta</summary>
+
+Tem 11. São 20 ponteiros no total, e só 9 apontam para um nó, porque todo nó menos a raiz tem pai.
+
+</details>

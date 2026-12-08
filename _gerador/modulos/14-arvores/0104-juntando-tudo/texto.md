@@ -168,3 +168,29 @@ O exemplo A208 comanda o cadastro pelo teclado (`i 50 Ana 12`, `b 50`,
 um laço sobre o heap:
 
 {{fluxograma}}
+
+{{confira}}
+
+1. Entre 1 milhão de alunos, o pódio pede os 3 que mais treinaram. Qual o custo pela estratégia da cópia com heap, e por que é melhor que ordenar?
+
+<details><summary>Resposta</summary>
+
+O custo é O(n) para montar o heap mais 3 descidas de cerca de 20 trocas, e ordenar tudo custaria O(n log n). Para os k maiores, não é preciso ordenar o resto.
+
+</details>
+
+2. Você guarda o ponteiro de `cad_busca` para a matrícula 60, remove a matrícula 30 e só depois altera o aluno pelo ponteiro. Qual o risco?
+
+<details><summary>Resposta</summary>
+
+A remoção pode liberar o nó ou copiar o sucessor por cima dele, e o ponteiro passa a apontar para outro aluno ou para memória devolvida. Busque de novo depois de mexer na árvore.
+
+</details>
+
+3. Um trecho do programa faz `a->matricula = 99;` num nó da BST de matrículas. O que acontece com as buscas?
+
+<details><summary>Resposta</summary>
+
+O nó continua no lugar que a matrícula antiga lhe deu, e esse lugar não serve para o 99. A busca pelo 99 desce por um caminho em que ele não está e devolve "não achou".
+
+</details>

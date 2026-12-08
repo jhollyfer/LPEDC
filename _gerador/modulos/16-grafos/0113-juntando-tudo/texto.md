@@ -190,3 +190,29 @@ haveria rota para calcular. O A225 conta as partes soltas de um mapa e o A226 li
 com fibra óptica pelo Prim:
 
 {{fluxograma}}
+
+{{confira}}
+
+1. Que algoritmo responde cada pedido: (a) rota com menos trechos, (b) rota com menos quilômetros, (c) ligar 8 cidades com o mínimo de cabo?
+
+<details><summary>Resposta</summary>
+
+(a) BFS, porque todo trecho conta igual. (b) Dijkstra, que soma pesos. (c) Prim, que acha a árvore geradora mínima.
+
+</details>
+
+2. O triângulo tem A-B = 2, B-C = 2 e A-C = 3. Qual a soma das arestas escolhidas pelo Dijkstra a partir de A e pelo Prim a partir de A?
+
+<details><summary>Resposta</summary>
+
+O Dijkstra usa A-B e A-C (soma 5), porque `dist[C] = 3` é menor que 2 + 2. O Prim usa A-B e B-C (soma 4), porque só compara o custo da aresta.
+
+</details>
+
+3. Um trecho custa R$ 0 e a matriz usa `0` como "sem aresta". O que acontece?
+
+<details><summary>Resposta</summary>
+
+O algoritmo trata o trecho como inexistente e pode dizer que o destino é inalcançável. Use `-1` como marca de "sem aresta".
+
+</details>

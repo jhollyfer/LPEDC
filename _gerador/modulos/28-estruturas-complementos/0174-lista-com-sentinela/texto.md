@@ -145,3 +145,29 @@ A busca da ficha 40 passa pelo 12 e pelo 7 e para na sentinela, que guarda 40. S
 na sentinela, a ficha não está na fila. Se parou antes, achou:
 
 {{fluxograma}}
+
+{{confira}}
+
+1. Como se testa se uma `ListaS *L` está vazia, e qual ponteiro você usa para inserir no fim?
+
+<details><summary>Resposta</summary>
+
+Está vazia quando `L->nil.prox == &L->nil`. Para inserir no fim, chame a inserção com `y = L->nil.ant`, o último nó. Se a lista estiver vazia, o último é a própria sentinela, e o código é o mesmo.
+
+</details>
+
+2. Por que o laço `while (x->chave != chave)` de `sent_busca` sempre termina?
+
+<details><summary>Resposta</summary>
+
+Porque a chave procurada foi guardada na sentinela antes do laço. Se nenhum nó real a tem, o laço dá a volta e para na sentinela, que sempre bate.
+
+</details>
+
+3. A lista é `[ 12 7 ]` e você chama `sent_busca(L, 3)`. O que a função devolve e como interpretar?
+
+<details><summary>Resposta</summary>
+
+Devolve `&L->nil`. O laço passou pelo 12 e pelo 7 e parou na sentinela, então a chave 3 não está na lista.
+
+</details>

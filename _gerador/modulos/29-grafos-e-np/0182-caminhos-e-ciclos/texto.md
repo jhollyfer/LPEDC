@@ -175,3 +175,29 @@ usar. O desvio sai da Feira e é encaixado ali:
 Invertido: Garagem Praça Feira Igreja Escola Praça Posto Feira Garagem. Praça e Feira se
 repetem, então é um **circuito**, não um **ciclo**. O A363 faz as contas de grau num grafo
 dirigido. O A364 desenha a casinha "sem tirar o lápis", que é um trajeto aberto.
+
+{{confira}}
+
+1. Um grafo conexo tem 5 vértices com graus 3, 3, 2, 2 e 2. Quantas arestas tem, e há circuito euleriano?
+
+<details><summary>Resposta</summary>
+
+Tem 6 arestas, porque a soma dos graus é 12 e vale `2 × E`. Não há circuito euleriano, pois dois vértices têm grau ímpar. Há um trajeto euleriano aberto, que começa num deles e termina no outro.
+
+</details>
+
+2. Dois triângulos `A-B-C` e `A-D-E` dividem o vértice `A`. O percurso `A B C A D E A` é um ciclo ou um circuito?
+
+<details><summary>Resposta</summary>
+
+É um circuito, não um ciclo. Nenhuma aresta se repete, mas o vértice `A` aparece no meio do percurso, além de ser o começo e o fim.
+
+</details>
+
+3. Num grafo dirigido, um vértice tem grau de entrada 2 e grau de saída 1. Ele pode existir num grafo com circuito euleriano?
+
+<details><summary>Resposta</summary>
+
+Não. Num grafo dirigido, o circuito euleriano exige grau de entrada igual ao de saída em todo vértice. Quem chega duas vezes teria de sair duas vezes.
+
+</details>

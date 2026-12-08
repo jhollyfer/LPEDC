@@ -143,3 +143,29 @@ de 9 para 8:
 
 O exemplo A223 para ao fixar o destino. O A224 usa grafo dirigido (ônibus, em
 reais) e trata uma cidade que nenhuma linha alcança.
+
+{{confira}}
+
+1. Casa-A custa 2, Casa-B custa 7, A-B custa 3 e B-C custa 1. Qual a `dist` final de A, B e C a partir de Casa?
+
+<details><summary>Resposta</summary>
+
+Vale 2, 5 e 6. A rota até B passa pelo A (2 + 3 = 5, menor que 7), e a rota até C passa pelo B.
+
+</details>
+
+2. Num grafo dirigido, S→A pesa 2, S→B pesa 3, A→C pesa 1 e B→A pesa -2. O que o Dijkstra devolve para C e qual o valor real?
+
+<details><summary>Resposta</summary>
+
+Devolve 3, mas o caminho `S, B, A, C` custa 2. A aresta negativa chega depois de o A ter sido fixado, e o resultado sai errado, sem aviso.
+
+</details>
+
+3. Com 1000 vértices e matriz de pesos, quantas operações, aproximadamente, faz o Dijkstra? E com lista e heap, se `E` é 3000?
+
+<details><summary>Resposta</summary>
+
+Com matriz é O(V²), cerca de 1 milhão. Com lista e heap é O((V + E) log V), cerca de 4000 · 10 = 40 mil.
+
+</details>

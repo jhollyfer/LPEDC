@@ -131,3 +131,29 @@ Ana, que foi parar depois da Elisa. O fluxograma mostra as duas passadas, sem co
 alunos:
 
 {{fluxograma}}
+
+{{confira}}
+
+1. Você ordena 5000 registros com chaves inteiras de 100 a 199 pelo pigeonhole. Quantas casas são criadas, em que casa entra a chave 137 e qual o custo?
+
+<details><summary>Resposta</summary>
+
+São 100 casas (`199 - 100 + 1`), a chave 137 entra na casa de índice 37 e o custo é O(n + r), ou seja, O(5000 + 100).
+
+</details>
+
+2. Para ordenar pessoas por sobrenome e, no empate, por nome, usando duas passadas estáveis, qual campo se ordena primeiro?
+
+<details><summary>Resposta</summary>
+
+Primeiro o nome, depois o sobrenome. A última passada decide a ordem principal, e como ela é estável, quem empata no sobrenome mantém a ordem do nome.
+
+</details>
+
+3. A ordenação por seleção, rodando em `[3a, 3b, 1]`, mantém a ordem dos dois 3?
+
+<details><summary>Resposta</summary>
+
+Não. Na primeira volta, o menor (1) troca com o primeiro elemento (`3a`) e o vetor fica `[1, 3b, 3a]`. A troca entre posições distantes pôs o `3a` depois do `3b`.
+
+</details>

@@ -117,3 +117,29 @@ O fluxograma mostra o caminho do "caio". O laço dá quatro voltas, o índice é
 6, o armário está ocupado, e isso é a colisão:
 
 {{fluxograma}}
+
+{{confira}}
+
+1. Com `h(k) = k % 7`, em que baldes caem as chaves 15, 22 e 38? Alguma colide?
+
+<details><summary>Resposta</summary>
+
+Caem nos baldes 1, 1 e 3. O 15 e o 22 colidem, porque os dois deixam resto 1 na divisão por 7.
+
+</details>
+
+2. Com `m = 8`, as chaves 16, 24 e 40 caem em que balde? O que isso mostra sobre `m` potência de 2?
+
+<details><summary>Resposta</summary>
+
+As três caem no balde 0. Com `m = 2^p`, o resto guarda só os `p` bits de baixo, e chaves que repetem esses bits colidem. Prefira `m` primo.
+
+</details>
+
+3. A função soma os códigos das letras e tira o resto por 7. "sal" e "las" caem no mesmo balde?
+
+<details><summary>Resposta</summary>
+
+Caem: as duas somam 320 (115 + 97 + 108), e 320 % 7 = 5. A soma não vê a ordem das letras.
+
+</details>

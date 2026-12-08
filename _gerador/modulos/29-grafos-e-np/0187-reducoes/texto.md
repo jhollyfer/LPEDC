@@ -127,3 +127,29 @@ Toda redução tem três passos: transformar a entrada, chamar o programa que re
 problema e traduzir a resposta:
 
 {{fluxograma}}
+
+{{confira}}
+
+1. No grafo `a - b - c` (arestas `a-b` e `b-c`), qual o maior conjunto independente e qual a cobertura correspondente?
+
+<details><summary>Resposta</summary>
+
+O maior independente é `{a, c}`, de tamanho 2, e a cobertura correspondente é `{b}`, de tamanho `3 - 2 = 1`. No complemento, que só tem a aresta `a-c`, o par `{a, c}` é uma clique.
+
+</details>
+
+2. Para provar que um problema X é NP-difícil, você reduz o SAT a X ou X ao SAT?
+
+<details><summary>Resposta</summary>
+
+O SAT a X. A redução `SAT ≤p X` mostra que X é pelo menos tão difícil quanto o SAT. Reduzir X ao SAT só mostra que X não é mais difícil que o SAT.
+
+</details>
+
+3. Com `V = 5` e `comissao = 5` (binário `00101`), quanto vale `todos & ~comissao`, e o que isso representa?
+
+<details><summary>Resposta</summary>
+
+Vale 26 (binário `11010`), porque `todos` vale 31. É o conjunto dos vértices fora da comissão, que cobre toda aresta se a comissão for independente.
+
+</details>

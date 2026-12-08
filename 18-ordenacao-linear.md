@@ -54,7 +54,7 @@ O último assunto usa o TAD `pix.h`/`pix.c`, compilado junto com o exemplo. Os t
 ---
 
 > [!NOTE]
-> Cada assunto tem três partes: **Conceito** (a explicação), **Exemplo** (um programa que compila sozinho: rode e compare com a saída no fim do código) e **Exercícios** (cada um é um arquivo em `material/` com o esqueleto e o espaço para a resposta; resoluções em `_respostas/18-ordenacao-linear/`).
+> Cada assunto tem estas partes: **Conceito** (a explicação), **Exemplo** (um programa que compila sozinho: rode e compare com a saída no fim do código), **Confira** (perguntas para aplicar a ideia num caso novo, com a resposta escondida) e **Exercícios** (cada um é um arquivo em `material/` com o esqueleto e o espaço para a resposta; resoluções em `_respostas/18-ordenacao-linear/`).
 
 ## 0119 · Shell sort
 
@@ -189,6 +189,32 @@ Mais exemplos para rodar:
 
 - [`A237.c`](material/A237.c): A escolha dos saltos muda tudo
 - [`A238.c`](material/A238.c): O shell sort embaralha os empates
+
+### Confira
+
+1. Com `n = 40`, quais saltos a sequência de Knuth usa, na ordem?
+
+<details><summary>Resposta</summary>
+
+Usa 13, 4 e 1. Como `n / 3 = 13`, o laço gera 1, 4, 13 e para, porque 13 não é menor que 13.
+
+</details>
+
+2. Faça uma rodada com `h = 2` em `{5, 4, 3, 2, 1}`. Como fica o vetor?
+
+<details><summary>Resposta</summary>
+
+Fica `{1, 2, 3, 4, 5}`. A fileira das posições 0, 2 e 4 (5, 3, 1) vira 1, 3, 5, e a das posições 1 e 3 (4, 2) vira 2, 4.
+
+</details>
+
+3. O shell sort com `{4, 3, 2, 1}` faz só a rodada `h = 2` e não faz a de `h = 1`. Como termina o vetor?
+
+<details><summary>Resposta</summary>
+
+Termina `{2, 1, 4, 3}`, fora de ordem. Sem a rodada final com `h = 1`, os vizinhos nunca se comparam.
+
+</details>
 
 ### Exercícios
 
@@ -408,6 +434,32 @@ Mais exemplos para rodar:
 
 - [`A239.c`](material/A239.c): Temperaturas abaixo de zero
 - [`A240.c`](material/A240.c): A chamada pela inicial
+
+### Confira
+
+1. O counting sort recebe as notas `{2, 0, 2, 1}`, com `k = 3`. Quanto vale `c` depois da contagem e depois da acumulação?
+
+<details><summary>Resposta</summary>
+
+Depois da contagem, `c = {1, 1, 2}`. Depois da acumulação, `c = {1, 2, 4}`.
+
+</details>
+
+2. Por que o counting sort é ruim para 1000 chaves inteiras entre 0 e 1 bilhão?
+
+<details><summary>Resposta</summary>
+
+O vetor `c` teria 1 bilhão de contadores (4 GB), e o custo Θ(n + k) seria dominado pelo `k`. Ele só serve para chaves num intervalo curto.
+
+</details>
+
+3. O terceiro laço passa pela entrada da frente para trás. Para `{A2, B2}`, em que ordem saem os dois?
+
+<details><summary>Resposta</summary>
+
+Saem `B2, A2`, invertidos. Com `c[2] = 2`, o `A` pega a vaga 1 e o `B` pega a vaga 0. Por isso o laço vai de trás para a frente.
+
+</details>
 
 ### Exercícios
 
@@ -643,6 +695,32 @@ Mais exemplos para rodar:
 
 - [`A241.c`](material/A241.c): Placas de carro, letra por letra
 - [`A242.c`](material/A242.c): Um byte por passada
+
+### Confira
+
+1. Qual o dígito das centenas de 7384, pela fórmula `(x / exp) % 10`?
+
+<details><summary>Resposta</summary>
+
+É o 3. Com `exp = 100`, `7384 / 100` dá 73, e `73 % 10` dá 3.
+
+</details>
+
+2. Faça o radix sort de `{52, 31, 51, 12}`. Como fica o vetor depois de cada passada?
+
+<details><summary>Resposta</summary>
+
+Depois das unidades fica `{31, 51, 52, 12}`, e depois das dezenas fica `{12, 31, 51, 52}`. O 51 continua antes do 52 por causa da estabilidade.
+
+</details>
+
+3. O maior número do vetor é 90210. Quantas passadas faz o radix sort em base 10?
+
+<details><summary>Resposta</summary>
+
+Faz 5, uma por dígito do maior número. O laço para quando `exp` passa de 90210.
+
+</details>
 
 ### Exercícios
 
@@ -885,6 +963,32 @@ Mais exemplos para rodar:
 - [`A243.c`](material/A243.c): Quando todo mundo cai no mesmo balde
 - [`A244.c`](material/A244.c): Baldes sem lista encadeada
 
+### Confira
+
+1. As notas `{7,2; 3,9; 7,8; 0,5}` vão para baldes pela parte inteira. Quem cai junto e qual a saída?
+
+<details><summary>Resposta</summary>
+
+O 7,2 e o 7,8 caem juntos no balde 7. A saída é `0,5; 3,9; 7,2; 7,8`.
+
+</details>
+
+2. Preços de 0 a 100 usam 10 baldes com `(int)(x / 10)`. O que acontece com o preço 100,0?
+
+<details><summary>Resposta</summary>
+
+O balde calculado é 10, que não existe, e o programa escreve fora do vetor. Use 11 baldes ou ponha o máximo no último balde.
+
+</details>
+
+3. Os 1000 valores a ordenar estão todos entre 5,0 e 5,9, e os baldes são pela parte inteira. Qual o custo?
+
+<details><summary>Resposta</summary>
+
+O pior caso, O(n²). Tudo cai no balde 5, e ordenar esse balde por inserção custa O(n²).
+
+</details>
+
 ### Exercícios
 
 **Exercício E727** · ★☆☆
@@ -1102,6 +1206,32 @@ Mais exemplos para rodar:
 
 - [`A245.c`](material/A245.c): O pódio sem ordenar a tabela
 - [`A246.c`](material/A246.c): Pivô sorteado contra o vetor já ordenado
+
+### Confira
+
+1. Qual o 3º menor elemento de `{9, 2, 7, 4, 5}` e qual `k` o quickselect usa?
+
+<details><summary>Resposta</summary>
+
+É o 5, com `k = 2`. Ordenado, o vetor é `2 4 5 7 9`, e o 5 está na posição 2 (contando a partir de 0).
+
+</details>
+
+2. Qual `k` dá a mediana de um vetor de 1001 elementos?
+
+<details><summary>Resposta</summary>
+
+É `k = 500`, ou seja, `n / 2`. Na posição 500 há 500 elementos antes e 500 depois.
+
+</details>
+
+3. O quickselect com pivô no fim busca o mínimo (`k = 0`) num vetor de 1000 elementos já ordenado. Quantas comparações, aproximadamente?
+
+<details><summary>Resposta</summary>
+
+Cerca de 500 mil (`999 + 998 + ... + 1 = 499.500`). O pivô é sempre o maior, e cada separação descarta só um elemento. É o pior caso O(n²).
+
+</details>
 
 ### Exercícios
 
@@ -1361,6 +1491,32 @@ Mais exemplos para rodar:
 
 - [`A247.c`](material/A247.c): Os maiores Pix do dia, sem ordenar o dia
 - [`A248.c`](material/A248.c): Três ordenações, o mesmo resultado
+
+### Confira
+
+1. O sistema ordena 1 milhão de alunos pela nota, inteira de 0 a 10. Qual método serve melhor e qual o custo?
+
+<details><summary>Resposta</summary>
+
+O counting sort, com `k = 11` contadores e custo Θ(n + 11), linear. A chave é um inteiro num intervalo pequeno.
+
+</details>
+
+2. Você precisa ordenar por turma e, dentro de cada turma, por nome, com um método estável por passada. Em que ordem faz as passadas?
+
+<details><summary>Resposta</summary>
+
+Primeiro por nome, depois por turma. A estabilidade da passada por turma mantém a ordem de nomes dentro de cada turma.
+
+</details>
+
+3. Como testar uma ordenação nova, escrita à mão, sem confiar só em olhar a saída?
+
+<details><summary>Resposta</summary>
+
+Ordene uma cópia dos dados com o `qsort` e a outra com o seu método, e compare posição por posição. Se alguma for diferente, o erro está no seu código.
+
+</details>
 
 ### Exercícios
 

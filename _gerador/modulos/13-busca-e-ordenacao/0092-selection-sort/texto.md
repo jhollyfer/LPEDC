@@ -128,3 +128,29 @@ A caixa "acha o menor" esconde um laço inteiro, o da tabela. A troca fica
 **fora** dele:
 
 {{fluxograma}}
+
+{{confira}}
+
+1. O selection sort ordena `{2a, 2b, 1}`, em que `2a` e `2b` têm a mesma chave. Em que ordem saem?
+
+<details><summary>Resposta</summary>
+
+Saem `1, 2b, 2a`. Na primeira passada o 1 troca com `2a` e manda `2a` para o fim, depois de `2b`. O selection sort é instável.
+
+</details>
+
+2. Quantas comparações o selection sort faz em 100 elementos já ordenados? E quantas trocas no máximo?
+
+<details><summary>Resposta</summary>
+
+Faz 4950 comparações, porque `100 · 99 / 2` não depende da ordem dos dados, e no máximo 99 trocas, uma por passada.
+
+</details>
+
+3. Depois de duas passadas em `{9, 4, 7, 1, 6}`, como fica o vetor e quantas trocas houve?
+
+<details><summary>Resposta</summary>
+
+Fica `{1, 4, 7, 9, 6}`, com 1 troca. Na primeira passada o 1 troca com o 9. Na segunda, o menor de `{4, 7, 9, 6}` já é o 4, e nada se troca.
+
+</details>

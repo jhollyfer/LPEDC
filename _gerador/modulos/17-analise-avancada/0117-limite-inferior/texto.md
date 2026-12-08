@@ -135,3 +135,29 @@ elementos, o insertion sort é **ótimo**. O fluxograma mostra o argumento intei
 método que só compara:
 
 {{fluxograma}}
+
+{{confira}}
+
+1. Qual o mínimo de comparações no pior caso para ordenar 4 elementos por comparação?
+
+<details><summary>Resposta</summary>
+
+São 5. Há `4! = 24` ordens, e uma árvore de altura 4 só tem 16 folhas, enquanto a de altura 5 tem 32.
+
+</details>
+
+2. Aproximadamente, quantas comparações um método por comparação faz no mínimo para ordenar 1 milhão de números?
+
+<details><summary>Resposta</summary>
+
+Cerca de 18,5 milhões, que é `log₂(10⁶!)`. É um pouco abaixo de `n log₂ n`, que dá uns 20 milhões.
+
+</details>
+
+3. Você ordena mil notas inteiras de 0 a 10 contando quantas vezes cada nota aparece. Isso viola o limite Ω(n log n)?
+
+<details><summary>Resposta</summary>
+
+Não. O limite vale só para quem ordena por comparação, e contar usa a nota como índice de vetor.
+
+</details>

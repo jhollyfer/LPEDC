@@ -163,3 +163,29 @@ São sete comparações para 8 elementos, o máximo. Somando os níveis:
 Cada caixa `merge_sort` repete o fluxograma inteiro para uma metade:
 
 {{fluxograma}}
+
+{{confira}}
+
+1. Intercale `{2, 9}` com `{4, 5, 6}`. Quantas comparações a intercalação faz?
+
+<details><summary>Resposta</summary>
+
+Faz 4 comparações (2×4, 9×4, 9×5, 9×6) e o resultado é `{2, 4, 5, 6, 9}`. O 9 é o último e vai para o fim sem comparação, então o máximo é `n - 1`.
+
+</details>
+
+2. Quantos níveis de divisão tem o merge sort em 16 elementos, e quanto trabalho de intercalação, aproximadamente?
+
+<details><summary>Resposta</summary>
+
+Tem 4 níveis de intercalação, porque log₂ 16 = 4. Cada nível passa pelos 16 elementos, o que dá cerca de 64 operações.
+
+</details>
+
+3. Quanta memória extra o rascunho do merge sort gasta para 2 milhões de `int` de 4 bytes?
+
+<details><summary>Resposta</summary>
+
+Gasta 8 MB, porque o rascunho tem o mesmo tamanho do vetor (2.000.000 × 4 bytes). Esse é o preço do O(n log n) garantido.
+
+</details>

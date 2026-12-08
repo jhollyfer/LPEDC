@@ -174,3 +174,29 @@ O recuo é um laço **dentro** do laço do texto e mexe só em `k`. O índice `i
 nunca anda para trás:
 
 {{fluxograma}}
+
+{{confira}}
+
+1. Calcule a tabela π do padrão `aabaa`.
+
+<details><summary>Resposta</summary>
+
+`pi = [0, 1, 0, 1, 2]`. Os pedaços são `a`, `aa`, `aab`, `aaba` e `aabaa`, e as bordas são vazia, `a`, vazia, `a` e `aa`.
+
+</details>
+
+2. Com o padrão `aabaa`, a busca casou 4 letras (`k = 4`) e a próxima letra do texto é `b`. Quanto vale `k` no fim?
+
+<details><summary>Resposta</summary>
+
+Vale 0. O `b` não é `padrao[4]`, que é `a`, então `k = pi[3] = 1`. Em `padrao[1]`, que é `a`, o `b` também falha, e `k = pi[0] = 0`. Em `padrao[0]` ele falha de novo, e `k` fica em 0.
+
+</details>
+
+3. Num texto de 1000 letras, no máximo quantas comparações a fase de busca do KMP faz, sem contar a tabela?
+
+<details><summary>Resposta</summary>
+
+No máximo 2000. O `k` sobe no máximo 1 por letra, e cada recuo diminui o `k`, então os recuos nunca passam das subidas. Subidas e recuos somam `2n`.
+
+</details>

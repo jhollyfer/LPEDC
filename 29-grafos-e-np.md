@@ -74,7 +74,7 @@ Convenções do módulo:
 ---
 
 > [!NOTE]
-> Cada assunto tem três partes: **Conceito** (a explicação), **Exemplo** (um programa que compila sozinho: rode e compare com a saída no fim do código) e **Exercícios** (cada um é um arquivo em `material/` com o esqueleto e o espaço para a resposta; resoluções em `_respostas/29-grafos-e-np/`).
+> Cada assunto tem estas partes: **Conceito** (a explicação), **Exemplo** (um programa que compila sozinho: rode e compare com a saída no fim do código), **Confira** (perguntas para aplicar a ideia num caso novo, com a resposta escondida) e **Exercícios** (cada um é um arquivo em `material/` com o esqueleto e o espaço para a resposta; resoluções em `_respostas/29-grafos-e-np/`).
 
 ## 0182 · Caminhos e ciclos
 
@@ -260,6 +260,32 @@ Mais exemplos para rodar:
 
 - [`A363.c`](material/A363.c): Seguidores: grau de entrada e de saída
 - [`A364.c`](material/A364.c): A casinha sem tirar o lápis do papel
+
+### Confira
+
+1. Um grafo conexo tem 5 vértices com graus 3, 3, 2, 2 e 2. Quantas arestas tem, e há circuito euleriano?
+
+<details><summary>Resposta</summary>
+
+Tem 6 arestas, porque a soma dos graus é 12 e vale `2 × E`. Não há circuito euleriano, pois dois vértices têm grau ímpar. Há um trajeto euleriano aberto, que começa num deles e termina no outro.
+
+</details>
+
+2. Dois triângulos `A-B-C` e `A-D-E` dividem o vértice `A`. O percurso `A B C A D E A` é um ciclo ou um circuito?
+
+<details><summary>Resposta</summary>
+
+É um circuito, não um ciclo. Nenhuma aresta se repete, mas o vértice `A` aparece no meio do percurso, além de ser o começo e o fim.
+
+</details>
+
+3. Num grafo dirigido, um vértice tem grau de entrada 2 e grau de saída 1. Ele pode existir num grafo com circuito euleriano?
+
+<details><summary>Resposta</summary>
+
+Não. Num grafo dirigido, o circuito euleriano exige grau de entrada igual ao de saída em todo vértice. Quem chega duas vezes teria de sair duas vezes.
+
+</details>
 
 ### Exercícios
 
@@ -488,6 +514,32 @@ Mais exemplos para rodar:
 
 - [`A365.c`](material/A365.c): Euleriano sim, hamiltoniano não
 - [`A366.c`](material/A366.c): Quando a resposta é não: o custo explode
+
+### Confira
+
+1. Um grafo tem 8 vértices e todo vértice tem grau pelo menos 4. Ele tem ciclo hamiltoniano?
+
+<details><summary>Resposta</summary>
+
+Tem. Pela condição de Dirac, `V = 8 ≥ 3` e todo grau é maior ou igual a `V/2 = 4`. A condição é só suficiente: sem ela, nada se conclui.
+
+</details>
+
+2. Um vértice central ligado a 3 folhas tem ciclo hamiltoniano?
+
+<details><summary>Resposta</summary>
+
+Não. Cada folha tem grau 1, e num ciclo todo vértice precisa de duas arestas, uma para entrar e outra para sair.
+
+</details>
+
+3. Com 10 vértices e `rota[0]` fixa, quantas ordens o backtracking testa no pior caso?
+
+<details><summary>Resposta</summary>
+
+São 362 880, que é 9! (`(V - 1)!`). Fixar o primeiro vértice divide o trabalho por `V`, e o backtracking poda ordens que não têm vias.
+
+</details>
 
 ### Exercícios
 
@@ -728,6 +780,32 @@ Mais exemplos para rodar:
 
 - [`A367.c`](material/A367.c): A raiz da DFS é um caso à parte
 - [`A368.c`](material/A368.c): Conferindo na força bruta: corta e conta
+
+### Confira
+
+1. No grafo em caminho `A - B - C`, quais são as pontes e as articulações?
+
+<details><summary>Resposta</summary>
+
+As duas arestas, `A - B` e `B - C`, são pontes, e o `B` é a única articulação. Tirar qualquer aresta separa um vértice, e tirar o `B` separa o `A` do `C`. Os extremos não são articulações.
+
+</details>
+
+2. Um ciclo de 4 vértices tem pontes ou articulações?
+
+<details><summary>Resposta</summary>
+
+Não tem nenhuma. Cada vértice e cada aresta tem um caminho alternativo pelo outro lado do ciclo, então o grafo continua conexo depois de qualquer remoção.
+
+</details>
+
+3. Se a DFS do caminho `A - B - C` começar no `B`, o `B` é articulação? Qual regra decide?
+
+<details><summary>Resposta</summary>
+
+É, porque a raiz da DFS é articulação só se tiver dois ou mais filhos na árvore, e o `B` tem dois, o `A` e o `C`. A regra `low[v] >= tin[u]` não vale para a raiz.
+
+</details>
 
 ### Exercícios
 
@@ -977,6 +1055,32 @@ Mais exemplos para rodar:
 - [`A369.c`](material/A369.c): Quantas ordens existem e quanto custa testar todas
 - [`A370.c`](material/A370.c): Multiplicando de verdade e contando
 
+### Confira
+
+1. Quantas multiplicações escalares custa `A` (2 × 3) vezes `B` (3 × 4), e qual o tamanho do resultado?
+
+<details><summary>Resposta</summary>
+
+Custa 24 (`2 · 3 · 4`) e o resultado é 2 × 4. São `p · r = 8` casas, cada uma com uma soma de `q = 3` produtos.
+
+</details>
+
+2. Para `A` (10 × 100), `B` (100 × 5) e `C` (5 × 50), qual parentização é a mais barata e quanto custa?
+
+<details><summary>Resposta</summary>
+
+`(A B) C`, com 7500 multiplicações: `10·100·5 + 10·5·50 = 5000 + 2500`. A ordem `A (B C)` custa 75 000, dez vezes mais.
+
+</details>
+
+3. Quantos números tem o vetor `p` de uma cadeia de 6 matrizes?
+
+<details><summary>Resposta</summary>
+
+Tem 7. Matrizes vizinhas dividem uma dimensão, então a cadeia de `n` matrizes pede `n + 1` números, e `Ai` tem `p[i-1]` linhas e `p[i]` colunas.
+
+</details>
+
 ### Exercícios
 
 **Exercício E1105** · ★☆☆
@@ -1210,6 +1314,32 @@ Mais exemplos para rodar:
 
 - [`A371.c`](material/A371.c): Quanto 2^n cresce
 - [`A372.c`](material/A372.c): Boletos que fecham o Pix: soma de subconjuntos
+
+### Confira
+
+1. Na fórmula `(x1 ou x2) e (não x1 ou não x2)`, a atribuição `x1 = verdadeiro` e `x2 = verdadeiro` a satisfaz?
+
+<details><summary>Resposta</summary>
+
+Não. A primeira cláusula fica verdadeira, mas a segunda tem `não x1` e `não x2` ambos falsos. Uma única cláusula falsa derruba a fórmula. A atribuição `x1 = verdadeiro` e `x2 = falso` satisfaz as duas.
+
+</details>
+
+2. Com 20 variáveis, quantas atribuições a força bruta testa no pior caso?
+
+<details><summary>Resposta</summary>
+
+Testa 2²⁰ = 1 048 576. Cada variável dobra o número de atribuições, e a máscara conta de 0 a 2²⁰ - 1.
+
+</details>
+
+3. O ciclo hamiltoniano está em NP. Qual é o certificado e o que o verificador confere?
+
+<details><summary>Resposta</summary>
+
+O certificado é a rota, uma sequência com os V vértices. O verificador confere que cada vértice aparece uma vez, que vértices vizinhos na rota têm aresta e que o último se liga ao primeiro. Isso é polinomial, na ordem de V passos com a matriz de adjacência.
+
+</details>
 
 ### Exercícios
 
@@ -1460,6 +1590,32 @@ Mais exemplos para rodar:
 - [`A373.c`](material/A373.c): De 3-SAT para clique: a construção em C
 - [`A374.c`](material/A374.c): Caminho hamiltoniano usando quem só sabe achar ciclo
 
+### Confira
+
+1. No grafo `a - b - c` (arestas `a-b` e `b-c`), qual o maior conjunto independente e qual a cobertura correspondente?
+
+<details><summary>Resposta</summary>
+
+O maior independente é `{a, c}`, de tamanho 2, e a cobertura correspondente é `{b}`, de tamanho `3 - 2 = 1`. No complemento, que só tem a aresta `a-c`, o par `{a, c}` é uma clique.
+
+</details>
+
+2. Para provar que um problema X é NP-difícil, você reduz o SAT a X ou X ao SAT?
+
+<details><summary>Resposta</summary>
+
+O SAT a X. A redução `SAT ≤p X` mostra que X é pelo menos tão difícil quanto o SAT. Reduzir X ao SAT só mostra que X não é mais difícil que o SAT.
+
+</details>
+
+3. Com `V = 5` e `comissao = 5` (binário `00101`), quanto vale `todos & ~comissao`, e o que isso representa?
+
+<details><summary>Resposta</summary>
+
+Vale 26 (binário `11010`), porque `todos` vale 31. É o conjunto dos vértices fora da comissão, que cobre toda aresta se a comissão for independente.
+
+</details>
+
 ### Exercícios
 
 **Exercício E1117** · ★☆☆
@@ -1697,6 +1853,32 @@ Mais exemplos para rodar:
 
 - [`A375.c`](material/A375.c): Cobertura de vértices: as duas pontas contra o ótimo
 - [`A376.c`](material/A376.c): Caixeiro viajante métrico: a árvore mínima vira rota
+
+### Confira
+
+1. Com viagens de capacidade 10 e cargas 6, 6, 4 e 4, qual o limite inferior de viagens e quantas o first fit usa?
+
+<details><summary>Resposta</summary>
+
+O limite inferior é 2 (`20 / 10`) e o first fit usa 2. O primeiro 6 abre a viagem 1, o segundo 6 não cabe nela e abre a 2, e cada 4 cai na primeira viagem com 4 t livres.
+
+</details>
+
+2. No caminho `a - b - c - d`, o algoritmo 2-aproximado de cobertura escolhe a aresta `a-b` primeiro. Que cobertura ele devolve e qual a ótima?
+
+<details><summary>Resposta</summary>
+
+Devolve `{a, b, c, d}`, de tamanho 4: depois de pôr `a` e `b`, a aresta `c-d` ainda está descoberta, e ele põe as duas pontas. A ótima é `{b, c}`, de tamanho 2, então o fator 2 aparece inteiro.
+
+</details>
+
+3. A garantia de 2 × ótimo do caixeiro viajante vale para distâncias quaisquer?
+
+<details><summary>Resposta</summary>
+
+Não, só com a desigualdade triangular. Ela é o que garante que pular uma cidade repetida só encurta a rota. Sem ela, nenhum fator constante é possível, a menos que P = NP.
+
+</details>
 
 ### Exercícios
 
@@ -1975,6 +2157,32 @@ Mais exemplos para rodar:
 
 - [`A377.c`](material/A377.c): Até onde o exato aguenta
 - [`A378.c`](material/A378.c): 2-opt: desfazendo os cruzamentos da rota aproximada
+
+### Confira
+
+1. Com 9 pontos e a farmácia fixa como partida, quantas rotas a força bruta testa?
+
+<details><summary>Resposta</summary>
+
+Testa 40 320, que é 8! (`(n - 1)!` com `n = 9`). Fixar o ponto de partida divide por `n` o total de ordens.
+
+</details>
+
+2. Qual a máscara do conjunto `{0, 2, 3}` e como testar, em C, se o ponto 2 está nele?
+
+<details><summary>Resposta</summary>
+
+A máscara vale 13 (`1 + 4 + 8`, binário `1101`). O teste é `13 >> 2 & 1`, que dá 1. O `>>` tem precedência maior que o `&`, então não precisa de parênteses.
+
+</details>
+
+3. Na redução do ciclo hamiltoniano ao TSP (arestas de G custam 1, as que faltam custam 2), a menor volta de G com 5 vértices custa 6. O que se conclui?
+
+<details><summary>Resposta</summary>
+
+G não tem ciclo hamiltoniano. Uma volta de custo 5 usaria só arestas de G, e ela não existe. A de custo 6 precisa de pelo menos uma aresta que falta em G.
+
+</details>
 
 ### Exercícios
 

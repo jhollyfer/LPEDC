@@ -119,3 +119,29 @@ O programa primeiro monta a estrutura e depois responde às perguntas. Todo algo
 segue essa ordem. O A217 guarda pesos na matriz e o A218 usa a lista de adjacência como TAD:
 
 {{fluxograma}}
+
+{{confira}}
+
+1. Num grafo não dirigido com 4 vértices e as arestas 0-1, 1-2 e 1-3, qual o grau de cada vértice e quanto vale a soma dos graus?
+
+<details><summary>Resposta</summary>
+
+Os graus são 1, 3, 1 e 1, e a soma é 6, o dobro das 3 arestas. A matriz fica simétrica.
+
+</details>
+
+2. Um grafo tem 6 vértices e 7 arestas. Quanto vale a soma dos graus?
+
+<details><summary>Resposta</summary>
+
+Vale 14. Cada aresta soma 1 no grau de cada ponta, então o total é sempre `2E`.
+
+</details>
+
+3. Um grafo tem 50.000 vértices e 100.000 arestas. Matriz ou lista de adjacência?
+
+<details><summary>Resposta</summary>
+
+Lista. A matriz teria 2,5 bilhões de casas (uns 10 GB de `int`), quase todas zero, e a lista ocupa O(V + E), uns 150 mil elementos.
+
+</details>

@@ -129,3 +129,29 @@ No fluxograma, a validação vem **antes** do VLA. Depois da declaração, você
 não tem como desistir nem como saber se deu certo:
 
 {{fluxograma}}
+
+{{confira}}
+
+1. Com `int n = 5; int v[n];`, quanto valem `sizeof v` e `sizeof v / sizeof v[0]`?
+
+<details><summary>Resposta</summary>
+
+Valem 20 e 5. O `sizeof` de um VLA é calculado na execução: `5 * sizeof(int)`, com `int` de 4 bytes.
+
+</details>
+
+2. O protótipo `void soma(int m[l][c], int l, int c)` está certo? Se não, como corrigir?
+
+<details><summary>Resposta</summary>
+
+Está errado, porque `l` e `c` são usados em `m[l][c]` antes de serem declarados. Escreva `void soma(int l, int c, int m[l][c])`, com as dimensões antes da matriz.
+
+</details>
+
+3. `int v[n] = {0};` compila no C17? Como zerar o vetor?
+
+<details><summary>Resposta</summary>
+
+Não, é erro: um VLA não aceita inicializador. Declare `int v[n];` e zere com um laço, ou chame `memset(v, 0, sizeof v)`.
+
+</details>

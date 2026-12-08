@@ -140,3 +140,29 @@ As duas perguntas são feitas **na volta** da recursão, quando `low[v]` já est
 
 Flores é articulação, mas Flores - Cidade Nova não é ponte, porque o triângulo dá dois caminhos.
 A diferença está entre o `>` e o `>=`.
+
+{{confira}}
+
+1. No grafo em caminho `A - B - C`, quais são as pontes e as articulações?
+
+<details><summary>Resposta</summary>
+
+As duas arestas, `A - B` e `B - C`, são pontes, e o `B` é a única articulação. Tirar qualquer aresta separa um vértice, e tirar o `B` separa o `A` do `C`. Os extremos não são articulações.
+
+</details>
+
+2. Um ciclo de 4 vértices tem pontes ou articulações?
+
+<details><summary>Resposta</summary>
+
+Não tem nenhuma. Cada vértice e cada aresta tem um caminho alternativo pelo outro lado do ciclo, então o grafo continua conexo depois de qualquer remoção.
+
+</details>
+
+3. Se a DFS do caminho `A - B - C` começar no `B`, o `B` é articulação? Qual regra decide?
+
+<details><summary>Resposta</summary>
+
+É, porque a raiz da DFS é articulação só se tiver dois ou mais filhos na árvore, e o `B` tem dois, o `A` e o `C`. A regra `low[v] >= tin[u]` não vale para a raiz.
+
+</details>

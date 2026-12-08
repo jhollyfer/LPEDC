@@ -138,3 +138,29 @@ dígito de cada número é `(x / 10) % 10`:
 Contagem por dígito: 0 → 2, 1 → 1, 3 → 1, 4 → 1, 5 → 2, 7 → 1. Os blocos
 na saída ficam `807 509 | 216 | 830 | 047 | 251 553 | 074`. No bloco do 0, o
 807 vem antes do 509 porque já vinha antes.
+
+{{confira}}
+
+1. Qual o dígito das centenas de 7384, pela fórmula `(x / exp) % 10`?
+
+<details><summary>Resposta</summary>
+
+É o 3. Com `exp = 100`, `7384 / 100` dá 73, e `73 % 10` dá 3.
+
+</details>
+
+2. Faça o radix sort de `{52, 31, 51, 12}`. Como fica o vetor depois de cada passada?
+
+<details><summary>Resposta</summary>
+
+Depois das unidades fica `{31, 51, 52, 12}`, e depois das dezenas fica `{12, 31, 51, 52}`. O 51 continua antes do 52 por causa da estabilidade.
+
+</details>
+
+3. O maior número do vetor é 90210. Quantas passadas faz o radix sort em base 10?
+
+<details><summary>Resposta</summary>
+
+Faz 5, uma por dígito do maior número. O laço para quando `exp` passa de 90210.
+
+</details>

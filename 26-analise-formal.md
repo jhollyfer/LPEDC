@@ -60,7 +60,7 @@ exemplos da pasta. Por isso não use `custo_passos`, `custo_bytes` e
 ---
 
 > [!NOTE]
-> Cada assunto tem três partes: **Conceito** (a explicação), **Exemplo** (um programa que compila sozinho: rode e compare com a saída no fim do código) e **Exercícios** (cada um é um arquivo em `material/` com o esqueleto e o espaço para a resposta; resoluções em `_respostas/26-analise-formal/`).
+> Cada assunto tem estas partes: **Conceito** (a explicação), **Exemplo** (um programa que compila sozinho: rode e compare com a saída no fim do código), **Confira** (perguntas para aplicar a ideia num caso novo, com a resposta escondida) e **Exercícios** (cada um é um arquivo em `material/` com o esqueleto e o espaço para a resposta; resoluções em `_respostas/26-analise-formal/`).
 
 ## 0166 · O, Ω e Θ de verdade
 
@@ -238,6 +238,32 @@ Mais exemplos para rodar:
 
 - [`A331.c`](material/A331.c): Melhor, pior e médio na busca sequencial
 - [`A332.c`](material/A332.c): Constante ou não: olhando a razão
+
+### Confira
+
+1. Mostre que `f(n) = 2n + 5` é O(n) dando `c` e `n₀`.
+
+<details><summary>Resposta</summary>
+
+Serve `c = 3` e `n₀ = 5`. A desigualdade `2n + 5 ≤ 3n` vira `n ≥ 5`, e vale para todo `n ≥ 5`. Qualquer par maior também serve.
+
+</details>
+
+2. `n²` é O(n)? Justifique.
+
+<details><summary>Resposta</summary>
+
+Não. Para `n² ≤ c · n` é preciso `n ≤ c`. Seja qual for o `c` proposto, qualquer `n > c` quebra a desigualdade, então nenhum par `c`, `n₀` serve.
+
+</details>
+
+3. O melhor caso da busca sequencial faz 1 comparação, para qualquer `n`. Esse custo é Ω(n)?
+
+<details><summary>Resposta</summary>
+
+Não, ele é Θ(1). Um custo constante 1 não fica acima de `c · n` para `n` grande, porque `c · n` cresce sem parar. A notação descreve o caso que você escolheu.
+
+</details>
 
 ### Exercícios
 
@@ -449,6 +475,32 @@ Mais exemplos para rodar:
 
 - [`A333.c`](material/A333.c): Dois laços e mesmo assim linear: a soma geométrica
 - [`A334.c`](material/A334.c): As lâmpadas do corredor: a soma harmônica
+
+### Confira
+
+1. Num laço com `for (i = 0; i < n; i++)` por fora e `for (j = 0; j <= i; j++)` por dentro, quantas vezes o corpo roda com `n = 4`?
+
+<details><summary>Resposta</summary>
+
+Roda 10 vezes: `1 + 2 + 3 + 4`. A fórmula é `n(n+1)/2`. Com `j < i` seriam 6 (`n(n-1)/2`). A classe é Θ(n²) nos dois casos.
+
+</details>
+
+2. Com `int n = 70000;`, o que há de errado em `long apertos = n * (n - 1) / 2;`?
+
+<details><summary>Resposta</summary>
+
+A conta `n * (n - 1)` é feita em `int` e passa de 4,9 bilhões, acima do maior `int`. O estouro com sinal é comportamento indefinido, e guardar o resultado num `long` não conserta. Declare `long n = 70000;` antes de multiplicar.
+
+</details>
+
+3. Quantas vezes roda o corpo de `for (t = 1; t < n; t *= 2) for (j = 0; j < t; j++)` com `n = 16`? Qual a classe?
+
+<details><summary>Resposta</summary>
+
+Roda 15 vezes: `1 + 2 + 4 + 8`, com `t` valendo 1, 2, 4 e 8. É uma soma geométrica, que fica abaixo de `2n`, então a classe é Θ(n).
+
+</details>
 
 ### Exercícios
 
@@ -688,6 +740,32 @@ Mais exemplos para rodar:
 - [`A335.c`](material/A335.c): Quanto a recursão empilha
 - [`A336.c`](material/A336.c): Trocar tempo por espaço: a tabela de idades
 
+### Confira
+
+1. Uma busca binária recursiva procura numa lista de 1 milhão de elementos. Quantos quadros ficam empilhados, no máximo, e qual o espaço extra?
+
+<details><summary>Resposta</summary>
+
+Uns 20 quadros, porque `log₂ 1 000 000` é perto de 20. O espaço extra é Θ(log n), todo da pilha. A versão com laço usa Θ(1).
+
+</details>
+
+2. Dentro de `main`, você declara `int tabela[2000000];` (sem `static`). Qual o risco?
+
+<details><summary>Resposta</summary>
+
+O vetor ocupa 8 000 000 bytes na pilha, quase todo o limite típico de 8 MB (8 388 608 bytes), e o programa pode terminar em *segmentation fault*. Com `static` ou `malloc`, ele sai da pilha.
+
+</details>
+
+3. Merge sort e heapsort custam Θ(n log n) de tempo. Qual dos dois é in-place?
+
+<details><summary>Resposta</summary>
+
+O heapsort, com espaço extra Θ(1). O merge sort usa um vetor auxiliar de Θ(n) para a intercalação.
+
+</details>
+
 ### Exercícios
 
 **Exercício E1003** · ★☆☆
@@ -902,6 +980,32 @@ Mais exemplos para rodar:
 
 - [`A337.c`](material/A337.c): Prever antes de medir
 - [`A338.c`](material/A338.c): Três jeitos de achar o par: tempo contra espaço
+
+### Confira
+
+1. Uma função mede 12 500 passos com `n = 500` e 50 000 passos com `n = 1000`. Qual a classe provável?
+
+<details><summary>Resposta</summary>
+
+Θ(n²). A razão `f(2n) / f(n)` é 4, que é o comportamento de n². Para confirmar, compare também o número exato com a fórmula.
+
+</details>
+
+2. Por que o `custo_bytes` não serve para medir o espaço de uma recursão funda?
+
+<details><summary>Resposta</summary>
+
+Porque ele só soma os bytes pedidos ao `malloc`, ou seja, o heap. Os quadros da pilha não passam por ele, por isso o módulo conta quadros vivos ao mesmo tempo (`custo_prof_max`).
+
+</details>
+
+3. Uma busca binária achou o preço do meio em 1 passo. Isso desmente a ficha Θ(log n) do pior caso?
+
+<details><summary>Resposta</summary>
+
+Não. Esse 1 passo é o melhor caso. A ficha do pior caso só se confere com uma entrada que o represente, como um preço que não está no vetor.
+
+</details>
 
 ### Exercícios
 

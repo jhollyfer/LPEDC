@@ -159,3 +159,29 @@ Abrir o `T` até o caso base, com `n = 8`:
 | T(8) | 2 · T(4) + 8 = 24 + 8 | **32** |
 
 O valor bate com a árvore (4 níveis de 8) e com o programa.
+
+{{confira}}
+
+1. Uma função com `f(n/2)` mais um laço de `n` voltas tem `T(n) = T(n/2) + n`. Quanto vale o custo?
+
+<details><summary>Resposta</summary>
+
+Vale Θ(n). Os níveis custam `n`, `n/2`, `n/4`, ..., uma soma que fica abaixo de `2n`.
+
+</details>
+
+2. Uma função chama `f(n - 1)` e depois faz um laço de `n` voltas. Qual a recorrência e o custo?
+
+<details><summary>Resposta</summary>
+
+A recorrência é `T(n) = T(n-1) + n`, que dá Θ(n²). A árvore é uma linha em que os nós custam `n`, `n-1`, ..., 1.
+
+</details>
+
+3. Na auditoria `T(n) = 2 T(n/2) + n` com `n = 16`, quantas chamadas há e quantos quadros ficam vivos ao mesmo tempo, no máximo?
+
+<details><summary>Resposta</summary>
+
+Há `2n - 1 = 31` chamadas, e no máximo 5 quadros vivos (`log₂ 16 + 1`), os de um caminho da raiz até uma folha.
+
+</details>
