@@ -999,6 +999,7 @@ function aulaDoAssunto(num, visivel) {
   // Stepper vertical do Flowbite: a lista tem o fio na borda e cada passo põe o número em cima dele
   const passo = (p, k) => `<li class="ms-5 mb-4 last:mb-0"><span class="passo-n absolute -start-3 grid h-6 w-6 place-items-center rounded-full bg-brand-soft text-xs font-semibold text-fg-brand-strong ring-4 ring-neutral-primary-soft">${k + 1}</span><div class="min-w-0">${p.titulo ? `<strong class="mb-0.5 block">${emLinha(p.titulo)}</strong>` : ''}${mdComCopia(p.texto)}${p.svg ? `<img class="mt-1.5 block h-auto max-w-full rounded-[8px] border border-default bg-white" src="quiz/figuras/${p.svg}.svg" alt="${esc(p.alt ?? p.titulo ?? `passo ${k + 1}`)}" loading="lazy" onload="this.style.width=Math.round(this.naturalWidth*0.42)+'px'">` : ''}</div></li>`
   return `<article class="aula" data-aula="${esc(num)}" ${visivel ? '' : 'hidden'}>
+      ${a.problema ? `${h4('O problema')}${mdComCopia(a.problema)}` : ''}
       ${h4('O que é')}${mdComCopia(a.oque)}
       ${h4('Como funciona')}${mdComCopia(a.como)}
       ${lista('Características', a.caracteristicas)}
@@ -1007,6 +1008,8 @@ function aulaDoAssunto(num, visivel) {
       ${a.passos?.length ? `${h4('Passo a passo')}<ol class="passos relative ms-3 mt-3 mb-2.5 border-s border-default">${a.passos.map(passo).join('')}</ol>` : ''}
       ${a.custos ? `${h4('Custos')}${mdComCopia(a.custos)}` : ''}
       ${a.naprova ? `${h4('Como a prova cobra')}${mdComCopia(a.naprova)}` : ''}
+      ${a.termos?.length ? `${h4('Termos')}<dl class="mb-2.5">${a.termos.map((t) => `<dt class="font-semibold text-fg-brand-strong">${emLinha(t.termo)}</dt><dd class="mb-1.5 ms-0">${emLinha(t.def)}${t.evite ? ` <span class="text-body">Evite: ${emLinha(t.evite)}.</span>` : ''}</dd>`).join('')}</dl>` : ''}
+      ${a.confira?.length ? `${h4('Confira')}<ol class="mb-2.5 list-decimal ps-[18px]">${a.confira.map((c) => `<li class="mb-2">${emLinha(c.p)}<details class="mt-1"><summary class="cursor-pointer text-fg-brand-strong">Resposta</summary><div class="mt-1">${mdComCopia(c.r)}</div></details></li>`).join('')}</ol>` : ''}
       ${a.fontes?.length ? `${h4('Na literatura')}${pontos(a.fontes, 'fontes text-[13px] text-body')}` : ''}
       <p class="aula-fim mt-3.5">${linkAssunto(num, 'Assunto completo: ')}</p>
   </article>`
