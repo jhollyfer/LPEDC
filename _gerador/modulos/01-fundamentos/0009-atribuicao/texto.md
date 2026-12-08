@@ -102,3 +102,29 @@ Cada atualização é um retângulo sobre as mesmas duas variáveis. No módulo 
 esses passos viram laço, com `+=` e `++` como acumulador e contador:
 
 {{fluxograma}}
+
+{{confira}}
+
+1. `int x = 5; int y = x++ * 2;` Quanto valem `x` e `y`?
+
+<details><summary>Resposta</summary>
+
+`x` vale 6 e `y` vale 10. O `x++` entrega o valor antigo (5) para a conta e só depois soma 1.
+
+</details>
+
+2. E com `int y = ++x * 2;` partindo de `x = 5`?
+
+<details><summary>Resposta</summary>
+
+`x` vale 6 e `y` vale 12. O `++x` soma primeiro e entrega o valor novo.
+
+</details>
+
+3. `saldo -= 20 + 5;` é igual a `saldo = saldo - 20 + 5;`?
+
+<details><summary>Resposta</summary>
+
+Não. A forma composta calcula o lado direito inteiro primeiro: é `saldo = saldo - (20 + 5)`, que tira 25. A outra tira 20 e soma 5.
+
+</details>

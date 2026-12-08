@@ -22,8 +22,14 @@ def forma(t):
     """Problemas de forma de um texto.md novo."""
     erros = []
     marcas = re.findall(r'\{\{\w+\}\}', t)
-    if marcas not in (['{{exemplo}}', '{{ideia}}', '{{fluxograma}}'],):
-        erros.append(f'marcadores {marcas} (esperado exemplo, ideia, fluxograma)')
+    if marcas not in (['{{exemplo}}', '{{ideia}}', '{{fluxograma}}'],
+                      ['{{exemplo}}', '{{ideia}}', '{{fluxograma}}', '{{confira}}']):
+        erros.append(f'marcadores {marcas} (esperado exemplo, ideia, fluxograma e, opcional, confira)')
+    if '{{confira}}' in t:
+        confira = t.split('{{confira}}')[1]
+        n = len(re.findall(r'^\d+\. ', confira, flags=re.M))
+        if not 3 <= n <= 5 or confira.count('<summary>Resposta</summary>') != n:
+            erros.append(f'o Confira precisa de 3 a 5 perguntas numeradas, cada uma com <summary>Resposta</summary> ({n} achada(s))')
     conceito = t.split('{{exemplo}}')[0]
     if len(re.findall(r'^> \[!WARNING\]', conceito, flags=re.M)) != 1:
         erros.append('o conceito precisa de exatamente um WARNING')

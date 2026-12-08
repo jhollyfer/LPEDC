@@ -97,6 +97,10 @@ Uma frase que puxa o fluxograma:
   que era "Por dentro do C" e vale a pena vira parágrafo do conceito.
 - **O exemplo** usa um cenário do dia a dia (feira, ônibus, Pix...), valores em R$, e o código, o
   diagrama da ideia e o fluxograma mostram o **mesmo cenário com os mesmos valores**.
+- **Confira** (opcional, `DECISIONS.md` #18): no fim do `texto.md`, `{{confira}}` e de 3 a 5
+  perguntas numeradas que aplicam o conceito num caso novo, cada uma seguida de
+  `<details><summary>Resposta</summary>` com 1 a 3 frases. A skill `aula` (`.claude/skills/aula/`)
+  escreve essa seção e confere a escada do conceito.
 - Assunto difícil (ponteiros, recursão, árvores) pode ter `### Passo a passo` depois do código,
   com um teste de mesa em tabela; o gerador o rebaixa para `####`.
 - O gerador cuida do resto: o exemplo do `texto.md` entra em "Exemplo", seguido de uma lista com

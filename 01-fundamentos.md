@@ -98,7 +98,7 @@ seguro. Quando aparecer, o curso mostra o que usar no lugar.
 ---
 
 > [!NOTE]
-> Cada assunto tem três partes: **Conceito** (a explicação), **Exemplo** (um programa que compila sozinho: rode e compare com a saída no fim do código) e **Exercícios** (cada um é um arquivo em `material/` com o esqueleto e o espaço para a resposta; resoluções em `_respostas/01-fundamentos/`).
+> Cada assunto tem estas partes: **Conceito** (a explicação), **Exemplo** (um programa que compila sozinho: rode e compare com a saída no fim do código), **Confira** (perguntas para aplicar a ideia num caso novo, com a resposta escondida) e **Exercícios** (cada um é um arquivo em `material/` com o esqueleto e o espaço para a resposta; resoluções em `_respostas/01-fundamentos/`).
 
 ## 0001 · O primeiro programa
 
@@ -226,6 +226,32 @@ Mais exemplos para rodar:
 
 - [`A001.c`](material/A001.c): Quem separa as instruções é o ponto e vírgula
 - [`A002.c`](material/A002.c): Um printf, várias linhas (e vários printf, uma linha)
+
+### Confira
+
+1. Você esqueceu o `;` depois de um `printf` e rodou `gcc padaria.c -o padaria`. O arquivo `padaria` é criado? Em que etapa o problema aparece?
+
+<details><summary>Resposta</summary>
+
+Não é criado. O erro aparece na compilação (a segunda etapa, que traduz o C), e o `gcc` para ali com arquivo, linha e coluna. Sem compilação não há montagem nem ligação, então não sai executável.
+
+</details>
+
+2. O programa compila sem erro, mas mostra o troco errado. Que tipo de erro é esse, e quem pode achá-lo?
+
+<details><summary>Resposta</summary>
+
+É erro de lógica: o C está certo, a conta é que está errada. O compilador não tem como saber o que você queria calcular. Quem acha é você, comparando a saída com o resultado esperado.
+
+</details>
+
+3. Por que o `main` termina com `return 0;`?
+
+<details><summary>Resposta</summary>
+
+O valor devolvido pelo `main` vai para quem rodou o programa (o terminal). Zero quer dizer que tudo deu certo; outro número avisa que houve falha.
+
+</details>
 
 ### Exercícios
 
@@ -408,6 +434,32 @@ Mais exemplos para rodar:
 
 - [`A003.c`](material/A003.c): A cópia que não acompanha e o float que arredonda
 - [`A004.c`](material/A004.c): Onde moram as variáveis
+
+### Confira
+
+1. Num programa da feira, `int caixas;` foi declarada e logo depois o código faz `printf("%d\n", caixas);`. O que sai na tela?
+
+<details><summary>Resposta</summary>
+
+Um valor imprevisível. A variável local sem valor inicial guarda o que já estava naquela memória. Ler esse valor é comportamento indefinido; inicialize na declaração: `int caixas = 0;`.
+
+</details>
+
+2. `int preco = 5; preco = preco + 2; preco = 10;` Quanto vale `preco` no fim, e onde foi parar o 7?
+
+<details><summary>Resposta</summary>
+
+Vale 10. A variável guarda um valor por vez: cada atribuição apaga o anterior, então o 7 se perdeu.
+
+</details>
+
+3. Qual destes nomes o C aceita: `2via`, `valor_total`, `float`, `preço`?
+
+<details><summary>Resposta</summary>
+
+Só `valor_total`. O nome não pode começar com dígito, não pode ser palavra reservada (`float`), e o acento fora do ASCII não é garantido pelo padrão, então fica de fora.
+
+</details>
 
 ### Exercícios
 
@@ -613,6 +665,32 @@ Mais exemplos para rodar:
 - [`A005.c`](material/A005.c): O mesmo byte lido de dois jeitos
 - [`A006.c`](material/A006.c): A tabela de tamanhos e limites desta máquina
 
+### Confira
+
+1. Um contador de visitas é `int` (32 bits) e está em 2147483647. Alguém soma 1. O que acontece?
+
+<details><summary>Resposta</summary>
+
+É estouro de inteiro com sinal, que o C trata como comportamento indefinido. Na prática quase sempre volta para -2147483648. Se o número pode passar do limite, use `long long`.
+
+</details>
+
+2. Por que `0.1 + 0.2 == 0.3` dá falso com `double`?
+
+<details><summary>Resposta</summary>
+
+Esses números não têm representação exata em binário, então cada um é guardado aproximado. A soma das aproximações difere de 0.3 na última casa. Compare a diferença com uma tolerância pequena.
+
+</details>
+
+3. Que tipo você usaria para guardar a quantidade de alunos de uma turma, o saldo em reais de uma conta e a letra do conceito (A a E)?
+
+<details><summary>Resposta</summary>
+
+`int` para a quantidade, `double` para o saldo (ou `long long` em centavos, para evitar arredondamento) e `char` para a letra.
+
+</details>
+
 ### Exercícios
 
 **Exercício E013** · ★☆☆
@@ -793,6 +871,32 @@ Mais exemplos para rodar:
 
 - [`A007.c`](material/A007.c): Uma constante feita de outras
 - [`A008.c`](material/A008.c): Escapes e literais em várias bases
+
+### Confira
+
+1. Com `#define TAXA 0.1 + 0.05`, quanto vale `100 * TAXA`?
+
+<details><summary>Resposta</summary>
+
+Vale 10.05, não 15. O `#define` troca o texto antes da compilação, e a conta vira `100 * 0.1 + 0.05`. Ponha parênteses no valor: `#define TAXA (0.1 + 0.05)`.
+
+</details>
+
+2. `const double TARIFA = 4.90;` e depois `TARIFA = 5.10;`. O que o compilador faz?
+
+<details><summary>Resposta</summary>
+
+Recusa: `const` torna a variável só de leitura, e atribuir a ela é erro de compilação. É essa a proteção que você quer.
+
+</details>
+
+3. Diferença prática entre `#define LIMITE 100` e `const int LIMITE = 100;`?
+
+<details><summary>Resposta</summary>
+
+O `#define` é substituição de texto feita pelo pré-processador, sem tipo e sem endereço. O `const` é uma variável de verdade, com tipo que o compilador confere e com endereço que você pode passar para uma função.
+
+</details>
 
 ### Exercícios
 
@@ -996,6 +1100,32 @@ Mais exemplos para rodar:
 - [`A009.c`](material/A009.c): O extrato que corta o nome comprido
 - [`A010.c`](material/A010.c): O mesmo valor em vários formatos
 
+### Confira
+
+1. `double total = 131.17;` e o programa usa `printf("%d\n", total);`. O que sai, e o que avisa o problema?
+
+<details><summary>Resposta</summary>
+
+Sai lixo, não 131. O `%d` lê os bytes como `int`, mas o valor chegou como `double`. O `-Wall` avisa `format '%d' expects argument of type 'int'`. Use `%.2f`.
+
+</details>
+
+2. Escreva o `printf` que mostra o número 7 como `007` e o real 3.14159 como `  3.1` (6 casas, uma decimal).
+
+<details><summary>Resposta</summary>
+
+`printf("%03d %6.1f\n", 7, 3.14159);`. O `0` preenche com zeros até a largura 3, e `6.1` reserva 6 casas com uma decimal.
+
+</details>
+
+3. Depois de `printf("%.2f", 7.499)` mostrar `7.50`, quanto vale a variável?
+
+<details><summary>Resposta</summary>
+
+Continua 7.499. A precisão do `printf` só arredonda o que vai para a tela; a memória não muda.
+
+</details>
+
 ### Exercícios
 
 **Exercício E025** · ★☆☆
@@ -1173,6 +1303,32 @@ Mais exemplos para rodar:
 
 - [`A011.c`](material/A011.c): Dois valores numa linha e a sobra que atrapalha
 - [`A012.c`](material/A012.c): A data da entrega e o tamanho da camiseta
+
+### Confira
+
+1. `int idade; scanf("%d", idade);` compila com aviso. O que está errado?
+
+<details><summary>Resposta</summary>
+
+Falta o `&`. O `scanf` precisa do endereço para escrever o valor lido; recebendo o valor (lixo) como endereço, ele grava em lugar errado. Use `scanf("%d", &idade);`.
+
+</details>
+
+2. Depois de `scanf("%d", &n);`, um `scanf("%c", &op);` termina sem esperar a tecla. Por quê, e como resolver?
+
+<details><summary>Resposta</summary>
+
+O `\n` do Enter ficou na entrada, e o `%c` lê esse `\n`. Um espaço antes do especificador pula espaços e quebras de linha: `scanf(" %c", &op);`.
+
+</details>
+
+3. Para ler um `double` o `scanf` usa `%lf`, mas o `printf` aceita `%f`. Por quê a diferença?
+
+<details><summary>Resposta</summary>
+
+O `printf` recebe o valor, e todo `float` já chega como `double`. O `scanf` recebe um endereço e precisa saber o tamanho do lugar: `%f` é `float *`, `%lf` é `double *`.
+
+</details>
 
 ### Exercícios
 
@@ -1381,6 +1537,32 @@ Mais exemplos para rodar:
 - [`A013.c`](material/A013.c): O final da placa e o rodízio
 - [`A014.c`](material/A014.c): Quanto dura o podcast
 
+### Confira
+
+1. Com `int a = 7, b = 8;`, quanto vale `double media = (a + b) / 2;`?
+
+<details><summary>Resposta</summary>
+
+7.0. A divisão é entre dois `int`, dá 7, e só depois vira `double`. Escreva `(a + b) / 2.0`.
+
+</details>
+
+2. Quanto vale `2 + 3 * 4 % 5`?
+
+<details><summary>Resposta</summary>
+
+Vale 4. `*` e `%` vêm antes do `+` e vão da esquerda para a direita: `3 * 4` é 12, `12 % 5` é 2, e `2 + 2` é 4.
+
+</details>
+
+3. Como saber se `n` é múltiplo de 3 sem dividir à mão, e quanto vale `-7 % 3` em C?
+
+<details><summary>Resposta</summary>
+
+`n % 3 == 0`. E `-7 % 3` vale -1, porque o resto fica com o sinal do dividendo.
+
+</details>
+
 ### Exercícios
 
 **Exercício E037** · ★☆☆
@@ -1555,6 +1737,32 @@ Mais exemplos para rodar:
 - [`A015.c`](material/A015.c): O cast que corta de propósito
 - [`A016.c`](material/A016.c): Conversões que acontecem sozinhas
 
+### Confira
+
+1. `int i = 3.99;` guarda quanto?
+
+<details><summary>Resposta</summary>
+
+Guarda 3. A conversão de real para inteiro corta a parte fracionária em direção ao zero, sem arredondar.
+
+</details>
+
+2. `int acertos = 7, total = 9;` Qual expressão dá a fração 0.777..., `(double)(acertos / total)` ou `(double) acertos / total`?
+
+<details><summary>Resposta</summary>
+
+A segunda. Na primeira a divisão inteira acontece antes do cast e dá 0. Na segunda o cast vem primeiro, `acertos` vira `double` e a divisão passa a ser real.
+
+</details>
+
+3. `char c = 'A' + 2;` O que `printf("%c", c)` mostra?
+
+<details><summary>Resposta</summary>
+
+`C`. O `char` é um inteiro pequeno: `'A'` vale 65 na tabela ASCII, e 67 é `'C'`.
+
+</details>
+
 ### Exercícios
 
 **Exercício E043** · ★☆☆
@@ -1725,6 +1933,32 @@ Mais exemplos para rodar:
 
 - [`A017.c`](material/A017.c): Vagas que descem, senhas que sobem (até de letra)
 - [`A018.c`](material/A018.c): Pré, pós e o operador que vale para a conta inteira
+
+### Confira
+
+1. `int x = 5; int y = x++ * 2;` Quanto valem `x` e `y`?
+
+<details><summary>Resposta</summary>
+
+`x` vale 6 e `y` vale 10. O `x++` entrega o valor antigo (5) para a conta e só depois soma 1.
+
+</details>
+
+2. E com `int y = ++x * 2;` partindo de `x = 5`?
+
+<details><summary>Resposta</summary>
+
+`x` vale 6 e `y` vale 12. O `++x` soma primeiro e entrega o valor novo.
+
+</details>
+
+3. `saldo -= 20 + 5;` é igual a `saldo = saldo - 20 + 5;`?
+
+<details><summary>Resposta</summary>
+
+Não. A forma composta calcula o lado direito inteiro primeiro: é `saldo = saldo - (20 + 5)`, que tira 25. A outra tira 20 e soma 5.
+
+</details>
 
 ### Exercícios
 
@@ -1905,6 +2139,32 @@ Mais exemplos para rodar:
 
 - [`A019.c`](material/A019.c): A escada no muro e o posto na estrada
 - [`A020.c`](material/A020.c): Arredondar para cima, para baixo e para o mais perto
+
+### Confira
+
+1. O programa usa `sqrt` e o `gcc` acusa `undefined reference to 'sqrt'`. O que falta?
+
+<details><summary>Resposta</summary>
+
+Falta ligar a biblioteca matemática: `-lm` no fim do comando. O `#include <math.h>` só declara a função; o código dela está na biblioteca.
+
+</details>
+
+2. `printf("%d", pow(2, 10));` mostra 1024?
+
+<details><summary>Resposta</summary>
+
+Não. `pow` devolve `double`, e o `%d` lê os bytes como `int`. Use `%.0f`, ou guarde o resultado num `int` antes.
+
+</details>
+
+3. Qual a diferença entre `floor(-2.5)`, `ceil(-2.5)` e `round(-2.5)`?
+
+<details><summary>Resposta</summary>
+
+`floor` vai para baixo (-3), `ceil` vai para cima (-2) e `round` vai para o inteiro mais perto, afastando do zero no empate (-3).
+
+</details>
 
 ### Exercícios
 
@@ -2123,6 +2383,32 @@ Mais exemplos para rodar:
 
 - [`A021.c`](material/A021.c): Quantas caixas de piso comprar
 - [`A022.c`](material/A022.c): Rachando a gasolina da viagem
+
+### Confira
+
+1. Antes de escrever código para dividir a conta de luz da república, quais três coisas você decide?
+
+<details><summary>Resposta</summary>
+
+A entrada (as duas leituras do relógio e quantos moram na casa), o processamento (o consumo e a divisão) e a saída (quanto cada um paga e em que formato).
+
+</details>
+
+2. Se o consumo e o número de moradores são `int`, onde precisa entrar um `double` para a parte de cada um não perder centavos?
+
+<details><summary>Resposta</summary>
+
+Na divisão: pelo menos um operando tem que ser real antes da conta, com o valor em `double` ou um cast. Senão a divisão inteira corta os centavos antes de qualquer atribuição.
+
+</details>
+
+3. A tarifa por kWh aparece em três contas do programa. Como você a escreve?
+
+<details><summary>Resposta</summary>
+
+Uma vez só, com nome: `const double TARIFA_KWH = ...;` (ou `#define`). Se a tarifa mudar, você troca um lugar e as três contas acompanham.
+
+</details>
 
 ### Exercícios
 

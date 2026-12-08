@@ -106,3 +106,29 @@ R$ 2 mais barato. No fluxograma, `pow(...)` e `sqrt(...)` entram nas contas
 como qualquer valor:
 
 {{fluxograma}}
+
+{{confira}}
+
+1. O programa usa `sqrt` e o `gcc` acusa `undefined reference to 'sqrt'`. O que falta?
+
+<details><summary>Resposta</summary>
+
+Falta ligar a biblioteca matemática: `-lm` no fim do comando. O `#include <math.h>` só declara a função; o código dela está na biblioteca.
+
+</details>
+
+2. `printf("%d", pow(2, 10));` mostra 1024?
+
+<details><summary>Resposta</summary>
+
+Não. `pow` devolve `double`, e o `%d` lê os bytes como `int`. Use `%.0f`, ou guarde o resultado num `int` antes.
+
+</details>
+
+3. Qual a diferença entre `floor(-2.5)`, `ceil(-2.5)` e `round(-2.5)`?
+
+<details><summary>Resposta</summary>
+
+`floor` vai para baixo (-3), `ceil` vai para cima (-2) e `round` vai para o inteiro mais perto, afastando do zero no empate (-3).
+
+</details>

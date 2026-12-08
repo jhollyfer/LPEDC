@@ -106,3 +106,29 @@ Para testar sem digitar: `printf '150.75\n12\n' | ./pix`. As duas leituras
 são paralelogramos de entrada, e a saída vem depois:
 
 {{fluxograma}}
+
+{{confira}}
+
+1. `int idade; scanf("%d", idade);` compila com aviso. O que está errado?
+
+<details><summary>Resposta</summary>
+
+Falta o `&`. O `scanf` precisa do endereço para escrever o valor lido; recebendo o valor (lixo) como endereço, ele grava em lugar errado. Use `scanf("%d", &idade);`.
+
+</details>
+
+2. Depois de `scanf("%d", &n);`, um `scanf("%c", &op);` termina sem esperar a tecla. Por quê, e como resolver?
+
+<details><summary>Resposta</summary>
+
+O `\n` do Enter ficou na entrada, e o `%c` lê esse `\n`. Um espaço antes do especificador pula espaços e quebras de linha: `scanf(" %c", &op);`.
+
+</details>
+
+3. Para ler um `double` o `scanf` usa `%lf`, mas o `printf` aceita `%f`. Por quê a diferença?
+
+<details><summary>Resposta</summary>
+
+O `printf` recebe o valor, e todo `float` já chega como `double`. O `scanf` recebe um endereço e precisa saber o tamanho do lugar: `%f` é `float *`, `%lf` é `double *`.
+
+</details>

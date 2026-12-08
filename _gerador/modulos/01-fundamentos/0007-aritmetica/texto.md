@@ -111,3 +111,29 @@ Cada conta é um retângulo, e a ordem importa, porque `cada` e `sobra`
 dependem de `fatias`:
 
 {{fluxograma}}
+
+{{confira}}
+
+1. Com `int a = 7, b = 8;`, quanto vale `double media = (a + b) / 2;`?
+
+<details><summary>Resposta</summary>
+
+7.0. A divisão é entre dois `int`, dá 7, e só depois vira `double`. Escreva `(a + b) / 2.0`.
+
+</details>
+
+2. Quanto vale `2 + 3 * 4 % 5`?
+
+<details><summary>Resposta</summary>
+
+Vale 4. `*` e `%` vêm antes do `+` e vão da esquerda para a direita: `3 * 4` é 12, `12 % 5` é 2, e `2 + 2` é 4.
+
+</details>
+
+3. Como saber se `n` é múltiplo de 3 sem dividir à mão, e quanto vale `-7 % 3` em C?
+
+<details><summary>Resposta</summary>
+
+`n % 3 == 0`. E `-7 % 3` vale -1, porque o resto fica com o sinal do dividendo.
+
+</details>

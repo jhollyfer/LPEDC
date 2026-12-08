@@ -106,3 +106,29 @@ Cada `printf` é uma saída com o mesmo formato. Para mudar uma coluna, troque
 um número em cada linha:
 
 {{fluxograma}}
+
+{{confira}}
+
+1. `double total = 131.17;` e o programa usa `printf("%d\n", total);`. O que sai, e o que avisa o problema?
+
+<details><summary>Resposta</summary>
+
+Sai lixo, não 131. O `%d` lê os bytes como `int`, mas o valor chegou como `double`. O `-Wall` avisa `format '%d' expects argument of type 'int'`. Use `%.2f`.
+
+</details>
+
+2. Escreva o `printf` que mostra o número 7 como `007` e o real 3.14159 como `  3.1` (6 casas, uma decimal).
+
+<details><summary>Resposta</summary>
+
+`printf("%03d %6.1f\n", 7, 3.14159);`. O `0` preenche com zeros até a largura 3, e `6.1` reserva 6 casas com uma decimal.
+
+</details>
+
+3. Depois de `printf("%.2f", 7.499)` mostrar `7.50`, quanto vale a variável?
+
+<details><summary>Resposta</summary>
+
+Continua 7.499. A precisão do `printf` só arredonda o que vai para a tela; a memória não muda.
+
+</details>

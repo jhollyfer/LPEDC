@@ -125,3 +125,29 @@ sobram dois centavos, mas a conta fica paga.
 Entrada, quatro contas e saída, sem nenhum losango:
 
 {{fluxograma}}
+
+{{confira}}
+
+1. Antes de escrever código para dividir a conta de luz da república, quais três coisas você decide?
+
+<details><summary>Resposta</summary>
+
+A entrada (as duas leituras do relógio e quantos moram na casa), o processamento (o consumo e a divisão) e a saída (quanto cada um paga e em que formato).
+
+</details>
+
+2. Se o consumo e o número de moradores são `int`, onde precisa entrar um `double` para a parte de cada um não perder centavos?
+
+<details><summary>Resposta</summary>
+
+Na divisão: pelo menos um operando tem que ser real antes da conta, com o valor em `double` ou um cast. Senão a divisão inteira corta os centavos antes de qualquer atribuição.
+
+</details>
+
+3. A tarifa por kWh aparece em três contas do programa. Como você a escreve?
+
+<details><summary>Resposta</summary>
+
+Uma vez só, com nome: `const double TARIFA_KWH = ...;` (ou `#define`). Se a tarifa mudar, você troca um lugar e as três contas acompanham.
+
+</details>

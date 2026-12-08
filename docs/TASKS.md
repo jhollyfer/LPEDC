@@ -107,6 +107,13 @@ Provas recebidas: 11 cadernos de 2016 a 2023 em `_fontes/provas-ppgi.md`; só a 
 | 11.2 | Guia no lugar de livro: um exemplo por assunto, programas A por link, textos do site e do README | Alta | Feita | `DECISIONS.md` #16; mudança no `gerar.mjs` |
 | 11.3 | Conceitos dos 189 assuntos em linguagem simples, com o detalhe técnico mantido | Alta | Feita | aplicado em tudo a pedido do dono, sem piloto; `conferir-texto.py` com 0 problema nos 29 módulos |
 
+## Fase 12 · Skills do ganeko-skills e Confira (1/2)
+
+| # | Tarefa | Prioridade | Status | Notas |
+|---|---|---|---|---|
+| 12.1 | Trazer as skills de ganeko-skills para `.claude/skills/` (aula, quiz, revisao-espacada, mapas, video-aula) e o `### Confira` no gerador; piloto no módulo 01 | Alta | Feita | `DECISIONS.md` #18; `conferir-texto.py 01-fundamentos` com 0 problema |
+| 12.2 | Rodar `/aula <módulo>` nos módulos 02 a 29 (escada no conceito e Confira) | Alta | A fazer | um módulo por sessão, para economizar; o dono lê o 01 antes |
+
 ---
 
 ## Como escrever uma tarefa

@@ -7,9 +7,17 @@
 
 | Atualizado | Fase atual | Progresso | Status |
 |---|---|---|---|
-| 2026-11-29 | 11 · Guia prático e site em Tailwind (concluída) | 40/40 tarefas | 17 provas e 330 questões no quiz |
+| 2026-12-08 | 12 · Skills do ganeko-skills e Confira | 41/42 tarefas | 17 provas e 330 questões no quiz |
 
 ## Parou em
+
+As cinco skills de ganeko-skills (MIT) estão em `.claude/skills/`, adaptadas ao curso: `aula`
+(escada do conceito, Confira e aula em HTML), `quiz` (socrático, sobre assunto, módulo ou questão de
+prova), `revisao-espacada` (FSRS, cartões em `~/.spaced-repetition/`), `mapas` (mapas da
+arquitetura do curso) e `video-aula` (vídeo narrado; saída fora do commit). O gerador aceita
+`{{confira}}` e o módulo 01 já tem o `### Confira` nos 11 assuntos (`DECISIONS.md` #18). O dono
+pediu para aplicar em tudo, mas depois pediu economia de tokens: os módulos 02 a 29 ficam para a
+tarefa 12.2, um módulo por sessão com `/aula <módulo>`.
 
 O curso passou a ser um guia prático (fase 11, `DECISIONS.md` #16). Cada assunto sai com
 `### Conceito`, `### Exemplo` e `### Exercícios`; os programas A não aparecem mais com código na
@@ -76,6 +84,7 @@ frase), "BST" como nome, uma comparação de chave por volta na busca binária.
 
 ## Próximos passos
 
+- Tarefa 12.2: `/aula 02-` e seguintes, depois que o dono ler o Confira do módulo 01.
 - Quando sair o gabarito definitivo da 070/2026, conferir as letras e anuladas em `PROVAS.md`,
   `provas-ppgi-ufam/2026-070-prova-conhecimento.md` e `_gerador/provas/2026-070.json`.
 - O plano de estudo do `PPGI.md` ("Comece aqui") ainda é o de 09/11 a 27/11; decidir com o dono se

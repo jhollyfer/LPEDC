@@ -112,3 +112,29 @@ int main(void) {
 O caminho é uma sequência só: criar as variáveis e depois trocar o peso.
 
 {{fluxograma}}
+
+{{confira}}
+
+1. Num programa da feira, `int caixas;` foi declarada e logo depois o código faz `printf("%d\n", caixas);`. O que sai na tela?
+
+<details><summary>Resposta</summary>
+
+Um valor imprevisível. A variável local sem valor inicial guarda o que já estava naquela memória. Ler esse valor é comportamento indefinido; inicialize na declaração: `int caixas = 0;`.
+
+</details>
+
+2. `int preco = 5; preco = preco + 2; preco = 10;` Quanto vale `preco` no fim, e onde foi parar o 7?
+
+<details><summary>Resposta</summary>
+
+Vale 10. A variável guarda um valor por vez: cada atribuição apaga o anterior, então o 7 se perdeu.
+
+</details>
+
+3. Qual destes nomes o C aceita: `2via`, `valor_total`, `float`, `preço`?
+
+<details><summary>Resposta</summary>
+
+Só `valor_total`. O nome não pode começar com dígito, não pode ser palavra reservada (`float`), e o acento fora do ASCII não é garantido pelo padrão, então fica de fora.
+
+</details>

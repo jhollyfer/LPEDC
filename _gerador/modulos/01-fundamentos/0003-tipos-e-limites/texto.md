@@ -113,3 +113,29 @@ Quem decide "cabe em 16 bits?" é o hardware. Se não cabe, ele guarda só os 16
 bits de baixo, sem avisar:
 
 {{fluxograma}}
+
+{{confira}}
+
+1. Um contador de visitas é `int` (32 bits) e está em 2147483647. Alguém soma 1. O que acontece?
+
+<details><summary>Resposta</summary>
+
+É estouro de inteiro com sinal, que o C trata como comportamento indefinido. Na prática quase sempre volta para -2147483648. Se o número pode passar do limite, use `long long`.
+
+</details>
+
+2. Por que `0.1 + 0.2 == 0.3` dá falso com `double`?
+
+<details><summary>Resposta</summary>
+
+Esses números não têm representação exata em binário, então cada um é guardado aproximado. A soma das aproximações difere de 0.3 na última casa. Compare a diferença com uma tolerância pequena.
+
+</details>
+
+3. Que tipo você usaria para guardar a quantidade de alunos de uma turma, o saldo em reais de uma conta e a letra do conceito (A a E)?
+
+<details><summary>Resposta</summary>
+
+`int` para a quantidade, `double` para o saldo (ou `long long` em centavos, para evitar arredondamento) e `char` para a letra.
+
+</details>

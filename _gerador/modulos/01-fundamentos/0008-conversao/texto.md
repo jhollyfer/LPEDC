@@ -96,3 +96,29 @@ Quem responde "tem um real na divisão?" é o compilador, pelos tipos. Com o
 cast, o exemplo segue pelo Sim:
 
 {{fluxograma}}
+
+{{confira}}
+
+1. `int i = 3.99;` guarda quanto?
+
+<details><summary>Resposta</summary>
+
+Guarda 3. A conversão de real para inteiro corta a parte fracionária em direção ao zero, sem arredondar.
+
+</details>
+
+2. `int acertos = 7, total = 9;` Qual expressão dá a fração 0.777..., `(double)(acertos / total)` ou `(double) acertos / total`?
+
+<details><summary>Resposta</summary>
+
+A segunda. Na primeira a divisão inteira acontece antes do cast e dá 0. Na segunda o cast vem primeiro, `acertos` vira `double` e a divisão passa a ser real.
+
+</details>
+
+3. `char c = 'A' + 2;` O que `printf("%c", c)` mostra?
+
+<details><summary>Resposta</summary>
+
+`C`. O `char` é um inteiro pequeno: `'A'` vale 65 na tabela ASCII, e 67 é `'C'`.
+
+</details>

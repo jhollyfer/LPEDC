@@ -117,3 +117,29 @@ int main(void) {
 Cada etapa pode parar o processo. Aqui todas passam:
 
 {{fluxograma}}
+
+{{confira}}
+
+1. Você esqueceu o `;` depois de um `printf` e rodou `gcc padaria.c -o padaria`. O arquivo `padaria` é criado? Em que etapa o problema aparece?
+
+<details><summary>Resposta</summary>
+
+Não é criado. O erro aparece na compilação (a segunda etapa, que traduz o C), e o `gcc` para ali com arquivo, linha e coluna. Sem compilação não há montagem nem ligação, então não sai executável.
+
+</details>
+
+2. O programa compila sem erro, mas mostra o troco errado. Que tipo de erro é esse, e quem pode achá-lo?
+
+<details><summary>Resposta</summary>
+
+É erro de lógica: o C está certo, a conta é que está errada. O compilador não tem como saber o que você queria calcular. Quem acha é você, comparando a saída com o resultado esperado.
+
+</details>
+
+3. Por que o `main` termina com `return 0;`?
+
+<details><summary>Resposta</summary>
+
+O valor devolvido pelo `main` vai para quem rodou o programa (o terminal). Zero quer dizer que tudo deu certo; outro número avisa que houve falha.
+
+</details>

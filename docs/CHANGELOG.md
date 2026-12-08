@@ -6,6 +6,11 @@ Mudanças do LPEDC que quem estuda percebe. Formato
 
 ## [Não lançado]
 
+### Adicionado
+
+- Seção **Confira** nos assuntos do módulo 01: três perguntas para aplicar a ideia num caso novo,
+  com a resposta escondida, entre o exemplo e os exercícios.
+
 ### Corrigido
 
 - Erros de conteúdo achados na revisão: contas e números que não batiam com o exemplo (0131, 0138,

@@ -16,7 +16,7 @@
 // Cada assunto sai inteiro, em três seções: ### Conceito, ### Exemplo e
 // ### Exercícios, uma depois da outra. O exemplo é o do texto.md; os programas A
 // ficam em material/ e a página só aponta para eles. No texto.md, o que vem antes de {{exemplo}}
-// é o conceito e o que vem depois é o exemplo trabalhado; {{ideia}} e
+// é o conceito e o que vem depois é o exemplo trabalhado ({{confira}}, opcional, abre as perguntas de aplicar); {{ideia}} e
 // {{fluxograma}} viram as imagens. No modulo.md, {{indice}} vira a tabela de
 // assuntos e {{assuntos}} vira os assuntos em ordem, com a lista prática no fim.
 import { readFileSync, writeFileSync, readdirSync, existsSync } from 'node:fs'
@@ -224,11 +224,14 @@ for (const modulo of readdirSync(pastaModulos).filter((n) => /^\d{2}-/.test(n)).
       .replace('{{ideia}}', () => imagem(`material/${pasta.slice(0, 4)}-ideia.svg`, `Diagrama da ideia: ${assunto}`, svgIdeia))
       .replace('{{fluxograma}}', () => imagem(`material/${pasta.slice(0, 4)}-fluxograma.svg`, `Fluxograma: ${assunto}`, svgFluxo))
       .replace(/^## \d{4} · .+$/m, '')
-    const [conceito, trabalhado] = corpo.split('{{exemplo}}').map((t) => t.trim())
+    const [conceito, resto] = corpo.split('{{exemplo}}').map((t) => t.trim())
+    // {{confira}} (opcional, no fim): perguntas de aplicar, cada uma com a resposta em <details>
+    const [trabalhado, confira] = resto.split('{{confira}}').map((t) => t.trim())
     capitulos.push([
       `## ${titulo}`, '',
       '### Conceito', '', conceito, '',
       '### Exemplo', '', trabalhado, '', exemplosDoAssunto(pasta), '',
+      ...(confira ? ['### Confira', '', confira, ''] : []),
       '### Exercícios', '', exerciciosDoAssunto(pasta),
     ].join('\n'))
   }
@@ -237,7 +240,7 @@ for (const modulo of readdirSync(pastaModulos).filter((n) => /^\d{2}-/.test(n)).
   const secaoLista = lista(modulo)
   const assuntosMd = [
     '> [!NOTE]',
-    '> Cada assunto tem três partes: **Conceito** (a explicação), **Exemplo** (um programa que compila sozinho: rode e compare com a saída no fim do código) e **Exercícios** (cada um é um arquivo em `material/` com o esqueleto e o espaço para a resposta; resoluções em `_respostas/' + modulo + '/`).',
+    '> Cada assunto tem estas partes: **Conceito** (a explicação), **Exemplo** (um programa que compila sozinho: rode e compare com a saída no fim do código)' + (capitulos.some((c) => c.includes('### Confira')) ? ', **Confira** (perguntas para aplicar a ideia num caso novo, com a resposta escondida)' : '') + ' e **Exercícios** (cada um é um arquivo em `material/` com o esqueleto e o espaço para a resposta; resoluções em `_respostas/' + modulo + '/`).',
     '',
     capitulos.join('\n\n---\n\n'),
     ...(secaoLista ? ['', '---', '', secaoLista.trimEnd()] : []),

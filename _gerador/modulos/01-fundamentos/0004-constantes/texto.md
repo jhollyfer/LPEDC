@@ -98,3 +98,29 @@ A troca de texto acontece na compilação. O executável já sai só com os
 números:
 
 {{fluxograma}}
+
+{{confira}}
+
+1. Com `#define TAXA 0.1 + 0.05`, quanto vale `100 * TAXA`?
+
+<details><summary>Resposta</summary>
+
+Vale 10.05, não 15. O `#define` troca o texto antes da compilação, e a conta vira `100 * 0.1 + 0.05`. Ponha parênteses no valor: `#define TAXA (0.1 + 0.05)`.
+
+</details>
+
+2. `const double TARIFA = 4.90;` e depois `TARIFA = 5.10;`. O que o compilador faz?
+
+<details><summary>Resposta</summary>
+
+Recusa: `const` torna a variável só de leitura, e atribuir a ela é erro de compilação. É essa a proteção que você quer.
+
+</details>
+
+3. Diferença prática entre `#define LIMITE 100` e `const int LIMITE = 100;`?
+
+<details><summary>Resposta</summary>
+
+O `#define` é substituição de texto feita pelo pré-processador, sem tipo e sem endereço. O `const` é uma variável de verdade, com tipo que o compilador confere e com endereço que você pode passar para uma função.
+
+</details>
